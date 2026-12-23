@@ -55,7 +55,7 @@ From the repository root on Linux with stable Rust and Python 3.11+, use fresh c
 git clone https://github.com/springcraft-ai/brep-conformance upstream
 git -C upstream checkout --detach a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269
 git clone https://github.com/pzfreo/uppart compiler
-git -C compiler checkout --detach ee2141775528b86539a5d4f0cff24435e57bbf7a
+git -C compiler checkout --detach 5c9806059b7855b6db8dfd73a29e10e717c68f52
 cargo build --locked --release --manifest-path compiler/Cargo.toml --bin uppart
 CARGO_TARGET_DIR="$PWD/target" cargo build --locked --release --manifest-path original/Cargo.toml
 export PATH="$PWD/compiler/target/release:$PATH"

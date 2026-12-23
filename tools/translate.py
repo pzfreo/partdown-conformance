@@ -84,8 +84,12 @@ def sweep(p, name, op):
             region = f"circle(r:{num(p['radius'])})" if k == "cylinder" else profile(p)
         if "rounded_profile" in p:
             region = p["rounded_profile"]
+        # The source prism spans local Z = 0..h. Ordinary cuts advance
+        # inward, so start at +h and travel back to the sketch. The
+        # outside intersection has a separate, unchanged convention.
+        start = num(-h) if op == "cut" else "0"
         call = (
-            f"cut({name},from:0,depth:{num(h)}{options})"
+            f"cut({name},from:{start},depth:{num(h)}{options})"
             if cut
             else f"extrude({name},{num(h)})"
         )

@@ -10,7 +10,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from check_partdown_cases import check
-from translate import Gap, booleans, loop, similarity, translate
+from translate import Gap, booleans, loop, similarity, sweep, translate
 
 
 class Expanded(unittest.TestCase):
@@ -59,6 +59,27 @@ class Expanded(unittest.TestCase):
         self.assertEqual(rows, {"union": 16, "intersection": 4, "a-b": 4, "b-a": 8})
         reflected, _ = similarity(a, [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, -1, 0]])
         self.assertEqual(reflected["frame"]["origin"], [0, 0, -2])
+
+    def test_linear_subtraction_keeps_the_source_prism(self):
+        frame = {"origin": [3, -7, 2], "x": [1, 0, 0], "z": [0, -1, 0]}
+        for solid in [
+            {"kind": "box", "size": [2, 4, 3.5]},
+            {"kind": "cylinder", "radius": 2, "height": 3.5},
+            {"kind": "extrude", "height": 3.5, "profile": [[
+                {"line": [[0, 0], [3, 0]]},
+                {"line": [[3, 0], [1, 2]]},
+                {"line": [[1, 2], [0, 0]]},
+            ]]},
+        ]:
+            with self.subTest(kind=solid["kind"]):
+                solid["frame"] = frame
+                sketch, cut = sweep(solid, "tool", "cut")
+                # Keep the same profile, axes and local interval [0, 3.5].
+                self.assertEqual(cut, "cut(tool,from:-3.5,depth:3.5)")
+                self.assertEqual(sweep(solid, "tool", "join"),
+                                 (sketch, "extrude(tool,3.5)"))
+                self.assertEqual(sweep(solid, "tool", "intersection"),
+                                 (sketch, "cut(tool,from:0,depth:3.5,outside:true)"))
 
     def test_no_lost_invalidity(self):
         arc = {"arc": {"center": [0, 0], "radius": 1, "start": 0, "sweep": 7.85}}

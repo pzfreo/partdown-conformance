@@ -27,10 +27,13 @@ Then replace `shared/uppart.json` with `baseline.json` in the comparison command
 
 ## Larger collection
 
-The expanded archive contains 5,452 programs including 59 invalid inputs. Generate the inputs as in [the README](README.md#expanded-benchmark) or use the accompanying comparison bundle. To compare existing exports in that bundle use the following command.
+Use the [rebuilt programs and matching report](results/README.md) together. Score 5,393 positive programs separately from the 59 invalid inputs.
 
 ```sh
-python3 tools/compare_exports.py expanded shared/uppart-expanded.json second-expanded expanded-comparison --producer "ShapeKit VERSION"
+(cd results && sha256sum -c SHA256SUMS)
+tar -xzf results/expanded.tar.gz
+gzip -dc results/uppart.json.gz > previous.json
+python3 tools/compare_exports.py expanded previous.json second-expanded expanded-comparison --producer "ShapeKit VERSION"
 ```
 
 For the frozen comparison use [v1](benchmark/v1/README.md), with UpPart ee21417. Follow START-HERE.md in that archive.

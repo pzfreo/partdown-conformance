@@ -26,21 +26,20 @@ jobs:
         run: |
           mkdir run
           git -C compiler rev-parse HEAD > run/compiler.txt
-          (cd benchmark/v1 && sha256sum -c SHA256SUMS)
-          unzip -q benchmark/v1/partdown-benchmark-v1.zip -d kit
-          (cd kit && sha256sum --quiet -c SHA256SUMS)
+          (cd results && sha256sum -c SHA256SUMS)
+          tar -xzf results/expanded.tar.gz
           gzip -dc results/uppart.json.gz > previous.json
           cargo build --release --locked --manifest-path compiler/Cargo.toml --bin uppart
-          cargo build --release --locked --manifest-path kit/Cargo.toml
+          cargo build --release --locked
       - name: Compare each program with the last published run
         run: |
           status=0
-          python3 kit/tools/check_partdown_cases.py kit/expanded steps --build \
-            --compiler compiler/target/release/uppart --verifier kit/target/release/partdown-measure \
+          python3 tools/check_partdown_cases.py expanded steps --build \
+            --compiler compiler/target/release/uppart --verifier target/release/partdown-measure \
             --jobs 3 --report run/results.json || status=$?
           # The evaluator returns 1 for any non-pass. Fail on crashes or missing reports.
           test "$status" -le 1 && test -s run/results.json || exit 1
-          python3 tools/track_results.py kit/expanded/manifest.json previous.json run/results.json run/changes.csv
+          python3 tools/track_results.py expanded/manifest.json previous.json run/results.json run/changes.csv
       - uses: actions/upload-artifact@v4
         if: always()
         with:

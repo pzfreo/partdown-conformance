@@ -8,7 +8,7 @@ A shared set of Partdown 2 files for testing CAD compilers. Run any implementati
 
 ## Current UpPart results
 
-[UpPart 798bbee](https://github.com/pzfreo/uppart/tree/798bbeef5cd384e81a19dcfa2c3d38d961540f5e) passed **5,408 of 5,452 programs**, up 25 on the same inputs and checks. This includes 5,349 successful STEP checks and 59 expected rejections. [See the changes, remaining failures and reproduction instructions](results/README.md).
+[UpPart 5c98060](https://github.com/pzfreo/uppart/tree/5c9806059b7855b6db8dfd73a29e10e717c68f52) passed **5,408 of 5,452 programs** on the [rebuilt inputs](results/expanded.tar.gz). This includes 5,349 STEP checks and 59 expected rejections. The generator now places ordinary cuts using the inward direction. [Results and reproduction instructions](results/README.md) include the score on the unchanged older files.
 
 The benchmark is evolving. [The v1 kit](benchmark/v1/README.md) preserves the earlier 5,383-pass run for comparison. Use the same inputs and reader for both producers. No ShapeKit result has been recorded.
 
@@ -22,7 +22,7 @@ If the reader cannot answer, the check fails. The result alone cannot tell us wh
 
 [The live adapter](ORIGINAL.md) runs Springcraft’s own judge on 4,848 original IDs. It builds Partdown with UpPart and measures the exported STEP with Quiddity. The judge can request repeat builds, swap the operands and move the parts. Results distinguish correct geometry, expected rejections, failed checks, refusals and unsupported operations.
 
-[UpPart results](RESULTS.md) and [every original ID](springcraft.csv) · 1,524 cases passed the strictest geometry tier, 73 passed by refusal and 21 failed. A further 558 were refused, 2,672 were unsupported and 369 were excluded.
+[Earlier live UpPart results](RESULTS.md) and [every original ID](springcraft.csv) · 1,524 cases passed the strictest geometry tier, 73 passed by refusal and 21 failed. A further 558 were refused, 2,672 were unsupported and 369 were excluded.
 
 [Investigation of the 21 failures](INVESTIGATION.md) · [Separate edge and Boolean trial](EDGES.md) — 947 strict passes across 965 previously unsupported IDs, including 124 already counted in the shared score.
 
@@ -41,7 +41,7 @@ If the reader cannot answer, the check fails. The result alone cannot tell us wh
 | Engineering parts | 23 | 56 |
 | STEP reading | 0 | 179 |
 
-Download **partdown-expanded** from a successful [Actions run](https://github.com/pzfreo/partdown-conformance/actions/workflows/partdown-cases.yml) and extract it into `expanded/`. Alternatively, generate the programs locally with the pinned upstream checkout described below.
+Extract [the published programs](results/expanded.tar.gz) with `tar -xzf results/expanded.tar.gz` or download **partdown-expanded** from a successful [Actions run](https://github.com/pzfreo/partdown-conformance/actions/workflows/partdown-cases.yml) and extract it into `expanded/`. Alternatively, generate the programs locally with the pinned upstream checkout described below.
 
 ```sh
 sh tools/generate.sh upstream expanded

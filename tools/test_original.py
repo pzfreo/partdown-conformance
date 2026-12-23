@@ -17,10 +17,12 @@ def control(compiler, adapter):
         assert len(set(regressions)) == len(regressions) == 54
         wrapper = root / "mutate"
         wrapper.write_text("""#!/usr/bin/env python3
-import os, sys
+import os, re, sys
 from pathlib import Path
 src = Path(sys.argv[2])
-src.write_text(src.read_text().replace(',outside:true', ''))
+# Switch intersection to subtraction while preserving the tool interval.
+src.write_text(re.sub(r',from:0,depth:([0-9.]+),outside:true',
+                      lambda m: f',from:-{m[1]},depth:{m[1]}', src.read_text()))
 os.execvp(os.environ['REAL_CLI'], [os.environ['REAL_CLI'], *sys.argv[1:]])
 """)
         wrapper.chmod(0o700)

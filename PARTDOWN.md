@@ -49,7 +49,7 @@ Open [case-0000.part](cases/case-0000.part). It finds where two boxes overlap. B
 | Second box | 4.5 to 10 | 8 to 12 | 10 to 16.5 |
 | Overlap | 9 to 10 | 8 to 10 | 10 to 11 |
 
-The key line is `common = cut(second,from:0,depth:6.5,outside:true)`. The cutter starts on the second sketch and extends 6.5 mm along its normal. With `outside:true`, the cut removes everything **outside** that box. The remaining solid measures 1 × 2 × 1 mm, giving a volume of 2 mm³ and a surface area of 10 mm².
+The key line is `common = cut(second,from:0,depth:6.5,outside:true)`. For this intersection, we assume the cutter starts on the second sketch and extends 6.5 mm along its normal. With `outside:true`, the cut removes everything **outside** that box. The remaining solid measures 1 × 2 × 1 mm, giving a volume of 2 mm³ and a surface area of 10 mm².
 
 From the repository root, run `uppart info cases/case-0000.part`. Look up `case-0000` in the [manifest](cases/manifest.json) to find the original Springcraft ID `box-box-44510df7619ef52c`, expected measurements and allowed errors. Those answers live outside the Partdown file. The [live runner](ORIGINAL.md) also checks exported STEP files independently of UpPart’s own measurements.
 
@@ -82,7 +82,7 @@ Here `axis: y` means the **sketch’s** vertical axis. On the XZ plane that poin
 | `rect(10,6,center:[5,3])`, `circle(r:3)` | Draw a rectangle or circle. A missing centre defaults to the sketch origin. Use `r` for radius or `d` for diameter. |
 | `outer - inner`, `a + b`, `a & b` | Subtract, combine or intersect planar regions. UpPart uses the last region in a sketch for the sweep. |
 | `extrude(s,5)`, `revolve(s,axis:y)` | Add material by sweeping sketch `s` in a straight line or rotating it around an axis. |
-| `cut(s)`, `cut(s,depth:2)` | Make a through-cut or cut inward 2 mm from a supporting face. Supplying `from` changes the default direction as in the overlap example. |
+| `cut(s)`, `cut(s,depth:2)` | Make a through-cut or cut inward 2 mm from a supporting face. An ordinary cut measures both `from` and depth inward. For example, `cut(s,from:-2,depth:2)` starts 2 mm above the sketch and ends on it. The `outside:true` example uses a separate convention. |
 | `fillet(edges(body.top,body.sides),1)` | Round the rim where the top meets the sides. A chamfer bevels the edge instead. |
 
 ## When a test fails

@@ -35,7 +35,12 @@ jobs:
           cargo run --locked --release --manifest-path upstream/Cargo.toml -p brep-conformance --example partdown_cases -- regenerated
           diff -ru cases regenerated
       - name: Regenerate the full inventory and expanded programs
-        run: sh tools/generate.sh
+        run: |
+          sh tools/generate.sh
+          (cd results && sha256sum -c SHA256SUMS)
+          mkdir "$RUNNER_TEMP/published"
+          tar -xzf results/expanded.tar.gz -C "$RUNNER_TEMP/published"
+          diff -ru "$RUNNER_TEMP/published/expanded" expanded
       - uses: actions/upload-artifact@v4
         with:
           name: partdown-expanded
