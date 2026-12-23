@@ -1,24 +1,30 @@
 # UpPart geometry results
 
-[UpPart 5c98060](https://github.com/pzfreo/uppart/tree/5c9806059b7855b6db8dfd73a29e10e717c68f52) passed **5,408 of 5,452 programs**. It passed every translated check for **2,032 of 2,067** Springcraft IDs represented here. One ID may produce several programs. The separate [full live judge results](../RESULTS.md) are historical.
+[UpPart 85ce4ef](https://github.com/pzfreo/uppart/tree/85ce4ef50994bc92f1e9a5620a1ab2d2f37db845) passed **5,440 of 5,452 programs**. It exported all 5,393 positive inputs, passed 5,381 STEP checks and correctly rejected 59 invalid programs. **2,061 of 2,067 source IDs** passed every translated check. Inputs, tolerances, expected results and Quiddity 0.7.3 stayed fixed. All 5,408 previous passes held.
 
-[Rebuilt inputs](expanded.tar.gz) · [Full report](uppart.json.gz) · [Remaining failures](changes.csv) · [Checksums](SHA256SUMS) · [Previous run](https://github.com/pzfreo/partdown-conformance/tree/3092c8d1e859a0e59410f9befba909484be5f34e/results)
+[Inputs](expanded.tar.gz) · [Full report](uppart.json.gz) · [Changes and remaining failures](changes.csv) · [Native and STEP comparison](comparison.csv) · [Checksums](SHA256SUMS) · [Previous run and cut migration](https://github.com/pzfreo/partdown-conformance/tree/a421c1ac21ebee286f43fa2ffb8866404eddb9e4/results)
 
-| Compiler and inputs | STEP checks passed | Expected rejections passed | Total passed |
-|---|---:|---:|---:|
-| 798bbee on original inputs | 5,349 | 59 | 5,408 |
-| 5c98060 on original inputs | 4,112 | 59 | 4,171 |
-| 5c98060 on rebuilt inputs | 5,349 | 59 | 5,408 |
+## How can SpringRep pass when UpPart reports an empty result?
 
-## Why the inputs changed
+The native Springcraft judge can ask a kernel for the volume of an empty result. Our file test asks for a STEP solid with positive mass. A kernel can meet the first requirement without producing a file that meets the second.
 
-[Public designs](https://github.com/pzfreo/uppart/blob/5c9806059b7855b6db8dfd73a29e10e717c68f52/docs/cut-from.md) established the direction of ordinary depth cuts. The generator needs a tool between local heights 0 and h. Starting at 0 and cutting inward reaches −h. The generator now emits `from:-h,depth:h` so the tool starts at +h and ends on the sketch. Intersections using `outside:true` retain their separate assumed convention. The benchmark cannot establish language semantics.
+We ran Springcraft 3.1.1 seed 1 with the SpringRep 2.6.1 adapter across the seven affected families. All 145 IDs passed at the strictest tier, including the 35 behind the previous 44 failures. Native operation volumes for **all 26** missing exports were zero. The [suite’s tolerance band](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/generate.rs#L216-L226) extends to ten times 1e-7 mm. The [key test](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/generate/hair.rs#L13-L36) explicitly permits either outcome for its first four shifts.
 
-We reproduced the [v1 inputs](../benchmark/v1/README.md) byte for byte before changing the generator. Only 6,490 ordinary cut offsets in 1,733 programs changed. The other 3,719 programs, coverage table and manifest with expected answers and tolerances are byte-identical. Both new runs used the same Quiddity 0.7.3 reader. Every status and recorded actual measurement on rebuilt inputs matches the previous run. Diagnostic text differs in 91 entries.
+For example, a 4 mm wide key inserted 3 mm deep and shifted 1e-7 mm overlaps the pocket wall by 1.2e-6 mm³. SpringRep reported zero and passed. UpPart now preserves the thin solid and the live judge also passes that ID. The [working-scale retry](https://github.com/pzfreo/uppart/blob/85ce4ef50994bc92f1e9a5620a1ab2d2f37db845/docs/compatibility.md#very-thin-boolean-results) recovered 19 box differences, six pocket intersections and one rod intersection. Separating a tangent circle from its perimeter recovered another six programs. Other CAD readers may merge sub-tolerance features or reject non-manifold contacts.
 
-All 44 outstanding cases remain in the score. There are 26 empty Boolean results at tiny scales, six unsupported tangent profiles, seven point discrepancies and five mass-property read failures. [Earlier reader diagnostics](../benchmark/v1/occt.csv) and [earlier recovery checks](recovered-occt.csv) are historical. No second reader overrides the score.
+## Remaining 12 programs
 
-The separate 387-program intersection set passed 386 checks. Live smoke tests passed both IDs and all 108 B45 checks across 54 edge histories. The judge caught a deliberately incorrect subtraction in place of an intersection.
+Seven programs disagree on point classification. The reader cannot measure four trimmed surfaces of revolution and one planar face touching an internal cavity. A separate Open Cascade diagnostic on these 12 files matched all 1,344 point samples and all five requested volumes. It flagged the cavity solid as invalid. These diagnostics do not change scores. The CSV records the native volume only for the 26 previously empty operations. Point-only programs have no expected mass.
+
+The targeted **live** UpPart rerun of the 35 IDs recorded 30 strict passes, one refusal and four failures. The live judge can request additional operations, swapped operands and transformations. Several programs can share a single source verdict. The [full live results](../RESULTS.md) remain historical.
+
+To reproduce the native comparison, use the [registered adapter](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/kernels.json#L94-L105) and run the following with the suite and adapter binaries on PATH. To repeat the targeted UpPart run, first [build the live adapter](../ORIGINAL.md) and put UpPart on PATH.
+
+```sh
+brep-conformance --adapter springrep-adapter --skip-nist --seed 1 --family key-in-pocket,rod-nodes,near-coincident-boxes,void-touching-skin,lemons-and-apples,random-chains,touching-curved-profiles --out native.json
+tail -n +2 results/comparison.csv | cut -d, -f1 | sed 's/--.*//' | sort -u > affected.ids
+target/release/partdown-original uppart affected.ids 2 live.json
+```
 
 ## Reproduce the comparison
 

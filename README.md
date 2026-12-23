@@ -8,7 +8,7 @@ A shared set of Partdown 2 files for testing CAD compilers. Run any implementati
 
 ## Current UpPart results
 
-[UpPart 5c98060](https://github.com/pzfreo/uppart/tree/5c9806059b7855b6db8dfd73a29e10e717c68f52) passed **5,408 of 5,452 programs** on the [rebuilt inputs](results/expanded.tar.gz). This includes 5,349 STEP checks and 59 expected rejections. The generator now places ordinary cuts using the inward direction. [Results and reproduction instructions](results/README.md) include the score on the unchanged older files.
+[UpPart 85ce4ef](https://github.com/pzfreo/uppart/tree/85ce4ef50994bc92f1e9a5620a1ab2d2f37db845) passed **5,440 of 5,452 programs** on the [rebuilt inputs](results/expanded.tar.gz). All 5,393 positive programs exported STEP. The reader confirmed 5,381 of them. The compiler also rejected all 59 invalid inputs as expected. [Results and reproduction instructions](results/README.md) explain the 32 recoveries and compare the native SpringRep run.
 
 The benchmark is evolving. [The v1 kit](benchmark/v1/README.md) preserves the earlier 5,383-pass run for comparison. Use the same inputs and reader for both producers. No ShapeKit result has been recorded.
 
