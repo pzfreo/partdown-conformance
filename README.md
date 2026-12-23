@@ -2,6 +2,33 @@
 
 A shared set of Partdown 2 files for testing CAD compilers. Run any implementation against the same designs and check its STEP exports against independently calculated answers. No reference compiler is required.
 
+## Expanded benchmark
+
+[Coverage by original ID](coverage.tsv) accounts for **all 5,217 cases** in Springcraft brep-conformance 3.1.1, seed 1. We currently translate at least one operation for **2,067 cases** into **5,452 Partdown programs**. The remaining 3,150 have an explicit gap. One translated operation only covers a portion of the original case.
+
+| Source group | IDs with programs | Source IDs |
+|---|---:|---:|
+| Booleans | 1,460 | 1,494 |
+| Constructions | 227 | 589 |
+| Fillets | 161 | 1,348 |
+| Modify | 94 | 772 |
+| Queries | 60 | 359 |
+| Chamfers | 42 | 420 |
+| Engineering parts | 23 | 56 |
+| STEP reading | 0 | 179 |
+
+Download **partdown-expanded** from a successful [Actions run](https://github.com/pzfreo/partdown-conformance/actions/workflows/partdown-cases.yml) and extract it into `expanded/`. Alternatively, generate the programs locally with the pinned upstream checkout described below.
+
+```sh
+sh tools/generate.sh upstream expanded
+cargo build --release --locked
+python3 tools/check_partdown_cases.py expanded steps --report results.json --jobs 4
+```
+
+For the last command, supply a directory of STEP exports with the same stems as the input files. Add `--build --compiler uppart` to create that directory using UpPart. Reports separate individual program results from source IDs passing all translated checks. See [how scoring works](SCORING.md) before comparing producers.
+
+## Original intersection set
+
 The first collection contains **387 intersections across 23 families**. Try [two overlapping boxes](cases/case-0000.part). Their common solid should measure 1 × 2 × 1 mm, with volume 2 mm³ and surface area 10 mm². Harder cases include almost tangent cylinders, very thin solids and large coordinate offsets.
 
 ## Check an implementation
@@ -29,9 +56,9 @@ The command exits nonzero on any failure. Missing files count against the total.
 
 ## What a pass means
 
-Each export must contain at least one solid, with resolved faces, valid geometry and positive finite mass properties. The reader totals volume and surface area across solids. The [manifest](cases/manifest.json) specifies absolute limits in mm³ and mm². All 387 cases check volume and 301 also check area. These checks cannot prove identical placement or boundaries.
+For the original intersection collection, each export must contain at least one solid, with resolved faces, valid geometry and positive finite mass properties. The reader totals volume and surface area across solids. The [manifest](cases/manifest.json) specifies absolute limits in mm³ and mm². All 387 cases check volume and 301 also check area. These checks cannot prove identical placement or boundaries.
 
-The cases translate the positive-volume box and cylinder intersections with known volumes in seed 1 of [Springcraft brep-conformance 3.1.1](https://github.com/springcraft-ai/brep-conformance/tree/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269). The translator preserves local axes and origins, offsets rectangle centres from box corners, and expresses intersection as an extrusion followed by a finite outside cut. The limits follow the B2 formulas at 10⁻⁷ mm using analytic operand properties. This is an independent Partdown benchmark. It covers one operation per selected case and cannot establish a full upstream kernel score.
+The original 387 cases translate the positive-volume box and cylinder intersections with known volumes in seed 1 of [Springcraft brep-conformance 3.1.1](https://github.com/springcraft-ai/brep-conformance/tree/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269). The translator preserves local axes and origins, offsets rectangle centres from box corners, and expresses intersection as an extrusion followed by a finite outside cut. The limits follow the B2 formulas at 10⁻⁷ mm using analytic operand properties. This is an independent Partdown benchmark. It covers one operation per selected case and cannot establish a full upstream kernel score.
 
 One particularly small overlap, `rod-nodes-f2fd66a2d6a392cb`, lies within the upstream contact tolerance where an empty intersection is acceptable. Here an empty result cannot supply a solid STEP file, so it remains visible as a failed export.
 

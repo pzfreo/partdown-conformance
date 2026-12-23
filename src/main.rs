@@ -1,5 +1,5 @@
 //! Producer-independent checks on external STEP files. No compiler linkage.
-use quiddity::kernel::{Part, read_step};
+use quiddity::kernel::{Part, classify::Classifier, read_step};
 use std::{fs, path::Path};
 fn load(path: &Path) -> Result<Part, String> {
     let bytes = fs::read(path).map_err(|e| e.to_string())?;
@@ -40,5 +40,33 @@ fn main() -> Result<(), String> {
         area += s;
     }
     println!("{volume} {area}");
+    if std::env::args_os().nth(2).as_deref() == Some(std::ffi::OsStr::new("--probe")) {
+        let mut lo = [f64::INFINITY; 3];
+        let mut hi = [f64::NEG_INFINITY; 3];
+        for i in 0..part.solids.len() {
+            let b = part.solid_bounds(i);
+            for j in 0..3 {
+                lo[j] = lo[j].min(b.min[j]);
+                hi[j] = hi[j].max(b.max[j]);
+            }
+        }
+        for v in lo.into_iter().chain(hi) {
+            print!("{v} ");
+        }
+        println!();
+        let classifier = Classifier::new(&part);
+        for line in std::io::stdin().lines() {
+            let values = line
+                .map_err(|e| e.to_string())?
+                .split_whitespace()
+                .map(str::parse::<f64>)
+                .collect::<Result<Vec<_>, _>>()
+                .map_err(|e| e.to_string())?;
+            let p = values
+                .try_into()
+                .map_err(|_| "expected three coordinates")?;
+            println!("{:?}", classifier.classify(p));
+        }
+    }
     Ok(())
 }
