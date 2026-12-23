@@ -2,6 +2,8 @@
 
 The question is whether the exported STEP file describes the part requested. Springcraft supplies the cases, maths, tolerances and final verdicts. The adapter translates each geometry request into Partdown 2, invokes UpPart, then reads the exported file with Quiddity. SpringRep builds the geometry inside UpPart. Quiddity uses a separate implementation to measure it. This is a third-party run of the upstream tests, with no claim of certification or official leaderboard entry.
 
+See the [published results](RESULTS.md), [case index](springcraft.csv) and [Partdown guide](PARTDOWN.md).
+
 ## Scope
 
 The runner uses [brep-conformance 3.1.1](https://github.com/springcraft-ai/brep-conformance/tree/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269), seed 1. The [inventory](coverage.tsv) preserves every original ID. Selection is fixed before looking at outcomes.
