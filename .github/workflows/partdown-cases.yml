@@ -4,7 +4,9 @@ permissions:
   contents: read
 jobs:
   corpus:
-    runs-on: ubuntu-latest
+    # The upstream cone area uses system hypot. Ubuntu 26.04 changed
+    # last-bit rounding in 13 entries. Keep the published bytes exact.
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -40,7 +42,16 @@ jobs:
           (cd results && sha256sum -c SHA256SUMS)
           mkdir "$RUNNER_TEMP/published"
           tar -xzf results/expanded.tar.gz -C "$RUNNER_TEMP/published"
-          diff -ru "$RUNNER_TEMP/published/expanded" expanded
+          diff -qr "$RUNNER_TEMP/published/expanded" expanded
+      - name: Verify evidence archives and reproduce both tracks
+        working-directory: evidence
+        run: |
+          sha256sum -c SHA256SUMS
+          tar -xzf programs.tar.gz
+          python3 tools/test_rewrite.py -v
+          cp -R ../cases "$RUNNER_TEMP/published/cases"
+          python3 tools/split.py "$RUNNER_TEMP/published" regenerated
+          diff -qr programs regenerated
       - uses: actions/upload-artifact@v4
         with:
           name: partdown-expanded
