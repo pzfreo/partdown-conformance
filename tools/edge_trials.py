@@ -11,11 +11,13 @@ from pathlib import Path
 from original import OUTCOMES, report
 
 IDS = Path("original/edge-boolean.ids")
+FOLLOWUP = Path("original/edge-followup.ids")
 
 
-def compare(shared, trial):
-    expected = IDS.read_text().splitlines()
-    if len(set(expected)) != 965 or len(expected) != 965:
+def compare(shared, trial, followup=False):
+    expected = (FOLLOWUP if followup else IDS).read_text().splitlines()
+    count = 32 if followup else 965
+    if len(set(expected)) != count or len(expected) != count:
         raise ValueError("bad trial inventory")
     # Validate the original suite, tolerance and exact source ID groups.
     report(shared)
@@ -58,6 +60,11 @@ def main():
     p.add_argument("--compiler", default="uppart")
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--summarize", action="store_true")
+    p.add_argument(
+        "--followup",
+        action="store_true",
+        help="restrict to the 32 historical follow-up cases",
+    )
     args = p.parse_args()
     if args.jobs < 1:
         p.error("jobs must be positive")
@@ -68,7 +75,7 @@ def main():
                 [
                     "target/release/partdown-original",
                     args.compiler,
-                    IDS,
+                    FOLLOWUP if args.followup else IDS,
                     str(args.jobs),
                     args.trial / "extended.json",
                 ],
@@ -76,7 +83,7 @@ def main():
                 stderr=log,
                 env=dict(os.environ, UPPART_POINT_EDGES="1", RUST_MIN_STACK="33554432"),
             )
-    return 0 if compare(args.shared, args.trial) else 1
+    return 0 if compare(args.shared, args.trial, args.followup) else 1
 
 
 if __name__ == "__main__":

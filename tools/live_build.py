@@ -103,16 +103,29 @@ def explicit_model(shape, point_edges):
     """Emit an ordered tree of named solids without swapping Boolean operands."""
     lines = ["partdown 2", 'part "Benchmark" {']
     serial = 0
+    names = {}
 
     def emit(node, current=True):
         nonlocal serial
         serial += 1
         name = f"solid{serial}"
+        names[id(node)] = name
         op = node.get("op")
         if op in ("union", "difference", "intersection"):
-            left = emit(node["a"], False)
+            left = emit(node["a"], current)
             right = emit(node["b"], False)
             call = f"{op}({left},{right})"
+        elif op == "shell" and point_edges and current:
+            # Shell openings refer to surviving cap names on the original sweep.
+            base = node["a"]
+            while base.get("op") in ("chamfer", "fillet"):
+                base = base["a"]
+            if "op" in base:
+                raise Gap("shell requires an identifiable cap")
+            emit(node["a"])
+            call = cap_feature(base, node["feature"]).replace(
+                "body0.", names[id(base)] + "."
+            )
         elif op in ("fillet", "chamfer"):
             if not point_edges or not current:
                 raise Gap("edge selection on a composite")
@@ -141,7 +154,14 @@ def program(shape, point_edges=False):
     except NamedOperandRequired:
         return explicit_model(shape, point_edges)
     except Gap:
-        if point_edges and shape.get("op") in ("fillet", "chamfer"):
+        if point_edges and shape.get("op") in (
+            "fillet",
+            "chamfer",
+            "shell",
+            "difference",
+            "union",
+            "intersection",
+        ):
             return explicit_model(shape, True)
         raise
 

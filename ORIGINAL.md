@@ -27,9 +27,9 @@ The runner can request new builds with operands reversed, moved or repeated. It 
 
 A compound right operand such as `A − (B − C)` is now expressed with named sweep tools and explicit solid operations. The adapter preserves operand order when generating those names. The shared run disables the positional edge extension even if the calling environment enables it. The separate [export comparison](SHARED.md) uses the unchanged static collections.
 
-The [965 trial IDs](original/edge-boolean.ids) were selected from [the previous case index](https://github.com/pzfreo/partdown-conformance/blob/b96dd868dfb5d32550a74d2a454a70334871a300/springcraft.csv) before running the new code. They comprise 809 edge-selection gaps and 156 compound-right-operand gaps. The trial uses the same compiler, STEP reader and upstream checks. When existing selectors cannot express a blend it can also issue `edges(at:[[x,y,z], ...])`. This is an UpPart extension. It selects distinct physical edges of the current body using world-space positions. Selection is checked before applying each operation. A failed compile is never retried with different geometry.
+The [965 trial IDs](original/edge-boolean.ids) were selected from [the previous case index](https://github.com/pzfreo/partdown-conformance/blob/b96dd868dfb5d32550a74d2a454a70334871a300/springcraft.csv) before running the new code. They comprise 809 edge-selection gaps and 156 compound-right-operand gaps. The trial uses the same compiler, STEP reader and upstream checks. When existing selectors cannot express a blend it can also issue `edges(at:[[x,y,z], ...])`. This is an UpPart extension. It selects physical edges of the current body using world-space positions. Multiple points on one edge select it once. Selection is checked before applying each operation. A failed compile is never retried with different geometry.
 
-After the full run below, the following command creates a new trial directory with raw JSON, a log and the paired CSV. The 965 IDs overlap the main run. Never add the two pass counts together.
+After the full run below, the following command creates a new trial directory with raw JSON, a log and the paired CSV. See [trial versions and results](EDGES.md). Add `--followup` with a new output directory to exercise only the 32 follow-up cases. The 965 IDs overlap the main run. Never add the two pass counts together.
 
 ```sh
 python3 tools/edge_trials.py original-results edge-results --jobs 7
@@ -51,7 +51,7 @@ From the repository root on Linux with stable Rust and Python 3.11+, use fresh c
 git clone https://github.com/springcraft-ai/brep-conformance upstream
 git -C upstream checkout --detach a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269
 git clone https://github.com/pzfreo/uppart compiler
-git -C compiler checkout --detach 67b7b374c783b1c1406b3c257112bf198a5f4da4
+git -C compiler checkout --detach ee2141775528b86539a5d4f0cff24435e57bbf7a
 cargo build --locked --release --manifest-path compiler/Cargo.toml --bin uppart
 CARGO_TARGET_DIR="$PWD/target" cargo build --locked --release --manifest-path original/Cargo.toml
 export PATH="$PWD/compiler/target/release:$PATH"

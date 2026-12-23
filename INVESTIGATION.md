@@ -1,6 +1,8 @@
-# What failed in the Partdown run?
+# What failed in the earlier Partdown run?
 
-[Results](RESULTS.md) · [All 5,217 IDs](springcraft.csv) · [Adapter method](ORIGINAL.md)
+This investigation describes the [1,400-pass baseline](https://github.com/pzfreo/partdown-conformance/tree/b96dd868dfb5d32550a74d2a454a70334871a300). The 21 failing IDs are unchanged. See [the new trial](EDGES.md) for the updated unsupported counts.
+
+[Results](RESULTS.md) · [Earlier case index](https://github.com/pzfreo/partdown-conformance/blob/b96dd868dfb5d32550a74d2a454a70334871a300/springcraft.csv) · [Adapter method](ORIGINAL.md)
 
 The scored run uses UpPart and Quiddity throughout. The diagnostic runs below change how the same exported geometry is measured. They do not change the published score. All runs use Springcraft 3.1.1, seed 1. No tolerance was relaxed.
 

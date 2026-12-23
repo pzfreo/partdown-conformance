@@ -10,9 +10,9 @@ A shared set of Partdown 2 files for testing CAD compilers. Run any implementati
 
 [The live adapter](ORIGINAL.md) runs Springcraft’s own judge on 4,848 original IDs. It builds Partdown with UpPart and measures the exported STEP with Quiddity. The judge can request repeat builds, swap the operands and move the parts. Results distinguish correct geometry, expected rejections, failed checks, refusals and unsupported operations.
 
-[UpPart results](RESULTS.md) and [every original ID](springcraft.csv) · 1,400 cases passed the strictest geometry tier, 73 passed by refusal and 21 failed. A further 558 were refused, 2,796 were unsupported and 369 were excluded.
+[UpPart results](RESULTS.md) and [every original ID](springcraft.csv) · 1,524 cases passed the strictest geometry tier, 73 passed by refusal and 21 failed. A further 558 were refused, 2,672 were unsupported and 369 were excluded.
 
-[Investigation of the 21 failures and unsupported cases](INVESTIGATION.md)
+[Investigation of the 21 failures](INVESTIGATION.md) · [Separate edge and Boolean trial](EDGES.md) — 947 strict passes across 965 previously unsupported IDs, including 124 already counted in the shared score.
 
 ## Expanded benchmark
 
