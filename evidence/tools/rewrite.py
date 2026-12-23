@@ -17,6 +17,10 @@ class Gap(Exception):
     pass
 
 
+class RepeatedVertex(Gap):
+    """A touching outline may be expressible as separate sweeps."""
+
+
 class NeedsSeparateFrames(Gap):
     """Retry the original history with individually supported sketches."""
 
@@ -104,7 +108,7 @@ def convex(points, radii=None):
     # Intersect a bounding rectangle with the inward half-disc of each
     # supporting line. Its arc is beyond the whole box, only the chord cuts.
     if len(points) < 3 or len(set(points)) != len(points):
-        raise Gap("Repeated or degenerate polygon vertex")
+        raise RepeatedVertex("Repeated or degenerate polygon vertex")
 
     def sub(a, b):
         return a[0] - b[0], a[1] - b[1]
@@ -151,11 +155,7 @@ def convex(points, radii=None):
     for a, b in edges:
         dx, dy = sub(b, a)
         if any(sign * det((dx, dy), sub(p, a)) < 0 for p in points):
-            if radii and all(
-                not r
-                or sign * orient(points[i - 1], pt, points[(i + 1) % len(points)]) > 0
-                for i, (pt, r) in enumerate(zip(points, radii))
-            ):
+            if radii:
                 region = outline(points)
                 break
             raise Gap("Concave corner radius")
@@ -198,9 +198,12 @@ def convex(points, radii=None):
                 unit((p[0] + a[0] + b[0], p[1] + a[1] + b[1])),
                 r * ((2 / (1 - dot)).sqrt() - 1),
             )
-            region = combine(
-                combine(region, "-", convex([p, j, k])), "+", arc(j, k, mid)
-            )
+            # At a reflex corner fill the wedge and remove its segment.
+            reflex = sign * orient(points[i - 1], p, points[(i + 1) % len(points)]) < 0
+            if reflex and dot != 0:
+                raise Gap("Non-right reflex corner")
+            region = combine(region, "+" if reflex else "-", convex([p, j, k]))
+            region = combine(region, "-" if reflex else "+", arc(j, k, mid))
     return region
 
 
@@ -212,7 +215,7 @@ def outline(points):
     # Ear clipping keeps the residual polygon connected. Add the ears back
     # in reverse order, so each new triangle shares a full boundary edge.
     if len(set(points)) != len(points):
-        raise Gap("Repeated polygon vertex")
+        raise RepeatedVertex("Repeated polygon vertex")
     if sum(orient((0, 0), a, b) for a, b in zip(points, points[1:] + points[:1])) < 0:
         points = points[::-1]
     if all(orient(points[i - 2], points[i - 1], p) >= 0 for i, p in enumerate(points)):
@@ -254,6 +257,10 @@ def curved(expr, point):
             return arc(*arcs[0])
     if len(pts) < 3:
         raise Gap("Insufficient chord vertices")
+    if len(pts) > 60 and arcs:
+        # R048a: retain the ordered absolute stations instead of ear
+        # clipping a large chord polygon. Only through arcs are mapped.
+        return re.sub(V, lambda m: vec(*point(*pair(m[0]))), expr)
     winding = sum(orient((0, 0), a, b) for a, b in zip(pts, pts[1:] + pts[:1]))
     region = outline(pts)
     for a, b, c in arcs:
@@ -458,6 +465,19 @@ def principal_rewrite(text, reject=False):
         inner = convex(pts, [max(D(0), r - wall)] * 4)
         ts.append(Tool("-", "xy", t.low + wall, t.high, inner))
     elif finish:
+        rims = re.fullmatch(
+            r"  finish = fillet\(edges\(body0\.bottom \+ body0\.top,body0\.sides\),(\d+(?:\.\d+)?)\)",
+            finish,
+        )
+        if rims and len(ts) == 1 and isinstance(ts[0].region, tuple):
+            t = ts[0]
+            height = t.high - t.low
+            if t.plane != "xy" or t.axis_at is not None or not 0 < D(rims[1]) * 2 < height:
+                raise Gap("Unresolved rim selection or meeting rounds")
+            lines = text.splitlines()[:2] + sketch(0, "xy", t.low, t.region)
+            lines.append(f"  body0 = extrude(plan0,{num(height)})")
+            lines.append(f"  finish = fillet(edges(body0.start + body0.end,body0.sides),{rims[1]})")
+            return "\n".join(lines + ["}", ""])
         ts = finish_tool(ts, finish)
     if (
         len(ts) > 2
@@ -729,8 +749,54 @@ def placed(text):
     return "\n".join(out + ["}", ""])
 
 
+def split_touching_prism(text):
+    """Emit two extrusions for lobes sharing a sharp vertex."""
+    rows = text.splitlines()
+    if len(rows) != 5:
+        raise Gap("Compound touching profile")
+    m = re.fullmatch(
+        r"  sketch plan0 on (place\(.+\)) \{ section = polygon\(\[(.+?)\](?:,corner:(" + V + r"))?\) \}",
+        rows[2],
+    )
+    h = re.fullmatch(r"  body0 = extrude\(plan0,(\d+(?:\.\d+)?)\)", rows[3])
+    if not m or not h:
+        raise Gap("Unsupported touching profile")
+    frame(m[1])
+    pts = list(map(pair, re.findall(V, m[2])))
+    rs = pair(m[3]) if m[3] else [0] * len(pts)
+    if len(pts) - len(set(pts)) != 1 or len(rs) != len(pts):
+        raise Gap("Need exactly one shared corner")
+    i, j = next(
+        (i, j) for i, j in itertools.combinations(range(len(pts)), 2)
+        if pts[i] == pts[j]
+    )
+    if rs[i] or rs[j]:
+        raise Gap("Rounded shared corner")
+    lobes = range(i, j), [*range(j, len(pts)), *range(i)]
+    # Require opposite quadrants about the contact. A repeated point
+    # alone need not indicate two independent additive regions.
+    for axis_index in (0, 1):
+        intervals = []
+        for indices in lobes:
+            coords = [pts[k][axis_index] for k in indices]
+            intervals.append((min(coords), max(coords)))
+        a, b = sorted(intervals)
+        if a[1] != b[0]:
+            raise Gap("Overlapping lobe bounds")
+    out = rows[:2]
+    for n, indices in enumerate(lobes):
+        region = convex([pts[k] for k in indices], [rs[k] for k in indices])
+        lines = sketch(n, "xy", 0, region)
+        lines[0] = lines[0].replace("xy(0)", m[1])
+        out.extend(lines)
+        out.append(f"  body{n} = extrude(plan{n},{h[1]})")
+    return "\n".join(out + ["}", ""])
+
+
 def rewrite(text, reject=False):
     try:
         return principal_rewrite(text, reject)
     except NeedsSeparateFrames:
         return placed(text)
+    except RepeatedVertex:
+        return split_touching_prism(text)

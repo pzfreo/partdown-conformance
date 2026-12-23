@@ -8,11 +8,21 @@ import re
 from decimal import Decimal as D
 from pathlib import Path
 
-from rewrite import Gap, V, frame, pair, primitives, rewrite
+from rewrite import Gap, V, frame, pair, placed, primitives, rewrite
 
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
+
+
+NUMBER = r"-?\d+(?:\.\d+)?"
+POINT = rf"\[{NUMBER},{NUMBER}\]"
+MIXED_PATH = re.compile(
+    rf"    r\d+_\d+ = path\({POINT}(?:,line\({POINT}\)|,arc\({POINT},through:{POINT}\))+\)"
+)
+PAIRED_RIMS = re.compile(
+    r"  finish = fillet\(edges\(body0\.start \+ body0\.end,body0\.sides\),(\d+(?:\.\d+)?)\)"
+)
 
 
 def dependencies(t, reject, *, frames_checked=False):
@@ -23,13 +33,15 @@ def dependencies(t, reject, *, frames_checked=False):
         rules.add("R039")
     if "corner:" in t:
         rules.add("R041")
-    if "line(" in t:
-        rules.add("R048")
     if " - " in t and any(s.count(" - ") > 1 for s in t.splitlines()):
         rules.add("R054")
     # Preserve the original grouping for the ledger. For translated
     # programs only exact, validated full turns discharge rotary rules.
     for line in t.splitlines():
+        if "line(" in line and not (frames_checked and MIXED_PATH.fullmatch(line)):
+            rules.add("R048")
+        if "edges(" in line and not (frames_checked and PAIRED_RIMS.fullmatch(line)):
+            rules.update(["R108", "R109", "R110"])
         if frames_checked and ROTARY.fullmatch(line):
             continue
         if "outside:true" in line and ("depth:" in line or "axis:" in line):
@@ -40,8 +52,6 @@ def dependencies(t, reject, *, frames_checked=False):
             rules.add("R079")
     if "angle:" in t:
         rules.update(["R008", "R079"])
-    if "edges(" in t:
-        rules.update(["R108", "R109", "R110"])
     if "shell(" in t:
         rules.update(["R029", "R085"])
     if reject:
@@ -112,6 +122,9 @@ def validate(text):
         "circle",
         "path",
         "arc",
+        "line",
+        "edges",
+        "fillet",
         "cut",
         "extrude",
         "revolve",
@@ -122,6 +135,13 @@ def validate(text):
             assert ROTARY.fullmatch(s)
         elif "outside:" in s:
             assert re.fullmatch(r"  body\d+ = cut\(plan\d+,outside:true\)", s)
+        if "edges(" in s or "fillet(" in s:
+            rims = PAIRED_RIMS.fullmatch(s)
+            height = re.search(r"  body0 = extrude\(plan0,(\d+(?:\.\d+)?)\)\n", text)
+            assert rims and height and 0 < 2 * D(rims[1]) < D(height[1])
+            assert text.count("  sketch ") == 1 and " on xy(" in text
+        if "line(" in s:
+            assert "arc(" in s and MIXED_PATH.fullmatch(s)
         if "arc(" in s:
             assert s.count("arc(") == s.count("through:")
     if "place(" in text:
@@ -167,7 +187,12 @@ def build(src, dst):
             try:
                 if rules:
                     candidate = rewrite(original, e.get("reject"))
-                    contact_guard(original)
+                    try:
+                        contact_guard(original)
+                    except Gap:
+                        # Keep the guard on merged sketches. R079a lets us
+                        # sweep the two simple regions independently instead.
+                        candidate = placed(original)
                     content = candidate.encode()
                 else:
                     content = data

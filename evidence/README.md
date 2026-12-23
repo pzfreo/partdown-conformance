@@ -1,6 +1,6 @@
-# Partdown benchmark with rotary evidence
+# Partdown benchmark with profile and finishing evidence
 
-[UpPart’s rotary review](https://github.com/pzfreo/uppart/blob/4d78599369a9d920d296eb394c19e633b30c7724/docs/rotary.md) documents the public design evidence for full turns on explicit frames, ordered addition, subtraction and rotary intersection. See also the [placement review](https://github.com/pzfreo/uppart/blob/4d78599369a9d920d296eb394c19e633b30c7724/docs/place.md) and [rule register](https://github.com/pzfreo/uppart/blob/4d78599369a9d920d296eb394c19e633b30c7724/docs/language-audit.md). The compiler already implemented these operations.
+[UpPart’s rotary review](https://github.com/pzfreo/uppart/blob/10d21c845a86775e3e835f1bd774bd4d63599164/docs/rotary.md) documents the public design evidence for full turns on explicit frames, ordered addition, subtraction and rotary intersection. See also the [placement review](https://github.com/pzfreo/uppart/blob/10d21c845a86775e3e835f1bd774bd4d63599164/docs/place.md) and [rule register](https://github.com/pzfreo/uppart/blob/10d21c845a86775e3e835f1bd774bd4d63599164/docs/language-audit.md). The compiler already implemented these operations.
 
 [Programs and manifests](programs.tar.gz) · [Scores](scores/summary.json) · [Remaining cases](scores/unrewritten.csv) · [Rotary changes](scores/rotary-changes.csv) · [Geometry comparison](scores/rotary-geometry.csv) · [Failure diagnostics](scores/rotary-occt.csv)
 
@@ -8,20 +8,30 @@ The programs are modified translations of the benchmark inputs described in the 
 
 | Corpus | OBSERVED passes | INFERRED passes | Total passes |
 |---|---:|---:|---:|
-| Expanded | 5,275 / 5,286 | 166 / 166 | 5,441 / 5,452 |
+| Expanded | 5,376 / 5,387 | 65 / 65 | 5,441 / 5,452 |
 | Shared comparison | 387 / 387 | No remaining cases | 387 / 387 |
 
-These collections overlap. Count them separately. Expanded includes 5,248 rewritten programs, 38 already observed and 166 unchanged inferred originals. All shared programs are rewritten.
+These collections overlap. Count them separately. Expanded includes 5,349 rewritten programs, 38 already observed and 65 unchanged inferred originals. All shared programs are rewritten.
 
-## What changed since b7cfdfe
+## Finishing and profiles since 1ef1d03
+
+The [finishing review](https://github.com/pzfreo/uppart/blob/10d21c845a86775e3e835f1bd774bd4d63599164/docs/finishing.md) supports the paired outer rims and fillet radius used in 68 translations. R048a lets the sprocket retain absolute lines and through arcs. One right-angle recess uses the tangent triangle minus the circular segment to fill a concave corner.
+
+Eight outlines become two independent extrusions at their shared sharp vertex. For 23 rotary pairs we keep the guard against merging a pinched or disconnected section and sweep each simple meridian separately. These translations compose R066 and R079a. They do not establish a general self-contact or multiple-island rule.
+
+All [101 promotions](scores/finish-changes.csv) were rebuilt and passed the pinned scorer. Unchanged results were reused after checking identical program bytes and reference entries. No statuses changed. Both complete manifests remain identical. In the [Open Cascade comparison](scores/finish-geometry.csv), the maximum relative volume change was below 1.18e−14 and the maximum centroid shift below 4.75e−14 mm.
+
+The 65 inferred originals comprise 59 required rejections, three placed partial revolutions and three shells on perforated stock. The 11 observed failures described below remain outstanding.
+
+## Previous rotary review at 1ef1d03
 
 The translator still prefers principal planes. If that requires a common meridian or loses an oblique placement, it can now use separate full turns about local y. The dish establishes the local axis. The bearing, valve, fan and cover designs independently establish how the swept volume acts on stock. Combining these observations retains the frame, axis offset and operation of each rotary tool. An arc followed by its closing chord needs only the through-point arc under R047. The existing frame and path closure thresholds are unchanged.
 
 The earlier prism construction still removes the footprint complement inside the slab and trims both ends with finite cuts. That construction avoids unestablished finite linear outside combinations. The translator uses source dimensions alone. The original_dependencies column retains the previous grouped rules to allow comparison with the [placement changes](scores/place-changes.csv) and [earlier geometry checks](scores/place-geometry.csv).
 
-Of 1,010 targeted programs, 508 of 511 placed revolutions and all 499 rotary Booleans moved to OBSERVED. Three placed partial turns remain inferred. Two related public designs suggest a sign conflict. Another 122 spherical operations without a common principal axis, 50 rotary operations after prismatic stock and 10 later revolutions use the same rules. The other blockers are 71 finishing cases, 59 rejection policies, 23 contact or disconnected meridian cases and 10 profile cases.
+Of 1,010 targeted programs, 508 of 511 placed revolutions and all 499 rotary Booleans moved to OBSERVED. Three placed partial turns remain inferred. Two related public designs suggest a sign conflict. Another 122 spherical operations without a common principal axis, 50 rotary operations after prismatic stock and 10 later revolutions use the same rules. At that stage the other blockers were 71 finishing cases, 59 rejection policies, 23 contact or disconnected meridian cases and 10 profile cases.
 
-## Verification
+### Rotary verification
 
 We rebuilt and rescored all 1,189 promotions. For the rest we verified identical program bytes and reference entries before reusing prior scores. Both full manifests match the originals byte for byte. One status changed from b7cfdfe. All 11 remaining failures fall in OBSERVED. The evidence split measures rule coverage separately from geometry correctness.
 
@@ -53,7 +63,7 @@ python3 tools/score.py regenerated new-scores --jobs 4
 The scorer calls the bundled upstream check function with a fresh temporary STEP directory for every program. It checks that the two subsets exhaust each original manifest and that each entry equals its original. Use fresh output directories.
 
 
-For the optional Open Cascade comparison, install cadquery-ocp 7.8.1.1.post1 and run the following from this directory after extracting the inputs and programs. The script writes diagnostics to standard output and never reads a reference manifest.
+For the optional Open Cascade comparison, install cadquery-ocp 7.8.1.1.post1 and run the following from this directory after extracting the inputs and programs. For this finishing review add `--changes scores/finish-changes.csv`. The script writes diagnostics to standard output and never reads a reference manifest.
 
 ```sh
 python3 tools/compare_rotary.py inputs/expanded programs/expanded/observed > comparison.csv

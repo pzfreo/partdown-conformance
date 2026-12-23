@@ -42,8 +42,9 @@ if __name__ == "__main__":
     parser.add_argument("original", type=Path)
     parser.add_argument("translated", type=Path)
     parser.add_argument("--jobs", type=int, default=3)
+    parser.add_argument("--changes", type=Path, default=Path("scores/rotary-changes.csv"))
     args = parser.parse_args()
-    with Path("scores/rotary-changes.csv").open() as f:
+    with args.changes.open() as f:
         names = [r["program"] for r in csv.DictReader(f)]
     run = partial(compare, original=args.original, translated=args.translated)
     writer = csv.writer(sys.stdout, lineterminator="\n")

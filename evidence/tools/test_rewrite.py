@@ -114,6 +114,36 @@ part "Touch" {
 }
 """)
 
+    def test_two_rims_only(self):
+        source = BOX.split("  sketch plan1")[0].replace(
+            "rect(6,4,center:[3,2])",
+            "polygon([[0,0],[6,0],[6,4],[0,4]],corner:[1,1,1,1])",
+        ) + "  finish = fillet(edges(body0.bottom + body0.top,body0.sides),1)\n}\n"
+        t = rewrite(source)
+        validate(t)
+        self.assertIn("edges(body0.start + body0.end,body0.sides)", t)
+        with self.assertRaises(AssertionError):
+            validate(t.replace("start + body0.end", "start"))
+        with self.assertRaises(Gap):
+            rewrite(source.replace("sides),1", "sides),2.5"))
+
+    def test_two_lobes(self):
+        source = BOX.split("  sketch plan1")[0].replace(
+            "rect(6,4,center:[3,2])",
+            "polygon([[0,0],[2,0],[2,2],[4,2],[4,5],[2,5],[2,2],[0,2]])",
+        ) + "}\n"
+        t = rewrite(source)
+        validate(t)
+        self.assertEqual(t.count(" = extrude("), 2)
+        with self.assertRaises(Gap):
+            rewrite(source.replace("[4,5]", "[1,5]"))
+
+    def test_absolute_path(self):
+        path = "    r0_0 = path([0,1],line([2,1]),arc([0,1],through:[1,2]))"
+        validate(path)
+        with self.assertRaises(AssertionError):
+            validate(path.replace("through:", "center:"))
+
     def test_distribution(self):
         base = ROOT / "programs"
         with (base / "ledger.csv").open() as f:
