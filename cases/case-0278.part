@@ -1,0 +1,7 @@
+partdown 2
+part "Intersection" {
+  sketch first on place(origin:[0,0,0],z:[0,0,1],x:[1,0,0]) { profile = rect(12,9.5,center:[6,4.75]) }
+  stock = extrude(first,10.5)
+  sketch second on place(origin:[8,0.5,0],z:[0,0,1],x:[1,0,0]) { profile = rect(4,3,center:[2,1.5]) }
+  common = cut(second,from:0,depth:4.5,outside:true)
+}

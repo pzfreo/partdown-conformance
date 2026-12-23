@@ -1,0 +1,51 @@
+# Partdown Conformance
+
+A shared set of Partdown 2 files for testing CAD compilers. Run any implementation against the same designs and check its STEP exports against independently calculated answers. No reference compiler is required.
+
+The first collection contains **387 intersections across 23 families**. Try [two overlapping boxes](cases/case-0000.part). Their common solid should measure 1 × 2 × 1 mm, with volume 2 mm³ and surface area 10 mm². Harder cases include almost tangent cylinders, very thin solids and large coordinate offsets.
+
+## Check an implementation
+
+Use Python 3.10+ and stable Rust with edition 2024 support. Build the independent Quiddity STEP reader once.
+
+```sh
+cargo build --release --locked
+python3 tools/test_cases.py
+```
+
+Compile each file in [cases](cases) using your own tool. Keep the filename stem, for example `steps/case-0000.step`. Use a fresh directory for each producer. Grade the exports from the project root.
+
+```sh
+python3 tools/check_partdown_cases.py cases steps --report results.json
+```
+
+For UpPart, the runner can also create a new output directory and invoke the CLI for each input.
+
+```sh
+python3 tools/check_partdown_cases.py cases steps --build --compiler uppart --report results-uppart.json
+```
+
+The command exits nonzero on any failure. Missing files count against the total. The report records source IDs, expected and actual values, limits and diagnostic information. Keep compiler versions, corpus revision and command lines with any published results. An unsupported Partdown construct is useful evidence in its own right. Record it separately from geometry errors.
+
+## What a pass means
+
+Each export must contain at least one solid, with resolved faces, valid geometry and positive finite mass properties. The reader totals volume and surface area across solids. The [manifest](cases/manifest.json) specifies absolute limits in mm³ and mm². All 387 cases check volume and 301 also check area. These checks cannot prove identical placement or boundaries.
+
+The cases translate the positive-volume box and cylinder intersections with known volumes in seed 1 of [Springcraft brep-conformance 3.1.1](https://github.com/springcraft-ai/brep-conformance/tree/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269). The translator preserves local axes and origins, offsets rectangle centres from box corners, and expresses intersection as an extrusion followed by a finite outside cut. The limits follow the B2 formulas at 10⁻⁷ mm using analytic operand properties. This is an independent Partdown benchmark. It covers one operation per selected case and cannot establish a full upstream kernel score.
+
+One particularly small overlap, `rod-nodes-f2fd66a2d6a392cb`, lies within the upstream contact tolerance where an empty intersection is acceptable. Here an empty result cannot supply a solid STEP file, so it remains visible as a failed export.
+
+## Reproduce the inputs
+
+The checked-in files are ready to use. To regenerate them in a disposable checkout, run the following from this repository.
+
+```sh
+git clone https://github.com/springcraft-ai/brep-conformance upstream
+git -C upstream checkout --detach a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269
+mkdir -p upstream/suite/examples
+cp tools/partdown_cases.rs upstream/suite/examples/
+cargo run --release --locked --manifest-path upstream/Cargo.toml -p brep-conformance --example partdown_cases -- regenerated
+diff -ru cases regenerated
+```
+
+Original project code uses the [MIT licence](LICENSE). See [NOTICE](NOTICE) for the provenance of the translated cases and adapted STEP checks and [LICENSE-APACHE](LICENSE-APACHE) for their Apache 2.0 terms.

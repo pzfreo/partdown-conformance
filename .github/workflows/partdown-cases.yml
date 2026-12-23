@@ -1,0 +1,26 @@
+name: Partdown intersection benchmark
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  intersections:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: cargo build --release --locked
+      - run: python3 tools/test_cases.py
+      - uses: actions/checkout@v4
+        with:
+          repository: springcraft-ai/brep-conformance
+          ref: a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269
+          path: upstream
+          persist-credentials: false
+      - name: Reproduce translated cases
+        run: |
+          mkdir -p upstream/suite/examples
+          cp tools/partdown_cases.rs upstream/suite/examples/
+          cargo run --locked --release --manifest-path upstream/Cargo.toml -p brep-conformance --example partdown_cases -- regenerated
+          diff -ru cases regenerated
