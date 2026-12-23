@@ -21,6 +21,7 @@ jobs:
       - run: cargo build --release --locked
       - run: python3 tools/test_cases.py
       - run: python3 tools/test_expanded.py
+      - run: python3 tools/test_track_results.py
       - uses: actions/checkout@v4
         with:
           repository: springcraft-ai/brep-conformance

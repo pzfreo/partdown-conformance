@@ -6,11 +6,11 @@ A shared set of Partdown 2 files for testing CAD compilers. Run any implementati
 
 [Compare another producer’s STEP exports](SHARED.md) against the same 387 inputs and an UpPart baseline. The shared input files do not use UpPart’s point selector.
 
-## Frozen comparison for ShapeKit
+## Current UpPart results
 
-[Download the v1 kit](benchmark/v1/partdown-benchmark-v1.zip) · [Results, failures and checksums](benchmark/v1/README.md)
+[UpPart 798bbee](https://github.com/pzfreo/uppart/tree/798bbeef5cd384e81a19dcfa2c3d38d961540f5e) passed **5,408 of 5,452 programs**, up 25 on the same inputs and checks. This includes 5,349 successful STEP checks and 59 expected rejections. [See the changes, remaining failures and reproduction instructions](results/README.md).
 
-UpPart ee21417 passed **5,324 of 5,393 positive programs** and rejected all 59 invalid inputs. A second evaluation using exported files alone reproduced the same 5,324 passes. The 59 invalid inputs require compiler diagnostics. No ShapeKit run has been recorded. Use the frozen kit for comparisons, as the development generator can change.
+The benchmark is evolving. [The v1 kit](benchmark/v1/README.md) preserves the earlier 5,383-pass run for comparison. Use the same inputs and reader for both producers. No ShapeKit result has been recorded.
 
 ## Who scores UpPart?
 
