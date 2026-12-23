@@ -1,0 +1,139 @@
+"""Synthetic geometry tests and independent checks of the distributed split."""
+
+import csv
+import gzip
+import json
+import unittest
+from pathlib import Path
+
+from rewrite import Gap, cross, frame, rewrite
+from split import contact_guard, dependencies, digest, validate
+
+ROOT = Path(__file__).resolve().parents[1]
+BOX = """partdown 2
+part "Test" {
+  sketch plan0 on place(origin:[1,2,3],z:[0,0,1],x:[1,0,0]) { section = rect(6,4,center:[3,2]) }
+  body0 = extrude(plan0,5)
+  sketch plan1 on place(origin:[2,3,7],z:[0,0,1],x:[1,0,0]) { section = circle(r:1) }
+  body1 = cut(plan1,from:0,depth:3,outside:true)
+}
+"""
+
+
+class Translation(unittest.TestCase):
+    def test_axial_overlap(self):
+        t = rewrite(BOX)
+        validate(t)
+        self.assertIn("xy(7)", t)
+        self.assertIn("center:[4,4]", t)
+        self.assertIn("extrude(plan0,1)", t)
+        self.assertIn("cut(plan1,outside:true)", t)
+        self.assertNotIn("depth:", t)
+
+    def test_perpendicular_intersection(self):
+        t = rewrite(
+            BOX.replace(
+                "z:[0,0,1],x:[1,0,0]) { section = circle",
+                "z:[0,1,0],x:[1,0,0]) { section = circle",
+            )
+        )
+        validate(t)
+        self.assertIn("cut(below:xz(-6))", t)
+        self.assertIn("cut(above:xz(-3))", t)
+
+    def test_no_pose_loss(self):
+        t = rewrite(BOX.replace("z:[0,0,1]", "z:[0,0.6,0.8]"))
+        validate(t)
+        self.assertIn("origin:[1,2,3],z:[0,0.6,0.8],x:[1,0,0]", t)
+        self.assertNotIn("outside:", t)
+        self.assertEqual(t.count(" = cut("), 3)
+        self.assertIn("from:-3,depth:3", t)
+        _, z, x = frame("place(origin:[1,2,3],z:[0,0.6,0.8],x:[1,0,0])")
+        self.assertEqual(tuple(map(float, cross(z, x))), (0, 0.8, -0.6))
+
+    def test_unsettled_frames(self):
+        for t in (
+            "origin:[1,2,3],z:[0,0,1]",
+            "origin:[1,2,3],z:[0,0,2],x:[1,0,0]",
+            "origin:[1,2,3],z:[0,0,1],x:[0,0,1]",
+            "origin:[1,2,3],z:[0,0,1],x:[0.8,0,0.6]",
+        ):
+            with self.assertRaises(Gap):
+                frame("place(" + t + ")")
+
+    def test_unsettled_placed_revolution(self):
+        with self.assertRaises(Gap):
+            rewrite(
+                BOX.replace("z:[0,0,1]", "z:[0,0.6,0.8]").replace(
+                    "extrude(plan0,5)", "revolve(plan0,axis:y,at:0)"
+                )
+            )
+
+    def test_skew(self):
+        with self.assertRaises(Gap):
+            rewrite(BOX.replace("z:[0,0,1]", "z:[0.6,0,0.8]"))
+
+    def test_rejection_is_retained(self):
+        with self.assertRaises(Gap):
+            rewrite(BOX, True)
+
+    def test_no_unsupported_flags(self):
+        with self.assertRaises(AssertionError):
+            validate("  body1 = cut(plan1,from:0,depth:3,outside:true)")
+
+    def test_tangent_meridian(self):
+        with self.assertRaises(Gap):
+            contact_guard("""partdown 2
+part "Touch" {
+  sketch plan0 on xz(0) { section = path([0,-1],arc([0,1],through:[1,0])) }
+  body0 = revolve(plan0,axis:y,at:0)
+  sketch plan1 on xz(0) { section = path([2,-1],arc([2,1],through:[3,0])) }
+  body1 = revolve(plan1,axis:y,at:2)
+}
+""")
+
+    def test_distribution(self):
+        base = ROOT / "programs"
+        with (base / "ledger.csv").open() as f:
+            ledger = {(r["collection"], r["program"]): r for r in csv.DictReader(f)}
+        self.assertEqual(len(ledger), 5452 + 387)
+        for name, total in [("shared", 387), ("expanded", 5452)]:
+            m = json.loads((base / name / "manifest.json").read_text())
+            refs = {e["stem"]: e for e in m["entries"]}
+            self.assertEqual(len(refs), total)
+            seen = set()
+            for track in ["inferred", "observed"]:
+                folder = base / name / track
+                inputs = json.loads((folder / "manifest.json").read_text())["entries"]
+                self.assertEqual(
+                    {p.stem for p in folder.glob("*.part")}, {e["stem"] for e in inputs}
+                )
+                with gzip.open(ROOT / "scores" / f"{name}-{track}.json.gz", "rt") as f:
+                    report = json.load(f)
+                for e, r in zip(inputs, report["entries"], strict=True):
+                    k = e["stem"]
+                    self.assertNotIn(k, seen)
+                    seen.add(k)
+                    self.assertEqual(e, refs[k])
+                    self.assertEqual(e, {key: r[key] for key in e})
+                    info = ledger[name, k]
+                    self.assertEqual(info["track"], track)
+                    data = (folder / (k + ".part")).read_bytes()
+                    self.assertEqual(digest(data), info["output_sha256"])
+                    if track == "observed":
+                        validate(data.decode())
+                        self.assertFalse(
+                            dependencies(
+                                data.decode(),
+                                e.get("reject"),
+                                frames_checked=True,
+                            )
+                        )
+                    else:
+                        self.assertTrue(info["reason"])
+                        self.assertEqual(digest(data), info["original_sha256"])
+            self.assertEqual(seen, set(refs))
+
+
+if __name__ == "__main__":
+    unittest.main()
