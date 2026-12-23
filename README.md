@@ -2,6 +2,10 @@
 
 A shared set of Partdown 2 files for testing CAD compilers. Run any implementation against the same designs and check its STEP exports against independently calculated answers. No reference compiler is required.
 
+## Run Springcraft’s original tests
+
+[The live adapter](ORIGINAL.md) runs Springcraft’s own judge on 4,848 original IDs. It builds Partdown with UpPart and measures the exported STEP with Quiddity. The judge can request repeat builds, swap the operands and move the parts. Results distinguish correct geometry, expected rejections, failed checks, refusals and unsupported operations.
+
 ## Expanded benchmark
 
 [Coverage by original ID](coverage.tsv) accounts for **all 5,217 cases** in Springcraft brep-conformance 3.1.1, seed 1. We currently translate at least one operation for **2,067 cases** into **5,452 Partdown programs**. The remaining 3,150 have an explicit gap. One translated operation only covers a portion of the original case.

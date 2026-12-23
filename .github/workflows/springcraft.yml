@@ -1,0 +1,58 @@
+name: Springcraft via Partdown
+on:
+  push:
+    paths:
+      - 'original/**'
+      - 'tools/*original.py'
+      - 'tools/live_build.py'
+      - 'tools/translate.py'
+      - 'coverage.tsv'
+      - '.github/workflows/springcraft.yml'
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Run every selected case and fail on any non-pass
+        type: boolean
+        default: true
+permissions:
+  contents: read
+jobs:
+  judge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: springcraft-ai/brep-conformance
+          ref: a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269
+          path: upstream
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: pzfreo/uppart
+          ref: a9b655ac60c881618e289a1b4114a1035a7e7deb
+          path: compiler
+          persist-credentials: false
+      - name: Build UpPart and the Springcraft adapter
+        run: |
+          cargo build --locked --release --manifest-path compiler/Cargo.toml --bin uppart
+          CARGO_TARGET_DIR="$PWD/target" cargo build --locked --release --manifest-path original/Cargo.toml
+          echo "$PWD/compiler/target/release" >> "$GITHUB_PATH"
+      - name: Detect a deliberately wrong intersection
+        run: python3 tools/test_original.py uppart
+      - name: Check a box and an invalid design
+        if: ${{ !inputs.full }}
+        run: python3 tools/original.py original-results --smoke
+      - name: Run all selected IDs
+        if: ${{ inputs.full }}
+        run: python3 tools/original.py original-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: springcraft-results
+          path: original-results/
+          if-no-files-found: error
