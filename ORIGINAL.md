@@ -48,6 +48,8 @@ python3 tools/original.py smoke-results --smoke
 python3 tools/original.py original-results --jobs 7
 ```
 
+The regression test requires all [54 edge cases](original/edge-regression.ids) to pass the strictest tier with both B45 checks present. B45 compares reversed selections and one edge at a time with the original blend. The adapter retains the edge history for equal-size edits of distinct vertical corners or opposite circular rims. Every intermediate request compiles a fresh file. The final Partdown design uses the accumulated corners or rims in one sketch or selector. This exercises the adapter’s translation of the sequence. It cannot establish that SpringRep’s native in-memory editing behaves the same way.
+
 The control first runs `box-box-02fad487a9843fd9` normally. A temporary wrapper then removes the outside-cut option, changing intersection into subtraction while still exporting a readable solid. The test requires the original runner to fail the altered geometry.
 
 The full command requires a new output directory. It exits 1 after writing reports if any selected case did not pass. Raw JSON retains Springcraft’s checks, limits, outcomes and reasons. The CSV indexes every ID, including exclusions. To rebuild the tables from existing JSON, use `python3 tools/original.py original-results --summarize`. The command checks the suite version, tolerance and exact membership of each group.

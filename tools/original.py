@@ -115,7 +115,7 @@ def report(out, smoke=False):
                                 "",
                             )
                             or (
-                                "unavailable operation"
+                                f"unavailable operation for {c['test']}"
                                 if outcome == "unsupported"
                                 else ""
                             )

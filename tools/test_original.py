@@ -12,7 +12,9 @@ def control(compiler, adapter):
     with tempfile.TemporaryDirectory() as d:
         root = Path(d)
         ids = root / "control.ids"
-        ids.write_text("box-box-02fad487a9843fd9\n")
+        box = "box-box-02fad487a9843fd9"
+        regressions = Path("original/edge-regression.ids").read_text().splitlines()
+        assert len(set(regressions)) == len(regressions) == 54
         wrapper = root / "mutate"
         wrapper.write_text("""#!/usr/bin/env python3
 import os, sys
@@ -23,13 +25,26 @@ os.execvp(os.environ['REAL_CLI'], [os.environ['REAL_CLI'], *sys.argv[1:]])
 """)
         wrapper.chmod(0o700)
         for name, cli in [("correct", compiler), ("wrong", wrapper)]:
+            selected = [box, *regressions] if name == "correct" else [box]
+            ids.write_text("\n".join(selected) + "\n")
             output = root / name
             subprocess.run(
                 [adapter, cli, ids, "1", output],
                 check=True,
                 env=dict(os.environ, REAL_CLI=compiler),
             )
-            case = json.loads(output.read_text())["cases"][0]
+            cases = json.loads(output.read_text())["cases"]
+            assert sorted(c["id"] for c in cases) == sorted(selected)
+            for c in cases:
+                if c["id"] == box:
+                    continue
+                checks = [ch for ch in c["checks"] if ch["clause"] == "B45"]
+                assert (
+                    c["result"] == "1e-7"
+                    and len(checks) == 2
+                    and all(ch["ok"] for ch in checks)
+                ), (c["id"], c.get("why"))
+            case = next(c for c in cases if c["id"] == box)
             failed = sorted(
                 {
                     c["clause"]
@@ -40,6 +55,7 @@ os.execvp(os.environ['REAL_CLI'], [os.environ['REAL_CLI'], *sys.argv[1:]])
             print(name, case["outcome"], case["result"], failed)
             if name == "correct":
                 assert case["result"] == "1e-7"
+                print("54 edge regressions passed all 108 B45 checks")
             else:
                 assert case["outcome"] == "fail" and failed
                 assert all(op["outcome"] == "done" for op in case["ops"]), case["ops"]

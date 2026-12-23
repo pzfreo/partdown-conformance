@@ -9,6 +9,46 @@ from pathlib import Path
 from translate import Gap, cap_feature, model, profile_blend, similarity, tools_for
 
 
+def edge_history(shape):
+    """Retain independent equal-size vertical corners or opposite circular rims.
+
+    Each intermediate request is compiled. Rebuild its sketch or rim selector
+    from the accumulated edge set, never from an expected shape or measurement.
+    """
+    f = shape["feature"]
+    base = shape["a"]
+    if f["act"] not in ("fillet", "chamfer") or base.get("op") != f["act"]:
+        return base, f
+    points = list(f["points"])
+    while base.get("op") == f["act"]:
+        previous = base["feature"]
+        if previous["size"] != f["size"]:
+            raise Gap("mixed blend sizes")
+        points = previous["points"] + points
+        base = base["a"]
+    kind = base.get("kind")
+    if kind not in ("box", "extrude", "cylinder"):
+        raise Gap("edge selection on a composite")
+    frame = base["frame"]
+    h = base["size"][2] if kind == "box" else base["height"]
+    identities = set()
+    for point in points:
+        delta = [a - b for a, b in zip(point, frame["origin"])]
+        x, y, z = [sum(a * b for a, b in zip(delta, frame[k])) for k in "xyz"]
+        if kind == "cylinder":
+            if min(abs(z), abs(z - h)) >= 1e-8:
+                raise Gap("non-cap selector")
+            key = z > h / 2
+        else:
+            if not 1e-8 < z < h - 1e-8:
+                raise Gap("mixed or adjacent edge edits")
+            key = (round(x, 8), round(y, 8))
+        if key in identities:
+            raise Gap("edge already edited")
+        identities.add(key)
+    return base, dict(f, points=points)
+
+
 def steps(shape):
     op = shape.get("op")
     if op is None:
@@ -19,9 +59,9 @@ def steps(shape):
             raise Gap("transformation of a composite")
         return [("join", similarity(a, shape["matrix"])[0])]
     if op in ("fillet", "chamfer", "shell"):
+        a, f = edge_history(shape)
         if "op" in a:
             raise Gap("edge selection on a composite")
-        f = shape["feature"]
         try:
             return [("join", a), ("finish", cap_feature(a, f))]
         except Gap:

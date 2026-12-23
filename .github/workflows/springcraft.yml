@@ -42,7 +42,7 @@ jobs:
           cargo build --locked --release --manifest-path compiler/Cargo.toml --bin uppart
           CARGO_TARGET_DIR="$PWD/target" cargo build --locked --release --manifest-path original/Cargo.toml
           echo "$PWD/compiler/target/release" >> "$GITHUB_PATH"
-      - name: Detect a deliberately wrong intersection
+      - name: Check 54 edge histories and detect a wrong intersection
         run: python3 tools/test_original.py uppart
       - name: Check a box and an invalid design
         if: ${{ !inputs.full }}
