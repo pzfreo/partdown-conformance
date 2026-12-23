@@ -27,18 +27,19 @@ def dependencies(t, reject, *, frames_checked=False):
         rules.add("R048")
     if " - " in t and any(s.count(" - ") > 1 for s in t.splitlines()):
         rules.add("R054")
-    if any(
-        "outside:true" in s and ("depth:" in s or "axis:" in s) for s in t.splitlines()
-    ):
-        rules.add("R074")
-        if "depth:" in t and any(
-            "depth:" in s and "outside:true" in s for s in t.splitlines()
-        ):
-            rules.add("R071")
+    # Preserve the original grouping for the ledger. For translated
+    # programs only exact, validated full turns discharge rotary rules.
+    for line in t.splitlines():
+        if frames_checked and ROTARY.fullmatch(line):
+            continue
+        if "outside:true" in line and ("depth:" in line or "axis:" in line):
+            rules.add("R074")
+            if "depth:" in line:
+                rules.add("R071")
+        if "axis:" in line and "body0 = revolve(" not in line:
+            rules.add("R079")
     if "angle:" in t:
         rules.update(["R008", "R079"])
-    if any("axis:" in s and "body0 = revolve(" not in s for s in t.splitlines()):
-        rules.add("R079")
     if "edges(" in t:
         rules.update(["R108", "R109", "R110"])
     if "shell(" in t:
@@ -95,6 +96,12 @@ def contact_guard(text):
                 raise Gap("Tangent ball and cone leave a pinched meridian (R035)")
 
 
+ROTARY = re.compile(
+    r"  body(\d+) = (?:revolve\(plan\1,axis:[xy],at:-?\d+(?:\.\d+)?"
+    r"|cut\(plan\1,axis:y,at:-?\d+(?:\.\d+)?(?:,outside:true)?)\)"
+)
+
+
 def validate(text):
     allowed = {
         "place",
@@ -111,10 +118,10 @@ def validate(text):
     }
     assert set(re.findall(r"\b(\w+)\(", text)) <= allowed
     for s in text.splitlines():
-        if "outside:" in s:
+        if "axis:" in s or "revolve(" in s:
+            assert ROTARY.fullmatch(s)
+        elif "outside:" in s:
             assert re.fullmatch(r"  body\d+ = cut\(plan\d+,outside:true\)", s)
-        if "revolve(" in s:
-            assert re.fullmatch(r"  body0 = revolve\(plan0,axis:[xy],at:[-0-9.]+\)", s)
         if "arc(" in s:
             assert s.count("arc(") == s.count("through:")
     if "place(" in text:
@@ -129,9 +136,13 @@ def validate(text):
         for block in text.split("  sketch ")[1:]:
             if "place(" in block:
                 frame(block.split(" on ")[1].split(" {")[0])
+                action = block.split("  }\n")[1].splitlines()[0]
+                if ROTARY.fullmatch(action):
+                    assert "axis:y," in action
+                    continue
                 assert re.fullmatch(
                     r"  body[0-9]+ = (extrude\(plan[0-9]+,[0-9.]+\)|cut\(plan[0-9]+,(from:-[0-9.]+,)?depth:[0-9.]+\))",
-                    block.split("  }\n")[1].splitlines()[0],
+                    action,
                 )
     assert not dependencies(text, False, frames_checked=True)
 

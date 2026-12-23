@@ -1,34 +1,42 @@
-# Partdown benchmark with explicit placement evidence
+# Partdown benchmark with rotary evidence
 
-[UpPart’s placement audit](https://github.com/pzfreo/uppart/blob/22bf393160ea47b9008a3b346d9239d9102eb5e6/docs/place.md) documents the public designs and dimensions that establish explicit orthonormal frames and finite linear operations. [The full rule register](https://github.com/pzfreo/uppart/blob/22bf393160ea47b9008a3b346d9239d9102eb5e6/docs/language-audit.md) records the remaining uncertainties. The compiler already agrees with these observations.
+[UpPart’s rotary review](https://github.com/pzfreo/uppart/blob/4d78599369a9d920d296eb394c19e633b30c7724/docs/rotary.md) documents the public design evidence for full turns on explicit frames, ordered addition, subtraction and rotary intersection. See also the [placement review](https://github.com/pzfreo/uppart/blob/4d78599369a9d920d296eb394c19e633b30c7724/docs/place.md) and [rule register](https://github.com/pzfreo/uppart/blob/4d78599369a9d920d296eb394c19e633b30c7724/docs/language-audit.md). The compiler already implemented these operations.
 
-[Download all programs and manifests](programs.tar.gz) · [Scores](scores/summary.json) · [Remaining cases](scores/unrewritten.csv) · [Placement changes](scores/place-changes.csv) · [Geometry checks](scores/place-geometry.csv)
+[Programs and manifests](programs.tar.gz) · [Scores](scores/summary.json) · [Remaining cases](scores/unrewritten.csv) · [Rotary changes](scores/rotary-changes.csv) · [Geometry comparison](scores/rotary-geometry.csv) · [Failure diagnostics](scores/rotary-occt.csv)
 
 The programs are modified translations of the benchmark inputs described in the repository [NOTICE](../NOTICE). The original suites remain available.
 
 | Corpus | OBSERVED passes | INFERRED passes | Total passes |
 |---|---:|---:|---:|
-| Expanded | 4,096 / 4,097 | 1,344 / 1,355 | 5,440 / 5,452 |
+| Expanded | 5,275 / 5,286 | 166 / 166 | 5,441 / 5,452 |
 | Shared comparison | 387 / 387 | No remaining cases | 387 / 387 |
 
-These sets overlap. Count the two collections separately. There are 4,059 rewritten expanded programs, 38 already observed and 1,355 unchanged originals in the inferred group. All 387 shared programs are rewritten.
+These collections overlap. Count them separately. Expanded includes 5,248 rewritten programs, 38 already observed and 166 unchanged inferred originals. All shared programs are rewritten.
 
-## Changes
+## What changed since b7cfdfe
 
-The translator still prefers principal-plane constructions. The new fallback handles explicit orthonormal placement for finite extrusions and ordinary finite cuts. For an intersection with a prism from 0 to h, it removes everything outside the footprint within that slab, everything below zero and everything above h. Oversized rectangles bound those cuts using the source lengths. On previously pocketed stock it trims the ends first to preserve thin webs. This uses neither finite outside semantics nor placed through cuts. No expected geometry enters the construction. The observations apply to the individual rules being composed. Different operations can produce the same tested shape, so retain the originals for testing syntax.
+The translator still prefers principal planes. If that requires a common meridian or loses an oblique placement, it can now use separate full turns about local y. The dish establishes the local axis. The bearing, valve, fan and cover designs independently establish how the swept volume acts on stock. Combining these observations retains the frame, axis offset and operation of each rotary tool. An arc followed by its closing chord needs only the through-point arc under R047. The existing frame and path closure thresholds are unchanged.
 
-876 expanded and 67 shared programs moved into OBSERVED. All 943 were rebuilt and scored with the pinned reader. The remaining results were reused only after checking identical program bytes and reference entries. Every status agrees with the prior run. Both complete manifests are unchanged byte for byte.
+The earlier prism construction still removes the footprint complement inside the slab and trims both ends with finite cuts. That construction avoids unestablished finite linear outside combinations. The translator uses source dimensions alone. The original_dependencies column retains the previous grouped rules to allow comparison with the [placement changes](scores/place-changes.csv) and [earlier geometry checks](scores/place-geometry.csv).
 
-The single observed failure is void-touching-skin-71580825a19fb56d--a-b. The reader reports solid 0 mass unavailable. Open Cascade reported identical volume and centroid for its original and rewritten STEP files. This diagnostic does not overrule the pinned score or establish the cause. Across all 876 expanded rewrites the largest relative volume change was 1.64e-7 or less and the largest centroid shift was below 1.87e-8 mm. These checks do not prove geometric identity.
+Of 1,010 targeted programs, 508 of 511 placed revolutions and all 499 rotary Booleans moved to OBSERVED. Three placed partial turns remain inferred. Two related public designs suggest a sign conflict. Another 122 spherical operations without a common principal axis, 50 rotary operations after prismatic stock and 10 later revolutions use the same rules. The other blockers are 71 finishing cases, 59 rejection policies, 23 contact or disconnected meridian cases and 10 profile cases.
 
-The remaining 1,355 cases include 511 blocked first by placed revolutions and 499 by rotary cuts or intersections. Seven fail point checks and four fail STEP reading. scores/unrewritten.csv lists every original with its first blocker. scores/place-changes.csv lists the promotions. The original_dependencies column refers to the earlier grouped audit. See scores/all-programs.csv for statuses, hashes and source IDs. The compressed JSON files include measurements. Outputs in programs/ contain disjoint subset manifests and all source programs for each track.
+## Verification
+
+We rebuilt and rescored all 1,189 promotions. For the rest we verified identical program bytes and reference entries before reusing prior scores. Both full manifests match the originals byte for byte. One status changed from b7cfdfe. All 11 remaining failures fall in OBSERVED. The evidence split measures rule coverage separately from geometry correctness.
+
+For random-chains-0e59080274b93a96--intersection the original missed eight of 192 probes and the rewrite passed all 192. Three fresh runs of each reproduced these counts. The translation uses the observed profile construction and replaces the final finite outside intersection with ordinary cuts. Open Cascade volumes differ by less than 4e−14 mm³. This result does not isolate which change affected point classification.
+
+Open Cascade (OCP 7.8.1.1) compared original and translated STEP files for all promotions. The largest absolute volume change was below 2.01e−8 mm³ and the largest centroid shift below 1.28e−9 mm. These diagnostics do not prove geometric identity. For lemons-and-apples-14d3f9eb32553577--intersection the relative volume change is 36% because Open Cascade reports both volumes near 1e−23 mm³. The cap is 0.0001 mm high. At height h from the tip the circular arc gives radius √(9 + 8h − h²) − 3. Integrating π times its square gives about 1.862e−12 mm³. The pinned reader reports approximately that volume for both files. The next largest relative change in the Open Cascade comparison is below 7.11e−10.
+
+The pinned reader reports point failures on six random-chain programs and reports unavailable mass for four lemons-and-apples solids and one void-touching-skin solid. In a separate run of [the existing diagnostic](../diagnostics/expanded.py) on translated STEP for all 12 baseline failures, Open Cascade validated the seven chains and matched all 1,344 probes. It validated the four rotary solids and matched their volumes. It reported the touching cavity invalid despite a matching volume. None of these diagnostics changes a score.
 
 ## Inspect and reproduce
 
 The inputs come from [partdown-conformance at daeb8ed](https://github.com/pzfreo/partdown-conformance/tree/daeb8edb1bc4e62251fef3cb6dd23bd75feb82c0). This covers cases/ and results/expanded.tar.gz, excluding archived releases and live generators. The archive SHA-256 is bef9f13357564fb6915d39613ed2d223d6385932101b739d4825e07016fe83a1.
 
 
-Use Python 3.11+, the [UpPart binary built from 85ce4ef](https://github.com/pzfreo/uppart/tree/85ce4ef50994bc92f1e9a5620a1ab2d2f37db845) and partdown-measure built from the benchmark revision with its locked dependencies (Quiddity 0.7.3). Put the binaries on PATH. From this directory, with BENCH pointing to the pinned benchmark checkout, run
+Use Python 3.11+, the [UpPart binary built from 22bf393](https://github.com/pzfreo/uppart/tree/22bf393160ea47b9008a3b346d9239d9102eb5e6) and partdown-measure built from the benchmark revision with its locked dependencies (Quiddity 0.7.3). Put the binaries on PATH. From this directory, with BENCH pointing to the pinned benchmark checkout, run
 
 ```sh
 sha256sum -c SHA256SUMS
@@ -43,3 +51,10 @@ python3 tools/score.py regenerated new-scores --jobs 4
 ```
 
 The scorer calls the bundled upstream check function with a fresh temporary STEP directory for every program. It checks that the two subsets exhaust each original manifest and that each entry equals its original. Use fresh output directories.
+
+
+For the optional Open Cascade comparison, install cadquery-ocp 7.8.1.1.post1 and run the following from this directory after extracting the inputs and programs. The script writes diagnostics to standard output and never reads a reference manifest.
+
+```sh
+python3 tools/compare_rotary.py inputs/expanded programs/expanded/observed > comparison.csv
+```

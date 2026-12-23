@@ -61,13 +61,35 @@ class Translation(unittest.TestCase):
             with self.assertRaises(Gap):
                 frame("place(" + t + ")")
 
-    def test_unsettled_placed_revolution(self):
-        with self.assertRaises(Gap):
-            rewrite(
-                BOX.replace("z:[0,0,1]", "z:[0,0.6,0.8]").replace(
-                    "extrude(plan0,5)", "revolve(plan0,axis:y,at:0)"
-                )
-            )
+    def test_rotary_history(self):
+        tilted = BOX.replace("z:[0,0,1]", "z:[0,0.6,0.8]").replace(
+            "extrude(plan0,5)", "revolve(plan0,axis:y,at:0)"
+        ).replace("circle(r:1)", "circle(r:1,center:[4,1])")
+        for action in (
+            "cut(plan1,axis:y,at:-1)",
+            "cut(plan1,axis:y,at:-1,outside:true)",
+            "revolve(plan1,axis:y,at:-1)",
+        ):
+            t = rewrite(tilted.replace("cut(plan1,from:0,depth:3,outside:true)", action))
+            validate(t)
+            self.assertIn(action, t)
+            self.assertIn("origin:[2,3,7],z:[0,0.6,0.8],x:[1,0,0]", t)
+            self.assertLess(t.index("revolve(plan0"), t.index(action))
+        for options in ("axis:y,at:0,angle:90 deg", "axis:[1,1],at:0", "axis:x,at:0"):
+            with self.assertRaises(Gap):
+                rewrite(tilted.replace("axis:y,at:0", options))
+        with self.assertRaises(AssertionError):
+            validate(t.replace("axis:y,at:-1", "axis:y,at:-1,angle:90 deg"))
+
+    def test_arc_with_closing_chord(self):
+        source = BOX.replace(
+            "rect(6,4,center:[3,2])",
+            "path([0,-3],arc([0,3],through:[5,0]),line([0,-3]))",
+        )
+        t = rewrite(source.replace("extrude(plan0,5)", "revolve(plan0,axis:y,at:0)"))
+        validate(t)
+        self.assertIn("path([0,-3],arc([0,3],through:[5,0]))", t)
+        self.assertNotIn("line(", t)
 
     def test_skew(self):
         with self.assertRaises(Gap):

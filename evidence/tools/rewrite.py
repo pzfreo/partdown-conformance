@@ -17,6 +17,10 @@ class Gap(Exception):
     pass
 
 
+class NeedsSeparateFrames(Gap):
+    """Retry the original history with individually supported sketches."""
+
+
 def num(v):
     return format(v, "f") if isinstance(v, D) and v else str(v) if v else "0"
 
@@ -73,7 +77,7 @@ def cross(a, b):
 
 def axis(v):
     if sum(map(abs, v)) != 1 or max(map(abs, v)) != 1:
-        raise Gap("Oblique placement would change world geometry")
+        raise NeedsSeparateFrames("Oblique placement would change world geometry")
     return next(i for i, c in enumerate(v) if c)
 
 
@@ -244,6 +248,10 @@ def curved(expr, point):
         raise Gap("Unrecognised curve path")
     if max(abs(a - b) for a, b in zip(pts[0], pts[-1])) < D("1e-12"):
         pts.pop()
+        # One arc and its closing chord already form a complete R047
+        # region. Keep the authored through point, including major arcs.
+        if len(pts) == 2 and len(arcs) == 1:
+            return arc(*arcs[0])
     if len(pts) < 3:
         raise Gap("Insufficient chord vertices")
     winding = sum(orient((0, 0), a, b) for a, b in zip(pts, pts[1:] + pts[:1]))
@@ -315,7 +323,7 @@ def parse(s, call):
     plane = plane_for(z)
     u, v, w, sign = PLANES[plane]
     if "axis:" in call:
-        raise Gap("Rotated meridian")
+        raise NeedsSeparateFrames("Rotated meridian")
     if not expr.startswith("circle(") or " - " in expr or "center:" in expr:
         axis(x)
     y = cross(z, x)
@@ -335,7 +343,7 @@ def meridian(ts):
     if all(t.ball for t in ts):
         varying = [j for j in range(3) if len({t.ball[j] for t in ts}) > 1]
         if len(varying) > 1:
-            raise Gap("No common principal axis for spherical operations")
+            raise NeedsSeparateFrames("No common principal axis for spherical operations")
         j = varying[0] if varying else 2
         plane = ("xy", "xy", "xz")[j]
         u, v, w, sign = PLANES[plane]
@@ -360,7 +368,7 @@ def meridian(ts):
         t.plane == "xz" and t.axis_at == ts[0].axis_at and t.low == ts[0].low
         for t in ts
     ):
-        raise Gap("No common axis for rotary Boolean")
+        raise NeedsSeparateFrames("No common axis for rotary Boolean")
     region = ts[0].region
     for t in ts[1:]:
         region = combine(region, t.op, t.region)
@@ -582,7 +590,7 @@ def principal_rewrite(text, reject=False):
         out.append(f"  body0 = revolve(plan0,axis:{ax},at:{num(at)})")
     for i, t in enumerate(ts[n:], n):
         if t.axis_at is not None:
-            raise Gap("Rotary operation after prismatic stock")
+            raise NeedsSeparateFrames("Rotary operation after prismatic stock")
         out += sketch(i, t.plane, t.high if t.op == "-" else t.low, t.region)
         h = num(t.high - t.low)
         if t.op == "+":
@@ -651,19 +659,14 @@ def placed(text):
     if len(rows) % 2:
         raise Gap("Finish on placed stock")
     pairs = list(zip(rows[::2], rows[1::2]))
-    if any("axis:" in call and "cut(" in call for _, call in pairs):
-        raise Gap("Rotary cut or rotary intersection (R074/R079)")
-    if any("axis:" in c and "place(" in s for s, c in pairs):
-        raise Gap("Revolution on a placed sketch lacks direct evidence")
     if any("angle:" in c for _, c in pairs):
         raise Gap("Partial revolution (R079)")
-    if any("revolve(" in c for _, c in pairs[1:]):
-        if sum("revolve(" in c for _, c in pairs) == 1 and all(
-            "cut(" not in c for _, c in pairs
-        ):
-            pairs.sort(key=lambda t: "revolve(" not in t[1])
-        else:
-            raise Gap("Later revolution (R079)")
+    # Preserve the previous canonical order for a single revolution
+    # among linear additions. R079a allows other rotary histories in order.
+    if sum("revolve(" in c for _, c in pairs) == 1 and all(
+        "cut(" not in c for _, c in pairs
+    ):
+        pairs.sort(key=lambda t: "revolve(" not in t[1])
     out = text.splitlines()[:2]
     n = 0
 
@@ -683,6 +686,15 @@ def placed(text):
             frame(support)
         region = profile(expr, lambda u, v: (u, v))
         action = re.sub(r"\b(?:plan\d+|first|second)\b", "PLAN", c.split(" = ")[1])
+        if "axis:" in action:
+            if not re.fullmatch(
+                r"(?:revolve\(PLAN,axis:y,at:-?\d+(?:\.\d+)?"
+                r"|cut\(PLAN,axis:y,at:-?\d+(?:\.\d+)?(?:,outside:true)?)\)",
+                action,
+            ):
+                raise Gap("Unsupported rotary options (R079)")
+            emit(support, region, action)
+            continue
         if "outside:true" not in action:
             emit(support, region, action)
             continue
@@ -720,10 +732,5 @@ def placed(text):
 def rewrite(text, reject=False):
     try:
         return principal_rewrite(text, reject)
-    except Gap as e:
-        if str(e) not in (
-            "Oblique placement would change world geometry",
-            "Rotated meridian",
-        ):
-            raise
-    return placed(text)
+    except NeedsSeparateFrames:
+        return placed(text)
