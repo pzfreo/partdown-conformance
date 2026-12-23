@@ -1,0 +1,40 @@
+# Comparing STEP exports from Partdown compilers
+
+The same designs can be built on separate machines. The comparison uses the same expected geometry and independent reader for both producers. No ShapeKit result has been recorded. This workflow starts from existing STEP files, so it requires no access to a compiler’s implementation.
+
+## The 387-case run
+
+1. Give the second producer the unchanged files in `cases/`. Keep each filename stem. For example, export `case-0000.part` to `second-steps/case-0000.step`.
+2. Use a fresh output directory. Leave failed exports absent. Keep the producer version and its diagnostic log.
+3. From this repository build the reader with stable Rust, then run the comparison with Python 3.11 or newer. Replace the producer label with the actual name and release.
+
+```sh
+cargo build --release --locked
+python3 tools/compare_exports.py cases shared/uppart.json second-steps comparison --producer "ShapeKit VERSION"
+```
+
+Open `comparison/comparison.csv` to find each design, outcomes and measured volume and area. `comparison/candidate.json` includes the expected values and tolerances. Output directories must be new. The command exits 1 after writing the report if any candidate program did not pass. Missing exports are recorded separately. An entirely empty or wrongly named directory is rejected.
+
+The reference run used [UpPart 67b7b37](https://github.com/pzfreo/uppart/tree/67b7b374c783b1c1406b3c257112bf198a5f4da4) without point selectors. It passed 386 of 387. Case 0365 gave an empty intersection and no STEP solid. A second read of those files reproduced all 386 passes and recorded one missing output. The benchmark compares each export against analytical checks. Agreement between producers alone cannot establish correctness.
+
+The following command generates your own baseline with the same compiler interface.
+
+```sh
+python3 tools/check_partdown_cases.py cases baseline-steps --build --compiler uppart --report baseline.json --jobs 4
+```
+
+Then replace `shared/uppart.json` with `baseline.json` in the comparison command. Use the same snapshot for both runs. The comparator checks each manifest entry against the baseline.
+
+## Larger collection
+
+The expanded archive contains 5,452 programs including 59 invalid inputs. Generate the inputs as in [the README](README.md#expanded-benchmark) or use the accompanying comparison bundle. To compare existing exports in that bundle use the following command.
+
+```sh
+python3 tools/compare_exports.py expanded shared/uppart-expanded.json second-expanded expanded-comparison --producer "ShapeKit VERSION"
+```
+
+The expanded baseline comes from the earlier [UpPart a9b655a](https://github.com/pzfreo/uppart/tree/a9b655ac60c881618e289a1b4114a1035a7e7deb) run. It passed 5,383 programs including the rejections. A missing file alone cannot establish correct rejection. Report negative inputs separately as unobserved unless supported by diagnostics. Never add the two collections together.
+
+## Publication
+
+These are independent Partdown translation results. The live Springcraft adapter and the optional UpPart point-selector experiment have separate scores. Springcraft’s [adapter contract](https://github.com/springcraft-ai/brep-conformance/blob/main/doc/contract.md#what-an-adapter-may-do) requires direct calls to the kernel, with specific exceptions. Its [registry rules](https://github.com/springcraft-ai/brep-conformance/blob/main/doc/process.md#the-registry) reserve proprietary kernel registration to the owner. An independent comparison in this repository does not register either compiler.

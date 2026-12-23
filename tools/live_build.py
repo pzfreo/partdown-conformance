@@ -1,12 +1,27 @@
 """Translate operation requests only. This worker never receives the suite's answers."""
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
-from translate import Gap, cap_feature, model, profile_blend, similarity, tools_for
+from translate import (
+    Gap,
+    cap_feature,
+    model,
+    num,
+    profile_blend,
+    similarity,
+    sweep,
+    tools_for,
+    vec,
+)
+
+
+class NamedOperandRequired(Gap):
+    """The right operand needs a separate name in Partdown."""
 
 
 def edge_history(shape):
@@ -79,14 +94,61 @@ def steps(shape):
         if tool.get("op") == "transform":
             tool = steps(tool)[0][1]
         if "op" in tool:
-            raise Gap("composite right operand")
+            raise NamedOperandRequired("composite right operand")
         result.append((action, tool))
     return result
 
 
+def explicit_model(shape, point_edges):
+    """Emit an ordered tree of named solids without swapping Boolean operands."""
+    lines = ["partdown 2", 'part "Benchmark" {']
+    serial = 0
+
+    def emit(node, current=True):
+        nonlocal serial
+        serial += 1
+        name = f"solid{serial}"
+        op = node.get("op")
+        if op in ("union", "difference", "intersection"):
+            left = emit(node["a"], False)
+            right = emit(node["b"], False)
+            call = f"{op}({left},{right})"
+        elif op in ("fillet", "chamfer"):
+            if not point_edges or not current:
+                raise Gap("edge selection on a composite")
+            emit(node["a"])
+            f = node["feature"]
+            if not f["points"] or f["size"] <= 0:
+                raise Gap("nonuniform or invalid blend")
+            witnesses = ",".join(map(vec, f["points"]))
+            call = f"{op}(edges(at:[{witnesses}]),{num(f['size'])})"
+        elif op is None or op == "transform":
+            primitive = steps(node)[0][1]
+            sketch, call = sweep(primitive, f"plan{serial}", "join")
+            lines.append("  " + sketch)
+        else:
+            raise Gap("unsupported named operand")
+        lines.append(f"  {name} = {call}")
+        return name
+
+    emit(shape)
+    return "\n".join(lines + ["}", ""])
+
+
+def program(shape, point_edges=False):
+    try:
+        return model(steps(shape))
+    except NamedOperandRequired:
+        return explicit_model(shape, point_edges)
+    except Gap:
+        if point_edges and shape.get("op") in ("fillet", "chamfer"):
+            return explicit_model(shape, True)
+        raise
+
+
 def build(shape, compiler, root):
     try:
-        source = model(steps(shape))
+        source = program(shape, os.environ.get("UPPART_POINT_EDGES") == "1")
     except Gap as e:
         return {"unsupported": str(e)}
     path = root / "input.part"

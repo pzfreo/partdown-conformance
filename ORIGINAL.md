@@ -23,6 +23,18 @@ The [Rust adapter](original/src/main.rs) implements Springcraft’s Kernel inter
 
 The runner can request new builds with operands reversed, moved or repeated. It can inspect validity, volume, area, centroid, inertia, bounds, point membership and ray intersections. Each measurement uses the STEP that UpPart wrote. The runner decides which checks apply and how far each measurement may differ. Its strictest tier is 10⁻⁷ mm, with quantity-specific bounds. That tier does not guarantee every coordinate is accurate to 10⁻⁷ mm.
 
+## Nested operands and the separate point-selector trial
+
+A compound right operand such as `A − (B − C)` is now expressed with named sweep tools and explicit solid operations. The adapter preserves operand order when generating those names. The shared run disables the positional edge extension even if the calling environment enables it. The separate [export comparison](SHARED.md) uses the unchanged static collections.
+
+The [965 trial IDs](original/edge-boolean.ids) were selected from [the previous case index](https://github.com/pzfreo/partdown-conformance/blob/b96dd868dfb5d32550a74d2a454a70334871a300/springcraft.csv) before running the new code. They comprise 809 edge-selection gaps and 156 compound-right-operand gaps. The trial uses the same compiler, STEP reader and upstream checks. When existing selectors cannot express a blend it can also issue `edges(at:[[x,y,z], ...])`. This is an UpPart extension. It selects distinct physical edges of the current body using world-space positions. Selection is checked before applying each operation. A failed compile is never retried with different geometry.
+
+After the full run below, the following command creates a new trial directory with raw JSON, a log and the paired CSV. The 965 IDs overlap the main run. Never add the two pass counts together.
+
+```sh
+python3 tools/edge_trials.py original-results edge-results --jobs 7
+```
+
 ## Reading the results
 
 - The tests cover the translation, compiler, STEP export and independent reader together. A failure needs investigation before assigning it to a component. A passing case covers only the checks actually performed.
@@ -39,7 +51,7 @@ From the repository root on Linux with stable Rust and Python 3.11+, use fresh c
 git clone https://github.com/springcraft-ai/brep-conformance upstream
 git -C upstream checkout --detach a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269
 git clone https://github.com/pzfreo/uppart compiler
-git -C compiler checkout --detach a9b655ac60c881618e289a1b4114a1035a7e7deb
+git -C compiler checkout --detach 67b7b374c783b1c1406b3c257112bf198a5f4da4
 cargo build --locked --release --manifest-path compiler/Cargo.toml --bin uppart
 CARGO_TARGET_DIR="$PWD/target" cargo build --locked --release --manifest-path original/Cargo.toml
 export PATH="$PWD/compiler/target/release:$PATH"

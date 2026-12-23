@@ -5,6 +5,8 @@ on:
       - 'original/**'
       - 'tools/*original.py'
       - 'tools/live_build.py'
+      - 'tools/test_named.py'
+      - 'tools/edge_trials.py'
       - 'tools/translate.py'
       - 'coverage.tsv'
       - '.github/workflows/springcraft.yml'
@@ -34,7 +36,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: pzfreo/uppart
-          ref: a9b655ac60c881618e289a1b4114a1035a7e7deb
+          ref: 67b7b374c783b1c1406b3c257112bf198a5f4da4
           path: compiler
           persist-credentials: false
       - name: Build UpPart and the Springcraft adapter
@@ -42,6 +44,10 @@ jobs:
           cargo build --locked --release --manifest-path compiler/Cargo.toml --bin uppart
           CARGO_TARGET_DIR="$PWD/target" cargo build --locked --release --manifest-path original/Cargo.toml
           echo "$PWD/compiler/target/release" >> "$GITHUB_PATH"
+      - name: Verify nested operations and isolated point selection
+        run: |
+          cargo build --release --locked
+          python3 tools/test_named.py uppart
       - name: Check 54 edge histories and detect a wrong intersection
         run: python3 tools/test_original.py uppart
       - name: Check a box and an invalid design

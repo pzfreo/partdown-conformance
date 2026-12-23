@@ -188,7 +188,9 @@ def main():
                         str(args.jobs),
                         args.out / f"{name}.json",
                     ],
-                    env=dict(os.environ, RUST_MIN_STACK="33554432"),
+                    env=dict(
+                        os.environ, RUST_MIN_STACK="33554432", UPPART_POINT_EDGES="0"
+                    ),
                     stderr=log,
                     check=True,
                 )

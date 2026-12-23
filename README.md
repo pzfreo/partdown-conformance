@@ -4,6 +4,8 @@ A shared set of Partdown 2 files for testing CAD compilers. Run any implementati
 
 [Learn Partdown 2](PARTDOWN.md) with a drilled plate, a bevelled bushing and a worked example from the test suite.
 
+[Compare another producer’s STEP exports](SHARED.md) against the same 387 inputs and an UpPart baseline. The shared input files do not use UpPart’s point selector.
+
 ## Run Springcraft’s original tests
 
 [The live adapter](ORIGINAL.md) runs Springcraft’s own judge on 4,848 original IDs. It builds Partdown with UpPart and measures the exported STEP with Quiddity. The judge can request repeat builds, swap the operands and move the parts. Results distinguish correct geometry, expected rejections, failed checks, refusals and unsupported operations.
