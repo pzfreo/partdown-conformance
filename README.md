@@ -6,6 +6,18 @@ A shared set of Partdown 2 files for testing CAD compilers. Run any implementati
 
 [Compare another producer’s STEP exports](SHARED.md) against the same 387 inputs and an UpPart baseline. The shared input files do not use UpPart’s point selector.
 
+## Frozen comparison for ShapeKit
+
+[Download the v1 kit](benchmark/v1/partdown-benchmark-v1.zip) · [Results, failures and checksums](benchmark/v1/README.md)
+
+UpPart ee21417 passed **5,324 of 5,393 positive programs** and rejected all 59 invalid inputs. A second evaluation using exported files alone reproduced the same 5,324 passes. The 59 invalid inputs require compiler diagnostics. No ShapeKit run has been recorded. Use the frozen kit for comparisons, as the development generator can change.
+
+## Who scores UpPart?
+
+**Springcraft scores the live tests.** Suppose a design calls for a through hole. Springcraft knows the centre should be empty. UpPart writes a STEP file. Our adapter uses Quiddity to read that file and tell Springcraft whether the centre contains material. Springcraft compares the answer with its own calculation.
+
+If the reader cannot answer, the check fails. The result alone cannot tell us whether the exporter made the wrong part or the reader struggled to measure it. [The diagnostic run](EDGES.md#checking-the-same-points-with-a-second-reader) keeps the same judge and changes only the point reader.
+
 ## Run Springcraft’s original tests
 
 [The live adapter](ORIGINAL.md) runs Springcraft’s own judge on 4,848 original IDs. It builds Partdown with UpPart and measures the exported STEP with Quiddity. The judge can request repeat builds, swap the operands and move the parts. Results distinguish correct geometry, expected rejections, failed checks, refusals and unsupported operations.

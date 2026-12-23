@@ -33,7 +33,9 @@ The expanded archive contains 5,452 programs including 59 invalid inputs. Genera
 python3 tools/compare_exports.py expanded shared/uppart-expanded.json second-expanded expanded-comparison --producer "ShapeKit VERSION"
 ```
 
-The expanded baseline comes from the earlier [UpPart a9b655a](https://github.com/pzfreo/uppart/tree/a9b655ac60c881618e289a1b4114a1035a7e7deb) run. It passed 5,383 programs including the rejections. A missing file alone cannot establish correct rejection. Report negative inputs separately as unobserved unless supported by diagnostics. Never add the two collections together.
+For the frozen comparison use [v1](benchmark/v1/README.md), with UpPart ee21417. Follow START-HERE.md in that archive.
+
+The earlier, unversioned comparison bundle comes from the earlier [UpPart a9b655a](https://github.com/pzfreo/uppart/tree/a9b655ac60c881618e289a1b4114a1035a7e7deb) run. It passed 5,383 programs including the rejections. A missing file alone cannot establish correct rejection. Report negative inputs separately as unobserved unless supported by diagnostics. Never add the two collections together.
 
 ## Publication
 

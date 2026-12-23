@@ -208,9 +208,22 @@ def build(shape, compiler, root):
 
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as directory:
-        for line in sys.stdin:
+        occt = os.environ.get("PARTDOWN_OCCT_POINTS") == "1"
+        if occt:
+            from occt_points import classify
+
+        for index, line in enumerate(sys.stdin):
             try:
-                answer = build(json.loads(line), sys.argv[1], Path(directory))
+                request = json.loads(line)
+                if occt and "classify_step" in request:
+                    answer = classify(request["classify_step"], request["points"])
+                else:
+                    answer = build(request, sys.argv[1], Path(directory))
+                    if occt and "path" in answer:
+                        # A later query can refer back to any earlier solid.
+                        saved = Path(directory) / f"{index}.step"
+                        Path(answer["path"]).rename(saved)
+                        answer["path"] = str(saved)
             except Exception as exc:  # noqa: BLE001 - relay worker errors as runner crashes
                 answer = {"error": repr(exc)}
             print(json.dumps(answer), flush=True)

@@ -7,12 +7,18 @@ on:
       - 'tools/live_build.py'
       - 'tools/test_named.py'
       - 'tools/edge_trials.py'
+      - 'tools/*occt*.py'
+      - 'tools/compare_points.py'
       - 'tools/translate.py'
       - 'coverage.tsv'
       - '.github/workflows/springcraft.yml'
   pull_request:
   workflow_dispatch:
     inputs:
+      point_reader:
+        description: Check the optional Open Cascade point reader
+        type: boolean
+        default: false
       full:
         description: Run every selected case and fail on any non-pass
         type: boolean
@@ -48,6 +54,16 @@ jobs:
         run: |
           cargo build --release --locked
           python3 tools/test_named.py uppart
+      - uses: actions/setup-python@v5
+        if: inputs.point_reader
+        with:
+          python-version: '3.12'
+      - name: Verify optional STEP point reader on two separate exports
+        if: inputs.point_reader
+        run: |
+          python3 -m venv "$RUNNER_TEMP/points"
+          "$RUNNER_TEMP/points/bin/pip" install --only-binary=:all: cadquery-ocp==7.8.1.1.post1
+          "$RUNNER_TEMP/points/bin/python" tools/test_occt_points.py uppart
       - name: Check 54 edge histories and detect a wrong intersection
         run: python3 tools/test_original.py uppart
       - name: Check a box and an invalid design

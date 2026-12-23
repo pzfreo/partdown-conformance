@@ -25,9 +25,14 @@ type Matrix = [Point; 3];
 #[derive(Clone)]
 struct Solid {
     recipe: Value,
-    part: Rc<OnceCell<R<Part>>>,
+    part: Rc<OnceCell<R<Export>>>,
+}
+struct Export {
+    part: Part,
+    path: String,
 }
 struct Bridge {
+    occt: bool,
     worker: Child,
     output: BufReader<ChildStdout>,
     negative: bool,
@@ -51,6 +56,7 @@ impl Bridge {
             .map_err(|e| e.to_string())?;
         let output = BufReader::new(worker.stdout.take().unwrap());
         Ok(Self {
+            occt: env::var("PARTDOWN_OCCT_POINTS").as_deref() == Ok("1"),
             worker,
             output,
             negative,
@@ -65,18 +71,24 @@ impl Bridge {
         })
     }
     fn read<'a>(&mut self, s: &'a Solid) -> R<&'a Part> {
+        Ok(&self.cached(s)?.part)
+    }
+    fn cached<'a>(&mut self, s: &'a Solid) -> R<&'a Export> {
         s.part
             .get_or_init(|| self.export(&s.recipe))
             .as_ref()
             .map_err(Clone::clone)
     }
-    fn export(&mut self, recipe: &Value) -> R<Part> {
+    fn request(&mut self, recipe: &Value) -> Value {
         let input = self.worker.stdin.as_mut().unwrap();
         writeln!(input, "{recipe}").unwrap();
         input.flush().unwrap();
         let mut line = String::new();
         self.output.read_line(&mut line).unwrap();
-        let reply: Value = serde_json::from_str(&line).expect("build worker stopped");
+        serde_json::from_str(&line).expect("build worker stopped")
+    }
+    fn export(&mut self, recipe: &Value) -> R<Export> {
+        let reply = self.request(recipe);
         if let Some(msg) = reply["unsupported"].as_str() {
             return Err(Refusal::unsupported(msg));
         }
@@ -94,7 +106,10 @@ impl Bridge {
         let bytes = fs::read(path).unwrap();
         let part = read_step(&bytes).expect("unreadable STEP");
         BUILDS.fetch_add(1, Ordering::Relaxed);
-        Ok(part)
+        Ok(Export {
+            part,
+            path: path.to_owned(),
+        })
     }
     fn pair(&mut self, op: &str, a: &Solid, b: &Solid) -> R<Solid> {
         let recipe = json!({"op":op,"a":a.recipe,"b":b.recipe});
@@ -167,7 +182,12 @@ fn moments(s: &Part) -> R<(Point, Matrix)> {
 impl Kernel for Bridge {
     type Solid = Solid;
     fn name(&self) -> String {
-        "partdown-step-local".into()
+        if self.occt {
+            "partdown-step-occt-points"
+        } else {
+            "partdown-step-local"
+        }
+        .into()
     }
     fn version(&self) -> String {
         env!("CARGO_PKG_VERSION").into()
@@ -234,6 +254,25 @@ impl Kernel for Bridge {
         Ok(issues)
     }
     fn classify(&mut self, s: &Solid, points: &[Point]) -> R<Vec<Side>> {
+        // Use one reader for the entire batch, never vote or retry on disagreement.
+        if self.occt {
+            let path = &self.cached(s)?.path;
+            let reply = self.request(&json!({"classify_step":path,"points":points}));
+            let states = reply["states"]
+                .as_str()
+                .unwrap_or_else(|| panic!("point reader failed: {reply}"));
+            assert_eq!(states.len(), points.len());
+            return states
+                .bytes()
+                .map(|state| match state {
+                    b'i' => Ok(Side::In),
+                    b'o' => Ok(Side::Out),
+                    b'b' => Ok(Side::On),
+                    b'?' => Err(Refusal::failed("ambiguous OCCT point")),
+                    _ => panic!("bad classifier response"),
+                })
+                .collect();
+        }
         let c = Classifier::new(self.read(s)?);
         points
             .iter()

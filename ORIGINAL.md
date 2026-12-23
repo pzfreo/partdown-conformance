@@ -23,6 +23,10 @@ The [Rust adapter](original/src/main.rs) implements Springcraft’s Kernel inter
 
 The runner can request new builds with operands reversed, moved or repeated. It can inspect validity, volume, area, centroid, inertia, bounds, point membership and ray intersections. Each measurement uses the STEP that UpPart wrote. The runner decides which checks apply and how far each measurement may differ. Its strictest tier is 10⁻⁷ mm, with quantity-specific bounds. That tier does not guarantee every coordinate is accurate to 10⁻⁷ mm.
 
+## Where the verdict comes from
+
+The [upstream runner](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/run.rs#L5531) calls the [adapter](original/src/main.rs) as a kernel. It cannot call UpPart directly because UpPart accepts Partdown and emits a file. For example, [Springcraft compares point membership](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/run.rs#L1765) with its own model. Its [point request](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/run.rs#L272) goes through the adapter to the STEP reader. There is one verdict per case in each run. The [standalone collection](SCORING.md) has a separate, smaller set of checks for comparing exported files.
+
 ## Nested operands and the separate point-selector trial
 
 A compound right operand such as `A − (B − C)` is now expressed with named sweep tools and explicit solid operations. The adapter preserves operand order when generating those names. The shared run disables the positional edge extension even if the calling environment enables it. The separate [export comparison](SHARED.md) uses the unchanged static collections.
