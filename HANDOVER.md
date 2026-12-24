@@ -8,6 +8,13 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 36](observed/families/coverage/README.md#partdown-2-round-36)
+closed all 17 remaining slight kinks, including a previous B1 failure.
+Combined remains **3,011/5,217**. The **844 isolated wins** comprise
+832 unsupported, seven refusals and five failures. Remaining gaps are
+897 unsupported, seven refusals and 30 failures, plus 428 exclusions.
+Next examine wider creases and the concave room at equal radii.
+
 [Round 35](observed/families/coverage/README.md#partdown-2-round-35)
 added 12 strict wins in 12 cases, including all four 15° corners.
 Combined remains **3,011/5,217**. The **827 isolated wins** comprise

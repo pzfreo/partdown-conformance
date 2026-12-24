@@ -13,20 +13,39 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 827 isolated wins comprise the previous 343
-and 484 additional passes below. Of 1,729 combined unsupported IDs,
-816 now have a strict isolated win and 913 remain open. Seven wins came
-from 14 refusals and four from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 951 unresolved modelling cases.
-The historical family ledger contains 821 isolated wins because
+distinct strict wins outside the combined passes. The 844 isolated wins comprise the previous 343
+and 501 additional passes below. Of 1,729 combined unsupported IDs,
+832 now have a strict isolated win and 897 remain open. Seven wins came
+from 14 refusals and five from 35 failures. The [generator ledger](generators.csv)
+covers all 5,217 cases, leaving 934 unresolved modelling cases.
+The historical family ledger contains 838 isolated wins because
 six passes in rounds 27–28 lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 986 IDs in the post-combined trials. A blank means no
+path for the 1,003 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
+
+## Partdown 2 round 36
+
+[All nine pilots](round36/outcomes.csv) and [eight expansions](extend36/outcomes.csv)
+passed live and on replay. Together with round 35 and seven published
+passes this accounts for all 28 cases of slight kinks between arcs.
+The [signed turns](kinks.csv) come from the second arc start minus
+the first arc end in the Springcraft input profile. The two outward
+groups separate angles through 1e−6 radians from those at least 1e−5.
+Grouping never changes the input values.
+
+The [construction](../waists.py) uses the same split at the line of
+centres as the 15° cases. For a slight kink both disks have a rounded
+top rim, even if only one edge is named. At each height both radii
+shrink by the same distance. Their difference remains constant, so
+the small circle continues to project beyond the large one on the
+line of centres. The inner envelope trims the crossing rounds. The
+outer envelope keeps material that either run retains at the miter.
+No angular snapping is applied.
 
 ## Partdown 2 round 35
 

@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 36))
+ROUNDS = tuple(f"round{i}" for i in range(1, 37))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -40,9 +40,10 @@ BATCHES = {
     "extend33": ("round33", 7),
     "extend34": ("round34", 2),
     "extend35": ("round35", 3),
+    "extend36": ("round36", 8),
 }
 EXPANSIONS = {k: v[0] for k, v in BATCHES.items()}
-SUBGROUPS = {"round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32", "round35"}
+SUBGROUPS = {"round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32", "round35", "round36"}
 
 
 def group26(i):
@@ -125,7 +126,20 @@ def group27(i):
     raise ValueError("unexpected round 27 generator")
 
 
+def group36(i):
+    with (HERE / "coverage/kinks.csv").open() as f:
+        turns = {r["id"]: float(r["turn_radians"]) for r in csv.DictReader(f)}
+    delta = turns[i]
+    assert 0 < abs(delta) < 0.018
+    if delta > 0:
+        return "Crossing rounds"
+    # The input angles jump from 1e-6 to 1e-5. Use a cut between
+    # the two levels for grouping only. The construction uses both arcs.
+    return "Near-tangent miters" if abs(delta)<2e-6 else "Outward miters"
+
+
 GEOMETRY = {
+    "round36": group36,
     "round26": group26, "round27": group27, "round28": group28,
     "round29": group29, "round31": group31, "round32": group32,
     "round33": group33, "round34": group34, "round35": group35,

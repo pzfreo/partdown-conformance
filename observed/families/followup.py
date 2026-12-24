@@ -236,7 +236,7 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
-    if batch == "round35":
+    if batch in ("round35","round36"):
         from families.waists import render as waists
         text = waists(req)
     elif batch == "round34":
