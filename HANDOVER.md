@@ -8,6 +8,15 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 27](observed/families/coverage/README.md#partdown-2-round-27)
+added **five strict passes** in nine live and replayed cases. The new
+[generator ledger](observed/families/coverage/generators.csv) includes
+all 5,217 IDs, including cases outside the historical inventory.
+Combined remains 3,011. Of **716** separate strict recoveries, 706 were
+unsupported, six refused and four failed. Remaining modelling gaps
+are 1,023 unsupported, eight refusals and 31 failures. Four ambiguous
+B9 readings in this round stay open. Next investigate separated bends.
+
 Round 26 added **four strict passes** in nine live and replayed cases.
 The [lookup](observed/families/coverage/cases.csv) now records **711**
 additional strict wins, 706 previously unsupported and five previously
@@ -21,8 +30,7 @@ is ready for a separate compiler session. Keep the four round 26
 refusals and one ambiguous B15 uncredited. A similar symptom alone
 does not establish that #4 accounts for every refusal.
 
-Next examine the failing near-axis cylinder ends, near-coincident
-Booleans and spindle profiles. Rounds from 26 may use geometry groups
+Rounds from 26 may use geometry groups
 outside the historical inventory. Audit the original outcome and
 never credit the same ID twice.
 

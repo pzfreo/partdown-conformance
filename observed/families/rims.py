@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 27))
+ROUNDS = tuple(f"round{i}" for i in range(1, 28))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -48,6 +48,17 @@ def group26(i):
                 "fillet-corners-rounded-by-a-call-then-the-top-loop"):
         return "Rounded polygon rims"
     raise ValueError("unexpected round 26 generator")
+
+
+def group27(i):
+    name = i.rsplit("-", 1)[0]
+    if name == "fillet-rim-takes-the-whole-end":
+        return "Dome limit"
+    if name == "lemons-and-apples":
+        return "Spindle profiles"
+    if name in ("clear-inside-the-box", "hole-near-breaking"):
+        return "Cylinders crossing plates"
+    raise ValueError("unexpected round 27 generator")
 
 
 def plan(pilot="rims"):
@@ -121,9 +132,10 @@ def plan(pilot="rims"):
         with (HERE / "coverage/selection.csv").open() as f:
             chosen = [r for r in csv.DictReader(f) if r["batch"] == pilot]
         ids = {r["id"]: r["family"] for r in chosen}
-        if pilot == "round26":
+        if pilot in ("round26", "round27"):
+            group = group26 if pilot == "round26" else group27
             with (ROOT / "results/combined/outcomes.csv").open() as f:
-                rows = [dict(id=r["id"], family=group26(r["id"])) for r in csv.DictReader(f)
+                rows = [dict(id=r["id"], family=group(r["id"])) for r in csv.DictReader(f)
                         if r["id"] in ids and r["outcome"] in ("unsupported","refused","fail")]
         if (len(chosen) != 9 or sorted(Counter(ids.values()).values()) != [3, 3, 3]
                 or {r["id"]: r["family"] for r in rows if r["id"] in ids} != ids):

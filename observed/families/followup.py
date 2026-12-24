@@ -236,7 +236,10 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
-    if batch == "round26":
+    if batch == "round27":
+        from families.axial import render as axial
+        text = axial(req)
+    elif batch == "round26":
         from families.caps import render as caps
         text = caps(req)
     elif batch == "round25":

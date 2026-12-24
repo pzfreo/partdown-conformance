@@ -37,7 +37,30 @@ def write_index(writer, base, families, trials):
                          row["result"], batch, result, tier, path])
 
 
-def audit(index_only=False):
+def write_generators(writer, base, wins):
+    """Summarize the entire benchmark separately from the historical inventory."""
+    groups = defaultdict(list)
+    for i, row in base.items():
+        name, suffix = i.rsplit("-", 1)
+        assert len(suffix) == 16 and int(suffix, 16) >= 0
+        groups[name].append(i)
+    writer.writerow(["generator", "cases", "combined_pass", "unsupported", "excluded",
+                     "fail", "refused", "strict_from_unsupported", "strict_from_refused",
+                     "strict_from_fail", "unresolved_modelling_cases"])
+    table = []
+    for name, ids in groups.items():
+        counts = Counter(base[i]["outcome"] for i in ids)
+        gains = Counter(base[i]["outcome"] for i in ids if i in wins)
+        remaining = len(ids) - counts["pass"] - counts["excluded"] - sum(gains.values())
+        table.append([name, len(ids), *[counts[k] for k in
+                      ("pass", "unsupported", "excluded", "fail", "refused")],
+                      *[gains[k] for k in ("unsupported", "refused", "fail")], remaining])
+    assert sum(row[1] for row in table) == 5217
+    assert sum(sum(row[7:10]) for row in table) == len(wins)
+    writer.writerows(sorted(table, key=lambda row: (-row[-1], row[0])))
+
+
+def audit(index_only=False, generators=False):
     base = by_id(ROOT / "results/combined/outcomes.csv")
     inventory = by_id("inventory.csv")
     survey = by_id("reports/results.csv")
@@ -95,7 +118,7 @@ def audit(index_only=False):
         assert {p.name for p in (folder / "cases").iterdir()} == ids.keys()
         for i, r in outcomes.items():
             assert base[i]["outcome"] in ("unsupported", "refused", "fail")
-            if name != "round26":
+            if name not in ("round26", "round27"):
                 assert families[i] == ids[i]
             stages[families.get(i, "Outside inventory")].append(name)
             if r["outcome"] == "pass":
@@ -119,6 +142,8 @@ def audit(index_only=False):
                         text = text[:-len(suffix)] + "}\n"
                     validate(text)
     writer = csv.writer(sys.stdout, lineterminator="\n")
+    if generators:
+        return write_generators(writer, base, wins)
     if index_only:
         return write_index(writer, base, families, trials)
     writer.writerow(["family", "inventory", "combined_pass", "unsupported", "excluded",
@@ -147,5 +172,8 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("enable audit assertions")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--index", action="store_true", help="list all 5,217 cases")
-    audit(index_only=parser.parse_args().index)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--index", action="store_true", help="list all 5,217 cases")
+    mode.add_argument("--generators", action="store_true", help="group all cases by generator")
+    args = parser.parse_args()
+    audit(index_only=args.index, generators=args.generators)

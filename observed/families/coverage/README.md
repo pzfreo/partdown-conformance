@@ -13,18 +13,32 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 711 isolated wins comprise the previous 343
-and 368 additional passes below. Of 1,729 combined unsupported IDs,
-706 now have a strict isolated win and 1,023 remain open. Five other
-strict wins came from the 14 uncredited refusals. The three final ledger
-columns distinguish recoveries by previous outcome.
+distinct strict wins outside the combined passes. The 716 isolated wins comprise the previous 343
+and 373 additional passes below. Of 1,729 combined unsupported IDs,
+706 now have a strict isolated win and 1,023 remain open. Six wins came
+from 14 refusals and four from 35 failures. The [generator ledger](generators.csv)
+covers all 5,217 cases, leaving 1,062 unresolved modelling cases.
+The historical family ledger contains only 711 isolated wins because
+the five new passes in round 27 lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 927 IDs in the post-combined trials. A blank means no
+path for the 936 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
+
+## Partdown 2 round 27
+
+[Five strict passes in nine](round27/outcomes.csv) using [axial sections](../axial.py).
+The three cylinder ends meet the ten-tolerance limit in Springcraft
+rolling.rs, so the limiting hemisphere is permitted. The near-breaking
+hole closes at the stock wall with chord half-length √((r−x)(r+x))
+for centre distance x. In the spindle meridian the axis meets the
+circle at ±√(r²−c²) for signed centre offset c. Splitting at maximum
+radius recovered the lemon. Both apples and two concentric plate
+queries still gave ambiguous B9 classifications, including after
+varying the seam or revolving the narrow annulus. No defect attributed.
 
 ## Partdown 2 round 26
 
@@ -421,6 +435,8 @@ python3 -B observed/families/audit_coverage.py > target/families.csv
 diff -u observed/families/coverage/families.csv target/families.csv
 python3 -B observed/families/audit_coverage.py --index > target/cases.csv
 diff -u observed/families/coverage/cases.csv target/cases.csv
+python3 -B observed/families/audit_coverage.py --generators > target/generators.csv
+diff -u observed/families/coverage/generators.csv target/generators.csv
 ```
 
 To inspect the recorded B15 failure with the same reader and analytic
