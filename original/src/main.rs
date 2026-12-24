@@ -617,7 +617,9 @@ fn main() -> Result<(), String> {
     let ids: std::collections::HashSet<_> = input.lines().collect();
     let threads = args[3].parse::<usize>().map_err(|e| e.to_string())?;
     let mut corpus = generate::cases(1);
-    if cfg!(feature = "supplement") && ids.iter().any(|id| id.starts_with("step-nist-")) {
+    if cfg!(any(feature = "supplement", feature = "observed"))
+        && ids.iter().any(|id| id.starts_with("step-nist-"))
+    {
         corpus.extend(generate::nist_cases(std::path::Path::new("upstream/nist"))?);
     }
     let cases = corpus

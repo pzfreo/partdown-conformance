@@ -1,5 +1,10 @@
 """Independent controls for the live, observed-only adapter."""
 
+import csv
+import gzip
+import json
+import tarfile
+from collections import Counter
 import math
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -13,6 +18,7 @@ from profiles import lines, move_sides, rounded_shell, finish_holes, expand_cyli
 from report import checked, verdicts
 from solids import box_walls, hollow, edit
 from run import inventory
+from families.models import reduce_request, expanded_cone, drilled, hollow_round
 
 FRAME = dict(origin=[0, 0, 0], x=[1, 0, 0], y=[0, 1, 0], z=[0, 0, 1])
 BOX = dict(kind="box", frame=FRAME, size=[10, 8, 6])
@@ -20,6 +26,82 @@ DRUM = dict(kind="cylinder", frame=FRAME, radius=5, height=4)
 
 
 class Observed(unittest.TestCase):
+    def test_pilot_sample_and_holdout(self):
+        folder = Path(__file__).parent / "families"
+        with (folder / "inventory.csv").open() as f:
+            rows = list(csv.DictReader(f))
+        self.assertEqual(len(rows), 2387)
+        self.assertEqual(len(set(r["id"] for r in rows)), 2387)
+        samples = {r["id"]: r["family"] for r in rows if r["sample"]}
+        self.assertEqual(Counter(Counter(samples.values()).values()), {3: 38})
+        reports = folder / "reports"
+
+        def cases(name):
+            with gzip.open(reports / (name + ".json.gz")) as f:
+                report = json.load(f)
+            self.assertEqual(report["tolerance"], 1e-7)
+            self.assertEqual(report["kernel"]["tolerance"], 1e-7)
+            return {c["id"]: c for c in report["cases"]}
+
+        base = cases("models")
+        negative = set((reports / "rejections.ids").read_text().splitlines())
+        self.assertEqual(
+            base.keys() | cases("exchange").keys() | negative, samples.keys()
+        )
+        strict = Counter(samples[i] for i, c in base.items() if c["result"] == "1e-7")
+        holdout = cases("holdout")
+        self.assertEqual(
+            holdout.keys(),
+            {r["id"] for r in rows if not r["sample"] and strict[r["family"]] == 3},
+        )
+        passed = {i for i, c in (base | holdout).items() if c["outcome"] == "pass"}
+        with (reports / "matches.csv").open() as f:
+            links = list(csv.DictReader(f))
+        self.assertEqual(
+            sorted((r["id"], r["role"]) for r in links),
+            sorted((i, role) for i in passed for role in ("a", "edit-1")),
+        )
+        with tarfile.open(reports / "inputs.tar.gz") as archive:
+            names = set()
+            for member in archive:
+                self.assertEqual(
+                    member.name, checked(archive.extractfile(member).read()) + ".part"
+                )
+                names.add(member.name)
+        self.assertTrue(all(r["source"] in names for r in links))
+
+    def test_pilot_offsets(self):
+        cone = dict(kind="cone", frame=FRAME, bottom=3, top=0, height=4)
+        loop = expanded_cone(cone, 1)["profile"][0]
+        a, b = loop[2]["line"]
+        self.assertAlmostEqual(a[0], 3.8)
+        self.assertAlmostEqual(b[1], 4.6)
+        cutter = dict(DRUM, radius=1, height=8, frame=dict(FRAME, origin=[4, 4, -1]))
+        plate = dict(op="difference", a=BOX, b=cutter)
+        open_bore = drilled(plate, 0.5)
+        self.assertEqual(open_bore["b"]["profile"][0][2]["line"], [[0.5, 0], [0.5, 6]])
+        closed = drilled(plate, 2)
+        self.assertEqual(closed["a"]["op"], "difference")
+        self.assertAlmostEqual(
+            closed["b"]["profile"][0][-1]["line"][1][1], 6 + math.sqrt(3)
+        )
+        self.assertIn("axis:y", source(closed))
+
+    def test_pilot_rounds_and_shells(self):
+        from profiles import rounded
+
+        loop = rounded(
+            [[0, 0], [10, 0], [10, 8], [0, 8]], {i: ("fillet", 1) for i in range(4)}
+        )
+        stock = dict(kind="extrude", frame=FRAME, height=6, profile=[loop])
+        cavity = hollow_round(stock, dict(size=1.5, points=[[5, 4, 6]]))["b"]
+        self.assertEqual(cavity["height"], 4.5)
+        self.assertTrue(all("line" in s for s in cavity["profile"][0]))
+        partial = dict(
+            op="fillet", a=BOX, feature=dict(act="fillet", size=1, points=[[0, 0, 2]])
+        )
+        self.assertIs(reduce_request(partial), partial)
+
     def test_inventory(self):
         all_ids, skipped = inventory()
         self.assertEqual(len(all_ids.keys() - skipped.keys()), 4789)

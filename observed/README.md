@@ -6,6 +6,8 @@ The unit of comparison here is one original **Springcraft brep-conformance 3.1.1
 
 **2,793 of 5,217 original cases passed (53.54%).** Of those, 2,781 passed at the strictest geometry tier of 1e-7. The other 12 were fillets at a limit where the original judge accepts refusal. A further 26 failed checks, 11 were refused without credit, 1,959 were unsupported and 428 were excluded. No crashes occurred. This measures the current adapter and native compiler. It does not establish an upper bound on Partdown.
 
+The [family pilot](families) tested three examples from each of 38 groups. Four groups advanced to broader testing and passed 117 of 118 cases. These pilot results are separate from the published score.
+
 | Original group | Passed | Failed | Refused | Unsupported | Excluded | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Booleans | 1,446 | 13 | 1 | 34 | 0 | 1,494 |

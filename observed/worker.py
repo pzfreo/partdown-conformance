@@ -352,13 +352,13 @@ def translate_history(request):
     return result
 
 
-def run(request, cli, root, index):
+def run(request, cli, root, index, convert=None):
     if request.get("reset"):
         for path in root.glob("*.step"):
             path.unlink()
         return True
     try:
-        text = source(request)
+        text = source(convert(request) if convert else request)
     except (Gap, rules.Gap) as exc:
         return {"unsupported": str(exc)}
     archive = os.environ.get("PARTDOWN_OBSERVED_SOURCES")
@@ -388,10 +388,13 @@ def run(request, cli, root, index):
 
 
 if __name__ == "__main__":
+    convert = None
+    if os.environ.get("PARTDOWN_FAMILY_PILOT") == "1":
+        from families.models import reduce_request as convert
     with tempfile.TemporaryDirectory() as directory:
         for i, line in enumerate(sys.stdin):
             try:
-                answer = run(json.loads(line), sys.argv[1], Path(directory), i)
+                answer = run(json.loads(line), sys.argv[1], Path(directory), i, convert)
             except Exception as exc:
                 answer = {"error": repr(exc)}
             print(json.dumps(answer), flush=True)
