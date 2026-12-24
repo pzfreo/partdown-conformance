@@ -233,7 +233,13 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
-    if batch == "round1":
+    if batch == "round11":
+        from families.pivot import ends
+        text = ends(req)
+    elif batch == "round6":
+        from families.pivot import render as pivot
+        text = pivot(req)
+    elif batch == "round1":
         text = first(req)
     elif batch == "round2":
         text = second(req)
@@ -569,6 +575,20 @@ def vertical(p, points, radii):
 
 
 def third(req):
+    if req.get("op") == "fillet" and req["a"].get("kind") == "box":
+        # Two interior points of the same edge describe a single cut.
+        from families.contacts import section
+        from families.pivot import path
+        p, f = req["a"], req["feature"]
+        w, d, h = p["size"]
+        r = f["size"]
+        require(len(f["points"]) == 2 and 0 < r < min(d,h))
+        for pt in f["points"]:
+            x, y, z = local(p, pt)
+            require(0 < x < w and abs(y)+abs(z-h) < EPS)
+        k = r-r/sqrt(2)
+        return section(source(p), p, [0,0,h], (1,2), (1,-1), w,
+                       path([0,0], [r,0], [0,r,k,k]))
     if req.get("kind") == "slab":
         raise Gap("varying slope across edge needs a saddle surface")
     if req.get("op") != "direct":

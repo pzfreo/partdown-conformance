@@ -8,6 +8,44 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+The [Partdown 2 archive](observed/families/coverage/README.md) now has
+**468 distinct isolated strict passes** from the 1,729 combined unsupported
+cases. **1,261** still lack one. The last verified combined result remains
+**3,011/5,217** with wheel ec626ea. No promotion, full run, push or CI.
+
+Rounds 6–11 recorded 54 pilots plus 82 cases in five expansions.
+Standalone replay matched all 136 verdicts and tiers. The 125 new strict
+passes break down as 0, 49, 18, 19, 22 and 17 including expansions.
+The archive includes 604 standalone programs for 798 requests. The
+ledger permits twelve identified retries of previous unsupported cases
+and checks that no success is counted twice.
+
+- Round 6 left six Q11 creases at tight turns (translation gap) and
+  three B15 ambiguous shell classifications after the integral checks
+  passed (reader investigation). Keep all nine uncredited.
+- In round 9 only one of three curved sections passed. Two unmatched
+  section sequences remain unsupported. Do not infer ellipse syntax.
+- Next investigate the remaining sharp concave and mixed floor joints
+  using the local strip and mitre constructions in pivot.py. Keep
+  compiler and reader diagnoses separate. Use three frozen triples.
+
+Filed [UpPart #3](https://github.com/pzfreo/uppart/issues/3) after
+reproducing the independently derived full-turn orientation failure.
+Retest with a corrected wheel. No other compiler defect established here.
+
+### Earlier work
+
+[Partdown 3 evidence review](evidence/partdown3) checked all 17 RAVEN
+sources and 13 published STEP files against a lexical baseline of 5,705
+Partdown 2 texts. The new observations concern parameter defaults, flanges,
+staggered placement and reversed end faces. Materials and manufacturing
+already occur in version 2. M3 bores carry thread notes. No helical
+geometry follows. The [proposed nine](evidence/partdown3/leads.csv) are
+three tight top loops, three tight pocket floors and the remaining three
+inside-corner shells. None executed in this review. Keep version 3 separate.
+No score, standard syntax, compiler or judge changes.
+
+
 [Ten full family selections](observed/families/coverage/README.md) covered
 469 additional IDs with 226 strict passes, 241 unsupported and two refusals.
 The original judge and standalone replay agreed on all outcomes and tiers.

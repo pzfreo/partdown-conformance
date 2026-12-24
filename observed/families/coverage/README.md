@@ -1,6 +1,6 @@
 # Pilot coverage of the 38 frozen families
 
-[Family ledger](families.csv) · [Five selections](selection.csv) · [Translator](../followup.py) · [Compiler identity](../healing/compiler.json)
+[Family ledger](families.csv) · [Pilot selections](selection.csv) · [Translator](../followup.py) · [Compiler identity](../healing/compiler.json)
 
 The [initial survey](../reports/results.csv) sampled three IDs in each of
 38 families. All 30 modelling families now also have a follow-up or
@@ -13,12 +13,59 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 343 isolated wins
-comprise 3 sections, 3 healing, 69 further deletions, 9 contacts, 33 from the five rounds and 226 from expansion.
-They are disjoint from the historical 117 first-survey wins already in combined.
-Of 1,729 combined unsupported IDs, 1,386 still lack a strict isolated win.
+distinct strict wins outside the combined passes. The 468 isolated wins comprise the previous 343
+and 125 additional passes below. Of 1,729 combined unsupported IDs,
+1,261 still lack a strict isolated win.
 
-## Complete family selections
+## Partdown 2 rounds 6–11
+
+All 136 outcomes and tiers matched standalone replay. The 82 expansion
+cases were all strict passes. Only the named constructions were expanded
+within the broader inventory groups. The ledger rechecks the previous
+unsupported status of three shells from extend2 and nine box or ledge
+cases from extend5. Each ID earns credit once.
+
+| Pilot | Three groups | Strict passes per triple | Further strict passes |
+| --- | --- | --- | --- |
+| [6](round6/outcomes.csv) | Tight top, pocket floor, inside shell | 0, 0, 0 | None |
+| [7](round7/outcomes.csv) | Equal polygons, unequal chamfers, varying radii | 3, 3, 3 | [40](extend7/outcomes.csv) |
+| [8](round8/outcomes.csv) | Holed sections, equal rim radii, flared mouths | 3, 3, 3 | [9](extend8/outcomes.csv) |
+| [9](round9/outcomes.csv) | Boss offsets, slotted floors, curved sections | 3, 3, 1 | [12](extend9/outcomes.csv) |
+| [10](round10/outcomes.csv) | Triangular offsets, short edges, duplicate witnesses | 3, 3, 3 | [13](extend10/outcomes.csv) |
+| [11](round11/outcomes.csv) | Full chamfer, ledge, pocket rim | 3, 3, 3 | [8](extend11/outcomes.csv) |
+
+The [section translator](../sections.py) matches oriented loops bijectively
+up to cyclic starting point. Identical sections extrude through the height
+difference. A variable quarter circle with a fixed corner has both centre
+coordinates and radius affine in height. The two named sections use R085a.
+This does not establish interpolation for arbitrary lofts. Each equal bevel
+setback d clips a plane where the two inward coordinates sum to d.
+
+The [swept sections](../pivot.py) follow the pinned generators in bends,
+rolling, limits, floor_loops, edits, faces, hard, curved and tight.
+
+- A tight pivot swept by a ball leaves a crease where its cap joins the
+  stock. Q11 rejects all six. At a concave shell corner with wall t the
+  vertical radius increases from q to q+t while the floor radius decreases
+  from r to r−t. B15 still reports an ambiguous point in all three cases.
+- A constant closed-chain radius rounds one meridian. At height u above
+  a pocket bevel base, its core expands by a disc of radius ρ+u. Straight
+  strips and four frusta cover the result.
+- Offsetting a boss translates the flank along its unit normal. The root
+  shrinks by the offset until the translated flank meets the base plane.
+  At slotted floors the extensions of two runs at a parted corner overlap
+  only in their intersection. An ordinary inside corner takes their union.
+- A triangular prism expands by swept side sections and turned vertex caps.
+  Independent upright radii fit while the contact intervals remain disjoint.
+  Two witnesses inside one edge select a single spandrel.
+- A bevel reaching the axis ends in a cone. At a ledge of reach g capped
+  at radius r, tangency gives a rise of sqrt(g(2r−g)). A rounded pocket
+  corner carries the upper rim around a torus of major radius ρ+r.
+  Sharp corners instead trim two extended cuts at their mitre.
+
+Use the replay commands below with any round or expansion name.
+
+## Earlier full family selections
 
 All ten families with successful triples in contacts and rounds 1, 2 and 4
 were extended over their remaining combined unsupported IDs. Prior pilot

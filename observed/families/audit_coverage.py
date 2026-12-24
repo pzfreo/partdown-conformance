@@ -41,14 +41,22 @@ def audit():
         for i in by_id(stage+".csv"):
             stages[families[i]].append(stage.split("/")[0])
     wins = set()
-    seen = set()
-    coverage = (*ROUNDS, *EXPANSIONS)
+    seen = {}
+    coverage = [stage for number, name in enumerate(ROUNDS, 1)
+                for stage in (name, f"extend{number}") if stage in (*ROUNDS, *EXPANSIONS)]
+    assert set(coverage) == set(ROUNDS) | set(EXPANSIONS)
+    retries = {"round6": "extend2", "round10": "extend5",
+               "round11": "extend5", "extend11": "extend5"}
     for name in ("sections", "healing", "deletions", "contacts", *coverage):
         folder = HERE / ("coverage" if name in coverage else "") / name
         outcomes = by_id(folder / "outcomes.csv")
         ids, extra = plan(name)
-        assert outcomes.keys() == ids.keys() and not seen.intersection(ids)
-        seen.update(ids)
+        assert outcomes.keys() == ids.keys()
+        repeated = seen.keys() & ids.keys()
+        assert len(repeated) == (3 if name in retries else 0)
+        for i in repeated:
+            assert seen[i] == (retries[name], "unsupported") and i not in wins
+        seen.update({i: (name, row["outcome"]) for i, row in outcomes.items()})
         assert {p.name for p in (folder / "cases").iterdir()} == ids.keys()
         for i, r in outcomes.items():
             assert families[i] == ids[i] and base[i]["outcome"] != "pass"
@@ -63,7 +71,15 @@ def audit():
             assert files == {p.name for p in index.parent.glob("*.part")}
             if name in coverage:
                 for file in files:
-                    validate((index.parent / file).read_text())
+                    text = (index.parent / file).read_text()
+                    # R085a. Validate the two sketches exactly as sections.loft does.
+                    suffix = "  body0 = loft([plan0,plan1])\n}\n"
+                    if name in ("round7", "extend7") and text.endswith(suffix):
+                        assert i.startswith("fillet-variable-")
+                        assert text.count("  sketch ") == 2
+                        assert all(f"  sketch plan{n} on xy(" in text for n in range(2))
+                        text = text[:-len(suffix)] + "}\n"
+                    validate(text)
     writer = csv.writer(sys.stdout, lineterminator="\n")
     writer.writerow(["family", "inventory", "combined_pass", "unsupported", "excluded",
                      "fail", "refused", "initial_samples", "follow_up", "isolated_strict",

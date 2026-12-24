@@ -18,6 +18,19 @@ def same_loop(a, b):
     )
 
 
+def same_section(first, other):
+    """Match whole oriented loops bijectively, allowing a cyclic start."""
+    remaining = list(other)
+    for loop in first:
+        for i, candidate in enumerate(remaining):
+            if same_loop(loop, candidate):
+                remaining.pop(i)
+                break
+        else:
+            return False
+    return bool(first) and not remaining
+
+
 def through(p):
     sections = p["profiles"]
     levels = p["heights"]
@@ -27,7 +40,7 @@ def through(p):
         or any(b <= a for a, b in zip(levels, levels[1:]))
     ):
         raise Gap("need rising sections")
-    if any(len(s) != 1 or not same_loop(sections[0][0], s[0]) for s in sections):
+    if any(not same_section(sections[0], s) for s in sections):
         raise Gap("varying sections require smooth interpolation")
     return dict(
         shifted(dict(frame=p["frame"]), [0, 0, levels[0]]),
@@ -96,6 +109,16 @@ def unequal(p, points, distances):
 
 
 def variable(p, points, radii):
+    if p.get("kind") == "cylinder" and len(points) == len(radii) == 2:
+        from rounds import rims
+        from math import hypot
+        for point in points:
+            x, y, z = local(p, point)
+            if abs(z-p["height"]) + abs(hypot(x,y)-p["radius"]) > 1e-8:
+                raise Gap("need top rim witnesses")
+        if radii[0] != radii[1] or not 0 < radii[0] < min(p["radius"],p["height"]):
+            raise Gap("need a constant fitting rim radius")
+        return rims(p, [dict(act="fillet", points=points[:1], size=radii[0])])
     if p.get("kind") != "box" or len(points) != 2 or len(radii) != 2:
         raise Gap("need one upright box edge")
     w, d, h = p["size"]
@@ -124,6 +147,15 @@ def collapse(p):
 
 def render(request):
     request = collapse(request)
+    if request.get("op") == "fillet":
+        from families.pivot import floor
+        return floor(request["a"], request["feature"])
+    if request.get("action") == "offset":
+        from families.pivot import boss
+        return boss(request["a"], request["values"][0])
+    if request.get("op") == "chamfer":
+        from families.pivot import flare
+        return flare(request["a"], request["feature"])
     if request.get("kind") == "loft":
         return loft(
             request["frame"], request["profile"], request["top"], request["height"]
