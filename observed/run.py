@@ -32,7 +32,7 @@ def inventory():
 
 def run(output, compiler, adapter, jobs):
     categories, skipped = inventory()
-    if os.getenv("PARTDOWN_FAMILY_PILOT") == "1":
+    if os.getenv("PARTDOWN_FAMILY_PILOT") in ("1", "largest"):
         raise ValueError("use families/trial.py for pilot runs")
     if not __debug__ or any(
         os.environ.get(k) == "1" for k in ("PARTDOWN_OCCT_POINTS", "UPPART_POINT_EDGES")

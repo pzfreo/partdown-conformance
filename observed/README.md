@@ -8,6 +8,8 @@ The unit of comparison here is one original **Springcraft brep-conformance 3.1.1
 
 The [family pilot](families) tested three examples from each of 38 groups. Four groups advanced to broader testing and passed 117 of 118 cases. These pilot results are separate from the published score.
 
+The [three largest families](families/largest) yielded 13 additional strict passes across 188 pilot attempts. Only joined solid edges passed all three initial samples.
+
 | Original group | Passed | Failed | Refused | Unsupported | Excluded | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Booleans | 1,446 | 13 | 1 | 34 | 0 | 1,494 |

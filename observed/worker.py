@@ -389,6 +389,8 @@ def run(request, cli, root, index, convert=None):
 
 if __name__ == "__main__":
     convert = None
+    if os.environ.get("PARTDOWN_FAMILY_PILOT") == "largest":
+        from families.junctions import convert
     if os.environ.get("PARTDOWN_FAMILY_PILOT") == "1":
         from families.models import reduce_request as convert
     with tempfile.TemporaryDirectory() as directory:

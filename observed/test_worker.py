@@ -26,6 +26,92 @@ DRUM = dict(kind="cylinder", frame=FRAME, radius=5, height=4)
 
 
 class Observed(unittest.TestCase):
+    def test_largest_sample_is_frozen(self):
+        folder = Path(__file__).parent / "families"
+        with (folder / "inventory.csv").open() as f:
+            rows = list(csv.DictReader(f))
+        groups = dict(Counter(r["family"] for r in rows).most_common(3))
+        sample = {r["id"] for r in rows if r["sample"] and r["family"] in groups}
+        self.assertEqual(len(sample), 9)
+        folder = folder / "largest"
+        with (folder / "outcomes.csv").open() as f:
+            runs = list(csv.DictReader(f))
+        self.assertEqual({r["id"] for r in runs if r["group"] == "sample"}, sample)
+        self.assertEqual(
+            {r["id"] for r in runs if r["group"] == "remaining"},
+            {
+                r["id"]
+                for r in rows
+                if r["family"] == "Joined solid edges" and not r["sample"]
+            },
+        )
+        ids = {r["id"] for r in runs if r["outcome"] == "pass"}
+        self.assertEqual(len(ids), 13)
+        with (folder / "matches.csv").open() as f:
+            links = list(csv.DictReader(f))
+        self.assertEqual({r["id"] for r in links if r["role"] == "edit-1"}, ids)
+        with tarfile.open(folder / "inputs.tar.gz") as archive:
+            for member in archive:
+                self.assertEqual(
+                    member.name, checked(archive.extractfile(member).read()) + ".part"
+                )
+            self.assertTrue(all(r["source"] in archive.getnames() for r in links))
+
+    def test_floor_edges(self):
+        from families.junctions import convert
+
+        pocket = dict(BOX, size=[6, 4, 5], frame=dict(FRAME, origin=[2, 2, 2]))
+        stock = dict(op="difference", a=BOX, b=pocket)
+        feature = dict(
+            act="fillet", size=1, points=[[4, 2, 2], [2, 4, 2], [8, 3, 2], [4, 6, 2]]
+        )
+        text = source(convert(apply(stock, feature)))
+        self.assertEqual(text.count(" = extrude("), 5)
+        self.assertEqual(text.count(" = cut("), 1)
+        with self.assertRaises(Gap):
+            convert(apply(stock, dict(feature, points=feature["points"] * 2)))
+        with self.assertRaises(Gap):
+            convert(apply(stock, dict(feature, size=2)))
+
+    def test_ball_seam_tangency(self):
+        from families.junctions import ball_post
+
+        ball = dict(kind="sphere", radius=6, frame=FRAME)
+        post = dict(BOX, size=[2, 2, 9], frame=dict(FRAME, origin=[0, -1, 1]))
+        f = dict(points=[[0, 0, 6]], size=1)
+        shape = ball_post(ball, post, f)
+        loop = shape["a"]["a"]["a"]["profile"][0]
+        z = loop[1]["arc"]["center"]
+        contact = loop[0]["line"][1]
+        self.assertAlmostEqual(math.hypot(*z), 7)
+        self.assertAlmostEqual(math.hypot(*contact), 6)
+        self.assertAlmostEqual(math.dist(z, contact), 1)
+        self.assertIn("revolve(", source(shape))
+        with self.assertRaises(Gap):
+            ball_post(ball, post, dict(f, points=[[0, 0, 5]]))
+
+    def test_four_face_apex_becomes_ridge(self):
+        from families.polyhedron import unit, topology
+
+        planes = [([0, 0, -1], 0)]
+        for v in ([1, 0, 1], [-1, 0, 1], [0, 2, 1], [0, -2, 1]):
+            planes.append((unit(v), 10 / math.hypot(*v)))
+        self.assertEqual(tuple(map(len, topology(planes))), (5, 8, 5))
+        self.assertEqual(
+            tuple(map(len, topology([(n, d - 1) for n, d in planes]))), (6, 9, 5)
+        )
+
+    def test_polynomial_span_probe(self):
+        from families.spans import straight_spans
+
+        curve = dict(degree=2, knots=[0, 0, 0, 1, 1, 1], ctrl=[[0, 0], [1, 1], [2, 2]])
+        self.assertEqual(list(straight_spans(curve)), [True])
+        self.assertEqual(
+            list(straight_spans(dict(curve, ctrl=[[0, 0], [1, 1], [2, 0]]))), [False]
+        )
+        with self.assertRaises(ValueError):
+            list(straight_spans(dict(curve, weights=[1, 1, 1])))
+
     def test_pilot_sample_and_holdout(self):
         folder = Path(__file__).parent / "families"
         with (folder / "inventory.csv").open() as f:

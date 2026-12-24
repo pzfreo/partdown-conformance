@@ -90,11 +90,11 @@ def drilled(p, t):
     return result
 
 
-def hollow_round(p, feature):
-    """Inset a rounded rectangle, allowing the corner arc to disappear."""
+def round_rectangle(p):
+    """Validate the four arcs and tangent lines and return their centre bounds."""
     loop = p["profile"][0]
-    if len(p["profile"]) != 1 or len(loop) != 8 or len(feature["points"]) != 1:
-        raise Gap("need one rounded rectangle and one opening")
+    if len(p["profile"]) != 1 or len(loop) != 8:
+        raise Gap("need one rounded rectangle")
     if "line" in loop[0]:
         loop = loop[1:] + loop[:1]
     if not all("arc" in a and "line" in b for a, b in zip(loop[::2], loop[1::2])):
@@ -129,6 +129,14 @@ def hollow_round(p, feature):
             q = [v + r * u for v, u in zip(center, [math.cos(angle), math.sin(angle)])]
             if math.dist(q, loop[2 * i + 2 * j - 1]["line"][1 - j]) > 1e-10:
                 raise Gap("broken tangent")
+    return xs, ys, r
+
+
+def hollow_round(p, feature):
+    """Inset a rounded rectangle, allowing the corner arc to disappear."""
+    if len(feature["points"]) != 1:
+        raise Gap("need one opening")
+    xs, ys, r = round_rectangle(p)
     x, y, z = local(p, feature["points"][0])
     h, t = p["height"], feature["size"]
     if (
