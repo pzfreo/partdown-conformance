@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 19))
+ROUNDS = tuple(f"round{i}" for i in range(1, 21))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -25,6 +25,8 @@ BATCHES = {
     "extend13": ("round13", 6), "extend14": ("round14", 20),
     "extend15": ("round15", 5), "extend16": ("round16", 7),
     "extend17": ("round17", 15), "extend18": ("round18", 14),
+    "extend19": ("round19", 3),
+    "extend20": ("round20", 5),
 }
 EXPANSIONS = {k: v[0] for k, v in BATCHES.items()}
 
@@ -40,7 +42,7 @@ def plan(pilot="rims"):
             wins = Counter(samples[r["id"]] for r in csv.DictReader(f)
                            if (r["outcome"], r["result"]) == ("pass", "1e-7"))
         previous = set(samples)
-        if batch in ROUNDS[6:] and batch != "round9":
+        if batch in ROUNDS[6:] and batch not in ("round9", "round19", "round20"):
             if batch in ("round7", "round8"):
                 previous.update(plan("sections")[0])
             if batch in ("round14", "round18"):
@@ -55,6 +57,13 @@ def plan(pilot="rims"):
             if len(prefixes) != count or sorted(wins.values()) != [3, 3, 3]:
                 raise ValueError("need three strict triples")
             rows = [r for r in rows if r["id"].rsplit("-", 1)[0] in prefixes]
+        if batch == "round20":
+            with (HERE / "coverage/subgroups.csv").open() as f:
+                members = {(r["id"], r["family"]) for r in csv.DictReader(f)
+                           if r["batch"] == batch}
+            rows = [r for r in rows if (r["id"], r["family"]) in members]
+        if batch == "round19":
+            rows = [r for r in rows if r["id"].startswith("sweeps-within-a-bend-")]
         if batch == "round9":
             # One generator with a cylindrical or tapered wall, before or
             # after the root arc closes. Exclude the earlier cylinder pilot.
@@ -133,6 +142,9 @@ def trial(folder, ids, mode, pilot):
         UPPART=str(compiler),
     )
     pilot = EXPANSIONS.get(pilot, pilot)
+    if pilot in ("round19","round20"):
+        env["PARTDOWN_HEALING_TRIAL"] = "1"
+        env["PARTDOWN_SECTIONS_TRIAL"] = "1"
     if pilot == "round10":
         pilot = "round3"  # same capability set, including fillet_radii
     if pilot in ("round7", "round8", "round9"):

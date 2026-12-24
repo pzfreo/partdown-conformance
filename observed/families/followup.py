@@ -233,7 +233,10 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
-    if batch == "round18":
+    if batch in ("round19","round20"):
+        from families.bends import render as bends
+        text = bends(req)
+    elif batch == "round18":
         from families.envelopes import extensions
         text = extensions(req)
     elif batch == "round17":

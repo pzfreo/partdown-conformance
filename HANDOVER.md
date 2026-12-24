@@ -7,10 +7,16 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 [Feedback procedure](CLEAN_ROOM.md#what-may-cross-back) — For private tester feedback accept only the approved general question. Establish the rule independently before designing a test. Send only independently reproduced defects and their basis to UpPart.
 
 ## Resume here
+Rounds 19–20 added **23 isolated strict passes** in 26 attempts. Live
+and standalone results agree. The audit finds **632 distinct wins** among
+1,729 combined unsupported IDs. **1,097 remain**. Combined stays at
+3,011/5,217. No full run, push or CI. Two unequal spheroids and one
+varying loft remain unsupported. Next try one-bend rounded square paths
+and the planar special cases of spline slabs. No new compiler defect.
 
 Rounds 14–18 verified 106 strict passes across 45 pilots and 61 expanded
 cases with 566 standard programs for 714 requests. The [ledger](observed/families/coverage)
-now counts **609 isolated strict wins** among 1,729 unsupported cases.
+then counted **609 isolated strict wins** among 1,729 unsupported cases.
 **1,120 remain**. Combined remains 3,011/5,217. No full run, push or CI.
 
 The 24 round 17 cases include a valley at the radius limit. An earlier

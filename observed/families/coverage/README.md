@@ -13,9 +13,27 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 609 isolated wins comprise the previous 343
-and 266 additional passes below. Of 1,729 combined unsupported IDs,
-1,120 still lack a strict isolated win.
+distinct strict wins outside the combined passes. The 632 isolated wins comprise the previous 343
+and 289 additional passes below. Of 1,729 combined unsupported IDs,
+1,097 still lack a strict isolated win.
+
+## Partdown 2 rounds 19–20
+
+[Single bends and circular reductions](../bends.py) gave 6/9 and 9/9 strict
+pilots, followed by 3/3 and 5/5 on the corresponding expansions. Round 20
+uses [explicit subgroup membership](subgroups.csv) because generator names
+also include shapes outside the proof. Every pass repeated from standalone
+source. Rounds 14–20 together used 795 programs for 1,076 requests.
+
+A centred circle carried around one bend traces a toroidal sector. In
+the initial frame the centre of rotation is (R,0,L) and the outgoing
+tangent is (sin θ,0,cos θ). Clip a full revolution to the two radial
+planes, then join the straight runs. For reverse subtraction remove the
+sector and each run in turn. Identical corresponding loft sections
+interpolate to a prism. A rational quadratic quarter with perpendicular
+equal legs and middle weight √½ is a circular arc. Two such quarters on
+one meridian give a sphere. No ellipse is replaced by a circle. Two
+unequal spheroids and one varying loft in round 19 remain unsupported.
 
 ## Partdown 2 rounds 17–18
 
