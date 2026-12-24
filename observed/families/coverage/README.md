@@ -13,20 +13,44 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 847 isolated wins comprise the previous 343
-and 504 additional passes below. Of 1,729 combined unsupported IDs,
-835 now have a strict isolated win and 894 remain open. Seven wins came
+distinct strict wins outside the combined passes. The 852 isolated wins comprise the previous 343
+and 509 additional passes below. Of 1,729 combined unsupported IDs,
+840 now have a strict isolated win and 889 remain open. Seven wins came
 from 14 refusals and five from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 931 unresolved modelling cases.
-The historical family ledger contains 841 isolated wins because
+covers all 5,217 cases, leaving 926 unresolved modelling cases.
+The historical family ledger contains 846 isolated wins because
 six passes in rounds 27–28 lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,007 IDs in the post-combined trials. A blank means no
+path for the 1,018 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
+
+## Partdown 2 round 38
+
+The [nine pilots](round38/outcomes.csv) use [input section counts and gaps](bends.csv)
+from Springcraft's generated sweep paths. Three short gaps passed, followed
+by [both remaining cases](extend38/outcomes.csv), live and on replay.
+The six adjoining paths have zero gap, so no positive band width follows
+from this construction. Placed partial turns still lack sufficient evidence.
+
+For the [band construction](../separated.py), measure radial offset u
+outward from the path, |u|≤r. From the axis of bend A, a point on bend B
+at angle θ from the gap g has planar distance
+D = hypot(A−B+(B+u)cos θ, g+(B+u)sin θ). At fixed u the only interior
+stationary point in (0,π) maximizes the dot product with (A−B,g).
+By the triangle inequality D−A−u is nonincreasing in u. Take the minimum
+m of this clearance at u=r and both endpoints, in both directions.
+
+For each strip [lo,hi] of width less than m, revolve the exact clipped
+section and trim outside its sector up to radius A+(hi+lo+m)/2.
+That covers A+hi and stops before A+lo+m. Alternating the bends from
+the outside inward leaves the other bend entirely beyond the trim
+because all its completed offsets are at least lo. Reverse subtraction
+uses complementary fills in the same order. The straight runs come last.
+No polygonal approximation of any arc is involved.
 
 ## Partdown 2 round 37
 

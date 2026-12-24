@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 38))
+ROUNDS = tuple(f"round{i}" for i in range(1, 39))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -41,9 +41,10 @@ BATCHES = {
     "extend34": ("round34", 2),
     "extend35": ("round35", 3),
     "extend36": ("round36", 8),
+    "extend38": ("round38", 2),
 }
 EXPANSIONS = {k: v[0] for k, v in BATCHES.items()}
-SUBGROUPS = {"round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32", "round35", "round36"}
+SUBGROUPS = {"round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32", "round35", "round36", "round38"}
 
 
 def group26(i):
@@ -148,7 +149,16 @@ def group37(i):
     return "Room corners" if room else "Convex creases"
 
 
+def group38(i):
+    with (HERE / "coverage/bends.csv").open() as f:
+        row, = (r for r in csv.DictReader(f) if r["id"] == i)
+    if float(row["gap"]) > 0:
+        return "Short gaps"
+    return {"1": "Round adjoining", "8": "Rounded square adjoining"}[row["section_edges"]]
+
+
 GEOMETRY = {
+    "round38": group38,
     "round37": group37,
     "round36": group36,
     "round26": group26, "round27": group27, "round28": group28,
@@ -192,7 +202,7 @@ def plan(pilot="rims"):
                 members = {(r["id"], r["family"]) for r in csv.DictReader(f)
                            if r["batch"] == batch}
             rows = [r for r in rows if (r["id"], r["family"]) in members]
-            if batch == "round28":
+            if batch in ("round28","round38"):
                 assert all(r["family"] == "Path sweeps" for r in rows)
         if batch == "round34":
             rows = [r for r in rows if r["id"].startswith((
@@ -300,7 +310,7 @@ def trial(folder, ids, mode, pilot):
         UPPART=str(compiler),
     )
     pilot = EXPANSIONS.get(pilot, pilot)
-    if pilot in ("round19", "round20", "round21", "round28", "round30"):
+    if pilot in ("round19", "round20", "round21", "round28", "round30", "round38"):
         env["PARTDOWN_HEALING_TRIAL"] = "1"
         env["PARTDOWN_SECTIONS_TRIAL"] = "1"
     if pilot == "round10":

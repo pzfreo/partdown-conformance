@@ -8,6 +8,13 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 38](observed/families/coverage/README.md#partdown-2-round-38)
+added five strict live and replayed passes. All separated pairs of bends now pass. Nine adjoining pairs still lack a justified sector operation.
+Combined remains **3,011/5,217**. The **852 isolated wins** comprise
+840 unsupported, seven refusals and five failures. Remaining gaps are
+889 unsupported, seven refusals and 30 failures, plus 428 exclusions.
+Next audit the remaining generator groups and inspect the native STEP ambiguity cases.
+
 [Round 37](observed/families/coverage/README.md#partdown-2-round-37)
 added three strict passes, verified live and on replay.
 Combined remains **3,011/5,217**. The **847 isolated wins** comprise

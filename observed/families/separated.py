@@ -1,5 +1,5 @@
 """Two disjoint bend masks, axis-tangent sections and finite rim flats."""
-from math import cos, dist, hypot, pi, sin, sqrt, tau
+from math import ceil, cos, dist, hypot, pi, sin, sqrt, tau
 
 from families.bends import pieces
 from families.contacts import append
@@ -27,9 +27,26 @@ def clip(text, other, reach):
     return append_cut(text,plane,(bound,"-",section),h,-h)
 
 
-def bends(p, other=None, op=None, reverse=False):
+def bands(a, b, A, B, r, gap):
+    """Alternate radial strips, keeping each clipping cylinder clear of the other turn."""
+    def clearance(X, Y, turn):
+        return min(hypot(X-Y+(Y+r)*cos(t), gap+(Y+r)*sin(t))-X-r
+                   for t in (0,turn["angle"]))
+
+    margin = min(clearance(A,B,b),clearance(B,A,a))
+    require(margin > 0, "no positive clearance between equal radial offsets")
+    n = ceil(2*r/(0.95*margin))
+    for i in range(n):
+        hi,lo = r-2*r*i/n, r-2*r*(i+1)/n
+        for turn,X in ((a,A),(b,B)):
+            strip = rules.rect(hi-lo,4*r,X+(hi+lo)/2,0)
+            yield turn, X+(hi+lo+margin)/2, strip
+
+
+def bends(p, other=None, op=None, reverse=False, banded=False):
     track = p["path"]
-    require(len(track) in (4,5) and "line" in track[2])
+    require(len(track) > 2 and "line" in track[2], "adjoining bends have zero clearance for radial bands")
+    require(len(track) in (4,5))
     a, first = pieces(dict(p,path=track[:3]))
     b, last = pieces(dict(p,path=track[2:],frame=first[-1]["frame"]))
     rods = [first[0], *last]
@@ -43,24 +60,33 @@ def bends(p, other=None, op=None, reverse=False):
     # centre increases from its endpoint value by
     # 2u ((A-B)(1-cos t) + gap sin t), nonnegative on [0,pi].
     near = hypot(gap,B-r)
-    require(gap>0 and B>r and near>B+r)
+    require(gap>0 and B>r and (banded or near>B+r))
     limit = (near+B+r)/2
     reach = 4*(A+B)+sum(s["height"] for s in rods)+1
     if other:
         reach += dist(p["frame"]["origin"],other["frame"]["origin"])
         reach += sum(other.get("size",[]))+other.get("radius",0)+other.get("height",0)
     subtract = reverse and op=="difference"
+    if banded:
+        turns = bands(a,b,A,B,r,gap)
+    else:
+        turns = ([(a,A+2*r,None)] if subtract else [])+[(b,limit,None)]
     if subtract:
         text = source(dict(kind="box",frame=shifted(a,[-reach]*3)["frame"],size=[2*reach]*3))
     else:
-        text = sector(a)
-    for turn,L in ([(a,A+2*r)] if subtract else [])+[(b,limit)]:
+        text = None if banded else sector(a)
+    for turn,L,strip in turns:
         f,t = turn["frame"],turn["angle"]
         edges, = turn["profile"]
         section = outline(turn) if len(edges)>1 else loop(edges,0,0)
         support = place(f["origin"],[-v for v in f["y"]],f["x"])
         call = "cut" if subtract else "revolve"
-        text = append(text,support,section,call+"({plan},axis:y,at:0)")
+        if strip:
+            section = (section,"&",strip)
+        if text is None:
+            text = sweep(turn,section,True)
+        else:
+            text = append(text,support,section,call+"({plan},axis:y,at:0)")
         R = 2*L
         x,y = (0,R) if t==pi/2 else (R*cos(t),R*sin(t))
         inside = (rules.arc([-R,0],[R,0],[0,R]),"&",rules.arc([-x,-y],[x,y],[y,-x]))
@@ -124,7 +150,7 @@ def horn(p, other=None, op=None, reverse=False, rotate=False):
     return add_tool(text,other,op=="difference")
 
 
-def render(req):
+def render(req, banded=False):
     op = req.get("op")
     if op=="fillet":
         p, feature = req["a"],req["feature"]
@@ -135,7 +161,10 @@ def render(req):
         require(h>R>r>0 and R-r>1e-6)
         d,k = R-r,r/sqrt(2)
         return sweep(p,path([0,0],[R,0],[R,h-r],[d,h,d+k,h-r+k],[0,h]),True)
-    for kind,make in (("sweep",bends),("revolve",horn)):
+    def turns(*args):
+        return bends(*args,banded=banded)
+
+    for kind,make in (("sweep",turns),("revolve",horn)):
         if req.get("kind")==kind:
             return make(req)
         if op in ("union","intersection","difference"):

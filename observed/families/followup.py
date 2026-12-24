@@ -236,7 +236,10 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
-    if batch == "round37":
+    if batch == "round38":
+        from families.separated import render as separated
+        text = separated(req, banded=True)
+    elif batch == "round37":
         from families.creases import render as creases
         text = creases(req)
     elif batch in ("round35","round36"):

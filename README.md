@@ -16,7 +16,7 @@ Start with [examples/](examples), the 387 shared programs rewritten using only r
 
 The [original Springcraft judge](results/combined) passed **3,011 of 5,217 cases (57.72%)** with native UpPart and syntax observed in public designs. That includes 2,999 strict geometry passes and 12 permitted refusals. A full case can require several builds, measurements and transformations. The separate program scores below measure individual files.
 
-The full run retained all 2,793 prior passes and added 218, including all 180 wins from the first three [family trials](observed/families). The [case lookup](observed/families/coverage/cases.csv) lists all 5,217 published outcomes alongside the latest isolated recordings. [Follow-up tests](observed/families/coverage) have passed 847 additional cases at 1e-7 in isolation, including 835 previously unsupported cases, seven refusals and five failures. The published full-run score is unchanged.
+The full run retained all 2,793 prior passes and added 218, including all 180 wins from the first three [family trials](observed/families). The [case lookup](observed/families/coverage/cases.csv) lists all 5,217 published outcomes alongside the latest isolated recordings. [Follow-up tests](observed/families/coverage) have passed 852 additional cases at 1e-7 in isolation, including 840 previously unsupported cases, seven refusals and five failures. The published full-run score is unchanged.
 
 ## Individual program results
 
