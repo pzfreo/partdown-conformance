@@ -24,9 +24,29 @@ six passes in rounds 27–28 lie outside its inventory.
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,018 IDs in the post-combined trials. A blank means no
+path for the 1,021 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
+
+## Partdown 2 round 39
+
+[All nine pilots](round39/outcomes.csv) repeated B15 ambiguity both live
+and in standalone replay. The [split sections](../quarters.py) retain the
+finite flat on each cylinder and convex polygon and retain the shell's
+inner and outer radii. Bisect the quarter circle at M. For chord midpoint O,
+the centre is O−(M−O)/(√2−1). Project each new chord midpoint radially to
+get the corresponding through point. This changes the sketch subdivision
+without changing the surface. No expansion or credit.
+
+The [cylinder diagnostic](../../../original/examples/rim.rs) isolates the
+first rim. Its STEP face selects the outer spindle sheet. At half the
+tube radius above the arc centre, the radial exit must be flat radius
+plus √3/2 times tube radius. The native reader found that exit at
+3.837780302575 and another at 3.836894018890, exactly the excluded
+sheet where the flat radius is subtracted. Of 4,096 independent points
+in the bounding box, 865 disagreed and 234 were ambiguous. This
+establishes a reader problem on this input. It does not establish
+the cause of every B15 failure.
 
 ## Partdown 2 round 38
 

@@ -236,7 +236,10 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
-    if batch == "round38":
+    if batch == "round39":
+        from families.quarters import render as quarters
+        text = quarters(req)
+    elif batch == "round38":
         from families.separated import render as separated
         text = separated(req, banded=True)
     elif batch == "round37":

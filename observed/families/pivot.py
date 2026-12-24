@@ -86,7 +86,7 @@ def tight(p, feature, block=None):
     return text
 
 
-def render(req):
+def render(req, split=False):
     if req.get("op") == "difference":
         a,b = req["a"],req["b"]
         require(a.get("kind") == "box" and b.get("kind") == "extrude")
@@ -110,10 +110,32 @@ def render(req):
             require(dist(arc["center"],[x,y]) < EPS and arc["radius"] == r)
         return tight(p,edit["feature"],block)
     require(len(arcs) == 6 and block is None, "need rounded L")
-    return elbow(p,arcs,edit["feature"],req["feature"] if req["op"]=="shell" else None)
+    return elbow(p,arcs,edit["feature"],req["feature"] if req["op"]=="shell" else None,split)
 
 
-def elbow(p,arcs,f,shell):
+def bisect(start, steps):
+    # For a quarter turn from A to B with midpoint M, its centre is
+    # the chord midpoint O displaced by -(M-O)/(sqrt(2)-1).
+    out = []
+    for step in steps:
+        end = step[:2]
+        if len(step)==2:
+            out.append(step)
+        else:
+            mid = step[2:]
+            o = [(x+y)/2 for x,y in zip(start,end)]
+            c = [x-(m-x)/(sqrt(2)-1) for x,m in zip(o,mid)]
+            r = dist(c,mid)
+            require(max(abs(dist(c,v)-r) for v in (start,end))<EPS)
+            for a,b in ((start,mid),(mid,end)):
+                v = [(x+y)/2-z for x,y,z in zip(a,b,c)]
+                scale = r/dist(v,[0,0])
+                out.append(b+[x+scale*y for x,y in zip(c,v)])
+        start = end
+    return out
+
+
+def elbow(p,arcs,f,shell,split=False):
     """Start with the re-entrant quarter turn. Overlap it with two rounded arms."""
     from rounds import sweep
     h, r = p["height"], f["size"]
@@ -146,6 +168,8 @@ def elbow(p,arcs,f,shell):
         pts.append([far,h])
     pts.append([far,0])
     core = shifted(p,[cx,cy,0])
+    if split:
+        pts = bisect([R,0],pts)
     text = sweep(core,path([R,0],*pts),rotary=True)
     support = place(core["frame"]["origin"], p["frame"]["z"], p["frame"]["x"])
     crop = (rules.rect(3*far,3*far,0,0), "-", rules.rect(extent,extent,-extent/2,-extent/2))
@@ -172,8 +196,13 @@ def elbow(p,arcs,f,shell):
             text = piece(text,p,[0,height-big,inset],"x",height-big-bottom,
                          profile(inset,width-inset,rad,depth,False),cut)
         for i in (0,1,2,4,5):
-            text = piece(text,p,[*centers[i],inset],"x",None,
-                         profile(0,big-inset,rad,depth,True),cut)
+            shape = profile(0,big-inset,rad,depth,True)
+            if split:
+                k = rad/sqrt(2)
+                steps = [[big-r,0],[big-inset,rad,big-r+k,rad-k],
+                         [big-inset,depth],[0,depth]]
+                shape = path([0,0],*bisect([0,0],steps))
+            text = piece(text,p,[*centers[i],inset],"x",None,shape,cut)
     return text
 
 

@@ -8,6 +8,13 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 39](observed/families/coverage/README.md#partdown-2-round-39)
+reproduced nine B15 failures live and on replay. A radial ray through the first cylinder end confirms a spurious inner sheet intersection.
+Combined remains **3,011/5,217**. The **852 isolated wins** comprise
+840 unsupported, seven refusals and five failures. Remaining gaps are
+889 unsupported, seven refusals and 30 failures, plus 428 exclusions.
+Next isolate the reader change outside scoring and audit the open generator groups.
+
 [Round 38](observed/families/coverage/README.md#partdown-2-round-38)
 added five strict live and replayed passes. All separated pairs of bends now pass. Nine adjoining pairs still lack a justified sector operation.
 Combined remains **3,011/5,217**. The **852 isolated wins** comprise
