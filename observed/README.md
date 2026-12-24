@@ -2,6 +2,8 @@
 
 The unit of comparison here is one original **Springcraft brep-conformance 3.1.1** case, seed 1. A single case can request a series of different builds, transformations, measurements and comparisons. A case gets one verdict from the [upstream runner](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/run.rs). The [frozen evidence suite](../evidence/README.md) separately measures individual programs. The shared examples overlap those programs.
 
+For new compiler comparisons use the [standalone suite](../suite). It records each request during the live run. The source archive and reconstructed links below are retained for historical comparison.
+
 ## Results
 
 **2,793 of 5,217 original cases passed (53.54%).** Of those, 2,781 passed at the strictest geometry tier of 1e-7. The other 12 were fillets at a limit where the original judge accepts refusal. A further 26 failed checks, 11 were refused without credit, 1,959 were unsupported and 428 were excluded. No crashes occurred. This measures the current adapter and native compiler. It does not establish an upper bound on Partdown.

@@ -1,0 +1,25 @@
+{
+  "case": "chamfer-analytic-pairs-off-axis-39354a7b8fe7e0ce",
+  "steps": [
+    {
+      "request": "ef21f91edaf714262d46a9cd8e2d3e0f750e33b9fef31b5bcaa6b5890c3eaa46",
+      "op": "torus",
+      "file": "01-torus.part"
+    },
+    {
+      "request": "ee66357494ed76c84d73f300626fab9e6cac91aac061efc09876ba9b8d9cbc0f",
+      "op": "cylinder",
+      "file": "02-cylinder.part"
+    },
+    {
+      "request": "ba375afc5d7ff8c1eb431acb76a9d87f10843bfe37811b1e214f245c9a574a8b",
+      "op": "difference",
+      "file": "03-difference.part"
+    },
+    {
+      "request": "e3fb6eb964c7364ceb7701eb90ae1f58d200cf0e90f8d5b16b157cef04c163eb",
+      "op": "chamfer",
+      "unsupported": "edge selection on a composite"
+    }
+  ]
+}

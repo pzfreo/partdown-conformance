@@ -1,0 +1,9 @@
+partdown 2
+part "Benchmark" {
+  sketch plan0 on place(origin:[0.0,0.0,0.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r0_0 = circle(r:12.0,center:[0,0])
+    r0_1 = circle(r:6.5,center:[0,0])
+    r0_2 = r0_0 - r0_1
+  }
+  body0 = extrude(plan0,2.5)
+}

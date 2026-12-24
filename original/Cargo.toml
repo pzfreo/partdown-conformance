@@ -3,14 +3,20 @@ name = "partdown-original"
 version = "0.1.0"
 edition = "2024"
 publish = false
+default-run = "partdown-original"
 
 [dependencies]
 brep-conformance = { path = "../upstream/suite" }
 brep-protocol = { path = "../upstream/protocol" }
 serde_json = "1"
-quiddity = { version = "=0.7.3", default-features = false, features = ["json"] }
+partdown-measure = { path = ".." }
 springrep = { version = "=2.6.1", optional = true }
 
 [features]
 supplement = ["dep:springrep"]
 observed = ["dep:springrep"]
+
+[[bin]]
+name = "uppart-driver"
+path = "../suite/drivers/uppart.rs"
+required-features = ["observed"]

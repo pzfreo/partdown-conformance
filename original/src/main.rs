@@ -4,7 +4,7 @@ use brep_protocol::{
     Kernel, Refusal,
     model::{Primitive, Side},
 };
-use quiddity::kernel::{
+use partdown_measure::quiddity::kernel::{
     Part,
     classify::{Classifier, State},
     read_step,
@@ -51,11 +51,17 @@ impl Drop for Bridge {
     }
 }
 impl Bridge {
-    fn new(cli: &str, negative: bool) -> Result<Self, String> {
-        let mut worker = Command::new("python3")
+    fn new(cli: &str, negative: bool, session: Option<(&str, &str)>) -> Result<Self, String> {
+        let mut command = Command::new("python3");
+        if let Some((_, order)) = session {
+            command.env("PARTDOWN_ORDER", order);
+        }
+        let mut worker = command
             .args([
                 "-B",
-                if cfg!(feature = "observed") {
+                if let Some((script, _)) = session {
+                    script
+                } else if cfg!(feature = "observed") {
                     "observed/worker.py"
                 } else if cfg!(feature = "supplement") {
                     "experimental/worker.py"
@@ -107,6 +113,12 @@ impl Bridge {
     }
     fn export(&mut self, recipe: &Value) -> R<Export> {
         let reply = self.request(recipe);
+        if let Some(msg) = reply["timeout"].as_str() {
+            std::panic::panic_any(brep_protocol::TimedOut(msg.into()));
+        }
+        if let Some(msg) = reply["crash"].as_str() {
+            panic!("{msg}");
+        }
         if let Some(msg) = reply["unsupported"].as_str() {
             return Err(Refusal::unsupported(msg));
         }
@@ -636,8 +648,35 @@ fn main() -> Result<(), String> {
     if cases.iter().any(|c| c.refuse != negative) {
         return Err("run rejection cases separately".into());
     }
+    // Springcraft starts a separate calibration kernel, then dispatches
+    // cases in corpus order with exactly one reset after each case.
+    let script = match env::var("PARTDOWN_SUITE_MODE").as_deref() {
+        Err(_) => None,
+        Ok("record" | "replay") if !cfg!(feature = "observed") || threads != 1 => {
+            return Err("suite requires --features observed and one thread".into());
+        }
+        Ok("record") => Some("suite/record.py"),
+        Ok("replay") => Some("suite/replay.py"),
+        _ => return Err("unknown suite mode".into()),
+    };
+    let order = cases
+        .iter()
+        .map(|c| c.id.as_str())
+        .collect::<Vec<_>>()
+        .join("\n");
+    let sessions = AtomicUsize::new(0);
     let result = run::run(
-        || Bridge::new(&args[1], negative),
+        || {
+            let session = script.map(|path| {
+                let ids = if sessions.fetch_add(1, Ordering::Relaxed) == 0 {
+                    ""
+                } else {
+                    &order
+                };
+                (path, ids)
+            });
+            Bridge::new(&args[1], negative, session)
+        },
         &cases,
         threads,
         None,

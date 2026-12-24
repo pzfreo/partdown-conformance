@@ -1,0 +1,21 @@
+partdown 2
+part "Benchmark" {
+  sketch plan0 on place(origin:[0.0,0.0,0.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r0_0 = rect(11.5,6.5,center:[5.75,3.25])
+  }
+  body0 = extrude(plan0,9.5)
+  sketch plan1 on place(origin:[3.5,2.5,6.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r1_0 = rect(590.00,590.00,center:[0,0])
+    r1_1 = rect(8.0,2.5,center:[4.0,1.25])
+    r1_2 = r1_0 - r1_1
+  }
+  body1 = cut(plan1,from:-3.5,depth:3.5)
+  sketch plan2 on place(origin:[3.5,2.5,6.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r2_0 = rect(590.00,590.00,center:[0,0])
+  }
+  body2 = cut(plan2,depth:295.00)
+  sketch plan3 on place(origin:[3.5,2.5,6.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r3_0 = rect(590.00,590.00,center:[0,0])
+  }
+  body3 = cut(plan3,from:-298.50,depth:295.00)
+}

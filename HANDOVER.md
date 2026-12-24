@@ -1,5 +1,9 @@
 # Partdown conformance handover
 
+## Standalone Springcraft suite in progress
+
+The published 2793-pass live run is the comparison target. The two isolated family pilots stay disabled. Recording uses one Springcraft thread per process and a separate calibration kernel. The worker receives corpus order directly, writes each case index on reset and returns an order receipt. Replay uses the Rust judge bridge with a separate Python lookup worker and an external driver. The first 75 cases replayed identically. The fresh live recording matched all 5217 historical outcomes, results and reasons. All 32506 case files match historical bytes. The only omitted sources are the two calibration cylinders and their intersection. Next compare a complete standalone replay with observed/reports/outcomes.csv and archive the new results separately. UpPart stays on default features.
+
 ## Original judge with observed syntax only
 
 The [largest three follow-up](https://github.com/pzfreo/partdown-conformance/tree/main/observed/families/largest) reused the nine frozen samples. Joined solid edges passed 3/3 then 8/179 more. Cuts passed 2/3. Splines passed 0/3. Only joined edges advanced. The 13 new strict passes in 188 attempts are separate from the 117 earlier wins and the 2793 published passes. No full rerun. All 444 programs parsed on the default compiler. The 30 controls passed.

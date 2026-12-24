@@ -1,0 +1,25 @@
+{
+  "case": "chamfer-removes-a-hole-in-its-wedge-11db43ff26370f35",
+  "steps": [
+    {
+      "request": "82341afeb09b5e9ea9a2aea4b6a812d8203098590a3999b98d4a325a7569f5fd",
+      "op": "box",
+      "file": "01-box.part"
+    },
+    {
+      "request": "35e43e9ea3d1fcedaa83553c7651ddd145d8264afc8d7d3e4fdceec2fa6d7dda",
+      "op": "cylinder",
+      "file": "02-cylinder.part"
+    },
+    {
+      "request": "2e8425fb70b6fe83234e193660bbcf6c309de18a534d2b25dcbbcf1f9aad5a04",
+      "op": "difference",
+      "file": "03-difference.part"
+    },
+    {
+      "request": "ad2871469574c36b2f138e679f6e3a17c6f65397811d9ede83b5af919c36212e",
+      "op": "chamfer",
+      "unsupported": "edge selection on a composite"
+    }
+  ]
+}

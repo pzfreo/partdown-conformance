@@ -1,0 +1,11 @@
+partdown 2
+part "Benchmark" {
+  sketch plan0 on xz(-0.0) {
+    r0_0 = circle(r:0.8873617949982666,center:[3.037988124029875,0])
+  }
+  body0 = revolve(plan0,axis:y,at:0.0)
+  sketch plan1 on place(origin:[0.0,-7.850699838056284,-7.850699838056284],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r1_0 = rect(7.850699838056284,15.701399676112567,center:[3.925349919028142,7.850699838056284])
+  }
+  body1 = extrude(plan1,15.701399676112567)
+}

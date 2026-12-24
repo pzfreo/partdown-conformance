@@ -1,0 +1,25 @@
+{
+  "case": "fillet-runs-on-past-a-narrow-chamfer-3cbcefc4f6f9fcf5",
+  "steps": [
+    {
+      "request": "6f7c38fab8f95e2bdeafd9508fa81e3301ea14f6b49d83a32ef253503923207f",
+      "op": "box",
+      "file": "01-box.part"
+    },
+    {
+      "request": "31a5f84f807b66da151cb95d5cefe9f291e30a852ee84cb3857a455437a36706",
+      "op": "extrude",
+      "file": "02-extrude.part"
+    },
+    {
+      "request": "3cf35bdab5d0a82b5e84e7213b61bc5f1bc6c77bbcfb02a8a58f415b0a04e832",
+      "op": "difference",
+      "file": "03-difference.part"
+    },
+    {
+      "request": "8355a4aac5268aec33ead066df24f0b4254d50a812fa348f71a58fe738e03ef5",
+      "op": "fillet",
+      "unsupported": "edge selection on a composite"
+    }
+  ]
+}

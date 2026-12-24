@@ -1,0 +1,11 @@
+partdown 2
+part "Benchmark" {
+  sketch plan0 on place(origin:[0.0,0.0,0.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r0_0 = rect(11.0,7.0,center:[5.5,3.5])
+  }
+  body0 = extrude(plan0,8.5)
+  sketch plan1 on place(origin:[5.5,2.5,4.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r1_0 = rect(4.0,4.5,center:[2.0,2.25])
+  }
+  body1 = extrude(plan1,4.5)
+}

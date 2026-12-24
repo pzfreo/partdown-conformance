@@ -1,0 +1,13 @@
+partdown 2
+part "Benchmark" {
+  sketch plan0 on place(origin:[0.0,0.0,30.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r0_0 = circle(r:75.0,center:[0,0])
+  }
+  body0 = extrude(plan0,80.0)
+  sketch plan1 on xz(-0.0) {
+    r1_0 = rect(60.0,100.0,center:[30.0,50.0])
+    r1_1 = path([188.00,-320.00],arc([-68.00,320.00],through:[-260.00,-128.00]))
+    r1_2 = r1_0 & r1_1
+  }
+  body1 = cut(plan1,axis:y,at:0.0)
+}

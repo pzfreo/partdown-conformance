@@ -1,0 +1,11 @@
+partdown 2
+part "Benchmark" {
+  sketch plan0 on xz(-0.0) {
+    r0_0 = path([0,-6.390052447975871],arc([0,6.390052447975871],through:[6.390052447975871,0]))
+  }
+  body0 = revolve(plan0,axis:y,at:0.0)
+  sketch plan1 on xz(-0.0) {
+    r1_0 = path([15.522458835206688,-9.138796439678794],arc([15.522458835206688,9.138796439678794],through:[24.661255274885484,0]))
+  }
+  body1 = cut(plan1,axis:y,at:15.522458835206688,outside:true)
+}

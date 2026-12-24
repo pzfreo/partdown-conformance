@@ -1,0 +1,126 @@
+"""Checks for the transport, selection, recording and recovery boundaries."""
+
+import contextlib
+import hashlib
+import io
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+
+from compare import compare
+from protocol import digest
+from replay import Replay, invoke, lookup
+from run import check_report, resume, write
+
+
+class SuiteTests(unittest.TestCase):
+    def setUp(self):
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        self.root = Path(d.name)
+
+    def test_nested_step(self):
+        request = {
+            "op": "difference",
+            "a": {"text": "blob", "op": "read"},
+            "b": {"kind": "box"},
+        }
+        expected = (
+            b'{"a":{"op":"read","text":"<step>"},"b":{"kind":"box"},"op":"difference"}'
+        )
+        self.assertEqual(digest(request), hashlib.sha256(expected).hexdigest())
+        self.assertEqual(request["a"]["text"], "blob")
+
+    def test_repeat(self):
+        from record import Recorder
+
+        r = Recorder(self.root)
+        request = {"kind": "cylinder"}
+        r.record(request, "partdown 2\n", None)
+        r.record({"op": "union"}, None, "cannot translate")
+        r.record(request, "partdown 2\n", None)
+        r.finish()
+        steps = json.loads((self.root / "index.json").read_text())["steps"]
+        self.assertEqual(len(steps), 3)
+        self.assertEqual(steps[0], steps[2])
+        self.assertEqual(steps[0]["file"], "01-cylinder.part")
+        self.assertEqual(len(lookup(self.root)), 2)
+        self.assertEqual(
+            Replay(self.root).build({"op": "union"}, self.root, 1),
+            {"unsupported": "cannot translate"},
+        )
+
+    def test_missing(self):
+        self.assertEqual(
+            Replay(self.root).build({}, self.root, 0),
+            {"unsupported": "no program recorded"},
+        )
+
+    def test_malformed(self):
+        (self.root / "index.json").write_text("[]")
+        self.assertIn("crash", Replay(self.root).build({}, self.root, 0))
+
+    def test_driver(self):
+        def driver(code, timeout=2):
+            return invoke(
+                [sys.executable, "-c", code],
+                self.root / "x.part",
+                self.root / "x.step",
+                timeout,
+            )
+
+        self.assertEqual(driver("""print('{"empty":true}')"""), {"empty": True})
+        self.assertEqual(driver("""print('{"refused":"no"}')"""), {"failed": "no"})
+        self.assertEqual(driver("""print('{"crash":"bad"}')"""), {"crash": "bad"})
+        self.assertIn("crash", driver("exit(1)"))
+        self.assertIn("timeout", driver("import time; time.sleep(10)", 0.05))
+        with self.assertRaises(ValueError):
+            driver("""print('{"step":true}')""")
+        with self.assertRaises(ValueError):
+            driver("""print('{"empty":true}');print('{}')""")
+        step = driver(
+            """import sys;open(sys.argv[2],'w').write('STEP');print('{"step":true}')"""
+        )
+        self.assertEqual(Path(step["path"]).read_text(), "STEP")
+
+    def test_receipt(self):
+        report = dict(
+            suite="1",
+            contract="1",
+            kernel=dict(name="partdown-observed", tolerance=1e-7),
+            tolerance=1e-7,
+            cases=[dict(id=k, outcome="pass", result="1e-7") for k in "ab"],
+        )
+        self.assertEqual(len(check_report(report, list("ab"), list("ba"), "1")), 2)
+        with self.assertRaises(ValueError):
+            check_report(report, list("ba"), list("ba"), "1")
+        report["tolerance"] = 1e-6
+        with self.assertRaises(ValueError):
+            check_report(report, list("ab"), list("ba"), "1")
+
+    def test_resume(self):
+        items = {
+            "a": dict(category="x", excluded=""),
+            "b": dict(category="y", excluded="reason"),
+        }
+        saved = resume(self.root, items, {"driver": "a"})
+        saved["a"] = ("fail", "fail", "detail")
+        write(self.root, items, saved)
+        self.assertEqual(resume(self.root, items, {"driver": "a"}), saved)
+        with self.assertRaises(ValueError):
+            resume(self.root, items, {"driver": "b"})
+
+    def test_comparison(self):
+        a, b = self.root / "a", self.root / "b"
+        a.write_text("id,outcome\nx,pass\ny,fail\n")
+        b.write_text("id,outcome\nx,fail\ny,pass\n")
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            self.assertTrue(compare(a, b))
+            self.assertFalse(compare(a, a))
+        self.assertIn("x\tpass\tfail", output.getvalue())
+
+
+if __name__ == "__main__":
+    unittest.main()

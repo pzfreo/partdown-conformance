@@ -6,6 +6,8 @@ A shared set of Partdown 2 files for testing CAD compilers. Run any implementati
 
 [Compare another producer’s STEP exports](SHARED.md) against the same 387 inputs and an UpPart baseline. The shared input files do not use UpPart’s point selector.
 
+[Run the standalone Springcraft suite](suite/README.md) with any Partdown compiler. Each [case](suite/cases) contains numbered, self-contained programs and an ordered request index. The runner uses Springcraft’s own judge. Only the driver needs to know how to call your compiler. See a [worked case](suite/cases/box-box-e228192c31259d78/index.json).
+
 Start with [examples/](examples), the 387 shared programs rewritten using only rules observed in public Partdown designs. CI compares every file and the manifest with the [OBSERVED archive](evidence/README.md). The original [cases/](cases) remain frozen for historical comparisons.
 
 [experimental/](experimental/README.md) holds the proposed UpPart syntax, separate examples and trial results. Those trials are excluded from standard Partdown scores.

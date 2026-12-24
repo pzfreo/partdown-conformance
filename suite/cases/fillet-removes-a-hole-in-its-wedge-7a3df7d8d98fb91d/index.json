@@ -1,0 +1,25 @@
+{
+  "case": "fillet-removes-a-hole-in-its-wedge-7a3df7d8d98fb91d",
+  "steps": [
+    {
+      "request": "82341afeb09b5e9ea9a2aea4b6a812d8203098590a3999b98d4a325a7569f5fd",
+      "op": "box",
+      "file": "01-box.part"
+    },
+    {
+      "request": "660956a3447f65ec3de2f9392f213f6b6fc2b641ea60bffdd7fb06a680e2753f",
+      "op": "cylinder",
+      "file": "02-cylinder.part"
+    },
+    {
+      "request": "0a7e1c6749adc405c7261a251e853db703fb978ebce9e97ee11a535b0bddde4b",
+      "op": "difference",
+      "file": "03-difference.part"
+    },
+    {
+      "request": "0e5a56f2c744bd330e666a77939dfa7b4352e95d8e91163095511232fb7d07e1",
+      "op": "fillet",
+      "unsupported": "edge selection on a composite"
+    }
+  ]
+}

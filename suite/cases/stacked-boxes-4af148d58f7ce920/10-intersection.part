@@ -1,0 +1,33 @@
+partdown 2
+part "Benchmark" {
+  sketch plan0 on place(origin:[4.0,0.0,0.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r0_0 = rect(3.0,6.0,center:[1.5,3.0])
+  }
+  body0 = extrude(plan0,2.0)
+  sketch plan1 on place(origin:[0.0,1.0,2.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r1_0 = rect(3.0,4.0,center:[1.5,2.0])
+  }
+  body1 = extrude(plan1,3.0)
+  sketch plan2 on place(origin:[2.0,2.0,5.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r2_0 = rect(5.0,4.0,center:[2.5,2.0])
+  }
+  body2 = extrude(plan2,2.0)
+  sketch plan3 on place(origin:[1.0,4.0,7.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r3_0 = rect(4.0,4.0,center:[2.0,2.0])
+  }
+  body3 = extrude(plan3,1.0)
+  sketch plan4 on place(origin:[1.9246524467590405,1.5726081736929356,-1.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r4_0 = rect(912.6051834000483288,912.6051834000483288,center:[0,0])
+  }
+  body4 = cut(plan4,depth:456.3025917000241644)
+  sketch plan5 on place(origin:[1.9246524467590405,1.5726081736929356,-1.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r5_0 = rect(912.6051834000483288,912.6051834000483288,center:[0,0])
+  }
+  body5 = cut(plan5,from:-466.3025917000241644,depth:456.3025917000241644)
+  sketch plan6 on place(origin:[1.9246524467590405,1.5726081736929356,-1.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r6_0 = rect(912.6051834000483288,912.6051834000483288,center:[0,0])
+    r6_1 = circle(r:2.078387304554065,center:[0,0])
+    r6_2 = r6_0 - r6_1
+  }
+  body6 = cut(plan6,from:-10.0,depth:10.0)
+}

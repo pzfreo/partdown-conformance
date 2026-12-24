@@ -1,0 +1,27 @@
+partdown 2
+part "Benchmark" {
+  sketch plan0 on xz(-5.356457690103958) {
+    r0_0 = path([5.272349554008992,0.7073535130391218],arc([5.272349554008992,8.04850433181056],through:[8.942924963394711,4.377928922424841]))
+  }
+  body0 = revolve(plan0,axis:y,at:5.272349554008992)
+  sketch plan1 on place(origin:[2.0,4.0,0.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r1_0 = rect(6.0,3.0,center:[3.0,1.5])
+  }
+  body1 = cut(plan1,from:-1.0,depth:1.0)
+  sketch plan2 on place(origin:[4.0,0.0,1.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r2_0 = rect(4.0,5.0,center:[2.0,2.5])
+  }
+  body2 = cut(plan2,from:-2.0,depth:2.0)
+  sketch plan3 on place(origin:[1.0,3.0,3.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r3_0 = rect(2.0,6.0,center:[1.0,3.0])
+  }
+  body3 = cut(plan3,from:-2.0,depth:2.0)
+  sketch plan4 on place(origin:[1.0,3.0,5.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r4_0 = rect(3.0,4.0,center:[1.5,2.0])
+  }
+  body4 = cut(plan4,from:-2.0,depth:2.0)
+  sketch plan5 on place(origin:[1.0,3.0,7.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r5_0 = rect(4.0,6.0,center:[2.0,3.0])
+  }
+  body5 = cut(plan5,from:-3.0,depth:3.0)
+}

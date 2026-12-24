@@ -1,0 +1,25 @@
+{
+  "case": "fillet-rim-of-a-bore-across-a-tangent-edge-7cba635fc240bb20",
+  "steps": [
+    {
+      "request": "c86ad86e6500806bc7394ac4f51c945c2434d3b22fc417d5d426cd2f5aa744e7",
+      "op": "extrude",
+      "file": "01-extrude.part"
+    },
+    {
+      "request": "e793889ace374bb84e8bb13194ca1f310f27765e71d8812a87cfa060bfaef62f",
+      "op": "cylinder",
+      "file": "02-cylinder.part"
+    },
+    {
+      "request": "cdfee80d893a0c159297460c92864ce8824b2a29bc1fcc401c17dc4561bfa8a5",
+      "op": "difference",
+      "file": "03-difference.part"
+    },
+    {
+      "request": "80f4ca0a59f22df6380559bebde093cd5e54ac1661888a6ccc5dc0b4c4bbfaf9",
+      "op": "fillet",
+      "unsupported": "edge selection on a composite"
+    }
+  ]
+}

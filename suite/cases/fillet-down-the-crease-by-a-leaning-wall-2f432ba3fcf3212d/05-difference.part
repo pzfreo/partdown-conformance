@@ -1,0 +1,49 @@
+partdown 2
+part "Benchmark" {
+  sketch plan0 on place(origin:[-130.0,-130.0,-130.0],z:[0,0,1],x:[1,0,0]) {
+    r0_0 = rect(252.0,252.0,center:[126.0,126.0])
+  }
+  body0 = extrude(plan0,252.0)
+  sketch plan1 on place(origin:[-1.0452846326765348,-0.0,-9.945218953682733],z:[0.10452846326765347,0.0,0.9945218953682733],x:[0.9945218953682733,0.0,-0.10452846326765347]) {
+    r1_0 = rect(60.0,60.0,center:[30.0,30.0])
+  }
+  body1 = cut(plan1,from:-60.0,depth:60.0)
+  sketch plan2 on place(origin:[-156.0,-146.0,-146.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r2_0 = rect(146.0,292.0,center:[73.0,146.0])
+  }
+  body2 = extrude(plan2,292.0)
+  sketch plan3 on place(origin:[24.0,-146.0,-146.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r3_0 = rect(112.0,292.0,center:[56.0,146.0])
+  }
+  body3 = extrude(plan3,292.0)
+  sketch plan4 on place(origin:[-10.0,-146.0,-146.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r4_0 = rect(34.0,146.0,center:[17.0,73.0])
+  }
+  body4 = extrude(plan4,292.0)
+  sketch plan5 on place(origin:[-10.0,24.0,-146.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r5_0 = rect(34.0,122.0,center:[17.0,61.0])
+  }
+  body5 = extrude(plan5,292.0)
+  sketch plan6 on place(origin:[-10.0,0.0,-146.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r6_0 = rect(34.0,24.0,center:[17.0,12.0])
+  }
+  body6 = extrude(plan6,146.0)
+  sketch plan7 on place(origin:[-10.0,0.0,14.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r7_0 = rect(34.0,24.0,center:[17.0,12.0])
+  }
+  body7 = extrude(plan7,132.0)
+  sketch plan8 on place(origin:[-4.0,-4.0,-4.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r8_0 = rect(53121.50883442904897072,53121.50883442904897072,center:[0,0])
+  }
+  body8 = cut(plan8,depth:26560.75441721452448536)
+  sketch plan9 on place(origin:[-4.0,-4.0,-4.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r9_0 = rect(53121.50883442904897072,53121.50883442904897072,center:[0,0])
+  }
+  body9 = cut(plan9,from:-26574.75441721452448536,depth:26560.75441721452448536)
+  sketch plan10 on place(origin:[-4.0,-4.0,-4.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r10_0 = rect(53121.50883442904897072,53121.50883442904897072,center:[0,0])
+    r10_1 = rect(24.0,24.0,center:[12.0,12.0])
+    r10_2 = r10_0 - r10_1
+  }
+  body10 = cut(plan10,from:-14.0,depth:14.0)
+}

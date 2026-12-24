@@ -1,0 +1,106 @@
+"""Replay indexed documents. This process has no translation fallback."""
+
+import json
+import os
+from pathlib import Path
+import signal
+import subprocess
+import sys
+
+from protocol import digest, serve
+
+
+def invoke(command, source, output, timeout):
+    with subprocess.Popen(
+        [*command, source, output],
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        start_new_session=True,
+        cwd=os.environ.get("PARTDOWN_CWD"),
+    ) as proc:
+        try:
+            stdout, stderr = proc.communicate(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            os.killpg(proc.pid, signal.SIGKILL)
+            proc.communicate()
+            return {"timeout": f"driver exceeded {timeout}s"}
+    if proc.returncode:
+        return {
+            "crash": f"driver exit {proc.returncode}: {stderr[:400].decode(errors='replace')}"
+        }
+    if len(stdout.splitlines()) != 1:
+        raise ValueError("expected one driver response")
+    reply = json.loads(stdout)
+    if reply == {"step": True} and reply["step"] is True and output.is_file():
+        return {"path": str(output)}
+    if not output.exists():
+        if reply == {"empty": True} and reply["empty"] is True:
+            return reply
+        for status in ("refused", "crash"):
+            if (
+                isinstance(reply, dict)
+                and len(reply) == 1
+                and isinstance(reply.get(status), str)
+            ):
+                return {"failed" if status == "refused" else status: reply[status]}
+    raise ValueError("invalid driver response or inconsistent STEP output")
+
+
+def lookup(folder):
+    path = folder / "index.json"
+    if not path.exists():
+        return {}
+    index = json.loads(path.read_text())
+    if index["case"] != folder.name:
+        raise ValueError("wrong case index")
+    records = {}
+    for row in index["steps"]:
+        key = row["request"]
+        if row != records.setdefault(key, row):
+            raise ValueError("conflicting records")
+        if ("file" in row) == ("unsupported" in row):
+            raise ValueError("expected file or unsupported reason")
+        if "file" in row:
+            name = row["file"]
+            if (
+                Path(name).name != name
+                or not name.endswith(".part")
+                or (folder / name).is_symlink()
+            ):
+                raise ValueError("invalid case path")
+    return records
+
+
+class Replay:
+    def __init__(self, folder):
+        self.folder = folder
+        self.records = None
+
+    def build(self, request, root, i):
+        try:
+            if self.records is None:
+                self.records = lookup(self.folder)
+            row = self.records.get(digest(request))
+            if row is None:
+                return {"unsupported": "no program recorded"}
+            if "unsupported" in row:
+                return {"unsupported": row["unsupported"]}
+            path = self.folder / row["file"]
+            if not path.is_file():
+                raise FileNotFoundError(path)
+            return invoke(
+                json.loads(sys.argv[1]),
+                path,
+                root / f"{i}.step",
+                float(os.environ["PARTDOWN_TIMEOUT"]),
+            )
+        except Exception as exc:
+            return {"crash": str(exc)}
+
+    def finish(self):
+        pass
+
+
+if __name__ == "__main__":
+    serve(Replay)

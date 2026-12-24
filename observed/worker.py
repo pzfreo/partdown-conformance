@@ -352,7 +352,7 @@ def translate_history(request):
     return result
 
 
-def run(request, cli, root, index, convert=None):
+def run(request, cli, root, index, convert=None, record=None):
     if request.get("reset"):
         for path in root.glob("*.step"):
             path.unlink()
@@ -360,7 +360,11 @@ def run(request, cli, root, index, convert=None):
     try:
         text = source(convert(request) if convert else request)
     except (Gap, rules.Gap) as exc:
+        if record:
+            record(request, None, str(exc))
         return {"unsupported": str(exc)}
+    if record:
+        record(request, text, None)
     archive = os.environ.get("PARTDOWN_OBSERVED_SOURCES")
     if archive:
         data = text.encode()

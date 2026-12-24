@@ -1,0 +1,27 @@
+partdown 2
+part "Benchmark" {
+  sketch plan0 on xz(-4.151286066253765) {
+    r0_0 = path([4.457755896265567,0.6406286687259755],arc([4.457755896265567,4.875638307646458],through:[6.5752607157258085,2.7581334881862167]))
+  }
+  body0 = revolve(plan0,axis:y,at:4.457755896265567)
+  sketch plan1 on place(origin:[1.0,1.0,0.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r1_0 = rect(6.0,5.0,center:[3.0,2.5])
+  }
+  body1 = extrude(plan1,3.0)
+  sketch plan2 on place(origin:[2.0,0.0,3.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r2_0 = rect(6.0,6.0,center:[3.0,3.0])
+  }
+  body2 = extrude(plan2,2.0)
+  sketch plan3 on place(origin:[1.0,4.0,5.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r3_0 = rect(2.0,6.0,center:[1.0,3.0])
+  }
+  body3 = extrude(plan3,2.0)
+  sketch plan4 on place(origin:[1.0,0.0,7.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r4_0 = rect(2.0,4.0,center:[1.0,2.0])
+  }
+  body4 = extrude(plan4,3.0)
+  sketch plan5 on place(origin:[0.0,1.0,10.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r5_0 = rect(4.0,4.0,center:[2.0,2.0])
+  }
+  body5 = extrude(plan5,2.0)
+}
