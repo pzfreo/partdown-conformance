@@ -8,6 +8,13 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 34](observed/families/coverage/README.md#partdown-2-round-34)
+added ten strict wins in 11 cases. All ten passed live and replay.
+Combined remains **3,011/5,217**. The **815 isolated wins** comprise
+804 unsupported, seven refusals and four failures. Remaining gaps are
+925 unsupported, seven refusals and 31 failures, plus 428 exclusions.
+Next address two waisted plates and arc junctions.
+
 [Round 33](observed/families/coverage/README.md#partdown-2-round-33)
 added 16 strict wins from 16 previously unsupported trials. Combined
 remains **3,011/5,217**. The **805 isolated wins** comprise 794

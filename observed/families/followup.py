@@ -236,7 +236,10 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
-    if batch == "round33":
+    if batch == "round34":
+        from families.crowns import render as crowns
+        text = crowns(req)
+    elif batch == "round33":
         from families.eaves import render as eaves
         text = eaves(req)
     elif batch == "round32":

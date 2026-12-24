@@ -13,12 +13,12 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 805 isolated wins comprise the previous 343
-and 462 additional passes below. Of 1,729 combined unsupported IDs,
-794 now have a strict isolated win and 935 remain open. Seven wins came
+distinct strict wins outside the combined passes. The 815 isolated wins comprise the previous 343
+and 472 additional passes below. Of 1,729 combined unsupported IDs,
+804 now have a strict isolated win and 925 remain open. Seven wins came
 from 14 refusals and four from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 973 unresolved modelling cases.
-The historical family ledger contains 799 isolated wins because
+covers all 5,217 cases, leaving 963 unresolved modelling cases.
+The historical family ledger contains 809 isolated wins because
 six passes in rounds 27–28 lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
@@ -27,6 +27,21 @@ give the latest batch, outcome, tier and repository-relative index
 path for the 982 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
+
+## Partdown 2 round 34
+
+[Eight pilot passes](round34/outcomes.csv) and [both expansion cases](extend34/outcomes.csv)
+cover four simultaneous, four wider and two equal-radius [crowned bar](../crowns.py)
+constructions. The root circle centre lies one radius beyond the side
+and one radius outside the hub. The crown contacts use internal tangency.
+For a simultaneous call, intersect the side-rounded extrusion with the
+end ring above the crown axis. For sequential calls the side treatment
+continues down the end. At equal radii the ball centre stops at the end
+of the side run. Retain the ring to the radial plane through that centre
+and add the stationary ball. Wider rounds use the permitted sharp turn
+and its ball octant. The smaller-radius pilot remains unsupported.
+Its centre must roll along the intersection of a plane and an inset
+torus. All six smaller cases stay open, including two very near equality.
 
 ## Partdown 2 round 33
 
