@@ -252,6 +252,10 @@ impl Kernel for Bridge {
                 " split chamfer_two offset offset_faces move_faces draft closest normal curvature project display section distance interference",
             );
         }
+        // Scope new request types to the separately recorded family trial.
+        if cfg!(feature = "observed") && env::var("PARTDOWN_SECTIONS_TRIAL").as_deref() == Ok("1") {
+            capabilities.push_str(" loft loft_through fillet_variable chamfer_distances fillet_conic fillet_g2 fillet_setback fillet_setback_g2");
+        }
         capabilities.split_whitespace().map(str::to_owned).collect()
     }
     fn make(&mut self, p: &Primitive) -> R<Solid> {
@@ -297,7 +301,7 @@ impl Kernel for Bridge {
     fn write_step(&mut self, s: &Solid) -> R<String> {
         self.output_text(s)
     }
-    #[cfg(feature = "supplement")]
+    #[cfg(any(feature = "supplement", feature = "observed"))]
     fn loft_through(
         &mut self,
         f: &brep_protocol::model::Frame,
@@ -346,7 +350,7 @@ impl Kernel for Bridge {
     fn chamfer_two(&mut self, s: &Solid, a: Point, b: Point, d: f64, e: f64) -> R<Solid> {
         self.direct(s, "chamfer_two", &[a, b], &[d, e])
     }
-    #[cfg(feature = "supplement")]
+    #[cfg(any(feature = "supplement", feature = "observed"))]
     fn fillet_variable(&mut self, s: &Solid, a: Point, b: Point, d: f64, e: f64) -> R<Solid> {
         self.direct(s, "fillet_variable", &[a, b], &[d, e])
     }
@@ -354,23 +358,23 @@ impl Kernel for Bridge {
     fn fillet_radii(&mut self, s: &Solid, p: &[Point], r: &[f64]) -> R<Solid> {
         self.direct(s, "fillet_radii", p, r)
     }
-    #[cfg(feature = "supplement")]
+    #[cfg(any(feature = "supplement", feature = "observed"))]
     fn chamfer_distances(&mut self, s: &Solid, p: &[Point], r: &[f64]) -> R<Solid> {
         self.direct(s, "chamfer_distances", p, r)
     }
-    #[cfg(feature = "supplement")]
+    #[cfg(any(feature = "supplement", feature = "observed"))]
     fn fillet_conic(&mut self, s: &Solid, p: &[Point], r: f64, t: f64) -> R<Solid> {
         self.direct(s, "fillet_conic", p, &[r, t])
     }
-    #[cfg(feature = "supplement")]
+    #[cfg(any(feature = "supplement", feature = "observed"))]
     fn fillet_g2(&mut self, s: &Solid, p: &[Point], r: f64, t: f64) -> R<Solid> {
         self.direct(s, "fillet_g2", p, &[r, t])
     }
-    #[cfg(feature = "supplement")]
+    #[cfg(any(feature = "supplement", feature = "observed"))]
     fn fillet_setback(&mut self, s: &Solid, p: &[Point], r: f64, t: f64) -> R<Solid> {
         self.direct(s, "fillet_setback", p, &[r, t])
     }
-    #[cfg(feature = "supplement")]
+    #[cfg(any(feature = "supplement", feature = "observed"))]
     fn fillet_setback_g2(&mut self, s: &Solid, p: &[Point], r: f64, t: f64) -> R<Solid> {
         self.direct(s, "fillet_setback_g2", p, &[r, t])
     }
@@ -574,7 +578,12 @@ impl Kernel for Bridge {
                 State::In => Ok(Side::In),
                 State::Out => Ok(Side::Out),
                 State::On => Ok(Side::On),
-                _ => Err(Refusal::failed("ambiguous STEP point")),
+                _ => {
+                    if env::var("PARTDOWN_TRACE_AMBIGUITY").as_deref() == Ok("1") {
+                        eprintln!("ambiguous point {p:?} in {}", self.cached(s)?.path);
+                    }
+                    Err(Refusal::failed("ambiguous STEP point"))
+                }
             })
             .collect()
     }

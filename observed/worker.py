@@ -62,6 +62,42 @@ def half(text, stock, o, direction):
     return append_cut(text, place(o, z, x), rules.rect(2 * r, 2 * r, 0, 0), r)
 
 
+def tangent_hole(tool):
+    if len(tool["profile"]) != 2:
+        return False
+    outer, hole = tool["profile"]
+    if (
+        len(outer) != 4
+        or any("line" not in s for s in outer)
+        or len(hole) != 1
+        or "arc" not in hole[0]
+    ):
+        return False
+    c = hole[0]["arc"]
+    if abs(c["sweep"]) != math.tau or c["radius"] <= 0:
+        return False
+    vertices = [s["line"][0] for s in outer]
+    if len({tuple(v) for v in vertices}) != 4 or any(
+        len(set(axis)) != 2 for axis in zip(*vertices)
+    ):
+        return False
+    if any(
+        side["line"][1] != end for side, end in zip(outer, vertices[1:] + vertices[:1])
+    ):
+        return False
+    if any(
+        a[0] != b[0] and a[1] != b[1]
+        for a, b in zip(vertices, vertices[1:] + vertices[:1])
+    ):
+        return False
+    clearances = [
+        distance
+        for values, z in zip(zip(*vertices), c["center"])
+        for distance in (z - min(values), max(values) - z)
+    ]
+    return min(clearances) == c["radius"]
+
+
 def intersect_profile(stock, tool):
     # First clip both ends, then cut out the complement of the footprint.
     # R034 and R053 preserve grouping, including holes.
@@ -73,6 +109,14 @@ def intersect_profile(stock, tool):
     shape = rules.profile(profile(tool), lambda a, b: (a, b))
     text = append_cut(source(stock), support, outer, radius)
     text = append_cut(text, support, outer, radius, -(h + radius))
+    if tangent_hole(tool):
+        # The complement of (A minus B) inside stock is the outside
+        # of A together with B. Cut them separately at a point contact.
+        boundary, op, hole = shape
+        if op != "-":
+            raise Gap("need a subtracted bore")
+        text = append_cut(text, support, rules.combine(outer, "-", boundary), h, -h)
+        return append_cut(text, support, hole, h, -h)
     return append_cut(text, support, rules.combine(outer, "-", shape), h, -h)
 
 
@@ -352,13 +396,20 @@ def translate_history(request):
     return result
 
 
-def run(request, cli, root, index, convert=None, record=None):
+def run(request, cli, root, index, convert=None, record=None, render=None):
     if request.get("reset"):
         for path in root.glob("*.step"):
             path.unlink()
         return True
     try:
-        text = source(convert(request) if convert else request)
+        if render is not None:
+            text = render(request)
+        elif convert is None:
+            from combined import translate
+
+            text = translate(request, source)
+        else:
+            text = source(convert(request))
     except (Gap, rules.Gap) as exc:
         if record:
             record(request, None, str(exc))

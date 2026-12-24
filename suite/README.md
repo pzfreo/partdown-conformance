@@ -2,7 +2,7 @@
 
 Open [one box test](cases/box-box-e228192c31259d78/index.json). You can compile its [difference](cases/box-box-e228192c31259d78/06-difference.part) directly. It includes both operands and the entire construction. To get a verdict for the case, run the original judge. It also checks the reverse cut, intersection, union and further modelling requests.
 
-Across the 5,217 folders the recorder saw 48,275 requests, including 14,088 repeats. There are **32,506 files in 3,875 cases**. They contain 31,242 distinct programs. The other 1,681 distinct requests within cases have recorded reasons for being unsupported. The only historical sources omitted were the two calibration cylinders and their intersection.
+Across the 5,217 folders the recorder saw 48,562 requests, including 14,274 repeats. There are **32,899 files in 3,875 cases** containing 31,635 distinct programs. Another 1,389 distinct requests within cases have unsupported reasons. See the [combined report](../results/combined) for results and differences from the previous recording.
 
 ## Replay
 
@@ -13,17 +13,17 @@ git clone https://github.com/springcraft-ai/brep-conformance.git upstream
 git -C upstream checkout a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269
 cargo build --release --locked --manifest-path original/Cargo.toml --features observed
 python3 suite/run.py --suite suite --driver 'my-driver' --out my-results
-python3 suite/compare.py observed/reports/outcomes.csv my-results/outcomes.csv
+python3 suite/compare.py results/combined/live/outcomes.csv my-results/outcomes.csv
 ```
 
 For UpPart use the default features. The following commands assume a sibling checkout.
 
 ```sh
-git -C ../uppart checkout 62762f6c6fa51b867dfa56bcba00360d0dc0546d
+git -C ../uppart checkout ec626ea0733bd74c05dd694f780d33728f906f50
 cargo build --release --locked --manifest-path ../uppart/Cargo.toml --bin uppart
 export UPPART="$PWD/../uppart/target/release/uppart"
 python3 suite/run.py --suite suite --driver original/target/release/uppart-driver --out uppart-results
-python3 suite/compare.py observed/reports/outcomes.csv uppart-results/outcomes.csv
+python3 suite/compare.py results/combined/live/outcomes.csv uppart-results/outcomes.csv
 ```
 
 Repeat the same command to resume. The runner replaces the CSV atomically after each completed batch. Interrupted batches run again. Use a new output directory if the configuration, suite revision or files change. Four independent processes run by default. Use `--jobs 1` for a serial run. Each process gives Springcraft one thread. A failed build stays with its case. A native process abort triggers smaller batches to isolate the affected ID.
@@ -53,14 +53,14 @@ Springcraft runs its original seed-1 checks at 1e-7. The CSV has one row per ID 
 
 ## Record again
 
-Only maintainers refreshing the files need the observed translator. Keep both family pilots and all experimental features off. Use fresh output directories.
+Only maintainers refreshing the files need the observed translator. The combined translator tries the original rules first and calls the earlier family translators only for unsupported requests. Leave PARTDOWN_FAMILY_PILOT and PARTDOWN_SECTIONS_TRIAL unset. Keep experimental features off. Use fresh output directories.
 
 ```sh
 python3 suite/capture.py --suite /tmp/new-suite --compiler "$UPPART" --out /tmp/live
 diff -qr suite/cases /tmp/new-suite/cases
-python3 suite/compare.py observed/reports/outcomes.csv /tmp/live/outcomes.csv
+python3 suite/compare.py results/combined/live/outcomes.csv /tmp/live/outcomes.csv
 python3 suite/audit.py
 python3 suite/test_suite.py
 ```
 
-The bridge sends the judge's actual corpus order to the worker. At the end of each batch the runner checks the reset receipt against the ordered judge report. The archive audit verifies that each recorded file is byte-identical to a historical input. No source matching is needed to choose which document belongs to a request.
+The bridge sends the judge's actual corpus order to the worker. At the end of each batch the runner checks the reset receipt against the ordered judge report. The audit checks every program against the historical archive or the exact paths and hashes in [additions.sha256](additions.sha256). CI checks the full list of changes from the historical run and requires identical verdicts and result tiers for the combined recording and replay. No source matching is needed to choose which document belongs to a request.

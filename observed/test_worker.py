@@ -57,6 +57,23 @@ class Observed(unittest.TestCase):
                 )
             self.assertTrue(all(r["source"] in archive.getnames() for r in links))
 
+    def test_wall_tangent_bore(self):
+        from worker import tangent_hole, intersect_profile, validate
+
+        v = [[0, 0], [8, 0], [8, 6], [0, 6]]
+        border = [dict(line=[a, b]) for a, b in zip(v, v[1:] + v[:1])]
+        arc = dict(center=[2, 3], radius=2, start=0, sweep=-math.tau)
+        tool = dict(
+            kind="extrude", frame=FRAME, height=4, profile=[border, [dict(arc=arc)]]
+        )
+        self.assertTrue(tangent_hole(tool))
+        text = intersect_profile(BOX, tool)
+        validate(text)
+        self.assertEqual(text.count(" = cut("), 4)
+        for x in (1.99, 2.01):
+            arc["center"][0] = x
+            self.assertFalse(tangent_hole(tool))
+
     def test_floor_edges(self):
         from families.junctions import convert
 
@@ -382,6 +399,65 @@ class Observed(unittest.TestCase):
                     dict(second, size=7, points=[[10, 0, 3]]),
                 )
             )
+
+    def test_combined_never_replaces_a_translation(self):
+        from combined import translate
+
+        f = dict(act="fillet", size=1, points=[[0, 0, 2], [4, 0, 6], [6, 0, 0]])
+        request = apply(BOX, f)
+        with patch("combined.solids", side_effect=AssertionError):
+            self.assertEqual(translate(request, lambda req: "preserved"), "preserved")
+        self.assertEqual(translate(BOX, source), source(BOX))
+
+    def test_combined_uses_a_profile_after_a_gap(self):
+        from combined import translate
+
+        p = dict(
+            kind="extrude",
+            frame=FRAME,
+            height=5,
+            profile=[lines([[0, 0], [12, 0], [0, 8]])],
+        )
+        req = apply(
+            p, dict(act="fillet", size=1, points=[[6, 0, 5], [6, 4, 5], [0, 4, 5]])
+        )
+        with self.assertRaises(Gap):
+            source(req)
+        checked(translate(req, source).encode())
+
+    def test_equal_sections_require_the_same_cyclic_loop(self):
+        from families.sections import through
+
+        a = lines([[0, 0], [12, 0], [0, 8]])
+        p = dict(frame=FRAME, profiles=[[a], [a[1:] + a[:1]], [a]], heights=[-1, 0, 3])
+        model = through(p)
+        self.assertEqual(model["frame"]["origin"], [0, 0, -1])
+        self.assertEqual(model["height"], 4)
+        self.assertEqual(model["profile"], [a])
+        for change in [dict(heights=[0, 1, 1]), dict(profiles=[[a], [a[::-1]], [a]])]:
+            with self.assertRaises(Gap):
+                through(dict(p, **change))
+
+    def test_chamfer_planes_are_independent(self):
+        from families.sections import unequal
+
+        points = [[10, 8, 2], [2, 8, 6], [10, 3, 6]]
+        text = unequal(BOX, points, [1, 2, 1.5])
+        self.assertEqual(text.count(" = cut("), 3)
+        checked(text.encode())
+        for bad in [[points[0]] * 3, [[10, 8, 6], *points[1:]]]:
+            with self.assertRaises(Gap):
+                unequal(BOX, bad, [1, 2, 1.5])
+
+    def test_variable_round_is_a_two_section_loft(self):
+        from families.sections import variable
+
+        low = variable(BOX, [[10, 8, 2], [10, 8, 0]], [1, 2])
+        high = variable(BOX, [[10, 8, 2], [10, 8, 6]], [2, 1])
+        self.assertEqual(low, high)
+        self.assertTrue(low.endswith("  body0 = loft([plan0,plan1])\n}\n"))
+        with self.assertRaises(Gap):
+            variable(BOX, [[10, 8, 2], [0, 0, 0]], [1, 2])
 
     def test_mixed_l_corner(self):
         from families.rim_models import convert

@@ -1,5 +1,13 @@
 # Partdown conformance handover
 
+## Resume here
+
+The [combined recording](results/combined) with UpPart ec626ea reached 3011/5217 (2999 strict, 12 permitted refusals). All 2793 prior passes held. The previous native compiler reached 3003 with the combined translations, including all 180 distinct pilot wins and 30 other strict passes. Strict containment recovered three empty box cuts and separating tangent cuts recovered five refusals. All 32899 files passed the evidence validator and parsed with default features. Replay with suite/run.py and compare using suite/verify.py.
+
+Keep 35 failures, 14 uncredited refusals, 1729 unsupported and 428 excluded visible. Investigate the ten tight chains with four Q11 creases, eight moved plate refusals and B15 offset ambiguity documented in the report. Leave answers and tolerances untouched. Use only independent public evidence and default native Rust. The new UpPart docs/dec24-designs.tsv registers 38 more public files, 13 using additive loft lists. R085a covers named sections only. Keep general curved interpolation inferred.
+
+The [sections trial](observed/families/sections) passed one of three per group. No expansion or credit in the combined run. Next try the frozen triples for face deletion and healing (78), height fields (65) and path sweeps (57). The largest remaining gaps are spline boundaries (204), joined solid edges (171) and cut or nested solid edges (138). Seek public spline control semantics and split edge cases by contact geometry. Older counts and plans below are historical.
+
 ## Edge and conic pilot
 
 The next three modelling triples reached 3/3 on partial edge selections, 2/3 on curved prisms and 0/3 on conics. STEP import was also probed separately, 0/3. Partial selections added 45/93 further passes. Keep these 50 strict passes separate from the previous 117 and 13 and from the 2793 official passes. The sharp transition below the tight corner cap fails Q11. Preserve that failure. The standalone suite remains unchanged. Run observed/families/rims.py in partdown-conformance with a fresh output directory to record and verify the isolated pilot.

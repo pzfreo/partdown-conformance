@@ -4,6 +4,9 @@ on:
     paths:
       - 'suite/**'
       - 'observed/families/rims/**'
+      - 'observed/families/sections/**'
+      - 'results/combined/live/**'
+      - 'results/combined/changes.txt'
       - 'observed/families/rims.py'
       - 'original/**'
       - 'src/lib.rs'
@@ -31,7 +34,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: pzfreo/uppart
-          ref: 62762f6c6fa51b867dfa56bcba00360d0dc0546d
+          ref: ec626ea0733bd74c05dd694f780d33728f906f50
           path: compiler
           persist-credentials: false
       - name: Check the indexes, original files and driver protocol
@@ -48,11 +51,20 @@ jobs:
           export UPPART="$PWD/compiler/target/release/uppart"
           mv observed/worker.py "$RUNNER_TEMP/worker.py"
           python3 -B suite/run.py --suite suite --driver original/target/release/uppart-driver --out replay-results
-          python3 -B suite/compare.py observed/reports/outcomes.csv replay-results/outcomes.csv
+          python3 -B suite/compare.py results/combined/live/outcomes.csv replay-results/outcomes.csv
+          python3 -B suite/verify.py replay-results/outcomes.csv
+          status=0
+          python3 -B suite/compare.py observed/reports/outcomes.csv replay-results/outcomes.csv > changes.txt || status=$?
+          test "$status" -eq 1
+          diff -u results/combined/changes.txt changes.txt
       - name: Check isolated edge pilot outcomes without the translator
         env:
           UPPART: ${{ github.workspace }}/compiler/target/release/uppart
         run: python3 -B observed/families/rims.py observed/families/rims --replay-only
+      - name: Check the nine section and corner samples independently
+        env:
+          UPPART: ${{ github.workspace }}/compiler/target/release/uppart
+        run: python3 -B observed/families/rims.py observed/families/sections --pilot sections --replay-only
       - uses: actions/upload-artifact@v4
         if: always()
         with:

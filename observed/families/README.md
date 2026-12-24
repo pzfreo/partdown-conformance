@@ -1,10 +1,12 @@
 # Three trials per family
 
-**117 previously unsupported cases passed at 1e-7 in this pilot.** The published whole-suite score remains [2,793 of 5,217](../README.md). The pilot is opt-in. The other cases have not been rerun with these rules, so adding the pilot wins to the published score would be premature.
+The [full combined run](../../results/combined) includes all 180 distinct wins from the first three pilots. The [nine new section and corner tests](sections) remain separate. The inventory below is the historical selection used to fix the samples.
+
+**117 previously unsupported cases passed at 1e-7 in the first pilot.** Four groups advanced to broader testing.
 
 The [three largest families](largest) yielded 13 additional strict passes across 188 pilot attempts. Only joined solid edges passed all three initial samples.
 
-The [edge and conic pilot](rims) added 50 distinct strict passes in isolation. Partial selections passed 48/96 and curved edges passed 2/3. The published score is unchanged.
+The [edge and conic pilot](rims) added 50 distinct strict passes in isolation. Partial selections passed 48/96 and curved edges passed 2/3.
 
 At [baseline 133fbad](https://github.com/pzfreo/partdown-conformance/tree/133fbad/observed) the backlog contained 1,959 unsupported cases, 249 excluded invalid-input cases and 179 excluded STEP cases. The 37 other failures or refusals already reached a check and were outside this study. A missing translation can reflect the adapter, the geometry engine, insufficient language evidence or a combination. It does not establish a limitation of Partdown.
 

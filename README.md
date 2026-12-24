@@ -6,19 +6,15 @@ A shared set of Partdown 2 files for testing CAD compilers. Run any implementati
 
 [Compare another producer’s STEP exports](SHARED.md) against the same 387 inputs and an UpPart baseline. The shared input files do not use UpPart’s point selector.
 
-[Run the standalone Springcraft suite](suite/README.md) with any Partdown compiler. Each [case](suite/cases) contains numbered, self-contained programs and an ordered request index. The runner uses Springcraft’s own judge. Only the driver needs to know how to call your compiler. See a [worked case](suite/cases/box-box-e228192c31259d78/index.json). The [native UpPart replay](results/standalone) matched all 5,217 original outcomes and results. The suite contains 32,506 standalone files across 3,875 cases.
+[Run the standalone Springcraft suite](suite/README.md) with any Partdown compiler. Each [case](suite/cases) contains numbered, self-contained programs and an ordered request index. The runner uses Springcraft’s own judge. Only the driver needs to know how to call your compiler. See a [worked case](suite/cases/box-box-e228192c31259d78/index.json). The [earlier native UpPart replay](results/standalone) matched all 5,217 original outcomes and results. The suite contains 32,899 standalone files across 3,875 cases.
 
 Start with [examples/](examples), the 387 shared programs rewritten using only rules observed in public Partdown designs. CI compares every file and the manifest with the [OBSERVED archive](evidence/README.md). The original [cases/](cases) remain frozen for historical comparisons.
 
 [experimental/](experimental/README.md) holds the proposed UpPart syntax, separate examples and trial results. Those trials are excluded from standard Partdown scores.
 
-The [original Springcraft judge](observed/README.md) passed **2,793 of 5,217 cases (53.54%)** with native UpPart and only syntax observed in public designs. That includes 2,781 strict geometry passes and 12 permitted refusals. A full test can require several builds, measurements and transformations. The separate program scores below measure individual files.
+The [original Springcraft judge](results/combined) passed **3,011 of 5,217 cases (57.72%)** with native UpPart and syntax observed in public designs. That includes 2,999 strict geometry passes and 12 permitted refusals. A full case can require several builds, measurements and transformations. The separate program scores below measure individual files.
 
-The [family pilot](observed/families) tested three examples from each of 38 groups. Four groups advanced to broader testing and passed 117 of 118 cases. These pilot results are separate from the published score.
-
-The [three largest families](observed/families/largest) yielded 13 additional strict passes across 188 pilot attempts. Only joined solid edges passed all three initial samples.
-
-The [edge and conic pilot](observed/families/rims) added 50 distinct strict passes in isolation. Partial selections passed 48/96 and curved edges passed 2/3. The published score is unchanged.
+The full run retained all 2,793 prior passes and added 218, including all 180 wins from the first three [family trials](observed/families). The [new samples](observed/families/sections) passed one of three each for lofts, variable or noncircular blends and corner transitions. Those three wins remain separate.
 
 ## Individual program results
 

@@ -33,10 +33,17 @@ class Recorder:
         self.steps.append(step)
 
     convert = None
+    render = None
 
     def build(self, request, root, i):
         return worker.run(
-            request, sys.argv[1], root, i, self.convert, record=self.record
+            request,
+            sys.argv[1],
+            root,
+            i,
+            self.convert,
+            record=self.record,
+            render=self.render,
         )
 
     def finish(self):
@@ -53,4 +60,8 @@ if __name__ == "__main__":
         from families.rim_models import convert
 
         Recorder.convert = staticmethod(convert)
+    if os.getenv("PARTDOWN_SECTIONS_TRIAL") == "1":
+        from families.sections import render
+
+        Recorder.render = staticmethod(render)
     serve(Recorder)

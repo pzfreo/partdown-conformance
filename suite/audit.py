@@ -30,6 +30,7 @@ def audit(suite):
         sources = {Path(m.name).stem for m in archive}
     counts = Counter()
     used = set()
+    additions = []
     for key, row in items.items():
         folder = suite / "cases" / key
         records = lookup(folder)
@@ -54,9 +55,9 @@ def audit(suite):
                 raise ValueError(name)
             data = (folder / name).read_bytes()
             sha = hashlib.sha256(data).hexdigest()
-            if sha not in sources or not data.startswith(
-                b'partdown 2\npart "Benchmark" {\n'
-            ):
+            if sha not in sources:
+                additions.append(f"{sha}  cases/{key}/{name}\n")
+            if not data.startswith(b'partdown 2\npart "Benchmark" {\n'):
                 raise ValueError(folder / name)
             used.add(sha)
             files.add(name)
@@ -64,6 +65,10 @@ def audit(suite):
             raise ValueError(folder)
         counts["files"] += len(files)
         counts["with programs"] += bool(files)
+    if "".join(sorted(additions)) != (suite / "additions.sha256").read_text():
+        raise ValueError(
+            "programs outside the historical archive differ from the recording"
+        )
     print(
         len(items),
         "cases",
