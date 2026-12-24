@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 33))
+ROUNDS = tuple(f"round{i}" for i in range(1, 34))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -37,6 +37,7 @@ BATCHES = {
     "extend30": ("round30", 2),
     "extend31": ("round31", 14),
     "extend32": ("round32", 14),
+    "extend33": ("round33", 7),
 }
 EXPANSIONS = {k: v[0] for k, v in BATCHES.items()}
 SUBGROUPS = {"round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32"}
@@ -53,6 +54,16 @@ def group26(i):
                 "fillet-corners-rounded-by-a-call-then-the-top-loop"):
         return "Rounded polygon rims"
     raise ValueError("unexpected round 26 generator")
+
+
+def group33(i):
+    if i.startswith("fillet-rim-onto-a-lone-eave-"):
+        return "Lone ledge"
+    if not i.startswith("fillet-eaves-under-a-rolled-rim-"):
+        raise ValueError("unexpected round 33 generator")
+    index = HERE / "coverage/extend5/cases" / i / "index.json"
+    kind = json.loads(index.read_text())["steps"][0]["op"]
+    return {"box": "Rounded uprights", "extrude": "Rounded footprint"}[kind]
 
 
 def group32(i):
@@ -107,6 +118,10 @@ def plan(pilot="rims"):
             wins = Counter(samples[r["id"]] for r in csv.DictReader(f)
                            if (r["outcome"], r["result"]) == ("pass", "1e-7"))
         previous = set(samples)
+        if batch == "round33":
+            # Two lone ledges already passed in contacts and extend5.
+            previous.update({"fillet-rim-onto-a-lone-eave-0913d0c2098ad6d1",
+                             "fillet-rim-onto-a-lone-eave-ba27f41126d2c100"})
         if batch in ROUNDS[6:] and batch not in SUBGROUPS | {"round9", "round19", "round22", "round29"}:
             if batch in ("round7", "round8"):
                 previous.update(plan("sections")[0])
@@ -118,7 +133,7 @@ def plan(pilot="rims"):
             prefixes = {i.rsplit("-", 1)[0] for i in samples}
             # Mixed sharp chains span three groups. The recessed form
             # reuses the sharp mouth proved in round 11.
-            count = {"round12": 2, "round15": 2, "round18": 4}.get(batch, 3)
+            count = {"round12": 2, "round15": 2, "round18": 4, "round33": 2}.get(batch, 3)
             if len(prefixes) != count or sorted(wins.values()) != [3, 3, 3]:
                 raise ValueError("need three strict triples")
             rows = [r for r in rows if r["id"].rsplit("-", 1)[0] in prefixes]
@@ -159,13 +174,14 @@ def plan(pilot="rims"):
             # Some recent pilots group geometry across historical categories.
             if batch == "round28":
                 return wins["Separated bends"] == 3
-            if batch in ("round29", "round31", "round32"):
-                group = {"round29":group29, "round31":group31, "round32":group32}[batch]
+            if batch in ("round29", "round31", "round32", "round33"):
+                group = {"round29":group29, "round31":group31, "round32":group32,
+                         "round33":group33}[batch]
                 return wins[group(row["id"])] == 3
             return wins[row["family"]] == 3
 
         ids = {r["id"]: r["family"] for r in rows
-               if qualified(r) and r["id"] not in previous and r["id"] in gaps}
+               if r["id"] not in previous and r["id"] in gaps and qualified(r)}
         if len(ids) != BATCHES[pilot][1]:
             raise ValueError("changed family membership or baseline")
         return ids, {}
@@ -185,7 +201,7 @@ def plan(pilot="rims"):
             chosen = [r for r in csv.DictReader(f) if r["batch"] == pilot]
         ids = {r["id"]: r["family"] for r in chosen}
         groups = {"round26": group26, "round27": group27, "round28": group28, "round29": group29,
-                  "round31": group31, "round32": group32}
+                  "round31": group31, "round32": group32, "round33": group33}
         if pilot in groups:
             group = groups[pilot]
             with (ROOT / "results/combined/outcomes.csv").open() as f:

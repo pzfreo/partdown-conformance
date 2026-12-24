@@ -13,12 +13,12 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 789 isolated wins comprise the previous 343
-and 446 additional passes below. Of 1,729 combined unsupported IDs,
-778 now have a strict isolated win and 951 remain open. Seven wins came
+distinct strict wins outside the combined passes. The 805 isolated wins comprise the previous 343
+and 462 additional passes below. Of 1,729 combined unsupported IDs,
+794 now have a strict isolated win and 935 remain open. Seven wins came
 from 14 refusals and four from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 989 unresolved modelling cases.
-The historical family ledger contains 783 isolated wins because
+covers all 5,217 cases, leaving 973 unresolved modelling cases.
+The historical family ledger contains 799 isolated wins because
 six passes in rounds 27–28 lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
@@ -27,6 +27,20 @@ give the latest batch, outcome, tier and repository-relative index
 path for the 982 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
+
+## Partdown 2 round 33
+
+[All nine pilots](round33/outcomes.csv) and [seven further ledges](extend33/outcomes.csv)
+passed live and on standalone replay. All 16 previously had unsupported
+translations. The [overhang sections](../eaves.py) cover a rounded
+footprint, upright edges rounded by a preceding call and a single ledge
+with sharp ends. When the gap g is less than the sum of the two radii S,
+external tangency fixes the vertical separation of the centres at
+√(S²−(g−S)²). Keep the first centre fixed and move the second.
+Wider gaps retain the intervening flat. A rounded footprint is a core
+plus straight runs and corner turns. At each height the full corner
+disks lie within this union. Beyond a lone ledge the outer circle
+stops at the underside plane.
 
 ## Partdown 2 round 32
 

@@ -8,6 +8,13 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 33](observed/families/coverage/README.md#partdown-2-round-33)
+added 16 strict wins from 16 previously unsupported trials. Combined
+remains **3,011/5,217**. The **805 isolated wins** comprise 794
+unsupported, seven refusals and four failures. Remaining gaps are
+935 unsupported, seven refusals and 31 failures, plus 428 exclusions.
+Next address crowned bars on cylindrical hubs.
+
 [Round 32](observed/families/coverage/README.md#partdown-2-round-32)
 added **23 strict wins in 23 cases**. Rebuild the observed adapter per
 [setup](observed/families/healing/README.md) to forward radius lists

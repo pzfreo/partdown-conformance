@@ -85,6 +85,8 @@ def audit(index_only=False, generators=False):
     # Keep both the earlier
     # recording and its successor, with an explicit count per stage.
     retries = {
+        "round33": ("extend5", 9),
+        "extend33": ("extend5", 7),
         "round32": ("extend5", 2),
         "extend32": ("extend5", 6),
         "round31": ("extend5", 6),
@@ -138,7 +140,7 @@ def audit(index_only=False, generators=False):
         assert {p.name for p in (folder / "cases").iterdir()} == ids.keys()
         for i, r in outcomes.items():
             assert base[i]["outcome"] in ("unsupported", "refused", "fail")
-            if name not in ("round26", "round27", "round28", "round29", "round31", "round32"):
+            if name not in ("round26", "round27", "round28", "round29", "round31", "round32", "round33"):
                 assert families[i] == ids[i]
             stages[families.get(i, "Outside inventory")].append(name)
             if r["outcome"] == "pass":
