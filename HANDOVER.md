@@ -7,6 +7,21 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 [Feedback procedure](CLEAN_ROOM.md#what-may-cross-back) — For private tester feedback accept only the approved general question. Establish the rule independently before designing a test. Send only independently reproduced defects and their basis to UpPart.
 
 ## Resume here
+Round 22 added **10 strict passes** in 12 attempts, including five
+previously unsupported turned fillets. All outcomes replayed. The
+[ledger](observed/families/coverage) now counts **669** distinct isolated
+wins among 1,729 unsupported IDs and **1,060** still open. Combined stays
+at 3,011/5,217. No full benchmark, CI or push.
+
+**Infrastructure finding.** The [spindle diagnostic](original/examples/spindle.rs)
+now traces the first two clean rays at an incorrect point in rounds 3
+and 22. The locked reader counts intersections on the excluded inner
+sheet of an outer-only STEP face. Retain both B15 failures until a
+reader fix can be tested independently. The separate rounded cap B15
+ambiguity still needs isolation. No new UpPart issue justified.
+Next investigate exact reductions for overlapping turned shoulders,
+straight spline special cases and affine transforms.
+
 Round 21 added **27 strict passes** (9 pilots and 18 expansion cases),
 all replayed. The ledger records **659** distinct strict wins among the
 1,729 unsupported IDs, leaving **1,070**. The published 3,011/5,217

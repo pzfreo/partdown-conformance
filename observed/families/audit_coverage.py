@@ -45,7 +45,7 @@ def audit():
     coverage = [stage for number, name in enumerate(ROUNDS, 1)
                 for stage in (name, f"extend{number}") if stage in (*ROUNDS, *EXPANSIONS)]
     assert set(coverage) == set(ROUNDS) | set(EXPANSIONS)
-    retries = {"round6": "extend2", "round10": "extend5",
+    retries = {"round22": "extend1", "extend22": "extend1", "round6": "extend2", "round10": "extend5",
                "round11": "extend5", "extend11": "extend5",
                "round12": "extend5", "extend12": "extend5",
                "round13": "extend5", "extend13": "extend5",

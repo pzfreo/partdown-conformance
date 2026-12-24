@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 22))
+ROUNDS = tuple(f"round{i}" for i in range(1, 23))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -28,6 +28,7 @@ BATCHES = {
     "extend19": ("round19", 3),
     "extend20": ("round20", 5),
     "extend21": ("round21", 18),
+    "extend22": ("round22", 3),
 }
 EXPANSIONS = {k: v[0] for k, v in BATCHES.items()}
 
@@ -43,7 +44,7 @@ def plan(pilot="rims"):
             wins = Counter(samples[r["id"]] for r in csv.DictReader(f)
                            if (r["outcome"], r["result"]) == ("pass", "1e-7"))
         previous = set(samples)
-        if batch in ROUNDS[6:] and batch not in ("round9", "round19", "round20", "round21"):
+        if batch in ROUNDS[6:] and batch not in ("round9", "round19", "round20", "round21", "round22"):
             if batch in ("round7", "round8"):
                 previous.update(plan("sections")[0])
             if batch in ("round14", "round18"):
@@ -63,6 +64,9 @@ def plan(pilot="rims"):
                 members = {(r["id"], r["family"]) for r in csv.DictReader(f)
                            if r["batch"] == batch}
             rows = [r for r in rows if (r["id"], r["family"]) in members]
+        if batch == "round22":
+            rows = [r for r in rows if r["id"].startswith("fillet-onto-an-earlier-round-turned-")
+                    and r["family"] == "Turned rim edits"]
         if batch == "round19":
             rows = [r for r in rows if r["id"].startswith("sweeps-within-a-bend-")]
         if batch == "round9":

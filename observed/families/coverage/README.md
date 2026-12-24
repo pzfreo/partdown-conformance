@@ -13,9 +13,24 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 659 isolated wins comprise the previous 343
-and 316 additional passes below. Of 1,729 combined unsupported IDs,
-1,070 still lack a strict isolated win.
+distinct strict wins outside the combined passes. The 669 isolated wins comprise the previous 343
+and 326 additional passes below. Of 1,729 combined unsupported IDs,
+1,060 still lack a strict isolated win.
+
+## Partdown 2 round 22
+
+The [meridian constructions](../meridians.py) passed 8/9 pilots and
+2/3 expansion cases in both modes. All three asymmetric bore chamfers
+use the spherical chord angle 2 asin(d/(2R)) and a straight setback on
+the cylinder. On a slope the setback of a tangent round is r tan(θ/2)
+for turn θ. Opposite rounds meeting each other require centre distance
+r+s. At a spherical cap the upper centre lies on both the inset sphere
+and inset cylinder. Two intersecting convex rounds trim at their common
+point. Five of six turned cases passed. The remaining rounded cap
+321cdf91dcaa3d74 gave an ambiguous B15 classification.
+
+The spindle subgroup passed two of three pilots. Its failure is
+documented below. The remaining offsets were not expanded.
 
 ## Partdown 2 round 21
 
@@ -308,9 +323,20 @@ axis contacts z = ±√(r² − M²). A single arc, exact zero-radius endpoints
 and two arcs split at the equator all gave the same count. The pinned reader
 reported outside for points with distance residuals −0.49745, −1.19529
 and −0.82983 mm. The exported degenerate toroidal surface carries the
-intended radii. Investigate STEP trimming and classification separately.
-This is an unresolved conformance measurement discrepancy. Neither a
-compiler nor a reader defect has been established by this test alone.
+intended radii. Round 22 reproduced
+the problem on 2e50f3612cc3ddd8 with nine wrong points of 4,096.
+
+**Conformance infrastructure problem.** Both exports specify
+`DEGENERATE_TOROIDAL_SURFACE` with select_outer true. Set ρ = hypot(x,y).
+At the first misclassified point the two initial clean rays of the
+locked classifier each return two crossings. One satisfies the selected
+surface hypot(ρ−M,z) = r. The other satisfies hypot(ρ+M,z) = r and
+lies strictly inside the selected solid. That extra crossing reverses
+parity. The unwanted hits have outer residuals −0.48032 and −0.44276 mm
+in round 3 and −1.78327 and −1.80205 mm in round 22. These are far from
+the seam or a rounding discrepancy. Both B15 failures stand. The
+diagnostic only reports hits. A future reader regression should require
+that every accepted crossing belongs to the selected sheet.
 
 ## Reproduce
 
@@ -332,4 +358,6 @@ membership, use a fresh output path. This diagnostic never supplies a verdict.
 ```sh
 "$UPPART" build observed/families/coverage/round3/cases/offset-tori-past-the-hole-02186cb79c128848/02-offset.part -o target/spindle.step
 cargo run --release --locked --manifest-path original/Cargo.toml --features observed --example spindle -- target/spindle.step
+"$UPPART" build observed/families/coverage/round22/cases/offset-tori-past-the-hole-2e50f3612cc3ddd8/02-offset.part -o target/spindle22.step
+original/target/release/examples/spindle target/spindle22.step round22
 ```
