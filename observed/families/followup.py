@@ -164,6 +164,9 @@ def sector(p, other=None, op=None, reverse=False):
     outside = (rules.rect(3*R, 3*R, 0, 0), "-", inside)
     plane = place(f["origin"], f["z"], f["x"])
     reverse_cut = reverse and op == "difference"
+    if reverse_cut:
+        from families.pivot import outline
+        section = outline(p) if len(path) == 8 and all("arc" in e for e in path[::2]) else loop(path, 0, 0)
     if reverse_cut and a == pi/2 and other["kind"] == "box" and all(
             dist(f[k], other["frame"][k]) < EPS for k in "xyz"):
         # Cut the full turn from the positive quadrant only. The other
@@ -175,7 +178,7 @@ def sector(p, other=None, op=None, reverse=False):
         block = dict(kind="box", frame=shifted(p, [0, 0, base])["frame"],
                      size=[right, high, height])
         support = place(f["origin"], [-v for v in f["y"]], f["x"])
-        text = append(source(block), support, loop(path, 0, 0), "cut({plan},axis:y,at:0)")
+        text = append(source(block), support, section, "cut({plan},axis:y,at:0)")
         region = (rules.rect(-left, depth, left/2, rules.D(str(low+depth/2))), "+",
                   rules.rect(right, -low, right/2, low/2))
         return append(text, place(block["frame"]["origin"], f["z"], f["x"]),
@@ -184,7 +187,7 @@ def sector(p, other=None, op=None, reverse=False):
         # B minus A = B intersect (outside the full turn or outside the sector).
         block = dict(kind="box", frame=shifted(p, [-R]*3)["frame"], size=[2*R]*3)
         support = place(f["origin"], [-v for v in f["y"]], f["x"])
-        text = append(source(block), support, loop(path, 0, 0), "cut({plan},axis:y,at:0)")
+        text = append(source(block), support, section, "cut({plan},axis:y,at:0)")
         down = shifted(p, [0, 0, -radius])["frame"]
         text = append(text, place(down["origin"], f["z"], f["x"]), outside,
                       "extrude({plan},"+num(2*radius)+")")
@@ -233,7 +236,10 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
-    if batch in ("round19","round20"):
+    if batch == "round21":
+        from families.planar import render as planar
+        text = planar(req)
+    elif batch in ("round19", "round20"):
         from families.bends import render as bends
         text = bends(req)
     elif batch == "round18":

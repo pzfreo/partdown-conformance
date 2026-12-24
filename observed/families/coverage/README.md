@@ -13,9 +13,26 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 632 isolated wins comprise the previous 343
-and 289 additional passes below. Of 1,729 combined unsupported IDs,
-1,097 still lack a strict isolated win.
+distinct strict wins outside the combined passes. The 659 isolated wins comprise the previous 343
+and 316 additional passes below. Of 1,729 combined unsupported IDs,
+1,070 still lack a strict isolated win.
+
+## Partdown 2 round 21
+
+All nine pilots and all 18 expansion cases passed live and on replay.
+Seven one-bend sweeps have a centred rounded square invariant under
+reflection across the radial midline. Translate the reflected profile
+by the bend radius and use the same sector construction as round 20.
+
+The [planar reductions](../planar.py) cover eight slab edges and twelve
+post or pit edges. The clamped cubic Bernstein basis sums to one and
+its weighted mean of i/3 equals the parameter. Thus heights a+(bi+cj)/3
+reproduce exactly a+bu+cv. Verify the knot vectors and grid, then trim
+a box at this plane. At a top edge of interior angle α the two contacts
+lie r cot(α/2) along the faces for a fillet and the prescribed straight
+distance for a chamfer. Cut the normal section through both slab ends.
+At a vertical edge modify the post or pit footprint before the Boolean.
+General bicubic surfaces remain unsupported.
 
 ## Partdown 2 rounds 19–20
 

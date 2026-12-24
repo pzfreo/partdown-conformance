@@ -2,7 +2,7 @@
 from math import cos, dist, pi, sin, sqrt, tau
 
 from families.followup import EPS, require, sector, add_tool
-from families.models import arc
+from families.models import arc, round_rectangle
 from families.sections import through
 from solids import shifted
 from translate import place
@@ -36,17 +36,33 @@ def pieces(p):
     path = p["path"]
     require(len(path) in (2,3) and "line" in path[0] and "arc" in path[1])
     loop, = p["profile"]
-    require(len(loop)==1 and "arc" in loop[0])
-    circle = loop[0]["arc"]
-    require(abs(circle["sweep"])==tau and circle["center"]==[0,0])
-    r = circle["radius"]
     length = path[0]["line"]
     R,theta = (path[1]["arc"][k] for k in ("radius","angle"))
-    require(0 < r < R and 0 < theta < pi and length>0)
-    rods = [dict(kind="cylinder",frame=p["frame"],radius=r,height=length)]
+    require(0 < theta < pi and length > 0)
+    if len(loop) == 1 and "arc" in loop[0]:
+        circle = loop[0]["arc"]
+        require(abs(circle["sweep"]) == tau and circle["center"] == [0,0])
+        r = circle["radius"]
+        require(0 < r < R)
+        rod = dict(kind="cylinder", radius=r)
+        radial = [arc([R,0],r,0,tau)]
+    else:
+        xs, ys, r = round_rectangle(p)
+        require(xs[0] == -xs[1] and xs[1]+r < R and r > 0)
+        # Radius is R-u. Reflection preserves this centred section.
+        rod = dict(kind="extrude", profile=p["profile"])
+        radial = []
+        for edge in loop:
+            if "arc" in edge:
+                a = edge["arc"]
+                x,y = a["center"]
+                radial.append(dict(arc=dict(a, center=[R+x,y])))
+            else:
+                radial.append(dict(line=[[R+x,y] for x,y in edge["line"]]))
+    rods = [dict(rod,frame=p["frame"],height=length)]
     center = shifted(p,[R,0,length])["frame"]
     X,Y,Z = [center[k] for k in "xyz"]
-    turn = dict(kind="revolve",angle=theta,profile=[[arc([R,0],r,0,tau)]],
+    turn = dict(kind="revolve",angle=theta,profile=[radial],
                 frame=dict(origin=center["origin"],x=[-a for a in X],y=Z,z=Y))
     if len(path)==3:
         require("line" in path[2])
@@ -54,7 +70,7 @@ def pieces(p):
         end = shifted(p,[R*(1-c),0,length+R*s])["frame"]
         end["x"] = [c*x-s*z for x,z in zip(X,Z)]
         end["z"] = [s*x+c*z for x,z in zip(X,Z)]
-        rods.append(dict(kind="cylinder",frame=end,radius=r,height=path[2]["line"]))
+        rods.append(dict(rod,frame=end,height=path[2]["line"]))
     return turn,rods
 
 

@@ -7,6 +7,13 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 [Feedback procedure](CLEAN_ROOM.md#what-may-cross-back) — For private tester feedback accept only the approved general question. Establish the rule independently before designing a test. Send only independently reproduced defects and their basis to UpPart.
 
 ## Resume here
+Round 21 added **27 strict passes** (9 pilots and 18 expansion cases),
+all replayed. The ledger records **659** distinct strict wins among the
+1,729 unsupported IDs, leaving **1,070**. The published 3,011/5,217
+result is unchanged. The planar special cases and rounded square paths
+are archived with 150 standard programs for 216 requests. Next try
+successive turned rounds, asymmetric bore chamfers and spindle offsets.
+
 Rounds 19–20 added **23 isolated strict passes** in 26 attempts. Live
 and standalone results agree. The audit finds **632 distinct wins** among
 1,729 combined unsupported IDs. **1,097 remain**. Combined stays at
