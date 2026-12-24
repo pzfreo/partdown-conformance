@@ -7,6 +7,7 @@ import unittest
 from unittest.mock import patch
 
 from worker import source, run, Gap
+from profiles import lines, move_sides, rounded_shell, finish_holes, expand_cylinder
 from report import checked, verdicts
 from solids import box_walls, hollow, edit
 from run import inventory
@@ -147,6 +148,99 @@ class Observed(unittest.TestCase):
         )
         self.assertEqual(changed["radius"], 5.5)
         self.assertEqual(changed["height"], 4)
+
+    def test_close_notch_and_step(self):
+        for points, pick in [
+            (
+                [[0, 0], [10, 0], [10, 8], [6, 8], [6, 5], [4, 5], [4, 8], [0, 8]],
+                [4, 6, 1],
+            ),
+            ([[0, 0], [10, 0], [10, 6], [4, 6], [4, 8], [0, 8]], [7, 6, 1]),
+        ]:
+            stock = dict(kind="extrude", frame=FRAME, height=3, profile=[lines(points)])
+            request = dict(
+                op="direct", action="offset_faces", a=stock, points=[pick], values=[2]
+            )
+            result = move_sides(request)
+            self.assertEqual(
+                {tuple(s["line"][0]) for s in result["profile"][0]},
+                {(0, 0), (10, 0), (10, 8), (0, 8)},
+            )
+            self.assertIn("rect(", source(request))
+            with self.assertRaises(Gap):
+                move_sides(dict(request, points=[[0, 0, 1]]))
+
+    def test_move_bore_in_rotated_prism(self):
+        frame = dict(origin=[5, 2, 0], x=[0, 1, 0], y=[-1, 0, 0], z=[0, 0, 1])
+        bore = dict(arc=dict(center=[4, 4], radius=2, start=0, sweep=-math.tau))
+        stock = dict(
+            kind="extrude",
+            frame=frame,
+            height=6,
+            profile=[lines([[0, 0], [10, 0], [10, 8], [0, 8]]), [bore]],
+        )
+        request = dict(
+            op="direct",
+            action="move_faces",
+            a=stock,
+            points=[[1, 8, 2]],
+            values=[1, 0, 0, 1, 0, 1, 0, 2, 0, 0, 1, 0],
+        )
+        moved = move_sides(request)
+        self.assertEqual(moved["b"]["frame"]["origin"], [2, 8, 0])
+        self.assertEqual(moved["b"]["radius"], 2)
+        self.assertIn("cut(plan1", source(request))
+        with self.assertRaises(Gap):
+            move_sides(dict(request, values=[1, 0.001, 0, 1, 0, 1, 0, 2, 0, 0, 1, 0]))
+        changed = move_sides(dict(request, action="offset_faces", values=[0.5]))
+        self.assertEqual(changed["b"]["radius"], 1.5)
+        self.assertEqual(bore["arc"]["radius"], 2)
+
+    def test_finish_both_bore_ends(self):
+        drill = dict(DRUM, radius=2, height=8, frame=dict(FRAME, origin=[4, 4, -1]))
+        plate = dict(op="difference", a=BOX, b=drill)
+        finish = dict(act="fillet", size=1, points=[[6, 4, 0], [4, 6, 6]])
+        tool = finish_holes(plate, finish)["b"]
+        arcs = [seg["arc"] for seg in tool["profile"][0] if "arc" in seg]
+        self.assertEqual([a["center"] for a in arcs], [[3, 1], [3, 5]])
+        self.assertTrue(
+            all(a["radius"] == 1 and a["sweep"] == -math.pi / 2 for a in arcs)
+        )
+        text = source(dict(op="fillet", a=plate, feature=finish))
+        self.assertIn("cut(plan1,axis:y,at:4)", text)
+        with self.assertRaises(Gap):
+            finish_holes(plate, dict(finish, size=3))
+        with self.assertRaises(Gap):
+            finish_holes(plate, dict(finish, points=[[6, 4, 2]]))
+
+    def test_rounded_shell_and_expansion(self):
+        points = [[x, y, 3] for x in (0, 10) for y in (0, 8)]
+        p = dict(op="fillet", a=BOX, feature=dict(act="fillet", points=points, size=2))
+        f = dict(act="shell", points=[[4, 4, 6]], size=1)
+        cavity = rounded_shell(p, f)["b"]
+        self.assertEqual(cavity["height"], 5)
+        self.assertEqual(
+            [s["arc"]["radius"] for s in cavity["profile"][0] if "arc" in s], [1] * 4
+        )
+        self.assertEqual(rounded_shell(p, dict(f, size=2))["b"]["kind"], "box")
+        self.assertIn("cut(plan1", source(dict(op="shell", a=p, feature=f)))
+        self.assertEqual(
+            [
+                s["arc"]["center"]
+                for s in expand_cylinder(DRUM, 1)["profile"][0]
+                if "arc" in s
+            ],
+            [[5, 0], [5, 4]],
+        )
+
+    def test_sequential_outward_offsets(self):
+        ball = dict(kind="sphere", frame=FRAME, radius=2)
+        first = dict(op="direct", a=ball, action="offset", points=[], values=[1])
+        self.assertEqual(
+            source(dict(first, a=first, values=[2])), source(dict(ball, radius=5))
+        )
+        with self.assertRaises(Gap):
+            source(dict(first, a=first, values=[-1]))
 
     def test_two_rims_use_an_axial_profile(self):
         bottom = dict(

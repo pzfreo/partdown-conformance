@@ -10,6 +10,13 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "evidence/tools")]
+from profiles import (  # noqa: E402
+    rounded_shell,
+    expand_cylinder,
+    move_sides,
+    finish_turn,
+    finish_holes,
+)
 from rounds import rims, bevel  # noqa: E402
 from solids import shifted, box_walls, draft_planes, edit, hollow  # noqa: E402
 import rewrite as rules  # noqa: E402
@@ -146,6 +153,15 @@ def subtract_history(stock, tool):
 def lower(request):
     if request.get("op") in ("fillet", "chamfer"):
         stock = request["a"]
+        if stock.get("op") == "difference" or (
+            stock.get("kind") == "extrude" and len(stock["profile"]) > 1
+        ):
+            try:
+                return source(finish_holes(stock, request["feature"]))
+            except Gap:
+                pass
+        if stock.get("kind") == "revolve":
+            return source(finish_turn(stock, request["feature"]))
         if stock.get("kind") in ("cylinder", "cone"):
             return rims(stock, [request["feature"]])
         if stock.get("op") in ("fillet", "chamfer") and stock["a"].get("kind") in (
@@ -174,9 +190,30 @@ def lower(request):
             for o, d in draft_planes(stock, request["points"], request["values"]):
                 text = half(text, stock, o, d)
             return text
+        p = request["a"]
+        if (
+            p.get("kind") == "cylinder"
+            and request["action"] == "offset"
+            and request["values"][0] > 0
+        ):
+            return source(expand_cylinder(p, request["values"][0]))
+        if p.get("kind") == "extrude" and request["action"] in (
+            "offset_faces",
+            "move_faces",
+        ):
+            return source(move_sides(request))
+        if (
+            p.get("op") == "direct"
+            and p["action"] == request["action"] == "offset"
+            and p["values"][0] > 0
+            and request["values"][0] > 0
+        ):
+            return source(dict(p, values=[p["values"][0] + request["values"][0]]))
         return source(edit(request))
     if request.get("op") == "shell":
         stock = request["a"]
+        if stock.get("op") == "fillet" and stock["a"].get("kind") == "box":
+            return source(rounded_shell(stock, request["feature"]))
         if stock.get("kind") in {"cone", "cylinder", "box", "sphere"}:
             f = request["feature"]
             cavity = hollow(stock, f["points"], f["size"])
