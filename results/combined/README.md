@@ -2,6 +2,12 @@
 
 Springcraft 3.1.1, seed 1, awarded **3,011 of 5,217 cases (57.72%)**. The [live recording](live/outcomes.csv) contains 2,999 strict 1e-7 passes, 12 permitted refusals, 35 failures, 14 uncredited refusals, 1,729 unsupported cases and 428 exclusions. No crashes or timeouts occurred. The exclusions remain 249 rejection-policy tests and 179 STEP cases. Every ID counts in the denominator.
 
+## Standalone verification
+
+[Replay outcomes](outcomes.csv) · [Run metadata](run.json) · [Recorded tree at 1ed126c4](https://github.com/pzfreo/partdown-conformance/tree/1ed126c44a69d42a28d915d6a48e4c5e58ec2fe1/suite/cases)
+
+All 5,217 outcomes and result tiers agreed without the translator. The only CSV differences are the reasons on two refused plates, [7cd8e9f7eda8c6f8](../../suite/cases/fillet-plate-all-edges-at-half-thickness-7cd8e9f7eda8c6f8) and [c858ebce045e9074](../../suite/cases/fillet-plate-all-edges-at-half-thickness-c858ebce045e9074). On the moved build the live adapter labels a self-crossing region invalid. The standalone driver reports the raw compiler error as a refusal. Both identify the same crossing at the same coordinates. The two CSV files preserve the original wording.
+
 ## What changed
 
 The [original recording](../../observed/reports/outcomes.csv) had 2,793 passes. All retained their original result tier. See the [outcome table and all 238 changed IDs](changes.txt).
