@@ -8,6 +8,26 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 37](observed/families/coverage/README.md#partdown-2-round-37)
+added three strict passes, verified live and on replay.
+Combined remains **3,011/5,217**. The **847 isolated wins** comprise
+835 unsupported, seven refusals and five failures. Remaining gaps are
+894 unsupported, seven refusals and 30 failures, plus 428 exclusions.
+Next test radial bands for short gaps between bends. Five two-bend
+sweeps have positive separation g below the single-mask threshold.
+Split each meridian into matching concentric bands and build both
+bends from outside in, clipping each band before the next addition.
+For radius A and the other turn of radius B at angle θ and radial
+offset u, the distance to the A axis is
+hypot(A−B+(B+u)cos θ, g+(B+u)sin θ). Subtract A+u.
+This clearance decreases with u by the triangle inequality and its
+minimum over the arc occurs at an endpoint (the interior stationary
+point maximizes the dot product for g>0 and angles below π).
+Check both directions. Choose band widths below both minima so the
+mask removing unwanted revolution sectors misses the other bend
+already built. Add straight sections last. This is an untested
+proposal and excludes zero gaps.
+
 [Round 36](observed/families/coverage/README.md#partdown-2-round-36)
 closed all 17 remaining slight kinks, including a previous B1 failure.
 Combined remains **3,011/5,217**. The **844 isolated wins** comprise

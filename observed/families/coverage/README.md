@@ -13,20 +13,48 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 844 isolated wins comprise the previous 343
-and 501 additional passes below. Of 1,729 combined unsupported IDs,
-832 now have a strict isolated win and 897 remain open. Seven wins came
+distinct strict wins outside the combined passes. The 847 isolated wins comprise the previous 343
+and 504 additional passes below. Of 1,729 combined unsupported IDs,
+835 now have a strict isolated win and 894 remain open. Seven wins came
 from 14 refusals and five from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 934 unresolved modelling cases.
-The historical family ledger contains 838 isolated wins because
+covers all 5,217 cases, leaving 931 unresolved modelling cases.
+The historical family ledger contains 841 isolated wins because
 six passes in rounds 27–28 lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,003 IDs in the post-combined trials. A blank means no
+path for the 1,007 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
+
+## Partdown 2 round 37
+
+The [crease construction](../creases.py) mirrors the box in the room's
+empty space. At equal radii the rolling centre stops, so a ball octant
+meets the upright and both earlier rounds. For smaller uprights the
+centre follows an ellipse in the diagonal plane. Five [pilots](round37/outcomes.csv)
+still require that sweep.
+
+For wider upright radius t and earlier radius r, measure z from the
+rounded end. Inside the corner square of side t, keep the quarter disk
+centred at (t,t) reaching both side insets tangentially. Its radius
+is t−r+√(z(2r−z)) to z=r and t thereafter. This is a circular meridian
+about the upright. It stays within the earlier solid and contains
+the terminal ball because the inset s−√(z(2s−z)) increases with s for
+s≥z (its derivative is 1−√(z/(2s−z))). For z≥r the disk already has
+the full upright radius. All changes from the ball construction
+are confined to the corner column within t of the end, hence inside
+the permitted zone in Springcraft's crease_run.rs. Revolving the
+full disk changes nothing outside the column, since each horizontal
+disk lies inside the two inset half planes.
+
+Three strict live passes replayed, the equal room and two wider boxes.
+The wider room first had a Q11 crease with just the terminal ball.
+The smooth meridian cleared Q11 but Q10 reported an ambiguous STEP
+point, including with the same arc split in two. No attribution to
+the compiler. The wider triple remains incomplete, so the fourth
+wider case stays untested.
 
 ## Partdown 2 round 36
 

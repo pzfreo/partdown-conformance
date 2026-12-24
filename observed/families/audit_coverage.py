@@ -85,6 +85,7 @@ def audit(index_only=False, generators=False):
     # Keep both the earlier
     # recording and its successor, with an explicit count per stage.
     retries = {
+        "round37": ("extend5", 5),
         "round35": ("extend5", 6),
         "extend35": ("extend5", 2),
         "round34": ("extend5", 9),

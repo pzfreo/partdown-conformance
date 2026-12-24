@@ -1,0 +1,23 @@
+partdown 2
+part "Benchmark" {
+  sketch plan0 on place(origin:[0.0,0.0,0.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r0_0 = rect(20.0,20.0,center:[10.0,10.0])
+  }
+  body0 = extrude(plan0,10.0)
+  sketch plan1 on place(origin:[0.0,0.0,10.0],z:[0.0,1.0,0.0],x:[1.0,0.0,0.0]) {
+    r1_0 = path([0,0],line([2.0,0]),arc([0,2.0],through:[0.5857864376269051,0.5857864376269051]))
+  }
+  body1 = cut(plan1,from:-20.0,depth:20.0)
+  sketch plan2 on place(origin:[20.0,0.0,10.0],z:[-1.0,0.0,0.0],x:[0.0,1.0,0.0]) {
+    r2_0 = path([0,0],line([2.0,0]),arc([0,2.0],through:[0.5857864376269051,0.5857864376269051]))
+  }
+  body2 = cut(plan2,from:-20.0,depth:20.0)
+  sketch plan3 on place(origin:[0.0,0.0,0.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r3_0 = rect(2.000002,2.000002,center:[1.000001,1.000001])
+  }
+  body3 = cut(plan3,from:-10.0,depth:10.0)
+  sketch plan4 on place(origin:[2.000002,2.000002,0.0],z:[-0.0,-1.0,-0.0],x:[1.0,0.0,0.0]) {
+    r4_0 = path([0,0],line([2.000002,0]),line([2.000002,8.0]),arc([0.0000019999999998354667,10.0],through:[1.4142155623730948,9.414213562373096]),line([0,10.0]))
+  }
+  body4 = revolve(plan4,axis:y,at:0)
+}

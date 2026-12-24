@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 37))
+ROUNDS = tuple(f"round{i}" for i in range(1, 38))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -138,7 +138,18 @@ def group36(i):
     return "Near-tangent miters" if abs(delta)<2e-6 else "Outward miters"
 
 
+def group37(i):
+    if i.startswith("fillet-down-the-crease-wider-"):
+        return "Wider uprights"
+    if not i.startswith("fillet-down-the-crease-of-two-earlier-rounds-"):
+        raise ValueError("unexpected round 37 generator")
+    index = ROOT / "suite/cases" / i / "index.json"
+    room = any(step["op"]=="difference" for step in json.loads(index.read_text())["steps"])
+    return "Room corners" if room else "Convex creases"
+
+
 GEOMETRY = {
+    "round37": group37,
     "round36": group36,
     "round26": group26, "round27": group27, "round28": group28,
     "round29": group29, "round31": group31, "round32": group32,
