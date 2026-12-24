@@ -13,17 +13,17 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 468 isolated wins comprise the previous 343
-and 125 additional passes below. Of 1,729 combined unsupported IDs,
-1,261 still lack a strict isolated win.
+distinct strict wins outside the combined passes. The 503 isolated wins comprise the previous 343
+and 160 additional passes below. Of 1,729 combined unsupported IDs,
+1,226 still lack a strict isolated win.
 
-## Partdown 2 rounds 6–11
+## Partdown 2 rounds 6–13
 
-All 136 outcomes and tiers matched standalone replay. The 82 expansion
+All 171 outcomes and tiers matched standalone replay. The 99 expansion
 cases were all strict passes. Only the named constructions were expanded
 within the broader inventory groups. The ledger rechecks the previous
-unsupported status of three shells from extend2 and nine box or ledge
-cases from extend5. Each ID earns credit once.
+unsupported status of three shells from extend2 and 24 cases
+from extend5. Each ID earns credit once.
 
 | Pilot | Three groups | Strict passes per triple | Further strict passes |
 | --- | --- | --- | --- |
@@ -33,6 +33,8 @@ cases from extend5. Each ID earns credit once.
 | [9](round9/outcomes.csv) | Boss offsets, slotted floors, curved sections | 3, 3, 1 | [12](extend9/outcomes.csv) |
 | [10](round10/outcomes.csv) | Triangular offsets, short edges, duplicate witnesses | 3, 3, 3 | [13](extend10/outcomes.csv) |
 | [11](round11/outcomes.csv) | Full chamfer, ledge, pocket rim | 3, 3, 3 | [8](extend11/outcomes.csv) |
+| [12](round12/outcomes.csv) | Narrow bevel stops, joined feet, mixed top edges | 3, 3, 3 | [11](extend12/outcomes.csv) |
+| [13](round13/outcomes.csv) | Notches, concave L rims, full domes | 3, 3, 3 | [6](extend13/outcomes.csv) |
 
 The [section translator](../sections.py) matches oriented loops bijectively
 up to cyclic starting point. Identical sections extrude through the height
@@ -64,6 +66,21 @@ rolling, limits, floor_loops, edits, faces, hard, curved and tight.
   Sharp corners instead trim two extended cuts at their mitre.
 
 Use the replay commands below with any round or expansion name.
+
+The [joint translator](../joints.py) follows floor_loops and rolling.
+For a chamfered recess, extending each floor strip between the end walls
+overlaps stock beyond each diagonal, leaving exactly the portion inside
+the recess as new material. At a convex boss foot a transverse cylinder
+trims the extended fill. For a re-entrant top edge the equivalent
+subtraction restores the union of the two quarter discs.
+
+The notch tool is the sum of the inward-shifted octant and a ball. Three
+slabs cover the faces, three cylinders cover the edges and the ball closes
+the corner. For the L-shaped rim, the ball centre follows a quarter circle
+of radius ρ+r. The rest of the turned cutter falls in empty space or in
+the straight cuts. When the round radius equals the cylinder radius, the
+upper meridian ends on the axis as a quarter circle. This reduction only
+covers exact equality.
 
 ## Earlier full family selections
 

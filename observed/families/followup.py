@@ -233,7 +233,13 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
-    if batch == "round11":
+    if batch == "round13":
+        from families.joints import spatial
+        text = spatial(req)
+    elif batch == "round12":
+        from families.joints import render as joints
+        text = joints(req)
+    elif batch == "round11":
         from families.pivot import ends
         text = ends(req)
     elif batch == "round6":

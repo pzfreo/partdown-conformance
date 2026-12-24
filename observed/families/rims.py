@@ -14,10 +14,17 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = ("round1", "round2", "round3", "round4", "round5", "round6", "round7", "round8", "round9", "round10", "round11")
-
-
-EXPANSIONS = {"extend1": "round1", "extend2": "round2", "extend4": "round4", "extend5": "contacts", "extend7": "round7", "extend8": "round8", "extend9": "round9", "extend10": "round10", "extend11": "round11"}
+ROUNDS = tuple(f"round{i}" for i in range(1, 14))
+# Parent pilot and number of remaining cases at the frozen baseline.
+BATCHES = {
+    "extend1": ("round1", 111), "extend2": ("round2", 103),
+    "extend4": ("round4", 5), "extend5": ("contacts", 250),
+    "extend7": ("round7", 40), "extend8": ("round8", 9),
+    "extend9": ("round9", 12), "extend10": ("round10", 13),
+    "extend11": ("round11", 8), "extend12": ("round12", 11),
+    "extend13": ("round13", 6),
+}
+EXPANSIONS = {k: v[0] for k, v in BATCHES.items()}
 
 
 def plan(pilot="rims"):
@@ -31,14 +38,17 @@ def plan(pilot="rims"):
             wins = Counter(samples[r["id"]] for r in csv.DictReader(f)
                            if (r["outcome"], r["result"]) == ("pass", "1e-7"))
         previous = set(samples)
-        if batch in ("round7", "round8", "round10", "round11"):
+        if batch in ("round7", "round8", "round10", "round11", "round12", "round13"):
             if batch in ("round7", "round8"):
                 previous.update(plan("sections")[0])
             if batch == "round10":
                 previous.update(plan("round3")[0])
             # Only the specific constructions sampled here share a reduction.
             prefixes = {i.rsplit("-", 1)[0] for i in samples}
-            if len(prefixes) != 3 or sorted(wins.values()) != [3, 3, 3]:
+            # Mixed sharp chains span three groups. The recessed form
+            # reuses the sharp mouth proved in round 11.
+            count = 2 if batch == "round12" else 3
+            if len(prefixes) != count or sorted(wins.values()) != [3, 3, 3]:
                 raise ValueError("need three strict triples")
             rows = [r for r in rows if r["id"].rsplit("-", 1)[0] in prefixes]
         if batch == "round9":
@@ -55,7 +65,7 @@ def plan(pilot="rims"):
             gaps = {r["id"] for r in csv.DictReader(f) if r["outcome"] == "unsupported"}
         ids = {r["id"]: r["family"] for r in rows
                if wins[r["family"]] == 3 and r["id"] not in previous and r["id"] in gaps}
-        if len(ids) != {"extend1": 111, "extend2": 103, "extend4": 5, "extend5": 250, "extend7": 40, "extend8": 9, "extend9": 12, "extend10": 13, "extend11": 8}[pilot]:
+        if len(ids) != BATCHES[pilot][1]:
             raise ValueError("changed family membership or baseline")
         return ids, {}
     if pilot == "contacts":
