@@ -16,6 +16,8 @@ The [language evidence split](evidence/README.md) separates programs that rely o
 
 The benchmark is evolving. [The v1 kit](benchmark/v1/README.md) preserves the earlier 5,383-pass run for comparison. Use the same inputs and reader for both producers. No ShapeKit result has been recorded.
 
+All 5,217 original IDs now have [matching inputs](supplement/README.md). The original Springcraft judge passed **3,078 of 3,150 additional IDs (97.71%)** using native UpPart 0fb61a7 and the experimental adapter. It recorded 68 failures and 4 refusals from compiler timeouts. Of the failures, 39 report ambiguous STEP points. No requests were unsupported and none crashed. The passes include 2,883 at 1e-7, 190 required rejections and 5 permitted refusals. These extra inputs use experimental commands and have separate evidence status.
+
 ## Who scores UpPart?
 
 **Springcraft scores the live tests.** Suppose a design calls for a through hole. Springcraft knows the centre should be empty. UpPart writes a STEP file. Our adapter uses Quiddity to read that file and tell Springcraft whether the centre contains material. Springcraft compares the answer with its own calculation.
@@ -32,18 +34,19 @@ If the reader cannot answer, the check fails. The result alone cannot tell us wh
 
 ## Expanded benchmark
 
-[Coverage by original ID](coverage.tsv) accounts for **all 5,217 cases** in Springcraft brep-conformance 3.1.1, seed 1. We currently translate at least one operation for **2,067 cases** into **5,452 Partdown programs**. The remaining 3,150 have an explicit gap. One translated operation only covers a portion of the original case.
+[Combined coverage](supplement/coverage.tsv) maps all **5,217 Springcraft IDs** in brep-conformance 3.1.1, seed 1, to 10,934 programs. The [frozen inventory](coverage.tsv) maps 2,067 IDs to 5,452 files. The [supplement](supplement/README.md) fills the remaining 3,150 gaps with 5,482 files. A single ID can require multiple files and further live checks. These counts group IDs by upstream category, including invalid inputs in their original category.
 
-| Source group | IDs with programs | Source IDs |
-|---|---:|---:|
-| Booleans | 1,460 | 1,494 |
-| Constructions | 227 | 589 |
-| Fillets | 161 | 1,348 |
-| Modify | 94 | 772 |
-| Queries | 60 | 359 |
-| Chamfers | 42 | 420 |
-| Engineering parts | 23 | 56 |
-| STEP reading | 0 | 179 |
+| Source group | Frozen IDs | Supplement IDs | Source IDs |
+|---|---:|---:|---:|
+| Booleans | 1,460 | 34 | 1,494 |
+| Constructions | 227 | 362 | 589 |
+| Fillets | 161 | 1,187 | 1,348 |
+| Modify | 94 | 678 | 772 |
+| Queries | 60 | 299 | 359 |
+| Chamfers | 42 | 378 | 420 |
+| Engineering parts | 23 | 33 | 56 |
+| STEP reading | 0 | 179 | 179 |
+| **Total** | **2,067** | **3,150** | **5,217** |
 
 Extract [the published programs](results/expanded.tar.gz) with `tar -xzf results/expanded.tar.gz` or download **partdown-expanded** from a successful [Actions run](https://github.com/pzfreo/partdown-conformance/actions/workflows/partdown-cases.yml) and extract it into `expanded/`. Alternatively, generate the programs locally with the pinned upstream checkout described below.
 

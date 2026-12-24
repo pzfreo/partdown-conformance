@@ -11,6 +11,7 @@ from subprocess import CompletedProcess, TimeoutExpired
 from generate import Gap, base, materialize
 from worker import diagnostic, run, source
 from judge import groups, verify
+from report import verify_builds
 
 FRAME = {"origin": [0, 0, 0], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}
 BOX = {"kind": "box", "frame": FRAME, "size": [4, 6, 8]}
@@ -18,6 +19,20 @@ PAIR = {"op": "intersection", "a": BOX, "b": BOX}
 
 
 class Requests(unittest.TestCase):
+    def test_builds_cover_each_operand_once(self):
+        index = [dict(id="pair", files={"a.part": "", "b.part": ""})]
+        a = dict(id="pair", program="a.part", status="built", diagnostic="")
+        b = dict(a, program="b.part", status="build", diagnostic="timeout")
+        self.assertEqual(verify_builds(index, [a, b]), {"built": 1, "build": 1})
+        for rows in (
+            [a],
+            [a, a],
+            [a, dict(b, id="other")],
+            [a, dict(b, status="built")],
+        ):
+            with self.assertRaises(ValueError):
+                verify_builds(index, rows)
+
     def test_preserve_sign_and_profile_loops(self):
         self.assertIn(",-4)", base(dict(kind="sphere", frame=FRAME, radius=-4)))
         circles = [
@@ -58,6 +73,18 @@ class Requests(unittest.TestCase):
             source(
                 dict(op="difference", a=stock, b=dict(cutter, op="intersection")), None
             )
+
+    def test_join_transformed_copy_requires_same_source(self):
+        matrix = [[-1, 0, 0, 8], [0, 1, 0, 0], [0, 0, 1, 0]]
+        copy = dict(op="transform", a=dict(BOX), matrix=matrix)
+        join = dict(op="union", a=BOX, b=copy)
+        self.assertIn("affine_join,at:[],values:[-1,0,0,8,", source(join, None))
+        for other in (
+            dict(join, op="difference"),
+            dict(join, a=dict(BOX, size=[1, 2, 3])),
+        ):
+            with self.assertRaisesRegex(Gap, "edited right operand"):
+                source(other, None)
 
     def test_named_empty_must_have_valid_prefix(self):
         req = dict(PAIR, b=dict(PAIR, op="difference"))

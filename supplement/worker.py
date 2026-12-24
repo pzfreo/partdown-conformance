@@ -20,6 +20,20 @@ def source(node, root):
         return f'partdown 2 part "Input" {{\n  initial = readStep("exchange.step"{sew})\n}}\n'
     if op in (None, "many"):
         return base(node)
+    if op == "union":
+        image = node["b"]
+        if image.get("op") == "transform" and image["a"] == node["a"]:
+            # affine_join applies the matrix to a copy of the current solid.
+            return source(
+                dict(
+                    op="direct",
+                    a=node["a"],
+                    action="affine_join",
+                    points=[],
+                    values=[x for row in image["matrix"] for x in row],
+                ),
+                root,
+            )
     if op in ("union", "difference", "intersection"):
         if not has_history(node):
             return base(node)

@@ -37,7 +37,7 @@ python3 upstream/nist/fetch.py
 python3 supplement/nist.py /tmp/extra
 cargo build --release --locked --manifest-path ../uppart/Cargo.toml --bin uppart
 compiler="$PWD/../uppart/target/release/uppart"
-python3 supplement/check.py /tmp/extra /tmp/builds.csv --compiler "$compiler" --build-only
+python3 supplement/check.py /tmp/extra /tmp/builds.csv --compiler "$compiler" --build-only --timeout 600
 ```
 
 The file checker records export, failure, timeout or process error. Omit --build-only and supply --verifier target/release/partdown-measure to also read positive STEP exports. A missing STEP is never by itself evidence of correct refusal. There is no STEP solid for the empty set.
@@ -67,9 +67,31 @@ The exporter uses seed 1, excludes answer solids from edits, carries STEP stimul
 
 ## Reports
 
-[Individual outcomes](reports/outcomes.csv) distinguish completed cohorts from unscored IDs. The compressed JSON files in reports/ are the original runner output, including errors and timings. UpPart 0fb61a7 passed 190/190 rejection tests, 297/299 query cases, 20/20 exchange chains and 1/1 validation. The two failed clearance cases report ambiguous STEP classification on thin annular intersections. A completed cohort supersedes its exploratory run in full. No scores are inferred from file presence.
+The original Springcraft judge passed **3,078 of 3,150 additional IDs (97.71%)** using native UpPart 0fb61a7 and the experimental adapter. It recorded 68 failures and 4 refusals from compiler timeouts. Of the failures, 39 report ambiguous STEP points. No requests were unsupported and none crashed. The passes include 2,883 at 1e-7, 190 required rejections and 5 permitted refusals.
 
-The NIST and engineering part cohorts each passed 33/33. The latter was rerun after preserving grouped tools following an edit. To verify the complete cohort membership, contract and published outcomes, run the following after extraction.
+[All outcomes](reports/outcomes.csv) and [remaining issues](reports/issues.csv) come from the original runner JSON files in reports/. Each completed cohort replaces its exploratory run in full. The 2,067 frozen IDs have a separate program score. A combined live pass rate would require judging them again with this adapter.
+
+| Live cohort | Passed | Total |
+| --- | ---: | ---: |
+| booleans | 23 | 34 |
+| chamfers | 330 | 345 |
+| constructions | 311 | 316 |
+| fillets | 1,095 | 1,115 |
+| modify | 594 | 612 |
+| nist | 33 | 33 |
+| parts | 33 | 33 |
+| query-input | 297 | 299 |
+| reader | 151 | 152 |
+| rejection | 190 | 190 |
+| step | 20 | 20 |
+| validation | 1 | 1 |
+| **Total** | **3,078** | **3,150** |
+
+The engineering parts rerun preserved grouped tools following edits. The fillet rerun translated a union with a transformed copy of the same source using affine_join. Other edited right operands remain unsupported. Cases are grouped by request type here, so the fillet row excludes invalid inputs counted under rejection.
+
+[Standalone builds](reports/builds.csv.gz) cover all 5,482 files. Of these, 5,156 exported STEP, 117 reported an empty Boolean result and 209 produced other diagnostics. The latter include 190 invalid requests, 17 modelling inputs, one reader and one validation input. The build-only check allowed 600 seconds per file and had no timeouts. The live worker retains its 60-second limit. Neither an export nor a diagnostic determines a live verdict on its own.
+
+After extraction, verify the file inventory and recompute the individual outcomes.
 
 ```sh
 python3 -B supplement/report.py /tmp/extra supplement/reports /tmp/outcomes.csv
