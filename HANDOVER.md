@@ -4,6 +4,8 @@
 
 Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This checkout supports independent mathematical conformance. Choose one role per fresh session. Keep external comparison files, reports, prompts and scratch data confined to partdown-compatibility. Never resume technical work here from an exposed conversation. Use only independently sourced evidence and controls. Record milestones in this handover without reference-derived details.
 
+[Feedback procedure](CLEAN_ROOM.md#what-may-cross-back) — Accept only the approved general question. Establish the rule independently before designing a test. Send only independently reproduced defects and their basis to UpPart.
+
 ## Resume here
 
 The [combined recording](results/combined) with UpPart ec626ea reached 3011/5217 (2999 strict, 12 permitted refusals). All 2793 prior passes held. The previous native compiler reached 3003 with the combined translations, including all 180 distinct pilot wins and 30 other strict passes. Strict containment recovered three empty box cuts and separating tangent cuts recovered five refusals. All 32899 files passed the evidence validator and parsed with default features. The independent replay of suite commit 1ed126c4 matched all 5217 outcomes and tiers. Only two moved plate refusal messages differ in wording. See results/combined in partdown-conformance for both raw reports. Replay with suite/run.py and compare using suite/verify.py.
