@@ -19,9 +19,9 @@ use std::{
     sync::atomic::{AtomicUsize, Ordering},
 };
 
-#[cfg(feature = "supplement")]
+#[cfg(any(feature = "supplement", feature = "observed"))]
 mod extended;
-#[cfg(feature = "supplement")]
+#[cfg(any(feature = "supplement", feature = "observed"))]
 use extended::*;
 type R<T> = Result<T, Refusal>;
 type Point = [f64; 3];
@@ -55,7 +55,9 @@ impl Bridge {
         let mut worker = Command::new("python3")
             .args([
                 "-B",
-                if cfg!(feature = "supplement") {
+                if cfg!(feature = "observed") {
+                    "observed/worker.py"
+                } else if cfg!(feature = "supplement") {
                     "experimental/worker.py"
                 } else {
                     "tools/live_build.py"
@@ -68,7 +70,7 @@ impl Bridge {
             .map_err(|e| e.to_string())?;
         let output = BufReader::new(worker.stdout.take().unwrap());
         Ok(Self {
-            occt: !cfg!(feature = "supplement")
+            occt: !cfg!(any(feature = "supplement", feature = "observed"))
                 && env::var("PARTDOWN_OCCT_POINTS").as_deref() == Ok("1"),
             worker,
             output,
@@ -111,14 +113,14 @@ impl Bridge {
         if let Some(msg) = reply["invalid"].as_str() {
             return Err(Refusal::invalid(msg));
         }
-        #[cfg(feature = "supplement")]
+        #[cfg(any(feature = "supplement", feature = "observed"))]
         if reply["empty"] == true {
             return Ok(Export {
                 part: None,
                 path: String::new(),
             });
         }
-        #[cfg(feature = "supplement")]
+        #[cfg(any(feature = "supplement", feature = "observed"))]
         if let Some(msg) = reply["geometry_refused"].as_str() {
             return Err(Refusal::failed(msg));
         }
@@ -209,7 +211,9 @@ fn moments(s: &Part) -> R<(Point, Matrix)> {
 impl Kernel for Bridge {
     type Solid = Solid;
     fn name(&self) -> String {
-        if cfg!(feature = "supplement") {
+        if cfg!(feature = "observed") {
+            "partdown-observed"
+        } else if cfg!(feature = "supplement") {
             "uppart-experimental"
         } else if self.occt {
             "partdown-step-occt-points"
@@ -230,6 +234,11 @@ impl Kernel for Bridge {
         );
         if cfg!(feature = "supplement") {
             capabilities.push_str(" screw loft loft_through sweep sweep_path slab fillet_radii fillet_variable fillet_conic fillet_g2 fillet_setback fillet_setback_g2 fillet_faces full_round chamfer_two chamfer_distances offset offset_faces delete_faces move_faces thicken draft affine read_step write_step sew closest normal curvature project display section distance interference split");
+        }
+        if cfg!(feature = "observed") {
+            capabilities.push_str(
+                " split chamfer_two offset offset_faces move_faces draft closest normal curvature project display section distance interference",
+            );
         }
         capabilities.split_whitespace().map(str::to_owned).collect()
     }
@@ -289,11 +298,11 @@ impl Kernel for Bridge {
     fn affine(&mut self, s: &Solid, m: [[f64; 4]; 3]) -> R<Solid> {
         self.direct(s, "affine", &[], m.as_flattened())
     }
-    #[cfg(feature = "supplement")]
+    #[cfg(any(feature = "supplement", feature = "observed"))]
     fn move_faces(&mut self, s: &Solid, p: &[Point], m: [[f64; 4]; 3]) -> R<Solid> {
         self.direct(s, "move_faces", p, m.as_flattened())
     }
-    #[cfg(feature = "supplement")]
+    #[cfg(any(feature = "supplement", feature = "observed"))]
     fn draft(&mut self, s: &Solid, p: &[Point], o: Point, d: Point, a: f64) -> R<Solid> {
         self.direct(s, "draft", p, &[o[0], o[1], o[2], d[0], d[1], d[2], a])
     }
@@ -301,11 +310,11 @@ impl Kernel for Bridge {
     fn delete_faces(&mut self, s: &Solid, p: &[Point]) -> R<Solid> {
         self.direct(s, "delete_faces", p, &[])
     }
-    #[cfg(feature = "supplement")]
+    #[cfg(any(feature = "supplement", feature = "observed"))]
     fn offset(&mut self, s: &Solid, d: f64) -> R<Solid> {
         self.direct(s, "offset", &[], &[d])
     }
-    #[cfg(feature = "supplement")]
+    #[cfg(any(feature = "supplement", feature = "observed"))]
     fn offset_faces(&mut self, s: &Solid, p: &[Point], d: f64) -> R<Solid> {
         self.direct(s, "offset_faces", p, &[d])
     }
@@ -321,7 +330,7 @@ impl Kernel for Bridge {
     fn full_round(&mut self, s: &Solid, a: Point, m: Point, b: Point) -> R<Solid> {
         self.direct(s, "full_round", &[a, m, b], &[])
     }
-    #[cfg(feature = "supplement")]
+    #[cfg(any(feature = "supplement", feature = "observed"))]
     fn chamfer_two(&mut self, s: &Solid, a: Point, b: Point, d: f64, e: f64) -> R<Solid> {
         self.direct(s, "chamfer_two", &[a, b], &[d, e])
     }
@@ -353,6 +362,15 @@ impl Kernel for Bridge {
     fn fillet_setback_g2(&mut self, s: &Solid, p: &[Point], r: f64, t: f64) -> R<Solid> {
         self.direct(s, "fillet_setback_g2", p, &[r, t])
     }
+    #[cfg(all(feature = "observed", not(feature = "supplement")))]
+    fn split(&mut self, s: &Solid, o: Point, d: Point) -> R<(Solid, Solid)> {
+        let side = |sign: f64| {
+            json!({
+                "op":"half", "a":s.recipe, "origin":o, "normal":d.map(|v| v * sign)
+            })
+        };
+        Ok((self.compile(side(1.))?, self.compile(side(-1.))?))
+    }
     #[cfg(feature = "supplement")]
     fn split(&mut self, s: &Solid, o: Point, d: Point) -> R<(Solid, Solid)> {
         let values = [o[0], o[1], o[2], d[0], d[1], d[2]];
@@ -361,29 +379,29 @@ impl Kernel for Bridge {
             self.direct(s, "split_negative", &[], &values)?,
         ))
     }
-    #[cfg(feature = "supplement")]
+    #[cfg(any(feature = "supplement", feature = "observed"))]
     fn interference(&mut self, a: &Solid, b: &Solid) -> R<brep_protocol::Meeting> {
         self.meeting(a, b)
     }
-    #[cfg(feature = "supplement")]
+    #[cfg(any(feature = "supplement", feature = "observed"))]
     fn distance(&mut self, a: &Solid, b: &Solid) -> R<f64> {
         Ok(self.meeting(a, b)?.gap)
     }
-    #[cfg(feature = "supplement")]
+    #[cfg(any(feature = "supplement", feature = "observed"))]
     fn normal(&mut self, s: &Solid, p: &[Point]) -> R<Vec<Option<Point>>> {
         let body = self.exported_brep(s)?;
         Ok(p.iter()
             .map(|&q| springrep::measure::normal_at(&body, v(q), run::TOLERANCE).map(xyz))
             .collect())
     }
-    #[cfg(feature = "supplement")]
+    #[cfg(any(feature = "supplement", feature = "observed"))]
     fn curvature(&mut self, s: &Solid, p: &[Point]) -> R<Vec<Option<[f64; 2]>>> {
         let body = self.exported_brep(s)?;
         Ok(p.iter()
             .map(|&q| springrep::measure::curvature(&body, v(q)))
             .collect())
     }
-    #[cfg(feature = "supplement")]
+    #[cfg(any(feature = "supplement", feature = "observed"))]
     fn closest(&mut self, s: &Solid, p: &[Point]) -> R<Vec<Point>> {
         let body = self.exported_brep(s)?;
         let near = springrep::distance::Nearest::solid(&body).map_err(failed)?;
@@ -391,7 +409,7 @@ impl Kernel for Bridge {
             .map(|&q| near.to(v(q)).map(|r| xyz(r.on_b)).map_err(failed))
             .collect()
     }
-    #[cfg(feature = "supplement")]
+    #[cfg(any(feature = "supplement", feature = "observed"))]
     fn section(&mut self, s: &Solid, o: Point, d: Point, t: f64) -> R<Vec<Vec<Point>>> {
         Ok(
             springrep::measure::section(&self.exported_brep(s)?, v(o), v(d), t)
@@ -408,7 +426,7 @@ impl Kernel for Bridge {
                 .collect(),
         )
     }
-    #[cfg(feature = "supplement")]
+    #[cfg(any(feature = "supplement", feature = "observed"))]
     fn project(&mut self, s: &Solid, d: Point, t: f64) -> R<brep_protocol::Projection> {
         let drawing =
             springrep::draw::hidden_lines(&self.exported_brep(s)?, v(d), t).map_err(failed)?;
@@ -428,7 +446,7 @@ impl Kernel for Bridge {
             project(drawing.hidden),
         ))
     }
-    #[cfg(feature = "supplement")]
+    #[cfg(any(feature = "supplement", feature = "observed"))]
     fn display(&mut self, s: &Solid, t: f64) -> R<brep_protocol::Display> {
         let model = springrep::mesh::display::display_within(&self.exported_brep(s)?, t, t)
             .map_err(failed)?;
@@ -469,35 +487,35 @@ impl Kernel for Bridge {
     }
 
     fn volume(&mut self, s: &Solid) -> R<f64> {
-        #[cfg(feature = "supplement")]
+        #[cfg(any(feature = "supplement", feature = "observed"))]
         if self.cached(s)?.part.is_none() {
             return Ok(0.);
         }
         Ok(mass(self.read(s)?)?.0)
     }
     fn area(&mut self, s: &Solid) -> R<f64> {
-        #[cfg(feature = "supplement")]
+        #[cfg(any(feature = "supplement", feature = "observed"))]
         if self.cached(s)?.part.is_none() {
             return Ok(0.);
         }
         Ok(mass(self.read(s)?)?.1)
     }
     fn centroid(&mut self, s: &Solid) -> R<Option<Point>> {
-        #[cfg(feature = "supplement")]
+        #[cfg(any(feature = "supplement", feature = "observed"))]
         if self.cached(s)?.part.is_none() {
             return Ok(None);
         }
         Ok(Some(moments(self.read(s)?)?.0))
     }
     fn inertia(&mut self, s: &Solid) -> R<Matrix> {
-        #[cfg(feature = "supplement")]
+        #[cfg(any(feature = "supplement", feature = "observed"))]
         if self.cached(s)?.part.is_none() {
             return Ok([[0.; 3]; 3]);
         }
         Ok(moments(self.read(s)?)?.1)
     }
     fn check(&mut self, s: &Solid) -> R<Vec<String>> {
-        #[cfg(feature = "supplement")]
+        #[cfg(any(feature = "supplement", feature = "observed"))]
         if self.cached(s)?.part.is_none() {
             return Ok(vec![]);
         }
@@ -514,7 +532,7 @@ impl Kernel for Bridge {
         Ok(issues)
     }
     fn classify(&mut self, s: &Solid, points: &[Point]) -> R<Vec<Side>> {
-        #[cfg(feature = "supplement")]
+        #[cfg(any(feature = "supplement", feature = "observed"))]
         if self.cached(s)?.part.is_none() {
             return Ok(vec![Side::Out; points.len()]);
         }
@@ -549,7 +567,7 @@ impl Kernel for Bridge {
             .collect()
     }
     fn raycast(&mut self, s: &Solid, o: Point, d: Point) -> R<Vec<f64>> {
-        #[cfg(feature = "supplement")]
+        #[cfg(any(feature = "supplement", feature = "observed"))]
         if self.cached(s)?.part.is_none() {
             return Ok(vec![]);
         }
@@ -574,7 +592,7 @@ impl Kernel for Bridge {
         Ok([lo, hi])
     }
     fn reset(&mut self) {
-        #[cfg(feature = "supplement")]
+        #[cfg(any(feature = "supplement", feature = "observed"))]
         assert_eq!(self.request(&json!({"reset":true})), json!(true));
         self.pattern = false;
         let n = DONE.fetch_add(1, Ordering::Relaxed) + 1;
@@ -588,6 +606,9 @@ impl Kernel for Bridge {
 }
 
 fn main() -> Result<(), String> {
+    if cfg!(all(feature = "observed", feature = "supplement")) {
+        return Err("choose one adapter".into());
+    }
     let args = env::args().collect::<Vec<_>>();
     if args.len() != 5 {
         return Err("usage: partdown-original COMPILER ID_FILE THREADS NEW_REPORT".into());
@@ -607,6 +628,9 @@ fn main() -> Result<(), String> {
         return Err("invalid selection".into());
     }
     let negative = cases[0].refuse;
+    if cfg!(feature = "observed") && negative {
+        return Err("no observed rejection contract".into());
+    }
     if cases.iter().any(|c| c.refuse != negative) {
         return Err("run rejection cases separately".into());
     }

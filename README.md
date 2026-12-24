@@ -10,7 +10,9 @@ Start with [examples/](examples), the 387 shared programs rewritten using only r
 
 [experimental/](experimental/README.md) holds the proposed UpPart syntax, separate examples and trial results. Those trials are excluded from standard Partdown scores.
 
-## Current UpPart results
+The [original Springcraft judge](observed/README.md) passed **2,260 of 5,217 cases (43.32%)** with native UpPart and only syntax observed in public designs. That includes 2,249 strict geometry passes and 11 permitted refusals. A full test can require several builds, measurements and transformations. The separate program scores below measure individual files.
+
+## Individual program results
 
 [UpPart 85ce4ef](https://github.com/pzfreo/uppart/tree/85ce4ef50994bc92f1e9a5620a1ab2d2f37db845) passed **5,440 of 5,452 programs** on the [rebuilt inputs](results/expanded.tar.gz). All 5,393 positive programs exported STEP. The reader confirmed 5,381 of them. The compiler also rejected all 59 invalid inputs as expected. [Results and reproduction instructions](results/README.md) explain the 32 recoveries and compare the native SpringRep run.
 
@@ -24,7 +26,7 @@ The benchmark is evolving. [The v1 kit](benchmark/v1/README.md) preserves the ea
 
 If the reader cannot answer, the check fails. The result alone cannot tell us whether the exporter made the wrong part or the reader struggled to measure it. [The diagnostic run](EDGES.md#checking-the-same-points-with-a-second-reader) keeps the same judge and changes only the point reader.
 
-## Run Springcraft’s original tests
+## Earlier Springcraft adapter
 
 [The live adapter](ORIGINAL.md) runs Springcraft’s own judge on 4,848 original IDs. It builds Partdown with UpPart and measures the exported STEP with Quiddity. The judge can request repeat builds, swap the operands and move the parts. Results distinguish correct geometry, expected rejections, failed checks, refusals and unsupported operations.
 

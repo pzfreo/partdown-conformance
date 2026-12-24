@@ -30,6 +30,13 @@ jobs:
           ref: a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269
           path: upstream
           persist-credentials: false
+      - name: Check observed-only adapter and translation controls
+        run: |
+          cargo check --release --locked --manifest-path original/Cargo.toml --features observed
+          python3 -B observed/test_worker.py
+          (cd observed/reports && sha256sum -c SHA256SUMS)
+          python3 -B observed/report.py observed/reports "$RUNNER_TEMP/observed.csv"
+          diff -u observed/reports/outcomes.csv "$RUNNER_TEMP/observed.csv"
       - name: Reproduce translated cases
         run: |
           mkdir -p upstream/suite/examples
