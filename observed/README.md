@@ -12,6 +12,8 @@ The [family pilot](families) tested three examples from each of 38 groups. Four 
 
 The [three largest families](families/largest) yielded 13 additional strict passes across 188 pilot attempts. Only joined solid edges passed all three initial samples.
 
+The [edge and conic pilot](families/rims) added 50 distinct strict passes in isolation. Partial selections passed 48/96 and curved edges passed 2/3. The published score is unchanged.
+
 | Original group | Passed | Failed | Refused | Unsupported | Excluded | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Booleans | 1,446 | 13 | 1 | 34 | 0 | 1,494 |

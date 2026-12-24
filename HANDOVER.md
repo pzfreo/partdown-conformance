@@ -1,5 +1,11 @@
 # Partdown conformance handover
 
+## Edge and conic pilot
+
+The next three modelling triples reached 3/3 on partial edge selections, 2/3 on curved prisms and 0/3 on conics. STEP import was also probed separately, 0/3. Partial selections added 45/93 further passes. Keep these 50 strict passes separate from the previous 117 and 13 and from the 2793 official passes. The sharp transition below the tight corner cap fails Q11. Preserve that failure. The standalone suite remains unchanged. Run observed/families/rims.py in partdown-conformance with a fresh output directory to record and verify the isolated pilot.
+
+[Recorded examples and results](https://github.com/pzfreo/partdown-conformance/tree/main/observed/families/rims) cover 105 IDs, 475 requests and 272 standalone files. The recording and standalone replay agreed on every outcome and result. Run observed/families/rims.py observed/families/rims --replay-only to verify with no translator. Next take the frozen triples for lofts, variable or noncircular blends and corner transitions. Keep invalid constructions separate and unscored. For the 48 remaining partial selections, separate successive calls from edges ending at an inside corner before any further trials.
+
 ## Standalone Springcraft suite
 
 Use [suite/README.md](suite/README.md) for builds, comparison and re-recording. The portable suite was recorded at b937445 and evaluated with default UpPart 62762f6. Every one of 5217 IDs has a folder, index and outcome. There were 48275 requests including 14088 repeats. The 32506 files in 3875 folders match the old archived bytes. The remaining folders cover exclusions and tests without a translated build. The three unused archived programs were calibration only. No pilots, translator changes, experimental features or check changes contributed.

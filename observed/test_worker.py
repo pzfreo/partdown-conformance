@@ -383,6 +383,66 @@ class Observed(unittest.TestCase):
                 )
             )
 
+    def test_mixed_l_corner(self):
+        from families.rim_models import convert
+
+        vs = [[0, 0], [10, 0], [10, 3], [4, 3], [4, 9], [0, 9]]
+        p = dict(kind="extrude", frame=FRAME, height=6, profile=[lines(vs)])
+        f = dict(act="fillet", size=1, points=[[4, 3, 2], [4, 5, 6], [6, 3, 6]])
+        model = convert(apply(p, f))
+        disk = model["b"]
+        self.assertEqual(disk["frame"]["origin"], [5, 4, 0])
+        self.assertEqual(disk["profile"][0][2]["arc"]["center"], [2, 5])
+        checked(source(model).encode())
+        for points in [
+            f["points"][:2],
+            f["points"] + [[4, 3, 3]],
+            [[4, 3, 2], [4, 5, 0], [6, 3, 6]],
+        ]:
+            request = apply(p, dict(f, points=points))
+            self.assertEqual(convert(request), request)
+
+    def test_top_miters(self):
+        from families.rim_models import convert
+
+        p = dict(
+            kind="extrude",
+            frame=FRAME,
+            height=5,
+            profile=[lines([[0, 0], [12, 0], [0, 8]])],
+        )
+        f = dict(act="fillet", size=1, points=[[6, 0, 5], [6, 4, 5], [0, 4, 5]])
+        request = apply(p, f)
+        result = convert(request)
+        checked(source(result).encode())
+        for _ in range(3):
+            self.assertEqual(result["op"], "difference")
+            self.assertEqual(result["b"]["profile"][0][-1]["arc"]["radius"], 1)
+            result = result["a"]
+        self.assertEqual(result, p)
+        duplicate = apply(p, dict(f, points=[f["points"][0]] * 3))
+        self.assertEqual(convert(duplicate), duplicate)
+
+    def test_equal_bevel_ends_on_axis(self):
+        from families.rim_models import convert
+        from profiles import rounded
+
+        loop = rounded(
+            [[0, 0], [12, 0], [12, 8], [0, 8]], {i: ("fillet", 2) for i in range(4)}
+        )
+        p = dict(kind="extrude", frame=FRAME, height=5, profile=[loop])
+        for z in (0, 5):
+            for r in (1, 2, 3):
+                request = apply(p, dict(act="chamfer", size=r, points=[[6, 0, z]]))
+                result = convert(request)
+                if r > 2:
+                    self.assertEqual(result, request)
+                else:
+                    section = result["b"]["profile"][0]
+                    self.assertEqual(len(section), 4 if r == 2 else 5)
+                    self.assertTrue(all("line" in segment for segment in section))
+                    checked(source(result).encode())
+
     def test_tangent_rim(self):
         p = dict(
             kind="extrude",

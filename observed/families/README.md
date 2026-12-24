@@ -4,6 +4,8 @@
 
 The [three largest families](largest) yielded 13 additional strict passes across 188 pilot attempts. Only joined solid edges passed all three initial samples.
 
+The [edge and conic pilot](rims) added 50 distinct strict passes in isolation. Partial selections passed 48/96 and curved edges passed 2/3. The published score is unchanged.
+
 At [baseline 133fbad](https://github.com/pzfreo/partdown-conformance/tree/133fbad/observed) the backlog contained 1,959 unsupported cases, 249 excluded invalid-input cases and 179 excluded STEP cases. The 37 other failures or refusals already reached a check and were outside this study. A missing translation can reflect the adapter, the geometry engine, insufficient language evidence or a combination. It does not establish a limitation of Partdown.
 
 [Inventory of all 2,387 cases](inventory.csv) · [114 trial results](reports/results.csv) · [106 further results](reports/holdout.csv) · [Unscored rejection diagnostics](reports/negative.csv) · [Source matches](reports/matches.csv) · [Partdown files](reports/inputs.tar.gz)

@@ -172,9 +172,11 @@ def inset(p, feature):
     return dict(shifted(p, [0, 0, t]), height=h - 2 * t, profile=[lines(points)])
 
 
-def tangent_rim(stock, feature):
+def tangent_rim(stock, feature, *, bevel=False):
     """Sweep one edge section around a convex, uniformly rounded polygon."""
-    if len(feature["points"]) != 1 or feature["act"] != "fillet":
+    if len(feature["points"]) != 1 or feature["act"] != (
+        "chamfer" if bevel else "fillet"
+    ):
         raise Gap("need one tangent rim")
     d = feature["size"]
     if stock.get("op") == "fillet":
@@ -251,7 +253,14 @@ def tangent_rim(stock, feature):
     # The section runs from the centre line to the outside wall. The same
     # section is swept along each straight and turned at each arc centre.
 
-    if d == radius:
+    if bevel:
+        vertices = [[0, 0], [radius, 0], [radius, h - d], [radius - d, h]]
+        if d < radius:
+            vertices.append([0, h])
+        if not top:
+            vertices = [[x, h - y] for x, y in reversed(vertices)]
+        section = lines(vertices)
+    elif d == radius:
         # At equality the arc ends on the axis, so there is no flat
         # radial segment at this end of the turned section.
         arc = dict(

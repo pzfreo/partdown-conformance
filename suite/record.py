@@ -32,8 +32,12 @@ class Recorder:
             step["file"] = self.files[key]
         self.steps.append(step)
 
+    convert = None
+
     def build(self, request, root, i):
-        return worker.run(request, sys.argv[1], root, i, record=self.record)
+        return worker.run(
+            request, sys.argv[1], root, i, self.convert, record=self.record
+        )
 
     def finish(self):
         save(
@@ -42,6 +46,11 @@ class Recorder:
 
 
 if __name__ == "__main__":
-    if not __debug__ or os.getenv("PARTDOWN_FAMILY_PILOT"):
+    pilot = os.getenv("PARTDOWN_FAMILY_PILOT")
+    if not __debug__ or pilot not in (None, "rims"):
         raise ValueError("use the default translator with assertions enabled")
+    if pilot == "rims":
+        from families.rim_models import convert
+
+        Recorder.convert = staticmethod(convert)
     serve(Recorder)
