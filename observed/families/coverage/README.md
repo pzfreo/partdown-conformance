@@ -13,20 +13,36 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 766 isolated wins comprise the previous 343
-and 423 additional passes below. Of 1,729 combined unsupported IDs,
-755 now have a strict isolated win and 974 remain open. Seven wins came
+distinct strict wins outside the combined passes. The 789 isolated wins comprise the previous 343
+and 446 additional passes below. Of 1,729 combined unsupported IDs,
+778 now have a strict isolated win and 951 remain open. Seven wins came
 from 14 refusals and four from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 1,012 unresolved modelling cases.
-The historical family ledger contains 760 isolated wins because
+covers all 5,217 cases, leaving 989 unresolved modelling cases.
+The historical family ledger contains 783 isolated wins because
 six passes in rounds 27–28 lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 973 IDs in the post-combined trials. A blank means no
+path for the 982 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
+
+## Partdown 2 round 32
+
+[All nine pilots](round32/outcomes.csv) and [14 more cases](extend32/outcomes.csv)
+passed live and on replay. The observed adapter forwards radius lists
+and setback requests for this round. These are input operations.
+The [programs](../feet.py) use established Partdown 2 cuts and turns.
+A single named edge cannot select a three-edge setback patch, so its
+radius determines the round. For multiple post walls extend the box
+by each contact offset. Cut the exterior of each turned arc in its
+own band, then add the sphere. At a shared corner the remaining
+material satisfies both wall constraints, forming the miter specified
+in Springcraft posts.rs. This choice also passed the open unequal-radius
+cases. In a pocket the centre distance is R−r, giving an internal
+tangency instead. Four G2 and three conic cases remain outside the
+circular construction.
 
 ## Partdown 2 round 31
 

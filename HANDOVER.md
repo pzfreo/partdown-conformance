@@ -8,6 +8,16 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 32](observed/families/coverage/README.md#partdown-2-round-32)
+added **23 strict wins in 23 cases**. Rebuild the observed adapter per
+[setup](observed/families/healing/README.md) to forward radius lists
+and setbacks in round 32. No judge changes. Combined remains
+**3,011/5,217**. The **789 isolated wins** comprise 778 unsupported,
+seven refusals and four failures. Remaining gaps are 951 unsupported,
+seven refusals and 31 failures, plus 428 exclusions. The lookup now
+has 982 unique trial IDs, up from 967 after round 31 (corrected for
+six retries). Next examine ledges beneath overhanging rims.
+
 [Round 31](observed/families/coverage/README.md#partdown-2-round-31)
 added **23 strict wins in 23 cases**, nine pilots and 14 more.
 Combined remains **3,011/5,217**. The **766 isolated wins** comprise

@@ -269,6 +269,7 @@ impl Kernel for Bridge {
                 Ok("round3") => " slab fillet_g2 fillet_radii chamfer_distances",
                 Ok("round4") => " screw fillet_radii",
                 Ok("round5") => " affine",
+                Ok("round32") => " fillet_radii fillet_setback",
                 _ => "",
             });
         }

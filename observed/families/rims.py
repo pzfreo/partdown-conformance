@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 32))
+ROUNDS = tuple(f"round{i}" for i in range(1, 33))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -36,9 +36,10 @@ BATCHES = {
     "extend29": ("round29", 4),
     "extend30": ("round30", 2),
     "extend31": ("round31", 14),
+    "extend32": ("round32", 14),
 }
 EXPANSIONS = {k: v[0] for k, v in BATCHES.items()}
-SUBGROUPS = {"round20", "round21", "round23", "round24", "round25", "round28", "round30"}
+SUBGROUPS = {"round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32"}
 
 
 def group26(i):
@@ -52,6 +53,14 @@ def group26(i):
                 "fillet-corners-rounded-by-a-call-then-the-top-loop"):
         return "Rounded polygon rims"
     raise ValueError("unexpected round 26 generator")
+
+
+def group32(i):
+    name = i.rsplit("-",1)[0]
+    if name in ("fillet-post-feet-on-a-ball", "blend-post-foot-on-a-ball-by-kind",
+                "fillet-square-hole-rim-in-a-ball"):
+        return name
+    raise ValueError("unexpected round 32 generator")
 
 
 def group31(i):
@@ -150,8 +159,8 @@ def plan(pilot="rims"):
             # Some recent pilots group geometry across historical categories.
             if batch == "round28":
                 return wins["Separated bends"] == 3
-            if batch in ("round29", "round31"):
-                group = group29 if batch == "round29" else group31
+            if batch in ("round29", "round31", "round32"):
+                group = {"round29":group29, "round31":group31, "round32":group32}[batch]
                 return wins[group(row["id"])] == 3
             return wins[row["family"]] == 3
 
@@ -176,7 +185,7 @@ def plan(pilot="rims"):
             chosen = [r for r in csv.DictReader(f) if r["batch"] == pilot]
         ids = {r["id"]: r["family"] for r in chosen}
         groups = {"round26": group26, "round27": group27, "round28": group28, "round29": group29,
-                  "round31": group31}
+                  "round31": group31, "round32": group32}
         if pilot in groups:
             group = groups[pilot]
             with (ROOT / "results/combined/outcomes.csv").open() as f:
