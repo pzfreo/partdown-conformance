@@ -4,11 +4,11 @@ The unit of comparison here is one original **Springcraft brep-conformance 3.1.1
 
 ## Results
 
-**2,260 of 5,217 original cases passed (43.32%).** Of those, 2,249 passed at the strictest geometry tier of 1e-7. The other 11 were fillets exactly at a limit where the original judge accepts refusal. A further 22 failed checks, 7 were refused without credit, 2,500 were unsupported and 428 were excluded. No crashes occurred. This measures the current adapter and native compiler. It does not establish an upper bound on Partdown.
+**2,433 of 5,217 original cases passed (46.64%).** Of those, 2,422 passed at the strictest geometry tier of 1e-7. The other 11 were fillets exactly at a limit where the original judge accepts refusal. A further 22 failed checks, 7 were refused without credit, 2,327 were unsupported and 428 were excluded. No crashes occurred. This measures the current adapter and native compiler. It does not establish an upper bound on Partdown.
 
 | Original group | Passed | Failed | Refused | Unsupported | Excluded | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Booleans | 1,273 | 13 | 1 | 207 | 0 | 1,494 |
+| Booleans | 1,446 | 13 | 1 | 34 | 0 | 1,494 |
 | Constructions | 146 | 1 | 6 | 342 | 94 | 589 |
 | Fillets | 148 | 6 | 0 | 1,119 | 75 | 1,348 |
 | Modifications | 221 | 0 | 0 | 504 | 47 | 772 |
@@ -16,13 +16,15 @@ The unit of comparison here is one original **Springcraft brep-conformance 3.1.1
 | Chamfers | 92 | 0 | 0 | 295 | 33 | 420 |
 | Engineering parts | 23 | 0 | 0 | 33 | 0 | 56 |
 | STEP | 0 | 0 | 0 | 0 | 179 | 179 |
-| **Total** | **2,260** | **22** | **7** | **2,500** | **428** | **5,217** |
+| **Total** | **2,433** | **22** | **7** | **2,327** | **428** | **5,217** |
 
-Of the 2,067 IDs represented in the frozen benchmark, 1,682 passed the full test. Of the other 3,150 IDs, **578 passed**. These include 297 queries, 162 modifications, 65 fillets and 54 chamfers. All 30 plane splits and all 56 box drafts passed.
+Of the 2,067 IDs represented in the frozen benchmark, 1,855 passed the full test. Of the other 3,150 IDs, **578 passed**. These include 297 queries, 162 modifications, 65 fillets and 54 chamfers. All 30 plane splits and all 56 box drafts passed.
+
+The compound Boolean work added 173 strict passes over the previous 2,260. Every change was a previously unsupported case from the frozen group. The 578 passes among the 3,150 previously unmapped IDs are unchanged. The remaining 48 Boolean cases include 30 unsupported conic profiles, four unsupported thread runouts, 13 failed checks and one refusal.
 
 The [387 shared examples](../examples) each test one intersection. All passed that check, and 386 passed the entire original case. For [case-0345](../examples/case-0345.part) Springcraft also reversed the operands. The reversed construction failed validation because an edge was approximately 1.125e-7 mm off its surface. Keep the refusal in the original score.
 
-The [raw judge report](reports/judge.json.gz) covers 4,789 IDs. [All 5,217 outcomes](reports/outcomes.csv) include the exclusions. The archive contains 30,562 distinct programs. We matched at least one source to 3,805 IDs, including every passing case. For 1,545 of those IDs the available files cover only a portion of a test or the test did not pass. No points are awarded for file presence.
+The [raw judge report](reports/judge.json.gz) covers 4,789 IDs. [All 5,217 outcomes](reports/outcomes.csv) include the exclusions. The archive contains 30,691 distinct programs. We matched at least one source to 3,827 IDs, including every passing case. For 1,394 of those IDs the available files cover only a portion of a test or the test did not pass. No points are awarded for file presence.
 
 ## Scope
 
@@ -32,6 +34,8 @@ The worker receives only modelling requests. It converts the requests to sketch 
 
 - Each plane split uses a finite cut in an orthonormal frame (R030a, R031a, R069). The normal points toward retained material. The cutter covers the stock using its dimensions and distance from the plane origin. Each half is built independently.
 - The intersection with a finite extrusion clips the ends and subtracts the complement of the profile. The sketch uses ordinary region operations (R034, R053) and inward cuts with explicit starts (R070). A hollow box cutter can be partitioned into six slabs.
+- For a compound tool, the adapter first tries to preserve the construction order. When a union or intersection would require a separate name for the tool, the compound shape can be built first. Both operand orders are requested and compiled independently, though they can produce identical programs.
+- To subtract a compound tool from a primitive, start with a cube containing the primitive. Replay the tool's history in order, cutting away each addition and adding back each cut. An intersection adds back the outside of its operand. Six slabs cover the outside of a box. For a cylinder, cone, sphere or torus, revolve a rectangular section with the operand's section removed. These bounds come from the input dimensions and frames. The result agrees with the complement inside the primitive, so intersect it with the primitive to discard everything else.
 - Drafted box sides use inclined planar cuts. Primitive shells subtract an inner solid. Frustum wall thickness is measured perpendicular to the sloped side. A circular rim can be treated as a vertex in an axial sketch. Lines and through-point arcs define the section before a full revolution (R031b, R047, R078, R079a). A bevel specified by two distances can be drawn in a prism's footprint.
 - The adapter can reconstruct a new history from the request, including earlier source parameters. A pass demonstrates a way to model the requested result. It does not establish that Partdown has a native operation with the upstream name.
 - Native Quiddity reads the exported STEP for mass, topology checks, rays and point classification. Additional queries such as distance and section use SpringRep on the exported STEP. These are measurement services outside the Partdown language. No Open CASCADE, reader voting or tolerance adjustments are used. Empty results require an explicit last-cut diagnostic.

@@ -63,6 +63,59 @@ class Observed(unittest.TestCase):
                 self.assertIn("unsupported", run(request, "none", Path(tmp), 1))
             build.assert_not_called()
 
+    def test_subtract_drilled_stock(self):
+        plate = dict(op="difference", a=BOX, b=dict(DRUM, radius=2))
+        tool = dict(op="union", a=plate, b=dict(DRUM, radius=1))
+        text = source(dict(op="difference", a=DRUM, b=tool))
+        actions = [
+            line.split(" = ")[1].split("(")[0]
+            for line in text.splitlines()
+            if line.startswith("  body")
+        ]
+        # Bounding cube minus plate, restore the bore, remove the post.
+        # Clip to the original drum with two end cuts and an outside cut.
+        self.assertEqual(
+            actions, ["extrude", "cut", "extrude", "cut", "cut", "cut", "cut"]
+        )
+        self.assertIn("circle(r:2,", text)
+        self.assertIn("circle(r:1,", text)
+        self.assertIn("circle(r:5,", text)
+
+    def test_intersect_assembly(self):
+        tool = dict(op="union", a=BOX, b=DRUM)
+        ball = dict(kind="sphere", frame=FRAME, radius=6)
+        text = source(dict(op="intersection", a=ball, b=tool))
+        self.assertEqual(text.count(" = extrude("), 2)
+        self.assertIn("cut(plan2,axis:y,at:0,outside:true)", text)
+
+    def test_subtract_intersection(self):
+        ball = dict(kind="sphere", frame=FRAME, radius=12)
+        for shape in (
+            DRUM,
+            ball,
+            dict(kind="torus", frame=FRAME, major=6, minor=1),
+            dict(kind="cone", frame=FRAME, bottom=4, top=0, height=9),
+        ):
+            with self.subTest(kind=shape["kind"]):
+                tool = dict(op="intersection", a=BOX, b=shape)
+                text = source(dict(op="difference", a=ball, b=tool))
+                if shape["kind"] == "cone":
+                    self.assertIn("r2_3 = r2_1 & r2_2", text)
+                    self.assertIn("r2_4 = r2_0 - r2_3", text)
+                else:
+                    self.assertIn("r2_2 = r2_0 - r2_1", text)
+                self.assertIn("body2 = revolve(plan2,axis:y,", text)
+                self.assertIn("body3 = cut(plan3,axis:y,", text)
+        tool = dict(op="intersection", a=DRUM, b=BOX)
+        self.assertEqual(
+            source(dict(op="difference", a=ball, b=tool)).count(" = extrude("), 7
+        )
+
+    def test_reject_unbounded_complement(self):
+        tool = dict(op="difference", a=BOX, b=DRUM)
+        with self.assertRaisesRegex(Gap, "primitive stock bound"):
+            source(dict(op="difference", a=tool, b=tool))
+
     def test_planes(self):
         for sign in (-1, 1):
             text = source(dict(op="half", a=BOX, origin=[0, 0, 2], normal=[0, 0, sign]))

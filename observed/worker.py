@@ -11,10 +11,10 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "evidence/tools")]
 from rounds import rims, bevel  # noqa: E402
-from solids import box_walls, draft_planes, edit, hollow  # noqa: E402
+from solids import shifted, box_walls, draft_planes, edit, hollow  # noqa: E402
 import rewrite as rules  # noqa: E402
 from split import validate, contact_guard  # noqa: E402
-from live_build import steps, build  # noqa: E402
+from live_build import NamedOperandRequired, steps, build  # noqa: E402
 from translate import Gap, model, place, profile, num  # noqa: E402
 
 
@@ -67,6 +67,82 @@ def intersect_profile(stock, tool):
     return append_cut(text, support, rules.combine(outer, "-", shape), h, -h)
 
 
+def exterior(stock, item):
+    """Pieces covering the outside of item within the stock bound."""
+    f = item["frame"]
+    r = max(stock_radius(stock, f["origin"]), stock_radius(item, f["origin"]))
+    k = item["kind"]
+    if k == "box":
+        outer = dict(shifted(item, [-r] * 3), size=[2 * r] * 3)
+        yield from box_walls(outer, item)
+        return
+
+    def polygon(points):
+        return [dict(line=[a, b]) for a, b in zip(points, points[1:] + points[:1])]
+
+    # A full revolution of the enclosing meridian minus the item's section.
+    outer = polygon([[0, -r], [r, -r], [r, r], [0, r]])
+    if k in ("cylinder", "cone"):
+        h = item["height"]
+        bottom, top = (
+            (item["radius"],) * 2 if k == "cylinder" else (item["bottom"], item["top"])
+        )
+        points = [[0, 0]]
+        if bottom:
+            points.append([bottom, 0])
+        if top:
+            points.append([top, h])
+        inner = polygon(points + [[0, h]])
+    elif k == "torus":
+        inner = [
+            dict(
+                arc=dict(
+                    center=[item["major"], 0],
+                    radius=item["minor"],
+                    start=0,
+                    sweep=math.tau,
+                )
+            )
+        ]
+    elif k == "sphere":
+        inner = [
+            dict(
+                arc=dict(
+                    center=[0, 0],
+                    radius=item["radius"],
+                    start=-math.pi / 2,
+                    sweep=math.pi,
+                )
+            )
+        ]
+    else:
+        raise Gap("unsupported exterior")
+    yield dict(kind="revolve", frame=f, profile=[outer, inner])
+
+
+def subtract_history(stock, tool):
+    """Intersect stock with the complement of a Boolean history."""
+    if "op" in stock or "frame" not in stock:
+        raise Gap("need a primitive stock bound")
+    f = stock["frame"]
+    r = stock_radius(stock, f["origin"])
+    # Only the complement inside stock matters. Start with a cube containing
+    # stock and reverse each operation in order, including the initial join.
+    origin = [x - r for x in f["origin"]]
+    axes = dict(x=[1, 0, 0], y=[0, 1, 0], z=[0, 0, 1])
+    history = dict(kind="box", frame=dict(origin=origin, **axes), size=[2 * r] * 3)
+    inverse = {"join": "difference", "cut": "union"}
+    for action, item in steps(tool):
+        if action == "intersection" and "op" not in item:
+            for piece in exterior(stock, item):
+                history = dict(op="union", a=history, b=piece)
+            continue
+        if action not in inverse or "op" in item:
+            raise Gap("cannot complement this history")
+        history = dict(op=inverse[action], a=history, b=item)
+    return translate_history(dict(op="intersection", a=history, b=stock))
+
+
 def lower(request):
     if request.get("op") in ("fillet", "chamfer"):
         stock = request["a"]
@@ -105,26 +181,46 @@ def lower(request):
             f = request["feature"]
             cavity = hollow(stock, f["points"], f["size"])
             return source(dict(op="difference", a=stock, b=cavity))
-    if request.get("op") == "difference" and request["b"].get("op") == "difference":
-        b = request["b"]
-        history = request["a"]
-        for wall in box_walls(b["a"], b["b"]):
-            history = dict(op="difference", a=history, b=wall)
-        return translate_history(history)
-    if request.get("op") == "intersection":
+    if request.get("op") in ("intersection", "difference", "union"):
         a, b = request["a"], request["b"]
         if b.get("op") == "difference":
-            # A intersect (B minus C) = (A intersect B) minus C.
-            request = dict(
-                op="difference", a=dict(op="intersection", a=a, b=b["a"]), b=b["b"]
-            )
-        elif b.get("kind") == "extrude" and a.get("kind") in {
-            "box",
-            "cylinder",
-            "sphere",
-            "torus",
-            "cone",
-        }:
+            if request["op"] == "difference":
+                try:
+                    walls = list(box_walls(b["a"], b["b"]))
+                except Gap:
+                    return subtract_history(a, b)
+                for wall in walls:
+                    a = dict(op="difference", a=a, b=wall)
+                return translate_history(a)
+            if request["op"] == "intersection" and "op" not in b["a"]:
+                # A intersect (B minus C) = (A intersect B) minus C.
+                return translate_history(
+                    dict(
+                        op="difference",
+                        a=dict(op="intersection", a=a, b=b["a"]),
+                        b=b["b"],
+                    )
+                )
+        if b.get("op") in ("union", "intersection", "difference") and "op" not in a:
+            try:
+                return translate_history(request)
+            except NamedOperandRequired:
+                if request["op"] == "difference":
+                    return subtract_history(a, b)
+                # A composite can be the running body in a commutative operation.
+                return translate_history(dict(op=request["op"], a=b, b=a))
+        if (
+            request["op"] == "intersection"
+            and b.get("kind") == "extrude"
+            and a.get("kind")
+            in {
+                "box",
+                "cylinder",
+                "sphere",
+                "torus",
+                "cone",
+            }
+        ):
             return intersect_profile(a, b)
     return translate_history(request)
 
