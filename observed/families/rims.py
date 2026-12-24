@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 28))
+ROUNDS = tuple(f"round{i}" for i in range(1, 29))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -32,9 +32,10 @@ BATCHES = {
     "extend23": ("round23", 7),
     "extend24": ("round24", 4),
     "extend25": ("round25", 2),
+    "extend28": ("round28", 2),
 }
 EXPANSIONS = {k: v[0] for k, v in BATCHES.items()}
-SUBGROUPS = {"round20", "round21", "round23", "round24", "round25"}
+SUBGROUPS = {"round20", "round21", "round23", "round24", "round25", "round28"}
 
 
 def group26(i):
@@ -48,6 +49,13 @@ def group26(i):
                 "fillet-corners-rounded-by-a-call-then-the-top-loop"):
         return "Rounded polygon rims"
     raise ValueError("unexpected round 26 generator")
+
+
+def group28(i):
+    return {"sweeps": "Separated bends",
+            "horn-tori": "Horn sections",
+            "tangent-to-axis": "Horn sections",
+            "fillet-rim-takes-the-whole-end": "Finite flats"}[i.rsplit("-",1)[0]]
 
 
 def group27(i):
@@ -92,6 +100,9 @@ def plan(pilot="rims"):
                 members = {(r["id"], r["family"]) for r in csv.DictReader(f)
                            if r["batch"] == batch}
             rows = [r for r in rows if (r["id"], r["family"]) in members]
+            if batch == "round28":
+                assert all(r["family"] == "Path sweeps" for r in rows)
+                wins["Path sweeps"] = wins["Separated bends"]
         if batch == "round22":
             rows = [r for r in rows if r["id"].startswith("fillet-onto-an-earlier-round-turned-")
                     and r["family"] == "Turned rim edits"]
@@ -132,8 +143,8 @@ def plan(pilot="rims"):
         with (HERE / "coverage/selection.csv").open() as f:
             chosen = [r for r in csv.DictReader(f) if r["batch"] == pilot]
         ids = {r["id"]: r["family"] for r in chosen}
-        if pilot in ("round26", "round27"):
-            group = group26 if pilot == "round26" else group27
+        if pilot in ("round26", "round27", "round28"):
+            group = {"round26": group26, "round27": group27, "round28": group28}[pilot]
             with (ROOT / "results/combined/outcomes.csv").open() as f:
                 rows = [dict(id=r["id"], family=group(r["id"])) for r in csv.DictReader(f)
                         if r["id"] in ids and r["outcome"] in ("unsupported","refused","fail")]
@@ -183,7 +194,7 @@ def trial(folder, ids, mode, pilot):
         UPPART=str(compiler),
     )
     pilot = EXPANSIONS.get(pilot, pilot)
-    if pilot in ("round19", "round20", "round21"):
+    if pilot in ("round19", "round20", "round21", "round28"):
         env["PARTDOWN_HEALING_TRIAL"] = "1"
         env["PARTDOWN_SECTIONS_TRIAL"] = "1"
     if pilot == "round10":

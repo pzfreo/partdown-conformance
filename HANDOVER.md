@@ -8,6 +8,15 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 28](observed/families/coverage/README.md#partdown-2-round-28)
+added six strict wins in 11 live and replayed cases. All five separated
+bends and one full horn passed. The two partial horns and three finite
+flats remain open. **722** isolated gains comprise 711 unsupported,
+seven refusals and four failures. Combined stays **3,011/5,217**.
+The [generator audit](observed/families/coverage/generators.csv) leaves
+1,018 unsupported, seven refusals and 31 failures unresolved.
+Next examine convex drafted walls, tilted floors and horn seams.
+
 [Round 27](observed/families/coverage/README.md#partdown-2-round-27)
 added **five strict passes** in nine live and replayed cases. The new
 [generator ledger](observed/families/coverage/generators.csv) includes
