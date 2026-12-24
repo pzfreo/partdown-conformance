@@ -177,7 +177,7 @@ def rounded(vertices, corners):
     return loop
 
 
-def finish_turn(p, feature):
+def finish_turn(p, *features):
     if (
         p.get("angle", math.tau) != math.tau
         or len(p["profile"]) != 1
@@ -186,16 +186,19 @@ def finish_turn(p, feature):
         raise Gap("need polygonal meridian")
     vertices = [s["line"][0] for s in p["profile"][0]]
     corners = {}
-    for pt in feature["points"]:
-        x, y, z = local(p, pt)
-        hits = [
-            i
-            for i, q in enumerate(vertices)
-            if q[0] > 0 and math.dist(q, [math.hypot(x, y), z]) < 1e-8
-        ]
-        if len(hits) != 1 or hits[0] in corners:
-            raise Gap("unresolved circular edge")
-        corners[hits[0]] = (feature["act"], feature["size"])
+    for feature in features:
+        if not feature["points"]:
+            raise Gap("no circular edges")
+        for pt in feature["points"]:
+            x, y, z = local(p, pt)
+            hits = [
+                i
+                for i, q in enumerate(vertices)
+                if q[0] > 0 and math.dist(q, [math.hypot(x, y), z]) < 1e-8
+            ]
+            if len(hits) != 1 or hits[0] in corners:
+                raise Gap("unresolved circular edge")
+            corners[hits[0]] = (feature["act"], feature["size"])
     if not corners:
         raise Gap("no circular edges")
     return dict(p, profile=[rounded(vertices, corners)])

@@ -15,6 +15,10 @@ def pair(op, a, b):
 
 
 def apply(stock, feature):
+    if "mirror_join" in feature:
+        return pair(
+            "union", stock, dict(op="transform", a=stock, matrix=feature["mirror_join"])
+        )
     if "move" in feature:
         return dict(op="transform", a=stock, matrix=feature["move"])
     for name, op in [("cut", "difference"), ("join", "union")]:

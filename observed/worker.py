@@ -10,6 +10,8 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "evidence/tools")]
+from edges import expand_prism, round_elbow  # noqa: E402
+from edges import tangent_rim, joined_box, parallel_box, successive, inset  # noqa: E402
 from profiles import (  # noqa: E402
     rounded_shell,
     expand_cylinder,
@@ -153,6 +155,31 @@ def subtract_history(stock, tool):
 def lower(request):
     if request.get("op") in ("fillet", "chamfer"):
         stock = request["a"]
+        if stock.get("op") == "fillet" or stock.get("kind") == "extrude":
+            try:
+                return translate_history(tangent_rim(stock, request["feature"]))
+            except (Gap, rules.Gap):
+                pass
+        if stock.get("op") == "union":
+            try:
+                p = joined_box(stock["a"], stock["b"])
+            except Gap:
+                return translate_history(
+                    round_elbow(stock["a"], stock["b"], request["feature"])
+                )
+            return translate_history(
+                dict(request, a=parallel_box(p, request["feature"]))
+            )
+        if stock.get("op") in ("fillet", "chamfer"):
+            p = stock["a"]
+            if p.get("kind") == "extrude":
+                if (
+                    stock["op"] != request["op"]
+                    or stock["feature"]["size"] != request["feature"]["size"]
+                ):
+                    return successive(p, stock["feature"], request["feature"])
+            if p.get("kind") == "revolve":
+                return source(finish_turn(p, stock["feature"], request["feature"]))
         if stock.get("op") == "difference" or (
             stock.get("kind") == "extrude" and len(stock["profile"]) > 1
         ):
@@ -201,7 +228,12 @@ def lower(request):
             "offset_faces",
             "move_faces",
         ):
-            return source(move_sides(request))
+            try:
+                return source(move_sides(request))
+            except Gap:
+                if request["action"] != "offset_faces":
+                    raise
+                return source(inset(p, request))
         if (
             p.get("op") == "direct"
             and p["action"] == request["action"] == "offset"
@@ -209,7 +241,13 @@ def lower(request):
             and request["values"][0] > 0
         ):
             return source(dict(p, values=[p["values"][0] + request["values"][0]]))
-        return source(edit(request))
+        try:
+            changed = edit(request)
+        except Gap:
+            if request["action"] != "offset" or request["values"][0] <= 0:
+                raise
+            changed = expand_prism(p, request["values"][0])
+        return source(changed)
     if request.get("op") == "shell":
         stock = request["a"]
         if stock.get("op") == "fillet" and stock["a"].get("kind") == "box":

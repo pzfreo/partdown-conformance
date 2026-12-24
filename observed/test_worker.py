@@ -7,6 +7,8 @@ import unittest
 from unittest.mock import patch
 
 from worker import source, run, Gap
+from examples import apply
+from edges import joined_box, inset, tangent_rim, expand_prism
 from profiles import lines, move_sides, rounded_shell, finish_holes, expand_cylinder
 from report import checked, verdicts
 from solids import box_walls, hollow, edit
@@ -148,6 +150,124 @@ class Observed(unittest.TestCase):
         )
         self.assertEqual(changed["radius"], 5.5)
         self.assertEqual(changed["height"], 4)
+
+    def test_mirror_join_and_horizontal_round(self):
+        matrix = [[-1, 0, 0, 20], [0, 1, 0, 0], [0, 0, 1, 0]]
+        stock = apply(BOX, dict(mirror_join=matrix))
+        self.assertEqual(joined_box(stock["a"], stock["b"])["size"], [20, 8, 6])
+        finish = dict(act="fillet", size=1, points=[[15, 8, 6]])
+        text = source(apply(stock, finish))
+        self.assertIn("extrude(plan0,20", text)
+        self.assertIn("through:", text)
+        with self.assertRaises(Gap):
+            source(apply(stock, dict(finish, points=[[10, 4, 6]])))
+        with self.assertRaises(Gap):
+            joined_box(BOX, dict(BOX, frame=dict(FRAME, origin=[10, 1, 0])))
+
+    def test_angled_inset_and_missing_face(self):
+        p = dict(
+            kind="extrude",
+            frame=FRAME,
+            height=8,
+            profile=[lines([[0, 0], [6, 0], [6, 4], [4, 6], [0, 6]])],
+        )
+        f = dict(
+            values=[1],
+            points=[
+                [3, 0, 4],
+                [6, 2, 4],
+                [5, 5, 4],
+                [2, 6, 4],
+                [0, 3, 4],
+                [2, 2, 0],
+                [2, 2, 8],
+            ],
+        )
+        with self.assertRaises(Gap):
+            inset(p, f)
+        f["values"] = [-1]
+        result = inset(p, f)
+        self.assertEqual(result["height"], 6)
+        self.assertEqual(result["frame"]["origin"], [0, 0, 1])
+        corners = [s["line"][0] for s in result["profile"][0]]
+        self.assertEqual(len(corners), 5)
+        self.assertAlmostEqual(max(x + y for x, y in corners), 10 - math.sqrt(2))
+        with self.assertRaises(Gap):
+            inset(p, dict(f, points=f["points"][:-1]))
+
+    def test_bevel_endpoints_and_overlapping_rounds(self):
+        p = dict(
+            kind="extrude",
+            frame=FRAME,
+            height=6,
+            profile=[lines([[0, 0], [10, 0], [10, 8], [0, 8]])],
+        )
+        first = dict(act="chamfer", size=2, points=[[0, 0, 3]])
+        second = dict(act="fillet", size=0.5, points=[[2, 0, 3], [0, 2, 3]])
+        self.assertIn("through:", source(apply(apply(p, first), second)))
+        with self.assertRaises(Gap):
+            source(apply(apply(p, first), dict(second, points=[[0, 0, 3]])))
+        with self.assertRaisesRegex(Gap, "meeting corner finishes"):
+            source(
+                apply(
+                    apply(p, dict(first, act="fillet", size=4)),
+                    dict(second, size=7, points=[[10, 0, 3]]),
+                )
+            )
+
+    def test_tangent_rim(self):
+        p = dict(
+            kind="extrude",
+            frame=FRAME,
+            height=6,
+            profile=[lines([[0, 0], [10, 0], [10, 8], [0, 8]])],
+        )
+        stock = apply(
+            p,
+            dict(
+                act="fillet",
+                size=2,
+                points=[[x, y, 3] for x in (0, 10) for y in (0, 8)],
+            ),
+        )
+        f = dict(act="fillet", size=1, points=[[5, 8, 6]])
+        text = source(apply(stock, f))
+        self.assertEqual(text.count(" = extrude("), 5)
+        self.assertEqual(text.count(" = revolve("), 4)
+        for z in (0, 6):
+            limit = dict(f, size=2, points=[[5, 8, z]])
+            section = tangent_rim(stock, limit)["b"]["profile"][0]
+            self.assertEqual(len(section), 4)
+            self.assertEqual(
+                [s["arc"]["center"] for s in section if "arc" in s],
+                [[0, 2 if z == 0 else 4]],
+            )
+            self.assertEqual(source(apply(stock, limit)).count(" = revolve("), 4)
+        for pt in ([5, 4, 6], [5, 8, 2]):
+            with self.assertRaises(Gap):
+                tangent_rim(stock, dict(f, points=[pt]))
+        with self.assertRaises(Gap):
+            tangent_rim(stock, dict(f, size=2.5))
+
+    def test_rolled_arms(self):
+        vertices = [[0, 0], [10, 0], [10, 3], [4, 3], [4, 8], [0, 8]]
+        p = dict(kind="extrude", frame=FRAME, height=6, profile=[lines(vertices)])
+        result = expand_prism(p, 1)
+        self.assertEqual(result["op"], "union")
+        stock = dict(
+            op="union", a=dict(BOX, size=[10, 3, 6]), b=dict(BOX, size=[4, 8, 6])
+        )
+        picks = [[x, y, 3] for x, y in vertices if (x, y) != (4, 3)]
+        for i, (x, y) in enumerate(vertices):
+            u, v = vertices[i - 1]
+            picks.extend([[(x + u) / 2, (y + v) / 2, z] for z in (0, 6)])
+        f = dict(act="fillet", size=1, points=picks)
+        text = source(apply(stock, f))
+        self.assertEqual(text.count(" = revolve("), 8)
+        with self.assertRaises(Gap):
+            source(apply(stock, dict(f, points=picks + [[4, 3, 2]])))
+        with self.assertRaises(Gap):
+            expand_prism(dict(p, profile=p["profile"] * 2), 1)
 
     def test_close_notch_and_step(self):
         for points, pick in [

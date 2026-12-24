@@ -4,29 +4,31 @@ The unit of comparison here is one original **Springcraft brep-conformance 3.1.1
 
 ## Results
 
-**2,611 of 5,217 original cases passed (50.05%).** Of those, 2,600 passed at the strictest geometry tier of 1e-7. The other 11 were fillets exactly at a limit where the original judge accepts refusal. A further 22 failed checks, 7 were refused without credit, 2,149 were unsupported and 428 were excluded. No crashes occurred. This measures the current adapter and native compiler. It does not establish an upper bound on Partdown.
+**2,793 of 5,217 original cases passed (53.54%).** Of those, 2,781 passed at the strictest geometry tier of 1e-7. The other 12 were fillets at a limit where the original judge accepts refusal. A further 26 failed checks, 11 were refused without credit, 1,959 were unsupported and 428 were excluded. No crashes occurred. This measures the current adapter and native compiler. It does not establish an upper bound on Partdown.
 
 | Original group | Passed | Failed | Refused | Unsupported | Excluded | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Booleans | 1,446 | 13 | 1 | 34 | 0 | 1,494 |
 | Constructions | 146 | 1 | 6 | 342 | 94 | 589 |
-| Fillets | 198 | 6 | 0 | 1,069 | 75 | 1,348 |
-| Modifications | 322 | 0 | 0 | 403 | 47 | 772 |
+| Fillets | 323 | 10 | 4 | 936 | 75 | 1,348 |
+| Modifications | 359 | 0 | 0 | 366 | 47 | 772 |
 | Queries | 357 | 2 | 0 | 0 | 0 | 359 |
-| Chamfers | 119 | 0 | 0 | 268 | 33 | 420 |
+| Chamfers | 139 | 0 | 0 | 248 | 33 | 420 |
 | Engineering parts | 23 | 0 | 0 | 33 | 0 | 56 |
 | STEP | 0 | 0 | 0 | 0 | 179 | 179 |
-| **Total** | **2,611** | **22** | **7** | **2,149** | **428** | **5,217** |
+| **Total** | **2,793** | **26** | **11** | **1,959** | **428** | **5,217** |
 
-Of the 2,067 IDs represented in the frozen benchmark, 1,855 passed the full test. Of the other 3,150 IDs, **756 passed**. These include 297 queries, 263 modifications, 115 fillets and 81 chamfers. All 30 plane splits and all 56 box drafts passed.
+Of the 2,067 IDs represented in the frozen benchmark, 1,855 passed the full test. Of the other 3,150 IDs, **938 passed**. These include 297 queries, 300 modifications, 240 fillets and 101 chamfers. All 30 plane splits and all 56 box drafts passed.
 
-The latest run added 178 strict passes over the [2,433 baseline](https://github.com/pzfreo/partdown-conformance/tree/e714b32/observed). All came from the previously unmapped group, which rose from 578 to 756 passes (24%). The gains comprise 101 modifications, 50 fillets and 27 chamfers. No other verdict changed. Each new pass has an exact source match for the starting solid and every edit in the original pose. There are 138 one-edit cases and 40 two-edit cases.
+The latest run added 182 passes over the [2,611 baseline](https://github.com/pzfreo/partdown-conformance/tree/a59263a/observed). All came from the previously unmapped group, which rose from 756 to 938 passes (29.78%). The gains comprise 125 fillets, 37 modifications and 20 chamfers. Of these, 181 met the strict geometry checks and one was a permitted refusal. No pass was lost. Each new pass has an exact source match for the starting solid and every edit in the original pose. There are 85 one-edit cases and 97 two-edit cases.
+
+Eight previously unsupported fillets with nearly equal corner and rim radii now reach the compiler without passing. Four were refused during construction and four failed on ambiguous STEP point classification. The four exact-equality cases in that family passed.
 
 The remaining 48 Boolean cases include 30 unsupported conic profiles, four unsupported thread runouts, 13 failed checks and one refusal.
 
 The [387 shared examples](../examples) each test one intersection. All passed that check, and 386 passed the entire original case. For [case-0345](../examples/case-0345.part) Springcraft also reversed the operands. The reversed construction failed validation because an edge was approximately 1.125e-7 mm off its surface. Keep the refusal in the original score.
 
-The [raw judge report](reports/judge.json.gz) covers 4,789 IDs. [All 5,217 outcomes](reports/outcomes.csv) include the exclusions. The archive contains 30,993 distinct programs. We matched at least one source to 3,827 IDs, including every passing case. For 1,216 of those IDs the available files cover only a portion of a test or the test did not pass. No points are awarded for file presence.
+The [raw judge report](reports/judge.json.gz) covers 4,789 IDs. [All 5,217 outcomes](reports/outcomes.csv) include the exclusions. The archive contains 31,245 distinct programs. We matched at least one source to 3,827 IDs, including every passing case. For 1,034 of those IDs the available files cover only a portion of a test or the test did not pass. No points are awarded for file presence.
 
 ## Scope
 
@@ -42,6 +44,10 @@ The worker receives only modelling requests. It converts the requests to sketch 
 - A straight side of an orthogonal prism moves by shifting its line in the local sketch. The wall can close a rectangular recess or meet the next step. A circular through-hole moves by translating its axis. Offsetting its inside face outward reduces the cutter radius. Each bore is cut separately, so overlapping holes can merge.
 - A drilled plate can be rebuilt with a revolved cutter for each through-hole. A straight bevel or a tangent quarter circle widens the selected end of the cutter. On a turned part, the selected circular edge identifies a corner of the axial section. The observed forms are lines, three-point arcs, region operations and full revolutions (R034, R047, R048a, R053, R078, R079a).
 - For a box with four rounded upright corners, the inner section has corner radius equal to the outer radius less the wall thickness, ending at a sharp corner when the wall consumes the round. A cylinder expands by adding quarter circles between its enlarged barrel and offset caps. Two successive positive offsets add because the sum of two balls is a ball with the combined radius.
+- Two boxes sharing a complete face form one prism. To round parallel edges after a mirror join, take a section perpendicular to them. On a polygonal prism a bevel replaces a vertex with two selectable endpoints. Successive independent rounds need enough space for both tangent points on each connecting edge. On a turned part the same construction applies to right angles in its meridian.
+- A convex prism with every face inset is clipped by the shifted lines of its section and by the two shifted caps. The inset distance is measured perpendicular to each original face, including angled walls.
+- A convex footprint of equal circular rounds joined by tangent lines has a smaller polygon connecting the arc centres. A sweep of that polygon fills the middle. Straight sweeps along its sides and full revolutions at its vertices complete a rounded rim. The adapter verifies the straight sections meet the arcs tangentially and the selected point lies on the rim. When the two radii are equal the arc ends on the revolution axis. A larger rim round needs a different construction. Near equality the remaining flat section is retained at its requested width.
+- For an L made of two boxes, the union of two rounded arms leaves the inside seam sharp. This translation requires every convex edge to be selected and the concave edge to be unselected. Expanding an L by a uniform positive radius also distributes over its arms. The construction uses ordinary placed sketches, arcs, extrusions and full revolutions under the existing evidence checks.
 - The adapter can reconstruct a new history from the request, including earlier source parameters. A pass demonstrates a way to model the requested result. It does not establish that Partdown has a native operation with the upstream name.
 - Native Quiddity reads the exported STEP for mass, topology checks, rays and point classification. Additional queries such as distance and section use SpringRep on the exported STEP. These are measurement services outside the Partdown language. No Open CASCADE, reader voting or tolerance adjustments are used. Empty results require an explicit last-cut diagnostic.
 

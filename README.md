@@ -10,7 +10,7 @@ Start with [examples/](examples), the 387 shared programs rewritten using only r
 
 [experimental/](experimental/README.md) holds the proposed UpPart syntax, separate examples and trial results. Those trials are excluded from standard Partdown scores.
 
-The [original Springcraft judge](observed/README.md) passed **2,611 of 5,217 cases (50.05%)** with native UpPart and only syntax observed in public designs. That includes 2,600 strict geometry passes and 11 permitted refusals. A full test can require several builds, measurements and transformations. The separate program scores below measure individual files.
+The [original Springcraft judge](observed/README.md) passed **2,793 of 5,217 cases (53.54%)** with native UpPart and only syntax observed in public designs. That includes 2,781 strict geometry passes and 12 permitted refusals. A full test can require several builds, measurements and transformations. The separate program scores below measure individual files.
 
 ## Individual program results
 
