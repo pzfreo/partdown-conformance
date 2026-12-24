@@ -1,0 +1,75 @@
+# Public design search, 24 December 2026 UTC
+
+[Repository snapshots](snapshots.csv) · [Added paths](additions.csv) ·
+[Partdown 2 leads](candidates.csv) · [Three published pairs](pairs.csv)
+
+The sample combines repositories in the public language registers with
+design repositories located by public commit searches for Partdown,
+.part.txt CAD and Claude 3D Builds. It covers 40 repositories. For each
+pinned snapshot the comparison point is the latest reachable commit
+through 23 December 23:59:59 UTC, or an empty tree if there was none.
+The date column gives the snapshot commit time. Added paths can include
+renames and earlier work newly uploaded. The search cannot establish
+first authorship, publication time or global completeness.
+
+The trees contained 5,799 part and assembly paths and 413 STEP paths.
+There were 465 additional part paths, 33 assembly paths and 31 STEP paths.
+Of the 498 source additions, 481 declare Partdown 2 and 17 declare Partdown 3.
+File suffixes include .part and .asm with optional .txt, and .step or .stp.
+A STEP listing alone establishes neither provenance as a Partdown export
+nor a match to any particular source. No match was assumed across versions.
+
+The [public register](https://github.com/pzfreo/uppart/blob/main/docs/language-sources.tsv)
+and [December additions](https://github.com/pzfreo/uppart/blob/main/docs/dec24-designs.tsv)
+used for deduplication had SHA-256 digests
+`4a72245155981a9153b68a63a314b63aaf57dca9aee67afe9da4762153eaa1c8`
+and `b97683af53ef4244ed9d6cb0e7af45b82ebf89ebd0887677cb22d67e1ae496fb`.
+The text search identified 5,369 distinct unregistered Partdown 2 texts.
+The candidate index retains 942 unique hashes with relevant call sites.
+It lists 1-based line numbers after ignoring // comments and quoted text.
+This lexical screen may include incidental matches. One design can contain
+several calls. New path flags apply to the selected copy of each text.
+
+| Call | Distinct candidate texts | Question for independent tests |
+| --- | ---: | --- |
+| spline | 114 | Interpolation, endpoint tangents, knots and control weights |
+| loft | 85 | Interpolation and section correspondence |
+| ellipse | 39 | Full axes versus radii and transformations |
+| helix | 30 | Distinguish tube centreline, swept section and helical cut |
+| sweep | 27 | Corner treatment, section transport and twist |
+| shell | 15 | Opening selectors and inward offsets |
+
+For example the [shuttlecock](https://github.com/gerardoortega74-rgb/volante-de-badminton-3d/blob/7beab763981e05a3464361725a39c6c428eeb160/project/cuerpo.part.txt#L26)
+uses a spline within a path and a two-section loft. The
+[clutch spring](https://github.com/rjbarbour/aprilia-450/blob/41f70276675b1f35692d03712c137ec335c78a0f/model/source/clutch_spring.part.txt#L16)
+uses a tube on a helix with an explicit frame. The
+[pen spring](https://github.com/socraticstatic/analog-teardowns/blob/a29a621f4312fe811a10ee62d654877bd1e1c343/fountain-pen/models/capless/spring.part.txt#L7)
+sweeps a sketch. These forms do not establish arbitrary screw motion or
+the spline basis needed by Springcraft. No new syntax was admitted to the suite.
+
+## Direct observations from published pairs
+
+See [pairs.csv](pairs.csv) for both links, revision, UTC date, repository
+licence and SHA-256 for each observation. Licence entries describe root
+notices where detected. Additional terms can apply to individual designs.
+Unknown rights remain unknown. No third-party designs or STEP files are
+redistributed. Only publicly posted artifacts were read for these observations.
+
+* **Two rings, Base.** Lines 7–12 define a 3 mm wall, extruding from
+  x = −272 to 211 and opening the top. In the published assembly, product
+  #36319 leads via #36330 and #36331 to solid #37096. Outer corners
+  #36344–#36358 give x extrema −272 and 211, rear y = 211, floor z = 8
+  and rim z = 124. Inner vertices #36336, #36338 and #36418 give x = −269
+  and 208, y = 208 and z = 11. The interior meets the rim at z = 124.
+  This supports an inward wall and a top opening in this orientation.
+* **Edge corner.** The tab operation chamfers the start rim by 0.5 mm.
+  Published vertices #89 and #91 on the tab side are at z = 0.5 and 4 mm
+  at the same x and y. This supports the setback on the start side.
+  It does not resolve selection on arbitrary joined edges.
+* **Encoder knob, Partdown 3 only.** The published file has a radius 18
+  cylinder and 30 cylindrical surfaces of radius 1.6, consistent with
+  the 36 mm stock and 30 repeated 3.2 mm flute cutters. No Partdown 2
+  inference follows from this version. The hardware is proprietary.
+
+Use published evidence under [the clean-room policy](../../CLEAN_ROOM.md).
+Private results and exports from our own ShapeKit runs remain excluded.

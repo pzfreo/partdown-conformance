@@ -6,12 +6,28 @@ This is a working procedure for independent development. It gives no legal certi
 
 | Role | Permitted inputs | Output |
 | --- | --- | --- |
-| Language research | Publicly available Partdown source text and public documentation, independent mathematics | Cited notes distinguishing observed syntax, established behaviour and unresolved assumptions |
-| Compiler development in `uppart` | Reviewed independent notes, standards, mathematics and original fixtures | Compiler code, provenance and frozen executable |
+| Language research | Public Partdown text, accompanying published STEP files and public documentation, independent mathematics | Cited notes distinguishing observed syntax, established behaviour and unresolved assumptions |
+| Compiler development in `uppart` | Public language evidence, reviewed independent notes, standards, mathematics and original fixtures | Compiler code, provenance and frozen executable |
 | Mathematical testing in `partdown-conformance` | Publicly evidenced constructs, original designs, independent calculations and pinned benchmark contracts | Reproducible tests, readers, judge reports and independently derived diagnostics |
 | Black-box testing in `partdown-compatibility` | Frozen executables, pinned public source files and permitted published exports | Isolated comparison reports and screening records |
 
-Send independent evidence and frozen tools downstream. Keep compatibility results in the testing environment. A public file can be a valid research source when selected independently. Its association with a reference export must never guide implementation.
+## Public language evidence
+
+Publicly available Partdown designs and the STEP files published with them
+may inform language behaviour in both conformance and compiler work.
+Record a source link, immutable commit, date and licence for each artifact.
+Mark unknown or unclear rights explicitly. Cite in place unless redistribution
+is permitted. Check that the file and revision actually correspond to the
+design. Distinguish a filename match from a confirmed pair, and an observation
+about one design from a general rule.
+
+Private test results and outputs from ShapeKit runs we perform ourselves
+are excluded from language evidence. This restriction does not apply to
+UpPart outputs. Use UpPart for black-box testing, diagnostics and implementation
+checks. Establish expected behaviour independently of the compiler under test. Never derive benchmark answers,
+tolerances or expected failures from a public export. Keep private comparisons
+in the testing environment. The feedback procedure below applies to private
+tester feedback.
 
 ## Before starting a session
 
@@ -37,4 +53,4 @@ Before sharing changes, inspect staged files, links and logs for boundary violat
 
 ## Local conformance rules
 
-Preserve original expected answers, judge selection, checks and tolerances. Keep standard and experimental programs separate. Document translation assumptions and distinguish pilot outcomes from published runs. Springcraft STEP stimuli, synthetic controls and candidate outputs evaluated against independent answers belong to this role. Paired public exports, producer-to-producer investigations and their diagnostics belong only in the restricted testing environment. Never derive language evidence or benchmark targets from a compatibility result.
+Preserve original expected answers, judge selection, checks and tolerances. Keep standard and experimental programs separate. Document translation assumptions and distinguish pilot outcomes from published runs. Springcraft STEP stimuli, synthetic controls and candidate outputs evaluated against independent answers belong to this role. Private producer comparisons and their diagnostics belong only in the restricted testing environment. Never derive language evidence or benchmark targets from a compatibility result.
