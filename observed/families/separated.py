@@ -81,13 +81,19 @@ def bends(p, other=None, op=None, reverse=False):
     return add_tool(text,other,op=="difference")
 
 
-def horn(p, other=None, op=None, reverse=False):
+def horn(p, other=None, op=None, reverse=False, rotate=False):
     (edge,), = p["profile"]
     q = edge["arc"]
     r = q["radius"]
     require(q["center"]==[r,0] and q["sweep"]==tau)
     section = path([0,0],[2*r,0,r,-r],[0,0,r,r])
     f = p["frame"]
+    # Only the full revolution is invariant to this rotation. Leave
+    # the clipping planes in the original frame.
+    g = f
+    if rotate:
+        g = dict(f,x=[(x-y)/sqrt(2) for x,y in zip(f["x"],f["y"])],
+                 y=[(x+y)/sqrt(2) for x,y in zip(f["x"],f["y"])])
     t = p["angle"]
     require(t in (pi,3*pi/2,tau))
     R = 4*r
@@ -97,11 +103,11 @@ def horn(p, other=None, op=None, reverse=False):
         R += other.get("height",0)+other.get("radius",0)
         R += sum(other.get("size",[]))+dist(f["origin"],other["frame"]["origin"])
     if subtract:
-        support = place(f["origin"],[-v for v in f["y"]],f["x"])
+        support = place(g["origin"],[-v for v in g["y"]],g["x"])
         block = dict(kind="box",frame=shifted(p,[-R]*3)["frame"],size=[2*R]*3)
         text = append(source(block),support,section,"cut({plan},axis:y,at:0)")
     else:
-        text = sweep(p,section,True)
+        text = sweep(dict(p,frame=g),section,True)
     if t!=tau:
         w = 2*R if t==pi else R
         outside = rules.rect(w,R,0 if t==pi else R/2,-R/2)

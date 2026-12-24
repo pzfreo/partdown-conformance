@@ -8,6 +8,14 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 29](observed/families/coverage/README.md#partdown-2-round-29)
+added ten strict wins in 13 cases. All drafted boxes and tilted floor
+boxes passed live and replay. Three horn refusals remain open.
+Combined stays **3,011/5,217**. The **732 isolated wins** comprise
+721 unsupported, seven refusals and four failures. That leaves 1,008
+unsupported, seven refusals and 31 failures. Next investigate scaled
+polygon lofts, zero-size edge treatments and equal-axis conic caps.
+
 [Round 28](observed/families/coverage/README.md#partdown-2-round-28)
 added six strict wins in 11 live and replayed cases. All five separated
 bends and one full horn passed. The two partial horns and three finite

@@ -13,20 +13,38 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 722 isolated wins comprise the previous 343
-and 379 additional passes below. Of 1,729 combined unsupported IDs,
-711 now have a strict isolated win and 1,018 remain open. Seven wins came
+distinct strict wins outside the combined passes. The 732 isolated wins comprise the previous 343
+and 389 additional passes below. Of 1,729 combined unsupported IDs,
+721 now have a strict isolated win and 1,008 remain open. Seven wins came
 from 14 refusals and four from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 1,056 unresolved modelling cases.
-The historical family ledger contains 716 isolated wins because
+covers all 5,217 cases, leaving 1,046 unresolved modelling cases.
+The historical family ledger contains 726 isolated wins because
 six passes in rounds 27–28 lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 945 IDs in the post-combined trials. A blank means no
+path for the 956 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
+
+## Partdown 2 round 29
+
+[Six pilot wins](round29/outcomes.csv) and [all four remaining cases](extend29/outcomes.csv)
+cover convex boxes with drafted walls or a tilted floor. The [translator](../draft.py)
+verifies that four upright witnesses span the wall intersections.
+Each additional equal-radius end selection propagates around its tangent
+loop. Move any unselected end out by 3r. Inset the resulting half-spaces
+by r, then dilate the intersection with a ball of radius r. The closest
+point in the inset lies in the core, on a face, on an edge or at a
+vertex, giving the core, face prisms, edge cylinders and vertex spheres.
+The extended end's inset plane remains 2r outside the original cut,
+so it cannot constrain a ball reaching the retained side. Trim at
+the original unselected ends. All ten cases passed both ways.
+
+Rotating the full horn section by −45° while retaining the original
+clipping planes did not resolve either partial turn. The remaining
+full horn also refused during union. All three stay open.
 
 ## Partdown 2 round 28
 

@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 29))
+ROUNDS = tuple(f"round{i}" for i in range(1, 30))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -33,6 +33,7 @@ BATCHES = {
     "extend24": ("round24", 4),
     "extend25": ("round25", 2),
     "extend28": ("round28", 2),
+    "extend29": ("round29", 4),
 }
 EXPANSIONS = {k: v[0] for k, v in BATCHES.items()}
 SUBGROUPS = {"round20", "round21", "round23", "round24", "round25", "round28"}
@@ -49,6 +50,13 @@ def group26(i):
                 "fillet-corners-rounded-by-a-call-then-the-top-loop"):
         return "Rounded polygon rims"
     raise ValueError("unexpected round 26 generator")
+
+
+def group29(i):
+    return {"fillet-drafted-box-rims-at-the-corner-radius": "Drafted walls",
+            "fillet-tilted-floor-rim-at-the-corner-radius": "Tilted floors",
+            "horn-tori": "Horn seams",
+            "tangent-to-axis": "Horn seams"}[i.rsplit("-",1)[0]]
 
 
 def group28(i):
@@ -80,7 +88,7 @@ def plan(pilot="rims"):
             wins = Counter(samples[r["id"]] for r in csv.DictReader(f)
                            if (r["outcome"], r["result"]) == ("pass", "1e-7"))
         previous = set(samples)
-        if batch in ROUNDS[6:] and batch not in SUBGROUPS | {"round9", "round19", "round22"}:
+        if batch in ROUNDS[6:] and batch not in SUBGROUPS | {"round9", "round19", "round22", "round29"}:
             if batch in ("round7", "round8"):
                 previous.update(plan("sections")[0])
             if batch in ("round14", "round18"):
@@ -103,6 +111,13 @@ def plan(pilot="rims"):
             if batch == "round28":
                 assert all(r["family"] == "Path sweeps" for r in rows)
                 wins["Path sweeps"] = wins["Separated bends"]
+        if batch == "round29":
+            assert wins["Drafted walls"] == wins["Tilted floors"] == 3
+            rows = [r for r in rows if r["id"].startswith((
+                "fillet-drafted-box-rims-at-the-corner-radius-",
+                "fillet-tilted-floor-rim-at-the-corner-radius-"))]
+            assert all(r["family"] == "Cut or nested solid edges" for r in rows)
+            wins["Cut or nested solid edges"] = 3
         if batch == "round22":
             rows = [r for r in rows if r["id"].startswith("fillet-onto-an-earlier-round-turned-")
                     and r["family"] == "Turned rim edits"]
@@ -143,8 +158,9 @@ def plan(pilot="rims"):
         with (HERE / "coverage/selection.csv").open() as f:
             chosen = [r for r in csv.DictReader(f) if r["batch"] == pilot]
         ids = {r["id"]: r["family"] for r in chosen}
-        if pilot in ("round26", "round27", "round28"):
-            group = {"round26": group26, "round27": group27, "round28": group28}[pilot]
+        groups = {"round26": group26, "round27": group27, "round28": group28, "round29": group29}
+        if pilot in groups:
+            group = groups[pilot]
             with (ROOT / "results/combined/outcomes.csv").open() as f:
                 rows = [dict(id=r["id"], family=group(r["id"])) for r in csv.DictReader(f)
                         if r["id"] in ids and r["outcome"] in ("unsupported","refused","fail")]

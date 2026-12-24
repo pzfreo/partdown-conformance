@@ -95,6 +95,10 @@ def audit(index_only=False, generators=False):
     # Rounds grouped by geometry may cross the historical inventory.
     # Pin the exact old records for any such repeat, including failures.
     revisits = {
+        "round29": {
+            "tangent-to-axis-c3ce32ef108aea44": ("round28", "refused"),
+            "tangent-to-axis-cb0284aa689a3c06": ("round28", "refused"),
+        },
         "round28": {
             "tangent-to-axis-c3ce32ef108aea44": ("extend1", "refused"),
             "tangent-to-axis-cb0284aa689a3c06": ("extend1", "refused"),
@@ -122,7 +126,7 @@ def audit(index_only=False, generators=False):
         assert {p.name for p in (folder / "cases").iterdir()} == ids.keys()
         for i, r in outcomes.items():
             assert base[i]["outcome"] in ("unsupported", "refused", "fail")
-            if name not in ("round26", "round27", "round28"):
+            if name not in ("round26", "round27", "round28", "round29"):
                 assert families[i] == ids[i]
             stages[families.get(i, "Outside inventory")].append(name)
             if r["outcome"] == "pass":
