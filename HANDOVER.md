@@ -28,6 +28,10 @@ UpPart outputs are allowed. Retain independently derived benchmark answers.
 No compiler repository changes. The independent moved-plate compiler
 handover below remains outstanding.
 
+The [first version 3 evidence found](evidence/discovery/README.md#earliest-version-3-evidence-located)
+is from 24 December 2026 in RAVEN AMPS commit e7bdb30. The publication
+date of a formal language release remains unknown. Keep version 3 separate.
+
 ## Previous survey
 
 [All 38 frozen families](observed/families/coverage) have pilot records.

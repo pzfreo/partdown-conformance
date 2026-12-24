@@ -73,3 +73,15 @@ redistributed. Only publicly posted artifacts were read for these observations.
 
 Use published evidence under [the clean-room policy](../../CLEAN_ROOM.md).
 Private results and exports from our own ShapeKit runs remain excluded.
+
+## Earliest version 3 evidence located
+
+The first [RAVEN AMPS CAD commit](https://github.com/HermiTech-L3C/RAVEN-AMPS/commit/e7bdb30f4bc8b0554663903a45d4ba58c56df125)
+is dated 24 December 2026 at 19:40:05 UTC. Twelve same-name source and STEP
+pairs in cad/source and cad/step were present at that revision. All twelve
+source headers declare Partdown 3. The earliest STEP header timestamp in
+that group is 19:37:36 UTC for the [cover source](https://github.com/HermiTech-L3C/RAVEN-AMPS/blob/e7bdb30f4bc8b0554663903a45d4ba58c56df125/cad/source/cover.part#L1)
+and its [published export](https://github.com/HermiTech-L3C/RAVEN-AMPS/blob/e7bdb30f4bc8b0554663903a45d4ba58c56df125/cad/step/cover.step#L4).
+The [hardware licence](https://github.com/HermiTech-L3C/RAVEN-AMPS/blob/e7bdb30f4bc8b0554663903a45d4ba58c56df125/LICENSE)
+reserves all rights. Commit and export timestamps establish evidence of use.
+No official Partdown 3 release date was located in the public search.
