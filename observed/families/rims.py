@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 23))
+ROUNDS = tuple(f"round{i}" for i in range(1, 25))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -29,8 +29,11 @@ BATCHES = {
     "extend20": ("round20", 5),
     "extend21": ("round21", 18),
     "extend22": ("round22", 3),
+    "extend23": ("round23", 7),
+    "extend24": ("round24", 4),
 }
 EXPANSIONS = {k: v[0] for k, v in BATCHES.items()}
+SUBGROUPS = {"round20", "round21", "round23", "round24"}
 
 
 def plan(pilot="rims"):
@@ -44,7 +47,7 @@ def plan(pilot="rims"):
             wins = Counter(samples[r["id"]] for r in csv.DictReader(f)
                            if (r["outcome"], r["result"]) == ("pass", "1e-7"))
         previous = set(samples)
-        if batch in ROUNDS[6:] and batch not in ("round9", "round19", "round20", "round21", "round22"):
+        if batch in ROUNDS[6:] and batch not in SUBGROUPS | {"round9", "round19", "round22"}:
             if batch in ("round7", "round8"):
                 previous.update(plan("sections")[0])
             if batch in ("round14", "round18"):
@@ -59,7 +62,7 @@ def plan(pilot="rims"):
             if len(prefixes) != count or sorted(wins.values()) != [3, 3, 3]:
                 raise ValueError("need three strict triples")
             rows = [r for r in rows if r["id"].rsplit("-", 1)[0] in prefixes]
-        if batch in ("round20", "round21"):
+        if batch in SUBGROUPS:
             with (HERE / "coverage/subgroups.csv").open() as f:
                 members = {(r["id"], r["family"]) for r in csv.DictReader(f)
                            if r["batch"] == batch}

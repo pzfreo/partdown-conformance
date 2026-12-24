@@ -1,5 +1,6 @@
 """Summarize archived evidence by ID without running a compiler or judge."""
 
+import argparse
 import csv
 import json
 from collections import Counter, defaultdict
@@ -24,7 +25,19 @@ def by_id(path):
     return result
 
 
-def audit():
+def write_index(writer, base, families, trials):
+    """One independent pair of result columns per ID, never a merged verdict."""
+    assert base.keys() == by_id(ROOT / "suite/inventory.csv").keys()
+    writer.writerow(["id", "category", "historical_family", "combined", "combined_result",
+                     "isolated_batch", "isolated", "isolated_result", "isolated_index"])
+    for i, row in sorted(base.items()):
+        batch, result, tier, path = trials.get(i, ("", "", "", ""))
+        assert (ROOT / "suite/cases" / i / "index.json").is_file()
+        writer.writerow([i, row["category"], families.get(i, ""), row["outcome"],
+                         row["result"], batch, result, tier, path])
+
+
+def audit(index_only=False):
     base = by_id(ROOT / "results/combined/outcomes.csv")
     inventory = by_id("inventory.csv")
     survey = by_id("reports/results.csv")
@@ -42,10 +55,14 @@ def audit():
             stages[families[i]].append(stage.split("/")[0])
     wins = set()
     seen = {}
+    trials = {}
     coverage = [stage for number, name in enumerate(ROUNDS, 1)
                 for stage in (name, f"extend{number}") if stage in (*ROUNDS, *EXPANSIONS)]
     assert set(coverage) == set(ROUNDS) | set(EXPANSIONS)
-    retries = {"round22": "extend1", "extend22": "extend1", "round6": "extend2", "round10": "extend5",
+    retries = {"round6": "extend2", "round10": "extend5",
+               "round22": "extend1", "extend22": "extend1",
+               "round23": "extend5", "extend23": "extend5",
+               "round24": "extend5", "extend24": "extend5",
                "round11": "extend5", "extend11": "extend5",
                "round12": "extend5", "extend12": "extend5",
                "round13": "extend5", "extend13": "extend5",
@@ -59,7 +76,8 @@ def audit():
         ids, extra = plan(name)
         assert outcomes.keys() == ids.keys()
         repeated = seen.keys() & ids.keys()
-        expected = {"round12": 6, "extend16": 1, "extend17": 5}.get(name, 3)
+        expected = {"round12": 6, "extend16": 1, "extend17": 5,
+                    "round23": 6, "extend23": 4, "round24": 6, "extend24": 2}.get(name, 3)
         assert len(repeated) == (expected if name in retries else 0)
         for i in repeated:
             assert seen[i] == (retries[name], "unsupported") and i not in wins
@@ -72,6 +90,7 @@ def audit():
                 assert r["result"] == "1e-7"
                 wins.add(i)
             index = folder / "cases" / i / "index.json"
+            trials[i] = (name, r["outcome"], r["result"], index.relative_to(ROOT))
             record = json.loads(index.read_text())
             assert record["case"] == i
             files = {s["file"] for s in record["steps"] if "file" in s}
@@ -88,6 +107,8 @@ def audit():
                         text = text[:-len(suffix)] + "}\n"
                     validate(text)
     writer = csv.writer(sys.stdout, lineterminator="\n")
+    if index_only:
+        return write_index(writer, base, families, trials)
     writer.writerow(["family", "inventory", "combined_pass", "unsupported", "excluded",
                      "fail", "refused", "initial_samples", "follow_up", "isolated_strict",
                      "remaining_unsupported_without_isolated_pass"])
@@ -108,4 +129,6 @@ def audit():
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("enable audit assertions")
-    audit()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--index", action="store_true", help="list all 5,217 cases")
+    audit(index_only=parser.parse_args().index)

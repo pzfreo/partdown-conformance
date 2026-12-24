@@ -236,7 +236,13 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
-    if batch == "round22":
+    if batch == "round24":
+        from families.mitered import render as mitered
+        text = mitered(req)
+    elif batch == "round23":
+        from families.linear import render as linear
+        text = linear(req)
+    elif batch == "round22":
         from families.meridians import render as meridians
         text = meridians(req)
     elif batch == "round21":

@@ -7,6 +7,24 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 [Feedback procedure](CLEAN_ROOM.md#what-may-cross-back) — For private tester feedback accept only the approved general question. Establish the rule independently before designing a test. Send only independently reproduced defects and their basis to UpPart.
 
 ## Resume here
+Rounds 23–24 added **29 strict passes**. The [case lookup](observed/families/coverage/cases.csv)
+tracks all 5,217 IDs and the latest isolated recording where available.
+All **698 isolated strict wins** are distinct and outside the 3,011
+published passes. **1,031** of the 1,729 unsupported IDs remain without
+a strict isolated pass. No full run, push or CI. All 35 published failures,
+14 uncredited refusals and 428 exclusions retain their published status.
+
+Rounds 14–24 together recorded 1,135 programs for 1,539 requests across
+200 IDs. Both modes agreed on 195 strict passes, three unsupported
+cases and two B15 failures. Round 23 handles six linear spline prisms,
+seven within-limit similarities and three box edges. Round 24 handles
+13 corner edits including the prescribed equal-radius limit. No new
+UpPart defect. Next investigate the two wider-than-first rounds beyond
+the equal-radius limit, the unresolved turned shoulder and remaining
+partial edge chains. Look for independently exact constructions before
+expanding. The largest open groups still require general spline
+boundaries, nonplanar height grids or helices.
+
 Round 22 added **10 strict passes** in 12 attempts, including five
 previously unsupported turned fillets. All outcomes replayed. The
 [ledger](observed/families/coverage) now counts **669** distinct isolated

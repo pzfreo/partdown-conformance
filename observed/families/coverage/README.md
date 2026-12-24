@@ -13,9 +13,38 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 669 isolated wins comprise the previous 343
-and 326 additional passes below. Of 1,729 combined unsupported IDs,
-1,060 still lack a strict isolated win.
+distinct strict wins outside the combined passes. The 698 isolated wins comprise the previous 343
+and 355 additional passes below. Of 1,729 combined unsupported IDs,
+1,031 still lack a strict isolated win.
+
+The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
+live at `suite/cases/<id>/index.json`. The separate isolated columns
+give the latest batch, outcome, tier and repository-relative index
+path for the 912 IDs in the post-combined trials. A blank means no
+such record. Historical family is blank outside the original inventory.
+Retries preserve earlier archives. No row replaces a published verdict.
+
+## Partdown 2 rounds 23–24
+
+All 18 pilots and 11 expansion cases passed live and on standalone replay.
+
+* [Round 23](round23/outcomes.csv) and [seven more](extend23/outcomes.csv)
+  cover six degree-one spline prisms, seven near similarities and three
+  box corners. Each degree-one span is the segment between its control
+  points irrespective of knot spacing. Require strictly increasing knots
+  and a closed control polygon. For the within-limit transform draws in
+  Springcraft's `generate/limits.rs`, only row zero of a scaled orthogonal
+  matrix is perturbed. Recover the common scale from the two unperturbed
+  rows and check all row directions for orthogonality. General shears,
+  stretches and past-limit draws are outside this [reduction](../linear.py).
+* [Round 24](round24/outcomes.csv) and [four more](extend24/outcomes.csv)
+  cover boxes, posts and pockets. A first bevel stops the next round at
+  its plane. A first round carries the next cut around its end and down
+  the upright. Revolve the end profile, using a cone for a second bevel.
+  Two wider rounds are within the specific equal-radius limit described
+  by `generate/two_calls.rs`. At a [post or pocket](../mitered.py)
+  the runs meet along a crease. In the overlap, keep only the intersection
+  of the continued sections by undoing the excess outside the first.
 
 ## Partdown 2 round 22
 
@@ -350,6 +379,8 @@ python3 -B observed/families/rims.py target/new-round1 --pilot round1
 python3 -B observed/families/rims.py observed/families/coverage/round1 --pilot round1 --replay-only
 python3 -B observed/families/audit_coverage.py > target/families.csv
 diff -u observed/families/coverage/families.csv target/families.csv
+python3 -B observed/families/audit_coverage.py --index > target/cases.csv
+diff -u observed/families/coverage/cases.csv target/cases.csv
 ```
 
 To inspect the recorded B15 failure with the same reader and analytic
