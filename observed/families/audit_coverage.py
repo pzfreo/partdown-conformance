@@ -59,28 +59,26 @@ def audit(index_only=False):
     coverage = [stage for number, name in enumerate(ROUNDS, 1)
                 for stage in (name, f"extend{number}") if stage in (*ROUNDS, *EXPANSIONS)]
     assert set(coverage) == set(ROUNDS) | set(EXPANSIONS)
-    retries = {"round6": "extend2", "round10": "extend5",
-               "round22": "extend1", "extend22": "extend1",
-               "round23": "extend5", "extend23": "extend5",
-               "round24": "extend5", "extend24": "extend5",
-               "round11": "extend5", "extend11": "extend5",
-               "round12": "extend5", "extend12": "extend5",
-               "round13": "extend5", "extend13": "extend5",
-               "round15": "extend5", "extend15": "extend5",
-               "round16": "extend5", "extend16": "extend5",
-               "round17": "extend5", "extend17": "extend5",
-               "round18": "extend5", "extend18": "extend5"}
+    # Reuse only previously unsupported IDs. Keep both the earlier
+    # recording and its successor, with an explicit count per stage.
+    retries = {
+        "round6": ("extend2", 3), "round10": ("extend5", 3),
+        "round25": ("extend5", 3),
+    }
+    for n in (11, 12, 13, 15, 16, 17, 18, 22, 23, 24):
+        prior = "extend1" if n == 22 else "extend5"
+        retries[f"round{n}"] = (prior, 6 if n in (12, 23, 24) else 3)
+        retries[f"extend{n}"] = (prior, {16: 1, 17: 5, 23: 4, 24: 2}.get(n, 3))
     for name in ("sections", "healing", "deletions", "contacts", *coverage):
         folder = HERE / ("coverage" if name in coverage else "") / name
         outcomes = by_id(folder / "outcomes.csv")
         ids, extra = plan(name)
         assert outcomes.keys() == ids.keys()
         repeated = seen.keys() & ids.keys()
-        expected = {"round12": 6, "extend16": 1, "extend17": 5,
-                    "round23": 6, "extend23": 4, "round24": 6, "extend24": 2}.get(name, 3)
-        assert len(repeated) == (expected if name in retries else 0)
+        prior, expected = retries.get(name, (None, 0))
+        assert len(repeated) == expected
         for i in repeated:
-            assert seen[i] == (retries[name], "unsupported") and i not in wins
+            assert seen[i] == (prior, "unsupported") and i not in wins
         seen.update({i: (name, row["outcome"]) for i, row in outcomes.items()})
         assert {p.name for p in (folder / "cases").iterdir()} == ids.keys()
         for i, r in outcomes.items():
@@ -111,17 +109,22 @@ def audit(index_only=False):
         return write_index(writer, base, families, trials)
     writer.writerow(["family", "inventory", "combined_pass", "unsupported", "excluded",
                      "fail", "refused", "initial_samples", "follow_up", "isolated_strict",
-                     "remaining_unsupported_without_isolated_pass"])
+                     "remaining_unsupported_without_isolated_pass",
+                     "strict_from_unsupported", "strict_from_refused", "strict_from_fail"])
     for family, size in Counter(families.values()).most_common():
         group = {i for i in families if families[i] == family}
         count = Counter(base[i]["outcome"] for i in group)
         assert count["excluded"] == size or stages[family]
         assert sum(count.values()) == size
         outstanding = sum(base[i]["outcome"] == "unsupported" for i in group-wins)
+        improved = Counter(base[i]["outcome"] for i in group & wins)
+        assert improved.keys() <= {"unsupported", "refused", "fail"}
+        assert improved["unsupported"] + outstanding == count["unsupported"]
         writer.writerow([family, size, *[count[k] for k in
                          ("pass", "unsupported", "excluded", "fail", "refused")],
                          len(group & survey.keys()), " ".join(dict.fromkeys(stages[family]))
-                         or "excluded survey only", len(group & wins), outstanding])
+                         or "excluded survey only", len(group & wins), outstanding,
+                         improved["unsupported"], improved["refused"], improved["fail"]])
     print("Isolated strict passes by previous outcome",
           Counter(base[i]["outcome"] for i in wins), file=sys.stderr)
 

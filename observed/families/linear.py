@@ -59,7 +59,12 @@ def box(p, first, second):
     if not second:
         return section(text,p,[w,0,h],(0,2),(-1,-1),d,corner(r))
     s = second["size"]
-    if first["act"] == second["act"] == "fillet" and s>r:
+    if first["act"] == second["act"] == "fillet" and s>r and s-r>1e-6:
+        # At a tight turn the centre path pivots. Keep the actual first
+        # radius behind the end and replace only the final s-long slice.
+        require(0.35*s <= r <= 0.8*s and 2*s<min(w,d,h))
+        r = s
+    elif first["act"] == second["act"] == "fillet" and s>r:
         # two_calls::second_round_wider_than_the_first defines this
         # specific limit as the equal-radius construction.
         require(0.8<=r<=0.99 and s==r*(1+1e-6) and s-r<1e-6)

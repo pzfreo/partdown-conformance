@@ -236,7 +236,10 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
-    if batch == "round24":
+    if batch == "round25":
+        from families.knife import render as knife
+        text = knife(req)
+    elif batch == "round24":
         from families.mitered import render as mitered
         text = mitered(req)
     elif batch == "round23":

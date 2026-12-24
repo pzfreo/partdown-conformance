@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 25))
+ROUNDS = tuple(f"round{i}" for i in range(1, 26))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -31,9 +31,10 @@ BATCHES = {
     "extend22": ("round22", 3),
     "extend23": ("round23", 7),
     "extend24": ("round24", 4),
+    "extend25": ("round25", 2),
 }
 EXPANSIONS = {k: v[0] for k, v in BATCHES.items()}
-SUBGROUPS = {"round20", "round21", "round23", "round24"}
+SUBGROUPS = {"round20", "round21", "round23", "round24", "round25"}
 
 
 def plan(pilot="rims"):
@@ -83,7 +84,10 @@ def plan(pilot="rims"):
         if batch == "contacts":
             previous.update(plan("round5")[0])
         with (ROOT / "results/combined/outcomes.csv").open() as f:
-            gaps = {r["id"] for r in csv.DictReader(f) if r["outcome"] == "unsupported"}
+            gaps = {r["id"] for r in csv.DictReader(f)
+                    if r["outcome"] == "unsupported" or
+                    (batch == "round25" and r["outcome"] == "refused" and
+                     r["id"].startswith("fillet-plate-all-edges-at-half-thickness-"))}
         ids = {r["id"]: r["family"] for r in rows
                if wins[r["family"]] == 3 and r["id"] not in previous and r["id"] in gaps}
         if len(ids) != BATCHES[pilot][1]:

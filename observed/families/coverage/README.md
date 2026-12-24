@@ -13,16 +13,39 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 698 isolated wins comprise the previous 343
-and 355 additional passes below. Of 1,729 combined unsupported IDs,
-1,031 still lack a strict isolated win.
+distinct strict wins outside the combined passes. The 707 isolated wins comprise the previous 343
+and 364 additional passes below. Of 1,729 combined unsupported IDs,
+703 now have a strict isolated win and 1,026 remain open. Four other
+strict wins came from the 14 uncredited refusals. The three final ledger
+columns distinguish recoveries by previous outcome.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 912 IDs in the post-combined trials. A blank means no
+path for the 920 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
+
+## Partdown 2 round 25
+
+[Seven of nine pilots](round25/outcomes.csv) and [both additional cases](extend25/outcomes.csv)
+passed live and on standalone replay. The [knife-edge construction](../knife.py)
+rounds a wall tangent to a circular groove of radius R. A radius r tangent
+to the wall and groove has horizontal centre separation R−r and total
+separation R+r, so the vertical drop is 2√(Rr). For a chamfer the angle
+subtended by the chord is 2 asin(r/(2R)). All four grooved cases passed.
+
+Four previously refused plates use the permitted limit in Springcraft
+`generate/tight.rs::plate_all_edges_at_half_thickness`. Dilate the inset
+core by a ball of half the thickness. A segment gives a capsule and a
+point gives a sphere. The four other refused plates are outside the
+band and remain uncredited.
+
+One convex prism with rounded uprights and a rolled top passed. For the
+two wider second rounds, the exact straight runs and pivoting ball
+still leave a crease at the transition from the smaller round. Q11
+detected one crease in each. These are translation gaps. Neither is
+credited and the group was not expanded.
 
 ## Partdown 2 rounds 23–24
 

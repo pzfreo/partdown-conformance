@@ -7,6 +7,28 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 [Feedback procedure](CLEAN_ROOM.md#what-may-cross-back) — For private tester feedback accept only the approved general question. Establish the rule independently before designing a test. Send only independently reproduced defects and their basis to UpPart.
 
 ## Resume here
+Round 25 added **nine strict passes** across 11 cases, including all
+four previously refused plates in the half-thickness band. The
+[5,217-case lookup](observed/families/coverage/cases.csv) and
+[family ledger](observed/families/coverage/families.csv) separate the
+**707 isolated strict wins** by previous outcome. **703** were unsupported
+and **four** were refused. **1,026** of the original 1,729 unsupported IDs
+still lack a strict pass. The combined score stays **3,011/5,217**.
+No full run, CI, push or new compiler issue.
+
+Rounds 14–25 recorded 1,178 standalone programs for 1,620 requests.
+Live and standalone outcomes matched across all 211 IDs. Of these,
+204 passed at 1e-7, three remained unsupported and four failed.
+The two wider rounds in round 25 have a real Q11 crease at the pivot.
+Keep them as translation gaps. The other two failures are B15 in round
+22. The four plates outside the limit band still need the actual thin
+straight wall. Preserve its full height. Do not expand the mixed
+successive-edge group. Next investigate the two remaining turned
+shoulder cases, the other convex upright loop and the thin-wall plates.
+For future three-by-three pilots, group by geometry if the historical
+family has fewer than three unresolved IDs. Keep the original inventory
+and prior recordings available for audit.
+
 Rounds 23–24 added **29 strict passes**. The [case lookup](observed/families/coverage/cases.csv)
 tracks all 5,217 IDs and the latest isolated recording where available.
 All **698 isolated strict wins** are distinct and outside the 3,011
