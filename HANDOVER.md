@@ -2,11 +2,180 @@
 
 ## Session boundary
 
-Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This checkout supports independent mathematical conformance. Choose one role per fresh session. Keep external comparison files, reports, prompts and scratch data confined to partdown-compatibility. Never resume technical work here from an exposed conversation. Use only independently sourced evidence and controls. Record milestones in this handover without reference-derived details.
+Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This checkout supports independent mathematical conformance. Choose one role per fresh session. Keep private comparisons and locally produced ShapeKit exports isolated. Public Partdown designs and accompanying published STEP may inform language behaviour under the provenance rules in CLEAN_ROOM.md. UpPart outputs are permitted. Never resume technical work here from an exposed conversation. Use only independently sourced evidence and controls. Record milestones in this handover without reference-derived details.
 
-[Feedback procedure](CLEAN_ROOM.md#what-may-cross-back) — Accept only the approved general question. Establish the rule independently before designing a test. Send only independently reproduced defects and their basis to UpPart.
+[Feedback procedure](CLEAN_ROOM.md#what-may-cross-back) — For private tester feedback accept only the approved general question. Establish the rule independently before designing a test. Send only independently reproduced defects and their basis to UpPart.
 
 ## Resume here
+
+[Ten full family selections](observed/families/coverage/README.md) covered
+469 additional IDs with 226 strict passes, 241 unsupported and two refusals.
+The original judge and standalone replay agreed on all outcomes and tiers.
+With prior isolated gains, 343 distinct combined unsupported IDs now pass
+strictly in isolation. The [ledger](observed/families/coverage/families.csv)
+leaves 1,386 unsupported without an isolated win. Verified combined stays
+3011/5217. No full rerun, CI or push. These archives are opt-in and do not
+replace the default suite. Use rims.py with extend1, extend2, extend4 or
+extend5 and audit_coverage.py for the ledger. Next target nonparallel joined
+edges and validate published spline and sweep semantics before adopting them.
+
+[Public discovery](evidence/discovery) found 481 version 2 and 17 version 3
+source additions plus 31 STEP paths relative to the previous UTC day.
+Three public pairs have observations with provenance. The owner permits
+published Partdown and accompanying STEP for compiler and conformance
+language research. Exclude private results and locally run ShapeKit outputs.
+UpPart outputs are allowed. Retain independently derived benchmark answers.
+No compiler repository changes. The independent moved-plate compiler
+handover below remains outstanding.
+
+## Previous survey
+
+[All 38 frozen families](observed/families/coverage) have pilot records.
+The five new nine-case rounds passed 33 strictly with ten unsupported,
+one B15 failure and one refusal. All outcomes and tiers matched standalone
+replay. Round 5 passed all three remaining affine boxes and three low
+steps. Sewing still lacks an evidenced operation. The inventory audit
+checks 114 survey entries and all later isolated IDs, including the eight
+excluded groups. Combined remains 3011/5217. There are now 117 distinct
+strict wins outside combined, all previously unsupported. No full run or
+CI. Use observed/families/audit_coverage.py to regenerate the ledger.
+
+**Compiler session needed.** Send only the [copy-ready independent prompt](diagnostics/corner/compiler-prompt.txt).
+The [minimal program](diagnostics/corner/Corner.part) failed twice on
+ec626ea. Both individual operations succeeded. Rotating the second meridian
+to coincide with the first produced one solid of volume 254.4681698518946,
+matching direct integration. The original moved plate still refuses.
+Recheck round 4 with the next frozen build. The torus remains separate.
+The independent spindle diagnostic reproduced three deep interior points
+read as outside. Preserve the B15 failure while isolating the reader and
+STEP trim. No compiler conclusion on the torus.
+
+Next prioritise remaining turned rims, face-driven blends and straight
+face translations by geometry. Limit the current pilot rules to their
+selected inputs until guards for wider subgroups are established. Keep
+all existing results separate from a future authorised full recording.
+
+## Five-round history
+
+Round 4 recorded five strict passes including all three compound parts.
+Three screw operations remain unsupported and the moved plate still refuses
+at a cap join. Replay matched. A diagonal seam and exact poles retained
+the short cylindrical band and did not fix the refusal.
+
+Round 3 started with four strict wins, four evidence gaps and a B15
+classification failure on the spindle offset (3/4096, one permitted).
+Setting the two meridian endpoints to exact zero radius made no difference.
+A split at the outer equator reproduced the same three errors and replay matched. No cause assigned.
+
+
+Rounds 1 and 2 complete. Both reached 9/9 strict and agreed on replay.
+For the axis-tangent quarter turn, cut only the positive quadrant and add
+the other three quadrants of the aligned box. Print the calculated centre
+as a decimal. No tolerance change. The earlier attempts below are historical.
+
+Round 1 initially reached eight strict passes and one B4 failure in both runs.
+Exact quarter-turn coordinates eliminated a scientific notation rejection.
+The quadrant construction above resolved the reverse cut. Round 2 recorded
+nine strict passes for face movement, thickening and shells. Keep isolated.
+
+## Follow-up plan
+
+[Five isolated rounds](observed/families/coverage/selection.csv) frozen.
+Thirteen modelling families still needed dedicated follow-up after the
+initial survey. Two additional triples cover the remaining affine boxes and
+the next three low steps. The original meeting-round triple includes a
+refused moved plate. Keep that outcome distinct from unsupported stock.
+Respect all exclusions. No automatic expansion.
+
+## Contact milestone
+
+[Contact and affine pilots](observed/families/contacts) passed 9/9 strictly
+at 1e-7 in recording and standalone replay. The 30 files cover 36 requests.
+Joined boxes 3/3, partial or successive selections 3/3, affine boxes 3/3.
+Do not extrapolate to general contacts or curved affine stock. Next target
+the remaining three stretched boxes, six stopped inside-corner edges and
+11 other inside step cases before addressing interacting eaves or unequal
+crease radii. No additional families were expanded in this pilot.
+
+The [combined recording](results/combined) remains 3011/5217. There are
+84 distinct strict passes outside that score across sections (3), healing
+(3), deletion expansion (69) and contacts (9). No full run, score change,
+CI, push or compiler handover. The same workspace activation below applies.
+
+## Face deletion milestone
+
+[Deletion expansion](observed/families/deletions) recorded and replayed
+69 strict passes in 75, six conic stocks unsupported. 72/78 including the
+original three, all isolated. Ten notches recovered after replacing an
+index-specific rule with a contiguous three-face selection. No score change.
+[Next nine frozen](observed/families/contacts/selection.csv) before testing.
+Use the lowest ID in the three largest remaining direct box-union fillet
+generators, one inner-corner edge per treatment and one successive crease,
+then the first two stretched boxes and the one transform-limit box.
+No automatic expansion.
+
+## Earlier healing pilot
+
+[Healing pilot](observed/families/healing) completed with the corrected
+observed bridge. Live and standalone replay agreed on all nine frozen IDs.
+Three strict face-deletion passes at 1e-7 and six unsupported cases, three
+each for height fields and path sweeps. Archived 43 requests and 27 files.
+All six initial offline programs matched the live recording. No expansion
+or full run. Combined stays 3011/5217. No compiler defect established.
+
+Next review the other 75 face-deletion cases by surviving surface and
+selected face sets before expanding. The three exact reductions cover only
+grooves, bosses and spherical caps. Keep other edits unsupported until
+independently justified. Preserve the spline and sweep evidence gaps.
+
+The supplied uppart-cli wheel is installed in a workspace-local Python 3.12
+environment. In this workspace run `source /workspace/scratch/activate-partdown`
+to select the native executable and local Rust 1.101.0. Pip verified the
+wheel digest. The package reports ec626ea0733bd74c05dd694f780d33728f906f50.
+The binary digest differs from results/combined/live/run.json. Keep the
+new pilot separate from that historical recording.
+
+The first nine-case recording and replay found an infrastructure issue.
+The observed bridge advertised delete_faces for the trial but inherited
+the protocol's unsupported default. No deletion request reached the worker.
+Enabled the bridge method for observed builds, keeping capability selection
+opt-in. Discard that first recording for evaluating the translations.
+
+## Earlier offline milestone
+
+[Next nine, provisional](observed/families/healing) at base 9d4a776f.
+All nine inputs inspected offline. Three face edits reduce to exact surface
+extensions. Six standalone stock and healed programs passed evidence
+validation. The remaining six lack sufficient evidence for exact bicubic
+heights, placed partial turns or path sweeps. No compilation, judge verdict,
+expansion or score change. Use the isolated healing command in the linked
+notes when a supplied default UpPart binary and stable Rust are available.
+The bridge change is opt-in and unbuilt. No compiler defect established.
+
+## Audit at 9d4a776f before the next nine
+
+Fresh origin/main, clean tree, no stash or unmerged remote branch. Earlier
+family archives passed their reports/SHA256SUMS checks. The sections trial,
+its nine indexes and outcomes are committed. Its three wins remain unsupported
+in combined. No later pilot was visible. A clone cannot recover another
+workspace's uncommitted files.
+
+Compared combined live and replay CSVs by ID, all 5217 outcomes and tiers
+agree, two refusal texts differ. No benchmark rerun. The next frozen groups
+are face deletion and healing (78), height fields (65) and path sweeps (57).
+Their nine inputs are present in observed/families/reports/models.json.gz.
+No supplied UpPart executable or Rust toolchain found here.
+
+The largest previously investigated unsupported families remain splines
+(204), joined edges (171) and cut or nested edges (138). Revisit joined
+box contacts as a distinct subgroup before repeating a broad edge pilot.
+The 35 failures group by first check into B15 (11), B9 (10), Q11 (10),
+B1 (3) and B26 (1). Of 14 refusals, nine are moved builds including eight
+half-thickness plates, three are fillet refusals and two are intersections.
+The largest archive checksums and all 272 rims and 22 sections file
+references also checked out.
+
+## Verified combined baseline
 
 The [combined recording](results/combined) with UpPart ec626ea reached 3011/5217 (2999 strict, 12 permitted refusals). All 2793 prior passes held. The previous native compiler reached 3003 with the combined translations, including all 180 distinct pilot wins and 30 other strict passes. Strict containment recovered three empty box cuts and separating tangent cuts recovered five refusals. All 32899 files passed the evidence validator and parsed with default features. The independent replay of suite commit 1ed126c4 matched all 5217 outcomes and tiers. Only two moved plate refusal messages differ in wording. See results/combined in partdown-conformance for both raw reports. Replay with suite/run.py and compare using suite/verify.py.
 

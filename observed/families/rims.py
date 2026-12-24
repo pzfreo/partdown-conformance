@@ -14,11 +14,61 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
+ROUNDS = ("round1", "round2", "round3", "round4", "round5")
+
+
+EXPANSIONS = {"extend1": "round1", "extend2": "round2", "extend4": "round4", "extend5": "contacts"}
+
+
 def plan(pilot="rims"):
     with (HERE / "inventory.csv").open() as f:
         rows = list(csv.DictReader(f))
+    if pilot in EXPANSIONS:
+        batch = EXPANSIONS[pilot]
+        samples, _ = plan(batch)
+        folder = HERE / ("coverage" if batch in ROUNDS else "") / batch
+        with (folder / "outcomes.csv").open() as f:
+            wins = Counter(samples[r["id"]] for r in csv.DictReader(f)
+                           if (r["outcome"], r["result"]) == ("pass", "1e-7"))
+        previous = set(samples)
+        if batch == "contacts":
+            previous.update(plan("round5")[0])
+        with (ROOT / "results/combined/outcomes.csv").open() as f:
+            gaps = {r["id"] for r in csv.DictReader(f) if r["outcome"] == "unsupported"}
+        ids = {r["id"]: r["family"] for r in rows
+               if wins[r["family"]] == 3 and r["id"] not in previous and r["id"] in gaps}
+        if len(ids) != {"extend1": 111, "extend2": 103, "extend4": 5, "extend5": 250}[pilot]:
+            raise ValueError("changed family membership or baseline")
+        return ids, {}
+    if pilot == "contacts":
+        with (HERE / "contacts/selection.csv").open() as f:
+            ids = {r["id"]: r["family"] for r in csv.DictReader(f)}
+        with (ROOT / "results/combined/outcomes.csv").open() as f:
+            gaps = {r["id"] for r in csv.DictReader(f) if r["outcome"] == "unsupported"}
+        groups = ("Joined solid edges", "Partial or successive edge sets", "Affine transforms")
+        if (Counter(ids.values()) != dict.fromkeys(groups, 3)
+                or not ids.keys() <= gaps
+                or {r["id"]: r["family"] for r in rows if r["id"] in ids} != ids):
+            raise ValueError("invalid contacts sample")
+        return ids, {}
+    if pilot in ROUNDS:
+        with (HERE / "coverage/selection.csv").open() as f:
+            chosen = [r for r in csv.DictReader(f) if r["batch"] == pilot]
+        ids = {r["id"]: r["family"] for r in chosen}
+        if (len(chosen) != 9 or sorted(Counter(ids.values()).values()) != [3, 3, 3]
+                or {r["id"]: r["family"] for r in rows if r["id"] in ids} != ids):
+            raise ValueError("need nine distinct cases from three families")
+        return ids, {}
+    if pilot == "deletions":
+        ids = {r["id"]: r["family"] for r in rows
+               if r["family"] == "Face deletion and healing" and not r["sample"]}
+        if len(ids) != 75:
+            raise ValueError("expected 75 remaining deletions")
+        return ids, {}
     sizes = Counter(r["family"] for r in rows if r["baseline"] == "unsupported")
-    if pilot == "sections":
+    if pilot == "healing":
+        groups = ("Face deletion and healing", "Height fields", "Path sweeps")
+    elif pilot == "sections":
         groups = dict(sizes.most_common(9)[6:])
     else:
         groups = dict(sizes.most_common(6)[3:])
@@ -30,6 +80,8 @@ def plan(pilot="rims"):
     }
     if Counter(sample.values()) != dict.fromkeys(groups, 3):
         raise ValueError("need three frozen samples per group")
+    if pilot == "healing":
+        return sample, {}  # No automatic expansion, even after three passes.
     return sample, {
         r["id"]: r["family"]
         for r in rows
@@ -48,7 +100,14 @@ def trial(folder, ids, mode, pilot):
         PARTDOWN_TIMEOUT="60",
         UPPART=str(compiler),
     )
-    if pilot == "sections":
+    pilot = EXPANSIONS.get(pilot, pilot)
+    if pilot in ROUNDS:
+        env["PARTDOWN_COVERAGE_TRIAL"] = pilot
+    elif pilot == "contacts":
+        env["PARTDOWN_CONTACTS_TRIAL"] = "1"
+    elif pilot in ("healing", "deletions"):
+        env["PARTDOWN_HEALING_TRIAL"] = "1"
+    elif pilot == "sections":
         env["PARTDOWN_SECTIONS_TRIAL"] = "1"
     elif mode == "record":
         env["PARTDOWN_FAMILY_PILOT"] = "rims"
@@ -70,6 +129,9 @@ def run(folder, replay_only=False, pilot="rims"):
             "UPPART_POINT_EDGES",
             "PARTDOWN_FAMILY_PILOT",
             "PARTDOWN_SECTIONS_TRIAL",
+            "PARTDOWN_HEALING_TRIAL",
+            "PARTDOWN_CONTACTS_TRIAL",
+            "PARTDOWN_COVERAGE_TRIAL",
         )
     ):
         raise ValueError("need native defaults")
@@ -109,6 +171,6 @@ def run(folder, replay_only=False, pilot="rims"):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
-    parser.add_argument("--pilot", choices=["rims", "sections"], default="rims")
+    parser.add_argument("--pilot", choices=["rims", "sections", "healing", "deletions", "contacts", *ROUNDS, *EXPANSIONS], default="rims")
     parser.add_argument("--replay-only", action="store_true")
     run(**vars(parser.parse_args()))

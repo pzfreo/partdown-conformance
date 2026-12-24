@@ -1,0 +1,25 @@
+{
+  "case": "fillet-analytic-pairs-off-axis-161d322fc4dded59",
+  "steps": [
+    {
+      "request": "ef21f91edaf714262d46a9cd8e2d3e0f750e33b9fef31b5bcaa6b5890c3eaa46",
+      "op": "torus",
+      "file": "01-torus.part"
+    },
+    {
+      "request": "ee66357494ed76c84d73f300626fab9e6cac91aac061efc09876ba9b8d9cbc0f",
+      "op": "cylinder",
+      "file": "02-cylinder.part"
+    },
+    {
+      "request": "87eec0dc4cced0fe11436d3d1a9a31ac76e8f3d04970145b86379a7bdd59dbca",
+      "op": "union",
+      "file": "03-union.part"
+    },
+    {
+      "request": "da554921aed85d38e625164dd46cf207fccec66963dedc44f3cb2482febf06bf",
+      "op": "fillet",
+      "unsupported": "need parallel boxes"
+    }
+  ]
+}

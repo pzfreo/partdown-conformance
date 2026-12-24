@@ -1,0 +1,25 @@
+{
+  "case": "fillet-eaves-under-a-rolled-rim-02d78bcf6cb9fb30",
+  "steps": [
+    {
+      "request": "82448327f723ac72c1ab4f8ca1eca91ac6d235a270b6737e794f7514595c454d",
+      "op": "extrude",
+      "file": "01-extrude.part"
+    },
+    {
+      "request": "f59886d18eb0fd0c07d54f0cc32881ffea6303da5c1c29e58e3c4300d3828cea",
+      "op": "extrude",
+      "file": "02-extrude.part"
+    },
+    {
+      "request": "80a74e7edbb1897ebe132afba93233c62c14ce12714861e354e1875c6604205a",
+      "op": "union",
+      "file": "03-union.part"
+    },
+    {
+      "request": "f73059bdbd1b630be343721b3fb271eba1eae8b91e4038e23e4c7f70e3235ea1",
+      "op": "fillet",
+      "unsupported": "need parallel boxes"
+    }
+  ]
+}

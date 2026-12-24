@@ -256,6 +256,22 @@ impl Kernel for Bridge {
         if cfg!(feature = "observed") && env::var("PARTDOWN_SECTIONS_TRIAL").as_deref() == Ok("1") {
             capabilities.push_str(" loft loft_through fillet_variable chamfer_distances fillet_conic fillet_g2 fillet_setback fillet_setback_g2");
         }
+        if cfg!(feature = "observed") && env::var("PARTDOWN_HEALING_TRIAL").as_deref() == Ok("1") {
+            capabilities.push_str(" delete_faces slab sweep sweep_path");
+        }
+        if cfg!(feature = "observed") && env::var("PARTDOWN_CONTACTS_TRIAL").as_deref() == Ok("1") {
+            capabilities.push_str(" affine");
+        }
+        if cfg!(feature = "observed") {
+            capabilities.push_str(match env::var("PARTDOWN_COVERAGE_TRIAL").as_deref() {
+                Ok("round1") => " fillet_faces full_round",
+                Ok("round2") => " thicken",
+                Ok("round3") => " slab fillet_g2 fillet_radii chamfer_distances",
+                Ok("round4") => " screw fillet_radii",
+                Ok("round5") => " affine",
+                _ => "",
+            });
+        }
         capabilities.split_whitespace().map(str::to_owned).collect()
     }
     fn make(&mut self, p: &Primitive) -> R<Solid> {
@@ -310,7 +326,7 @@ impl Kernel for Bridge {
     ) -> R<Solid> {
         self.compile(json!({"kind":"through","frame":{"origin":f.origin,"x":f.x,"y":f.y,"z":f.z},"profiles":profiles.iter().map(|p|p.to_json()).collect::<Vec<_>>(),"heights":heights}))
     }
-    #[cfg(feature = "supplement")]
+    #[cfg(any(feature = "supplement", feature = "observed"))]
     fn affine(&mut self, s: &Solid, m: [[f64; 4]; 3]) -> R<Solid> {
         self.direct(s, "affine", &[], m.as_flattened())
     }
@@ -322,7 +338,7 @@ impl Kernel for Bridge {
     fn draft(&mut self, s: &Solid, p: &[Point], o: Point, d: Point, a: f64) -> R<Solid> {
         self.direct(s, "draft", p, &[o[0], o[1], o[2], d[0], d[1], d[2], a])
     }
-    #[cfg(feature = "supplement")]
+    #[cfg(any(feature = "supplement", feature = "observed"))]
     fn delete_faces(&mut self, s: &Solid, p: &[Point]) -> R<Solid> {
         self.direct(s, "delete_faces", p, &[])
     }
@@ -334,15 +350,15 @@ impl Kernel for Bridge {
     fn offset_faces(&mut self, s: &Solid, p: &[Point], d: f64) -> R<Solid> {
         self.direct(s, "offset_faces", p, &[d])
     }
-    #[cfg(feature = "supplement")]
+    #[cfg(any(feature = "supplement", feature = "observed"))]
     fn thicken(&mut self, s: &Solid, p: &[Point], d: f64) -> R<Solid> {
         self.direct(s, "thicken", p, &[d])
     }
-    #[cfg(feature = "supplement")]
+    #[cfg(any(feature = "supplement", feature = "observed"))]
     fn fillet_faces(&mut self, s: &Solid, a: Point, b: Point, d: f64) -> R<Solid> {
         self.direct(s, "fillet_faces", &[a, b], &[d])
     }
-    #[cfg(feature = "supplement")]
+    #[cfg(any(feature = "supplement", feature = "observed"))]
     fn full_round(&mut self, s: &Solid, a: Point, m: Point, b: Point) -> R<Solid> {
         self.direct(s, "full_round", &[a, m, b], &[])
     }
@@ -354,7 +370,7 @@ impl Kernel for Bridge {
     fn fillet_variable(&mut self, s: &Solid, a: Point, b: Point, d: f64, e: f64) -> R<Solid> {
         self.direct(s, "fillet_variable", &[a, b], &[d, e])
     }
-    #[cfg(feature = "supplement")]
+    #[cfg(any(feature = "supplement", feature = "observed"))]
     fn fillet_radii(&mut self, s: &Solid, p: &[Point], r: &[f64]) -> R<Solid> {
         self.direct(s, "fillet_radii", p, r)
     }

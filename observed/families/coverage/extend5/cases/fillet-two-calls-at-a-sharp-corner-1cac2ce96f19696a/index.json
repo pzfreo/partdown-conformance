@@ -1,0 +1,25 @@
+{
+  "case": "fillet-two-calls-at-a-sharp-corner-1cac2ce96f19696a",
+  "steps": [
+    {
+      "request": "9182429a00c6f5e6b2b5d98aa75ea1ef97dfbf6662b0cb362bb3f4f4200aa1b2",
+      "op": "box",
+      "file": "01-box.part"
+    },
+    {
+      "request": "c32181e1fafd749027d2811754aa8e2167508759fee160012dd748f6bc455e7b",
+      "op": "box",
+      "file": "02-box.part"
+    },
+    {
+      "request": "e49ecccda17bf58ac5953ce57eb32b8c5a69c83069e95819b0acb849b77cf2ac",
+      "op": "union",
+      "file": "03-union.part"
+    },
+    {
+      "request": "cee25d74fd352175f07aef9c978b516cf0835a7aa6f13778db94b16044c0471b",
+      "op": "fillet",
+      "unsupported": "need isolated saddle"
+    }
+  ]
+}

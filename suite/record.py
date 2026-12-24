@@ -64,4 +64,16 @@ if __name__ == "__main__":
         from families.sections import render
 
         Recorder.render = staticmethod(render)
+    if os.getenv("PARTDOWN_HEALING_TRIAL") == "1":
+        from families.healing import render
+
+        Recorder.render = staticmethod(render)
+    if os.getenv("PARTDOWN_CONTACTS_TRIAL") == "1":
+        from families.contacts import render
+
+        Recorder.render = staticmethod(render)
+    if os.getenv("PARTDOWN_COVERAGE_TRIAL"):
+        from families.followup import render
+
+        Recorder.render = staticmethod(render)
     serve(Recorder)

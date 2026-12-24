@@ -1,0 +1,25 @@
+{
+  "case": "fillet-tangent-run-on-into-other-convexity-89da8d95474413c1",
+  "steps": [
+    {
+      "request": "d98dc573d899a9c7bfdd497385c644d8c0ed0b5b2bdb6683505045120d4c0cbd",
+      "op": "extrude",
+      "file": "01-extrude.part"
+    },
+    {
+      "request": "6d80181ffbbef886dd35a667035a407b402881586b9516b3c46da1f96987024e",
+      "op": "box",
+      "file": "02-box.part"
+    },
+    {
+      "request": "871001f7dd0d3a570fcc31ebfde497e19b02f6466aa79ec21fc9372278557cd6",
+      "op": "union",
+      "file": "03-union.part"
+    },
+    {
+      "request": "4720e8ac1d24e5a5de3fffe4cce40b8c6ff283aa94cd47a57827ce260898772e",
+      "op": "fillet",
+      "unsupported": "need parallel boxes"
+    }
+  ]
+}

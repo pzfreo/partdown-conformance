@@ -1,0 +1,182 @@
+# Pilot coverage of the 38 frozen families
+
+[Family ledger](families.csv) · [Five selections](selection.csv) · [Translator](../followup.py) · [Compiler identity](../healing/compiler.json)
+
+The [initial survey](../reports/results.csv) sampled three IDs in each of
+38 families. All 30 modelling families now also have a follow-up or
+expansion. The remaining eight are the four STEP exchange groups and
+four rejection-policy groups. All 24 of their survey entries were audited
+against the inventory, including the [12 unscored rejection probes](../reports/negative.csv).
+Two invalid builds were accepted in those diagnostics. No rejection policy
+has been inferred from a compiler response. All 428 exclusions remain.
+
+The inventory groups 2,387 historical gaps. It does not partition all
+5,217 cases or the earlier 37 failed and refused cases. The ledger's
+combined columns come from the published replay. Its isolated column counts
+distinct strict wins outside the combined passes. The 343 isolated wins
+comprise 3 sections, 3 healing, 69 further deletions, 9 contacts, 33 from the five rounds and 226 from expansion.
+They are disjoint from the historical 117 first-survey wins already in combined.
+Of 1,729 combined unsupported IDs, 1,386 still lack a strict isolated win.
+
+## Complete family selections
+
+All ten families with successful triples in contacts and rounds 1, 2 and 4
+were extended over their remaining combined unsupported IDs. Prior pilot
+IDs, including the six repeated-family successes from round 5, are excluded
+from the expansion counts. All 469 additional outcomes and tiers matched
+standalone replay with the same compiler and unchanged judge. The archive
+adds 2,018 standalone programs and 3,022 recorded requests. Each unsupported
+request remains in its case index with its reason.
+
+| Batch | Additional IDs | Strict passes | Unsupported | Refused |
+| --- | ---: | ---: | ---: | ---: |
+| [Rims, blends and turns](extend1/outcomes.csv) | 111 | 99 | 10 | 2 |
+| [Movement, thickening and shells](extend2/outcomes.csv) | 103 | 100 | 3 | 0 |
+| [Engineering parts](extend4/outcomes.csv) | 5 | 5 | 0 | 0 |
+| [Joined edges, partial sets and affine](extend5/outcomes.csv) | 250 | 22 | 228 | 0 |
+| Total | 469 | 226 | 241 | 2 |
+
+**Independent reductions.** A tapered symmetric rib of height h, lower
+half-width b and upper half-width a has centre (0,h−r). Equating its
+distance to the sloped side to r gives r = a(hypot(h,b−a)+b−a)/h.
+Face selection is cyclic, including bevels crossing the start of a loop.
+At the intersection of equal spheres a fillet centre lies on both offset
+circles of radius R−r for the convex lens and R+r for the concave waist.
+A ledge narrower than r limits the contact point to its rim. With reach g
+the centre rises by sqrt(g(2r−g)). Exact quadrant boundaries avoid
+scientific notation from trigonometric roundoff.
+
+For a moved planar side transform its normal and one point, then intersect
+with the fixed neighbour lines. A moved circular cap meets its carrier at
+the radius given by the Pythagorean theorem. For parallel offsets intersect
+the shifted supports and discard vanished caps. On an inclined wall
+x = c + m(y−d) the inward horizontal setback is t hypot(1,m). Box slabs span
+the original and displaced planes. Sphere walls span the ordered radii.
+Adjacent planar slabs meet at their common offset corner. An inset rounded
+puck retains radius r−t while t < r. On a drilled plate the cavity expands
+the bore exclusion by t. Engineering parts compose annuli, tangential
+quarter circles, and finite section cuts or additions in the local frame.
+
+**Limits.** The ten remaining rim cases need interacting rounds or rod and
+hole contacts. Three shell histories need an earlier rim fillet. Two
+axis-tangent turns encounter topology refusals after sector clipping.
+Keep these uncredited pending independent isolation. The contact trial
+covers planar boxes and stopped edges. Curved affine stock, nonparallel
+joins and further interacting edge sets remain translation gaps.
+The selection is exhaustive for these unsupported IDs, the reductions
+are specific to the guarded geometries. No change to the default replay.
+
+To record or replay, use the commands below replacing round1 in both
+arguments with extend1, extend2, extend4 or extend5. Each expansion
+requires its archived pilot and the combined baseline.
+
+## Five rounds
+
+The same nine IDs were used throughout each investigation. Rounds 1–4 and
+sewing reuse the original triples. Round 5 also takes the three remaining
+stretched boxes and the next three low steps in ID order after the contacts
+sample. All 45 live outcomes and tiers agreed with replay. The archives
+contain 318 requests and 226 standalone files. No automatic expansion.
+
+| Round | Families in selection order | Strict passes per triple | Other outcomes |
+| --- | --- | --- | --- |
+| [1](round1/outcomes.csv) | Turned rims, face-driven blends, revolutions | 3, 3, 3 | None |
+| [2](round2/outcomes.csv) | Face movement, thickening, shells | 3, 3, 3 | None |
+| [3](round3/outcomes.csv) | Other offsets, edge continuity, asymmetric bevels | 2, 1, 1 | Four unsupported, one B15 failure |
+| [4](round4/outcomes.csv) | Meeting rounds, engineering parts, helices | 2, 3, 0 | Three unsupported, one refusal |
+| [5](round5/outcomes.csv) | Sewing, joined boxes, affine boxes | 0, 3, 3 | Three unsupported |
+
+## Independent basis and limits
+
+The source contracts come from Springcraft 3.1.1 at
+[a3d86dc](https://github.com/springcraft-ai/brep-conformance/tree/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269),
+particularly protocol/src/model.rs, protocol/src/lib.rs and suite/src/generate
+(rolling, blends, bodies, faces, edits, partway, parts and files).
+[Evidence](../../../evidence/README.md) covers explicit frames, absolute
+lines and through arcs, sketch Boolean operations, bounded linear tools
+and full turns. Each emitted file passes the existing validator. New
+bridge request types describe Springcraft edits only.
+
+1. A meridian fillet centre lies on the intersection of the inward offsets
+   of both supports. A chord distance d on radius R subtends 2 asin(d/2R).
+   Across a bevel, intersect the two retained side lines offset by the blend
+   radius and project back to those lines. For the parallel rib, half its
+   width is the full-round radius. Angular sectors are intersections of
+   two half disks up to π and unions beyond π. Bound them outside the stock.
+   Reverse subtraction uses B intersected with the union of the exterior
+   of the full turn and the exterior of the sector. This general construction
+   failed B4 on the tangent quarter turn. For the aligned box the tool
+   interior is confined to the positive quadrant. Cut that quadrant alone
+   and restore the other three. Exact axis coordinates and decimal output
+   avoid exponent notation. No partial-turn syntax is required.
+2. A cone radius varies linearly with axial position. Translate the cap
+   and evaluate that line at the new position. For an all-face inset of
+   a rounded puck the rounds disappear once the wall reaches their radius.
+   A thickened cylindrical side sweeps an annulus, reversing sign on a bore.
+   A torus sweeps the difference of two concentric tubes. Shells subtract
+   the inward offset, keeping the open side at the original plane. Convex
+   arcs shrink and reflex arcs grow by the wall thickness.
+3. The outward offset of a triangular prism adds straight strips and
+   revolved vertex sections to its extended core. On a stepped shaft,
+   grow convex radii and shrink the root radius. Unequal upright rounds
+   use independent tangent points on both sides of the short face. A bored
+   ball bevel joins a point down the bore to a point a chord distance along
+   the ball. The skew cone pair and tilted cylinder on a plane require
+   varying contact curves. The other missing constructions are a G2 blend
+   on a ball and a saddle with changing convexity. These four have insufficient
+   language evidence for an exact translation.
+4. Two convex rounds on a short side meet at the crossing of their circles.
+   Opposite curvatures give externally tangent circles whose centre separation
+   is the sum of the radii. Keep the earlier centre fixed. The enclosure
+   uses an inset cavity followed by bosses, bores and a port. The motor mount
+   adds a constant root section before cutting its holes and slots. Chamfer
+   the two end rims of the stepped shaft in the meridian before the keyway
+   and cross bore. All three thread cases require axial advance during
+   rotation. Full turns alone cannot establish that operation.
+5. Sewing requires constructing a solid from the supplied faces. Rebuilding
+   an equivalent ball or cone would bypass the test. Leave all three
+   unsupported. The [box constructions](../contacts/README.md) use the
+   clipped radius at a low step and six mapped face planes for a shear.
+   All six affine boxes across the two trials now pass in isolation.
+
+## Outstanding diagnostics
+
+**Moved plate.** The 0.00002 mm band between its two rounds is retained.
+Both the diagonal and strip-aligned full-turn placements refused the moved
+join. The [independent compiler handover](../../../diagnostics/corner/compiler-prompt.txt)
+isolates a two-operation orientation defect. Its control builds one solid.
+Retest the complete pilot before assigning any credit.
+
+**Offset torus.** B15 reports three wrong points of 4,096 with one allowed.
+For major radius M and expanded tube radius r, a point is inside exactly
+when hypot(hypot(x,y) − M,z) < r. The closest point on the generating
+circle shares the point's polar angle. Clip the meridian at the two
+axis contacts z = ±√(r² − M²). A single arc, exact zero-radius endpoints
+and two arcs split at the equator all gave the same count. The pinned reader
+reported outside for points with distance residuals −0.49745, −1.19529
+and −0.82983 mm. The exported degenerate toroidal surface carries the
+intended radii. Investigate STEP trimming and classification separately.
+This is an unresolved conformance measurement discrepancy. Neither a
+compiler nor a reader defect has been established by this test alone.
+
+## Reproduce
+
+Use the [observed bridge setup](../healing/README.md) and a supplied
+default-feature executable. From the repository root substitute the chosen
+round number, one round at a time. Recording needs a fresh directory.
+
+```sh
+mkdir -p target
+python3 -B observed/families/rims.py target/new-round1 --pilot round1
+python3 -B observed/families/rims.py observed/families/coverage/round1 --pilot round1 --replay-only
+python3 -B observed/families/audit_coverage.py > target/families.csv
+diff -u observed/families/coverage/families.csv target/families.csv
+```
+
+To inspect the recorded B15 failure with the same reader and analytic
+membership, use a fresh output path. This diagnostic never supplies a verdict.
+
+```sh
+"$UPPART" build observed/families/coverage/round3/cases/offset-tori-past-the-hole-02186cb79c128848/02-offset.part -o target/spindle.step
+cargo run --release --locked --manifest-path original/Cargo.toml --features observed --example spindle -- target/spindle.step
+```

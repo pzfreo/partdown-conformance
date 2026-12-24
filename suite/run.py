@@ -207,6 +207,9 @@ def run(suite, driver, out, jobs=4, timeout=60, compiler_version=None, mode="rep
     if (
         os.getenv("PARTDOWN_FAMILY_PILOT")
         or os.getenv("PARTDOWN_SECTIONS_TRIAL")
+        or os.getenv("PARTDOWN_HEALING_TRIAL")
+        or os.getenv("PARTDOWN_CONTACTS_TRIAL")
+        or os.getenv("PARTDOWN_COVERAGE_TRIAL")
         or os.getenv("PARTDOWN_OCCT_POINTS") == "1"
         or os.getenv("UPPART_POINT_EDGES") == "1"
     ):

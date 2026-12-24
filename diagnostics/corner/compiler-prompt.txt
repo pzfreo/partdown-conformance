@@ -1,0 +1,50 @@
+Investigate and fix an independently reproduced UpPart compiler defect.
+Work only in pzfreo/uppart. Do not open any comparison or benchmark
+repository. Use this original standalone Partdown 2 example, the published
+language evidence for placed sketches, mixed paths and additive full turns,
+and independent geometry. Keep experimental features off.
+
+Reproduced twice using native UpPart ec626ea0733bd74c05dd694f780d33728f906f50
+(executable SHA-256 ca778d6997b20420bc1959c33edd2b95377f97ee59165a678b9c4af74a0f7e4f).
+Save the following as Corner.part.
+
+partdown 2
+part "Corner" {
+  sketch plan0 on place(origin:[-4,24,-46],z:[-0.48,0.36,0.8],x:[0.6,0.8,0]) {
+    r0_0 = path([0,0],arc([2.99999,2.99999],through:[2.1213132724918307,0.8786767275081693]),line([2.99999,3.00001]),arc([0,6.0],through:[2.1213132724918307,5.12132327249183]))
+  }
+  body0 = extrude(plan0,12)
+  sketch plan1 on place(origin:[-4,24,-46],z:[-0.192,-0.856,-0.48],x:[-0.744,-0.192,0.64]) {
+    r1_0 = path([0,0],arc([2.99999,2.99999],through:[2.1213132724918307,0.8786767275081693]),line([2.99999,3.00001]),arc([0,6.0],through:[2.1213132724918307,5.12132327249183]))
+  }
+  body1 = revolve(plan1,axis:y,at:0)
+}
+
+Run uppart build Corner.part -o corner.step in a fresh directory.
+The compiler exits 1 on body1, reporting an invalid result with edges
+used by one face. Each operation alone builds. For a control, copy the
+first sketch's place expression to the second sketch, retaining both
+bodies and all other parameters. Build to a new file. This succeeds with
+one solid measuring 254.4681698518946 cubic millimetres.
+
+Both frames are orthonormal and have the same origin. Their local y axes
+are z cross x = (-0.64, 0.48, -0.6). The second frame differs only by a
+rotation about that axis. A full revolution must give the same occupied
+set in either orientation. The two bodies overlap in positive volume.
+
+Independent volume derivation
+Let r = 2.99999, h = 6, d = h - 2r = 0.00002 and L = 12 in mm.
+At local height y the profile extends from zero to a(y). This width is r
+in the central band of length d. On each end it is sqrt(r² - t²) for
+t measured from the band toward the pole. The extruded slice is a
+rectangle a by L, and the turned slice a disk of radius a. Their overlap
+is exactly a quarter disk since L exceeds r. Hence the union volume is
+L(πr²/2 + dr) + (3π/4)(4r³/3 + dr²) = 254.4681698518947 mm³.
+Preserve the narrow band. The result must be a single closed solid.
+
+Add independent regression tests for both orientations and verify the
+analytic volume and topology. Do not relax checks or tolerances. Report
+the root cause, fix and tests. Supply a frozen default-feature Linux
+x86_64 uppart-cli wheel for the corrected commit, with its SHA-256,
+executable SHA-256 and installation instructions. Do not include source
+in the wheel or publish it publicly without permission.
