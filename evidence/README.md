@@ -1,5 +1,7 @@
 # Partdown evidence and STEP transfer
 
+[Partdown 3 comparison and Springcraft gap analysis](partdown3/README.md)
+
 [Public search and published STEP observations](discovery/README.md) · [Provenance](discovery/pairs.csv)
 
 [UpPart’s rotary review](https://github.com/pzfreo/uppart/blob/10d21c845a86775e3e835f1bd774bd4d63599164/docs/rotary.md) documents the public design evidence for full turns on explicit frames, ordered addition, subtraction and rotary intersection. See also the [placement review](https://github.com/pzfreo/uppart/blob/10d21c845a86775e3e835f1bd774bd4d63599164/docs/place.md) and [rule register](https://github.com/pzfreo/uppart/blob/10d21c845a86775e3e835f1bd774bd4d63599164/docs/language-audit.md). The compiler already implemented these operations.
