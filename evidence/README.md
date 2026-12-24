@@ -6,18 +6,31 @@
 
 The programs are modified translations of the benchmark inputs described in the repository [NOTICE](../NOTICE). The original suites remain available.
 
-## STEP transfer on [UpPart 5d1954b](https://github.com/pzfreo/uppart/tree/5d1954ba0df687472c06ff786da4a128cea2c6ec)
+## Native Rust on [UpPart 3077983](https://github.com/pzfreo/uppart/tree/30779832030d96fea4fd64e0f66ef90f30994506)
+
+| Suite | OBSERVED | INFERRED | Total |
+|---|---:|---:|---:|
+| Expanded | 5,387 / 5,387 | 65 / 65 | **5,452 / 5,452** |
+| Shared | 387 / 387 | — | **387 / 387** |
+
+We rebuilt and scored every program with the release Rust CLI and the locked partdown-measure. The [native report](scores/summary.json) includes 5,393 expanded STEP checks and 59 required rejections. Shared overlaps expanded. The program archive, manifests, bundled scorer, verifier and tolerances are unchanged from ef8fd53. The 65 inferred cases still require independent language evidence.
+
+The [ten status changes](scores/native-changes.csv) are all recoveries. The six random-chain files went from 32 mismatches across 1,152 probes to zero. The four trimmed revolutions now return mass. Where both native reports contain measurements, the largest relative change in either volume or area was below 1.3 × 10⁻¹². This is a comparison of reader measurements, not a geometric error bound.
+
+The [Rust writer](https://github.com/pzfreo/uppart/blob/30779832030d96fea4fd64e0f66ef90f30994506/src/step/partition.rs) partitions trimmed periodic faces using SpringRep. It splits individual solids, matches contact edges, removes internal cut faces and sews the exterior. It checks topology, names, bounds, centroid, area and volume before accepting a new representation. This export operates independently of any reference data. Neither building nor scoring requires Open Cascade.
+
+## Historical STEP transfer on [UpPart 5d1954b](https://github.com/pzfreo/uppart/tree/5d1954ba0df687472c06ff786da4a128cea2c6ec)
 
 | Exporter | Expanded OBSERVED | Expanded INFERRED | Expanded total | Shared |
 |---|---:|---:|---:|---:|
-| [Native Rust](scores/summary.json) | 5,377 / 5,387 | 65 / 65 | 5,442 / 5,452 | 387 / 387 |
+| [Native Rust](https://github.com/pzfreo/partdown-conformance/blob/ef8fd532ae019a76be88bf5d418174fb8751ad4e/evidence/scores/summary.json) | 5,377 / 5,387 | 65 / 65 | 5,442 / 5,452 | 387 / 387 |
 | [Optional closed-face split](split-scores/summary.json) | 5,387 / 5,387 | 65 / 65 | 5,452 / 5,452 | 387 / 387 |
 
 The two runs use the same programs, manifests and locked reader. The shared set overlaps expanded. Expanded includes 5,349 rewritten inputs, 38 already observed and 65 unchanged inferred originals. The latter include 59 required rejections. Passing these checks leaves their language evidence unchanged. All shared programs are rewritten.
 
 ### What changed since 8f5177d
 
-The native writer now exports a tangent cylindrical cavity as an oriented inner shell, removing a zero-area slit from the outside wall. The reader reports 924.6017763138457 mm³, consistent with 1000 − 24π. This accounts for the only native status change. Six point discrepancies and four mass refusals remain in the [native report](scores/expanded-observed.json.gz).
+The native writer now exports a tangent cylindrical cavity as an oriented inner shell, removing a zero-area slit from the outside wall. The reader reports 924.6017763138457 mm³, consistent with 1000 − 24π. This accounts for the only native status change. Six point discrepancies and four mass refusals remain in the [previous native report](https://github.com/pzfreo/partdown-conformance/blob/ef8fd532ae019a76be88bf5d418174fb8751ad4e/evidence/scores/expanded-observed.json.gz).
 
 The [optional exporter](https://github.com/pzfreo/uppart/blob/5d1954ba0df687472c06ff786da4a128cea2c6ec/tools/uppart_split.py) uses Open Cascade to subdivide closed faces in parts with trimmed periodic surfaces. It runs before measurement, with no reference data. An ordinary Open Cascade round trip alone left the six random-chain point discrepancies. With splitting, the locked reader matched all 1,152 probes on those six parts and returned mass on the four trimmed revolutions. The [second-reader diagnostic](scores/step-occt.csv) checks all eleven former failures. Open Cascade also writes the optional export, so its readback is a consistency check. Only the pinned Quiddity reader contributes scores.
 
@@ -56,7 +69,7 @@ At the rotary milestone the pinned reader reported point failures on six random-
 The inputs come from [partdown-conformance at daeb8ed](https://github.com/pzfreo/partdown-conformance/tree/daeb8edb1bc4e62251fef3cb6dd23bd75feb82c0). This covers cases/ and results/expanded.tar.gz, excluding archived releases and live generators. The archive SHA-256 is bef9f13357564fb6915d39613ed2d223d6385932101b739d4825e07016fe83a1.
 
 
-Use Python 3.11+, the [release binary built from UpPart 5d1954b](https://github.com/pzfreo/uppart/tree/5d1954ba0df687472c06ff786da4a128cea2c6ec) and partdown-measure built from the benchmark revision with its locked dependencies (Quiddity 0.7.3). Put the binaries on PATH. From this directory, with BENCH pointing to the pinned benchmark checkout, run
+Use Python 3.11+, the [release binary built from UpPart 3077983](https://github.com/pzfreo/uppart/tree/30779832030d96fea4fd64e0f66ef90f30994506) and partdown-measure built from the benchmark revision with its locked dependencies (Quiddity 0.7.3). Put the binaries on PATH. From this directory, with BENCH pointing to the pinned benchmark checkout, run
 
 ```sh
 sha256sum -c SHA256SUMS
@@ -70,7 +83,7 @@ diff -qr programs regenerated
 python3 tools/score.py regenerated new-scores --jobs 4
 ```
 
-For the optional geometry-only profile, use a Python 3.12 virtual environment and set UPPART_ROOT to the absolute path of the same UpPart checkout. Run from this directory after the steps above.
+The commands above reproduce the current native results. For the historical optional profile only, use a Python 3.12 virtual environment and set UPPART_ROOT to a separate release build of UpPart 5d1954b.
 
 ```sh
 python -m pip install --only-binary=:all: cadquery-ocp==7.8.1.1.post1
