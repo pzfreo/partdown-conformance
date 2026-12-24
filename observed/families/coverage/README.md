@@ -13,20 +13,45 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 732 isolated wins comprise the previous 343
-and 389 additional passes below. Of 1,729 combined unsupported IDs,
-721 now have a strict isolated win and 1,008 remain open. Seven wins came
+distinct strict wins outside the combined passes. The 743 isolated wins comprise the previous 343
+and 400 additional passes below. Of 1,729 combined unsupported IDs,
+732 now have a strict isolated win and 997 remain open. Seven wins came
 from 14 refusals and four from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 1,046 unresolved modelling cases.
-The historical family ledger contains 726 isolated wins because
+covers all 5,217 cases, leaving 1,035 unresolved modelling cases.
+The historical family ledger contains 737 isolated wins because
 six passes in rounds 27–28 lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 956 IDs in the post-combined trials. A blank means no
+path for the 961 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
+
+## Partdown 2 round 30
+
+[All nine pilots](round30/outcomes.csv) and [two additional lofts](extend30/outcomes.csv)
+passed live and on replay. The [reductions](../stars.py) check three
+special cases.
+
+* For a regular alternating star of radii a and b with angular interval
+  θ and a cos θ > b, every valley has an outward notch between the
+  rays towards its neighbours. Other tips project no farther along the
+  valley direction. At every height, the notch removes the outside up
+  to both neighbouring tips and continues beyond them. Together the
+  notches leave exactly the star. Positive uniform scaling preserves
+  those ray directions and moves each valley along a straight edge.
+  Extrude each notch parallel to that edge. Projection onto the normal
+  plane shortens the radial component by the cosine of the tilt.
+  Reverse subtraction joins the notches and the two exterior slabs
+  before clipping to the other operand.
+* Equal perpendicular conic legs and middle weight √½ give a circular
+  quadrant. Turning it yields a hemisphere. Removing the planar cap
+  continues the sphere. The three elliptical prisms remain open.
+* Springcraft's invalid_blend_size permits a sharp edge when the size
+  is exactly zero. Verify the selected upright before emitting the box.
+  This tests the limiting geometry only. It does not establish native
+  zero-size operator behaviour or cover any negative-size rejection.
 
 ## Partdown 2 round 29
 

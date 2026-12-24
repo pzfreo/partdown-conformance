@@ -95,6 +95,14 @@ def audit(index_only=False, generators=False):
     # Rounds grouped by geometry may cross the historical inventory.
     # Pin the exact old records for any such repeat, including failures.
     revisits = {
+        "round30": {
+            "invalid-blend-sizes-b3b2058310ad528d": ("extend5", "unsupported"),
+            "invalid-blend-sizes-e653f8d58f9abf93": ("extend5", "unsupported"),
+            "invalid-blend-sizes-ece42e004910d12c": ("extend5", "unsupported"),
+            "delete-closing-6c69b59f411222f6": ("deletions", "unsupported"),
+            "delete-closing-a57cdc1ecefb007f": ("deletions", "unsupported"),
+            "delete-closing-dc8e0f95c3e0b2a9": ("deletions", "unsupported"),
+        },
         "round29": {
             "tangent-to-axis-c3ce32ef108aea44": ("round28", "refused"),
             "tangent-to-axis-cb0284aa689a3c06": ("round28", "refused"),

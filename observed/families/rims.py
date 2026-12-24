@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 30))
+ROUNDS = tuple(f"round{i}" for i in range(1, 31))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -34,9 +34,10 @@ BATCHES = {
     "extend25": ("round25", 2),
     "extend28": ("round28", 2),
     "extend29": ("round29", 4),
+    "extend30": ("round30", 2),
 }
 EXPANSIONS = {k: v[0] for k, v in BATCHES.items()}
-SUBGROUPS = {"round20", "round21", "round23", "round24", "round25", "round28"}
+SUBGROUPS = {"round20", "round21", "round23", "round24", "round25", "round28", "round30"}
 
 
 def group26(i):
@@ -210,7 +211,7 @@ def trial(folder, ids, mode, pilot):
         UPPART=str(compiler),
     )
     pilot = EXPANSIONS.get(pilot, pilot)
-    if pilot in ("round19", "round20", "round21", "round28"):
+    if pilot in ("round19", "round20", "round21", "round28", "round30"):
         env["PARTDOWN_HEALING_TRIAL"] = "1"
         env["PARTDOWN_SECTIONS_TRIAL"] = "1"
     if pilot == "round10":

@@ -8,6 +8,14 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 30](observed/families/coverage/README.md#partdown-2-round-30)
+added **11 strict wins** in 11 live and replayed cases. Five scaled
+stars, three spherical cap deletions and three permitted zero-size
+limits bring the isolated count to **743** (732 unsupported, seven
+refusals, four failures). Combined stays **3,011/5,217**. Remaining
+modelling gaps are 997 unsupported, seven refusals and 31 failures.
+Next investigate square posts and pockets on spherical faces.
+
 [Round 29](observed/families/coverage/README.md#partdown-2-round-29)
 added ten strict wins in 13 cases. All drafted boxes and tilted floor
 boxes passed live and replay. Three horn refusals remain open.
