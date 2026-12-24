@@ -10,7 +10,7 @@ A shared set of Partdown 2 files for testing CAD compilers. Run any implementati
 
 [UpPart 85ce4ef](https://github.com/pzfreo/uppart/tree/85ce4ef50994bc92f1e9a5620a1ab2d2f37db845) passed **5,440 of 5,452 programs** on the [rebuilt inputs](results/expanded.tar.gz). All 5,393 positive programs exported STEP. The reader confirmed 5,381 of them. The compiler also rejected all 59 invalid inputs as expected. [Results and reproduction instructions](results/README.md) explain the 32 recoveries and compare the native SpringRep run.
 
-The [language evidence split](evidence/README.md) separates programs that rely on observed Partdown rules from those that still need inferred behaviour. UpPart passed **5,376 of 5,387** observed expanded programs and **65 of 65** retained originals. The overlapping shared comparison passed **387 of 387** using observed rules. [Download the rewritten suites](evidence/programs.tar.gz) or [inspect the remaining cases](evidence/scores/unrewritten.csv).
+The [language evidence split](evidence/README.md) separates programs that rely on observed Partdown rules from those that still need inferred behaviour. On these inputs UpPart 5d1954b passed **5,442 of 5,452** using native export. Its optional Open Cascade split-face export passed **5,452 of 5,452** with the same verifier. Both totals include 65 inferred originals. The overlapping shared comparison passed **387 of 387** using observed rules. [Download the rewritten suites](evidence/programs.tar.gz) or [inspect the remaining cases](evidence/scores/unrewritten.csv).
 
 The benchmark is evolving. [The v1 kit](benchmark/v1/README.md) preserves the earlier 5,383-pass run for comparison. Use the same inputs and reader for both producers. No ShapeKit result has been recorded.
 

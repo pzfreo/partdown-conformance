@@ -1,5 +1,6 @@
 """Synthetic geometry tests and independent checks of the distributed split."""
 
+from collections import Counter
 import csv
 import gzip
 import json
@@ -143,6 +144,28 @@ part "Touch" {
         validate(path)
         with self.assertRaises(AssertionError):
             validate(path.replace("through:", "center:"))
+
+    def test_export_reports(self):
+        # Both exporters must face every original check, with identical limits.
+        for folder in ("scores", "split-scores"):
+            output = ROOT / folder
+            summary = []
+            for name in ("shared", "expanded"):
+                for track in ("inferred", "observed"):
+                    path = ROOT / "programs" / name / track / "manifest.json"
+                    inputs = json.loads(path.read_text())["entries"]
+                    with gzip.open(output / f"{name}-{track}.json.gz", "rt") as f:
+                        report = json.load(f)
+                    counts = Counter()
+                    for original, result in zip(inputs, report["entries"], strict=True):
+                        self.assertEqual(original, {k: result[k] for k in original})
+                        counts[result["status"]] += 1
+                    self.assertEqual(dict(counts), report["counts"])
+                    summary.append(dict(
+                        collection=name, track=track, total=len(inputs),
+                        passed=counts["pass"], counts=dict(counts),
+                    ))
+            self.assertEqual(summary, json.loads((output / "summary.json").read_text()))
 
     def test_distribution(self):
         base = ROOT / "programs"
