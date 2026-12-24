@@ -1,8 +1,12 @@
 # Partdown conformance handover
 
-## Standalone Springcraft suite in progress
+## Standalone Springcraft suite
 
-The published 2793-pass live run is the comparison target. The two isolated family pilots stay disabled. Recording uses one Springcraft thread per process and a separate calibration kernel. The worker receives corpus order directly, writes each case index on reset and returns an order receipt. Replay uses the Rust judge bridge with a separate Python lookup worker and an external driver. The first 75 cases replayed identically. The fresh live recording matched all 5217 historical outcomes, results and reasons. All 32506 case files match historical bytes. The only omitted sources are the two calibration cylinders and their intersection. Next compare a complete standalone replay with observed/reports/outcomes.csv and archive the new results separately. UpPart stays on default features.
+Use [suite/README.md](suite/README.md) for builds, comparison and re-recording. The portable suite was recorded at b937445 and evaluated with default UpPart 62762f6. Every one of 5217 IDs has a folder, index and outcome. There were 48275 requests including 14088 repeats. The 32506 files in 3875 folders match the old archived bytes. The remaining folders cover exclusions and tests without a translated build. The three unused archived programs were calibration only. No pilots, translator changes, experimental features or check changes contributed.
+
+The live recording matched the historical report including reasons. The [standalone replay](results/standalone) matched every outcome and result. There were 2793 passes, 26 failures, 11 refusals, 1959 unsupported and 428 excluded. Five self-crossing profiles have different refusal wording, documented with links in the report. An interrupted checkpoint with two missing cases resumed to a byte-identical CSV.
+
+The bridge sends the single-threaded corpus order and isolates calibration. Check the worker receipt against the judge report on every batch. Keep recording separate from lookup. The original Quiddity pin is shared via the root library. CI runs the replay without the observed worker. For the next compiler, supply a driver following the four-response protocol, run into a fresh directory and compare outcomes by ID. Keep the old reports and reasons intact.
 
 ## Original judge with observed syntax only
 
