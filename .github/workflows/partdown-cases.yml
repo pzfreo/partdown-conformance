@@ -65,3 +65,5 @@ jobs:
           python3 -B supplement/audit.py "$RUNNER_TEMP/supplement" "$RUNNER_TEMP/coverage.tsv"
           diff -u supplement/coverage.tsv "$RUNNER_TEMP/coverage.tsv"
           python3 -B supplement/test_inputs.py "$RUNNER_TEMP/supplement"
+          python3 -B supplement/report.py "$RUNNER_TEMP/supplement" supplement/reports "$RUNNER_TEMP/outcomes.csv"
+          diff -u supplement/reports/outcomes.csv "$RUNNER_TEMP/outcomes.csv"

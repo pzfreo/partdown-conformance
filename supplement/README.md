@@ -68,3 +68,10 @@ The exporter uses seed 1, excludes answer solids from edits, carries STEP stimul
 ## Reports
 
 [Individual outcomes](reports/outcomes.csv) distinguish completed cohorts from unscored IDs. The compressed JSON files in reports/ are the original runner output, including errors and timings. UpPart 0fb61a7 passed 190/190 rejection tests, 297/299 query cases, 20/20 exchange chains and 1/1 validation. The two failed clearance cases report ambiguous STEP classification on thin annular intersections. A completed cohort supersedes its exploratory run in full. No scores are inferred from file presence.
+
+The NIST and engineering part cohorts each passed 33/33. The latter was rerun after preserving grouped tools following an edit. To verify the complete cohort membership, contract and published outcomes, run the following after extraction.
+
+```sh
+python3 -B supplement/report.py /tmp/extra supplement/reports /tmp/outcomes.csv
+diff -u supplement/reports/outcomes.csv /tmp/outcomes.csv
+```

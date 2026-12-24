@@ -8,7 +8,7 @@ from pathlib import Path
 
 from generate import base, edit_call
 from live_build import build
-from translate import Gap, num, sweep, vec
+from translate import Gap, num, sweep, vec, tools_for
 from curves import precision
 
 
@@ -43,13 +43,19 @@ def source(node, root):
         call = f"{op}(edges(at:[{points}]),{num(node['feature']['size'])})"
     elif op in ("union", "difference", "intersection"):
         act = {"union": "join", "difference": "cut", "intersection": "intersection"}[op]
-        try:
-            sketch, call = sweep(node["b"], "plan_" + name, act)
-            lines.append("  " + sketch)
-        except Gap:
-            if act != "join":
-                raise
-            call = precision(node["b"])
+        for action, tool in tools_for(act, node["b"]):
+            if "op" in tool:
+                raise Gap("composite tool after an edit")
+            name = f"step{len(lines)}"
+            try:
+                sketch, call = sweep(tool, "plan_" + name, action)
+                lines.append("  " + sketch)
+            except Gap:
+                if action != "join":
+                    raise
+                call = precision(tool)
+            lines.append(f"  {name} = {call}")
+        return "\n".join(lines + ["}", ""])
     else:
         raise Gap("unhandled operation " + op)
     lines.append(f"  {name} = {call}")

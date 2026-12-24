@@ -8,8 +8,8 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 from subprocess import CompletedProcess, TimeoutExpired
 
-from generate import base, materialize
-from worker import diagnostic, run
+from generate import Gap, base, materialize
+from worker import diagnostic, run, source
 from judge import groups, verify
 
 FRAME = {"origin": [0, 0, 0], "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}
@@ -47,6 +47,28 @@ class Requests(unittest.TestCase):
             text.index("directEdit(offset"), text.index("directEdit(exchange")
         )
         self.assertEqual(materialize(dict(case, b=None)), materialize(case))
+
+    def test_grouped_tools_after_edit(self):
+        stock = dict(op="direct", action="offset", a=BOX, points=[], values=[0.5])
+        cutter = dict(op="union", a=BOX, b=dict(BOX, size=[2, 4, 5]))
+        for op, verb in [("difference", "cut("), ("union", "extrude(")]:
+            text = source(dict(op=op, a=stock, b=cutter), None)
+            self.assertEqual(text.split("directEdit")[1].count(verb), 2)
+        with self.assertRaisesRegex(Gap, "composite tool"):
+            source(
+                dict(op="difference", a=stock, b=dict(cutter, op="intersection")), None
+            )
+
+    def test_named_empty_must_have_valid_prefix(self):
+        req = dict(PAIR, b=dict(PAIR, op="difference"))
+        with TemporaryDirectory() as tmp, patch("worker.build") as build:
+            msg = {"check_prefix": True, "failed": "no material"}
+            build.side_effect = [msg, {"failed": "prior failure"}]
+            self.assertNotIn("empty", run(req, "test", Path(tmp), 1))
+            dest = Path(tmp) / "prefix.step"
+            dest.write_text("prefix")
+            build.side_effect = [msg, {"path": str(dest)}]
+            self.assertTrue(run(req, "test", Path(tmp), 2)["empty"])
 
     def test_empty_only_on_explicit_final_cut(self):
         text = 'partdown 2\npart "X" {\n  result = cut(s,depth:1)\n}\n'
