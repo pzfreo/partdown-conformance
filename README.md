@@ -6,6 +6,8 @@ A shared set of Partdown 2 files for testing CAD compilers. Run any implementati
 
 [Compare another producer’s STEP exports](SHARED.md) against the same 387 inputs and an UpPart baseline. The shared input files do not use UpPart’s point selector.
 
+See the [original ID inventory](supplement/README.md) for all 5,217 Springcraft cases. The supplementary inputs use experimental commands and are scored separately.
+
 ## Current UpPart results
 
 [UpPart 85ce4ef](https://github.com/pzfreo/uppart/tree/85ce4ef50994bc92f1e9a5620a1ab2d2f37db845) passed **5,440 of 5,452 programs** on the [rebuilt inputs](results/expanded.tar.gz). All 5,393 positive programs exported STEP. The reader confirmed 5,381 of them. The compiler also rejected all 59 invalid inputs as expected. [Results and reproduction instructions](results/README.md) explain the 32 recoveries and compare the native SpringRep run.

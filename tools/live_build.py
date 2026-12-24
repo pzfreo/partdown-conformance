@@ -166,9 +166,10 @@ def program(shape, point_edges=False):
         raise
 
 
-def build(shape, compiler, root):
+def build(shape, compiler, root, source=None, diagnostic=None):
     try:
-        source = program(shape, os.environ.get("UPPART_POINT_EDGES") == "1")
+        if source is None:
+            source = program(shape, os.environ.get("UPPART_POINT_EDGES") == "1")
     except Gap as e:
         return {"unsupported": str(e)}
     path = root / "input.part"
@@ -200,6 +201,8 @@ def build(shape, compiler, root):
                 return {"invalid": msg}
             if msg.startswith("unsupported:"):
                 return {"unsupported": msg}
+            if diagnostic is not None and (reply := diagnostic(msg)):
+                return reply
         return {"failed": error or f"compiler exit {proc.returncode}"}
     if not result.is_file():
         return {"failed": "no STEP output"}

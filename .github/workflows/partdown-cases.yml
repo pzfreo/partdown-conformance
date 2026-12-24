@@ -57,3 +57,11 @@ jobs:
           name: partdown-expanded
           path: expanded/
           if-no-files-found: error
+      - name: Verify supplementary inputs and join all original IDs
+        run: |
+          (cd supplement && sha256sum -c SHA256SUMS)
+          mkdir "$RUNNER_TEMP/supplement"
+          tar -xzf supplement/programs.tar.gz -C "$RUNNER_TEMP/supplement"
+          python3 -B supplement/audit.py "$RUNNER_TEMP/supplement" "$RUNNER_TEMP/coverage.tsv"
+          diff -u supplement/coverage.tsv "$RUNNER_TEMP/coverage.tsv"
+          python3 -B supplement/test_inputs.py "$RUNNER_TEMP/supplement"
