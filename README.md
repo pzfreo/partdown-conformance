@@ -2,7 +2,7 @@
 
 A shared set of Partdown 2 files for testing CAD compilers. Run any implementation against the same designs and check its STEP exports against independently calculated answers. No reference compiler is required.
 
-Read the [clean-room policy](CLEAN_ROOM.md) before contributing. Keep public STEP pair comparisons in the separate validation workspace.
+Public Partdown files and the matching STEP files published with them may inform compiler and conformance work. Record links, commit, access date and licence under the [public evidence policy](CLEAN_ROOM.md#public-evidence). Private test results and output from any compiler we run ourselves are excluded as language evidence.
 
 [Learn Partdown 2](PARTDOWN.md) with a drilled plate, a bevelled bushing and a worked example from the test suite.
 

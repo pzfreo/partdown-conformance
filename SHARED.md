@@ -2,7 +2,7 @@
 
 The same designs can be built on separate machines. The comparison uses the same expected geometry and independent reader for both producers. No ShapeKit result has been recorded. This workflow starts from existing STEP files, so it requires no access to a compiler’s implementation.
 
-Follow [CLEAN_ROOM.md](CLEAN_ROOM.md). The shared test measures candidate files against independently calculated answers. Run external producer comparisons in a dedicated validation session. Keep external files, results and logs out of development and mathematical test workspaces. Transfer the standalone tools, frozen reader and independent inputs to the validation workspace.
+Follow [CLEAN_ROOM.md](CLEAN_ROOM.md). The shared test measures candidate files against independently calculated answers. Run private producer comparisons in a dedicated validation session. Keep private comparison files, results and logs out of development and mathematical test workspaces. Transfer the standalone tools, frozen reader and independent inputs to the validation workspace.
 
 ## The 387-case run
 

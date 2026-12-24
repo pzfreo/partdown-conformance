@@ -1,5 +1,7 @@
 # Partdown evidence and STEP transfer
 
+Public Partdown files and the matching STEP files published with them may inform compiler and conformance work. Record links, commit, access date and licence under the [public evidence policy](../CLEAN_ROOM.md#public-evidence). Private test results and output from any compiler we run ourselves are excluded as language evidence. Historical findings below retain their original evidence basis.
+
 [UpPart’s rotary review](https://github.com/pzfreo/uppart/blob/10d21c845a86775e3e835f1bd774bd4d63599164/docs/rotary.md) documents the public design evidence for full turns on explicit frames, ordered addition, subtraction and rotary intersection. See also the [placement review](https://github.com/pzfreo/uppart/blob/10d21c845a86775e3e835f1bd774bd4d63599164/docs/place.md) and [rule register](https://github.com/pzfreo/uppart/blob/10d21c845a86775e3e835f1bd774bd4d63599164/docs/language-audit.md). The compiler already implemented these operations.
 
 [Programs and manifests](programs.tar.gz) · [Scores](scores/summary.json) · [Remaining cases](scores/unrewritten.csv) · [Rotary changes](scores/rotary-changes.csv) · [Geometry comparison](scores/rotary-geometry.csv) · [Historical failure diagnostics](scores/rotary-occt.csv)

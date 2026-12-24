@@ -1,10 +1,10 @@
 # Partdown conformance handover
 
-## Session boundary
+## Public evidence policy update
 
-Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This checkout supports independent mathematical conformance. Choose one role per fresh session. Keep external comparison files, reports, prompts and scratch data confined to partdown-compatibility. Never resume technical work here from an exposed conversation. Use only independently sourced evidence and controls. Record milestones in this handover without reference-derived details.
+Public Partdown files and the matching STEP files published with them may inform compiler and conformance work. Record links, commit, access date and licence under the [public evidence policy](CLEAN_ROOM.md#public-evidence). Private test results and output from any compiler we run ourselves are excluded as language evidence.
 
-[Feedback procedure](CLEAN_ROOM.md#what-may-cross-back) — Accept only the approved general question. Establish the rule independently before designing a test. Send only independently reproduced defects and their basis to UpPart.
+Read [AGENTS.md](AGENTS.md) first. Use the new source record for the next evidence review. Keep private comparisons isolated and follow the [private feedback procedure](CLEAN_ROOM.md#what-may-cross-back) only for topics from private testing. Preserve existing answers and tolerances.
 
 ## Resume here
 
