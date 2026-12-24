@@ -13,9 +13,32 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 562 isolated wins comprise the previous 343
-and 219 additional passes below. Of 1,729 combined unsupported IDs,
-1,167 still lack a strict isolated win.
+distinct strict wins outside the combined passes. The 609 isolated wins comprise the previous 343
+and 266 additional passes below. Of 1,729 combined unsupported IDs,
+1,120 still lack a strict isolated win.
+
+## Partdown 2 rounds 17–18
+
+The [envelope constructions](../envelopes.py) added 47 strict passes.
+All 47 tiers matched standalone replay. Fourteen earlier unsupported
+valley cases from extend5 now pass. The round 4 prism pass stays separate.
+
+| Round | Three strict triples | Additional strict passes |
+| --- | --- | --- |
+| [17](round17/outcomes.csv) | Curved prisms, valley feet, chamfered wedges | [15](extend17/outcomes.csv) |
+| [18](round18/outcomes.csv) | Opposite rounds, stopped feet, partial hole mouths | [14](extend18/outcomes.csv) |
+
+For a convex prism the centre locus of an inscribed ball is the inset
+outline between inset caps. Intersect rounded circular sweeps and remove
+the regions beyond the tip contact rays. A capsule at each tip restores
+the spherical and cylindrical boundary. The half disc also needs the
+straight strip below the chord. For a valley or ridge, clip a turned
+spandrel to the ramp angle before adding the two straight runs. At the
+axis limit the added backing lies fully inside the subsequent wall.
+End plates meet the flush ends of the same construction. These follow
+bodies and valley_walls. In rolling and partway, respectively, externally
+tangent opposite arcs meet at centre distance equal to the radius sum,
+and a uniform edge cut continues through the opening in the plate.
 
 ## Partdown 2 rounds 14–16
 

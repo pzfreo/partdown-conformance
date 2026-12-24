@@ -95,9 +95,16 @@ def lens(p,f):
 
 def wedge(p,f):
     from families.contacts import corner, section
-    base = p["a"]
-    require(base.get("kind")=="box")
-    w,d,h = base["size"]
+    if p.get("kind") == "extrude":
+        base = p
+        outer, hole = p["profile"]
+        h = p["height"]
+        w,d = outer[2]["line"][0]
+        require([e["line"][0] for e in outer] == [[0,0],[w,0],[w,d],[0,d]])
+    else:
+        base = p["a"]
+        require(base.get("kind")=="box")
+        w,d,h = base["size"]
     pt, = f["points"]
     x,y,z = local(base,pt)
     r = f["size"]

@@ -8,6 +8,22 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+Rounds 14–18 verified 106 strict passes across 45 pilots and 61 expanded
+cases with 566 standard programs for 714 requests. The [ledger](observed/families/coverage)
+now counts **609 isolated strict wins** among 1,729 unsupported cases.
+**1,120 remain**. Combined remains 3,011/5,217. No full run, push or CI.
+
+The 24 round 17 cases include a valley at the radius limit. An earlier
+allowed refusal was replaced by a strict pass by backing the intermediate
+sector within the wall. The first half-cylinder attempt overran its
+straight chord and failed B14. Trimming at the chord fixed the translation.
+Round 18 added 23 strict results on stopped valley fillets, consecutive
+rounds on a prism and edges crossing openings. Next investigate placed
+sweeps, equal curved sections and circular special cases of conics.
+No new UpPart defect established.
+
+### Earlier checkpoints
+
 Rounds 14–16 and their expansions added 59 strict passes from the
 1,729 unsupported IDs. The [audited archive](observed/families/coverage)
 now has **562 distinct isolated strict passes** and **1,167 outstanding**

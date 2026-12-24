@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 17))
+ROUNDS = tuple(f"round{i}" for i in range(1, 19))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -24,6 +24,7 @@ BATCHES = {
     "extend11": ("round11", 8), "extend12": ("round12", 11),
     "extend13": ("round13", 6), "extend14": ("round14", 20),
     "extend15": ("round15", 5), "extend16": ("round16", 7),
+    "extend17": ("round17", 15), "extend18": ("round18", 14),
 }
 EXPANSIONS = {k: v[0] for k, v in BATCHES.items()}
 
@@ -39,10 +40,10 @@ def plan(pilot="rims"):
             wins = Counter(samples[r["id"]] for r in csv.DictReader(f)
                            if (r["outcome"], r["result"]) == ("pass", "1e-7"))
         previous = set(samples)
-        if batch in ("round7", "round8", "round10", "round11", "round12", "round13", "round14", "round15", "round16"):
+        if batch in ROUNDS[6:] and batch != "round9":
             if batch in ("round7", "round8"):
                 previous.update(plan("sections")[0])
-            if batch == "round14":
+            if batch in ("round14", "round18"):
                 previous.update(plan("round4")[0])
             if batch == "round10":
                 previous.update(plan("round3")[0])
@@ -50,7 +51,7 @@ def plan(pilot="rims"):
             prefixes = {i.rsplit("-", 1)[0] for i in samples}
             # Mixed sharp chains span three groups. The recessed form
             # reuses the sharp mouth proved in round 11.
-            count = 2 if batch in ("round12", "round15") else 3
+            count = {"round12": 2, "round15": 2, "round18": 4}.get(batch, 3)
             if len(prefixes) != count or sorted(wins.values()) != [3, 3, 3]:
                 raise ValueError("need three strict triples")
             rows = [r for r in rows if r["id"].rsplit("-", 1)[0] in prefixes]
