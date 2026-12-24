@@ -8,6 +8,21 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+Rounds 14–16 and their expansions added 59 strict passes from the
+1,729 unsupported IDs. The [audited archive](observed/families/coverage)
+now has **562 distinct isolated strict passes** and **1,167 outstanding**
+unsupported IDs. The verified combined score remains **3,011/5,217** on
+ec626ea. No full run, promotion, push or CI.
+
+All 27 pilots and 32 expansion cases agreed on recording and standalone
+replay. The archive adds 383 Partdown 2 programs for 495 requests. The
+round totals were 29, 14 and 16. Ten previous unsupported trials now
+pass. The audit checks their earlier status and counts each ID once.
+No new compiler defect identified. Next investigate curved prism edges,
+a valley foot and chamfers removing enclosed holes.
+
+### Previous checkpoint
+
 The [Partdown 2 archive](observed/families/coverage/README.md) now has
 **503 distinct isolated strict passes** from the 1,729 combined unsupported
 cases. **1,226** still lack one. The last verified combined result remains

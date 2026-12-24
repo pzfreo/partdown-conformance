@@ -233,7 +233,16 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
-    if batch == "round13":
+    if batch == "round16":
+        from families.chords import rims
+        text = rims(req)
+    elif batch == "round15":
+        from families.chords import render as chords
+        text = chords(req)
+    elif batch == "round14":
+        from families.limits import render as limits
+        text = limits(req)
+    elif batch == "round13":
         from families.joints import spatial
         text = spatial(req)
     elif batch == "round12":

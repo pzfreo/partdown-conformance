@@ -48,14 +48,16 @@ def audit():
     retries = {"round6": "extend2", "round10": "extend5",
                "round11": "extend5", "extend11": "extend5",
                "round12": "extend5", "extend12": "extend5",
-               "round13": "extend5", "extend13": "extend5"}
+               "round13": "extend5", "extend13": "extend5",
+               "round15": "extend5", "extend15": "extend5",
+               "round16": "extend5", "extend16": "extend5"}
     for name in ("sections", "healing", "deletions", "contacts", *coverage):
         folder = HERE / ("coverage" if name in coverage else "") / name
         outcomes = by_id(folder / "outcomes.csv")
         ids, extra = plan(name)
         assert outcomes.keys() == ids.keys()
         repeated = seen.keys() & ids.keys()
-        expected = 6 if name == "round12" else 3
+        expected = {"round12": 6, "extend16": 1}.get(name, 3)
         assert len(repeated) == (expected if name in retries else 0)
         for i in repeated:
             assert seen[i] == (retries[name], "unsupported") and i not in wins

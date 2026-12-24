@@ -13,9 +13,40 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 503 isolated wins comprise the previous 343
-and 160 additional passes below. Of 1,729 combined unsupported IDs,
-1,226 still lack a strict isolated win.
+distinct strict wins outside the combined passes. The 562 isolated wins comprise the previous 343
+and 219 additional passes below. Of 1,729 combined unsupported IDs,
+1,167 still lack a strict isolated win.
+
+## Partdown 2 rounds 14–16
+
+All 59 selected cases passed at 1e-7 in both recording and standalone
+replay. Ten previously unsupported cases from extend5 were retried.
+
+| Round | Three strict triples | Additional strict passes |
+| --- | --- | --- |
+| [14](round14/outcomes.csv) | Half-thickness plates, short sides, drafted floors | [20](extend14/outcomes.csv) |
+| [15](round15/outcomes.csv) | Bore keys, symmetric and asymmetric half-cylinder chamfers | [5](extend15/outcomes.csv) |
+| [16](round16/outcomes.csv) | Lens tips, shallow corners, fillets removing voids | [7](extend16/outcomes.csv) |
+
+The [limit constructions](../limits.py) follow tight, rolling and floor_loops
+in the pinned Springcraft generators. At half thickness the prism inset is
+planar and its dilation by a ball gives the finished plate. A segment or
+point gives a capsule or sphere. Only the explicit limit band in the
+plate contract admits this construction. Two crowded rounds on a short
+side meet at a circle intersection lying on both contact arcs. The earlier
+round 4 success is excluded. For draft angle α, tangency to the floor and
+wall puts the centre r(1−sin α)/cos α in from the wall foot. Sweeping this
+fill to the end walls and taking its union with stock gives a mitre within
+the allowed corner region. The original soundness checks remain active.
+
+The [chord and tip constructions](../chords.py) follow bodies, curved,
+lens_tips, kinks and rolling. A setback d on a cylinder subtends
+2 asin(d/2R). In a bore the fillet centre lies on the circle of radius
+R−r and the line offset r from the key. In a lens it lies on both inset
+circles. At a shallow concave apex the side envelope is the larger of two
+linear functions. The same offset on each side keeps their intersection
+on the midplane. For a void within a wedge the program removes the void
+before applying the full edge cut.
 
 ## Partdown 2 rounds 6–13
 

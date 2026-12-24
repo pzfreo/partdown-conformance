@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 14))
+ROUNDS = tuple(f"round{i}" for i in range(1, 17))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -22,7 +22,8 @@ BATCHES = {
     "extend7": ("round7", 40), "extend8": ("round8", 9),
     "extend9": ("round9", 12), "extend10": ("round10", 13),
     "extend11": ("round11", 8), "extend12": ("round12", 11),
-    "extend13": ("round13", 6),
+    "extend13": ("round13", 6), "extend14": ("round14", 20),
+    "extend15": ("round15", 5), "extend16": ("round16", 7),
 }
 EXPANSIONS = {k: v[0] for k, v in BATCHES.items()}
 
@@ -38,16 +39,18 @@ def plan(pilot="rims"):
             wins = Counter(samples[r["id"]] for r in csv.DictReader(f)
                            if (r["outcome"], r["result"]) == ("pass", "1e-7"))
         previous = set(samples)
-        if batch in ("round7", "round8", "round10", "round11", "round12", "round13"):
+        if batch in ("round7", "round8", "round10", "round11", "round12", "round13", "round14", "round15", "round16"):
             if batch in ("round7", "round8"):
                 previous.update(plan("sections")[0])
+            if batch == "round14":
+                previous.update(plan("round4")[0])
             if batch == "round10":
                 previous.update(plan("round3")[0])
             # Only the specific constructions sampled here share a reduction.
             prefixes = {i.rsplit("-", 1)[0] for i in samples}
             # Mixed sharp chains span three groups. The recessed form
             # reuses the sharp mouth proved in round 11.
-            count = 2 if batch == "round12" else 3
+            count = 2 if batch in ("round12", "round15") else 3
             if len(prefixes) != count or sorted(wins.values()) != [3, 3, 3]:
                 raise ValueError("need three strict triples")
             rows = [r for r in rows if r["id"].rsplit("-", 1)[0] in prefixes]

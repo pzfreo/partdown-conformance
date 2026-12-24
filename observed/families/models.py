@@ -157,19 +157,10 @@ def hollow_round(p, feature):
     return dict(op="difference", a=p, b=cavity)
 
 
-def all_edges(p, f):
-    """Roll a common radius along all edges of a convex prism."""
-    if p["kind"] == "box":
-        w, d, h = p["size"]
-        vs = [[0, 0], [w, 0], [w, d], [0, d]]
-    else:
-        if len(p["profile"]) != 1 or not all("line" in s for s in p["profile"][0]):
-            raise Gap("need one straight polygon")
-        vs = [s["line"][0] for s in p["profile"][0]]
-        h = p["height"]
-    r = f["size"]
-    if len(f["points"]) != 3 * len(vs) or not 0 < 2 * r < h:
-        raise Gap("need all edges and separate rims")
+def inset_edges(p, f, vs, h, r):
+    """Check all prism edge witnesses and intersect adjacent inset lines."""
+    if len(f["points"]) != 3 * len(vs):
+        raise Gap("need every edge")
     selected = set()
     for point in f["points"]:
         x, y, z = local(p, point)
@@ -198,6 +189,23 @@ def all_edges(p, f):
         u, v = ([(x - y) / math.dist(t, q) for x, y in zip(t, q)] for t in (a, b))
         scale = r / abs(u[0] * v[1] - u[1] * v[0])
         core.append([z + scale * (x + y) for z, x, y in zip(q, u, v)])
+    return core
+
+
+def all_edges(p, f):
+    """Roll a common radius along all edges of a convex prism."""
+    if p["kind"] == "box":
+        w, d, h = p["size"]
+        vs = [[0, 0], [w, 0], [w, d], [0, d]]
+    else:
+        if len(p["profile"]) != 1 or not all("line" in s for s in p["profile"][0]):
+            raise Gap("need one straight polygon")
+        vs = [s["line"][0] for s in p["profile"][0]]
+        h = p["height"]
+    r = f["size"]
+    if len(f["points"]) != 3 * len(vs) or not 0 < 2 * r < h:
+        raise Gap("need all edges and separate rims")
+    core = inset_edges(p, f, vs, h, r)
     for i, b in enumerate(core):
         if (
             dot(
