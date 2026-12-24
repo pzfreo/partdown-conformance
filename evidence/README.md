@@ -102,4 +102,4 @@ python3 tools/compare_rotary.py inputs/expanded programs/expanded/observed > com
 
 ## Original-ID inventory
 
-The [supplement](../supplement/README.md) adds inputs for 3,150 original IDs outside this evidence archive. It has its own file audit and live judge. Experimental commands do not establish language rules or change OBSERVED or INFERRED counts.
+The [supplement](../experimental/README.md) adds inputs for 3,150 original IDs outside this evidence archive. It has its own file audit and live judge. Experimental commands do not establish language rules or change OBSERVED or INFERRED counts.

@@ -1,0 +1,6 @@
+partdown 2
+part "Benchmark" {
+  sketch plan2 on xz(-0.0) { section = polygon([[0.0,0.0],[7.18691114825365,0.0],[0.0,4.043778781224666]]) }
+  solid2 = revolve(plan2,axis:y,at:0.0)
+  solid1 = chamfer(edges(at:[[6.5451768599337,2.9685605476528565,0.0]]),2.4523873808158023)
+}

@@ -52,18 +52,19 @@ jobs:
           cp -R ../cases "$RUNNER_TEMP/published/cases"
           python3 tools/split.py "$RUNNER_TEMP/published" regenerated
           diff -qr programs regenerated
+          diff -qr programs/shared/observed ../examples
       - uses: actions/upload-artifact@v4
         with:
           name: partdown-expanded
           path: expanded/
           if-no-files-found: error
-      - name: Verify supplementary inputs and join all original IDs
+      - name: Verify isolated experimental inputs and join all original IDs
         run: |
-          (cd supplement && sha256sum -c SHA256SUMS)
-          mkdir "$RUNNER_TEMP/supplement"
-          tar -xzf supplement/programs.tar.gz -C "$RUNNER_TEMP/supplement"
-          python3 -B supplement/audit.py "$RUNNER_TEMP/supplement" "$RUNNER_TEMP/coverage.tsv"
-          diff -u supplement/coverage.tsv "$RUNNER_TEMP/coverage.tsv"
-          python3 -B supplement/test_inputs.py "$RUNNER_TEMP/supplement"
-          python3 -B supplement/report.py "$RUNNER_TEMP/supplement" supplement/reports "$RUNNER_TEMP/outcomes.csv"
-          diff -u supplement/reports/outcomes.csv "$RUNNER_TEMP/outcomes.csv"
+          (cd experimental && sha256sum -c SHA256SUMS)
+          mkdir "$RUNNER_TEMP/experimental"
+          tar -xzf experimental/programs.tar.gz -C "$RUNNER_TEMP/experimental"
+          python3 -B experimental/audit.py "$RUNNER_TEMP/experimental" "$RUNNER_TEMP/coverage.tsv"
+          diff -u experimental/coverage.tsv "$RUNNER_TEMP/coverage.tsv"
+          python3 -B experimental/test_inputs.py "$RUNNER_TEMP/experimental"
+          python3 -B experimental/report.py "$RUNNER_TEMP/experimental" experimental/reports "$RUNNER_TEMP/outcomes.csv"
+          diff -u experimental/reports/outcomes.csv "$RUNNER_TEMP/outcomes.csv"

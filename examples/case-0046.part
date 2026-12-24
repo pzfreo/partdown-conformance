@@ -1,0 +1,11 @@
+partdown 2
+part "Benchmark" {
+  sketch plan0 on xy(5) {
+    r0_0 = circle(r:10,center:[0,0])
+  }
+  body0 = extrude(plan0,7)
+  sketch plan1 on xy(5) {
+    r1_0 = circle(r:7.5,center:[0,0])
+  }
+  body1 = cut(plan1,outside:true)
+}

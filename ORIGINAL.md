@@ -29,6 +29,8 @@ The [upstream runner](https://github.com/springcraft-ai/brep-conformance/blob/a3
 
 ## Nested operands and the separate point-selector trial
 
+For the point-selector trial with current UpPart, build the compiler with `--features experimental`. The default compiler rejects coordinate picks. See [experimental](experimental/README.md) for the separate trial suite.
+
 A compound right operand such as `A − (B − C)` is now expressed with named sweep tools and explicit solid operations. The adapter preserves operand order when generating those names. The shared run disables the positional edge extension even if the calling environment enables it. The separate [export comparison](SHARED.md) uses the unchanged static collections.
 
 The [965 trial IDs](original/edge-boolean.ids) were selected from [the previous case index](https://github.com/pzfreo/partdown-conformance/blob/b96dd868dfb5d32550a74d2a454a70334871a300/springcraft.csv) before running the new code. They comprise 809 edge-selection gaps and 156 compound-right-operand gaps. The trial uses the same compiler, STEP reader and upstream checks. When existing selectors cannot express a blend it can also issue `edges(at:[[x,y,z], ...])`. This is an UpPart extension. It selects physical edges of the current body using world-space positions. Multiple points on one edge select it once. Selection is checked before applying each operation. A failed compile is never retried with different geometry.

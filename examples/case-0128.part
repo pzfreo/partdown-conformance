@@ -1,0 +1,13 @@
+partdown 2
+part "Benchmark" {
+  sketch plan0 on yz(-12.65598311196408) {
+    r0_0 = circle(r:3.644242577336912,center:[0,0])
+  }
+  body0 = extrude(plan0,25.31196622392816)
+  sketch plan1 on xz(-12.65598311196408) {
+    r1_0 = circle(r:5.32799155598204,center:[0,8.97220050049342])
+  }
+  body1 = cut(plan1,outside:true)
+  below1 = cut(below:xz(-12.65598311196408))
+  above1 = cut(above:xz(12.65598311196408))
+}

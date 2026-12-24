@@ -56,7 +56,7 @@ impl Bridge {
             .args([
                 "-B",
                 if cfg!(feature = "supplement") {
-                    "supplement/worker.py"
+                    "experimental/worker.py"
                 } else {
                     "tools/live_build.py"
                 },

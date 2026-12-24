@@ -6,7 +6,9 @@ A shared set of Partdown 2 files for testing CAD compilers. Run any implementati
 
 [Compare another producer’s STEP exports](SHARED.md) against the same 387 inputs and an UpPart baseline. The shared input files do not use UpPart’s point selector.
 
-See the [original ID inventory](supplement/README.md) for all 5,217 Springcraft cases. The supplementary inputs use experimental commands and are scored separately.
+Start with [examples/](examples), the 387 shared programs rewritten using only rules observed in public Partdown designs. CI compares every file and the manifest with the [OBSERVED archive](evidence/README.md). The original [cases/](cases) remain frozen for historical comparisons.
+
+[experimental/](experimental/README.md) holds the proposed UpPart syntax, separate examples and trial results. Those trials are excluded from standard Partdown scores.
 
 ## Current UpPart results
 
@@ -15,8 +17,6 @@ See the [original ID inventory](supplement/README.md) for all 5,217 Springcraft 
 The [language evidence split](evidence/README.md) separates programs that rely on observed Partdown rules from those that still need inferred behaviour. On these inputs UpPart 3077983 passed **5,452 of 5,452** using native Rust export, including 65 inferred originals. No Open Cascade installation is needed. The overlapping shared comparison passed **387 of 387** using observed rules. [Download the rewritten suites](evidence/programs.tar.gz) or [inspect the remaining cases](evidence/scores/unrewritten.csv).
 
 The benchmark is evolving. [The v1 kit](benchmark/v1/README.md) preserves the earlier 5,383-pass run for comparison. Use the same inputs and reader for both producers. No ShapeKit result has been recorded.
-
-All 5,217 original IDs now have [matching inputs](supplement/README.md). The original Springcraft judge passed **3,078 of 3,150 additional IDs (97.71%)** using native UpPart 0fb61a7 and the experimental adapter. It recorded 68 failures and 4 refusals from compiler timeouts. Of the failures, 39 report ambiguous STEP points. No requests were unsupported and none crashed. The passes include 2,883 at 1e-7, 190 required rejections and 5 permitted refusals. These extra inputs use experimental commands and have separate evidence status.
 
 ## Who scores UpPart?
 
@@ -32,9 +32,9 @@ If the reader cannot answer, the check fails. The result alone cannot tell us wh
 
 [Investigation of the 21 failures](INVESTIGATION.md) · [Separate edge and Boolean trial](EDGES.md) — 947 strict passes across 965 previously unsupported IDs, including 124 already counted in the shared score.
 
-## Expanded benchmark
+## Frozen benchmark and experimental inventory
 
-[Combined coverage](supplement/coverage.tsv) maps all **5,217 Springcraft IDs** in brep-conformance 3.1.1, seed 1, to 10,934 programs. The [frozen inventory](coverage.tsv) maps 2,067 IDs to 5,452 files. The [supplement](supplement/README.md) fills the remaining 3,150 gaps with 5,482 files. A single ID can require multiple files and further live checks. These counts group IDs by upstream category, including invalid inputs in their original category.
+[Combined coverage](experimental/coverage.tsv) includes experimental proposals and maps all **5,217 Springcraft IDs** in brep-conformance 3.1.1, seed 1, to 10,934 programs. The [frozen inventory](coverage.tsv) maps 2,067 IDs to 5,452 files. The [supplement](experimental/README.md) fills the remaining 3,150 gaps with 5,482 files. A single ID can require multiple files and further live checks. These counts group IDs by upstream category, including invalid inputs in their original category.
 
 | Source group | Frozen IDs | Supplement IDs | Source IDs |
 |---|---:|---:|---:|
