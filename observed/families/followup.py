@@ -236,7 +236,10 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
-    if batch == "round25":
+    if batch == "round26":
+        from families.caps import render as caps
+        text = caps(req)
+    elif batch == "round25":
         from families.knife import render as knife
         text = knife(req)
     elif batch == "round24":

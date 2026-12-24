@@ -7,6 +7,25 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 [Feedback procedure](CLEAN_ROOM.md#what-may-cross-back) — For private tester feedback accept only the approved general question. Establish the rule independently before designing a test. Send only independently reproduced defects and their basis to UpPart.
 
 ## Resume here
+
+Round 26 added **four strict passes** in nine live and replayed cases.
+The [lookup](observed/families/coverage/cases.csv) now records **711**
+additional strict wins, 706 previously unsupported and five previously
+refused. **1,023** unsupported IDs remain open. Combined stays at
+3,011/5,217. No full run, push or CI.
+
+Filed [UpPart #4](https://github.com/pzfreo/uppart/issues/4) with an
+independent [two-extrusion example](diagnostics/short-flat/Two.part).
+The [compiler prompt](diagnostics/short-flat/compiler-prompt.txt)
+is ready for a separate compiler session. Keep the four round 26
+refusals and one ambiguous B15 uncredited. A similar symptom alone
+does not establish that #4 accounts for every refusal.
+
+Next examine the failing near-axis cylinder ends, near-coincident
+Booleans and spindle profiles. Rounds from 26 may use geometry groups
+outside the historical inventory. Audit the original outcome and
+never credit the same ID twice.
+
 Round 25 added **nine strict passes** across 11 cases, including all
 four previously refused plates in the half-thickness band. The
 [5,217-case lookup](observed/families/coverage/cases.csv) and

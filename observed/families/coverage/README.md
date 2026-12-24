@@ -13,18 +13,35 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 707 isolated wins comprise the previous 343
-and 364 additional passes below. Of 1,729 combined unsupported IDs,
-703 now have a strict isolated win and 1,026 remain open. Four other
+distinct strict wins outside the combined passes. The 711 isolated wins comprise the previous 343
+and 368 additional passes below. Of 1,729 combined unsupported IDs,
+706 now have a strict isolated win and 1,023 remain open. Five other
 strict wins came from the 14 uncredited refusals. The three final ledger
 columns distinguish recoveries by previous outcome.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 920 IDs in the post-combined trials. A blank means no
+path for the 927 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
+
+## Partdown 2 round 26
+
+[Four of nine](round26/outcomes.csv) passed live and on standalone replay.
+The two remaining straight-sided turned shoulders use the earlier offset
+circles or ledge contact. The second convex upright loop passed with
+the rolling construction. One previously refused plate passed using
+[straight runs before full turns](../caps.py), retaining the true
+0.00002 mm band. Neither the rounded-cap B15 ambiguity nor the other
+two plate refusals cleared. Two rounded polygon cases outside the
+historical inventory still refused. The three geometric groups are
+validated by generator and recorded separately from historical families.
+
+An independent [two-extrusion diagnostic](../../../diagnostics/short-flat/issue.md)
+failed in both orders on the pinned wheel. The separate pieces and
+the larger-flat control built. Filed [UpPart #4](https://github.com/pzfreo/uppart/issues/4).
+This diagnostic contributes no benchmark credit.
 
 ## Partdown 2 round 25
 

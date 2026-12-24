@@ -59,7 +59,7 @@ def audit(index_only=False):
     coverage = [stage for number, name in enumerate(ROUNDS, 1)
                 for stage in (name, f"extend{number}") if stage in (*ROUNDS, *EXPANSIONS)]
     assert set(coverage) == set(ROUNDS) | set(EXPANSIONS)
-    # Reuse only previously unsupported IDs. Keep both the earlier
+    # Keep both the earlier
     # recording and its successor, with an explicit count per stage.
     retries = {
         "round6": ("extend2", 3), "round10": ("extend5", 3),
@@ -69,6 +69,15 @@ def audit(index_only=False):
         prior = "extend1" if n == 22 else "extend5"
         retries[f"round{n}"] = (prior, 6 if n in (12, 23, 24) else 3)
         retries[f"extend{n}"] = (prior, {16: 1, 17: 5, 23: 4, 24: 2}.get(n, 3))
+    # Rounds grouped by geometry may cross the historical inventory.
+    # Pin the exact old records for any such repeat, including failures.
+    revisits = {
+        "round26": {
+            "fillet-onto-an-earlier-round-turned-321cdf91dcaa3d74": ("extend22", "fail"),
+            "fillet-corners-rounded-by-a-call-then-the-top-loop-62b53664c573976f":
+                ("extend5", "unsupported"),
+        }
+    }
     for name in ("sections", "healing", "deletions", "contacts", *coverage):
         folder = HERE / ("coverage" if name in coverage else "") / name
         outcomes = by_id(folder / "outcomes.csv")
@@ -76,14 +85,19 @@ def audit(index_only=False):
         assert outcomes.keys() == ids.keys()
         repeated = seen.keys() & ids.keys()
         prior, expected = retries.get(name, (None, 0))
-        assert len(repeated) == expected
-        for i in repeated:
-            assert seen[i] == (prior, "unsupported") and i not in wins
+        if name in revisits:
+            assert {i: seen[i] for i in repeated} == revisits[name]
+        else:
+            assert len(repeated) == expected
+            assert all(seen[i] == (prior, "unsupported") for i in repeated)
+        assert repeated.isdisjoint(wins)
         seen.update({i: (name, row["outcome"]) for i, row in outcomes.items()})
         assert {p.name for p in (folder / "cases").iterdir()} == ids.keys()
         for i, r in outcomes.items():
-            assert families[i] == ids[i] and base[i]["outcome"] != "pass"
-            stages[ids[i]].append(name)
+            assert base[i]["outcome"] in ("unsupported", "refused", "fail")
+            if name != "round26":
+                assert families[i] == ids[i]
+            stages[families.get(i, "Outside inventory")].append(name)
             if r["outcome"] == "pass":
                 assert r["result"] == "1e-7"
                 wins.add(i)
