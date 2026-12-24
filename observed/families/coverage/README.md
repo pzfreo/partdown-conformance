@@ -13,20 +13,35 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 743 isolated wins comprise the previous 343
-and 400 additional passes below. Of 1,729 combined unsupported IDs,
-732 now have a strict isolated win and 997 remain open. Seven wins came
+distinct strict wins outside the combined passes. The 766 isolated wins comprise the previous 343
+and 423 additional passes below. Of 1,729 combined unsupported IDs,
+755 now have a strict isolated win and 974 remain open. Seven wins came
 from 14 refusals and four from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 1,035 unresolved modelling cases.
-The historical family ledger contains 737 isolated wins because
+covers all 5,217 cases, leaving 1,012 unresolved modelling cases.
+The historical family ledger contains 760 isolated wins because
 six passes in rounds 27–28 lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 961 IDs in the post-combined trials. A blank means no
+path for the 973 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
+
+## Partdown 2 round 31
+
+[All nine pilots](round31/outcomes.csv) and [14 further cases](extend31/outcomes.csv)
+passed live and on replay. These [spherical junctions](../feet.py) cover
+nine additional filleted posts, eight bevelled posts and six bevelled
+square pockets. In a meridian about the wall normal the sphere of
+radius R intersects the wall x at radial distance √(R²−x²).
+For a post fillet of radius r, the centre is at x−r and distance
+R+r from the ball centre. Scale that centre vector by R/(R+r)
+to find the sphere contact. For a bevel of size d move d along the
+wall and turn 2 asin(d/(2R)) around the sphere, which gives chord d.
+Revolve this section, then clip to the side faces and floor. For a
+pocket the wall distance decreases. Fill the cone inside the opened
+slot, trim to the sphere and remove the square pocket.
 
 ## Partdown 2 round 30
 

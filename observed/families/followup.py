@@ -236,7 +236,10 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
-    if batch == "round30":
+    if batch == "round31":
+        from families.feet import render as feet
+        text = feet(req)
+    elif batch == "round30":
         from families.stars import render as stars
         text = stars(req)
     elif batch == "round29":

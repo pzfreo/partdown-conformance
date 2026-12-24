@@ -8,6 +8,14 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 31](observed/families/coverage/README.md#partdown-2-round-31)
+added **23 strict wins in 23 cases**, nine pilots and 14 more.
+Combined remains **3,011/5,217**. The **766 isolated wins** comprise
+755 unsupported, seven refusals and four failures. Remaining modelling
+gaps are 974 unsupported, seven refusals and 31 failures. Next test
+multiple post walls, single-edge radius and setback requests and
+rounded pocket rims on a sphere.
+
 [Round 30](observed/families/coverage/README.md#partdown-2-round-30)
 added **11 strict wins** in 11 live and replayed cases. Five scaled
 stars, three spherical cap deletions and three permitted zero-size
