@@ -8,6 +8,13 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 35](observed/families/coverage/README.md#partdown-2-round-35)
+added 12 strict wins in 12 cases, including all four 15° corners.
+Combined remains **3,011/5,217**. The **827 isolated wins** comprise
+816 unsupported, seven refusals and four failures. Remaining gaps are
+913 unsupported, seven refusals and 31 failures, plus 428 exclusions.
+Next examine the 17 unresolved slight kinks by contact direction and angle.
+
 [Round 34](observed/families/coverage/README.md#partdown-2-round-34)
 added ten strict wins in 11 cases. All ten passed live and replay.
 Combined remains **3,011/5,217**. The **815 isolated wins** comprise

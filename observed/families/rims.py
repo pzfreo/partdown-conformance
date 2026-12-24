@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 35))
+ROUNDS = tuple(f"round{i}" for i in range(1, 36))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -39,9 +39,10 @@ BATCHES = {
     "extend32": ("round32", 14),
     "extend33": ("round33", 7),
     "extend34": ("round34", 2),
+    "extend35": ("round35", 3),
 }
 EXPANSIONS = {k: v[0] for k, v in BATCHES.items()}
-SUBGROUPS = {"round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32"}
+SUBGROUPS = {"round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32", "round35"}
 
 
 def group26(i):
@@ -55,6 +56,14 @@ def group26(i):
                 "fillet-corners-rounded-by-a-call-then-the-top-loop"):
         return "Rounded polygon rims"
     raise ValueError("unexpected round 26 generator")
+
+
+def group35(i):
+    name = i.rsplit("-",1)[0]
+    if name in ("fillet-tangent-run-on-into-other-convexity", "fillet-rim-round-ending-at-a-cusp",
+                "fillet-slight-kinks-between-arcs"):
+        return name
+    raise ValueError("unexpected round 35 generator")
 
 
 def group34(i):
@@ -114,6 +123,13 @@ def group27(i):
     if name in ("clear-inside-the-box", "hole-near-breaking"):
         return "Cylinders crossing plates"
     raise ValueError("unexpected round 27 generator")
+
+
+GEOMETRY = {
+    "round26": group26, "round27": group27, "round28": group28,
+    "round29": group29, "round31": group31, "round32": group32,
+    "round33": group33, "round34": group34, "round35": group35,
+}
 
 
 def plan(pilot="rims"):
@@ -182,15 +198,11 @@ def plan(pilot="rims"):
                     if r["outcome"] == "unsupported" or
                     (batch == "round25" and r["outcome"] == "refused" and
                      r["id"].startswith("fillet-plate-all-edges-at-half-thickness-"))}
+
         def qualified(row):
-            # Some recent pilots group geometry across historical categories.
-            if batch == "round28":
-                return wins["Separated bends"] == 3
-            if batch in ("round29", "round31", "round32", "round33", "round34"):
-                group = {"round29":group29, "round31":group31, "round32":group32,
-                         "round33":group33, "round34":group34}[batch]
-                return wins[group(row["id"])] == 3
-            return wins[row["family"]] == 3
+            # Apply exactly the grouping used to select the pilot triple.
+            key = GEOMETRY[batch](row["id"]) if batch in GEOMETRY else row["family"]
+            return wins[key] == 3
 
         ids = {r["id"]: r["family"] for r in rows
                if r["id"] not in previous and r["id"] in gaps and qualified(r)}
@@ -212,10 +224,8 @@ def plan(pilot="rims"):
         with (HERE / "coverage/selection.csv").open() as f:
             chosen = [r for r in csv.DictReader(f) if r["batch"] == pilot]
         ids = {r["id"]: r["family"] for r in chosen}
-        groups = {"round26": group26, "round27": group27, "round28": group28, "round29": group29,
-                  "round31": group31, "round32": group32, "round33": group33, "round34": group34}
-        if pilot in groups:
-            group = groups[pilot]
+        if pilot in GEOMETRY:
+            group = GEOMETRY[pilot]
             with (ROOT / "results/combined/outcomes.csv").open() as f:
                 rows = [dict(id=r["id"], family=group(r["id"])) for r in csv.DictReader(f)
                         if r["id"] in ids and r["outcome"] in ("unsupported","refused","fail")]

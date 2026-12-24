@@ -13,20 +13,34 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 815 isolated wins comprise the previous 343
-and 472 additional passes below. Of 1,729 combined unsupported IDs,
-804 now have a strict isolated win and 925 remain open. Seven wins came
+distinct strict wins outside the combined passes. The 827 isolated wins comprise the previous 343
+and 484 additional passes below. Of 1,729 combined unsupported IDs,
+816 now have a strict isolated win and 913 remain open. Seven wins came
 from 14 refusals and four from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 963 unresolved modelling cases.
-The historical family ledger contains 809 isolated wins because
+covers all 5,217 cases, leaving 951 unresolved modelling cases.
+The historical family ledger contains 821 isolated wins because
 six passes in rounds 27–28 lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 982 IDs in the post-combined trials. A blank means no
+path for the 986 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
+
+## Partdown 2 round 35
+
+[All nine pilots](round35/outcomes.csv) and [three expansions](extend35/outcomes.csv)
+passed live and on replay. The [waist constructions](../waists.py)
+continue the straight quarter circle until stopped by each waist cylinder.
+At a concave root extrude the bridge down before trimming the underside.
+At a cusp remove the upper corner directly. Four further cases have a
+15° break between two circular edges. The round stops on the second
+cylinder. Split the footprint at the line of centres. At the inward
+corner intersect the turned large disk with the union of the start
+half-plane and the small disk. At the outward corner unite the small
+disk with the portion of the large disk on the start side. Trim at
+both end rays. No small-angle case is included in these results.
 
 ## Partdown 2 round 34
 

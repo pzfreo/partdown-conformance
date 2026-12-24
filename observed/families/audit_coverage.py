@@ -7,7 +7,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 import sys
 
-from rims import HERE, ROOT, ROUNDS, EXPANSIONS, plan
+from rims import HERE, ROOT, ROUNDS, EXPANSIONS, GEOMETRY, plan
 
 sys.path.insert(0, str(HERE.parent))
 from worker import validate  # noqa: E402
@@ -85,6 +85,8 @@ def audit(index_only=False, generators=False):
     # Keep both the earlier
     # recording and its successor, with an explicit count per stage.
     retries = {
+        "round35": ("extend5", 6),
+        "extend35": ("extend5", 2),
         "round34": ("extend5", 9),
         "extend34": ("extend5", 2),
         "round33": ("extend5", 9),
@@ -142,7 +144,7 @@ def audit(index_only=False, generators=False):
         assert {p.name for p in (folder / "cases").iterdir()} == ids.keys()
         for i, r in outcomes.items():
             assert base[i]["outcome"] in ("unsupported", "refused", "fail")
-            if name not in ("round26", "round27", "round28", "round29", "round31", "round32", "round33", "round34"):
+            if name not in GEOMETRY:
                 assert families[i] == ids[i]
             stages[families.get(i, "Outside inventory")].append(name)
             if r["outcome"] == "pass":
