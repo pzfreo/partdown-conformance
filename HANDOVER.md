@@ -8,6 +8,8 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[0.2.2 pattern checks](diagnostics/release022/README.md#imported-patterns-and-earlier-limits) verify fixes to #59 and #62. A new [helical slot](diagnostics/helical-ports/README.md) verifies the volume and area of one and four imported cuts. This supersedes the 0.2.1 warning for the tested version. Try spinning one tooth space on an axial blank. The 100-turn limit is explicit (#57). The spline window remains blocked (#55).
+
 The [specialized command audit](observed/direct/special/README.md#geometry-only-fillets) reconciles the request digests and identifies the 26 remaining geometry-only IDs. Twenty require changing radii and six use elliptical arcs. Thirteen other specialized IDs already contain ordinary fillets. The catalogue totals exclude both groups.
 
 Round 89 in progress. All three curved sewing requests passed B36 in both modes on 0.2.2. The rational nets, paired edges and quadratic lens traces are checked in [curved_sew.py](observed/families/curved_sew.py). Keep results under target/r89Curved separate until the other six timeout rechecks and the nine-case audit are finished.

@@ -5,7 +5,7 @@ cd "$(dirname "$0")/../.." || exit 1
 "$UPPART" --version || exit 1
 dir=$(mktemp -d)
 echo "$dir"
-for f in placed-loft/frustum nested-cutter/frame placed-draft/placed shell-face/side shell-face/right-tilt arc-offset/grown loft-reflection/up loft-reflection/down loft-wall/loft loft-wall/turned loft-mass/brief groove-classify/lip;do
+for f in spun-import/ports spun-import/four spun-cut/plate transverse-helix/long spline-window/window placed-loft/frustum nested-cutter/frame placed-draft/placed shell-face/side shell-face/right-tilt arc-offset/grown loft-reflection/up loft-reflection/down loft-wall/loft loft-wall/turned loft-mass/brief groove-classify/lip;do
  out="$dir/${f//\//-}.step"
  echo "$f"
  if "$UPPART" build "diagnostics/$f.part" -o "$out" >/dev/null;then

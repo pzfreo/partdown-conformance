@@ -50,3 +50,15 @@ passed both modes. Use the [original pilot files](../../observed/direct/tapers/p
 and the [seven additional standalone cases](tapers/expand/cases).
 All 16 IDs already have a separately verified turned construction, so
 the new runs add no distinct geometry or operation IDs.
+
+## Imported patterns and earlier limits
+
+The original [spun imported cutter](../spun-import/issue.md) in #62
+now matches four independent cuts, 384 mm³ and 496 mm². The [loft
+pattern](../spun-cut/README.md) of #59 gives 394.3008881569226 mm³,
+as predicted by 432 − 12π. A separate [helical slot](../helical-ports/README.md)
+also works with one imported cutter and a four-copy spin.
+
+The [101-turn helix](../transverse-helix/issue.md) in #57 now gives
+the documented 100-turn limit explicitly. The [window](../spline-window/issue.md)
+in #55 still reports that spline paths need a standalone outline.
