@@ -176,7 +176,7 @@ def tool(q, turn):
 WORLD = dict(origin=[0, 0, 0], x=[1, 0, 0], y=[0, 1, 0], z=[0, 0, 1])
 
 
-def body(p,lo=0,hi=10):
+def body(p, lo=0, hi=10, upper=False):
     turn = p["kind"] == "revolve"
     require(p["frame"] == WORLD and p["kind"] in ("revolve", "loft"))
     ((edge,),) = p["profile"]
@@ -210,8 +210,10 @@ def body(p,lo=0,hi=10):
     tools = []
     for j in range(10):
         poly = list(zip(*coefficients(*ctrl[j : j + 4])))
-        if j+1<=lo or j>=hi:continue
-        for q in split(poly,max(lo-j,0),min(hi-j,1)):
+        start, end = (0, lo) if upper and j < lo else (hi, 10) if upper else (lo, hi)
+        if j + 1 <= start or j >= end:
+            continue
+        for q in split(poly, max(start - j, 0), min(end - j, 1)):
             text = tool(q, turn)
             n = len(tools)
             lines += [
@@ -231,8 +233,7 @@ def cap_height(req):
         and 2 < h < 7
         and b["kind"] == "box"
         and b["size"] == [10000] * 3
-        and f
-        == dict(origin=[-5000, 5000, h], x=[0, 0, -1], y=[1, 0, 0], z=[0, -1, 0])
+        and f == dict(origin=[-5000, 5000, h], x=[0, 0, -1], y=[1, 0, 0], z=[0, -1, 0])
     )
     return h
 
@@ -257,3 +258,87 @@ def render(req):
         text = stock[:-2] + f'  treatment = {op}({picks},{num(f["size"])})\n}}\n'
         return Program(text, stock.tool, *stock.additional.values())
     return source(req)
+
+
+def audit(record, folder, direct=False):
+    """Check each standalone assembly including every shared sector."""
+    from replay import lookup
+    import re
+
+    def validate(text):
+        assert text.startswith("partdown 2\npart ") and text.endswith("}\n")
+        assert set(re.findall(r"\b(\w+)\(", text)) <= {
+            "place",
+            "xy",
+            "xz",
+            "rect",
+            "path",
+            "arc",
+            "line",
+            "polygon",
+            "spline",
+            "edges",
+            "fillet",
+            "chamfer",
+            "cut",
+            "extrude",
+            "revolve",
+            "loft",
+            "part",
+        }
+
+    assert lookup(folder)
+    name = record["case"]
+    steps = record["steps"]
+    ops = [s["op"] for s in steps]
+    loft = "-loft-caps-" in name
+    feature = name.split("-")[0]
+    assert feature in ("fillet", "chamfer")
+    if loft:
+        assert ops == ["loft", feature]
+    else:
+        assert "-turned-spline-rim-" in name
+        assert ops[:-1] in (
+            ["revolve", "box", "intersection"],
+            ["revolve", "box", "intersection", "box", "union"],
+        )
+        assert ops[-1] == feature or (feature == "chamfer" and ops[-1] == "chamfer_two")
+    files = set()
+    for j, s in enumerate(steps, 1):
+        assert s["file"] == f'{j:02}-{s["op"]}.part'
+        files.add(s["file"])
+        text = (folder / s["file"]).read_text()
+        validate(text)
+        if s["op"] == "box":
+            assert not s.get("tool") and "rect(" in text
+            continue
+        tools = [s["tool"], *s.get("additional_tools", [])]
+        assert len(tools) == len(set(tools)) == text.count("cut(import: trim")
+        if j == 1 or loft or direct:
+            assert len(tools) == 27
+        else:
+            assert "finish = cut(limit,axis:y,at:0)" in text
+            assert ("plate = extrude(base,3)" in text) == (j >= 5)
+        for k, tool in enumerate(tools):
+            assert f'use trim{k} = part("{tool}")' in text
+            if tool in files:
+                continue
+            files.add(tool)
+            source_text = (folder / tool).read_text()
+            validate(source_text)
+            assert filename(source_text) == tool
+            assert source_text.count("spline([") == 1 + int(loft)
+            assert (
+                "rough = loft([bottom,top])"
+                if loft
+                else "rough = revolve(section,axis:y,at:0)"
+            ) in source_text
+            for side in (0, 1):
+                assert f"shape{side} = polygon(" in source_text
+                assert (
+                    f"cut(clip{side}," + ("depth:14)" if loft else "axis:y,at:0)")
+                    in source_text
+                )
+    if loft or direct:
+        assert f"treatment = {feature}(edges(near:" in text
+    assert files == {f.name for f in folder.glob("*.part")}

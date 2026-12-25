@@ -91,3 +91,27 @@ original/target/release/examples/curve_features <target/extended-ids >target/ext
 original/target/release/examples/curve_inputs --first <target/extended-ids |
   python3 -B diagnostics/extended/check.py "$cases" target/extended-features
 ```
+
+## Raised rings and chamfers
+
+For a raised ring retain the complementary intervals from the seam to
+the left contact and from the right contact back to the seam. Reverse
+the signed radius in the centre equation and remove material below
+the contact path. Extrude the original 32 by 32 plate from h−3 to h.
+This puts the blend in the concave corner at the foot of the ring.
+
+For a bevel, measure the curved setback as a straight chord in the
+meridian, starting at the original rim. Solve for the nearest contact
+on the retained side. Measure the other setback along the plane and
+connect the contacts by a segment. The second witness of an ordered
+pair identifies the face for the first setback. For these cases use
+[feet.csv](feet.csv) in place of selection.csv in the check above.
+
+The [direct rolling operation](direct/outcomes.csv) was refused for
+all three lower fillets in both modes on 0.2.4. The same three passed
+at 1e-7 with the contact construction in both modes. These are two
+representations of three IDs. [PartUp #87](https://github.com/pzfreo/partup/issues/87)
+has an [independent sleeve and controls](closed-rim/issue.md) showing
+the limitation at a smooth subdivision. The tapered loft fillets also
+failed but with a different diagnostic. Simple loft controls succeeded,
+so there is no independent attribution for those cases yet.

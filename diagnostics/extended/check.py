@@ -97,9 +97,15 @@ def check_cap(path, controls, height, feature):
     text = path.read_text()
     (line,) = [l for l in text.splitlines() if "boundary = path(" in l]
     pts = read_points(line)
-    rounded_right = feature and any(hypot(x, y) > 8 for x, y, z in feature["points"])
+    operation = feature and feature["act"]
+    picks = feature["points"] if feature else []
+    if operation == "chamfer_two":
+        picks = picks[:1]
+    rounded_right = operation == "fillet" and any(hypot(x, y) > 8 for x, y, z in picks)
     right = pts[-6 if rounded_right else -5]
-    assert pts[-3:-1] == [(14, 9), (2, 9)]
+    bottom = pts[-2][1]
+    assert bottom in (0, 9) and pts[-3:-1] == [(14, bottom), (2, bottom)]
+    sigma = 1 if bottom == 9 else -1
     limits = []
     for s, p, ray in ((-1, pts[0], pts[-1]), (1, right, pts[-4])):
         lo, hi = (4.0, 6.0) if s < 0 else (7.0, 9.0)
@@ -113,14 +119,25 @@ def check_cap(path, controls, height, feature):
         assert abs(det((p[0] - 8, p[1] - 5), (ray[0] - 8, ray[1] - 5))) < 1e-11
         assert ray[0] == 8 + s * 6
         limits.append(t)
-        if not feature or not any(
-            (hypot(x, y) - 8) * s > 0 for x, y, z in feature["points"]
-        ):
+        matches = [(hypot(x, y), z) for x, y, z in picks if (hypot(x, y) - 8) * s > 0]
+        if not matches:
             assert abs(p[1] - height) < 1e-12
+            continue
+        (edge,) = matches
+        assert abs(edge[1] - height) < 1e-12
+        if operation != "fillet":
+            top = pts[1 if s < 0 else -6]
+            planar = wall = feature["size"]
+            if operation == "chamfer_two":
+                (wall,) = feature["radii"]
+                if abs(feature["points"][1][2] - height) > 1e-10:
+                    wall, planar = planar, wall
+            assert dist(top, (edge[0] - s * sigma * planar, height)) < 1e-11
+            assert abs(dist(p, edge) - wall) < 1e-11 and sigma * (height - p[1]) > 0
             continue
         top, mid = (pts[1], pts[2]) if s < 0 else (pts[-7], pts[-5])
         radius = feature["size"]
-        center = (top[0], height - radius)
+        center = (top[0], height - sigma * radius)
         assert top[1] == height
         assert all(abs(dist(point, center) - radius) < 1e-11 for point in [p, mid, top])
         j = int(t)
@@ -134,9 +151,9 @@ def check_cap(path, controls, height, feature):
             for a, b, c, d in zip(*controls[j : j + 4])
         ]
         assert abs(x * (center[0] - p[0]) + y * (center[1] - p[1])) < 1e-11
-        assert det((x, y), (center[0] - p[0], center[1] - p[1])) > 0
-    assert line.count("arc(") == (len(feature["points"]) if feature else 0)
-    return limits
+        assert sigma * det((x, y), (center[0] - p[0], center[1] - p[1])) > 0
+    assert line.count("arc(") == (len(picks) if operation == "fillet" else 0)
+    return (limits[0], limits[1], sigma < 0)
 
 
 def check(folder, stock, path=None, limits=(0, 10)):
@@ -155,6 +172,14 @@ def check(folder, stock, path=None, limits=(0, 10)):
         + [j for j in range(1, 10) if limits[0] < j < limits[1]]
         + [limits[1]]
     )
+    upper = len(limits) == 3 and limits[2]
+    if upper:
+        cuts = (
+            [0]
+            + list(range(1, int(limits[0]) + 1))
+            + [limits[0], limits[1]]
+            + list(range(int(limits[1]) + 1, 11))
+        )
     times = [
         a + (b - a) * k / 256 for a, b in zip(cuts, cuts[1:]) for k in range(256)
     ] + [cuts[-1]]
@@ -162,6 +187,8 @@ def check(folder, stock, path=None, limits=(0, 10)):
     k = 0
     errors = []
     for name in names:
+        if upper and times[k] == limits[0]:
+            k += 256
         text = (folder / name).read_text()
         profiles = [read_points(l) for l in text.splitlines() if "path(" in l]
         assert len(profiles) == (1 if turn else 2)
@@ -225,18 +252,24 @@ if __name__ == "__main__":
         if not folder.is_dir():
             continue
         p = json.loads(raw)
-        cap = p["b"]["frame"]["origin"][2] if "b" in p else None
+        cap = None
         while "a" in p:
+            if p.get("op") == "intersection":
+                cap = p["b"]["frame"]["origin"][2]
             p = p["a"]
         check(folder, p)
-        for path in sorted(folder.glob("0[34]-*.part")):
+        for path in sorted(folder.glob("0[3456]-*.part")):
             if "boundary = path(" not in path.read_text():
                 continue
             features = dict(
                 line.split(" ", 1)
                 for line in Path(sys.argv[2]).read_text().splitlines()
             )
-            feature = json.loads(features[key]) if path.name.startswith("04-") else None
+            feature = (
+                json.loads(features[key])
+                if any(x in path.name for x in ("fillet", "chamfer"))
+                else None
+            )
             limits = check_cap(path, p["profile"][0][0]["spline"]["ctrl"], cap, feature)
             check(folder, p, path, limits)
         area, vol = mass(p["profile"][0][0]["spline"]["ctrl"])
