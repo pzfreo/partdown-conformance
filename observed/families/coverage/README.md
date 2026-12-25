@@ -13,12 +13,12 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,058 isolated wins comprise the previous 343
-and 715 additional passes below. Of 1,729 combined unsupported IDs,
-1,029 now have a strict isolated win and 700 remain open. Another
+distinct strict wins outside the combined passes. The 1,068 isolated wins comprise the previous 343
+and 725 additional passes below. Of 1,729 combined unsupported IDs,
+1,039 now have a strict isolated win and 690 remain open. Another
 14 came from 14 refusals and 15 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 720 unresolved modelling cases.
-The historical family ledger contains 1,048 isolated wins because
+covers all 5,217 cases, leaving 710 unresolved modelling cases.
+The historical family ledger contains 1,058 isolated wins because
 10 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
@@ -36,13 +36,14 @@ using the current controls while retaining each latest scored result.
 
 The [audit of the first 52 rounds](expansions52.md) reconciles the
 pilot triples, expansions and remaining cases sharing their generators.
-Of 720 open modelling IDs after round 58, 596 need language evidence,
-32 need translations and 31 need measurement investigation. The 61
+Of 710 open modelling IDs after round 59, 579 need language evidence,
+32 need translations and 31 need measurement investigation. The 68
 compiler blockers comprise 19 half-ellipse constructions under
 [#14](../../../diagnostics/ellipse-band/README.md) and two partial
 horn cuts under [#15](../../../diagnostics/horn-placements/README.md),
 six three-edge post treatments under [#16](../../../diagnostics/edge-addition/issue.md)
-and 34 helical constructions under [#18](../../../diagnostics/placed-helix/issue.md).
+34 helical constructions under [#18](../../../diagnostics/placed-helix/issue.md),
+and seven affine cones under [#20](../../../diagnostics/placed-loft/issue.md).
 In round 50 the 42 cases moved from old compiler blockers to translation work
 include 36 ellipse cases, four tight pockets and two partial horns.
 No credit was awarded for passing an issue control. The
@@ -112,9 +113,38 @@ have elliptical sections with semiaxes 6 and 3 and differing starts.
 They passed in round 51.
 The 19 remaining two-section lofts all scale at least one off-centre
 arc by a factor other than one. Their moving circle centres prevent
-a perpendicular circular frustum construction. The 33 remaining
+a perpendicular circular frustum construction. The 33 then remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 59
+
+Six stretched cylinders and four near-similarity cylinders passed at
+1e-7 on c310fa9. Both pilot triples passed before all four remaining
+members were admitted. The three stretched cone pilots were refused.
+All 13 results repeated from 26 standalone programs.
+
+Write u, v, w for the linear images of the original frame axes. Take
+z = w / |w|. Project the two radius vectors r u and r v into the
+plane perpendicular to z. Rotating the disk parameters by half the
+angle atan2(2 U·V, U·U − V·V) for projected vectors U,V makes the
+resulting columns orthogonal. Their lengths are the ellipse semiaxes.
+The affine image of the unbounded cylinder consists of all lines
+parallel to w passing through this ellipse. The largest displacement
+along z of a transformed cap about its centre is
+r hypot(u·z,v·z). Extrude with this allowance plus 1 mm at each end.
+Cut back to the original transformed cap planes with normals parallel
+to u × v, orienting their retained sides using the sign of (u × v)·w.
+The original affine matrix is used even in the near-similarity cases.
+
+For frusta use u,v directly in the same diagonalisation. At each
+height the disk centre and both semiaxes interpolate linearly between
+the two caps. Corresponding angular parameters therefore give a
+two-section loft on parallel placed frames. [UpPart #20](../../../diagnostics/placed-loft/issue.md)
+rejects even axis-aligned explicit frames in this operation, although
+the equivalent xy control builds. The seven affected cone inputs
+include two near-similarity transforms. Only three cones were run.
+The other 16 unresolved affine inputs are spheres or tori.
 
 ## Partdown 2 round 58
 

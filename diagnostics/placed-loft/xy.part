@@ -1,0 +1,10 @@
+partdown 2
+part "Frustum" {
+  sketch plan0 on xy(0) {
+    r0_0 = circle(d:12,center:[0,0])
+  }
+  sketch plan1 on xy(10) {
+    r1_0 = circle(d:6,center:[0,0])
+  }
+  body0 = loft([plan0,plan1])
+}

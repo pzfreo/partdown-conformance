@@ -86,6 +86,8 @@ def audit(index_only=False, generators=False):
     # Keep both the earlier
     # recording and its successor, with an explicit count per stage.
     retries = {
+        "round59": ("extend5", 9),
+        "extend59": ("extend5", 4),
         "round37": ("extend5", 5),
         "round35": ("extend5", 6),
         "extend35": ("extend5", 2),
@@ -303,7 +305,7 @@ def audit(index_only=False, generators=False):
             trials[i] = (name, r["outcome"], r["result"], index.relative_to(ROOT))
             record = json.loads(index.read_text())
             assert record["case"] == i
-            if name in ("round51", "extend51", "round52", "extend52", "round53", "extend53", "round54", "extend54", "round55", "extend55", "round56", "extend56", "round57", "extend57", "round58", "extend58"):
+            if name in ("round51", "extend51", "round52", "extend52", "round53", "extend53", "round54", "extend54", "round55", "extend55", "round56", "extend56", "round57", "extend57", "round58", "extend58", "round59", "extend59"):
                 assert all("file" in step for step in record["steps"])
                 if i.startswith("fillet-pocket-floor-loop-tight-"):
                     last = record["steps"][-1]
@@ -314,6 +316,16 @@ def audit(index_only=False, generators=False):
             if name in coverage:
                 for file in files:
                     text = (index.parent / file).read_text()
+                    if name in ("round59", "extend59"):
+                        from families.affine_round import check
+                        check(text)
+                        op, = {s["op"] for s in record["steps"] if s["file"] == file}
+                        if op in ("affine", "transform"):
+                            if GEOMETRY["round59"](i) == "Stretched cones":
+                                assert text.count("ellipse(") == 2 and "loft(" in text
+                            else:
+                                assert text.count("ellipse(") == 1 and text.count("cut(") == 2
+                        continue
                     if name in ("round58", "extend58"):
                         from families.ruled_edges import check
                         check(text)

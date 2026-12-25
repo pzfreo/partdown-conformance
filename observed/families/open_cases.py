@@ -84,6 +84,13 @@ def blocker(r, controls):
     name = i.rsplit("-",1)[0]
     family = r["historical_family"]
     last = r["isolated"] or r["combined"]
+    if family == "Affine transforms":
+        from rims import STRETCHED_CONES
+        if i in STRETCHED_CONES or i in (
+            "transform-limits-527a02810ad38d19", "transform-limits-8dbbd85d3db2920e"
+        ):
+            return COMPILER, "Parallel placed lofts for affine cone sections rejected on c310fa9. See UpPart #20"
+        return EVIDENCE, "General affine image of a sphere or torus needs a non-axisymmetric quadric or quartic"
     if i in controls:
         assert last=="fail"
         return INFRA, "Cleared only by diagnostic outer-sheet filtering"

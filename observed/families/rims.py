@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 59))
+ROUNDS = tuple(f"round{i}" for i in range(1, 60))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -56,10 +56,11 @@ BATCHES = {
     "extend55": ("round55", 10),
     "extend57": ("round57", 7),
     "extend58": ("round58", 2),
+    "extend59": ("round59", 4),
     "extend56": ("round56", 5),
 }
 EXPANSIONS = {k: v[0] for k, v in BATCHES.items()}
-SUBGROUPS = {"round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32", "round35", "round36", "round38", "round56", "round57", "round58", "round53", "round54"}
+SUBGROUPS = {"round59", "round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32", "round35", "round36", "round38", "round56", "round57", "round58", "round53", "round54"}
 
 
 def group26(i):
@@ -281,7 +282,19 @@ def group56(i):
     return "Leaning tool" if "leaning" in i else "Straight tool"
 
 
+# Stretched cylinders and cones share a generator. Freeze the cone subset.
+STRETCHED_CONES = {
+    "stretches-63121c17f5f879c9",
+    "stretches-a9e752d6365410da",
+    "stretches-b5d8278b95ec647e",
+    "stretches-ba39bd4a7c68e2f8",
+    "stretches-c5efb968d1054ef7",
+}
+
+
 GEOMETRY = {
+    "round59": lambda i: ("Near-similarity cylinders" if i.startswith("transform-limits-")
+                          else "Stretched cones" if i in STRETCHED_CONES else "Stretched cylinders"),
     "round58": lambda i: i.rsplit("-", 1)[0],
     "round57": lambda i: i.split("-", 1)[1].rsplit("-", 1)[0],
     "round56": group56,
@@ -509,6 +522,8 @@ def trial(folder, ids, mode, pilot):
     if pilot in ("round19", "round20", "round21", "round28", "round30", "round38", "round47", "round51", "round58"):
         env["PARTDOWN_HEALING_TRIAL"] = "1"
         env["PARTDOWN_SECTIONS_TRIAL"] = "1"
+    if pilot == "round59":
+        env["PARTDOWN_CONTACTS_TRIAL"] = "1"
     if pilot == "round10":
         pilot = "round3"  # same capability set, including fillet_radii
     if pilot in ("round7", "round8", "round9"):

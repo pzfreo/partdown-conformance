@@ -236,6 +236,9 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
+    if batch == "round59":
+        from families.affine_round import render as affine_round
+        return affine_round(req)
     if batch == "round58":
         from families.ruled_edges import render as ruled_edges
         return ruled_edges(req)
