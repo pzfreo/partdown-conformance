@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 890 isolated wins comprise the previous 343
-and 547 additional passes below. Of 1,729 combined unsupported IDs,
-868 now have a strict isolated win and 861 remain open. Another
-14 came from 14 refusals and 8 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 888 unresolved modelling cases.
-The historical family ledger contains 880 isolated wins because
+distinct strict wins outside the combined passes. The 900 isolated wins comprise the previous 343
+and 557 additional passes below. Of 1,729 combined unsupported IDs,
+871 now have a strict isolated win and 858 remain open. Another
+14 came from 14 refusals and 15 from 35 failures. The [generator ledger](generators.csv)
+covers all 5,217 cases, leaving 878 unresolved modelling cases.
+The historical family ledger contains 890 isolated wins because
 10 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,065 IDs in the post-combined trials. A blank means no
+path for the 1,075 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -50,6 +50,10 @@ affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
 
 ## Partdown 2 round 45
+
+All [ten further chains](extend45/outcomes.csv) passed at 1e-7
+on recording and replay. The generator has one earlier combined
+pass and 19 distinct isolated passes.
 
 All [nine tight chains](round45/outcomes.csv) passed live and on
 standalone replay, including the spherical subtractions for the

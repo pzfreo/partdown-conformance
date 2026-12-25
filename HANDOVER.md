@@ -9,6 +9,13 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 ## Resume here
 
 [Round 45](observed/families/coverage/README.md#partdown-2-round-45)
+expanded to all ten remaining tight chains. All passed at 1e-7 live and on replay. The one combined win plus 19 strict isolated wins cover this generator.
+Combined remains **3,011/5,217**. The **900 isolated wins** comprise
+871 unsupported, 14 refusals and 15 failures. Remaining gaps are
+858 unsupported, 0 uncredited refusals and 20 failures, plus 428 exclusions.
+Investigate two tangent runs crossing one tighter corner by trimming a longer rim.
+
+[Round 45](observed/families/coverage/README.md#partdown-2-round-45)
 added nine strict passes across three sizes of tight chains. All nine repeated with the outside volume check.
 Combined remains **3,011/5,217**. The **890 isolated wins** comprise
 868 unsupported, 14 refusals and 8 failures. Remaining gaps are
