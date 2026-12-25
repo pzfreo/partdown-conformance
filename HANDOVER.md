@@ -8,6 +8,9 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Direct variants](observed/direct/README.md) on 0.2.1 now have **983/1011** strict passes in both modes. All 36 mirror joins, convex-to-concave edges and lone eaves passed. The mirrored stock keeps both boxes before the fillet. No duplicate geometry credit.
+
+
 [Direct variants](observed/direct/README.md) on 0.2.1 now have **947/975** strict passes in both modes. All 104 new variants passed. The arc transitions, patterned rims, through cuts, riding fillets and sharp pocket floors have complete direct versions. No duplicate geometry credit.
 
 

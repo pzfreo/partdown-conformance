@@ -91,6 +91,11 @@ def shell(p,f):
 
 def render(req):
     op = req.get("op")
+    if op=="transform" and req["a"].get("kind")=="box":
+        return source(req)
+    if op=="union" and req["a"].get("kind")=="box" and req["b"].get("op")=="transform":
+        require(req["b"]["a"].get("kind")=="box")
+        return source(req)
     if op in ("union","difference"):
         return add_tool(render(req["a"]),req["b"],op=="difference")
     if req.get("action")=="draft":
