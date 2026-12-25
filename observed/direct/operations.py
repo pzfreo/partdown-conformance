@@ -25,11 +25,24 @@ def stock(p):
 
 def shell(p,f):
     kind = p["kind"]
-    require(kind in ("box","cylinder","extrude") and len(f["points"])<=2)
+    require(kind in ("box","cylinder","extrude","cone") and len(f["points"])<=2)
     t = f["size"]
     h = p["size"][2] if kind=="box" else p["height"]
     require(t>0)
-    if len(f["points"])==2:
+    if kind=="cone":
+        from math import atan2, degrees
+        from families.contacts import AXES
+        require(len(f["points"])==1 and h>0 and p["bottom"]>p["top"]>=0)
+        x,y,z = local(p,f["points"][0])
+        cap = "top" if abs(z-h)<1e-8 else "bottom"
+        require((cap=="top" or abs(z)<1e-8) and x*x+y*y<p[cap]**2)
+        # Radius at elevation z is bottom - z*tan(angle).
+        angle = degrees(atan2(p["bottom"]-p["top"],h))
+        support = "xy(0)" if p["frame"]==dict(AXES,origin=[0,0,0]) else plane(p)
+        base = append('partdown 2\npart "Tapered cup" {\n}\n',support,
+                      rules.circle(p["bottom"],0,0),
+                      "extrude({plan},"+num(h)+",draft:"+num(angle)+" deg)")
+    elif len(f["points"])==2:
         from solids import box_faces
         require(kind=="box")
         names = {(2,0):"bottom",(2,1):"top",(0,1):"right"}

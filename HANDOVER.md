@@ -8,6 +8,9 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Direct variants](observed/direct/README.md) on 0.2.1 now have **804/832** strict passes in both modes. Nine tapered shells reached the rotation check but failed on placed draft ([UpPart #63](https://github.com/pzfreo/uppart/issues/63)). No expansion. No duplicate geometry credit.
+
+
 [Round 85](observed/families/coverage/README.md#partdown-2-round-85)
 verified two more unequal corners. The [single shoulder diagnostic](diagnostics/loft-mass/README.md) isolates missing face mass similar to Quiddity #790. Six of 20 unequal corners now pass. Twelve need further reader investigation and two remain untried.
 Combined remains **3,011/5,217**. The **1,327 isolated wins** comprise

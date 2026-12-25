@@ -7,8 +7,8 @@ geometry coverage. A second successful version earns no additional ID.
 
 ## Results on UpPart 0.2.1
 
-**804 of 823 distinct cases passed at 1e-7** during live generation
-and standalone replay. The 19 rounds used 171 pilot IDs and 652
+**804 of 832 distinct cases passed at 1e-7** during live generation
+and standalone replay. The 20 rounds used 180 pilot IDs and 652
 expansion IDs. Sixty cases exercise two different commands, so the
 command rows overlap. The final column counts distinct operation
 files in strict cases, including transformed requests.
@@ -17,15 +17,15 @@ files in strict cases, including transformed requests.
 | --- | ---: | ---: | ---: |
 | Fillet | 448 | 446 | 1077 |
 | Chamfer | 152 | 152 | 456 |
-| Shell | 88 | 78 | 141 |
+| Shell | 97 | 78 | 141 |
 | Sketch offset | 139 | 132 | 244 |
 | Extrusion draft | 56 | 56 | 112 |
 
 All these IDs had at least one corresponding edit file without the
-requested command. The original programs remain available. Of 19
+requested command. The original programs remain available. Of 28
 non-passes, nine concern [shell by proximity](../../diagnostics/shell-face/README.md),
-one concerns a tilted named opening, and four concern [arcs that
-disappear](../../diagnostics/arc-offset/README.md). Five failed B15
+one concerns a tilted named opening, four concern [arcs that
+disappear](../../diagnostics/arc-offset/README.md), and nine tapered shells failed B43 when the judge rotated the draft plane ([#63](https://github.com/pzfreo/uppart/issues/63)). Five failed B15
 on two spindles, a bore closed by an offset, a rounded corner and a nearly vanished end cap. For direct runs, a
 compiler declining a complete program is a refusal. Missing source
 is a translation gap. Neither contributes to the strict totals.
@@ -55,6 +55,7 @@ is a translation gap. Neither contributes to the strict totals.
 | [Curves](curves.csv) | [9/9](curves/pilot/outcomes.csv) | [27/27](curves/expand/outcomes.csv) | 36 fillet |
 | [Pinches](pinches.csv) | [8/9](pinches/pilot/outcomes.csv) | [21/21](pinches/expand/outcomes.csv) | 30 fillet |
 | [Ends](ends.csv) | [9/9](ends/pilot/outcomes.csv) | [4/4](ends/expand/outcomes.csv) | 9 chamfer, 4 fillet |
+| [Tapers](tapers.csv) | [0/9](tapers/pilot/outcomes.csv) | — | 9 shell |
 
 More examples using [offset](parallels/pilot/cases/offset-cones-to-apex-3875dabc2acac1d0/02-offset.part) and [draft](drafts/pilot/cases/closing-drafts-64f793a18369079a/02-draft.part). The operations column counts attempts.
 A dash means no group qualified for expansion. The first circular
