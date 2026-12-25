@@ -8,6 +8,9 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Direct variants](observed/direct/README.md) on 0.2.1 now have **433/435** strict passes in both modes. All 64 extreme-angle, opened L and mixed-corner cases passed. No duplicate geometry credit.
+
+
 [Direct variants](observed/direct/README.md) on 0.2.1 now have **369/371** strict passes in both modes. The 24 shelled rounds and eight near-limit shells passed. The mixed group has two passes and one missing opening on a rotated block. See diagnostics/shell-face for the selector ambiguity. No duplicate geometry credit.
 
 
