@@ -1,0 +1,99 @@
+"""Classify unresolved work from the archived ledgers, without running any case."""
+from collections import Counter
+import csv
+from pathlib import Path
+import sys
+
+HERE = Path(__file__).resolve().parent/"coverage"
+EVIDENCE = "Insufficient language evidence"
+TRANSLATION = "Missing translation coverage"
+INFRA = "Conformance infrastructure problem"
+
+# A capability needed for a general solution, not an impossibility claim.
+EVIDENCE_GAPS = {
+    "Spline boundaries": "Exact spline degree, control data, knots and endpoint behaviour",
+    "Conic profiles": "Weighted conic or exact unequal-axis section",
+    "Height fields": "Bicubic height field with its specified control net",
+    "Helices and threads": "Axial advance during rotation, pitch and end conditions",
+    "Lofts": "Smooth section interpolation and correspondence",
+    "Path sweeps": "Moving section frame, path and twist",
+    "Variable or noncircular blends": "Radius law or specified conic or curvature-continuous section",
+    "Corner transitions": "Joining patch for unequal radii, setbacks or curvature constraints",
+    "Sewing": "Sew supplied faces into a solid while retaining their topology",
+    "Affine transforms": "General affine image of curved stock",
+    "Face deletion and healing": "Continuation of the noncircular conic beyond the closing face",
+}
+CONSTRUCTIONS = {
+    "Joined solid edges": "Follow the contact curves between intersecting solids",
+    "Cut or nested solid edges": "Trim the contact locus against earlier cuts and adjacent faces",
+    "Curved prism edges": "Construct a smooth corner where a rolling centre turns or a boundary pinches",
+    "Partial or successive edge sets": "Continue a rolling centre across earlier rounds",
+    "Changing edge continuity": "Resolve varying contact or convexity along a single selected edge",
+    "Asymmetric bevels": "Map both setbacks along the curved intersection",
+    "Turned rim edits": "Trace the wall contact along the turned surface",
+    "Other solid offsets": "Validate the outer spindle sheet before expanding",
+    "Revolutions and axis contact": "Clip the partial revolution while preserving the axis contact",
+    "Meeting rounds": "Preserve the short flat and moved joins, see UpPart issues 3 and 4",
+}
+SPECIAL = {
+    "lofts": (EVIDENCE, "Homothetic off-axis arcs need oblique conical faces"),
+    "lofts-equal-curved-sections": (EVIDENCE, "Exact 6 by 3 ellipse through shifted profile starts"),
+    "sweeps": (EVIDENCE, "Placed partial turns or a local trim that preserves the adjoining bend"),
+    "blend-post-foot-on-a-ball-by-kind": (EVIDENCE, "G2 wall-to-sphere transition"),
+    "fillet-square-hole-rim-in-a-ball": (EVIDENCE, "Conic blend at the sphere and pocket wall"),
+    "fillet-down-the-crease-of-two-earlier-rounds": (EVIDENCE, "Ball centre on an ellipse in the diagonal plane"),
+    "fillet-down-the-crease-by-a-leaning-wall": (EVIDENCE, "Rolling sweep between two prior rounds on inclined stock"),
+    "fillet-drafted-l-rounded-all-over": (TRANSLATION, "Offset the re-entrant drafted wall and join unequal corner sections"),
+    "fillet-crowned-bar-on-a-hub-in-two-calls": (TRANSLATION, "Intersect the later rolling path with the previously rounded crown"),
+    "fillet-corner-radius-equals-round": (TRANSLATION, "Preserve the small finite top radius through all polygon joins"),
+    "horn-tori": (TRANSLATION, "Retain the singular contact through the Boolean operation"),
+}
+
+
+def blocker(r):
+    i = r["id"]
+    name = i.rsplit("-",1)[0]
+    family = r["historical_family"]
+    last = r["isolated"] or r["combined"]
+    if last == "fail":
+        if name in ("fillet-chains-tight","fillet-pocket-floor-loop-tight",
+                    "fillet-top-loop-with-tight-corners","fillet-second-round-wider-than-the-first"):
+            return TRANSLATION, "Q11 detected a crease at the end of the pivoting ball"
+        if name == "near-coincident-boxes":
+            return INFRA, "B1 mass unavailable for the near-coincident difference, cause unassigned"
+        if name == "offset-tori-past-the-hole":
+            return INFRA, "B15 outer spindle ray includes an excluded sheet, see spindle diagnostic"
+        if name == "fillet-down-the-crease-wider":
+            return INFRA, "Q10 ambiguous point on the wider room, cause unassigned"
+        if name in ("lemons-and-apples", "clear-inside-the-box"):
+            return INFRA, "B9 ambiguous STEP point, inspect sheet selection and trims"
+        return INFRA, "B15 ambiguous STEP point, inspect sheet selection and trims"
+    if name in SPECIAL:
+        return SPECIAL[name]
+    if family in EVIDENCE_GAPS:
+        return EVIDENCE, EVIDENCE_GAPS[family]
+    return TRANSLATION, CONSTRUCTIONS[family]
+
+
+def rows(file):
+    with (HERE/file).open() as f:
+        return list(csv.DictReader(f))
+
+
+def main():
+    cases = rows("cases.csv")
+    assert len(cases) == len({r["id"] for r in cases}) == 5217
+    outstanding = [r for r in cases if r["combined"] not in ("pass","excluded")
+                   and r["isolated"] != "pass"]
+    counts = Counter(r["id"].rsplit("-",1)[0] for r in outstanding)
+    assert counts == {r["generator"]: int(r["unresolved_modelling_cases"])
+                      for r in rows("generators.csv") if int(r["unresolved_modelling_cases"])}
+    writer = csv.writer(sys.stdout,lineterminator="\n")
+    writer.writerow(["id","classification","investigation","last_record","outcome"])
+    for r in outstanding:
+        writer.writerow([r["id"],*blocker(r),r["isolated_batch"] or "combined",
+                         r["isolated"] or r["combined"]])
+
+
+if __name__ == "__main__":
+    main()

@@ -25,6 +25,7 @@ BATCHES = {
     "extend13": ("round13", 6), "extend14": ("round14", 20),
     "extend15": ("round15", 5), "extend16": ("round16", 7),
     "extend17": ("round17", 15), "extend18": ("round18", 14),
+    "extend19circles": ("round19", 1),
     "extend19": ("round19", 3),
     "extend20": ("round20", 5),
     "extend21": ("round21", 18),
@@ -171,6 +172,22 @@ GEOMETRY = {
 def plan(pilot="rims"):
     with (HERE / "inventory.csv").open() as f:
         rows = list(csv.DictReader(f))
+    if pilot == "extend19circles":
+        # The circular half of curved_equal_lofts spans two pilot rounds.
+        prefix = "lofts-equal-curved-sections-"
+        proven = set()
+        for stage in ("round9", "round19"):
+            with (HERE / "coverage" / stage / "outcomes.csv").open() as f:
+                proven.update(r["id"] for r in csv.DictReader(f)
+                              if r["id"].startswith(prefix) and
+                              (r["outcome"],r["result"]) == ("pass","1e-7"))
+        if proven != {prefix+x for x in ("e06d04c874ee4429","0c92300cb2b7c11a","900c8cbe54f4d616")}:
+            raise ValueError("need three strict circular through-lofts")
+        i = prefix+"27f7b0fe01e96c29"
+        row, = (r for r in rows if r["id"]==i)
+        if row["family"]!="Lofts" or row["baseline"]!="unsupported":
+            raise ValueError("unexpected loft inventory")
+        return {i: row["family"]}, {}
     if pilot in EXPANSIONS:
         batch = EXPANSIONS[pilot]
         samples, _ = plan(batch)

@@ -8,6 +8,15 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Open work](observed/families/coverage/open.csv) reconciles all 925
+remaining modelling IDs across 141 generators. The circular loft expansion
+passed live and replay. Combined remains **3,011/5,217**. The **853 isolated
+wins** comprise 841 unsupported, seven refusals and five failures.
+888 unsupported, seven refusals and 30 failures remain, plus 428 exclusions.
+The current investigation categories are 703 language evidence gaps,
+196 missing translations and 26 measurement problems. These are
+provisional diagnoses. Keep diagnostic reader runs separate.
+
 [Round 39](observed/families/coverage/README.md#partdown-2-round-39)
 reproduced nine B15 failures live and on replay. A radial ray through the first cylinder end confirms a spurious inner sheet intersection.
 Combined remains **3,011/5,217**. The **852 isolated wins** comprise

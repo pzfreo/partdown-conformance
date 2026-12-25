@@ -13,20 +13,41 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 852 isolated wins comprise the previous 343
-and 509 additional passes below. Of 1,729 combined unsupported IDs,
-840 now have a strict isolated win and 889 remain open. Seven wins came
+distinct strict wins outside the combined passes. The 853 isolated wins comprise the previous 343
+and 510 additional passes below. Of 1,729 combined unsupported IDs,
+841 now have a strict isolated win and 888 remain open. Seven wins came
 from 14 refusals and five from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 926 unresolved modelling cases.
-The historical family ledger contains 846 isolated wins because
+covers all 5,217 cases, leaving 925 unresolved modelling cases.
+The historical family ledger contains 847 isolated wins because
 six passes in rounds 27–28 lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,021 IDs in the post-combined trials. A blank means no
+path for the 1,022 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
+
+## Open cases and circular loft expansion
+
+[Open work](open.csv) identifies each unresolved modelling ID, the last
+recording and a working classification. Regenerate after cases.csv and
+generators.csv with `python3 -B observed/families/open_cases.py`.
+Each generator count must agree with the audited ledger. A family-level
+evidence gap describes the general operation needed. A failed measurement
+flags an infrastructure investigation and does not assign compiler fault.
+
+The [circular expansion](extend19circles/outcomes.csv) recovered one
+more strict live and replayed pass. The same radius 5 circle occurs
+at every height in four cases of bends.rs curved_equal_lofts.
+Rounds 9 and 19 already verified three of them. The fourth uses
+the same extrusion across the full height. The four remaining inputs
+have elliptical sections with semiaxes 6 and 3 and differing starts.
+The 19 remaining two-section lofts all scale at least one off-centre
+arc by a factor other than one. Their moving circle centres prevent
+a perpendicular circular frustum construction. The 33 remaining
+affine inputs comprise eight spheres, eight tori, ten cylinders
+and seven cones. No untested planar box reduction remains there.
 
 ## Partdown 2 round 39
 

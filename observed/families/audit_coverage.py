@@ -81,6 +81,7 @@ def audit(index_only=False, generators=False):
     trials = {}
     coverage = [stage for number, name in enumerate(ROUNDS, 1)
                 for stage in (name, f"extend{number}") if stage in (*ROUNDS, *EXPANSIONS)]
+    coverage.append("extend19circles")
     assert set(coverage) == set(ROUNDS) | set(EXPANSIONS)
     # Keep both the earlier
     # recording and its successor, with an explicit count per stage.
