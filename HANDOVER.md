@@ -8,6 +8,12 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 71](observed/families/coverage/README.md#partdown-2-round-71)
+added nine strict passes on 0.2.0, live and on replay. The elliptical closure and two post junction triples exhaust their groups.
+Combined remains **3,011/5,217**. The **1,165 isolated wins** comprise
+1,118 unsupported, 14 refusals and 33 failures. Remaining gaps are
+611 unsupported, 0 uncredited refusals and 2 failures, plus 428 exclusions.
+Across records 4,176 IDs have credit including 12 permitted refusals. The junctions use mutual trimming, leaving #16 open independently. Next investigate the smaller upright rounds on earlier cylindrical rounds.
 [Round 70](observed/families/coverage/README.md#partdown-2-round-70)
 added nine strict passes with the 0.2.0 wheel. All six adjoining paths and three elliptical horns passed live and on replay. No eligible sibling remains.
 Combined remains **3,011/5,217**. The **1,156 isolated wins** comprise

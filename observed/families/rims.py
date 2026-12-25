@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 71))
+ROUNDS = tuple(f"round{i}" for i in range(1, 72))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -368,7 +368,18 @@ def group70(i):
     return "Trailing straights" if float(row["tail"]) else "Ending bends"
 
 
+def group71(i):
+    if i.startswith("delete-closing-"):
+        return "Clipped ellipses"
+    if i.startswith("fillet-post-hole-in-a-leaning-wall-"):
+        return "Sunken holes"
+    if i.startswith("fillet-post-sunk-into-a-leaning-wall-"):
+        return "Sunken posts"
+    raise ValueError(i)
+
+
 GEOMETRY = {
+    "round71": group71,
     "round70": group70,
     "round69": group69,
     "round68": group68,
@@ -633,7 +644,7 @@ def trial(folder, ids, mode, pilot):
         UPPART=str(compiler),
     )
     pilot = EXPANSIONS.get(pilot, pilot)
-    if pilot in ("round19", "round20", "round21", "round28", "round30", "round38", "round47", "round51", "round58", "round62", "round63", "round64", "round65", "round66", "round67", "round68", "round69", "round70"):
+    if pilot in ("round19", "round20", "round21", "round28", "round30", "round38", "round47", "round51", "round58", "round62", "round63", "round64", "round65", "round66", "round67", "round68", "round69", "round70", "round71"):
         env["PARTDOWN_HEALING_TRIAL"] = "1"
         env["PARTDOWN_SECTIONS_TRIAL"] = "1"
     if pilot == "round59":

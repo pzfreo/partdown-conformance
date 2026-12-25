@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,156 isolated wins comprise the previous 343
-and 813 additional passes below. Of 1,729 combined unsupported IDs,
-1,109 now have a strict isolated win and 620 remain open. Another
+distinct strict wins outside the combined passes. The 1,165 isolated wins comprise the previous 343
+and 822 additional passes below. Of 1,729 combined unsupported IDs,
+1,118 now have a strict isolated win and 611 remain open. Another
 14 came from 14 refusals and 33 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 622 unresolved modelling cases.
-The historical family ledger contains 1,129 isolated wins because
+covers all 5,217 cases, leaving 613 unresolved modelling cases.
+The historical family ledger contains 1,138 isolated wins because
 27 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,225 IDs in the post-combined trials. A blank means no
+path for the 1,228 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -46,11 +46,10 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 622 open modelling IDs after round 70, 539 need language evidence,
-14 need translations and three need measurement investigation. The 66
+Of 613 open modelling IDs after round 71, 536 need language evidence,
+14 need translations and three need measurement investigation. The 60
 compiler blockers comprise
-six three-edge post treatments under [#16](../../../diagnostics/edge-addition/issue.md),
-34 helical constructions under [#18](../../../diagnostics/placed-helix/issue.md),
+34 helical constructions under [#18](../../../diagnostics/placed-helix/issue.md)
 and seven affine cones plus 19 moved lofts under [#20](../../../diagnostics/placed-loft/issue.md).
 In round 50 the 42 cases moved from old compiler blockers to translation work
 include 36 ellipse cases, four tight pockets and two partial horns.
@@ -124,6 +123,37 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 then remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 71
+
+All [nine pilots](round71/outcomes.csv) passed live and standalone.
+This closes the remaining clipped elliptic prisms, sunken posts and
+post holes. No direct expansions remain for these triples. See the
+[71-round audit](expansions71.csv).
+
+The closing chord at x = 4 joins (4, ±1.8) on the ellipse of semiaxes
+5 and 3. In unit coordinates the endpoints are (0.8, ±0.6). The
+opposite point is (−1,0), the tangent intersections are (−1, ±3),
+and each half-angle cosine is √((1 − 0.8)/2). These are exactly the
+two rational quadratics after scaling. Intersect the full ellipse
+with x ≤ 4 for the stock. Removing the chord face restores the full
+ellipse over the original 6 mm extrusion.
+
+The three selected edges of each junction are the rod rim and both
+parts of the floor to wall edge. Springcraft specifies mutual trimming
+of the two fills at the sharp third edge. Thus the post is the union
+of the separately rounded rod and wall on the slab. The hole is the
+dual intersection of the retained regions. Round the entire rod rim
+before adding the wall or cutting away the outside of the wall. Any
+extension behind the wall is buried in its 3 mm thickness or removed.
+In the hole version the temporary blank extends to y = 6, outside both
+the rim and the final wall for every lean.
+
+For lean λ let s = sin λ and c = cos λ. In wall section (y,z) the
+centre (−d,r) has height r and signed wall distance −cd − sr = −r,
+so d = r(1 − s)/c. The tangent points are (−d,0) and (sd,cd).
+Extrude the exact intervening arc along X. This avoids relying on
+the unresolved three-witness parser issue [#16](../../../diagnostics/edge-addition/issue.md).
 
 ## Partdown 2 round 70
 
