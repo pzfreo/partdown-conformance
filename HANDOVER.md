@@ -8,6 +8,8 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Setback control](diagnostics/setback/README.md) gives an independent route for 20 ordinary circular setbacks. Volume and area agree on 0.2.1. The construction requires a future pilot after the direct-command variants and earns no direct-command credit.
+
 [Direct operation controls](diagnostics/direct-operations/README.md) on UpPart 0.2.1 verified multiple edge selections, shell with and without a separate lid, and three uses of sketch offset. No direct Partdown 2 draft call established. Keep operation variants and their scores separate from geometry coverage. Round 82 is still running.
 
 [UpPart #62](https://github.com/pzfreo/uppart/issues/62) reproduces a wrong solid for [spun imported cuts](diagnostics/spun-import/issue.md) on 0.2.1. The original four explicit cuts give 384 mm³. The spun cutter leaves 420 mm³. Do not apply the spin shortcut to imported tooth spaces.
