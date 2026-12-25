@@ -38,3 +38,24 @@ for part in slot one rotor; do
   original/target/release/examples/oval_mass "$dir/$part.step" | tail -1
 done
 ~~~
+
+## Relieving the cut with a second sweep
+
+[scallop.part](scallop.part) removes a swept half ellipse from the slot.
+In each transverse plane this subtracts π(0.6)(0.5)/2. The removed
+portion lies within the rotor. [raised.part](raised.part) therefore
+retains four such half ellipses along the inner walls. For the opposite
+hand in [left.part](left.part), start below XY and reflect both the
+sweep and its cut before removing the negative half.
+
+Use the same commands above with scallop, raised and left. Run
+`python3 diagnostics/helical-ports/check.py` for the independent volume
+and area integrals. The changed wall is parameterized by the half
+ellipse rotated through kz. Composite Simpson quadrature at 4,096
+and 8,192 panels agrees to 1e-11 for its added area per unit height.
+
+| Program | Expected volume | Measured volume | Expected area | Measured area |
+| --- | ---: | ---: | ---: | ---: |
+| scallop.part | 22.586283305884592 | 22.58628330588952 | 70.03020356114762 | 70.03020356113736 |
+| raised.part | 273.6163457440581 | 273.6163457440145 | 415.9038319873382 | 415.90383198730706 |
+| left.part | 22.586283305884592 | 22.586283305889438 | 70.03020356114762 | 70.03020356113707 |

@@ -8,6 +8,8 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[UpPart #71](https://github.com/pzfreo/uppart/issues/71) asks for single-spline closure or a precise diagnostic. The [chord audit](diagnostics/closed-spline/README.md) found 133 of 136 cubic IDs have unequal knot-sample distances. Three tangent-to-axis IDs have equal distances but no established periodic closure convention. No pilot credit. The helical port controls now include swept elliptical relief in both hands.
+
 [0.2.2 pattern checks](diagnostics/release022/README.md#imported-patterns-and-earlier-limits) verify fixes to #59 and #62. A new [helical slot](diagnostics/helical-ports/README.md) verifies the volume and area of one and four imported cuts. This supersedes the 0.2.1 warning for the tested version. Try spinning one tooth space on an axial blank. The 100-turn limit is explicit (#57). The spline window remains blocked (#55).
 
 The [specialized command audit](observed/direct/special/README.md#geometry-only-fillets) reconciles the request digests and identifies the 26 remaining geometry-only IDs. Twenty require changing radii and six use elliptical arcs. Thirteen other specialized IDs already contain ordinary fillets. The catalogue totals exclude both groups.

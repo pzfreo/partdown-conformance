@@ -1,0 +1,7 @@
+partdown 2
+part "Two parabolic halves" {
+  sketch plan on xy(0) {
+    panel = path([2,0],spline([[0,2],[-2,0]]),spline([[0,-2],[2,0]]))
+  }
+  body = extrude(plan,2)
+}
