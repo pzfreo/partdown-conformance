@@ -14,6 +14,10 @@ This merge incorporates the public evidence record from f7662f76 and the owner's
 
 ## Resume here
 
+[Public assembly register](evidence/discovery/hoses/README.md) records nine Partdown 3 machine snapshots and an updated Partdown 2 console. Three exported spline hoses and a helical spring support [PartUp #90](https://github.com/pzfreo/partup/issues/90) and [#91](https://github.com/pzfreo/partup/issues/91). Both checkers passed on publisher data. No Partdown 2 score change from these sources.
+
+[Pole expansion](observed/families/coverage/extend106/outcomes.csv) added all three remaining cuts in both modes. Together the six poles passed at 1e-7 with maximum placement error 5.11 × 10⁻¹⁵ mm. Preserve these separately until rounds 103 and 106 complete. The two long sweep replays started at 20:52 UTC. The latest fully reconciled total remains 4,808 through round 102.
+
 [Paraboloid pole](diagnostics/pole/README.md) verified the first spline interval by an independent derivative solve. Maximum station error 3.41 × 10⁻¹⁴ mm and maximum placed residual 5.11 × 10⁻¹⁵ mm. Round 106 pole pilots recovered all three round 80 refusals live and standalone. The other three pole IDs are running in target/x106. Reverse placement and timed prisms are the remaining six pilots in target/r106. The two twisted sweeps in target/r103/Helicalsweeps passed live but the helical gear timed out. Replay is pending. All remain separate from the reconciled ledger through 102. No full run or further push.
 
 [All 14 turned spline rims](diagnostics/extended/README.md#standalone-results-on-024) now have strict passes in both modes. Round 105 was 9/9 plus 2/2 in expansion, joining the three lower fillets in round 104. Input-only regeneration and independent geometric checks covered all 20 records including the six tapered refusals. One tapered retry from round 90, no repeated wins. Raw records archived separately while the round 103 helical group runs. Do not add these to the through-102 count twice.

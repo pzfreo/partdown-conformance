@@ -1,0 +1,42 @@
+# Spatial tube evidence from public assemblies
+
+The [register](files.csv) pins 25 December 2026 UTC public design
+snapshots with dates, links, root licence findings and Git blob IDs.
+Nine machine assemblies have 286 Partdown 3 files and nine STEP
+exports. A separate revision of the [console project](../edits/designs.csv)
+has 11 Partdown 2 files and three STEP exports. Its
+[licence](https://github.com/jonathandanforth/z3-m-coupe-parts/blob/fc8cd546b621f0f411f4252ccc08416e573e6f6c/LICENSE)
+is CC BY-NC 4.0. Counts are paths and can include previously seen
+content. The register does not assert that every design matches a
+specific export. No third-party files are redistributed.
+
+- [PartUp #90](https://github.com/pzfreo/partup/issues/90) records
+  [spline interpolation and inside wall thickness](issue.md).
+- [PartUp #91](https://github.com/pzfreo/partup/issues/91) records
+  [placement, pitch and fractional turns](spring.md).
+
+These are version 3 observations. Neither result establishes a
+version 2 operation or the prescribed moving section frame for the
+35 nonplanar Springcraft path inputs. No conformance score changes.
+
+## Reproduction
+
+Save the files below from their pinned links under their Git blob
+IDs in a directory of your choice. Both checkers verify these IDs
+before reading the data. No compiler is involved.
+
+- From pneumatic-02-destacking use destacking.step, hose_far.part.txt,
+  hose_near.part.txt and compensator.part.txt.
+- From pneumatic-38-glueing use glueing.step and hose.part.txt.
+
+~~~sh
+python3 -B evidence/discovery/hoses/check.py "$dir"
+python3 -B evidence/discovery/hoses/spring.py "$dir"
+~~~
+
+Each surface is an exported rational tensor product. Its three
+boundary stations in the transverse direction are 120° apart. Their
+longitudinal weight rows are unity. Interior longitudinal knots have
+multiplicity seven, so the corresponding degree-seven Bézier spans
+can be evaluated directly. The checks concern these particular STEP
+entities, not an arbitrary STEP parser.
