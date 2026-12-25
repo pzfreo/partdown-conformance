@@ -5,6 +5,31 @@ Springcraft program may express by constructing its result. Each case
 retains its original ID and judge. Keep these outcomes separate from
 geometry coverage. A second successful version earns no additional ID.
 
+## Results on UpPart 0.2.1
+
+**692 of 709 distinct cases passed at 1e-7** during live generation
+and standalone replay. The 15 rounds used 135 pilot IDs and 574
+expansion IDs. Sixty cases exercise two different commands, so the
+command rows overlap. The final column counts distinct operation
+files in strict cases, including transformed requests.
+
+| Command | Attempted IDs | Strict IDs | Strict edit files |
+| --- | ---: | ---: | ---: |
+| Fillet | 343 | 343 | 819 |
+| Chamfer | 143 | 143 | 438 |
+| Shell | 88 | 78 | 141 |
+| Sketch offset | 139 | 132 | 244 |
+| Extrusion draft | 56 | 56 | 112 |
+
+All these IDs had at least one corresponding edit file without the
+requested command. The original programs remain available. Of 17
+non-passes, nine concern [shell by proximity](../../diagnostics/shell-face/README.md),
+one concerns a tilted named opening, and four concern [arcs that
+disappear](../../diagnostics/arc-offset/README.md). Three failed B15
+on a spindle or a bore closed by an offset. For direct runs, a
+compiler declining a complete program is a refusal. Missing source
+is a translation gap. Neither contributes to the strict totals.
+
 ## Recorded variants
 
 [Comparison by ID](coverage.csv) · [Fillet](prisms/pilot/cases/fillet-prisms-1036beee6e815242/02-fillet.part) · [Chamfer](prisms/pilot/cases/chamfer-prisms-022761d72e77f980/02-chamfer.part) · [Shell](prisms/pilot/cases/shells-18f67007fbc85121/02-shell.part)

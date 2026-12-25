@@ -8,29 +8,29 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
-[Direct variants](observed/direct/README.md) on 0.2.1 now have **692/709** strict passes in both modes. All 20 successive offsets passed. Four arc refusals reproduce UpPart #65. Direct recording now distinguishes a compiler refusal of a complete source from missing translation. All 11 suite transport tests pass. No duplicate geometry credit.
+[Direct variants](observed/direct/README.md) on UpPart 0.2.1 cover
+**709 distinct IDs**. All 15 nine-case rounds and their qualified
+expansions are archived with **692 strict passes**, 14 refusals
+and three B15 failures. The [command inventory](observed/direct/coverage.csv)
+counts 60 IDs under two commands. No duplicate geometry credit.
+All 56 drafts and all 20 successive offsets passed. The first
+root-offset run disagreed over refusal labels. The direct recorder
+now distinguishes refusal of a complete program from missing
+translation. The same nine IDs then agreed in both modes. All
+11 transport tests passed.
 
-
-[Direct variants](observed/direct/README.md) on 0.2.1 now have **670/683** strict passes in both modes. All 40 post-drilling operations passed, including the 20 chained offsets. No duplicate geometry credit.
-
-
-[Direct variants](observed/direct/README.md) on 0.2.1 now have **630/643** strict passes in both modes. All 60 chain cases passed with top loops, fillet before shell and finishes on an L-shaped union. No duplicate geometry credit.
-
-
-[Direct variants](observed/direct/README.md) on 0.2.1 now have **570/583** strict passes in both modes. All 60 sequential edit cases passed, including 40 testing both fillet and chamfer. Count those cases once per ID in summaries. No duplicate geometry credit.
-
-
-[Direct variants](observed/direct/README.md) on 0.2.1 now have **510/523** strict passes in both modes. All 20 L outlines and 19 drilled plate parallels passed. The residual B15 ambiguity affects e6f7afc6cf60f80f, already credited via round 69. No duplicate geometry credit.
-
-
-[Direct variants](observed/direct/README.md) on 0.2.1 now have **471/483** strict passes in both modes. All ten spheres and all four open rings passed across both manifests. Two spindle B15 failures keep the final two spindle cases unexpanded. No duplicate geometry credit.
-
-
-[Direct variants](observed/direct/README.md) on 0.2.1 now have **457/468** strict passes in both modes. All nine stepped openings reproduced #64 and stay unexpanded. No duplicate geometry credit.
-
-
-[Direct variants](observed/direct/README.md) on 0.2.1 now have **457/459** strict passes in both modes. All 24 turned rim and rounded top loop variants passed. A repeated offset control checks the nested form. No duplicate geometry credit.
-
+* [UpPart #63](https://github.com/pzfreo/uppart/issues/63) covers
+  [placed draft](diagnostics/placed-draft/README.md). Use the Partdown 2
+  extrusion argument on XY with inverse attachments in moved frames.
+* [UpPart #64](https://github.com/pzfreo/uppart/issues/64) blocks
+  nine [stepped openings](diagnostics/shell-face/README.md). A tenth
+  refusal on a tilted box needs evidence about the right selector.
+* [UpPart #65](https://github.com/pzfreo/uppart/issues/65) covers
+  four [disappearing arcs](diagnostics/arc-offset/README.md).
+  Two spindle offsets and one closed bore still fail B15.
+* Next recheck affected triples on a new binary. Keep standard
+  [controls](diagnostics/direct-operations/README.md) separate from
+  Springcraft. Use check.py for offline audits and standalone replay.
 
 [Round 82](observed/families/coverage/README.md#partdown-2-round-82)
 returned no passes. The 128-turn split 45d01cd83ce270d5 timed out live and lacked a moved request on replay. Both reports are preserved as provisional.
@@ -38,45 +38,6 @@ Combined remains **3,011/5,217**. The **1,301 isolated wins** comprise
 1,254 unsupported, 14 refusals and 33 failures. Remaining gaps are
 475 unsupported, 0 uncredited refusals and 2 failures, plus 428 exclusions.
 Across records **4,312 distinct IDs** have credit. No change to the combined result.
-
-[Direct variants](observed/direct/README.md) on 0.2.1 now have **433/435** strict passes in both modes. All 64 extreme-angle, opened L and mixed-corner cases passed. No duplicate geometry credit.
-
-
-[Direct variants](observed/direct/README.md) on 0.2.1 now have **369/371** strict passes in both modes. The 24 shelled rounds and eight near-limit shells passed. The mixed group has two passes and one missing opening on a rotated block. See diagnostics/shell-face for the selector ambiguity. No duplicate geometry credit.
-
-
-[Direct variants](observed/direct/README.md) on 0.2.1 now have **335/336** strict passes in both modes. All 68 corner cases passed. Three more manifests cover sequences of feature edits, Boolean stock and follow-up operations. No duplicate geometry credit.
-
-
-[Direct variants](observed/direct/README.md) on 0.2.1 now have **267/268** strict passes in both modes. All 90 rim treatments passed. Three analytical controls qualify the next drilled and L-shaped offset pilots. No duplicate geometry credit.
-
-
-[Direct variants](observed/direct/README.md) on 0.2.1 now have **177/178** strict passes in both modes. All 56 drafts passed. Every requested operation now has strict standalone examples. No duplicate geometry credit.
-
-
-[Direct variants](observed/direct/README.md) on 0.2.1 now have **121/122** strict passes in both modes. All 29 offset expansions passed. One spindle pilot failed B15, so the remaining circular profiles require separate triples. No duplicate geometry credit.
-
-
-[Prism and shell variants](observed/direct/README.md) passed 9 pilots
-and all 75 expansions live and standalone at 1e-7 on UpPart 0.2.1.
-The command inventory records 30 new fillet, 30 chamfer and 24 shell
-variants without adding geometry credit. Use check.py for independent
-driver replay.
-
-[UpPart #64](https://github.com/pzfreo/uppart/issues/64) tracks the
-[proximity shell control](diagnostics/shell-face/README.md). Named
-single and paired openings gave the independent volumes. The new
-[rims, corners, openings, angles, turns and steps manifests](observed/direct/)
-add 303 candidates. Keep stepped openings as diagnostics until the
-point selector works. No credit for a parser rejection.
-
-[Direct operation trials](observed/direct/README.md) have three manifests covering 195 candidates. Each group needs a strict triple before expansion. The first seven completed round 82 IDs have no new passes. Both helical gears and both pair unions timed out. Two sleeves and a ring chamfer still give ambiguous point classifications. Both 128-turn trials are now archived in round 82.
-
-[Draft evidence and controls](diagnostics/placed-draft/README.md) establish the Partdown 2 extrude draft argument. Filed [UpPart #63](https://github.com/pzfreo/uppart/issues/63) for the identity frame. Use XY for the direct draw and an inverted local tool for arbitrary placements. The standalone draft call is evidenced only in version 3.
-
-[Setback control](diagnostics/setback/README.md) gives an independent route for 20 ordinary circular setbacks. Volume and area agree on 0.2.1. The construction requires a future pilot after the direct-command variants and earns no direct-command credit.
-
-[Direct operation controls](diagnostics/direct-operations/README.md) on UpPart 0.2.1 verified multiple edge selections, shell with and without a separate lid, and three uses of sketch offset. No direct Partdown 2 draft call established. Keep operation variants and their scores separate from geometry coverage. Round 82 is still running.
 
 [UpPart #62](https://github.com/pzfreo/uppart/issues/62) reproduces a wrong solid for [spun imported cuts](diagnostics/spun-import/issue.md) on 0.2.1. The original four explicit cuts give 384 mm³. The spun cutter leaves 420 mm³. Do not apply the spin shortcut to imported tooth spaces.
 
