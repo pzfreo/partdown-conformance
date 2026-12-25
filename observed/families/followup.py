@@ -236,6 +236,9 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
+    if batch == "round77":
+        from families.quadratic import render as quadratic
+        return quadratic(req)
     if batch == "round76":
         from families.shoulders import render as shoulders
         return shoulders(req)

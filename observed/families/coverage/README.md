@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,241 isolated wins comprise the previous 343
-and 898 additional passes below. Of 1,729 combined unsupported IDs,
-1,194 now have a strict isolated win and 535 remain open. Another
+distinct strict wins outside the combined passes. The 1,250 isolated wins comprise the previous 343
+and 907 additional passes below. Of 1,729 combined unsupported IDs,
+1,203 now have a strict isolated win and 526 remain open. Another
 14 came from 14 refusals and 33 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 537 unresolved modelling cases.
-The historical family ledger contains 1,214 isolated wins because
+covers all 5,217 cases, leaving 528 unresolved modelling cases.
+The historical family ledger contains 1,223 isolated wins because
 27 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,279 IDs in the post-combined trials. A blank means no
+path for the 1,288 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -46,7 +46,7 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 537 open modelling IDs after round 76, 520 need language evidence,
+Of 528 open modelling IDs after round 77, 511 need language evidence,
 14 need translations and three need measurement investigation. The
 affine cones, helices, threads and lofts previously blocked on #18 and
 #20 have independent constructions in rounds 73–75. These tests do
@@ -123,6 +123,27 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 then remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 77
+
+[Translator](../quadratic.py) · [Parabolic controls](../../../diagnostics/quadratic-path)
+
+All nine passed live and on standalone replay at 1e-7, covering every
+remaining quadratic prism and all six weight-one conic profiles. For
+a symmetric quadratic Bézier (A,C,B) give the interpolant A, its
+midpoint (A+2C+B)/4 and B. Equal distances from C to each endpoint
+give equal consecutive chord lengths, so the three parameters are
+0, ½ and 1. A quadratically exact interpolant recovers the span.
+For a periodic degree-two uniform spline each triplet P,Q,R yields
+the Bézier controls (P+Q)/2, Q and (Q+R)/2 by knot insertion.
+Verify periodicity, uniform spacing and equal legs before applying
+the construction to each of the 48 spans. No sampling approximation
+or assumption of cubic reproduction is involved.
+
+The construction depends on three-point quadratic reproduction.
+This is independently testable on the supplied wheel, with no claim
+that every interpreter uses it. The [spline window](../../../diagnostics/spline-window/issue.md)
+fails separately under [#55](https://github.com/pzfreo/uppart/issues/55).
 
 ## Partdown 2 round 76
 

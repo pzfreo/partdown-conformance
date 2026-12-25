@@ -460,6 +460,10 @@ def audit(index_only=False, generators=False):
             if name in coverage:
                 for file in files:
                     text = (index.parent / file).read_text()
+                    if name == "round77":
+                        from families.quadratic import check
+                        check(text)
+                        continue
                     if name == "round76":
                         from families.shoulders import check
                         check(text)

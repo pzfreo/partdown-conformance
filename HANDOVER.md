@@ -8,6 +8,13 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 77](observed/families/coverage/README.md#partdown-2-round-77)
+added nine strict passes live and standalone on 0.2.0 with [symmetric quadratic spans](diagnostics/quadratic-path). This uses the three-point interpolation property measured in the original controls. Six hyperbolic profiles remain open. [UpPart #55](https://github.com/pzfreo/uppart/issues/55) records the independent spline window failure.
+Combined remains **3,011/5,217**. The **1,250 isolated wins** comprise
+1,203 unsupported, 14 refusals and 33 failures. Remaining gaps are
+526 unsupported, 0 uncredited refusals and 2 failures, plus 428 exclusions.
+Across records 4,261 distinct IDs have credit including 12 permitted refusals. Of 528 modelling gaps, 511 need language evidence, 14 need translations and three need measurement work. Next try the parabolic wall and axis contacts.
+
 [Round 76](observed/families/coverage/README.md#partdown-2-round-76)
 and [round 75](observed/families/coverage/README.md#partdown-2-round-75) added 19 strict passes on 0.2.0. Both triangular helices, all four thread runouts, all seven affine cones and all six elliptic conic fillets passed live and standalone. Three hyperbolic pilots were unsupported. All 18 hyperbolic shoulders remain open.
 Combined remains **3,011/5,217**. The **1,241 isolated wins** comprise

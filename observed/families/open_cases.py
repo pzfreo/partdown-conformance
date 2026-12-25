@@ -40,7 +40,7 @@ SPECIAL = {
     "lofts": (COMPILER, "Moved intersection requires a placed loft of parallel sections. See UpPart #20"),
     "chamfer-two-elliptic-drum": (EVIDENCE, "Need unequal setbacks or the true inward parallel of an ellipse. See round 60"),
     "lofts-equal-curved-sections": (TRANSLATION, "Map equal sections to a 12 by 6 ellipse extrusion and verify the Boolean tools on c310fa9"),
-    "conic-profiles": (EVIDENCE, "Exact parabolic and hyperbolic arcs, beyond the ellipse profile"),
+    "conic-profiles": (EVIDENCE, "Exact hyperbolic arc with weight greater than one. See round 77"),
     "fillet-conic": (EVIDENCE, "Hyperbolic shoulder with weight greater than one. See round 76"),
     "chamfer-loft-caps": (EVIDENCE, "Periodic cubic B-spline control polygon and knot law on both caps"),
     "fillet-loft-caps": (EVIDENCE, "Periodic cubic B-spline control polygon and knot law on both caps"),

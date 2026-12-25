@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 77))
+ROUNDS = tuple(f"round{i}" for i in range(1, 78))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -414,7 +414,22 @@ def group76(i):
     return "One or two elliptic corners" if int(r["corners"])<=2 else "Four or five elliptic corners"
 
 
+QUADRATICS = {'conic-profiles-0c8878b6f2bdd764': 'Parabolic turns',
+ 'conic-profiles-2146618faeb2309e': 'Parabolic turns',
+ 'conic-profiles-29dd278e6e2df003': 'Parabolic prisms',
+ 'conic-profiles-601aaf688ff97461': 'Parabolic prisms',
+ 'conic-profiles-b4f7ded6ba30dafc': 'Parabolic turns',
+ 'conic-profiles-da112616233b385e': 'Parabolic prisms',
+ 'spline-prisms-low-degree-075c0c3cc32743fa': 'Periodic quadratic '
+                                              'prisms',
+ 'spline-prisms-low-degree-acfee93cd1bf39d4': 'Periodic quadratic '
+                                              'prisms',
+ 'spline-prisms-low-degree-dcd527f60b35350f': 'Periodic quadratic '
+                                              'prisms'}
+
+
 GEOMETRY = {
+    "round77": QUADRATICS.__getitem__,
     "round76": group76,
     "round75": group75,
     "round74": group74,

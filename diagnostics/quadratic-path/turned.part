@@ -1,0 +1,7 @@
+partdown 2
+part "Turn" {
+  sketch plan on xz(0) {
+    curve = path([1,2],spline([[3,0],[5,2]]))
+  }
+  body = revolve(plan,axis:y,at:0)
+}
