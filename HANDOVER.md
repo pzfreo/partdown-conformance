@@ -8,6 +8,9 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Direct variants](observed/direct/README.md) on 0.2.1 now have **630/643** strict passes in both modes. All 60 chain cases passed with top loops, fillet before shell and finishes on an L-shaped union. No duplicate geometry credit.
+
+
 [Direct variants](observed/direct/README.md) on 0.2.1 now have **570/583** strict passes in both modes. All 60 sequential edit cases passed, including 40 testing both fillet and chamfer. Count those cases once per ID in summaries. No duplicate geometry credit.
 
 
