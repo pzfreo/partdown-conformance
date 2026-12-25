@@ -21,10 +21,20 @@ The 22 reader-only recoveries remain uncredited. The classification
 describes the next obstacle, with no guarantee that a single fix
 will close an ID. Earlier milestones and next steps below are historical.
 
+Filed [UpPart #11](https://github.com/pzfreo/uppart/issues/11) for
+[edges near a point](diagnostics/near/issue.md). The public Partdown 2
+spelling fails on the midpoint of a single straight edge. Retest the
+original coupon before trying partial joins. The drafted L also needs
+the concave upright and the two cap loops to meet correctly. For draft
+angle β the two inward corner planes intersect parallel to
+(−tan β, −tan β, 1). A round about this axis cuts a horizontal plane
+in an ellipse for nonzero draft. A vertical circular corner substitution
+would change the rolling path. No new case credit.
+
 Filed [UpPart #10](https://github.com/pzfreo/uppart/issues/10) for the
 [unary edge selector](diagnostics/all-edges/issue.md). The sharp block
 builds and the public form fails to parse. No score change.
-[Joint compiler prompt for issues 5–10](diagnostics/compiler-session.txt)
+[Joint compiler prompt for issues 5–11](diagnostics/compiler-session.txt)
 and [separate reader prompt](diagnostics/outer-sheet/reader-prompt.txt)
 are ready for independent sessions. On a new wheel first test the
 ellipse coupon and the pocket and feature-pair controls. With the
