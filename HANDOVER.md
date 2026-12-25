@@ -8,6 +8,8 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[11:00 UTC public recheck](evidence/discovery/dec25/README.md#recheck-at-1100-utc) found no new or changed design or STEP paths in 53 accessible repositories. One earlier workshop returned 404. Kelva permits Apache-2.0 or MIT. The pinned #59 report now links to the dual licence.
+
 The [affine symmetry diagnostic](diagnostics/affine-axes/README.md) checked every remaining affine ID. None of the eight spheres or eight tori can be represented by a single revolution. This is an offline geometric result only.
 
 [UpPart #59](https://github.com/pzfreo/uppart/issues/59) reproduces rejection of a repeated loft cut. The [additive control](diagnostics/spun-cut/README.md) repeats obliquely clipped ellipse segments correctly. Both dense 64-turn IDs passed live and await replay. Gear flank weights in all eight first operands lie between 0 and 1. Investigate clipped elliptic segments repeated at the tooth pitch.

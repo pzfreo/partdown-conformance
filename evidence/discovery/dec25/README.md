@@ -225,3 +225,24 @@ meridian is unchanged by reflection in z, so reversing both sweep
 directions exchanges the two sectors. The total is one quarter of
 the [full parabolic volume](../../../diagnostics/axis-parabola/issue.md),
 36π/5 mm³. The pinned reader measured 22.619467105846507 mm³.
+
+### Recheck at 11:00 UTC
+
+Checked 54 public repository leads again, including the four additional
+repositories from README searches and the Santa design. Of 53 accessible
+repositories, eight had moved since the previous check. Comparing Git
+tree paths and blob IDs in these revisions found no added, removed or
+changed .part, .asm, .part.txt, .asm.txt, STEP or STP path. GitHub returned
+404 for simonfelding/workshop, including a second repository metadata
+request. The earlier file register is a historical observation.
+Public commit search for Partdown, 3D Builds and part.txt since
+10:25 UTC produced no additional design lead.
+
+A more useful finding came from screening existing files for repeated
+features. The [additive and subtractive examples](../../../diagnostics/spun-cut/issue.md)
+share a revision of Kelva, 67b47ba79d3826354558cd33c8363c63139efcbf,
+24 December 2026 at 21:16 UTC. The [publisher's licensing statement](https://github.com/jscott3201/kelva-bms/blob/67b47ba79d3826354558cd33c8363c63139efcbf/README.md#licence)
+specifies Apache-2.0 or MIT. This clarifies the abbreviated licence
+label in the earlier candidate register. An independent additive
+control gives the predicted volume for four oblique ellipse segments.
+The subtractive control reproduces [UpPart #59](https://github.com/pzfreo/uppart/issues/59).
