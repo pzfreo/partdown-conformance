@@ -18,9 +18,9 @@ def frame(p):
     return place(f["origin"],f["z"],f["x"])
 
 
-def build(p,q,op,reverse):
+def build(p,q,op,reverse,single=False):
     height,n = twisted.straight(p)
-    contained = os.getenv("PARTDOWN_CONTAINED_TWIST")=="1"
+    contained = single or os.getenv("PARTDOWN_CONTAINED_TWIST")=="1"
     require(n==128 or (contained and n in (4,16,64)))
     (edge,), = p["profile"]
     a = edge["arc"]
@@ -43,8 +43,10 @@ def build(p,q,op,reverse):
     text = source(q)[:-2] if subtract else 'partdown 2\npart "Twisted disc" {\n'
     text += "  frame spindle = "+frame(p)+"\n}\n"
     action = "cut" if subtract else "sweep"
-    turns = min(int(n),64)
-    for z in ([0,height/2] if n==128 else [0]):
+    if single:
+        require(n==128 and height==10)
+    turns = int(n) if single else min(int(n),64)
+    for z in ([0,height/2] if n==128 and not single else [0]):
         plane = frame(shifted(p,[0,0,z]))
         text = append(text,plane,region,action+"({plan},along:helix(pitch:"+
                       num(height/n)+f",turns:{turns},about:spindle))")
@@ -56,7 +58,7 @@ def build(p,q,op,reverse):
     return text
 
 
-def check(text,contained=False):
+def check(text,contained=False,single=False):
     if contained and "along:helix" not in text:
         validate(text)
         return
@@ -64,9 +66,14 @@ def check(text,contained=False):
     axis, = re.findall(header,text)
     rules.frame(axis)
     turns = "(?:4|16|64)" if contained else "64"
+    if single:
+        turns = "128"
     action = rf"(cut|sweep)\(plan(\d+),along:helix\(pitch:({NUMBER}),turns:{turns},about:spindle\)\)"
     matches = re.findall(action,text)
-    if contained and len(matches)==1:
+    if single:
+        assert contained and len(matches)==text.count("along:helix")==1
+        assert float(matches[0][2])==10/128
+    elif contained and len(matches)==1:
         turn, = re.findall(r"turns:(4|16|64),",text)
         assert float(matches[0][2])==10/int(turn)
     else:
@@ -79,13 +86,13 @@ def check(text,contained=False):
     validate(re.sub(action,r"extrude(plan\2,1)",re.sub(header,"",text)))
 
 
-def render(req):
+def render(req,single=False):
     if req.get("kind")=="sweep_path":
-        text = build(req,None,None,False)
+        text = build(req,None,None,False,single)
     else:
         reverse = req["b"]["kind"]=="sweep_path"
         p,q = (req["b"],req["a"]) if reverse else (req["a"],req["b"])
         require(req["op"] in ("difference","intersection","union") and q["kind"]=="box")
-        text = build(p,q,req["op"],reverse)
-    check(text,os.getenv("PARTDOWN_CONTAINED_TWIST")=="1")
+        text = build(p,q,req["op"],reverse,single)
+    check(text,single or os.getenv("PARTDOWN_CONTAINED_TWIST")=="1",single)
     return text

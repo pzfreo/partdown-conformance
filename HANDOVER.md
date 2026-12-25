@@ -14,6 +14,8 @@ This merge incorporates the public evidence record from f7662f76 and the owner's
 
 ## Resume here
 
+[Cam verification](diagnostics/drive/README.md#round-103-verification) checked all 16 segments. Both gear unions timed out, and the three reversed prism Booleans were refused in both modes. At 21:06 UTC the helical standalone runs and three timed prism pilots were still executing. The through-102 offline case and expansion ledgers matched exactly. Local helper target/finish106 is already waiting for target/r106 and target/r103 to finish before checking and regenerating the ledgers. Inspect target/finish106.log before restarting any work. Finalize the registered selections, counts, documentation and integration commit when both raw archives are through audit.
+
 [Gripper gear checks](evidence/discovery/hoses/gears.md) account for 840 tooth vertices across three public Partdown 3 solids. [PartUp #93](https://github.com/pzfreo/partup/issues/93) records the measured internal angular difference. No changes to Partdown 2 eligibility. All 21 strict IDs from completed paired results after round 102 are disjoint from each other and from earlier wins (cam, 14 rims and six poles). Hold both long sweeps out of that subtotal awaiting replay.
 
 [PartUp #92](https://github.com/pzfreo/partup/issues/92) now has a published Partdown 2 bicubic cut with 75 interpolated samples, centripetal parameters and not-a-knot boundaries. [Grid comparison](diagnostics/curve-inventory/README.md#interpolation-grids) checks all 79 doubly curved inputs. No direct pole conversion matches. PartUp 0.2.4 rejects even a flat literal surface cut. These results support the language investigation without changing the score. The three reversed placements were refused live in round 106.
