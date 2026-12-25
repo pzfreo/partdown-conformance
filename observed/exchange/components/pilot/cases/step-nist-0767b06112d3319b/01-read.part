@@ -1,0 +1,7 @@
+partdown 2
+part "Rounded annulus" {
+  sketch meridian on xz(0) {
+    rim = path([16.0,-1.5],line([31.5,-1.5]),line([31.5,0.0]),arc([28.56146776191842,0.425],through:[30.0,1.5]),line([18.93853223808158,0.425]),arc([16.0,0.0],through:[17.5,1.5]))
+  }
+  body = revolve(meridian,axis:y,at:0)
+}

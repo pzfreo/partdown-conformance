@@ -93,3 +93,43 @@ shell, without using filenames, case IDs or the STEP description.
   keys include the original stock's STEP digest.
 
 Run `python3 -B observed/exchange/check.py observed/exchange/surfaces audit surfaces`.
+
+## Placed components, parabolic segments and rounded annuli
+
+[Selection](components/selection.csv) · [Live](components/pilot/live.csv) · [Standalone](components/pilot/outcomes.csv) · [Reader](components.py)
+
+On PartUp 0.2.4 the assembly and parabola passed at 1e-7. The NIST
+FTC 11 AP203 file passed **Q1 and Q2 only**. The report labels the
+result 1e-7, but [run_nist](../../upstream/suite/src/run.rs) grades
+completion and validity. No stated mass is provided for this file.
+The supplemental ledger distinguishes this result from the strict
+cases. The hyperbola and five other STEP inputs were unsupported.
+
+Take the three remaining positive handwritten fixtures, then the first
+three files by ascending count of ADVANCED_FACE records and filename
+in each of ap203 and ap242. No triple qualified for expansion. The
+[public NIST archive and terms](../../upstream/nist/NOTICE) are pinned
+by SHA-256. Fetch those inputs with the original upstream downloader
+before a fresh pilot. The offline audit requires only the recordings.
+
+* Follow placement occurrences back to product definitions. Apply
+  target axes times the transpose of source axes, including the
+  change of origin. A point receives translation, a direction does
+  not. Each post is a separate use of one definition. The block and
+  two posts are disjoint, so volume is 6000 + 500π mm³ and area
+  2200 + 300π mm².
+* Match two parabolas of focal length f on parallel planes. For
+  x = y²/(4f), equally spaced values −b, 0 and b have equal chord
+  lengths. Quadratic interpolation through those three points
+  recovers the parabola. With f = 1, b = 4 the area is 64/3 mm²
+  and the 2 mm extrusion has volume 128/3 mm³. This construction
+  cannot reproduce the rational hyperbolic arc.
+* For the annulus, pair both uses of each circular edge. Recover the
+  coaxial meridian from two cylindrical walls, two flat annuli and two
+  toroidal arcs. Its symmetry radius is 23.75 mm. With r = 1.5,
+  z = 0.425, a = asin(z/r), and d = √(r²−z²), the meridian area is
+  15.5r + 12.5z + πr² − zd − r²a. Its perimeter is
+  31 − 2d + 2r(π−a). Multiplying by 47.5π gives volume 5129.38613642 mm³
+  and area 5474.47868298 mm². PartUp info displayed 5129.386 mm³.
+
+Use `python3 -B observed/exchange/check.py observed/exchange/components audit components`.

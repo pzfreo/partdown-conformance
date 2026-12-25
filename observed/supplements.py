@@ -20,6 +20,7 @@ def main():
     assert len(exclusions)==428
     seen = {}
     for sub,category,kind in (("exchange","STEP fixture","1e-7"),
+                              ("exchange/components","STEP fixture","1e-7"),
                               ("exchange/chains","STEP fixture","1e-7"),
                               ("exchange/surfaces","STEP fixture","1e-7"),
                               ("rejections/limits","unverified rejection policy","refused-as-required"),
@@ -34,12 +35,20 @@ def main():
                               ("rejections","unverified rejection policy","refused-as-required"),
                               ("rejections/meridians","unverified rejection policy","refused-as-required")):
         selection = read(sub+"/selection.csv")
-        for phase in ("pilot","expand"):
+        phases=("pilot",) if sub=="exchange/components" else ("pilot","expand")
+        assert {r["phase"] for r in selection.values()}==set(phases)
+        for phase in phases:
             base = Path(sub)/phase
             live, replay = [read(base/name) for name in ("live.csv","outcomes.csv")]
             assert live.keys()==replay.keys()=={i for i,r in selection.items() if r["phase"]==phase}
             for i in live:
                 assert i not in seen and exclusions[i]["exclusion"]==category
+                if sub=="exchange/components" and i not in {
+                    "fixture-assembly-82a4fab83ab2291b","fixture-parabola-prism-39f72df6f1225ec2",
+                    "step-nist-0767b06112d3319b"}:
+                    assert all((r[i]["outcome"],r[i]["result"])==("unsupported","unsupported")
+                               for r in (live,replay))
+                    continue
                 group=selection[i]["family"]
                 blocked=(sub=="rejections/folds" and (group=="Retrace" or
                          group=="Dip" and not i.endswith("013117eb896de564")))
@@ -50,7 +59,9 @@ def main():
                 assert all((r[i]["outcome"],r[i]["result"])==("pass",kind) for r in (live,replay))
                 index = base/"cases"/i/"index.json"
                 assert (HERE/index).is_file()
-                seen[i] = kind,index
+                # The NIST file test checks read success and validity only.
+                # Do not promote the report's generic result label to a mass tier.
+                seen[i] = ("Q1+Q2" if i.startswith("step-nist-") else kind),index
     w = csv.writer(sys.stdout,lineterminator="\n")
     w.writerow(["id","published_exclusion","supplement_result","index"])
     for i,row in sorted(exclusions.items()):

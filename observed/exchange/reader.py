@@ -41,9 +41,10 @@ class Reader(Model):
     def __init__(self, text):
         require(text.startswith("ISO-10303-21;") and text.rstrip().endswith("END-ISO-10303-21;"))
         require(re.search(r"FILE_SCHEMA\(\('(?:AUTOMOTIVE_DESIGN |AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF |CONFIG_CONTROL_DESIGN')",text))
-        self.data = entities(text)
-        root, = [s for s in self.data.values() if s.startswith("SHAPE_DEFINITION_REPRESENTATION(")]
-        _, self.rep = ids(root)
+        self.data = entities(text.replace("\r\n","\n"))
+        self.roots = [s for s in self.data.values() if s.startswith("SHAPE_DEFINITION_REPRESENTATION(")]
+        if len(self.roots)==1:
+            _, self.rep = ids(self.roots[0])
 
     def placement(self, key):
         o,z,x = self.refs(key,"AXIS2_PLACEMENT_3D")
@@ -86,6 +87,9 @@ class Reader(Model):
         shell, = self.refs(solid,"MANIFOLD_SOLID_BREP")
         face_keys = self.refs(shell,"CLOSED_SHELL")
         kinds = {self.data[self.refs(k,"ADVANCED_FACE")[-1]].split("(")[0] for k in face_keys}
+        if len(face_keys)==4 and kinds=={"PLANE","SURFACE_OF_LINEAR_EXTRUSION"}:
+            from exchange.components import parabola
+            return parabola(self,face_keys)
         if "SPHERICAL_SURFACE" in kinds:
             from exchange.analytic import sphere
             return sphere(self,face_keys)
@@ -167,6 +171,13 @@ class Reader(Model):
         return source(dict(kind="cone",frame=f,bottom=r0,top=r1,height=h))
 
     def render(self):
+        if len(self.roots)>1:
+            from exchange.components import assembly
+            return assembly(self,self.roots)
+        require(len(self.roots)==1)
+        if self.data[self.rep].startswith("SHAPE_REPRESENTATION("):
+            from exchange.components import annulus
+            return annulus(self)
         if self.data[self.rep].startswith("TESSELLATED_SHAPE_REPRESENTATION("):
             return self.mesh()
         return self.solid()

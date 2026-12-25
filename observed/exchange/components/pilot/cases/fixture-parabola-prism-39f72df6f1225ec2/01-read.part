@@ -1,0 +1,7 @@
+partdown 2
+part "Parabolic section" {
+  sketch profile on xy(0.0) {
+    outline = path([4.0,4.0],spline([[0.0,0.0],[4.0,-4.0]]))
+  }
+  body = extrude(profile,2.0)
+}

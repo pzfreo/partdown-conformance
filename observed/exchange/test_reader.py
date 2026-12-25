@@ -48,6 +48,34 @@ class ReaderTests(unittest.TestCase):
     def fixture(self, name):
         return (ROOT/"upstream/suite/fixtures/step"/(name+".stp")).read_text()
 
+    def test_moved_occurrence(self):
+        text=self.fixture("assembly-block-and-two-posts")
+        def program(data):
+            return render(dict(op="read",text=data))
+        self.assertEqual(program(text).count(" = extrude("),3)
+        moved=text.replace("(50.,0.,0.)","(55.,0.,0.)")
+        self.assertIn("origin:[55.0,0.0,0.0]",program(moved))
+        self.assertNotEqual(program(moved),program(text))
+        with self.assertRaises(worker.Gap):
+            program(text.replace("#226,#244","#226,#240"))
+
+    def test_parabola_endpoints_and_direction(self):
+        text=self.fixture("parabola-prism")
+        self.assertIn("spline(",render(dict(op="read",text=text)))
+        for broken in (text.replace("#20,1.);","#20,2.);"),
+                       text.replace("#28,.F.","#28,.T.")):
+            with self.assertRaises(worker.Gap):
+                render(dict(op="read",text=broken))
+
+    def test_nist_annulus_when_installed(self):
+        path=ROOT/"upstream/nist/ap203/nist_ftc_11_asme1_rb.stp"
+        if not path.is_file():
+            self.skipTest("public NIST inputs absent")
+        text=path.read_text()
+        self.assertEqual(render(dict(op="read",text=text)).count("arc("),2)
+        with self.assertRaises(worker.Gap):
+            render(dict(op="read",text=text.replace("#167,30.0,1.5","#167,30.0,1.6")))
+
     def test_off_plane_control_point(self):
         data = self.fixture("slab-top-bezier")
         changed = data.replace("(10.,10.,6.5)", "(10.,10.,6.501)")
