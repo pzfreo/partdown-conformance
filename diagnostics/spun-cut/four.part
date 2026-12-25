@@ -1,0 +1,17 @@
+partdown 2
+part "Ports" {
+  sketch blank on xy(0) { base = rect(12,12,center:[0,0]) }
+  stock = extrude(blank,3)
+  sketch bottom0 on xy(-1) { lower0 = circle(r:1,center:[4,0]) }
+  sketch top0 on xy(4) { upper0 = circle(r:1,center:[4,0]) }
+  port0 = cut(loft: [bottom0, top0])
+  sketch bottom1 on xy(-1) { lower1 = circle(r:1,center:[0,4]) }
+  sketch top1 on xy(4) { upper1 = circle(r:1,center:[0,4]) }
+  port1 = cut(loft: [bottom1, top1])
+  sketch bottom2 on xy(-1) { lower2 = circle(r:1,center:[-4,0]) }
+  sketch top2 on xy(4) { upper2 = circle(r:1,center:[-4,0]) }
+  port2 = cut(loft: [bottom2, top2])
+  sketch bottom3 on xy(-1) { lower3 = circle(r:1,center:[0,-4]) }
+  sketch top3 on xy(4) { upper3 = circle(r:1,center:[0,-4]) }
+  port3 = cut(loft: [bottom3, top3])
+}

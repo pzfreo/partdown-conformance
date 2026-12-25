@@ -8,6 +8,8 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[UpPart #59](https://github.com/pzfreo/uppart/issues/59) reproduces rejection of a repeated loft cut. The [additive control](diagnostics/spun-cut/README.md) repeats obliquely clipped ellipse segments correctly. Both dense 64-turn IDs passed live and await replay. Gear flank weights in all eight first operands lie between 0 and 1. Investigate clipped elliptic segments repeated at the tooth pitch.
+
 [All 14 unequal curved joints](diagnostics/skew-setbacks/README.md) require varying ruling lengths. No independent setbacks were found in 205 public chamfer calls. Reclassified as insufficient language evidence without changing outcomes. The fourth moderate twist passed both ways. Dense checks continue.
 
 A split 128-turn pilot reached the existing 60 s compiler timeout in both modes. The live adapter classified this as refused while replay reported timeout. The observed worker now sends the established timeout status. No thresholds changed. The split operand took 132.8 s outside the judge. No credit.
