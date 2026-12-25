@@ -1,15 +1,20 @@
 {
-  "case": "fillet-two-calls-at-a-sharp-corner-48884c6075587216",
-  "steps": [
-    {
-      "request": "5f8a1c462134efe823075cb8889e0b6a4385ff8db75542ecc05e7c2e16e61290",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "a5b786ae17ca78bb1d467b3465023e551242d7fcb4803691dbaa5318e143b939",
-      "op": "fillet",
-      "unsupported": "no vertical edges"
-    }
-  ]
+  "external_input": null,
+  "family": "fillet-two-calls-at-a-sharp-corner",
+  "id": "fillet-two-calls-at-a-sharp-corner-48884c6075587216",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude"
+    ],
+    "step-01.part": [
+      "box -> extrude"
+    ],
+    "step-02.part": [
+      "box -> extrude"
+    ]
+  },
+  "request": "fillet + fillet",
+  "round_trip": {},
+  "test": "fillets/two-calls-at-a-sharp-corner",
+  "unsupported": null
 }

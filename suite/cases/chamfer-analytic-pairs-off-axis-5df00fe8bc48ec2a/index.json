@@ -1,25 +1,15 @@
 {
-  "case": "chamfer-analytic-pairs-off-axis-5df00fe8bc48ec2a",
-  "steps": [
-    {
-      "request": "bba4566742aa6c761459a012c06e6a68b253add47beca793bb1cc61ffc428355",
-      "op": "cone",
-      "file": "01-cone.part"
-    },
-    {
-      "request": "b26e42ca7ca2b5b167beb6bce8b2aec504912b1309d3ec51c11f44024c718837",
-      "op": "cone",
-      "file": "02-cone.part"
-    },
-    {
-      "request": "3d73ac0d90306efad0a62c5d60a6f774ba69163f1034c814a383866834bf848f",
-      "op": "difference",
-      "file": "03-difference.part"
-    },
-    {
-      "request": "6399e612fad8094f6c1aa7e1715c3aa3eea0531c51e4bd5fa069effd17ee6bc8",
-      "op": "chamfer_two",
-      "unsupported": "need one straight-sided prism"
-    }
-  ]
+  "external_input": null,
+  "family": "chamfer-analytic-pairs-off-axis",
+  "id": "chamfer-analytic-pairs-off-axis-5df00fe8bc48ec2a",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "cone -> revolve",
+      "cone -> revolve"
+    ]
+  },
+  "request": "chamfer_two",
+  "round_trip": {},
+  "test": "chamfers/analytic-pairs-off-axis",
+  "unsupported": "no direct chamfer_two mapping"
 }

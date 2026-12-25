@@ -1,25 +1,19 @@
 {
-  "case": "fillet-rides-a-rim-11443486f0195adb",
-  "steps": [
-    {
-      "request": "4dd7f1422916f7b968608738d2b67a35c275d9f8497306dd073a438ba11fa9b4",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "a239a810e67d5a88305ef892d62876095cdf04e4323bc1c9ebcf3b65ddcf0e45",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "76408fe90b8264cbf6254654cc664bbfb1718709a1cfed6b773e94ad8c3ebde6",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "43e6780d36de465b5ae1368759106d55f3dd3542562f6e576527e700a700ca38",
-      "op": "fillet",
-      "unsupported": "need aligned arms"
-    }
-  ]
+  "external_input": null,
+  "family": "fillet-rides-a-rim",
+  "id": "fillet-rides-a-rim-11443486f0195adb",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "step-01.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ]
+  },
+  "request": "fillet",
+  "round_trip": {},
+  "test": "fillets/rides-a-rim-along-its-edge",
+  "unsupported": null
 }

@@ -1,25 +1,19 @@
 {
-  "case": "fillet-surface-pair-matrix-b5261671ce7ba691",
-  "steps": [
-    {
-      "request": "e069de15f578f223c8163c370f78ffe69d153f2a92b65b63e9bfc1af8d587567",
-      "op": "cylinder",
-      "file": "01-cylinder.part"
-    },
-    {
-      "request": "bd907ac82ed51ba96da63a27d74eeee632bd88995beefd4f8610aa39de09b9a0",
-      "op": "sphere",
-      "file": "02-sphere.part"
-    },
-    {
-      "request": "1b7dfaed4490b671be111e985ee2bc03c81e6bece5c7e614e4a75031998e1269",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "0f98abf9ec5ee7c836399b01ef5a9efa8e6f18cd91a24969d87516e68bf317cc",
-      "op": "fillet",
-      "unsupported": "need aligned arms"
-    }
-  ]
+  "external_input": null,
+  "family": "fillet-surface-pair-matrix",
+  "id": "fillet-surface-pair-matrix-b5261671ce7ba691",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "cylinder -> extrude",
+      "sphere -> revolve"
+    ],
+    "step-01.part": [
+      "cylinder -> extrude",
+      "sphere -> revolve"
+    ]
+  },
+  "request": "fillet",
+  "round_trip": {},
+  "test": "fillets/surface-pair-matrix",
+  "unsupported": null
 }

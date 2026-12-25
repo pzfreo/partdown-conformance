@@ -1,8 +1,0 @@
-partdown 2
-part "Open cup" {
-  sketch plan on xy(0) {
-    disk = circle(r:3,center:[0,0])
-  }
-  base = extrude(plan,5)
-  openCup = shell(open:base.top,wall:1)
-}

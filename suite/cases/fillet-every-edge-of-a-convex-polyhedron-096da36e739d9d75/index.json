@@ -1,55 +1,25 @@
 {
-  "case": "fillet-every-edge-of-a-convex-polyhedron-096da36e739d9d75",
-  "steps": [
-    {
-      "request": "c580299e206697dae4ac4d7f573a98b61666c4a5d5001e8ea8f342f52fd67c88",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "75e402b789d8efa14c894b2797235e71ba7c61b48a249b0e797bfcf7564e1165",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "a2acea646c69cab6f768fd30663b1a09bc69d06cc986aad68910d2161e0c7b48",
-      "op": "intersection",
-      "file": "03-intersection.part"
-    },
-    {
-      "request": "79c40fdaef31ce0a52ff51ea2b8a78f3b68aefa4ff6c06b3239ece4a11e3553f",
-      "op": "box",
-      "file": "04-box.part"
-    },
-    {
-      "request": "81ddb4a7ba12187398bef6b8871857602376e933756c94a8a411c9ada585aa71",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "987972a42d1ad2c033f982e766e86854050cab911a2f3e7579547113160c432d",
-      "op": "box",
-      "file": "06-box.part"
-    },
-    {
-      "request": "8494a8218c0af54017defebc252759a653e3fa7af993eebc54a80cd0a75cf33f",
-      "op": "intersection",
-      "file": "07-intersection.part"
-    },
-    {
-      "request": "e9f38c6ed7d34d2f3939658a396491e88ebbb9a7dcb1616be708e6cb03631d2e",
-      "op": "box",
-      "file": "08-box.part"
-    },
-    {
-      "request": "7a00919ab0b6e45fa6321911c9292666d272dfc562f1e21b7468803875efe938",
-      "op": "intersection",
-      "file": "09-intersection.part"
-    },
-    {
-      "request": "ef8852e78a1377d44f24c00dc20546423b6be64f74764f0a163282439f16f182",
-      "op": "fillet",
-      "file": "10-fillet.part"
-    }
-  ]
+  "external_input": null,
+  "family": "fillet-every-edge-of-a-convex-polyhedron",
+  "id": "fillet-every-edge-of-a-convex-polyhedron-096da36e739d9d75",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "step-01.part": [
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude"
+    ]
+  },
+  "request": "fillet",
+  "round_trip": {},
+  "test": "fillets/every-edge-of-a-convex-polyhedron",
+  "unsupported": null
 }

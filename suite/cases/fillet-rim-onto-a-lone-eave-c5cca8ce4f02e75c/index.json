@@ -1,25 +1,23 @@
 {
-  "case": "fillet-rim-onto-a-lone-eave-c5cca8ce4f02e75c",
-  "steps": [
-    {
-      "request": "bf67050255b3831623470359f8961eec99ead02d27873aa9004feee5f1552117",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "0e5d5663c361619600f40480e2693dda6dd034da5b70084f76b8f9853d19a51d",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "4023fe965353eeade3f1652ee720c9cde12ad7c144a3682df3f19c10600c1d6d",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "5872c36af3eb016033f83f4fc72ad289b583dc4e1bcee2f122d9cb2df55b78ac",
-      "op": "fillet",
-      "unsupported": "need aligned arms"
-    }
-  ]
+  "external_input": null,
+  "family": "fillet-rim-onto-a-lone-eave",
+  "id": "fillet-rim-onto-a-lone-eave-c5cca8ce4f02e75c",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "step-01.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "step-02.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ]
+  },
+  "request": "fillet + fillet",
+  "round_trip": {},
+  "test": "fillets/onto-an-earlier-round/prism",
+  "unsupported": null
 }

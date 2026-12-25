@@ -1,8 +1,0 @@
-partdown 2
-part "Sleeve" {
-  sketch plan on xz {
-    skin = path([4,0], line([6,0]), line([6,8]), line([4,8]))
-  }
-  barrel = revolve(plan, axis: y)
-  sketch spot on xz(10) { head = circle(r: 1, center: [0,4]) }
-}

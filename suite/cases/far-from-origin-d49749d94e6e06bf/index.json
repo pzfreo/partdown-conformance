@@ -1,85 +1,41 @@
 {
-  "case": "far-from-origin-d49749d94e6e06bf",
-  "steps": [
-    {
-      "request": "8627b712d98d687349483a8703c95ab5551051c2c4f5805c13e549d048134eac",
-      "op": "sphere",
-      "file": "01-sphere.part"
-    },
-    {
-      "request": "6fa292306bcec5e9dbc9e28576dec0d9c20472948979b2b908ab1aab4d89b18a",
-      "op": "sphere",
-      "file": "02-sphere.part"
-    },
-    {
-      "request": "cbfa5c5e1656a97eb38212e182c69dba62b158aaf28789d1bca225a66b846792",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "e26d7e3351afcf30fd1776d048d64e1aa1bbae4a33aedd54cc5dc385580561a7",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "8721ec2fde6678c3516aa7ed86e3a7fcd0c0db811f136c37a7117adfd99110b4",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "032a9de787a8da954383af4f27e1def946bdd0780932dc977a41b9c3d675e633",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "9bb63bb3f39ea07643dd79eca82eb963d4abfb9d892d157f5f11c34d43c9e9ea",
-      "op": "difference",
-      "file": "07-difference.part"
-    },
-    {
-      "request": "3fa58cd005ed8d11abff85bf2033a51db3373f9330de869d9de72c0347179226",
-      "op": "sphere",
-      "file": "08-sphere.part"
-    },
-    {
-      "request": "50fd3fef5226fd80a714aecefa224db47a48fba0b3f0fe0be6e2eea363e74d76",
-      "op": "sphere",
-      "file": "09-sphere.part"
-    },
-    {
-      "request": "d8243ab9278304f4d0b1d53170f55a092b8e814d1323706fda7d5452446460a2",
-      "op": "intersection",
-      "file": "10-intersection.part"
-    },
-    {
-      "request": "e26d7e3351afcf30fd1776d048d64e1aa1bbae4a33aedd54cc5dc385580561a7",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "cbfa5c5e1656a97eb38212e182c69dba62b158aaf28789d1bca225a66b846792",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "e26d7e3351afcf30fd1776d048d64e1aa1bbae4a33aedd54cc5dc385580561a7",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "3fa58cd005ed8d11abff85bf2033a51db3373f9330de869d9de72c0347179226",
-      "op": "sphere",
-      "file": "08-sphere.part"
-    },
-    {
-      "request": "50fd3fef5226fd80a714aecefa224db47a48fba0b3f0fe0be6e2eea363e74d76",
-      "op": "sphere",
-      "file": "09-sphere.part"
-    },
-    {
-      "request": "e26d7e3351afcf30fd1776d048d64e1aa1bbae4a33aedd54cc5dc385580561a7",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    }
-  ]
+  "external_input": null,
+  "family": "far-from-origin",
+  "id": "far-from-origin-d49749d94e6e06bf",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "sphere -> revolve"
+    ],
+    "b.part": [
+      "sphere -> revolve"
+    ],
+    "difference.part": [
+      "sphere -> revolve",
+      "sphere -> revolve"
+    ],
+    "intersection.part": [
+      "sphere -> revolve",
+      "sphere -> revolve"
+    ],
+    "moved-intersection.part": [
+      "sphere -> revolve",
+      "sphere -> revolve"
+    ],
+    "reverse-difference.part": [
+      "sphere -> revolve",
+      "sphere -> revolve"
+    ],
+    "reverse-intersection.part": [
+      "sphere -> revolve",
+      "sphere -> revolve"
+    ],
+    "union.part": [
+      "sphere -> revolve",
+      "sphere -> revolve"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "booleans/scale/far-from-origin-spheres",
+  "unsupported": null
 }

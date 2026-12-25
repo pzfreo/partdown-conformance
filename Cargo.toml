@@ -1,8 +1,10 @@
 [package]
-name = "partdown-measure"
-version = "0.1.0"
+name = "partdown-corpus"
+version = "1.0.0"
 edition = "2024"
 publish = false
 
 [dependencies]
-quiddity = { version = "=0.7.3", default-features = false, features = ["json"] }
+brep-conformance = { path = "upstream/suite" }
+brep-protocol = { path = "upstream/protocol" }
+serde_json = "1"

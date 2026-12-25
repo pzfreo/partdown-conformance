@@ -1,25 +1,17 @@
 {
-  "case": "fillet-rim-of-a-bore-across-a-tangent-edge-31d96ee76a31ccea",
-  "steps": [
-    {
-      "request": "2f5c451dfd568637861cb67dd8ba12ab17fc30708eb87416f728539685b257a0",
-      "op": "extrude",
-      "file": "01-extrude.part"
-    },
-    {
-      "request": "8ea97174b4c9321ff9a578b92c8516839adea2dc60ecdc26a0f64c491b6779b1",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "65e0776ff8ecddf21bb2c59029baa410eec01b1ab94b2d57f13d7f2f75def8b9",
-      "op": "difference",
-      "file": "03-difference.part"
-    },
-    {
-      "request": "c986866e2557e95ad4ee5f6270e0de5753438a3c3eb643b5bea1ecfd398c8268",
-      "op": "fillet",
-      "unsupported": "edge selection on a composite"
-    }
-  ]
+  "external_input": null,
+  "family": "fillet-rim-of-a-bore-across-a-tangent-edge",
+  "id": "fillet-rim-of-a-bore-across-a-tangent-edge-31d96ee76a31ccea",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "cylinder -> extrude"
+    ],
+    "step-01.part": [
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "fillet",
+  "round_trip": {},
+  "test": "fillets/rim-of-a-bore-across-a-tangent-edge",
+  "unsupported": null
 }

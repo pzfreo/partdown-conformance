@@ -1,25 +1,23 @@
 {
-  "case": "self-booleans-e786d1b7bc5fb630",
-  "steps": [
-    {
-      "request": "4ec0ac8b799b5cf03d5de9beac246e03ec38929e6ca154409e9c4ef0aa62e9e5",
-      "op": "torus",
-      "file": "01-torus.part"
-    },
-    {
-      "request": "888def0734d7d6a52f7229d4f8849d7384777baa430fb73a7d785441fc273d23",
-      "op": "union",
-      "file": "02-union.part"
-    },
-    {
-      "request": "2a9e7b27711c85a8edab4e713e96a6aba897251db476046f9853973b87df9dbf",
-      "op": "intersection",
-      "file": "03-intersection.part"
-    },
-    {
-      "request": "291c851287de98e75243bfbaea2390db84d6251e66a0f3a35c75c448c3097a6a",
-      "op": "difference",
-      "file": "04-difference.part"
-    }
-  ]
+  "external_input": null,
+  "family": "self-booleans",
+  "id": "self-booleans-e786d1b7bc5fb630",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "torus -> revolve"
+    ],
+    "difference.part": [
+      "torus -> revolve"
+    ],
+    "intersection.part": [
+      "torus -> revolve"
+    ],
+    "union.part": [
+      "torus -> revolve"
+    ]
+  },
+  "request": "self booleans",
+  "round_trip": {},
+  "test": "booleans/a-solid-with-itself",
+  "unsupported": null
 }

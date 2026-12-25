@@ -1,85 +1,41 @@
 {
-  "case": "seams-poles-12ae6021fbce01b4",
-  "steps": [
-    {
-      "request": "01ef9179e9d6558179f12c04b2478b25684dfb9e8d983bbb47018335df95b95b",
-      "op": "sphere",
-      "file": "01-sphere.part"
-    },
-    {
-      "request": "ae6c8603d4b923a24660378c908a45fd30b7704d8ed1595ff930922d1536fcbb",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "c411d23c5c28f7a6c621f7f3d73648e470de07538de8795b32c0bc58bfe83144",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "9e439891800a0ecf5404ad0ab807fdff8fb24a0bcbf57ab42590fd1f339db8bc",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "28bc9af0b4f6dff5545f07b4081b8601781c7b65bc884f755d031c38db7ed6ff",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "5e78b84900dc95dffae4a4fda5e37b7a13c5fce39a5aa939b93082f57fe42fa2",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "452b95372e3fe730cd5dce88c892867063c5d6342eb220c3d9d27f7f5695e5e8",
-      "op": "difference",
-      "file": "07-difference.part"
-    },
-    {
-      "request": "a7d8deb0b8035a4f7c451c927078517663d8fafc27b8729d8ddbb3957d5f9016",
-      "op": "sphere",
-      "file": "08-sphere.part"
-    },
-    {
-      "request": "77c664243593400fe82dd8021443fd911d54fb7015dbd185b3d6d774c34b4055",
-      "op": "cylinder",
-      "file": "09-cylinder.part"
-    },
-    {
-      "request": "9e0f4ba4aa4961e7dd0aa87740f5b0172e05afc489611b563c71590a3b5916a3",
-      "op": "intersection",
-      "file": "10-intersection.part"
-    },
-    {
-      "request": "9e439891800a0ecf5404ad0ab807fdff8fb24a0bcbf57ab42590fd1f339db8bc",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "c411d23c5c28f7a6c621f7f3d73648e470de07538de8795b32c0bc58bfe83144",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "9e439891800a0ecf5404ad0ab807fdff8fb24a0bcbf57ab42590fd1f339db8bc",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "a7d8deb0b8035a4f7c451c927078517663d8fafc27b8729d8ddbb3957d5f9016",
-      "op": "sphere",
-      "file": "08-sphere.part"
-    },
-    {
-      "request": "77c664243593400fe82dd8021443fd911d54fb7015dbd185b3d6d774c34b4055",
-      "op": "cylinder",
-      "file": "09-cylinder.part"
-    },
-    {
-      "request": "9e439891800a0ecf5404ad0ab807fdff8fb24a0bcbf57ab42590fd1f339db8bc",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    }
-  ]
+  "external_input": null,
+  "family": "seams-poles",
+  "id": "seams-poles-12ae6021fbce01b4",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "sphere -> revolve"
+    ],
+    "b.part": [
+      "cylinder -> extrude"
+    ],
+    "difference.part": [
+      "sphere -> revolve",
+      "cylinder -> extrude"
+    ],
+    "intersection.part": [
+      "sphere -> revolve",
+      "cylinder -> extrude"
+    ],
+    "moved-intersection.part": [
+      "sphere -> revolve",
+      "cylinder -> extrude"
+    ],
+    "reverse-difference.part": [
+      "cylinder -> extrude",
+      "sphere -> revolve"
+    ],
+    "reverse-intersection.part": [
+      "cylinder -> extrude",
+      "sphere -> revolve"
+    ],
+    "union.part": [
+      "sphere -> revolve",
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "booleans/degenerate/rod-through-sphere-poles",
+  "unsupported": null
 }

@@ -1,90 +1,41 @@
 {
-  "case": "cones-touching-54c6bb39d4e3130e",
-  "steps": [
-    {
-      "request": "14675c99fa1b47d86597060e6f196a9cf36af408f0c241b375e5bc63d486eba4",
-      "op": "cone",
-      "file": "01-cone.part"
-    },
-    {
-      "request": "2aad83f4d8a8d6f7780a51369cbb18d132fbd98d4ac588502776b42395678b0e",
-      "op": "sphere",
-      "file": "02-sphere.part"
-    },
-    {
-      "request": "b30dee14aa2f342ed0fb394d4f6f0683c53a192db2b55601993e9c549dc5d0a8",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "c37cb64c8773fa74d6d4d699a25c47da4ef5eba8532afd2d547aed7442816f37",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "d6be9febf15dcdcb244e711ef738a62e1676e9b483ef5f0badc6df44c441c67b",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "88dd8fc3ddd48fcec548a7ada3f92d0a7b57e742f1dd7180af8bad781de3d38b",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "ba36e51b64d339f102411177609ee25c8d055ca3f804eb4bc84adb1ec62c550b",
-      "op": "difference",
-      "file": "07-difference.part"
-    },
-    {
-      "request": "34f2cb6f4e433464cf9be46d145fdbdeb7cbf55575c124adbbfb0b70e7a1c0c0",
-      "op": "cone",
-      "file": "08-cone.part"
-    },
-    {
-      "request": "8ea0413174753b0c0bc7c0b9892fd0c215d23676e8a265ee2efd2bdf28c71ea5",
-      "op": "sphere",
-      "file": "09-sphere.part"
-    },
-    {
-      "request": "4bac3c9583d8b67c0e6b757bf28fb6226ae2b3c891a0e24f49cbd21671e928a8",
-      "op": "intersection",
-      "file": "10-intersection.part"
-    },
-    {
-      "request": "c37cb64c8773fa74d6d4d699a25c47da4ef5eba8532afd2d547aed7442816f37",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "b30dee14aa2f342ed0fb394d4f6f0683c53a192db2b55601993e9c549dc5d0a8",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "b30dee14aa2f342ed0fb394d4f6f0683c53a192db2b55601993e9c549dc5d0a8",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "c37cb64c8773fa74d6d4d699a25c47da4ef5eba8532afd2d547aed7442816f37",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "34f2cb6f4e433464cf9be46d145fdbdeb7cbf55575c124adbbfb0b70e7a1c0c0",
-      "op": "cone",
-      "file": "08-cone.part"
-    },
-    {
-      "request": "8ea0413174753b0c0bc7c0b9892fd0c215d23676e8a265ee2efd2bdf28c71ea5",
-      "op": "sphere",
-      "file": "09-sphere.part"
-    },
-    {
-      "request": "c37cb64c8773fa74d6d4d699a25c47da4ef5eba8532afd2d547aed7442816f37",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    }
-  ]
+  "external_input": null,
+  "family": "cones-touching",
+  "id": "cones-touching-54c6bb39d4e3130e",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "cone -> revolve"
+    ],
+    "b.part": [
+      "sphere -> revolve"
+    ],
+    "difference.part": [
+      "cone -> revolve",
+      "sphere -> revolve"
+    ],
+    "intersection.part": [
+      "cone -> revolve",
+      "sphere -> revolve"
+    ],
+    "moved-intersection.part": [
+      "cone -> revolve",
+      "sphere -> revolve"
+    ],
+    "reverse-difference.part": [
+      "sphere -> revolve",
+      "cone -> revolve"
+    ],
+    "reverse-intersection.part": [
+      "sphere -> revolve",
+      "cone -> revolve"
+    ],
+    "union.part": [
+      "cone -> revolve",
+      "sphere -> revolve"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "booleans/touching/cone-at-its-apex-or-along-a-line",
+  "unsupported": null
 }

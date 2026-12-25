@@ -1,80 +1,41 @@
 {
-  "case": "cone-cylinder-coaxial-92082a5bf460852d",
-  "steps": [
-    {
-      "request": "b8022abc68d9409e0fffee71f42044181ede08e1d00f4d91d70bfa66a6a0e773",
-      "op": "cone",
-      "file": "01-cone.part"
-    },
-    {
-      "request": "ed8e344ae25dc13fd8bde4b18b7178141353de29e37a785f8e3ef152cffd28db",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "c2383fd0a7167112d557b71d531bbf372e0aa8c6b2fd43ace9fb0408d96d2be3",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "e2689602929458e0aa43822813010ad7a4682e069e8b4a4747b59708cc6cbb49",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "18e01e8ba1239837922610d96be81d190286272117f13b904eeb0cf42d397a8d",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "d13c41a6a3cb8ee7e58997b22a94b4e03eeadff760d64836ccdb44a6aa4d63f6",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "84f80bac8ba518a2ec2a94d4bb6ae303064c3b2e1786ec59239d715421418f04",
-      "op": "difference",
-      "file": "07-difference.part"
-    },
-    {
-      "request": "5808f5a3b312ba47119622afbbd551c431acc091b78655b4819d33bf867c47fc",
-      "op": "cone",
-      "file": "08-cone.part"
-    },
-    {
-      "request": "988ef05212a9031166d37b96cae61b7a5661c0426fef7858e6cbe85e1e6b47a4",
-      "op": "cylinder",
-      "file": "09-cylinder.part"
-    },
-    {
-      "request": "2e6fefa2e386ce54f9e2270cd9bdba945b7dd87fce7c1dba8757351ef1eae67d",
-      "op": "intersection",
-      "file": "10-intersection.part"
-    },
-    {
-      "request": "e2689602929458e0aa43822813010ad7a4682e069e8b4a4747b59708cc6cbb49",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "c2383fd0a7167112d557b71d531bbf372e0aa8c6b2fd43ace9fb0408d96d2be3",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "e2689602929458e0aa43822813010ad7a4682e069e8b4a4747b59708cc6cbb49",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "5808f5a3b312ba47119622afbbd551c431acc091b78655b4819d33bf867c47fc",
-      "op": "cone",
-      "file": "08-cone.part"
-    },
-    {
-      "request": "988ef05212a9031166d37b96cae61b7a5661c0426fef7858e6cbe85e1e6b47a4",
-      "op": "cylinder",
-      "file": "09-cylinder.part"
-    }
-  ]
+  "external_input": null,
+  "family": "cone-cylinder-coaxial",
+  "id": "cone-cylinder-coaxial-92082a5bf460852d",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "cone -> revolve"
+    ],
+    "b.part": [
+      "cylinder -> extrude"
+    ],
+    "difference.part": [
+      "cone -> revolve",
+      "cylinder -> extrude"
+    ],
+    "intersection.part": [
+      "cone -> revolve",
+      "cylinder -> extrude"
+    ],
+    "moved-intersection.part": [
+      "cone -> revolve",
+      "cylinder -> extrude"
+    ],
+    "reverse-difference.part": [
+      "cylinder -> extrude",
+      "cone -> revolve"
+    ],
+    "reverse-intersection.part": [
+      "cylinder -> extrude",
+      "cone -> revolve"
+    ],
+    "union.part": [
+      "cone -> revolve",
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "booleans/overlap/cone-and-cylinder-coaxial",
+  "unsupported": null
 }

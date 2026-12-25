@@ -1,25 +1,19 @@
 {
-  "case": "fillet-inside-corner-of-a-notch-60488f515a951632",
-  "steps": [
-    {
-      "request": "2164eebabd3a512ac710e2b06471b2b3d14abde79fe29394bbe862034b8ab2ca",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "4b7839e46496da2a724d8184d9b271beed236b00a04dc3f22d7f4538ec40901c",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "b639c958e5cb2e937d1320330a69adf8c6f97c71a0266c89f731986ffd473022",
-      "op": "difference",
-      "file": "03-difference.part"
-    },
-    {
-      "request": "7b6fa89ec1f22f1d07c0512f22bc39bb83de9330b575d3940791cfad1cc86b46",
-      "op": "fillet",
-      "unsupported": "edge selection on a composite"
-    }
-  ]
+  "external_input": null,
+  "family": "fillet-inside-corner-of-a-notch",
+  "id": "fillet-inside-corner-of-a-notch-60488f515a951632",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "step-01.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ]
+  },
+  "request": "fillet",
+  "round_trip": {},
+  "test": "fillets/inside-corner-of-a-notch",
+  "unsupported": null
 }

@@ -1,85 +1,41 @@
 {
-  "case": "rods-a-hair-apart-a6a8994644813852",
-  "steps": [
-    {
-      "request": "ce055e0e6c0bf85523ba4df96a40b7bade9b0db7334d71e3fb41cbb565aaa4fa",
-      "op": "cylinder",
-      "file": "01-cylinder.part"
-    },
-    {
-      "request": "a2fa1e111f4f4c4fa54526a8c4bd820746d30eb73513d2f39ff4b73248a8a0d4",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "aebd965ea2c06fdc47caddaab8e99dfef1697c14897b0a4cce41a07b46dc2698",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "3bb87f85ebc812c2139c8d7ed88cb75559eafea33c3f2a3ca8da5d1dee92cfa3",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "325ff831fc468d6093a0b83ed64c9959caaa148433a4d8293a3261a8f19df285",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "09fa3f3d2195a32b2bfa68c4707c3ca80c64d53a70561f9c49c43efd7cfe0954",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "d50f3cb2afe5fc5327cf376d89268fce28b46c8c16dbf86a8320df18d97f7751",
-      "op": "difference",
-      "file": "07-difference.part"
-    },
-    {
-      "request": "1d56472e817a17224e9a21b6c1518a7a11e1b0dd6d5070a7c5c902636f4fc992",
-      "op": "cylinder",
-      "file": "08-cylinder.part"
-    },
-    {
-      "request": "9d6374fa68158d783f89cf6ad38ee668462909edea064f605e5a9214a94c709a",
-      "op": "cylinder",
-      "file": "09-cylinder.part"
-    },
-    {
-      "request": "088e9c65af63134c312e11fa3373ead51d19a058276b920faee92e52dbc0cdd7",
-      "op": "intersection",
-      "file": "10-intersection.part"
-    },
-    {
-      "request": "3bb87f85ebc812c2139c8d7ed88cb75559eafea33c3f2a3ca8da5d1dee92cfa3",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "aebd965ea2c06fdc47caddaab8e99dfef1697c14897b0a4cce41a07b46dc2698",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "3bb87f85ebc812c2139c8d7ed88cb75559eafea33c3f2a3ca8da5d1dee92cfa3",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "1d56472e817a17224e9a21b6c1518a7a11e1b0dd6d5070a7c5c902636f4fc992",
-      "op": "cylinder",
-      "file": "08-cylinder.part"
-    },
-    {
-      "request": "9d6374fa68158d783f89cf6ad38ee668462909edea064f605e5a9214a94c709a",
-      "op": "cylinder",
-      "file": "09-cylinder.part"
-    },
-    {
-      "request": "3bb87f85ebc812c2139c8d7ed88cb75559eafea33c3f2a3ca8da5d1dee92cfa3",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    }
-  ]
+  "external_input": null,
+  "family": "rods-a-hair-apart",
+  "id": "rods-a-hair-apart-a6a8994644813852",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "cylinder -> extrude"
+    ],
+    "b.part": [
+      "cylinder -> extrude"
+    ],
+    "difference.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ],
+    "intersection.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ],
+    "moved-intersection.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ],
+    "reverse-difference.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ],
+    "reverse-intersection.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ],
+    "union.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "booleans/tolerance/crossing-rods-whose-radii-differ-by-a-hair",
+  "unsupported": null
 }

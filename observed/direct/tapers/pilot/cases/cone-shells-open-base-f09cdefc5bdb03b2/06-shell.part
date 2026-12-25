@@ -1,8 +1,0 @@
-partdown 2
-part "Tapered cup" {
-  sketch plan0 on place(origin:[0.0,0.0,0.0],z:[0.0,0.0,1.0],x:[-0.7373688780783197,0.6754902942615238,0.0]) {
-    r0_0 = circle(r:6.717966001291812,center:[0,0])
-  }
-  body0 = extrude(plan0,6.963226649901898,draft:43.97297733130092 deg)
-  cup = shell(open:body0.bottom,wall:1.2063432675960017)
-}

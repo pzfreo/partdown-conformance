@@ -1,0 +1,345 @@
+//! Format the input of one Springcraft call at a time. No solver or STEP reader.
+use brep_conformance::{
+    generate::{Act, Feature},
+    model::{Frame, Op, Primitive, Shape},
+    profile::{Profile, Seg},
+};
+use std::f64::consts::TAU;
+use std::fmt::Write;
+
+pub type Result<T> = std::result::Result<T, String>;
+
+fn vector<const N: usize>(v: [f64; N]) -> String {
+    format!("[{}]", v.map(|x| x.to_string()).join(", "))
+}
+
+// A path's closing straight line is implicit. Arc witnesses come from
+// Springcraft's own parameterization, never from a fitted curve.
+fn wire(segs: &[Seg]) -> Result<String> {
+    if let [
+        Seg::Arc {
+            center,
+            radius,
+            sweep,
+            ..
+        },
+    ] = segs
+        && sweep.abs() == TAU
+    {
+        return Ok(format!("circle(r: {radius}, center: {})", vector(*center)));
+    }
+    for s in segs {
+        match s {
+            Seg::Line { .. } => (),
+            Seg::Arc { sweep, .. } if sweep.abs() < TAU && *sweep != 0. => (),
+            Seg::Arc { .. } => return Err("arc sweep cannot be preserved".into()),
+            Seg::Gn { .. } => return Err("Gn curve".into()),
+            Seg::Conic { .. } => return Err("rational conic".into()),
+            Seg::Spline(_) => return Err("periodic control spline".into()),
+            _ => return Err("unknown curve".into()),
+        }
+    }
+    let first = segs.first().ok_or("empty loop")?;
+    let start = match first {
+        Seg::Line { a, .. } => *a,
+        _ => match segs.last() {
+            Some(Seg::Line { b, .. }) => *b,
+            _ => first.eval(0.).0,
+        },
+    };
+    let mut items = vec![vector(start)];
+    for (i, seg) in segs.iter().enumerate() {
+        match seg {
+            Seg::Line { b, .. } if i + 1 < segs.len() => {
+                items.push(format!("line({})", vector(*b)))
+            }
+            Seg::Line { .. } => (),
+            Seg::Arc { .. } => {
+                let end = match segs.get(i + 1) {
+                    Some(Seg::Line { a, .. }) => *a,
+                    None => start,
+                    _ => seg.eval(1.).0,
+                };
+                items.push(format!(
+                    "arc({}, through: {})",
+                    vector(end),
+                    vector(seg.eval(0.5).0)
+                ));
+            }
+            _ => unreachable!(),
+        }
+    }
+    Ok(format!("path({})", items.join(", ")))
+}
+
+#[derive(Default, Clone)]
+pub struct Document {
+    body: String,
+    count: usize,
+    pub alternatives: Vec<String>,
+}
+
+impl Document {
+    pub fn finish(&self) -> String {
+        format!("partdown 2\npart \"Springcraft\" {{\n{}}}\n", self.body)
+    }
+
+    fn feature(&mut self, expr: String) -> String {
+        let name = format!("solid{}", self.count);
+        writeln!(self.body, "  {name} = {expr}").unwrap();
+        self.count += 1;
+        name
+    }
+
+    pub fn input(&mut self) -> String {
+        self.feature("import(\"input.step\")".into())
+    }
+
+    fn sketch(
+        &mut self,
+        profile: &Profile,
+        frame: &Frame,
+        turn: bool,
+        h: f64,
+        index: usize,
+    ) -> Result<String> {
+        let name = format!("plan{}_{}", self.count, index);
+        // Springcraft meridians have local axes X,Z. For lofts leave the
+        // section translation as a Partdown expression, in the given frame.
+        let z = if turn { frame.y.map(|x| -x) } else { frame.z };
+        let origin = if h == 0. {
+            vector(frame.origin)
+        } else {
+            let coords =
+                [0, 1, 2].map(|i| format!("{} + ({h}) * ({})", frame.origin[i], frame.z[i]));
+            format!("[{}]", coords.join(", "))
+        };
+        let plane = if !turn && *frame == Frame::at([0.; 3]) {
+            format!("xy({h})")
+        } else {
+            format!(
+                "place(origin: {origin}, z: {}, x: {})",
+                vector(z),
+                vector(frame.x)
+            )
+        };
+        writeln!(self.body, "  sketch {name} on {plane} {{").unwrap();
+        if profile.loops.is_empty() {
+            return Err("empty sketch".into());
+        }
+        let mut names = Vec::new();
+        for (i, segments) in profile.loops.iter().enumerate() {
+            let id = format!("loop{}_{}_{}", self.count, index, i);
+            writeln!(self.body, "    {id} = {}", wire(segments)?).unwrap();
+            names.push(id);
+        }
+        if names.len() > 1 {
+            writeln!(
+                self.body,
+                "    region{}_{} = {}",
+                self.count,
+                index,
+                names.join(" - ")
+            )
+            .unwrap();
+        }
+        self.body.push_str("  }\n");
+        Ok(name)
+    }
+
+    pub fn loft(&mut self, frame: &Frame, sections: &[(&Profile, f64)]) -> Result<String> {
+        let mut names = vec![];
+        for (i, (profile, h)) in sections.iter().enumerate() {
+            names.push(self.sketch(profile, frame, false, *h, i)?);
+        }
+        Ok(self.feature(format!("loft([{}])", names.join(", "))))
+    }
+
+    fn primitive(&mut self, p: &Primitive, permit: bool) -> Result<String> {
+        // A direct arm always wins, including when its input cannot be
+        // serialized or a compiler later refuses it. Never retry.
+        match p {
+            Primitive::Extrude {
+                frame,
+                profile,
+                height,
+            } => {
+                let plan = self.sketch(profile, frame, false, 0., 0)?;
+                Ok(self.feature(format!("extrude({plan}, {height})")))
+            }
+            Primitive::Revolve {
+                frame,
+                profile,
+                angle,
+            } => {
+                let plan = self.sketch(profile, frame, true, 0., 0)?;
+                let arg = if *angle == TAU {
+                    String::new()
+                } else {
+                    format!(", angle: {} deg", angle.to_degrees())
+                };
+                Ok(self.feature(format!("revolve({plan}, axis: y, at: 0{arg})")))
+            }
+            Primitive::Loft {
+                frame,
+                profile,
+                height,
+                top,
+                ..
+            } => self.loft(frame, &[(profile, 0.), (top, *height)]),
+            Primitive::Box { .. }
+            | Primitive::Cylinder { .. }
+            | Primitive::Sphere { .. }
+            | Primitive::Cone { .. }
+            | Primitive::Torus { .. }
+                if permit =>
+            {
+                let supplied = p.stand_in().ok_or_else(|| p.kind().to_string())?;
+                self.alternatives
+                    .push(format!("{} -> {}", p.kind(), supplied.kind()));
+                self.primitive(&supplied, false)
+            }
+            _ => Err(format!("no direct {} constructor", p.kind())),
+        }
+    }
+
+    pub fn shape(&mut self, s: &Shape, permit: bool) -> Result<String> {
+        match s {
+            Shape::Prim(p) => self.primitive(p, permit),
+            Shape::Bool(op, left, right) => {
+                let a = self.shape(left, permit)?;
+                let b = self.shape(right, permit)?;
+                Ok(self.boolean(*op, &a, &b))
+            }
+        }
+    }
+
+    pub fn boolean(&mut self, op: Op, left: &str, right: &str) -> String {
+        self.feature(format!("{}({left}, {right})", op.word()))
+    }
+
+    pub fn edit(&mut self, base: &str, f: &Feature) -> Result<String> {
+        if !matches!(f.act, Act::Fillet | Act::Chamfer | Act::Shell) {
+            return Err(format!("no direct {} mapping", f.act.word()));
+        }
+        if f.points.is_empty() {
+            return Err(format!("{} without a selector", f.act.word()));
+        }
+        let points = f.points.iter().map(|p| vector(*p));
+        let cmd = match f.act {
+            Act::Fillet | Act::Chamfer => {
+                let edges = points
+                    .map(|p| format!("edges(near: {p})"))
+                    .collect::<Vec<_>>()
+                    .join(" + ");
+                format!("{}({edges}, {})", f.act.word(), f.size)
+            }
+            Act::Shell => {
+                let open = points
+                    .map(|p| format!("{base}.near({p})"))
+                    .collect::<Vec<_>>()
+                    .join(" + ");
+                format!("shell(open: {open}, wall: {})", f.size)
+            }
+            _ => return Err(format!("no direct {} mapping", f.act.word())),
+        };
+        Ok(self.feature(cmd))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use brep_conformance::profile::circle;
+
+    #[test]
+    fn primitive_is_not_replaced_in_constructor_tests() {
+        let frame = Frame::at([0.; 3]);
+        for p in [
+            Primitive::Box {
+                frame,
+                size: [3., 2., 1.],
+            },
+            Primitive::Sphere { frame, radius: 2. },
+            Primitive::Cylinder {
+                frame,
+                radius: 2.,
+                height: 3.,
+            },
+            Primitive::Torus {
+                frame,
+                major: 3.,
+                minor: 1.,
+            },
+            Primitive::Cone {
+                frame,
+                bottom: 2.,
+                top: 1.,
+                height: 5.,
+            },
+        ] {
+            let mut d = Document::default();
+            assert!(d.primitive(&p, false).is_err());
+            assert!(d.body.is_empty() && d.alternatives.is_empty());
+            d.primitive(&p, true).unwrap();
+            let mut direct = Document::default();
+            direct.primitive(&p.stand_in().unwrap(), true).unwrap();
+            assert!(direct.alternatives.is_empty());
+            assert_eq!(d.finish(), direct.finish());
+            assert_eq!(d.alternatives.len(), 1);
+        }
+    }
+
+    #[test]
+    fn input_dimensions_and_selector_order_are_preserved() {
+        let mut d = Document::default();
+        let p = Primitive::Extrude {
+            frame: Frame::at([0.; 3]),
+            profile: Profile {
+                loops: vec![circle([1., 2.], -3., true)],
+            },
+            height: 0.,
+        };
+        let base = d.primitive(&p, true).unwrap();
+        assert!(d.body.contains("circle(r: -3, center: [1, 2])"));
+        assert!(d.body.contains("extrude(plan0_0, 0)"));
+        let mut f = Feature {
+            act: Act::Fillet,
+            points: vec![[3., 2., 1.], [0., 1., 2.]],
+            size: 2.,
+            pull: None,
+            radii: vec![],
+            matrix: None,
+        };
+        d.edit(&base, &f).unwrap();
+        assert!(
+            d.body
+                .ends_with("fillet(edges(near: [3, 2, 1]) + edges(near: [0, 1, 2]), 2)\n")
+        );
+        let before = d.finish();
+        for op in [
+            Act::FilletRadii,
+            Act::FilletVariable,
+            Act::ChamferTwo,
+            Act::Offset,
+            Act::OffsetFaces,
+            Act::Draft,
+            Act::MoveFaces,
+            Act::DeleteFaces,
+        ] {
+            f.act = op;
+            assert!(d.edit(&base, &f).is_err());
+            assert_eq!(before, d.finish());
+        }
+    }
+
+    #[test]
+    fn step_is_opaque() {
+        let mut d = Document::default();
+        d.input();
+        assert_eq!(
+            d.finish(),
+            "partdown 2\npart \"Springcraft\" {\n  solid0 = import(\"input.step\")\n}\n"
+        );
+    }
+}

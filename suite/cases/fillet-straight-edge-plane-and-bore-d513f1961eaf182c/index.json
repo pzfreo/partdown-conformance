@@ -1,35 +1,21 @@
 {
-  "case": "fillet-straight-edge-plane-and-bore-d513f1961eaf182c",
-  "steps": [
-    {
-      "request": "d11a823c888a845797c0bf8aa656fd4beb1f5d4bd84c4a335b574bfa5c9af205",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "e439e8f0a63773ca5df91ad42298f0a63659ff7cd5f6eea9107c386ed66319d1",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "06d940b37740426715af0df852addea16b0a2e11b14fdfc69d1a98948f6f81ec",
-      "op": "difference",
-      "file": "03-difference.part"
-    },
-    {
-      "request": "31b96bba0e6d5ee7eb344953a8f0048125411b9594dffd02bb86c2c0a59b0b3e",
-      "op": "box",
-      "file": "04-box.part"
-    },
-    {
-      "request": "8de0206f95b18425c2aaec5f46b130b926382acc45abefbea459d8a20563251d",
-      "op": "union",
-      "file": "05-union.part"
-    },
-    {
-      "request": "267bd8a8ef4a83ef446d8b82ec6a3b8cd5397ebd925d8ff933227c5228564c70",
-      "op": "fillet",
-      "unsupported": "need aligned arms"
-    }
-  ]
+  "external_input": null,
+  "family": "fillet-straight-edge-plane-and-bore",
+  "id": "fillet-straight-edge-plane-and-bore-d513f1961eaf182c",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude",
+      "cylinder -> extrude",
+      "box -> extrude"
+    ],
+    "step-01.part": [
+      "box -> extrude",
+      "cylinder -> extrude",
+      "box -> extrude"
+    ]
+  },
+  "request": "fillet",
+  "round_trip": {},
+  "test": "fillets/straight-edge-between-a-plane-and-a-bore",
+  "unsupported": null
 }

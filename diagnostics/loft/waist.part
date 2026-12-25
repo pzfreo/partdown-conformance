@@ -1,7 +1,0 @@
-partdown 2
-part "Waist" {
-  sketch lower on xy(0) { disc = circle(d:8,center:[0,0]) }
-  sketch middle on xy(5) { disc = circle(d:6,center:[1,0]) }
-  sketch upper on xy(10) { disc = circle(d:8,center:[0,0]) }
-  body = loft([lower,middle,upper])
-}

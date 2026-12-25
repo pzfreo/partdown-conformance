@@ -1,0 +1,12 @@
+partdown 2
+part "Springcraft" {
+  sketch plan0_0 on place(origin: [750, 750, 600], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop0_0_0 = path([0, 0], line([950, 0]), line([950, 700]), line([0, 700]))
+  }
+  solid0 = extrude(plan0_0, 450)
+  sketch plan1_0 on place(origin: [150, 700, 350], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop1_0_0 = path([0, 0], line([200, 0]), line([200, 900]), line([0, 900]))
+  }
+  solid1 = extrude(plan1_0, 750)
+  solid2 = intersection(solid0, solid1)
+}

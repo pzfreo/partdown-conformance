@@ -1,25 +1,19 @@
 {
-  "case": "chain-after-union-l-415a26235a87b3a4",
-  "steps": [
-    {
-      "request": "52258c8dea22642189432b2ddb5a457cbf628df5e7b6053e920129184ff041b2",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "2a551142e2475a4fdf8647c18f9cbe4d962b6fcbb440a9d2ac676d4ba5e394e8",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "aa010e57ccd7c49dd3b917410ed4f6f8d6184c04f6d76b3ac7654f27b5eabc1d",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "11b9883a673322a5c14bee1f57b42dce374011afd6158fbfe5f772786fc45154",
-      "op": "fillet",
-      "file": "04-fillet.part"
-    }
-  ]
+  "external_input": null,
+  "family": "chain-after-union-l",
+  "id": "chain-after-union-l-415a26235a87b3a4",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "step-01.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ]
+  },
+  "request": "fillet",
+  "round_trip": {},
+  "test": "fillets/after-a-union",
+  "unsupported": null
 }

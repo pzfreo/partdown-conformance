@@ -1,85 +1,41 @@
 {
-  "case": "seams-poles-8b97330b08b38319",
-  "steps": [
-    {
-      "request": "eb1c7698d11d3c9922468fba145a0766108525c4c724e6b163d046a9aa2ef0a8",
-      "op": "torus",
-      "file": "01-torus.part"
-    },
-    {
-      "request": "94ea69254f5b5c0f026a00a15b1d71a4b26d3586518705ca7d3f7ed8990b7c6e",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "18cd99665c139e4f8550da5a644a42adb17a00adcd9f28c0f569571203f9830c",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "055a7ad2123c9d2e463a1a65c4f365c9d19774144a5309e5ca7aa0acd46ddedd",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "a1e6465da07f593e5af0db0f86810a6ad88acf21fb3bdf4583f5f168d2061acd",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "4edce842d155892e30f303274ae74ba41bfd400ee15f78b1bafe14a19fdf531b",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "f64b20e62d663c0c168fe8ed8edf2cef60bbeb719c3a18b38015b42b5673a61b",
-      "op": "difference",
-      "file": "07-difference.part"
-    },
-    {
-      "request": "a20681b4cf1937835afa927ac6c3af901eef098b533a61d4b1636aca7f477ae2",
-      "op": "torus",
-      "file": "08-torus.part"
-    },
-    {
-      "request": "63a8f6e7e2697ce88e4f967498924a29b2274b485a5e2ae1edf18bbe5fd3d87c",
-      "op": "box",
-      "file": "09-box.part"
-    },
-    {
-      "request": "88998306fb717041c55e01a46eaa4c88aabac28af8e8e7e2b465dff1f8e93667",
-      "op": "intersection",
-      "file": "10-intersection.part"
-    },
-    {
-      "request": "055a7ad2123c9d2e463a1a65c4f365c9d19774144a5309e5ca7aa0acd46ddedd",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "18cd99665c139e4f8550da5a644a42adb17a00adcd9f28c0f569571203f9830c",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "055a7ad2123c9d2e463a1a65c4f365c9d19774144a5309e5ca7aa0acd46ddedd",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "a20681b4cf1937835afa927ac6c3af901eef098b533a61d4b1636aca7f477ae2",
-      "op": "torus",
-      "file": "08-torus.part"
-    },
-    {
-      "request": "63a8f6e7e2697ce88e4f967498924a29b2274b485a5e2ae1edf18bbe5fd3d87c",
-      "op": "box",
-      "file": "09-box.part"
-    },
-    {
-      "request": "055a7ad2123c9d2e463a1a65c4f365c9d19774144a5309e5ca7aa0acd46ddedd",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    }
-  ]
+  "external_input": null,
+  "family": "seams-poles",
+  "id": "seams-poles-8b97330b08b38319",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "torus -> revolve"
+    ],
+    "b.part": [
+      "box -> extrude"
+    ],
+    "difference.part": [
+      "torus -> revolve",
+      "box -> extrude"
+    ],
+    "intersection.part": [
+      "torus -> revolve",
+      "box -> extrude"
+    ],
+    "moved-intersection.part": [
+      "torus -> revolve",
+      "box -> extrude"
+    ],
+    "reverse-difference.part": [
+      "box -> extrude",
+      "torus -> revolve"
+    ],
+    "reverse-intersection.part": [
+      "box -> extrude",
+      "torus -> revolve"
+    ],
+    "union.part": [
+      "torus -> revolve",
+      "box -> extrude"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "booleans/degenerate/torus-cut-along-its-seam",
+  "unsupported": null
 }

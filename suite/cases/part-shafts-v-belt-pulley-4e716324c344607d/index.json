@@ -1,80 +1,24 @@
 {
-  "case": "part-shafts-v-belt-pulley-4e716324c344607d",
-  "steps": [
-    {
-      "request": "a5977bc84cdd30a1539564375e4ea6bba8b181fe49565ce985c5ddd2e2cd9ba2",
-      "op": "revolve",
-      "file": "01-revolve.part"
-    },
-    {
-      "request": "ced4b277b94224dbbcdc5cb7ccd41f6d307fe14908399b811dca5a7ff84c25da",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "a3245fbc31fa6514d33df463d9dda08f85612b73af6bdf8ab9639e899124ad5c",
-      "op": "difference",
-      "file": "03-difference.part"
-    },
-    {
-      "request": "c55a4057675ebb61a4b91e92ccc70a0c939289e790f56d29b97a05df146e8c28",
-      "op": "cylinder",
-      "file": "04-cylinder.part"
-    },
-    {
-      "request": "65160d68daebe46557e45dc34b0367facb091ec3c9b028273fa3fcbbb98e3783",
-      "op": "cylinder",
-      "file": "05-cylinder.part"
-    },
-    {
-      "request": "60bfa29bc7f8c0d409a8ab710ff0e4086779a7d9e0972c56143154b2d28383d5",
-      "op": "union",
-      "file": "06-union.part"
-    },
-    {
-      "request": "d5afb08cb01c38e48792bb83c8b16c9be6f1c4dff1626bdc1529da14a53f4fa3",
-      "op": "cylinder",
-      "file": "07-cylinder.part"
-    },
-    {
-      "request": "a8e69cfd9e20ae4e5e1ad320e136e4d00d2fca8b8761d5a695d9d66f53d9c7d3",
-      "op": "union",
-      "file": "08-union.part"
-    },
-    {
-      "request": "a6f3b9ac96615ee099e1a357dd3d0a3ea298cdb9340ea0ebf16e8ff503268b45",
-      "op": "cylinder",
-      "file": "09-cylinder.part"
-    },
-    {
-      "request": "80d99db50ea99c8e3cbe943bc351ec8432961c2b738bb64fbeaedce1f41430b7",
-      "op": "union",
-      "file": "10-union.part"
-    },
-    {
-      "request": "76f38a419990038f1d712e562561d200fc1daf611e0b520ca2bf0bad63a2d044",
-      "op": "cylinder",
-      "file": "11-cylinder.part"
-    },
-    {
-      "request": "992afe01e40bb0d436dc0dc2f78c9891e42b7041e8a99eeee5e2d6f941e2981b",
-      "op": "union",
-      "file": "12-union.part"
-    },
-    {
-      "request": "779a388219eaffee5a23487c191aa0b0ba70e2e66d5c57b6bde170bbd870ce7b",
-      "op": "cylinder",
-      "file": "13-cylinder.part"
-    },
-    {
-      "request": "812708ec325c80c6a7bd2b82ea4e60dbd21d1b0ebda07e0b54b8d6d8f802c74a",
-      "op": "union",
-      "file": "14-union.part"
-    },
-    {
-      "request": "1791caa8ee725566bd3323374ce6187e4e228564d8cbbca63494a5407286cbdd",
-      "op": "difference",
-      "file": "15-difference.part"
-    }
-  ]
+  "external_input": null,
+  "family": "part-shafts-v-belt-pulley",
+  "id": "part-shafts-v-belt-pulley-4e716324c344607d",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [],
+    "step-01.part": [
+      "box -> extrude"
+    ],
+    "step-02.part": [
+      "box -> extrude",
+      "cylinder -> extrude",
+      "cylinder -> extrude",
+      "cylinder -> extrude",
+      "cylinder -> extrude",
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "difference + difference",
+  "round_trip": {},
+  "test": "parts/shafts/v-belt-pulley",
+  "unsupported": null
 }

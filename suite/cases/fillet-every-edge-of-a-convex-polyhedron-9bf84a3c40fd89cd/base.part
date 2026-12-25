@@ -1,0 +1,32 @@
+partdown 2
+part "Springcraft" {
+  sketch plan0_0 on place(origin: [-5000, 5000, 0], z: [1, 0, 0], x: [0, -0, 1]) {
+    loop0_0_0 = path([0, 0], line([10000, 0]), line([10000, 10000]), line([0, 10000]))
+  }
+  solid0 = extrude(plan0_0, 10000)
+  sketch plan1_0 on place(origin: [-5000, -5000, 2.837955642175461], z: [1, 0, 0], x: [-0, 0, -1]) {
+    loop1_0_0 = path([0, 0], line([10000, 0]), line([10000, 10000]), line([0, 10000]))
+  }
+  solid1 = extrude(plan1_0, 10000)
+  solid2 = intersection(solid0, solid1)
+  sketch plan3_0 on place(origin: [-4747.358787513357, -4947.567507063803, -1727.4722300709143], z: [0.9494717575026714, -0.009980728449405495, 0.31369374677287937], x: [0.313852483986965, 0.0301938657984543, -0.9489915430410097]) {
+    loop3_0_0 = path([0, 0], line([10000, 0]), line([10000, 10000]), line([0, 10000]))
+  }
+  solid3 = extrude(plan3_0, 10000)
+  solid4 = intersection(solid2, solid3)
+  sketch plan5_0 on place(origin: [-4746.5948660762, 5047.448283859276, -1411.7750966534213], z: [0.9494717575026714, -0.009980728449405495, 0.31369374677287937], x: [-0.313852483986965, -0.0301938657984543, 0.9489915430410097]) {
+    loop5_0_0 = path([0, 0], line([10000, 0]), line([10000, 10000]), line([0, 10000]))
+  }
+  solid5 = extrude(plan5_0, 10000)
+  solid6 = intersection(solid4, solid5)
+  sketch plan7_0 on place(origin: [-5000, -4153.644078098372, -2783.386583368959], z: [1, 0, 0], x: [0, 0.5566773166737917, -0.8307288156196744]) {
+    loop7_0_0 = path([0, 0], line([10000, 0]), line([10000, 10000]), line([0, 10000]))
+  }
+  solid7 = extrude(plan7_0, 10000)
+  solid8 = intersection(solid6, solid7)
+  sketch plan9_0 on place(origin: [-5000, 4154.892763219171, 2781.5231722321782], z: [1, 0, 0], x: [-0, -0.5566773166737917, 0.8307288156196744]) {
+    loop9_0_0 = path([0, 0], line([10000, 0]), line([10000, 10000]), line([0, 10000]))
+  }
+  solid9 = extrude(plan9_0, 10000)
+  solid10 = intersection(solid8, solid9)
+}

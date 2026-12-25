@@ -1,25 +1,17 @@
 {
-  "case": "fillet-foot-across-a-flat-onto-a-deck-deaadf4c072c4bd5",
-  "steps": [
-    {
-      "request": "062e80cd2afc9ac1eb3cd56129f26bac96a249e05bd4d668d104ebaefd12393c",
-      "op": "extrude",
-      "file": "01-extrude.part"
-    },
-    {
-      "request": "1d67a23d8b6805ba27e5d4c7ffdcd8e8494e84450d5bd8456d151736f3ee640a",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "dc0b6a234dc0bc89cff12493563b867958811f6f4f3538cc7678366955f68db2",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "83ff93770f45c116d627513f30c6124f6b97a43c741c5b6f0346d37cc4f8809f",
-      "op": "fillet",
-      "unsupported": "need aligned arms"
-    }
-  ]
+  "external_input": null,
+  "family": "fillet-foot-across-a-flat-onto-a-deck",
+  "id": "fillet-foot-across-a-flat-onto-a-deck-deaadf4c072c4bd5",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "cylinder -> extrude"
+    ],
+    "step-01.part": [
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "fillet",
+  "round_trip": {},
+  "test": "fillets/foot-across-a-flat-onto-a-deck",
+  "unsupported": null
 }

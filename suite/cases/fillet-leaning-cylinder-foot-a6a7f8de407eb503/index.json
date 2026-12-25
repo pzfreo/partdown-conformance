@@ -1,25 +1,19 @@
 {
-  "case": "fillet-leaning-cylinder-foot-a6a7f8de407eb503",
-  "steps": [
-    {
-      "request": "2be291ddd7c237dd8c190f7a6d2c6a171c8171c410731515b418ac6dd47a7803",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "454688b4bc1d2286ebbfff8c5dd2e9afd27fed0b439ed3ccd48949f7d290bc42",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "c2df50935c72ceee102481dbc4dee34c6d94a1b32f5396d2126dfd3e9bbb36c0",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "48906f89d32569f7c79a12e0b141a234e7793343022732f3da27c01e923bd1fb",
-      "op": "fillet",
-      "unsupported": "need aligned arms"
-    }
-  ]
+  "external_input": null,
+  "family": "fillet-leaning-cylinder-foot",
+  "id": "fillet-leaning-cylinder-foot-a6a7f8de407eb503",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude",
+      "cylinder -> extrude"
+    ],
+    "step-01.part": [
+      "box -> extrude",
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "fillet",
+  "round_trip": {},
+  "test": "fillets/leaning-cylinder-foot",
+  "unsupported": null
 }

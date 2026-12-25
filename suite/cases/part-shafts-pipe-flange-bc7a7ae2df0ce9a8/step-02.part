@@ -1,0 +1,43 @@
+partdown 2
+part "Springcraft" {
+  sketch plan0_0 on place(origin: [0, 0, 0], z: [-0, -1, -0], x: [1, 0, 0]) {
+    loop0_0_0 = path([6.168585440762277, -0.3837374047950608], line([10.379442560273855, -0.3837374047950608]), line([10.379442560273855, 0]), line([19.338974518069094, 0]), line([19.338974518069094, 1.9911822421927974]), line([8.363891246094926, 1.9911822421927974]), line([8.363891246094926, 7.9179228171781535]), line([6.168585440762277, 7.9179228171781535]))
+  }
+  solid0 = revolve(plan0_0, axis: y, at: 0)
+  solid1 = fillet(edges(near: [8.363891246094926, 0, 1.9911822421927974]), 0.4547633965393181)
+  sketch plan2_0 on place(origin: [13.387684295463282, 6.447168961303268, -1], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop2_0_0 = circle(r: 2.6878595873385716, center: [0, 0])
+  }
+  solid2 = extrude(plan2_0, 3.9911822421927976)
+  sketch plan3_0 on place(origin: [3.306484961988079, 14.486657157768771, -1], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop3_0_0 = circle(r: 2.6878595873385716, center: [0, 0])
+  }
+  solid3 = extrude(plan3_0, 3.9911822421927976)
+  solid4 = union(solid2, solid3)
+  sketch plan5_0 on place(origin: [-9.264564987865624, 11.617397040482043, -1], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop5_0_0 = circle(r: 2.6878595873385716, center: [0, 0])
+  }
+  solid5 = extrude(plan5_0, 3.9911822421927976)
+  solid6 = union(solid4, solid5)
+  sketch plan7_0 on place(origin: [-14.859208539171474, 0.0000000000000018197282175359366, -1], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop7_0_0 = circle(r: 2.6878595873385716, center: [0, 0])
+  }
+  solid7 = extrude(plan7_0, 3.9911822421927976)
+  solid8 = union(solid6, solid7)
+  sketch plan9_0 on place(origin: [-9.264564987865626, -11.61739704048204, -1], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop9_0_0 = circle(r: 2.6878595873385716, center: [0, 0])
+  }
+  solid9 = extrude(plan9_0, 3.9911822421927976)
+  solid10 = union(solid8, solid9)
+  sketch plan11_0 on place(origin: [3.306484961988076, -14.486657157768771, -1], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop11_0_0 = circle(r: 2.6878595873385716, center: [0, 0])
+  }
+  solid11 = extrude(plan11_0, 3.9911822421927976)
+  solid12 = union(solid10, solid11)
+  sketch plan13_0 on place(origin: [13.38768429546328, -6.447168961303271, -1], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop13_0_0 = circle(r: 2.6878595873385716, center: [0, 0])
+  }
+  solid13 = extrude(plan13_0, 3.9911822421927976)
+  solid14 = union(solid12, solid13)
+  solid15 = difference(solid1, solid14)
+}

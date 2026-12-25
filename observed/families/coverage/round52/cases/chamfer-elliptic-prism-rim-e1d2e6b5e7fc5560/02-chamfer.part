@@ -1,8 +1,0 @@
-partdown 2
-part "Benchmark" {
-  sketch plan0 on place(origin:[0.0,0.0,0.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
-    r0_0 = ellipse(12.31223669863907,6.888944742957729,center:[0,0])
-  }
-  body0 = extrude(plan0,7.0613780806452375)
-  finish = chamfer(edges(body0.end,body0.sides),1.9272498318364428)
-}

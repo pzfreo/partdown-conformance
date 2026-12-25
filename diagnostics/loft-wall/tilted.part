@@ -1,8 +1,0 @@
-partdown 2
-part "Tapered shell" {
-  sketch endFace on place(origin:[1,2,3],z:[0,0.6,0.8],x:[1,0,0]) { disk = circle(r:8,center:[0,0]) }
-  block = extrude(endFace,6)
-  sketch side on place(origin:[1,2,3],z:[0,-0.8,0.6],x:[1,0,0]) { trim = path([7.5,-1],line([9,-1]),line([9,7]),line([3.5,7])) }
-  turn = cut(side,axis:y,at:0)
-  cup = shell(open:block.top,wall:1)
-}

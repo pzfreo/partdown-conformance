@@ -27,21 +27,21 @@ to individual files. No third-party file contents are redistributed.
 * [Three corner witnesses](https://github.com/rjbarbour/aprilia-450/blob/5a8b660c69e1249ff3312cb75b626481f515745f/model/source/case_left.part.txt#L125-L126)
   and [two bearing edges](https://github.com/rjbarbour/aprilia-450/blob/5a8b660c69e1249ff3312cb75b626481f515745f/model/source/roller_bearing_nj.part.txt#L16)
   support adding edge selections for a single fillet or chamfer.
-  The [original controls](../../../diagnostics/edge-addition/issue.md)
+  The original controls (archive `842f41482:diagnostics/edge-addition/issue.md`)
   reproduce [PartUp #16](https://github.com/pzfreo/partup/issues/16).
   Six leaning-wall post and hole inputs each supply three points in
   one fillet call. The parser blocks this route. A future check must
   still verify the intended three edges and the simultaneous treatment.
 * [Face plate](https://github.com/starbucks005-alt/etl-lab/blob/0dfba3935868e6745859b5e3118919f703664e51/al-panel/3D_printer_files/scripts/copper_v4/face_plate.part.txt#L11-L29)
   shows a grid of measured triples used with skin and thickness.
-  The [flat control](../../../diagnostics/skin-grid/issue.md) reproduces
+  The flat control (archive `842f41482:diagnostics/skin-grid/issue.md`) reproduces
   [PartUp #17](https://github.com/pzfreo/partup/issues/17).
   The 40 slabs need a specified bicubic height field. The example leaves
   open whether the grid represents samples or control points and how
   thickness is applied. No slab has been scored on this evidence.
 * The new spline calls still lack a degree and knot vector. All 60
   spline-prism inputs have degree three and uniformly spaced knots.
-  In an [original black-box probe](../../../diagnostics/spline-path/curve.part)
+  In an original black-box probe (archive `842f41482:diagnostics/spline-path/curve.part`)
   the supplied c310fa9 CLI exported a clamped cubic with distinct knots
   0, √8, √8 + √5, √8 + 2√5 and multiplicities 4,1,1,4. These are
   cumulative chord lengths. This describes one compiler result only.
@@ -106,7 +106,7 @@ ShapeKit. Both files were published with the texts.
   supports do not establish a general law for corner patches.
 
 [PartUp #24](https://github.com/pzfreo/partup/issues/24) records the
-[original named-face control](../../../diagnostics/named-root/issue.md).
+original named-face control (archive `842f41482:diagnostics/named-root/issue.md`).
 The paired-feature spelling builds. No Springcraft win follows from
 these examples alone.
 
@@ -142,7 +142,7 @@ The following designs and ShapeKit STEP files are from
   with reference radius 2. Four opening up use the equivalent radius
   2.8 at −39. All half angles are π/4. The floor spans −44 to −39.
   Thus the bevel removes 0.8 at both ends. [PartUp #25](https://github.com/pzfreo/partup/issues/25)
-  has an [independent circular control](../../../diagnostics/bore-mouths/issue.md).
+  has an independent circular control (archive `842f41482:diagnostics/bore-mouths/issue.md`).
 * [Wire cover](https://github.com/drishyabashyal/open-robot-designs/blob/2bd940d352dc0a442acb827d54329cc4afcdb821/rail-wire-clip/source/cover.part#L10-L33)
   adds two near-edge selections. At wire diameter 6.1, centre spacing
   is 7.6 and the roof height is 6.95. The inside radius 0.5 places its
@@ -153,7 +153,7 @@ The following designs and ShapeKit STEP files are from
   wires, cylinders #130 and #133 match ±4.6, ±8.1 and ±11.9 respectively.
   This strengthens the geometry evidence for PartUp #16.
 * [Battery](https://github.com/drishyabashyal/open-robot-designs/blob/2bd940d352dc0a442acb827d54329cc4afcdb821/battery-tray-6in-hull/source/battery.part#L7-L9)
-  adds cap faces inside one selection. The [original control](../../../diagnostics/bore-mouths/ends.part)
+  adds cap faces inside one selection. The original control (archive `842f41482:diagnostics/bore-mouths/ends.part`)
   on 0.2.0 exports two tori with major radius 8 − 2 = 6 and minor
   radius 2. This tests a different operation from adding edge groups.
 
@@ -183,8 +183,8 @@ in the searches so far. Re-examining existing public designs proved useful.
 The [valve body](https://github.com/TurkisiEngineering/turkisi-cad-hub/blob/a292d275be81e9630649d639d7385da89f8040e5/yayinlar/2026-12-22-p26-igne-valf/kaynak/valve_body.part.txt#L67-L71)
 at a292d275be81e9630649d639d7385da89f8040e5, 24 December 2026 19:29 UTC,
 no detected root licence, uses a Partdown tool with an origin on the
-imported cut. See [five independent mathematical controls](../../../diagnostics/attached-cutter)
-for its inverse frame convention and [round 73](../../../observed/families/coverage/README.md#partdown-2-round-73)
+imported cut. See five independent mathematical controls (archive `842f41482:diagnostics/attached-cutter`)
+for its inverse frame convention and round 73 (archive `842f41482:observed/families/coverage/README.md`)
 for applications to placed helices and lofts. The six leaning-wall cases
 above also have an independent construction in round 71. The grouped
 selection parser issue can still be tested in isolation.
@@ -214,16 +214,16 @@ local y. STEP #2025 is the torus with radii 51.17 and 4 at z=77.2.
 The two ends have centres (51.17,0,77.2) and (0,−51.17,77.2)
 at #2776 and #4447, consistent with the floor in the fourth quadrant.
 This ties the file to the operation and establishes the sign in this
-example. The independent [sector probe](../../../diagnostics/axis-parabola/quarter-turn.part)
+example. The independent sector probe (archive `842f41482:diagnostics/axis-parabola/quarter-turn.part`)
 on PartUp 0.2.0 turns towards positive Y (end radius 6 at #139).
 This is already tracked in [PartUp #36](https://github.com/pzfreo/partup/issues/36).
 Keep placed-frame sign assumptions separate from this XZ observation.
 
-The [symmetric control](../../../diagnostics/axis-parabola/symmetric.part)
+The symmetric control (archive `842f41482:diagnostics/axis-parabola/symmetric.part`)
 places two opposite 45° sectors about their common bisector. The
 meridian is unchanged by reflection in z, so reversing both sweep
 directions exchanges the two sectors. The total is one quarter of
-the [full parabolic volume](../../../diagnostics/axis-parabola/issue.md),
+the full parabolic volume (archive `842f41482:diagnostics/axis-parabola/issue.md`),
 36π/5 mm³. The pinned reader measured 22.619467105846507 mm³.
 
 ### Recheck at 11:00 UTC
@@ -239,7 +239,7 @@ Public commit search for Partdown, 3D Builds and part.txt since
 10:25 UTC produced no additional design lead.
 
 A more useful finding came from screening existing files for repeated
-features. The [additive and subtractive examples](../../../diagnostics/spun-cut/issue.md)
+features. The additive and subtractive examples (archive `842f41482:diagnostics/spun-cut/issue.md`)
 share a revision of Kelva, 67b47ba79d3826354558cd33c8363c63139efcbf,
 24 December 2026 at 21:16 UTC. The [publisher's licensing statement](https://github.com/jscott3201/kelva-bms/blob/67b47ba79d3826354558cd33c8363c63139efcbf/README.md#licence)
 specifies Apache-2.0 or MIT. This clarifies the abbreviated licence
@@ -272,7 +272,7 @@ No matching STEP or STP found. Use these as syntax leads only.
 * [Shoulder pinion](https://github.com/Korvova/3dhend/blob/151a3f7f08b390934c5889973f333b077db05ba1/1-printer-sborshchik/project/shoulder_pinion.part.txt#L7)
   uses gear with module, turn and backlash. [Tube gear](https://github.com/Korvova/3dhend/blob/151a3f7f08b390934c5889973f333b077db05ba1/1-printer-sborshchik/project/tube_gear.part.txt#L9)
   subtracts a circle from the gear in the sketch. See the
-  [independent check](../../../diagnostics/release021/README.md#gear-outline).
+  independent check (archive `842f41482:diagnostics/release021/README.md`).
 * [Cabin](https://github.com/Korvova/3dhend/blob/151a3f7f08b390934c5889973f333b077db05ba1/1-printer-sborshchik/project/cabin.part.txt#L13-L15)
   shares one section between two lofts. This does not establish
   tangent continuity. [Car](https://github.com/Korvova/3dhend/blob/151a3f7f08b390934c5889973f333b077db05ba1/1-printer-sborshchik/project/car.part.txt#L9-L13)
@@ -355,11 +355,11 @@ from the adjacent text at the same time.
 
 | Public feature | Independent check | PartUp |
 |---|---|---|
-| [M4 and M5 holes](../../../diagnostics/thread-hole/README.md) | Five designs, 32 bore cylinders, end circles and thread labels | [#44](https://github.com/pzfreo/partup/issues/44#issuecomment-8071163880) |
-| [Recessed frame](../../../diagnostics/placed-hole/README.md) | Entry through both walls of a channel | [#73](https://github.com/pzfreo/partup/issues/73) |
-| [Circular edge filter](../../../diagnostics/circular-rims/README.md) | All four rims on each of three shaft variants | [#74](https://github.com/pzfreo/partup/issues/74) |
-| [Unary rounding](../../../diagnostics/arm-syntax/README.md) | Syntax only, no tie convention | [#75](https://github.com/pzfreo/partup/issues/75) |
-| [Indexed side](../../../diagnostics/arm-syntax/README.md) | Syntax only, side numbering remains unresolved | [#32](https://github.com/pzfreo/partup/issues/32#issuecomment-8071235229) |
+| M4 and M5 holes (archive `842f41482:diagnostics/thread-hole/README.md`) | Five designs, 32 bore cylinders, end circles and thread labels | [#44](https://github.com/pzfreo/partup/issues/44#issuecomment-8071163880) |
+| Recessed frame (archive `842f41482:diagnostics/placed-hole/README.md`) | Entry through both walls of a channel | [#73](https://github.com/pzfreo/partup/issues/73) |
+| Circular edge filter (archive `842f41482:diagnostics/circular-rims/README.md`) | All four rims on each of three shaft variants | [#74](https://github.com/pzfreo/partup/issues/74) |
+| Unary rounding (archive `842f41482:diagnostics/arm-syntax/README.md`) | Syntax only, no tie convention | [#75](https://github.com/pzfreo/partup/issues/75) |
+| Indexed side (archive `842f41482:diagnostics/arm-syntax/README.md`) | Syntax only, side numbering remains unresolved | [#32](https://github.com/pzfreo/partup/issues/32#issuecomment-8071235229) |
 
 The [illustrative gear](https://github.com/giovo90/ramie-robotyczne/blob/d5a87fb2e9820a6a2c9b1975ad90bbbb026ec8b2/cad/model/wydruk.part.txt#L6)
 uses a tooth count and module. It gives no profile equivalence to

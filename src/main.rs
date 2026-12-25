@@ -1,72 +1,62 @@
-//! Producer-independent checks on external STEP files. No compiler linkage.
-use quiddity::kernel::{Part, classify::Classifier, read_step};
-use std::{fs, path::Path};
-fn load(path: &Path) -> Result<Part, String> {
-    let bytes = fs::read(path).map_err(|e| e.to_string())?;
-    let part = read_step(&bytes).map_err(|e| format!("{e:?}"))?;
-    if part.solids.is_empty() || !part.unresolved_faces().is_empty() {
-        return Err("empty or unresolved geometry".into());
-    }
-    for i in 0..part.solids.len() {
-        if !part.solid_is_geometrically_valid(i) {
-            return Err(format!(
-                "solid {i}: topology valid={}, bad faces {:?}",
-                part.solid_is_valid(i),
-                part.bad_faces(i)
-            ));
-        }
-        let mass = part
-            .solid_inertia(i)
-            .ok_or_else(|| format!("solid {i}: mass unavailable"))?;
-        if !mass.volume.is_finite()
-            || mass.volume <= 0.
-            || mass.centroid.iter().any(|x| !x.is_finite())
-        {
-            return Err(format!("solid {i}: invalid mass"));
-        }
-    }
-    Ok(part)
+mod corpus;
+mod partdown;
+
+use brep_conformance::{
+    generate::{self, Case},
+    run,
+};
+use brep_protocol::Remote;
+use std::{collections::BTreeSet, env, fs, path::Path, time::Duration};
+
+fn cases() -> Result<Vec<Case>, String> {
+    let mut all = generate::cases(1);
+    all.extend(generate::nist_cases(Path::new("upstream/nist"))?);
+    all.sort_by(|a, b| a.id.cmp(&b.id));
+    assert_eq!(all.len(), 5217);
+    assert!(all.windows(2).all(|pair| pair[0].id != pair[1].id));
+    Ok(all)
 }
-fn main() -> Result<(), String> {
-    let file = std::env::args_os().nth(1).ok_or("expected a STEP path")?;
-    let part = load(Path::new(&file))?;
-    let (mut volume, mut area) = (0., 0.);
-    for i in 0..part.solids.len() {
-        let (v, s) = part.solid_mass(i).ok_or("missing mass")?;
-        if !v.is_finite() || v <= 0. || !s.is_finite() || s <= 0. {
-            return Err(format!("invalid mass for solid {i}"));
-        }
-        volume += v;
-        area += s;
+
+fn selection(path: &str) -> Result<BTreeSet<String>, String> {
+    let list = fs::read_to_string(path).map_err(|e| e.to_string())?;
+    let ids = list.lines().map(String::from).collect::<BTreeSet<_>>();
+    if ids.is_empty() || ids.contains("") || ids.len() != list.lines().count() {
+        return Err("empty or duplicate selection".into());
     }
-    println!("{volume} {area}");
-    if std::env::args_os().nth(2).as_deref() == Some(std::ffi::OsStr::new("--probe")) {
-        let mut lo = [f64::INFINITY; 3];
-        let mut hi = [f64::NEG_INFINITY; 3];
-        for i in 0..part.solids.len() {
-            let b = part.solid_bounds(i);
-            for j in 0..3 {
-                lo[j] = lo[j].min(b.min[j]);
-                hi[j] = hi[j].max(b.max[j]);
-            }
-        }
-        for v in lo.into_iter().chain(hi) {
-            print!("{v} ");
-        }
-        println!();
-        let classifier = Classifier::new(&part);
-        for line in std::io::stdin().lines() {
-            let values = line
-                .map_err(|e| e.to_string())?
-                .split_whitespace()
-                .map(str::parse::<f64>)
-                .collect::<Result<Vec<_>, _>>()
-                .map_err(|e| e.to_string())?;
-            let p = values
-                .try_into()
-                .map_err(|_| "expected three coordinates")?;
-            println!("{:?}", classifier.classify(p));
-        }
+    Ok(ids)
+}
+
+// The judge speaks directly to a protocol-capable PartUp. The ordinary
+// build CLI cannot implement the protocol's measurement interface.
+fn judge(ids: &str, out: &str, command: &[String]) -> Result<(), Box<dyn std::error::Error>> {
+    let selected = selection(ids)?;
+    if Path::new(out).exists() {
+        return Err("report already exists".into());
+    }
+    let mut all = cases()?;
+    all.retain(|c| selected.contains(&c.id));
+    if selected.len() != all.len() {
+        return Err("unknown case ID".into());
+    }
+    let limit = Duration::from_secs(60);
+    let result = run::run(
+        || Remote::new(command.to_vec(), limit),
+        &all,
+        1,
+        None,
+        &run::Exports::default(),
+        Some(limit),
+    )?;
+    serde_json::to_writer(fs::File::create_new(out)?, &result)?;
+    Ok(())
+}
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let args = env::args().skip(1).collect::<Vec<_>>();
+    match args.as_slice() {
+        [mode,path] if mode=="export" => corpus::export(&cases()?,Path::new(path))?,
+        [mode,ids,out,command @ ..] if mode=="judge" && !command.is_empty() => judge(ids,out,command)?,
+        _=>return Err("usage: partdown-corpus export NEW_FOLDER | judge ID_FILE NEW_RESULT PARTUP_PROTOCOL_BINARY [ARGS...]".into()),
     }
     Ok(())
 }

@@ -1,115 +1,48 @@
 {
-  "case": "stacked-boxes-e2974911ba19154c",
-  "steps": [
-    {
-      "request": "d356c843374c2fdc460c0d6d058cda73b260586285ce5953ba512ea1341d1183",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "f985b0c04d8006e86152dd2fc6eefab93ba58beef6748fae5ebff971e95f052f",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "826ea0d7d1adcae55f823ac75a8c622fc6fe8dc841eb4cef14914515907baafb",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "e17bd752d94ca36d73e32de7625122109edf83569d85f58e9a65736680120ed4",
-      "op": "sphere",
-      "file": "04-sphere.part"
-    },
-    {
-      "request": "00e1f66091a07a5a7f4e8872210a39edb57f4399fc6edb1d6cdc8258a1d1a9ea",
-      "op": "union",
-      "file": "05-union.part"
-    },
-    {
-      "request": "42b49b89f463aab04929f8d68ef563b44e33eb3ebdebe12af1950e0cf7f108b9",
-      "op": "intersection",
-      "file": "06-intersection.part"
-    },
-    {
-      "request": "eb1e5f1063b45a5bffed2c3a9a524ac39495eb60d065d13332f13b5a665b11d3",
-      "op": "intersection",
-      "file": "07-intersection.part"
-    },
-    {
-      "request": "a2ed7a6b7b178502c296e70fc27e306612c9c8516653679b03157777d3519a56",
-      "op": "difference",
-      "file": "08-difference.part"
-    },
-    {
-      "request": "07019ce82694f0425c47f13ec25670267efe7c66adeed2a009b3c8db79043a8d",
-      "op": "difference",
-      "file": "09-difference.part"
-    },
-    {
-      "request": "4541c9ab23af1d308c206715228a879b5ab6850eadb16020c94b0db50002440e",
-      "op": "box",
-      "file": "10-box.part"
-    },
-    {
-      "request": "b22edd29c57558457af8c489404191e0bc28bba42db8cb599102581e5b91e890",
-      "op": "box",
-      "file": "11-box.part"
-    },
-    {
-      "request": "02dd12ed8a9e1c14e85691570afb3c338784289293a94d6dc4dc547f0270ce2f",
-      "op": "union",
-      "file": "12-union.part"
-    },
-    {
-      "request": "c951ca5b22fdb93ab4793b3285f4695ce18ef3bcc7b4174a7dde1b3a147be7c4",
-      "op": "sphere",
-      "file": "13-sphere.part"
-    },
-    {
-      "request": "2d11b0a7f026f64dc152c7e5832865e3a9a47cc195e64976c02b29e7d3554821",
-      "op": "intersection",
-      "file": "14-intersection.part"
-    },
-    {
-      "request": "42b49b89f463aab04929f8d68ef563b44e33eb3ebdebe12af1950e0cf7f108b9",
-      "op": "intersection",
-      "file": "06-intersection.part"
-    },
-    {
-      "request": "00e1f66091a07a5a7f4e8872210a39edb57f4399fc6edb1d6cdc8258a1d1a9ea",
-      "op": "union",
-      "file": "05-union.part"
-    },
-    {
-      "request": "42b49b89f463aab04929f8d68ef563b44e33eb3ebdebe12af1950e0cf7f108b9",
-      "op": "intersection",
-      "file": "06-intersection.part"
-    },
-    {
-      "request": "4541c9ab23af1d308c206715228a879b5ab6850eadb16020c94b0db50002440e",
-      "op": "box",
-      "file": "10-box.part"
-    },
-    {
-      "request": "b22edd29c57558457af8c489404191e0bc28bba42db8cb599102581e5b91e890",
-      "op": "box",
-      "file": "11-box.part"
-    },
-    {
-      "request": "02dd12ed8a9e1c14e85691570afb3c338784289293a94d6dc4dc547f0270ce2f",
-      "op": "union",
-      "file": "12-union.part"
-    },
-    {
-      "request": "c951ca5b22fdb93ab4793b3285f4695ce18ef3bcc7b4174a7dde1b3a147be7c4",
-      "op": "sphere",
-      "file": "13-sphere.part"
-    },
-    {
-      "request": "42b49b89f463aab04929f8d68ef563b44e33eb3ebdebe12af1950e0cf7f108b9",
-      "op": "intersection",
-      "file": "06-intersection.part"
-    }
-  ]
+  "external_input": null,
+  "family": "stacked-boxes",
+  "id": "stacked-boxes-e2974911ba19154c",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "b.part": [
+      "sphere -> revolve"
+    ],
+    "difference.part": [
+      "box -> extrude",
+      "box -> extrude",
+      "sphere -> revolve"
+    ],
+    "intersection.part": [
+      "box -> extrude",
+      "box -> extrude",
+      "sphere -> revolve"
+    ],
+    "moved-intersection.part": [
+      "box -> extrude",
+      "box -> extrude",
+      "sphere -> revolve"
+    ],
+    "reverse-difference.part": [
+      "sphere -> revolve",
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "reverse-intersection.part": [
+      "sphere -> revolve",
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "union.part": [
+      "box -> extrude",
+      "box -> extrude",
+      "sphere -> revolve"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "booleans/sequences/stacked-boxes",
+  "unsupported": null
 }

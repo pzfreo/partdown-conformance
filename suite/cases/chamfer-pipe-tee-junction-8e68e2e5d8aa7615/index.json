@@ -1,25 +1,15 @@
 {
-  "case": "chamfer-pipe-tee-junction-8e68e2e5d8aa7615",
-  "steps": [
-    {
-      "request": "4e92727dce0c2ac61af53f16fbdd04ece3be11e3623035fb070a11c7cc0282b9",
-      "op": "cylinder",
-      "file": "01-cylinder.part"
-    },
-    {
-      "request": "d64fbbeb376338ae3b4e5794f08f08b18fb60d126f46467e6750bb370ab7e33a",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "12a60b70da47b942eb36690029d957f8a0df29b2eeee1285652260e00d4c167c",
-      "op": "difference",
-      "file": "03-difference.part"
-    },
-    {
-      "request": "de6fdb24881bfa7f42e5a5ccef32ebefe4dd479a6229abbc3e5601409beb681b",
-      "op": "chamfer_two",
-      "unsupported": "need one straight-sided prism"
-    }
-  ]
+  "external_input": null,
+  "family": "chamfer-pipe-tee-junction",
+  "id": "chamfer-pipe-tee-junction-8e68e2e5d8aa7615",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "chamfer_two",
+  "round_trip": {},
+  "test": "chamfers/pipe-tee-junction",
+  "unsupported": "no direct chamfer_two mapping"
 }

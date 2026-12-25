@@ -1,25 +1,19 @@
 {
-  "case": "fillet-pipe-tee-junction-ac9a13ee05b00474",
-  "steps": [
-    {
-      "request": "4e92727dce0c2ac61af53f16fbdd04ece3be11e3623035fb070a11c7cc0282b9",
-      "op": "cylinder",
-      "file": "01-cylinder.part"
-    },
-    {
-      "request": "fa814034a34f57ca38f9264d249a42c835d0d25a26580e8ed090f8cf99585204",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "96f83e0751ec7201641c2c4fd64ce3b0f832364f69b6de5ab12fec11b037b8ba",
-      "op": "difference",
-      "file": "03-difference.part"
-    },
-    {
-      "request": "ee7e0ab10f11add27e0d22f1bd38e16985aa91719886968c1727a47c6c79d1a6",
-      "op": "fillet",
-      "unsupported": "edge selection on a composite"
-    }
-  ]
+  "external_input": null,
+  "family": "fillet-pipe-tee-junction",
+  "id": "fillet-pipe-tee-junction-ac9a13ee05b00474",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ],
+    "step-01.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "fillet",
+  "round_trip": {},
+  "test": "fillets/pipe-tee-junction",
+  "unsupported": null
 }

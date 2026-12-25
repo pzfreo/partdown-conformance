@@ -10,3 +10,12 @@ Public Partdown files and the matching STEP files published with them may inform
 - Do not open partdown-compatibility, its private reports, run artifacts, associated scratch directories or prior validation conversations.
 - Keep private comparison work in a dedicated compatibility session. If exposed, stop affected work and follow the exposure procedure in CLEAN_ROOM.md.
 - Record decisions, remaining problems and next steps here in HANDOVER.md at each significant milestone. Review staged files for unrelated work and restricted data.
+
+## Springcraft operation boundary
+
+Use the requested Partdown 2 operation directly when supported. The only
+constructor alternatives are the ones Springcraft itself supplies and
+permits. Never synthesize a missing operation, modify a witness or
+reconstruct geometry in a harness. Python may stage inputs, invoke PartUp
+and collect measurements only. Keep compiler observations separate from
+original Springcraft verdicts. Do not restore the legacy translation paths.

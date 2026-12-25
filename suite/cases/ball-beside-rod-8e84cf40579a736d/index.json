@@ -1,85 +1,41 @@
 {
-  "case": "ball-beside-rod-8e84cf40579a736d",
-  "steps": [
-    {
-      "request": "9f8606b7ff19c56c528fd1be78b6fbd0f4154f09426d41687f184ab2790d809d",
-      "op": "sphere",
-      "file": "01-sphere.part"
-    },
-    {
-      "request": "8ffddc5f438b8f6e727fcf10d4706df11c17ed676d2740ba3274ed166be3ca56",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "cdd080bed0ebc6cb5a04435a90f9588d77b064e5b786250648f438db4d663f61",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "72e44196a403e1c4bfb14b050b442bf56100519d49f4f54a99b1666f01013184",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "646ab1a6bb3ec0ce53928c666428fcbd7435aa4b227702abd35f6dea33f7095b",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "11bf251b08d0db5bac458aa75e0dc218bd70cb65ef822fa8ef8895da01869cb3",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "4f33d8bbac58d3c6803df0748731867df52e34b9c03b3b660ff1e8647c80140a",
-      "op": "difference",
-      "file": "07-difference.part"
-    },
-    {
-      "request": "31d9d2e03f6e94eae4da0ef2f8a110f55079312ff4d968784d0e830bc73c285c",
-      "op": "sphere",
-      "file": "08-sphere.part"
-    },
-    {
-      "request": "b26d8d394e90e2cce1e8cdd952931da3ae8dd7fce2b8c456a0470e0fdc94615a",
-      "op": "cylinder",
-      "file": "09-cylinder.part"
-    },
-    {
-      "request": "3eae461d92931da87ed038e425e4be4d774c7b176e91897ae48b6665caf5a4b3",
-      "op": "intersection",
-      "file": "10-intersection.part"
-    },
-    {
-      "request": "72e44196a403e1c4bfb14b050b442bf56100519d49f4f54a99b1666f01013184",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "cdd080bed0ebc6cb5a04435a90f9588d77b064e5b786250648f438db4d663f61",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "72e44196a403e1c4bfb14b050b442bf56100519d49f4f54a99b1666f01013184",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "31d9d2e03f6e94eae4da0ef2f8a110f55079312ff4d968784d0e830bc73c285c",
-      "op": "sphere",
-      "file": "08-sphere.part"
-    },
-    {
-      "request": "b26d8d394e90e2cce1e8cdd952931da3ae8dd7fce2b8c456a0470e0fdc94615a",
-      "op": "cylinder",
-      "file": "09-cylinder.part"
-    },
-    {
-      "request": "72e44196a403e1c4bfb14b050b442bf56100519d49f4f54a99b1666f01013184",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    }
-  ]
+  "external_input": null,
+  "family": "ball-beside-rod",
+  "id": "ball-beside-rod-8e84cf40579a736d",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "sphere -> revolve"
+    ],
+    "b.part": [
+      "cylinder -> extrude"
+    ],
+    "difference.part": [
+      "sphere -> revolve",
+      "cylinder -> extrude"
+    ],
+    "intersection.part": [
+      "sphere -> revolve",
+      "cylinder -> extrude"
+    ],
+    "moved-intersection.part": [
+      "sphere -> revolve",
+      "cylinder -> extrude"
+    ],
+    "reverse-difference.part": [
+      "cylinder -> extrude",
+      "sphere -> revolve"
+    ],
+    "reverse-intersection.part": [
+      "cylinder -> extrude",
+      "sphere -> revolve"
+    ],
+    "union.part": [
+      "sphere -> revolve",
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "booleans/overlap/ball-and-rod-off-axis",
+  "unsupported": null
 }

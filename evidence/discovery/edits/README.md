@@ -30,7 +30,7 @@ and frame origins. Those three sources establish spellings only.
 
 [PartUp 0.2.3 reproducer and sibling control](https://github.com/pzfreo/partup/issues/80).
 The compiler rejects the STEP path and both origin argument forms.
-Keep the [adapter tests](../../../observed/exchange/README.md) separate.
+Keep the adapter tests (archive `842f41482:observed/exchange/README.md`) separate.
 
 ## Other edits
 

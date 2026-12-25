@@ -1,25 +1,23 @@
 {
-  "case": "self-booleans-cfacbc297b438c60",
-  "steps": [
-    {
-      "request": "f57a6cbd68b1f6fe0e12499458dd62e528b876834fb730bfb3391cf0a7bbdda0",
-      "op": "cylinder",
-      "file": "01-cylinder.part"
-    },
-    {
-      "request": "a8e3607768d628f3a64b3d23769a5c8aeef61b0c2d662eba5729fdfca8ceadfd",
-      "op": "union",
-      "file": "02-union.part"
-    },
-    {
-      "request": "18649e800e121ed2d5e6e136c079cb436ac10b04e4d920c599b1a136ce9dc9a0",
-      "op": "intersection",
-      "file": "03-intersection.part"
-    },
-    {
-      "request": "352932abefe08c1b59725d371b6be40edc9e3886503988d595825a532f83c407",
-      "op": "difference",
-      "file": "04-difference.part"
-    }
-  ]
+  "external_input": null,
+  "family": "self-booleans",
+  "id": "self-booleans-cfacbc297b438c60",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "cylinder -> extrude"
+    ],
+    "difference.part": [
+      "cylinder -> extrude"
+    ],
+    "intersection.part": [
+      "cylinder -> extrude"
+    ],
+    "union.part": [
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "self booleans",
+  "round_trip": {},
+  "test": "booleans/a-solid-with-itself",
+  "unsupported": null
 }

@@ -1,25 +1,19 @@
 {
-  "case": "chain-rim-after-cut-4f479a116d6f3551",
-  "steps": [
-    {
-      "request": "31dd39dedaaafc336c7ad059c58b48532838f0dca5dc9ea9f8778c47941a261c",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "b9a53a4ebec0afb62e3acf4cf993a7403610678f0b0bd106442ca1b45102341d",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "ecc61309da44e6b94f462e2d2deb5ed7d5231a9bc0abcc622a4bfdf21f695566",
-      "op": "difference",
-      "file": "03-difference.part"
-    },
-    {
-      "request": "a58502ee1b011df5371c67c5316ecf0141708010d9b5a86ddc52e1acfe4926e1",
-      "op": "fillet",
-      "file": "04-fillet.part"
-    }
-  ]
+  "external_input": null,
+  "family": "chain-rim-after-cut",
+  "id": "chain-rim-after-cut-4f479a116d6f3551",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude",
+      "cylinder -> extrude"
+    ],
+    "step-01.part": [
+      "box -> extrude",
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "fillet",
+  "round_trip": {},
+  "test": "fillets/hole-rims-after-a-cut",
+  "unsupported": null
 }

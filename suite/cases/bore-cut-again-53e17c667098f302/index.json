@@ -1,130 +1,41 @@
 {
-  "case": "bore-cut-again-53e17c667098f302",
-  "steps": [
-    {
-      "request": "6d993e4ae47a126ff4f778165e152f4fee122e801f8b5c83241c7ee17302af6a",
-      "op": "extrude",
-      "file": "01-extrude.part"
-    },
-    {
-      "request": "a151939058c34b113a4c3a478e8303bbda50b05dd986beac590c7cd7bd812581",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "c7f2a4ab4b09293aeb85ffdcccf95034f0927658f3ba73d14fb47c433957da09",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "62f3ef0bb4ad37567805c91b2fe6a58d81784cca5eb4e4d99d7d5d2305508ed0",
-      "op": "cylinder",
-      "file": "04-cylinder.part"
-    },
-    {
-      "request": "4db9c52f437f703a857cf8d41180150d0abb9e7c35b846053e59941e0dd6892c",
-      "op": "union",
-      "file": "05-union.part"
-    },
-    {
-      "request": "eb71debd2bdb53000be3d6319a0589dbaf7dd845297565e995430ef2f8b78cec",
-      "op": "intersection",
-      "file": "06-intersection.part"
-    },
-    {
-      "request": "3aaed2eede62c9779bd96bb75e1fa90106196d72169cc96de03ab6450ab27f7b",
-      "op": "intersection",
-      "file": "07-intersection.part"
-    },
-    {
-      "request": "055095a3b4c8f42148bdf7768cbd9edf55ab2be13521c676a736266fb42ccb42",
-      "op": "difference",
-      "file": "08-difference.part"
-    },
-    {
-      "request": "4c85fd1d76a2231069d420019bda543a4080ceb837f3f6276918bfea24a4bf6f",
-      "op": "difference",
-      "file": "09-difference.part"
-    },
-    {
-      "request": "2a3dc36970fd32dd4d258371409045c97980969dc949c1a646e4e05ad4d0a2ce",
-      "op": "extrude",
-      "file": "10-extrude.part"
-    },
-    {
-      "request": "827843ac08807a4f1b4bf3f49741e3fd7988fcdfc9f5bef7e71b944c9fddebcf",
-      "op": "box",
-      "file": "11-box.part"
-    },
-    {
-      "request": "df0dfcf130e468b81d7f6012b0294fc7f0c02f6eb0d2872a74d82e31dba2e51b",
-      "op": "union",
-      "file": "12-union.part"
-    },
-    {
-      "request": "5add5dd33778a66267498a62659e12f667bd6c8ad6e4c8ded6037b4e82a8f0e3",
-      "op": "cylinder",
-      "file": "13-cylinder.part"
-    },
-    {
-      "request": "3383adc8ebddf909cb713ee904a9740ece13f630afb0f14fa7d69938e3644545",
-      "op": "intersection",
-      "file": "14-intersection.part"
-    },
-    {
-      "request": "eb71debd2bdb53000be3d6319a0589dbaf7dd845297565e995430ef2f8b78cec",
-      "op": "intersection",
-      "file": "06-intersection.part"
-    },
-    {
-      "request": "4db9c52f437f703a857cf8d41180150d0abb9e7c35b846053e59941e0dd6892c",
-      "op": "union",
-      "file": "05-union.part"
-    },
-    {
-      "request": "4db9c52f437f703a857cf8d41180150d0abb9e7c35b846053e59941e0dd6892c",
-      "op": "union",
-      "file": "05-union.part"
-    },
-    {
-      "request": "055095a3b4c8f42148bdf7768cbd9edf55ab2be13521c676a736266fb42ccb42",
-      "op": "difference",
-      "file": "08-difference.part"
-    },
-    {
-      "request": "eb71debd2bdb53000be3d6319a0589dbaf7dd845297565e995430ef2f8b78cec",
-      "op": "intersection",
-      "file": "06-intersection.part"
-    },
-    {
-      "request": "eb71debd2bdb53000be3d6319a0589dbaf7dd845297565e995430ef2f8b78cec",
-      "op": "intersection",
-      "file": "06-intersection.part"
-    },
-    {
-      "request": "2a3dc36970fd32dd4d258371409045c97980969dc949c1a646e4e05ad4d0a2ce",
-      "op": "extrude",
-      "file": "10-extrude.part"
-    },
-    {
-      "request": "827843ac08807a4f1b4bf3f49741e3fd7988fcdfc9f5bef7e71b944c9fddebcf",
-      "op": "box",
-      "file": "11-box.part"
-    },
-    {
-      "request": "df0dfcf130e468b81d7f6012b0294fc7f0c02f6eb0d2872a74d82e31dba2e51b",
-      "op": "union",
-      "file": "12-union.part"
-    },
-    {
-      "request": "5add5dd33778a66267498a62659e12f667bd6c8ad6e4c8ded6037b4e82a8f0e3",
-      "op": "cylinder",
-      "file": "13-cylinder.part"
-    },
-    {
-      "request": "eb71debd2bdb53000be3d6319a0589dbaf7dd845297565e995430ef2f8b78cec",
-      "op": "intersection",
-      "file": "06-intersection.part"
-    }
-  ]
+  "external_input": null,
+  "family": "bore-cut-again",
+  "id": "bore-cut-again-53e17c667098f302",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "box -> extrude"
+    ],
+    "b.part": [
+      "cylinder -> extrude"
+    ],
+    "difference.part": [
+      "box -> extrude",
+      "cylinder -> extrude"
+    ],
+    "intersection.part": [
+      "box -> extrude",
+      "cylinder -> extrude"
+    ],
+    "moved-intersection.part": [
+      "box -> extrude",
+      "cylinder -> extrude"
+    ],
+    "reverse-difference.part": [
+      "cylinder -> extrude",
+      "box -> extrude"
+    ],
+    "reverse-intersection.part": [
+      "cylinder -> extrude",
+      "box -> extrude"
+    ],
+    "union.part": [
+      "box -> extrude",
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "booleans/coincident/bore-cut-again",
+  "unsupported": null
 }

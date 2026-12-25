@@ -1,85 +1,41 @@
 {
-  "case": "far-from-origin-f941388fb72f1a97",
-  "steps": [
-    {
-      "request": "e85bfe0dd8dd46c963540333f3f86a8d935466eb28ca545cf3ef7607af0db1f9",
-      "op": "cylinder",
-      "file": "01-cylinder.part"
-    },
-    {
-      "request": "ec496de737e7ec975460965d324f782e3c945bf77d71d399576ea04e50c44737",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "83e41d943b0a29e4114dee1ac673b750503da4f4d1ceaad9140e44d864ea068f",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "2d5cc6ef4a60eaab4b7076790c7805b6f29ebe262f4bcc99c073c0e393d58d3e",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "e6024b379913d233ab33ae432ae362c812788eeb4f4e890fc7cbaa77af9f23c8",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "6e62cf371d2384621eb9c2fd10e780d386a927a1787ffa5df62e6c20c486c0d8",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "6c76b655596333e2357649b24e897abbcadfabcf25f05b880103c4771d791acc",
-      "op": "difference",
-      "file": "07-difference.part"
-    },
-    {
-      "request": "fb32b0b65c7751734071435d5f8cc12f3eabfdf25746556a51ec9028d68bee86",
-      "op": "cylinder",
-      "file": "08-cylinder.part"
-    },
-    {
-      "request": "350d12cd1e270cc677fc17fc1c55a2e249f4e3c1870127a4cd18b105b52094c5",
-      "op": "cylinder",
-      "file": "09-cylinder.part"
-    },
-    {
-      "request": "2853e634ad7dc6228886e3eeff322719328fdeee5159e3f9bc4e100b16e8a3d1",
-      "op": "intersection",
-      "file": "10-intersection.part"
-    },
-    {
-      "request": "2d5cc6ef4a60eaab4b7076790c7805b6f29ebe262f4bcc99c073c0e393d58d3e",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "83e41d943b0a29e4114dee1ac673b750503da4f4d1ceaad9140e44d864ea068f",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "2d5cc6ef4a60eaab4b7076790c7805b6f29ebe262f4bcc99c073c0e393d58d3e",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "fb32b0b65c7751734071435d5f8cc12f3eabfdf25746556a51ec9028d68bee86",
-      "op": "cylinder",
-      "file": "08-cylinder.part"
-    },
-    {
-      "request": "350d12cd1e270cc677fc17fc1c55a2e249f4e3c1870127a4cd18b105b52094c5",
-      "op": "cylinder",
-      "file": "09-cylinder.part"
-    },
-    {
-      "request": "2d5cc6ef4a60eaab4b7076790c7805b6f29ebe262f4bcc99c073c0e393d58d3e",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    }
-  ]
+  "external_input": null,
+  "family": "far-from-origin",
+  "id": "far-from-origin-f941388fb72f1a97",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "cylinder -> extrude"
+    ],
+    "b.part": [
+      "cylinder -> extrude"
+    ],
+    "difference.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ],
+    "intersection.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ],
+    "moved-intersection.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ],
+    "reverse-difference.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ],
+    "reverse-intersection.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ],
+    "union.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "booleans/scale/far-from-origin-crossing-cylinders",
+  "unsupported": null
 }

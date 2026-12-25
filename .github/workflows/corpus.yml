@@ -1,0 +1,19 @@
+name: Verify direct corpus
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  inputs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: springcraft-ai/brep-conformance
+          ref: a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269
+          path: upstream
+          persist-credentials: false
+      - run: python3 upstream/nist/fetch.py
+      - run: bash verify.sh

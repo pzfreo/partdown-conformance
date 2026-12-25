@@ -1,85 +1,41 @@
 {
-  "case": "clearances-6fad0faed1f815d4",
-  "steps": [
-    {
-      "request": "6049322bc47bdd72b93a2a77d5193ed07c30c644a88bf341ce87bb14ba4e04f7",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "fb23f9d0f3eb1bf8613c1c0f4425e195eee02448cdfafec8318c9be7ceaedca3",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "2c71a6b63d662d25af67ee5b74dea3a55e47a1855618963d3806f2eb66f95eb2",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "f42e89089d641ca1b081efb029938ee8fbab75bf054f262658c0badf5e2452e1",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "5faee55170ea5ca4902753a7c16bb885d16b6b2693f12af27a178dc208629ad7",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "af04439b8467dd20397f34e90127656a9f32008c7a2000b0b27752b4401beaeb",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "d9fdb320fb4bfedb6a21e99de30d828731d6f5b2bdaeead6ae7dbde287662b13",
-      "op": "difference",
-      "file": "07-difference.part"
-    },
-    {
-      "request": "8a58dcae84a058fdbef788c952a9a4eed732f231205fdd3855e5f7bfe5e3935e",
-      "op": "box",
-      "file": "08-box.part"
-    },
-    {
-      "request": "e4c682eff8d3d94dbeb011786c82480fa6f0ab77bac53acf2369fb33cf0030fb",
-      "op": "box",
-      "file": "09-box.part"
-    },
-    {
-      "request": "95be22c8dc1ede5b025bb2c40c4c0577c0cfe24f677fe3bdf690177deeaf2520",
-      "op": "intersection",
-      "file": "10-intersection.part"
-    },
-    {
-      "request": "f42e89089d641ca1b081efb029938ee8fbab75bf054f262658c0badf5e2452e1",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "2c71a6b63d662d25af67ee5b74dea3a55e47a1855618963d3806f2eb66f95eb2",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "2c71a6b63d662d25af67ee5b74dea3a55e47a1855618963d3806f2eb66f95eb2",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "f42e89089d641ca1b081efb029938ee8fbab75bf054f262658c0badf5e2452e1",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "8a58dcae84a058fdbef788c952a9a4eed732f231205fdd3855e5f7bfe5e3935e",
-      "op": "box",
-      "file": "08-box.part"
-    },
-    {
-      "request": "e4c682eff8d3d94dbeb011786c82480fa6f0ab77bac53acf2369fb33cf0030fb",
-      "op": "box",
-      "file": "09-box.part"
-    }
-  ]
+  "external_input": null,
+  "family": "clearances",
+  "id": "clearances-6fad0faed1f815d4",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "box -> extrude"
+    ],
+    "b.part": [
+      "box -> extrude"
+    ],
+    "difference.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "intersection.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "moved-intersection.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "reverse-difference.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "reverse-intersection.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "union.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "queries/distance-across-a-clearance-and-skew-rods",
+  "unsupported": null
 }

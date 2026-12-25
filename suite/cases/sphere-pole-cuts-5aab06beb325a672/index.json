@@ -1,85 +1,41 @@
 {
-  "case": "sphere-pole-cuts-5aab06beb325a672",
-  "steps": [
-    {
-      "request": "08dc51aaeb505e65d93a18af8896fff76f56946e78bb1a2ea8fdece903ca71e5",
-      "op": "sphere",
-      "file": "01-sphere.part"
-    },
-    {
-      "request": "f2f97b650d325ff40ef093e1155210183d12cbec52e3c402b835745727520976",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "d89c14ab4d35573a59b323d3919ef4e3a24969ea594ca2f77338efcc13b0e9d2",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "d3174eda142713bdec6fe441dbf832950666046c5ac479b96ec43b4493e5bac3",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "af7370555505bdfea6ba73fffac9b4a1d18bfbce1e6a96fb807abebf71c8aacd",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "57f162c6525b69057dfdfd2fea7112ff30f68c4559f581e0201d15f45f1e05a0",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "6bd136b88fc5df393200699d90e6f45e26d4214d076e78d33d5ddf8978d10bf4",
-      "op": "difference",
-      "file": "07-difference.part"
-    },
-    {
-      "request": "b9db23feff7afec0ae5dee253f715d508e5d6c1d8d5094cffd6626ccc35cef5b",
-      "op": "sphere",
-      "file": "08-sphere.part"
-    },
-    {
-      "request": "038ff9c2f31d4a83869685053e83f0e289f495f1d05ed24a79c24b5b01825cf9",
-      "op": "box",
-      "file": "09-box.part"
-    },
-    {
-      "request": "60371739fff3d6361ef03b609ad8a4232ff8a3dc941b9628c1c9016e41aa0803",
-      "op": "intersection",
-      "file": "10-intersection.part"
-    },
-    {
-      "request": "d3174eda142713bdec6fe441dbf832950666046c5ac479b96ec43b4493e5bac3",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "d89c14ab4d35573a59b323d3919ef4e3a24969ea594ca2f77338efcc13b0e9d2",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "d3174eda142713bdec6fe441dbf832950666046c5ac479b96ec43b4493e5bac3",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "b9db23feff7afec0ae5dee253f715d508e5d6c1d8d5094cffd6626ccc35cef5b",
-      "op": "sphere",
-      "file": "08-sphere.part"
-    },
-    {
-      "request": "038ff9c2f31d4a83869685053e83f0e289f495f1d05ed24a79c24b5b01825cf9",
-      "op": "box",
-      "file": "09-box.part"
-    },
-    {
-      "request": "d3174eda142713bdec6fe441dbf832950666046c5ac479b96ec43b4493e5bac3",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    }
-  ]
+  "external_input": null,
+  "family": "sphere-pole-cuts",
+  "id": "sphere-pole-cuts-5aab06beb325a672",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "sphere -> revolve"
+    ],
+    "b.part": [
+      "box -> extrude"
+    ],
+    "difference.part": [
+      "sphere -> revolve",
+      "box -> extrude"
+    ],
+    "intersection.part": [
+      "sphere -> revolve",
+      "box -> extrude"
+    ],
+    "moved-intersection.part": [
+      "sphere -> revolve",
+      "box -> extrude"
+    ],
+    "reverse-difference.part": [
+      "box -> extrude",
+      "sphere -> revolve"
+    ],
+    "reverse-intersection.part": [
+      "box -> extrude",
+      "sphere -> revolve"
+    ],
+    "union.part": [
+      "sphere -> revolve",
+      "box -> extrude"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "booleans/degenerate/sphere-cut-beside-or-through-a-pole",
+  "unsupported": null
 }

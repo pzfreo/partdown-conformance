@@ -1,25 +1,23 @@
 {
-  "case": "fillet-pocket-rim-over-corner-rounds-365603bfb6911d45",
-  "steps": [
-    {
-      "request": "e5d35f5b074997a88d0f51316136823ffe8f97e609d1d5c3e7a78eae1593c499",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "0ff25591aba17aa1a4de301f5fa7045a14721a0c12298f55ea383e4f8bd38e78",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "b4c1688eba581bf9a964a5bf35713f2720b75f3bd3d3e14d955c09b46eaf4cc2",
-      "op": "difference",
-      "file": "03-difference.part"
-    },
-    {
-      "request": "07857b94853cc1ee659e888a7634ca9b84336d82b923da5d9503deb7988c983a",
-      "op": "fillet",
-      "unsupported": "edge selection on a composite"
-    }
-  ]
+  "external_input": null,
+  "family": "fillet-pocket-rim-over-corner-rounds",
+  "id": "fillet-pocket-rim-over-corner-rounds-365603bfb6911d45",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "step-01.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "step-02.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ]
+  },
+  "request": "fillet + fillet",
+  "round_trip": {},
+  "test": "fillets/pocket-rim-over-corner-rounds",
+  "unsupported": null
 }

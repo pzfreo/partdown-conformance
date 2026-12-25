@@ -1,6 +1,0 @@
-partdown 2
-part "Sleeve" {
-  sketch section on xz(0) { outline = path([1,0],line([5,0]),line([5,3.9]),line([5,4]),line([1,4])) }
-  blank = revolve(section,axis:y,at:0)
-  finish = fillet(edges(near: [5,0,4]),0.5)
-}

@@ -1,90 +1,41 @@
 {
-  "case": "coaxial-nearly-equal-8e79c8a2d02f4988",
-  "steps": [
-    {
-      "request": "45eef80e3e3a489e2de513bb4adb309bc3662152be33f32365a70536555d2736",
-      "op": "cylinder",
-      "file": "01-cylinder.part"
-    },
-    {
-      "request": "d0bff0d86b29a193fdaffdfeb694ce942f5305270c9d923118e6ec7e09f20589",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "6add3cd2be1c33073253c91282053bb78dc66bfa9b4f10838d48ceb5440ea994",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "9fbdbfa2afa5ac4c6c717f8155d18023b3467f3e1d3da9832cccdc278c157b18",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "17d19b8681b08b9152754730f62f7c94222f7b37d083f5e4134e6c47f751316c",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "dbe1f055955810fa5ea8f4954d16d90156622d117729326a6c4b4fa8de53934d",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "7820c60335b872c57a89e6672a4d9cb08fe17a651c0088ce6ec817250f1db5af",
-      "op": "difference",
-      "file": "07-difference.part"
-    },
-    {
-      "request": "7b3cf906fad3dd080ba105fea5a89130f5f24ea3d3973170c7b13fbed45c79b9",
-      "op": "cylinder",
-      "file": "08-cylinder.part"
-    },
-    {
-      "request": "166ce44df94fa4b50bcbb7bd55e199419c6276db8abb2ff2496a723540a2f0bc",
-      "op": "cylinder",
-      "file": "09-cylinder.part"
-    },
-    {
-      "request": "69f6eee10f21f317f862603c27ac789f05c92d125f21b58aa331ef5c2df6445c",
-      "op": "intersection",
-      "file": "10-intersection.part"
-    },
-    {
-      "request": "9fbdbfa2afa5ac4c6c717f8155d18023b3467f3e1d3da9832cccdc278c157b18",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "6add3cd2be1c33073253c91282053bb78dc66bfa9b4f10838d48ceb5440ea994",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "dbe1f055955810fa5ea8f4954d16d90156622d117729326a6c4b4fa8de53934d",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "9fbdbfa2afa5ac4c6c717f8155d18023b3467f3e1d3da9832cccdc278c157b18",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "7b3cf906fad3dd080ba105fea5a89130f5f24ea3d3973170c7b13fbed45c79b9",
-      "op": "cylinder",
-      "file": "08-cylinder.part"
-    },
-    {
-      "request": "166ce44df94fa4b50bcbb7bd55e199419c6276db8abb2ff2496a723540a2f0bc",
-      "op": "cylinder",
-      "file": "09-cylinder.part"
-    },
-    {
-      "request": "9fbdbfa2afa5ac4c6c717f8155d18023b3467f3e1d3da9832cccdc278c157b18",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    }
-  ]
+  "external_input": null,
+  "family": "coaxial-nearly-equal",
+  "id": "coaxial-nearly-equal-8e79c8a2d02f4988",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "cylinder -> extrude"
+    ],
+    "b.part": [
+      "cylinder -> extrude"
+    ],
+    "difference.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ],
+    "intersection.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ],
+    "moved-intersection.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ],
+    "reverse-difference.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ],
+    "reverse-intersection.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ],
+    "union.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "booleans/tolerance/coaxial-cylinders-a-hair-apart",
+  "unsupported": null
 }

@@ -1,0 +1,33 @@
+partdown 2
+part "Springcraft" {
+  sketch plan0_0 on xy(0) {
+    loop0_0_0 = path([0, 0], line([38.92191093857452, 0]), line([38.92191093857452, 9.423696834211665]), line([0, 9.423696834211665]))
+  }
+  solid0 = extrude(plan0_0, 4.980655675122634)
+  sketch plan1_0 on place(origin: [3.892191093857452, 4.711848417105832, -1], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop1_0_0 = circle(r: 1.5371547055321557, center: [0, 0])
+  }
+  solid1 = extrude(plan1_0, 6.980655675122634)
+  solid2 = difference(solid0, solid1)
+  sketch plan3_0 on place(origin: [11.676573281572356, 4.711848417105832, -1], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop3_0_0 = circle(r: 1.5371547055321557, center: [0, 0])
+  }
+  solid3 = extrude(plan3_0, 6.980655675122634)
+  solid4 = difference(solid2, solid3)
+  sketch plan5_0 on place(origin: [19.46095546928726, 4.711848417105832, -1], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop5_0_0 = circle(r: 1.5371547055321557, center: [0, 0])
+  }
+  solid5 = extrude(plan5_0, 6.980655675122634)
+  solid6 = difference(solid4, solid5)
+  sketch plan7_0 on place(origin: [27.245337657002164, 4.711848417105832, -1], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop7_0_0 = circle(r: 1.5371547055321557, center: [0, 0])
+  }
+  solid7 = extrude(plan7_0, 6.980655675122634)
+  solid8 = difference(solid6, solid7)
+  sketch plan9_0 on place(origin: [35.029719844717064, 4.711848417105832, -1], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop9_0_0 = circle(r: 1.5371547055321557, center: [0, 0])
+  }
+  solid9 = extrude(plan9_0, 6.980655675122634)
+  solid10 = difference(solid8, solid9)
+  solid11 = fillet(edges(near: [5.4293457993896075, 4.711848417105832, 4.980655675122634]) + edges(near: [13.213727987104512, 4.711848417105832, 4.980655675122634]) + edges(near: [20.998110174819416, 4.711848417105832, 4.980655675122634]) + edges(near: [28.78249236253432, 4.711848417105832, 4.980655675122634]) + edges(near: [36.56687455024922, 4.711848417105832, 4.980655675122634]), 0.5919712722262774)
+}

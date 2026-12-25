@@ -1,7 +1,0 @@
-partdown 2
-part "Intersection" {
-  sketch first on place(origin:[-7.879340791205471,0,0],z:[1,0,0],x:[0,1,0]) { profile = circle(d:7.879340791205471) }
-  stock = extrude(first,15.758681582410942)
-  sketch second on place(origin:[0,-7.879340791205471,0.0000051956136610184985],z:[0,1,0],x:[1,0,0]) { profile = circle(d:7.879340791205471) }
-  common = cut(second,from:0,depth:15.758681582410942,outside:true)
-}

@@ -1,40 +1,23 @@
 {
-  "case": "part-brackets-bent-z-23bc5cea29101eb7",
-  "steps": [
-    {
-      "request": "b8f606ba24ec8153adaadaf40ff44d01ce04c0bd9eb29deb6bda6c7a831fecd8",
-      "op": "extrude",
-      "file": "01-extrude.part"
-    },
-    {
-      "request": "c2336c23a43871749f0a1c1e427cd40e56283d134436039d2dae46c140c18ef5",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "0a53018736da26bf9c637756c0e0306c634815e653d481bd34ae248717974725",
-      "op": "difference",
-      "file": "03-difference.part"
-    },
-    {
-      "request": "46715939a35a98c1515d4d5b549f6b1c24f9dfcf6836bba950459de8e5f5af01",
-      "op": "cylinder",
-      "file": "04-cylinder.part"
-    },
-    {
-      "request": "7211bad94af01b3fd3a6f9445048453ec2dac21ac99fbe817f39a4c6382e8614",
-      "op": "difference",
-      "file": "05-difference.part"
-    },
-    {
-      "request": "6407350bf9408510b885bbff26654584b373c16a655929f8e0da26f21a143080",
-      "op": "extrude",
-      "file": "06-extrude.part"
-    },
-    {
-      "request": "3dc02f741e72d242e6bdbd0561de4a700d757e8f89c94f7941a92c08d6c7a8c7",
-      "op": "difference",
-      "file": "07-difference.part"
-    }
-  ]
+  "external_input": null,
+  "family": "part-brackets-bent-z",
+  "id": "part-brackets-bent-z-23bc5cea29101eb7",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [],
+    "step-01.part": [
+      "cylinder -> extrude"
+    ],
+    "step-02.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ],
+    "step-03.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "difference + difference + difference",
+  "round_trip": {},
+  "test": "parts/brackets/bent-z",
+  "unsupported": null
 }

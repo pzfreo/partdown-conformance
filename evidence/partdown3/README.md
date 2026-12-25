@@ -33,7 +33,7 @@ The published [version 2 two-rings assembly](../discovery/pairs.csv) and version
 
 ## What to try next
 
-The [family ledger](../../observed/families/coverage/families.csv) leaves 1,386 unsupported cases without an isolated strict win. All figures below are subsets, not projected gains. The proposed nine are the first three outstanding IDs in each of the first three rows. They have not been run for this review.
+The family ledger (archive `842f41482:observed/families/coverage/families.csv`) leaves 1,386 unsupported cases without an isolated strict win. All figures below are subsets, not projected gains. The proposed nine are the first three outstanding IDs in each of the first three rows. They have not been run for this review.
 
 | Outstanding cases | Independent next step and limitation |
 | --- | --- |

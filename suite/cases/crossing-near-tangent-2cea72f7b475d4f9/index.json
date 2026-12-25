@@ -1,95 +1,41 @@
 {
-  "case": "crossing-near-tangent-2cea72f7b475d4f9",
-  "steps": [
-    {
-      "request": "751d13f70e13633ea3639506ac875f77ebb1214241baa4ebc18970e7f01a6047",
-      "op": "cylinder",
-      "file": "01-cylinder.part"
-    },
-    {
-      "request": "1bf67cb9907964e8aaa3c88631ae3e3bdf77204e262ccf69fd38b0e5e13f9770",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "747ade24c7ce97203d00f3f609fa278aaa4312c19f71f27944ae6a0585234bd5",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "bc1d9aedeec82016822d7a5048d91110d8aab3fd81740aa8691864ed2290c843",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "4567b5a662f5463adf9d9ff70485c1c2ff4082c777ebd47b1cee86b3fa4f1404",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "48c49cbb6d8dda4ed47e2e767503f1f10d53cf5fd36bf465679ceed3651f3e3e",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "c954a50f49a491c952cc80342da2ff8540edb921ae16c5b6cfbbdb2d6d08d4e4",
-      "op": "difference",
-      "file": "07-difference.part"
-    },
-    {
-      "request": "e92de662cc599a6cfceeb8c11a0e38231846e6fca3d32677b9dd3961b0359af7",
-      "op": "cylinder",
-      "file": "08-cylinder.part"
-    },
-    {
-      "request": "249b29c0d50e33411f23055cd7143eb764ca30d7f33fe1ac378300080b4b509c",
-      "op": "cylinder",
-      "file": "09-cylinder.part"
-    },
-    {
-      "request": "0403135f6a75c3b3f8acd7b5d6d28b94955676ec9d598b16e89860ff46f41e95",
-      "op": "intersection",
-      "file": "10-intersection.part"
-    },
-    {
-      "request": "bc1d9aedeec82016822d7a5048d91110d8aab3fd81740aa8691864ed2290c843",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "747ade24c7ce97203d00f3f609fa278aaa4312c19f71f27944ae6a0585234bd5",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "bc1d9aedeec82016822d7a5048d91110d8aab3fd81740aa8691864ed2290c843",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "bc1d9aedeec82016822d7a5048d91110d8aab3fd81740aa8691864ed2290c843",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "bc1d9aedeec82016822d7a5048d91110d8aab3fd81740aa8691864ed2290c843",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "e92de662cc599a6cfceeb8c11a0e38231846e6fca3d32677b9dd3961b0359af7",
-      "op": "cylinder",
-      "file": "08-cylinder.part"
-    },
-    {
-      "request": "249b29c0d50e33411f23055cd7143eb764ca30d7f33fe1ac378300080b4b509c",
-      "op": "cylinder",
-      "file": "09-cylinder.part"
-    },
-    {
-      "request": "bc1d9aedeec82016822d7a5048d91110d8aab3fd81740aa8691864ed2290c843",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    }
-  ]
+  "external_input": null,
+  "family": "crossing-near-tangent",
+  "id": "crossing-near-tangent-2cea72f7b475d4f9",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "cylinder -> extrude"
+    ],
+    "b.part": [
+      "cylinder -> extrude"
+    ],
+    "difference.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ],
+    "intersection.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ],
+    "moved-intersection.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ],
+    "reverse-difference.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ],
+    "reverse-intersection.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ],
+    "union.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "booleans/tolerance/crossing-cylinders-overlapping-by-a-hair",
+  "unsupported": null
 }

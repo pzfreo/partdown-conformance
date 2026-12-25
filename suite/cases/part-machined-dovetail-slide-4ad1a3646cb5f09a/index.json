@@ -1,60 +1,24 @@
 {
-  "case": "part-machined-dovetail-slide-4ad1a3646cb5f09a",
-  "steps": [
-    {
-      "request": "3b8c9b05ce0fba489d5e49a472cf118b71c2d4d13174a9b4426f88f80040c963",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "7153c48cab14928fdc6fe159793ef5dd99af6cf94ab47fcbde625c6594d41d2c",
-      "op": "extrude",
-      "file": "02-extrude.part"
-    },
-    {
-      "request": "939871cf1ef92d066326153ea7e1f3f048e6b8bc24c41def30814077e3bb9dda",
-      "op": "difference",
-      "file": "03-difference.part"
-    },
-    {
-      "request": "fb1b4557feb56b67374a14c43cc4f7d68cde4818cec5afe3ac77f9ae747b85e3",
-      "op": "cylinder",
-      "file": "04-cylinder.part"
-    },
-    {
-      "request": "da6dcff369bed7b082a1ded75fc75df6d8e6e692b95df8a7b5b51b7a8252838f",
-      "op": "cylinder",
-      "file": "05-cylinder.part"
-    },
-    {
-      "request": "26338ae72f0033951b23fc39da795412b0b1e6446cea02d1fb208155ff0a309f",
-      "op": "union",
-      "file": "06-union.part"
-    },
-    {
-      "request": "e621bafd9de2afc0cf6ea46a7191142d8da43e1e45bc2033cf6a33fa00c620d9",
-      "op": "cylinder",
-      "file": "07-cylinder.part"
-    },
-    {
-      "request": "13b0fe2d3f5f89f29dff534045884ec3ad1fec7d0eef483e84a685d58c85fd52",
-      "op": "union",
-      "file": "08-union.part"
-    },
-    {
-      "request": "f0afbd709c56406e37bfe8fdcd61a0cabf6bf81d1a069944956678e7333ec303",
-      "op": "cylinder",
-      "file": "09-cylinder.part"
-    },
-    {
-      "request": "c6d12ea17d0b50eec315057c5b0e7f210e796f60c8465e7a703185efc3805ed9",
-      "op": "union",
-      "file": "10-union.part"
-    },
-    {
-      "request": "4f48fe244bcd9e3ad255b98c2479b92d6394ecde0787e97e9bf97458ad71116e",
-      "op": "difference",
-      "file": "11-difference.part"
-    }
-  ]
+  "external_input": null,
+  "family": "part-machined-dovetail-slide",
+  "id": "part-machined-dovetail-slide-4ad1a3646cb5f09a",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude"
+    ],
+    "step-01.part": [
+      "box -> extrude"
+    ],
+    "step-02.part": [
+      "box -> extrude",
+      "cylinder -> extrude",
+      "cylinder -> extrude",
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "difference + difference",
+  "round_trip": {},
+  "test": "parts/machined/dovetail-slide",
+  "unsupported": null
 }

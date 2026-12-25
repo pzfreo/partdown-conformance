@@ -1,8 +1,0 @@
-partdown 2
-part "Enclosure" {
-  sketch plan on xy(-17.159142138850257) { box = rect(34.31828427770051,34.31828427770051,center:[0,0]) }
-  body = extrude(plan,34.31828427770051)
-  use copyTool = part("tool-9f1a561ab152e2299fff6cc7710feb6c0db7706bd0cf47c8b8f7c8af8eb4154f.part")
-  copy0 = cut(import: copyTool, origin: place(origin:[0.0,0.0,0.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]))
-  copy1 = cut(import: copyTool, origin: place(origin:[0.0,0.0,1.1280271420432784],z:[0.0,0.0,1.0],x:[0.999999995,-0.00009999999983333334,0.0]))
-}

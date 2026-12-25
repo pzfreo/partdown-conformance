@@ -1,9 +1,0 @@
-partdown 2
-part "Bored channel" {
-  sketch channel on xy {
-    outline = polygon([[-8,0],[8,0],[8,6],[-5,6],[-5,18],[8,18],[8,22],[-8,22]])
-  }
-  stock = extrude(channel,12)
-  frame ledge = place(origin:[0,6,6],z:[0,1,0],x:[-1,0,0])
-  drilling = hole(ledge, at: [0,0], d: 4, depth: 6)
-}

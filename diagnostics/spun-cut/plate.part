@@ -1,9 +1,0 @@
-partdown 2
-part "Ports" {
-  sketch blank on xy(0) { base = rect(12,12,center:[0,0]) }
-  stock = extrude(blank,3)
-  sketch bottom on xy(-1) { lower = circle(r:1,center:[4,0]) }
-  sketch top on xy(4) { upper = circle(r:1,center:[4,0]) }
-  port = cut(loft: [bottom, top])
-  ports = spin(port, count: 4, about: z)
-}

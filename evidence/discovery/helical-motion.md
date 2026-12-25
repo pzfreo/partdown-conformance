@@ -16,7 +16,7 @@ is used as language evidence here.
   and [piston thread, lines 15–16](https://github.com/socraticstatic/analog-teardowns/blob/a29a621f4312fe811a10ee62d654877bd1e1c343/fountain-pen/models/piston-1929/rod.part.txt#L15-L16)
   at `a29a621f4312fe811a10ee62d654877bd1e1c343`, 2026-12-24 20:32:58.
   Both explicitly supply a helix to an additive sweep. These establish
-  the grammar for [the parser reproduction](../../diagnostics/helical-sweep/issue.md).
+  the grammar for the parser reproduction (archive `842f41482:diagnostics/helical-sweep/issue.md`).
   A spring alone does not distinguish radial and normal transport.
 
 ## Scope of the pilot
@@ -30,7 +30,7 @@ in the axial plane. The projection of a trapezoidal thread onto that
 plane determines the flank angle and thread width. A transverse
 tube centred on a helix would not preserve those dimensions.
 
-The [construction](../../observed/families/screws.py) uses that rule for
+The construction (archive `842f41482:observed/families/screws.py`) uses that rule for
 rectangular or arc-bounded grooves and the standard frame, sketch and
 Boolean operations. Application to curved tools and the reversed frame
 is a mathematical extension tested by the pilots. No public result

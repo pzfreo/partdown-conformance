@@ -1,25 +1,15 @@
 {
-  "case": "chamfer-surface-pair-matrix-6733c6b48869800f",
-  "steps": [
-    {
-      "request": "c0a8305fed89a7e2c32290dcc7d38d2e235bb079d4df663e52dfaf0e86e6fd05",
-      "op": "torus",
-      "file": "01-torus.part"
-    },
-    {
-      "request": "2b0221bc6146f6c61249593e275ca5fd75d2623273edc7b2258d84855f033e22",
-      "op": "cone",
-      "file": "02-cone.part"
-    },
-    {
-      "request": "2e4dc9e46b0862591d9d1aff50e4170827aa7a1455a4c38f831c62961567bbaf",
-      "op": "difference",
-      "file": "03-difference.part"
-    },
-    {
-      "request": "3433b18516d3fe701a44eaaf6f1deb22046b753996836ad0a948a238a2f1180d",
-      "op": "chamfer_two",
-      "unsupported": "need one straight-sided prism"
-    }
-  ]
+  "external_input": null,
+  "family": "chamfer-surface-pair-matrix",
+  "id": "chamfer-surface-pair-matrix-6733c6b48869800f",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "torus -> revolve",
+      "cone -> revolve"
+    ]
+  },
+  "request": "chamfer_two",
+  "round_trip": {},
+  "test": "chamfers/surface-pair-matrix",
+  "unsupported": "no direct chamfer_two mapping"
 }

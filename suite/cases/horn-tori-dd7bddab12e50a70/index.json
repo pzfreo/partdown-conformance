@@ -1,85 +1,33 @@
 {
-  "case": "horn-tori-dd7bddab12e50a70",
-  "steps": [
-    {
-      "request": "8af1bd5da3c4729e4965d32dce549b89a7078c4f6b31f0176b13b4f4403a20ff",
-      "op": "revolve",
-      "file": "01-revolve.part"
-    },
-    {
-      "request": "739baa3293f72eaef5f6260fc6e938063f2af832cc4cf100a5ec8734f2224190",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "4bfcfcaa16f08aa8c51477a5c7efbc68fbed3639af6669dd0cf66a3e91f965a7",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "69ec310d2c026a46ef594653f5520ef8057a3785baba0d49bd67be8a6162b0b7",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "f09ec8e0bfe580bc579691cc71748a74176a30792a856b0f7e6402b3daaba1cd",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "e722b776b0e5f6ced3e3896508bfded08740d37aef2fa5626821e91924675952",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "6c979a19614be18cf0cf6c65bde58b98f189f5cf2ac3d953922c3b30fa348dfa",
-      "op": "difference",
-      "file": "07-difference.part"
-    },
-    {
-      "request": "f20f180dd751405d31f47c69eaaacb6a1fe1371eb97b334ba91fc8db74ff424d",
-      "op": "revolve",
-      "file": "08-revolve.part"
-    },
-    {
-      "request": "16ca865dd7661353943a9b409a70283f0bbe5295e3c98ef45f264e6aca395010",
-      "op": "cylinder",
-      "file": "09-cylinder.part"
-    },
-    {
-      "request": "d232fbb6285d349fddaf6beac3612cdb95c25a729e1793b148a1cdfcbbe670d9",
-      "op": "intersection",
-      "file": "10-intersection.part"
-    },
-    {
-      "request": "69ec310d2c026a46ef594653f5520ef8057a3785baba0d49bd67be8a6162b0b7",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "4bfcfcaa16f08aa8c51477a5c7efbc68fbed3639af6669dd0cf66a3e91f965a7",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "69ec310d2c026a46ef594653f5520ef8057a3785baba0d49bd67be8a6162b0b7",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "f20f180dd751405d31f47c69eaaacb6a1fe1371eb97b334ba91fc8db74ff424d",
-      "op": "revolve",
-      "file": "08-revolve.part"
-    },
-    {
-      "request": "16ca865dd7661353943a9b409a70283f0bbe5295e3c98ef45f264e6aca395010",
-      "op": "cylinder",
-      "file": "09-cylinder.part"
-    },
-    {
-      "request": "69ec310d2c026a46ef594653f5520ef8057a3785baba0d49bd67be8a6162b0b7",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    }
-  ]
+  "external_input": null,
+  "family": "horn-tori",
+  "id": "horn-tori-dd7bddab12e50a70",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [],
+    "b.part": [
+      "cylinder -> extrude"
+    ],
+    "difference.part": [
+      "cylinder -> extrude"
+    ],
+    "intersection.part": [
+      "cylinder -> extrude"
+    ],
+    "moved-intersection.part": [
+      "cylinder -> extrude"
+    ],
+    "reverse-difference.part": [
+      "cylinder -> extrude"
+    ],
+    "reverse-intersection.part": [
+      "cylinder -> extrude"
+    ],
+    "union.part": [
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "constructions/horn-torus-by-revolve",
+  "unsupported": null
 }

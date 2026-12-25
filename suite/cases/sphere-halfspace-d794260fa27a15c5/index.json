@@ -1,85 +1,41 @@
 {
-  "case": "sphere-halfspace-d794260fa27a15c5",
-  "steps": [
-    {
-      "request": "c1c2278f771bb00de0c618826bf2d4a1204b6cade75a73a2f03a802857ec71a6",
-      "op": "sphere",
-      "file": "01-sphere.part"
-    },
-    {
-      "request": "2ac87de44eaca6868abd242c79833b72006466873d0344027c9602f66fd76ff3",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "48c068f6e4562c58907803f7a46bac766837bfd5d62c3b03dba93df4231580c4",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "74d19ca3c4fae89cbaddd590ee6d5f302ac2dcbd032eec54940c7ce2edcb5d82",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "897ad75e316017ffac20b86441ea927785184f35fe3c6617c69e11056fca81da",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "f598dc7b216c7ea3627509ed44f8a84d2b8a061ea8e08f39e62215b92deeb306",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "73834ba8615ba55a05149c5e6b6ddc894d45d02f017198239fcf3c455029f084",
-      "op": "difference",
-      "file": "07-difference.part"
-    },
-    {
-      "request": "00c88b3ad086462d36416d0fbe23965cef99af72154b91191dee9efa4204a6cb",
-      "op": "sphere",
-      "file": "08-sphere.part"
-    },
-    {
-      "request": "0e9e38905dff55f3766ddb5d1b889ca7337e17e4953cc419f2b9fb05ef1bcdca",
-      "op": "box",
-      "file": "09-box.part"
-    },
-    {
-      "request": "04582c7594838c832779908b5236ea9aa9e3f040ff7ed34fd7157eb81c336b98",
-      "op": "intersection",
-      "file": "10-intersection.part"
-    },
-    {
-      "request": "74d19ca3c4fae89cbaddd590ee6d5f302ac2dcbd032eec54940c7ce2edcb5d82",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "48c068f6e4562c58907803f7a46bac766837bfd5d62c3b03dba93df4231580c4",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "74d19ca3c4fae89cbaddd590ee6d5f302ac2dcbd032eec54940c7ce2edcb5d82",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "00c88b3ad086462d36416d0fbe23965cef99af72154b91191dee9efa4204a6cb",
-      "op": "sphere",
-      "file": "08-sphere.part"
-    },
-    {
-      "request": "0e9e38905dff55f3766ddb5d1b889ca7337e17e4953cc419f2b9fb05ef1bcdca",
-      "op": "box",
-      "file": "09-box.part"
-    },
-    {
-      "request": "74d19ca3c4fae89cbaddd590ee6d5f302ac2dcbd032eec54940c7ce2edcb5d82",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    }
-  ]
+  "external_input": null,
+  "family": "sphere-halfspace",
+  "id": "sphere-halfspace-d794260fa27a15c5",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "sphere -> revolve"
+    ],
+    "b.part": [
+      "box -> extrude"
+    ],
+    "difference.part": [
+      "sphere -> revolve",
+      "box -> extrude"
+    ],
+    "intersection.part": [
+      "sphere -> revolve",
+      "box -> extrude"
+    ],
+    "moved-intersection.part": [
+      "sphere -> revolve",
+      "box -> extrude"
+    ],
+    "reverse-difference.part": [
+      "box -> extrude",
+      "sphere -> revolve"
+    ],
+    "reverse-intersection.part": [
+      "box -> extrude",
+      "sphere -> revolve"
+    ],
+    "union.part": [
+      "sphere -> revolve",
+      "box -> extrude"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "booleans/overlap/sphere-and-half-space",
+  "unsupported": null
 }

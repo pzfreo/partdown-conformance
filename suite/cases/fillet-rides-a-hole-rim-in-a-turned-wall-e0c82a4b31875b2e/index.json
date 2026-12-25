@@ -1,35 +1,21 @@
 {
-  "case": "fillet-rides-a-hole-rim-in-a-turned-wall-e0c82a4b31875b2e",
-  "steps": [
-    {
-      "request": "79a4964cfa7707c28a8a3ae71160f0d046f3d62f6991da31761a80d9a071e726",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "7f953b757fee959be86bc65b53cc8f87f7df95718463fa476e587cc9cc0f519f",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "520051caad590673072001f420c3e0457733c64bd5f8c717239e547ccd0364e2",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "613945764941756238c257ed99b0574bb6b8f591d51b30c40dc1c04d0d88e612",
-      "op": "cylinder",
-      "file": "04-cylinder.part"
-    },
-    {
-      "request": "7b7d0c4aa1790bc201143dd0c583f722dfa612f3a3234fc02e3e59c8b9b9ef6a",
-      "op": "difference",
-      "file": "05-difference.part"
-    },
-    {
-      "request": "0832f398eb207f1755248ebea58e1b5cbbc23efa73ddeac81d80796f4f80d693",
-      "op": "fillet",
-      "unsupported": "edge selection on a composite"
-    }
-  ]
+  "external_input": null,
+  "family": "fillet-rides-a-hole-rim-in-a-turned-wall",
+  "id": "fillet-rides-a-hole-rim-in-a-turned-wall-e0c82a4b31875b2e",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude",
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ],
+    "step-01.part": [
+      "box -> extrude",
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "fillet",
+  "round_trip": {},
+  "test": "fillets/rides-a-hole-rim",
+  "unsupported": null
 }

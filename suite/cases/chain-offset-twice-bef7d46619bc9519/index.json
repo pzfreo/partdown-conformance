@@ -1,20 +1,14 @@
 {
-  "case": "chain-offset-twice-bef7d46619bc9519",
-  "steps": [
-    {
-      "request": "fa3bfc3005667f7255c07d69bc062839f9f7ee671a921005a654c1c2441d9d4a",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "9ef3d464ef88043a4d00de7ab8960f1d57e7b1f9ae1dc1d6239e943bd98dc039",
-      "op": "offset",
-      "file": "02-offset.part"
-    },
-    {
-      "request": "da281fcf76f581a22eb36a3ff300e794a1346126609190a7e6d990958900a860",
-      "op": "offset",
-      "file": "03-offset.part"
-    }
-  ]
+  "external_input": null,
+  "family": "chain-offset-twice",
+  "id": "chain-offset-twice-bef7d46619bc9519",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude"
+    ]
+  },
+  "request": "offset + offset",
+  "round_trip": {},
+  "test": "modify/offset-twice-same-as-once",
+  "unsupported": "no direct offset mapping"
 }

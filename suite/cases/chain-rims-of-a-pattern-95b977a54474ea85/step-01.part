@@ -1,0 +1,38 @@
+partdown 2
+part "Springcraft" {
+  sketch plan0_0 on xy(0) {
+    loop0_0_0 = path([0, 0], line([32.298215967044996, 0]), line([32.298215967044996, 8.363932513671472]), line([0, 8.363932513671472]))
+  }
+  solid0 = extrude(plan0_0, 3.124694460988505)
+  sketch plan1_0 on place(origin: [2.6915179972537495, 4.181966256835736, -1], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop1_0_0 = circle(r: 1.5409005818534587, center: [0, 0])
+  }
+  solid1 = extrude(plan1_0, 5.124694460988505)
+  solid2 = difference(solid0, solid1)
+  sketch plan3_0 on place(origin: [8.074553991761249, 4.181966256835736, -1], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop3_0_0 = circle(r: 1.5409005818534587, center: [0, 0])
+  }
+  solid3 = extrude(plan3_0, 5.124694460988505)
+  solid4 = difference(solid2, solid3)
+  sketch plan5_0 on place(origin: [13.457589986268747, 4.181966256835736, -1], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop5_0_0 = circle(r: 1.5409005818534587, center: [0, 0])
+  }
+  solid5 = extrude(plan5_0, 5.124694460988505)
+  solid6 = difference(solid4, solid5)
+  sketch plan7_0 on place(origin: [18.840625980776245, 4.181966256835736, -1], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop7_0_0 = circle(r: 1.5409005818534587, center: [0, 0])
+  }
+  solid7 = extrude(plan7_0, 5.124694460988505)
+  solid8 = difference(solid6, solid7)
+  sketch plan9_0 on place(origin: [24.223661975283747, 4.181966256835736, -1], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop9_0_0 = circle(r: 1.5409005818534587, center: [0, 0])
+  }
+  solid9 = extrude(plan9_0, 5.124694460988505)
+  solid10 = difference(solid8, solid9)
+  sketch plan11_0 on place(origin: [29.606697969791245, 4.181966256835736, -1], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop11_0_0 = circle(r: 1.5409005818534587, center: [0, 0])
+  }
+  solid11 = extrude(plan11_0, 5.124694460988505)
+  solid12 = difference(solid10, solid11)
+  solid13 = fillet(edges(near: [4.232418579107208, 4.181966256835736, 3.124694460988505]) + edges(near: [9.615454573614707, 4.181966256835736, 3.124694460988505]) + edges(near: [14.998490568122206, 4.181966256835736, 3.124694460988505]) + edges(near: [20.381526562629706, 4.181966256835736, 3.124694460988505]) + edges(near: [25.764562557137207, 4.181966256835736, 3.124694460988505]) + edges(near: [31.147598551644705, 4.181966256835736, 3.124694460988505]), 0.42881139495303316)
+}

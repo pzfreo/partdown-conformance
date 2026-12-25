@@ -1,25 +1,19 @@
 {
-  "case": "fillet-rides-a-leaning-rod-root-62d69b0007100858",
-  "steps": [
-    {
-      "request": "9b776cb88734798a5d68055ef4013f80fba807dee8946fac73df6e21689a95d2",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "60853560c57b71316c5ed29a0cdc88392203be09fb8796c97c801ba018f903c3",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "fd58f2760af23c5eb8e3702f3cca1eca466dc099dff1423dafc55fdbbe646c71",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "36b4baebedd92626cf44f4b12b1e555e54e18b5f8989e86d779320dbbf86785e",
-      "op": "fillet",
-      "unsupported": "need aligned arms"
-    }
-  ]
+  "external_input": null,
+  "family": "fillet-rides-a-leaning-rod-root",
+  "id": "fillet-rides-a-leaning-rod-root-62d69b0007100858",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude",
+      "cylinder -> extrude"
+    ],
+    "step-01.part": [
+      "box -> extrude",
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "fillet",
+  "round_trip": {},
+  "test": "fillets/rides-a-rod-root",
+  "unsupported": null
 }

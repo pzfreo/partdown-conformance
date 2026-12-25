@@ -1,8 +1,0 @@
-partdown 2
-part "Slots" {
-  sketch plan on xy(0) { base = rect(12,12,center:[0,0]) }
-  stock = extrude(plan,3)
-  use cutter = part("hole.part")
-  gap0 = cut(import: cutter, origin: place(origin:[0,0,0],z:[0,0,1],x:[1,0,0]))
-  gaps = spin(gap0, count: 4, about: z)
-}

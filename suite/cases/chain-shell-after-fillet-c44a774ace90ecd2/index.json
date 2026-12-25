@@ -1,20 +1,20 @@
 {
-  "case": "chain-shell-after-fillet-c44a774ace90ecd2",
-  "steps": [
-    {
-      "request": "95d50c6f5920ab155899f339327082cd29c5b612c7d322ab8b83c60457cf91c4",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "775a4007b53aad84223141afa1135023c9215095b2c0467ac3325a0d8c19d007",
-      "op": "fillet",
-      "file": "02-fillet.part"
-    },
-    {
-      "request": "1ade3975e19e9c2e74a0c557a94ace6840aa27b4f60bae4d4b4aa6dd7577d132",
-      "op": "shell",
-      "file": "03-shell.part"
-    }
-  ]
+  "external_input": null,
+  "family": "chain-shell-after-fillet",
+  "id": "chain-shell-after-fillet-c44a774ace90ecd2",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude"
+    ],
+    "step-01.part": [
+      "box -> extrude"
+    ],
+    "step-02.part": [
+      "box -> extrude"
+    ]
+  },
+  "request": "fillet + shell",
+  "round_trip": {},
+  "test": "modify/shell-after-fillet",
+  "unsupported": null
 }

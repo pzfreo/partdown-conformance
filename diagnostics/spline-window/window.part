@@ -1,9 +1,0 @@
-partdown 2
-part "Straight edge" {
-  sketch plan on xy(0) {
-    outline = path([0,0],line([8,0]),spline([[8,2],[8,4],[8,6]]),line([0,6]))
-    window = rect(6,10,center:[7,3])
-    edge = outline & window
-  }
-  block = extrude(plan, 5)
-}

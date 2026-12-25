@@ -1,25 +1,12 @@
 {
-  "case": "closing-offsets-4934962afb77f04a",
-  "steps": [
-    {
-      "request": "2b5a0d8fc03d57ccb537f458732cd47a50beb581a06c966fa3ac567916ab15bc",
-      "op": "extrude",
-      "file": "01-extrude.part"
-    },
-    {
-      "request": "11695d1f054f09d615f752a50b33aa71c0bd235a88a083985af37b0ceacd7e59",
-      "op": "offset_faces",
-      "unsupported": "need a convex prism and a positive inset"
-    },
-    {
-      "request": "0ac22244c31e9157055fffc664b4e23b414fb8da48a4f5681abe2fc3f0575243",
-      "op": "extrude",
-      "file": "02-extrude.part"
-    },
-    {
-      "request": "4d72da372b10fdf1870cb7b947a882ddbe29cdb67e4c55530106b921838fecdf",
-      "op": "offset_faces",
-      "unsupported": "need a convex prism and a positive inset"
-    }
-  ]
+  "external_input": null,
+  "family": "closing-offsets",
+  "id": "closing-offsets-4934962afb77f04a",
+  "programs_and_springcraft_alternatives": {
+    "base.part": []
+  },
+  "request": "offset_faces",
+  "round_trip": {},
+  "test": "modify/push-faces-until-they-merge",
+  "unsupported": "no direct offset_faces mapping"
 }

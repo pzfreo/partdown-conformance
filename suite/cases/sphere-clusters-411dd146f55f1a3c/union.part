@@ -1,0 +1,22 @@
+partdown 2
+part "Springcraft" {
+  sketch plan0_0 on place(origin: [0, 0, 0], z: [-0, -1, -0], x: [1, 0, 0]) {
+    loop0_0_0 = path([0, -2.411442159874528], arc([0, 2.411442159874528], through: [2.411442159874528, 0]))
+  }
+  solid0 = revolve(plan0_0, axis: y, at: 0)
+  sketch plan1_0 on place(origin: [1.035473547820922, 1.1350767063813474, 3.117687949818873], z: [-0, -1, -0], x: [1, 0, 0]) {
+    loop1_0_0 = path([0, -3.4072574885125944], arc([0, 3.4072574885125944], through: [3.4072574885125944, 0]))
+  }
+  solid1 = revolve(plan1_0, axis: y, at: 0)
+  solid2 = union(solid0, solid1)
+  sketch plan3_0 on place(origin: [0.8208963671364689, -0.277842228105877, 1.7961437462906373], z: [-0, -1, -0], x: [1, 0, 0]) {
+    loop3_0_0 = path([0, -2.479988148480906], arc([0, 2.479988148480906], through: [2.479988148480906, 0]))
+  }
+  solid3 = revolve(plan3_0, axis: y, at: 0)
+  solid4 = union(solid2, solid3)
+  sketch plan5_0 on place(origin: [-1.522741874634177, -1.5264896495855478, 0.8700085544681505], z: [-0, -1, -0], x: [1, 0, 0]) {
+    loop5_0_0 = path([0, -3.213787161726451], arc([0, 3.213787161726451], through: [3.213787161726451, 0]))
+  }
+  solid5 = revolve(plan5_0, axis: y, at: 0)
+  solid6 = union(solid4, solid5)
+}

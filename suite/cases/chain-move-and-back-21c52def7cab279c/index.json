@@ -1,20 +1,14 @@
 {
-  "case": "chain-move-and-back-21c52def7cab279c",
-  "steps": [
-    {
-      "request": "94f5f1fd8d68732eb9b94ef8c7db70a55ed45c256704d752739a1fd3ca01c655",
-      "op": "cylinder",
-      "file": "01-cylinder.part"
-    },
-    {
-      "request": "fc78bfa4b9f204dee800412c8644e7bf84b822f21a159cb98f93014d6c6114f9",
-      "op": "transform",
-      "file": "02-transform.part"
-    },
-    {
-      "request": "503d6a7409a78e1a7691e6b9bfc316b0fdab5a7c1bf41dbf2662f9a5610b282b",
-      "op": "transform",
-      "file": "03-transform.part"
-    }
-  ]
+  "external_input": null,
+  "family": "chain-move-and-back",
+  "id": "chain-move-and-back-21c52def7cab279c",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "transform + transform",
+  "round_trip": {},
+  "test": "modify/move-and-back",
+  "unsupported": "transform"
 }

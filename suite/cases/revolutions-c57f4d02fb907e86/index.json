@@ -1,70 +1,33 @@
 {
-  "case": "revolutions-c57f4d02fb907e86",
-  "steps": [
-    {
-      "request": "c29341865e93ccd040bb8065cf689303dea7174cfad204eacabc5684e9ef67d7",
-      "op": "revolve",
-      "file": "01-revolve.part"
-    },
-    {
-      "request": "b51440406fe910356a9c9fd9702a31170b907488bbcc95d734ece3dd9970caea",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "27f01ca54cef48e5d7a0d1e027d8ed2ee3e72e881fd386c88b70e05f7d91dd6e",
-      "op": "union",
-      "unsupported": "Partial revolution (R079)"
-    },
-    {
-      "request": "a68853b2bd7d6d7493662930f4c1c21cd0314e4523ee4984b1aef484d37c4aec",
-      "op": "intersection",
-      "unsupported": "Partial revolution (R079)"
-    },
-    {
-      "request": "729c3497b4516149612c6efafc51aafb0d01882a4ee85f0c13bdb38b05b42021",
-      "op": "intersection",
-      "unsupported": "Partial revolution (R079)"
-    },
-    {
-      "request": "ef1679580721ad735623ad6a1962e12f7ff27ca6c8a1a62ca719076b21c4913c",
-      "op": "difference",
-      "unsupported": "Partial revolution (R079)"
-    },
-    {
-      "request": "1f9077aceaf523d57581357db77866def4d250b3f33491fc96d9dc22e2f8a9e0",
-      "op": "difference",
-      "unsupported": "Partial revolution (R079)"
-    },
-    {
-      "request": "293d8d7592b6a0b602a4822cac04eea43f74e99d43186b7104115800d623d513",
-      "op": "revolve",
-      "unsupported": "Partial revolution (R079)"
-    },
-    {
-      "request": "a68853b2bd7d6d7493662930f4c1c21cd0314e4523ee4984b1aef484d37c4aec",
-      "op": "intersection",
-      "unsupported": "Partial revolution (R079)"
-    },
-    {
-      "request": "27f01ca54cef48e5d7a0d1e027d8ed2ee3e72e881fd386c88b70e05f7d91dd6e",
-      "op": "union",
-      "unsupported": "Partial revolution (R079)"
-    },
-    {
-      "request": "a68853b2bd7d6d7493662930f4c1c21cd0314e4523ee4984b1aef484d37c4aec",
-      "op": "intersection",
-      "unsupported": "Partial revolution (R079)"
-    },
-    {
-      "request": "293d8d7592b6a0b602a4822cac04eea43f74e99d43186b7104115800d623d513",
-      "op": "revolve",
-      "unsupported": "Partial revolution (R079)"
-    },
-    {
-      "request": "a68853b2bd7d6d7493662930f4c1c21cd0314e4523ee4984b1aef484d37c4aec",
-      "op": "intersection",
-      "unsupported": "Partial revolution (R079)"
-    }
-  ]
+  "external_input": null,
+  "family": "revolutions",
+  "id": "revolutions-c57f4d02fb907e86",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [],
+    "b.part": [
+      "cylinder -> extrude"
+    ],
+    "difference.part": [
+      "cylinder -> extrude"
+    ],
+    "intersection.part": [
+      "cylinder -> extrude"
+    ],
+    "moved-intersection.part": [
+      "cylinder -> extrude"
+    ],
+    "reverse-difference.part": [
+      "cylinder -> extrude"
+    ],
+    "reverse-intersection.part": [
+      "cylinder -> extrude"
+    ],
+    "union.part": [
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "constructions/revolve",
+  "unsupported": null
 }

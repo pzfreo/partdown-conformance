@@ -1,25 +1,15 @@
 {
-  "case": "chamfer-surface-pair-matrix-62a02dc06be484fe",
-  "steps": [
-    {
-      "request": "0e80b4ed41fe64f48ec4ea15c30c71bff8f1f280cf6f9f5ad912c37c70931052",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "0454db8827795b0e259ac9c55659c83fec805910d2718711bfcacb75060c278d",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "3cf20f561938db319267a370b375023899a03b7a86d4ec6cecc1be68118a0c90",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "5c27d6b9dd1f3e0e1b136c45abcc94796aaa01e76ac99996dce5a92db6300a15",
-      "op": "chamfer_two",
-      "unsupported": "need one straight-sided prism"
-    }
-  ]
+  "external_input": null,
+  "family": "chamfer-surface-pair-matrix",
+  "id": "chamfer-surface-pair-matrix-62a02dc06be484fe",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude",
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "chamfer_two",
+  "round_trip": {},
+  "test": "chamfers/surface-pair-matrix",
+  "unsupported": "no direct chamfer_two mapping"
 }

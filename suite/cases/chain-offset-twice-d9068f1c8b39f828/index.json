@@ -1,20 +1,14 @@
 {
-  "case": "chain-offset-twice-d9068f1c8b39f828",
-  "steps": [
-    {
-      "request": "e2f733f0311b30f765d0c8873d079a9fd46ff590640ef7f97d1dc84dd2a0b7b3",
-      "op": "sphere",
-      "file": "01-sphere.part"
-    },
-    {
-      "request": "9c0ccd30070b3227ce50ffbc598ded88ebdb5663e4785aaffea054e3d829159e",
-      "op": "offset",
-      "file": "02-offset.part"
-    },
-    {
-      "request": "c9d7be4b17d3670e64758aad513c3cd98485b85f961cfb41fd63b0c564a89666",
-      "op": "offset",
-      "file": "03-offset.part"
-    }
-  ]
+  "external_input": null,
+  "family": "chain-offset-twice",
+  "id": "chain-offset-twice-d9068f1c8b39f828",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "sphere -> revolve"
+    ]
+  },
+  "request": "offset + offset",
+  "round_trip": {},
+  "test": "modify/offset-twice-same-as-once",
+  "unsupported": "no direct offset mapping"
 }

@@ -1,90 +1,41 @@
 {
-  "case": "torus-parallel-cuts-2b4bb746df394937",
-  "steps": [
-    {
-      "request": "8e0c1ffe2e0af1715e37ef843393c612c94ad783d9bbbd0ea97b9dcf40971c6c",
-      "op": "torus",
-      "file": "01-torus.part"
-    },
-    {
-      "request": "f7c6c296120ebc6b460db8247618fab2b3a7dc9eb6012e7e4f0d676324c99c53",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "7822dfb9903df61bd80c89d6fbcdb5450a54b88e8f48386faf200798a9fef8c4",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "be26ccc04017579e5e815eb53d5970368ef6a268b02f6a9ca36330f9f7e0493b",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "cc7ca21a9873f438cfcef350dd6715b319e1dea45dcf742d8139016a8a923f48",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "41b9f46fa26e2b46ed1c0980ebe8ceb4b4d43c9841ba819f3223d706f0136e2e",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "ec7fe25110f30f9059ccebbfe900f9265f0c5b06e2de93858a4a6dab5ccbc1de",
-      "op": "difference",
-      "file": "07-difference.part"
-    },
-    {
-      "request": "8a61ab59aa6c165eb1332cb2c94d8fa3c56587662974baa5f50ccbc1261249fe",
-      "op": "torus",
-      "file": "08-torus.part"
-    },
-    {
-      "request": "283ad421fb124b547db53a00e373934f84dbcf5c3994d7c2ec25ce916025923e",
-      "op": "box",
-      "file": "09-box.part"
-    },
-    {
-      "request": "563adc5bf2d851f511126a5772b65ca97e0cb197f41f3bc5a13ddd480a9403c7",
-      "op": "intersection",
-      "file": "10-intersection.part"
-    },
-    {
-      "request": "be26ccc04017579e5e815eb53d5970368ef6a268b02f6a9ca36330f9f7e0493b",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "7822dfb9903df61bd80c89d6fbcdb5450a54b88e8f48386faf200798a9fef8c4",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "41b9f46fa26e2b46ed1c0980ebe8ceb4b4d43c9841ba819f3223d706f0136e2e",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "be26ccc04017579e5e815eb53d5970368ef6a268b02f6a9ca36330f9f7e0493b",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "8a61ab59aa6c165eb1332cb2c94d8fa3c56587662974baa5f50ccbc1261249fe",
-      "op": "torus",
-      "file": "08-torus.part"
-    },
-    {
-      "request": "283ad421fb124b547db53a00e373934f84dbcf5c3994d7c2ec25ce916025923e",
-      "op": "box",
-      "file": "09-box.part"
-    },
-    {
-      "request": "be26ccc04017579e5e815eb53d5970368ef6a268b02f6a9ca36330f9f7e0493b",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    }
-  ]
+  "external_input": null,
+  "family": "torus-parallel-cuts",
+  "id": "torus-parallel-cuts-2b4bb746df394937",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "torus -> revolve"
+    ],
+    "b.part": [
+      "box -> extrude"
+    ],
+    "difference.part": [
+      "torus -> revolve",
+      "box -> extrude"
+    ],
+    "intersection.part": [
+      "torus -> revolve",
+      "box -> extrude"
+    ],
+    "moved-intersection.part": [
+      "torus -> revolve",
+      "box -> extrude"
+    ],
+    "reverse-difference.part": [
+      "box -> extrude",
+      "torus -> revolve"
+    ],
+    "reverse-intersection.part": [
+      "box -> extrude",
+      "torus -> revolve"
+    ],
+    "union.part": [
+      "torus -> revolve",
+      "box -> extrude"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "booleans/degenerate/torus-cut-parallel-to-its-axis",
+  "unsupported": null
 }

@@ -1,85 +1,41 @@
 {
-  "case": "parallel-cylinders-8c93ad33ad54610d",
-  "steps": [
-    {
-      "request": "68bab20be4e8b80bf1e8595d567afb76f6976036a40bdca5362ebdf9a456a914",
-      "op": "cylinder",
-      "file": "01-cylinder.part"
-    },
-    {
-      "request": "e3cb29f39e768dbd09c1e65753712fc93d51b5f813708f075ceae1a161aadc7f",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "f6b182c3ea269d8a1e9c648b7ea2ef1505e9139596aafe47c26faaa68a08e294",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "c4289bedd77a4e0041305d607f6a74737a8e8ae328cf2fd17fc3304322fed4c7",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "cb6d79078481e24f720dca05c50d461b9fc100037239536d11eb00070f36f73a",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "46da73189acb977fe10b5577bab461b32bb78ef43b21897ed37750ad1917f33d",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "8dcf410955ec753548e19f25b3938393acb96d534787ec8255b6463b4381b0f6",
-      "op": "difference",
-      "file": "07-difference.part"
-    },
-    {
-      "request": "b7ce4c216062a0206ab49eca698d129cad8f966b30ca88d083c89c831c37d24b",
-      "op": "cylinder",
-      "file": "08-cylinder.part"
-    },
-    {
-      "request": "5b5b5c2e713decfab2d6c3391c7c7bdeff32efc3d8c44e2415c3c0bb7e1485b8",
-      "op": "cylinder",
-      "file": "09-cylinder.part"
-    },
-    {
-      "request": "d345c3bb045133cbcd130a7311a063d0cb6de0edbd98097561f28cf40379b45c",
-      "op": "intersection",
-      "file": "10-intersection.part"
-    },
-    {
-      "request": "c4289bedd77a4e0041305d607f6a74737a8e8ae328cf2fd17fc3304322fed4c7",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "f6b182c3ea269d8a1e9c648b7ea2ef1505e9139596aafe47c26faaa68a08e294",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "c4289bedd77a4e0041305d607f6a74737a8e8ae328cf2fd17fc3304322fed4c7",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "b7ce4c216062a0206ab49eca698d129cad8f966b30ca88d083c89c831c37d24b",
-      "op": "cylinder",
-      "file": "08-cylinder.part"
-    },
-    {
-      "request": "5b5b5c2e713decfab2d6c3391c7c7bdeff32efc3d8c44e2415c3c0bb7e1485b8",
-      "op": "cylinder",
-      "file": "09-cylinder.part"
-    },
-    {
-      "request": "c4289bedd77a4e0041305d607f6a74737a8e8ae328cf2fd17fc3304322fed4c7",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    }
-  ]
+  "external_input": null,
+  "family": "parallel-cylinders",
+  "id": "parallel-cylinders-8c93ad33ad54610d",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "cylinder -> extrude"
+    ],
+    "b.part": [
+      "cylinder -> extrude"
+    ],
+    "difference.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ],
+    "intersection.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ],
+    "moved-intersection.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ],
+    "reverse-difference.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ],
+    "reverse-intersection.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ],
+    "union.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "booleans/tolerance/parallel-cylinders-overlapping-by-a-hair",
+  "unsupported": null
 }

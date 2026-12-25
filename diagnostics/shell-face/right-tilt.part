@@ -1,8 +1,0 @@
-partdown 2
-part "Open housing" {
-  sketch plan on place(origin:[1,2,3],z:[0.6,0,0.8],x:[0.8,0,-0.6]) {
-    basePlan = rect(6,4,center:[0,0])
-  }
-  base = extrude(plan,5)
-  box = shell(open:base.right + base.top,wall:1)
-}

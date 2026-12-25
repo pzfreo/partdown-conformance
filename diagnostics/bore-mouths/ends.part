@@ -1,8 +1,0 @@
-partdown 2
-part "Rim pair" {
-  sketch plan on xy(0) {
-    disk = circle(d:16)
-  }
-  barrel = extrude(plan,12)
-  soften = fillet(edges(barrel.start + barrel.end, barrel.sides),2)
-}

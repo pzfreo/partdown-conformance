@@ -11,5 +11,5 @@ implementation documentation. No paired STEP output was needed.
   appeared in the eleven chapters. [Public Partdown 2 examples](edits/README.md) independently establish direct STEP import.
 * [Profiles](https://github.com/pzfreo/partup/blob/e6ebf4b71843872f512358eb67f0a4e665521980/docs/guide/partdown-2/reference/profiles.md)
   and [features](https://github.com/pzfreo/partup/blob/e6ebf4b71843872f512358eb67f0a4e665521980/docs/guide/partdown-2/reference/features.md)
-  document circle, rectangle and extrusion. The [dimension tests](../../observed/rejections/README.md)
+  document circle, rectangle and extrusion. The dimension tests (archive `842f41482:observed/rejections/README.md`)
   take their invalid conditions from geometry and Springcraft B18.

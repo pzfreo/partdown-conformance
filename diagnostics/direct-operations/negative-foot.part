@@ -1,8 +1,0 @@
-partdown 2
-part "Outside the post" {
-  sketch pad on xy(-16) { floor = rect(15,32,center:[-8.5,0]) }
-  stock = extrude(pad,32)
-  sketch bowl on xz(0) { half = path([0,-8],arc([0,8],through:[8,0])) }
-  bore = cut(bowl,axis:y,at:0)
-  rim = fillet(edges(near:[-1,0,7.937253933193772]),0.5)
-}

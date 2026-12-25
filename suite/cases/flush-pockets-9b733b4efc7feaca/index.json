@@ -1,85 +1,41 @@
 {
-  "case": "flush-pockets-9b733b4efc7feaca",
-  "steps": [
-    {
-      "request": "b70d195f8fdec3b19123d428657067ecec57b4de0bdb4210c58f5036f4d27bb1",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "48eb6ec4bce47df57586975dbec3aa6f424f48a0e355831485854fe4e982d64b",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "f4aa774d10d1d561dc2830320f315c36dcb23528f61ef85f4ed439cd5978eddd",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "fa18b99d83581b2196fedf37c7251d5b3bf06a03f009b566ef552aab0b547b33",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "eda6c5e3b55860a42fbd626d2f20058f4ac20f59211109e21d3497d3660f1bf7",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "7b82111fabdcec8634ad357fef326cfeef8c77375eed87262a6917443aaa7b3a",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "d44c25ad9db59649bc25303581083fc57d6309c9f584b415ff32d3c20d08b93b",
-      "op": "difference",
-      "file": "07-difference.part"
-    },
-    {
-      "request": "68b0154a8adef20962e099faba7c702f58018cd298ee381f498bc716adf316b8",
-      "op": "box",
-      "file": "08-box.part"
-    },
-    {
-      "request": "9c49600e2c2a7e15feb882821b17aa638a03e0ec0190c5dd1bd492c3606c1113",
-      "op": "box",
-      "file": "09-box.part"
-    },
-    {
-      "request": "50c82e59e6c08943694593f4542c96f0095385bdd3129e8753b6314ba9434cbc",
-      "op": "intersection",
-      "file": "10-intersection.part"
-    },
-    {
-      "request": "fa18b99d83581b2196fedf37c7251d5b3bf06a03f009b566ef552aab0b547b33",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "f4aa774d10d1d561dc2830320f315c36dcb23528f61ef85f4ed439cd5978eddd",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "fa18b99d83581b2196fedf37c7251d5b3bf06a03f009b566ef552aab0b547b33",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "68b0154a8adef20962e099faba7c702f58018cd298ee381f498bc716adf316b8",
-      "op": "box",
-      "file": "08-box.part"
-    },
-    {
-      "request": "9c49600e2c2a7e15feb882821b17aa638a03e0ec0190c5dd1bd492c3606c1113",
-      "op": "box",
-      "file": "09-box.part"
-    },
-    {
-      "request": "fa18b99d83581b2196fedf37c7251d5b3bf06a03f009b566ef552aab0b547b33",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    }
-  ]
+  "external_input": null,
+  "family": "flush-pockets",
+  "id": "flush-pockets-9b733b4efc7feaca",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "box -> extrude"
+    ],
+    "b.part": [
+      "box -> extrude"
+    ],
+    "difference.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "intersection.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "moved-intersection.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "reverse-difference.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "reverse-intersection.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "union.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "booleans/touching/pocket-flush-with-a-face",
+  "unsupported": null
 }

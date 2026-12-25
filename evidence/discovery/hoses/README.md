@@ -58,7 +58,7 @@ done
 
 On PartUp 0.2.4 gridcut stops in the inner plot. Using literal lists
 instead reaches the surface keyword, where both versions are rejected.
-See the [height net audit](../../../diagnostics/curve-inventory/README.md#interpolation-grids).
+See the height net audit (archive `842f41482:diagnostics/curve-inventory/README.md`).
 
 ## Partdown 3 gear vertices
 

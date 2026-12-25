@@ -1,0 +1,8 @@
+partdown 2
+part "Springcraft" {
+  sketch plan0_0 on xy(0) {
+    loop0_0_0 = path([0, 0], line([6, 0]), line([6, 6]), line([0, 6]))
+  }
+  solid0 = extrude(plan0_0, 6)
+  solid1 = fillet(edges(near: [4.101419836031112, 0, 6]) + edges(near: [3.566217918352036, 0, 0]) + edges(near: [0, 0, 3.178555488030245]) + edges(near: [6, 2.9941040075977146, 6]) + edges(near: [6, 3.8808014185408277, 0]) + edges(near: [6, 0, 3.0897715239326056]) + edges(near: [2.5456916224580306, 6, 6]) + edges(near: [1.9084747463564513, 6, 0]) + edges(near: [6, 6, 3.7216052767894565]) + edges(near: [0, 1.8490334836047175, 6]) + edges(near: [0, 3.4416562826959165, 0]) + edges(near: [0, 6, 1.9731392315139842]), 2.999999)
+}

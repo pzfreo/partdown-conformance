@@ -1,45 +1,19 @@
 {
-  "case": "part-hex-screw-m5x10-cb589fa8149112ce",
-  "steps": [
-    {
-      "request": "4829a29bdeccaa0a9a21e6b75dbf335f927f9c9794dd93f47467edd58823fa10",
-      "op": "extrude",
-      "file": "01-extrude.part"
-    },
-    {
-      "request": "a354e2699c0902ad8509f3fdab988a559e6fd1c63fdab3bf66ad52d6f85bd185",
-      "op": "revolve",
-      "file": "02-revolve.part"
-    },
-    {
-      "request": "2425d94195cbe3f9ea34408b47094fbcc35598e83616504dabf20def1772a9a1",
-      "op": "difference",
-      "file": "03-difference.part"
-    },
-    {
-      "request": "27e93a917b060cbaf867a6c729e96ff54e114d6f867cc37ff1e248d394d5dfaf",
-      "op": "cylinder",
-      "file": "04-cylinder.part"
-    },
-    {
-      "request": "7d8a486092abf8b9a5ec3ee607e22bffce13c6978c4fda0da025a53b069ed7e7",
-      "op": "union",
-      "file": "05-union.part"
-    },
-    {
-      "request": "7fbce00cc5fd888257ea5307f5b73b40c1a5832b510292308bc96d339c609e56",
-      "op": "revolve",
-      "file": "06-revolve.part"
-    },
-    {
-      "request": "a04ceb50740a9732206f7eb37d821241b205bd4cc52da7fcd2da690f188396bd",
-      "op": "union",
-      "file": "07-union.part"
-    },
-    {
-      "request": "5c25c837df6e3db9d8688a2e04ee1b8e29989c32d04176e65207109fbcfc2c01",
-      "op": "screw",
-      "unsupported": "primitive screw"
-    }
-  ]
+  "external_input": null,
+  "family": "part-hex-screw-m5x10",
+  "id": "part-hex-screw-m5x10-cb589fa8149112ce",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [],
+    "step-01.part": [],
+    "step-02.part": [
+      "cylinder -> extrude"
+    ],
+    "step-03.part": [
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "difference + union + union + union",
+  "round_trip": {},
+  "test": "parts/fasteners/hex-head-screw",
+  "unsupported": "no direct screw constructor"
 }

@@ -1,30 +1,16 @@
 {
-  "case": "part-shafts-splined-f51cfa1d1083f345",
-  "steps": [
-    {
-      "request": "9fc451454e69d9b1bd9115b6e54b4961c348ba6e3f13d3de3b96ddf832e24c04",
-      "op": "revolve",
-      "file": "01-revolve.part"
-    },
-    {
-      "request": "a6560348c692401af5d9ebad983cd28afdac6a91bf0f591eee26cdc7a7769b27",
-      "op": "extrude",
-      "file": "02-extrude.part"
-    },
-    {
-      "request": "31971f62fd7e692322a70f9c35c5b326e86dae8b47bf083f0267bffdb256b7c2",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "44afac1595166831dbc82df50535ee988dd3ed011edf7d5a6b3c40980b258664",
-      "op": "cylinder",
-      "file": "04-cylinder.part"
-    },
-    {
-      "request": "4cad85655c9134f7cbdc06ac43df753d4433e6e34ea40375ab3917802626351e",
-      "op": "difference",
-      "file": "05-difference.part"
-    }
-  ]
+  "external_input": null,
+  "family": "part-shafts-splined",
+  "id": "part-shafts-splined-f51cfa1d1083f345",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [],
+    "step-01.part": [],
+    "step-02.part": [
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "union + difference",
+  "round_trip": {},
+  "test": "parts/shafts/splined",
+  "unsupported": null
 }

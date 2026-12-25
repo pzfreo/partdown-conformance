@@ -1,65 +1,27 @@
 {
-  "case": "chain-rims-of-a-pattern-2fcaaf1993f2652f",
-  "steps": [
-    {
-      "request": "7fa82c3180ece7e33968efa5d2370f2d7ed028a3e2767f0d89c165d617746027",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "79a58ac4bacc4f031afced7e478b00d5c39097f7c5cc301a58d6a416325dcf07",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "6e93d805e6640d3a5abc8252b77a85a6c1adcdb3dbd519bfd609648010f79e63",
-      "op": "difference",
-      "file": "03-difference.part"
-    },
-    {
-      "request": "96e4b81263704555965706d51f4476460dd8edfab4c40783b85656b5452208cb",
-      "op": "cylinder",
-      "file": "04-cylinder.part"
-    },
-    {
-      "request": "bea32bea20c4a5c10001fe01884d0733f4ac7766be972dd90a1ad91813512633",
-      "op": "difference",
-      "file": "05-difference.part"
-    },
-    {
-      "request": "d0dbfe52a2c01eafb12107020d1cb5b3a973d2a46c6d4ead7e9b5f2448cca779",
-      "op": "cylinder",
-      "file": "06-cylinder.part"
-    },
-    {
-      "request": "1507cff980b51fb5bb753474f85c3f76b11fefb0cc9cda2cb9dc699d11370236",
-      "op": "difference",
-      "file": "07-difference.part"
-    },
-    {
-      "request": "f2d6abc7ebf9eefa1c2d6ccad333b0cd4dfcefeaf5e9d0123a885f456650dbc4",
-      "op": "cylinder",
-      "file": "08-cylinder.part"
-    },
-    {
-      "request": "e1f03b2bb5156f58a2712f3088e4451791c9a5120529fcf7b96446533bdaf8bf",
-      "op": "difference",
-      "file": "09-difference.part"
-    },
-    {
-      "request": "08a15390073433bd8bcb62cf47760963eaa4e492d6199a35c41ba10273da4b3f",
-      "op": "cylinder",
-      "file": "10-cylinder.part"
-    },
-    {
-      "request": "8138e33c9411d4671e73fa4a9766cb9131da9dc2412d24b91f6db8f54722b74d",
-      "op": "difference",
-      "file": "11-difference.part"
-    },
-    {
-      "request": "22a96204ecaddc2723f4c3cdd33ae680d85cff8bcb7ed2d09f240730a5c47815",
-      "op": "fillet",
-      "file": "12-fillet.part"
-    }
-  ]
+  "external_input": null,
+  "family": "chain-rims-of-a-pattern",
+  "id": "chain-rims-of-a-pattern-2fcaaf1993f2652f",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude",
+      "cylinder -> extrude",
+      "cylinder -> extrude",
+      "cylinder -> extrude",
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ],
+    "step-01.part": [
+      "box -> extrude",
+      "cylinder -> extrude",
+      "cylinder -> extrude",
+      "cylinder -> extrude",
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "fillet",
+  "round_trip": {},
+  "test": "fillets/rims-of-a-hole-pattern",
+  "unsupported": null
 }

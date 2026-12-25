@@ -1,85 +1,41 @@
 {
-  "case": "circle-contact-97c975dbf94630c7",
-  "steps": [
-    {
-      "request": "eb31c673feaf3e7c0a8375d7683110dd22e2df2a23c0d772edc0ff3a4783d18f",
-      "op": "torus",
-      "file": "01-torus.part"
-    },
-    {
-      "request": "302fc8fbbffc8aa59a6769e85777e55417a7a6f82b1c1ea9f2756d7cfd2eadb9",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "437688ae33f2ec9074ec73b49f7892cdffba3dd310dd5abc241f90b22fd68dbe",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "ca6e141d72bd38daeeb960659a7e2ca75962eb6b782da2afc4d8062f64d5537c",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "96202fb8cce5409a9d37ce752aad02886829fa25f0567b45e21fcdafca0254e1",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "d78fb7d0c7bd42dd42bfd70e469ecffab2c71e25002a5d3021e39300e9837083",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "37af4126b42aeb7331326c7130c7e0d2f967e7166bbc76cba8a39074c07fb49c",
-      "op": "difference",
-      "file": "07-difference.part"
-    },
-    {
-      "request": "1289b09871e3dfca952989c3ac8d97d61d96000349e9e199d516734488b43cbb",
-      "op": "torus",
-      "file": "08-torus.part"
-    },
-    {
-      "request": "57fa9beb40c05ed94eec30726c531e792fb341604576af33a1fd7e8c05cd28aa",
-      "op": "cylinder",
-      "file": "09-cylinder.part"
-    },
-    {
-      "request": "d1ee2fdb116cc0d19090ab6c1f9f5a3985b71e8ef66422b93d173713c5e0dbc9",
-      "op": "intersection",
-      "file": "10-intersection.part"
-    },
-    {
-      "request": "ca6e141d72bd38daeeb960659a7e2ca75962eb6b782da2afc4d8062f64d5537c",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "437688ae33f2ec9074ec73b49f7892cdffba3dd310dd5abc241f90b22fd68dbe",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "ca6e141d72bd38daeeb960659a7e2ca75962eb6b782da2afc4d8062f64d5537c",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "1289b09871e3dfca952989c3ac8d97d61d96000349e9e199d516734488b43cbb",
-      "op": "torus",
-      "file": "08-torus.part"
-    },
-    {
-      "request": "57fa9beb40c05ed94eec30726c531e792fb341604576af33a1fd7e8c05cd28aa",
-      "op": "cylinder",
-      "file": "09-cylinder.part"
-    },
-    {
-      "request": "ca6e141d72bd38daeeb960659a7e2ca75962eb6b782da2afc4d8062f64d5537c",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    }
-  ]
+  "external_input": null,
+  "family": "circle-contact",
+  "id": "circle-contact-97c975dbf94630c7",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "torus -> revolve"
+    ],
+    "b.part": [
+      "cylinder -> extrude"
+    ],
+    "difference.part": [
+      "torus -> revolve",
+      "cylinder -> extrude"
+    ],
+    "intersection.part": [
+      "torus -> revolve",
+      "cylinder -> extrude"
+    ],
+    "moved-intersection.part": [
+      "torus -> revolve",
+      "cylinder -> extrude"
+    ],
+    "reverse-difference.part": [
+      "cylinder -> extrude",
+      "torus -> revolve"
+    ],
+    "reverse-intersection.part": [
+      "cylinder -> extrude",
+      "torus -> revolve"
+    ],
+    "union.part": [
+      "torus -> revolve",
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "booleans/touching/torus-around-a-cylinder",
+  "unsupported": null
 }

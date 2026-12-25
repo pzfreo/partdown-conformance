@@ -1,85 +1,41 @@
 {
-  "case": "torus-halfspace-520772e1b4ee8b78",
-  "steps": [
-    {
-      "request": "f1b2481407fcbe12c1525e5ee811c88c95440575c164ce2d02904107e1c3ad13",
-      "op": "torus",
-      "file": "01-torus.part"
-    },
-    {
-      "request": "fd07a248c337e01fa5302d2cac3f519972625dce8381b3386e819d9ab5cc9c8c",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "e96aee84bebad4cf3b5548d7cce14ff66bf09178e13379e4daa615c512e38724",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "cdd0ea6724d1b4701a8bb03203ff4c18e695b5c7820e978dfc2cf24aa2309721",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "7a2998d2c06307bfb2b6e737028c4fc0a69fb7e50ac1903d8ae29247caf7c725",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "174bee6f141b14ddf60a5d636782221a94d7e5909dba123206d67d2761217433",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "5a2f1944e0e3c23185f8d92524a78cd74701e14d455ca570e61f7301a6ac6843",
-      "op": "difference",
-      "file": "07-difference.part"
-    },
-    {
-      "request": "85da6f1b355f3915e79c42adc0228e3dabeac1164099115d27bdbc4ae6331601",
-      "op": "torus",
-      "file": "08-torus.part"
-    },
-    {
-      "request": "95ad9f2eeb3fe2c17faa7b3ce489a11f9b8f4b7408327d4de91d546a42b9442f",
-      "op": "box",
-      "file": "09-box.part"
-    },
-    {
-      "request": "68972ed830c0cb4cbf7d81028c1a27d84eda95cc4ea4cb56782c6c4e07bccf83",
-      "op": "intersection",
-      "file": "10-intersection.part"
-    },
-    {
-      "request": "cdd0ea6724d1b4701a8bb03203ff4c18e695b5c7820e978dfc2cf24aa2309721",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "e96aee84bebad4cf3b5548d7cce14ff66bf09178e13379e4daa615c512e38724",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "cdd0ea6724d1b4701a8bb03203ff4c18e695b5c7820e978dfc2cf24aa2309721",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "85da6f1b355f3915e79c42adc0228e3dabeac1164099115d27bdbc4ae6331601",
-      "op": "torus",
-      "file": "08-torus.part"
-    },
-    {
-      "request": "95ad9f2eeb3fe2c17faa7b3ce489a11f9b8f4b7408327d4de91d546a42b9442f",
-      "op": "box",
-      "file": "09-box.part"
-    },
-    {
-      "request": "cdd0ea6724d1b4701a8bb03203ff4c18e695b5c7820e978dfc2cf24aa2309721",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    }
-  ]
+  "external_input": null,
+  "family": "torus-halfspace",
+  "id": "torus-halfspace-520772e1b4ee8b78",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "torus -> revolve"
+    ],
+    "b.part": [
+      "box -> extrude"
+    ],
+    "difference.part": [
+      "torus -> revolve",
+      "box -> extrude"
+    ],
+    "intersection.part": [
+      "torus -> revolve",
+      "box -> extrude"
+    ],
+    "moved-intersection.part": [
+      "torus -> revolve",
+      "box -> extrude"
+    ],
+    "reverse-difference.part": [
+      "box -> extrude",
+      "torus -> revolve"
+    ],
+    "reverse-intersection.part": [
+      "box -> extrude",
+      "torus -> revolve"
+    ],
+    "union.part": [
+      "torus -> revolve",
+      "box -> extrude"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "booleans/overlap/torus-and-half-space",
+  "unsupported": null
 }

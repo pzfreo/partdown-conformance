@@ -1,25 +1,19 @@
 {
-  "case": "chamfer-square-hole-rim-in-a-ball-9ff5050af7f8fa49",
-  "steps": [
-    {
-      "request": "093f8e5297c6a7c803bcd23f286a6daa178443d5f222256c2e2000fcf66c43a6",
-      "op": "sphere",
-      "file": "01-sphere.part"
-    },
-    {
-      "request": "5703308064e7d614cf8eb363b746ee063f6d66a7f66761f6298c406ccefdc63b",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "93d44e42b90e62b6eeb6b72a38b73d08b2df9b83f5b1a0724ecc821bd2e5d3ab",
-      "op": "difference",
-      "file": "03-difference.part"
-    },
-    {
-      "request": "1e8b9a871e259644927a5d52c1050f48b4face8511c469aee4cc4210dbece71d",
-      "op": "chamfer",
-      "unsupported": "edge selection on a composite"
-    }
-  ]
+  "external_input": null,
+  "family": "chamfer-square-hole-rim-in-a-ball",
+  "id": "chamfer-square-hole-rim-in-a-ball-9ff5050af7f8fa49",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "sphere -> revolve",
+      "box -> extrude"
+    ],
+    "step-01.part": [
+      "sphere -> revolve",
+      "box -> extrude"
+    ]
+  },
+  "request": "chamfer",
+  "round_trip": {},
+  "test": "chamfers/posts-on-a-ball",
+  "unsupported": null
 }

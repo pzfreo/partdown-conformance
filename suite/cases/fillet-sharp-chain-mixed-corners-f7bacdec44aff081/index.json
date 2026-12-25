@@ -1,25 +1,19 @@
 {
-  "case": "fillet-sharp-chain-mixed-corners-f7bacdec44aff081",
-  "steps": [
-    {
-      "request": "9182429a00c6f5e6b2b5d98aa75ea1ef97dfbf6662b0cb362bb3f4f4200aa1b2",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "73389b2a1c3a91d2dea644451be8fe44f2d666d087eea6da1d4193be1d22847d",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "084b05c3b6c5b7c14138caacd0b6e81fc7fb6dc00a16f0d60d482b1b17a256f9",
-      "op": "difference",
-      "file": "03-difference.part"
-    },
-    {
-      "request": "eb5868d8d49e94e6c46ed3630e4cf119ee78b8f97cdc0676b6125cf8c67c25d7",
-      "op": "fillet",
-      "unsupported": "edge selection on a composite"
-    }
-  ]
+  "external_input": null,
+  "family": "fillet-sharp-chain-mixed-corners",
+  "id": "fillet-sharp-chain-mixed-corners-f7bacdec44aff081",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "step-01.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ]
+  },
+  "request": "fillet",
+  "round_trip": {},
+  "test": "fillets/sharp-chain-mixed-corners",
+  "unsupported": null
 }

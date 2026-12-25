@@ -1,0 +1,42 @@
+partdown 2
+part "Springcraft" {
+  sketch plan0_0 on xy(0) {
+    loop0_0_0 = path([0, 0], line([24.2677569478551, 0]), line([24.2677569478551, 10.639016036911174]), line([0, 10.639016036911174]))
+  }
+  solid0 = extrude(plan0_0, 3.017402766727676)
+  sketch plan1_0 on place(origin: [2.022313078987925, 5.319508018455587, -1], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop1_0_0 = circle(r: 1.251119002290816, center: [0, 0])
+  }
+  solid1 = extrude(plan1_0, 5.017402766727676)
+  solid2 = difference(solid0, solid1)
+  sketch plan3_0 on place(origin: [6.066939236963775, 5.319508018455587, -1], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop3_0_0 = circle(r: 1.251119002290816, center: [0, 0])
+  }
+  solid3 = extrude(plan3_0, 5.017402766727676)
+  solid4 = difference(solid2, solid3)
+  sketch plan5_0 on place(origin: [10.111565394939625, 5.319508018455587, -1], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop5_0_0 = circle(r: 1.251119002290816, center: [0, 0])
+  }
+  solid5 = extrude(plan5_0, 5.017402766727676)
+  solid6 = difference(solid4, solid5)
+  sketch plan7_0 on place(origin: [14.156191552915477, 5.319508018455587, -1], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop7_0_0 = circle(r: 1.251119002290816, center: [0, 0])
+  }
+  solid7 = extrude(plan7_0, 5.017402766727676)
+  solid8 = difference(solid6, solid7)
+  sketch plan9_0 on place(origin: [18.200817710891325, 5.319508018455587, -1], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop9_0_0 = circle(r: 1.251119002290816, center: [0, 0])
+  }
+  solid9 = extrude(plan9_0, 5.017402766727676)
+  solid10 = difference(solid8, solid9)
+  sketch plan11_0 on place(origin: [22.245443868867177, 5.319508018455587, -1], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop11_0_0 = circle(r: 1.251119002290816, center: [0, 0])
+  }
+  solid11 = extrude(plan11_0, 5.017402766727676)
+  solid12 = difference(solid10, solid11)
+  sketch plan13_0 on place(origin: [-1, 4.850462053517475, 1.508701383363838], z: [1, 0, 0], x: [0, 1, 0]) {
+    loop13_0_0 = circle(r: 1.0580571204190996, center: [0, 0])
+  }
+  solid13 = extrude(plan13_0, 26.2677569478551)
+  solid14 = union(solid12, solid13)
+}

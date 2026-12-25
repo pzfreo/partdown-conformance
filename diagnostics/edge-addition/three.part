@@ -1,8 +1,0 @@
-partdown 2
-part "Three corners" {
-  sketch plan on xy(0) {
-    base = rect(24,16,center:[0,0])
-  }
-  solid = extrude(plan,5)
-  finish = fillet(edges(near: [-12,-8,2]) + edges(near: [12,-8,2]) + edges(near: [12,8,2]),2)
-}

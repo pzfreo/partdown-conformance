@@ -1,25 +1,17 @@
 {
-  "case": "fillet-runs-on-past-a-narrow-chamfer-2bba2591475c9f11",
-  "steps": [
-    {
-      "request": "b2b9eff2b1db1cab58d9e3389305af98d2dd4161b2949674290576cf96b7806a",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "6670f698d58bcb50311439fec574d275a714714586f176b79158faf502a4a4ee",
-      "op": "extrude",
-      "file": "02-extrude.part"
-    },
-    {
-      "request": "fde4c996ea19c4d209bd29003fadcfa63933a7f1b782d3fcd6f9d4bd9e972e15",
-      "op": "difference",
-      "file": "03-difference.part"
-    },
-    {
-      "request": "7bfdd3997a06086e54eb83cab6da36eb288be4d082592909cbfb576f93b05593",
-      "op": "fillet",
-      "unsupported": "edge selection on a composite"
-    }
-  ]
+  "external_input": null,
+  "family": "fillet-runs-on-past-a-narrow-chamfer",
+  "id": "fillet-runs-on-past-a-narrow-chamfer-2bba2591475c9f11",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude"
+    ],
+    "step-01.part": [
+      "box -> extrude"
+    ]
+  },
+  "request": "fillet",
+  "round_trip": {},
+  "test": "fillets/ends-against-a-narrow-corner-chamfer",
+  "unsupported": null
 }

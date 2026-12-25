@@ -1,25 +1,19 @@
 {
-  "case": "fillet-post-foot-on-a-ball-b2a80586f089b960",
-  "steps": [
-    {
-      "request": "591d35cb6969d86a7a1e9ef33513da8f02bfd99663c618ea87721affe0409cee",
-      "op": "sphere",
-      "file": "01-sphere.part"
-    },
-    {
-      "request": "81e0090ecc9dfca243d9090b6faaec5ac8a9bd3acb891a9a9702c63b86c45bbe",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "837c1381a1ea801e5af1eecf5c1b5038bd5cd12fe970e9b61a24a9da569c1998",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "228e7a46655f7c68b53870136f539acac6bb63a1159cbdc4f97af8eddaab5e8b",
-      "op": "fillet",
-      "unsupported": "need aligned arms"
-    }
-  ]
+  "external_input": null,
+  "family": "fillet-post-foot-on-a-ball",
+  "id": "fillet-post-foot-on-a-ball-b2a80586f089b960",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "sphere -> revolve",
+      "box -> extrude"
+    ],
+    "step-01.part": [
+      "sphere -> revolve",
+      "box -> extrude"
+    ]
+  },
+  "request": "fillet",
+  "round_trip": {},
+  "test": "fillets/posts-on-a-ball",
+  "unsupported": null
 }

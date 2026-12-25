@@ -1,25 +1,19 @@
 {
-  "case": "fillet-leaning-cylinder-foot-3d65230e058e6578",
-  "steps": [
-    {
-      "request": "6016bfcc458e564db76871d7f79aefdef24459dde06407ba43f0caf1886288ed",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "ef7e2c883e48d03f0163b6b37d9ea8d70886822c05275872e373e69d9312b015",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "2e1fcf1e407199149f0a2069d4587de3f933ad19a5771689923040bd4b05b011",
-      "op": "difference",
-      "file": "03-difference.part"
-    },
-    {
-      "request": "7a55fade2443fde03b702c8e90594b6143dc518899279c93bc3d63ff50d41738",
-      "op": "fillet",
-      "unsupported": "edge selection on a composite"
-    }
-  ]
+  "external_input": null,
+  "family": "fillet-leaning-cylinder-foot",
+  "id": "fillet-leaning-cylinder-foot-3d65230e058e6578",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude",
+      "cylinder -> extrude"
+    ],
+    "step-01.part": [
+      "box -> extrude",
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "fillet",
+  "round_trip": {},
+  "test": "fillets/leaning-cylinder-foot",
+  "unsupported": null
 }

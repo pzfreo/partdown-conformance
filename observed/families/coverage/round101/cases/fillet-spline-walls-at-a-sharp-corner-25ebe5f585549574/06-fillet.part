@@ -1,9 +1,0 @@
-partdown 2
-part "Benchmark" {
-  sketch plan0 on place(origin:[-8.0,-10.0,-8.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
-    r0_0 = rect(26.0,20.0,center:[13.0,10.0])
-  }
-  body0 = extrude(plan0,8.0)
-  use trimTool0 = part("tool-062407c890663546106feca7c5b0947ada9acad283c2fd9b9e72dfb8ebfe846e.part")
-  difference0 = cut(import: trimTool0, origin: place(origin:[0,0,0],z:[0,0,1],x:[1,0,0]))
-}
