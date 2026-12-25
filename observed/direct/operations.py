@@ -25,13 +25,24 @@ def stock(p):
 
 def shell(p,f):
     kind = p["kind"]
-    require(kind in ("box","cylinder","extrude") and len(f["points"])<=1)
+    require(kind in ("box","cylinder","extrude") and len(f["points"])<=2)
     t = f["size"]
     h = p["size"][2] if kind=="box" else p["height"]
     require(t>0)
-    if f["points"]:
+    if len(f["points"])==2:
+        from solids import box_faces
+        require(kind=="box")
+        names = {(2,0):"bottom",(2,1):"top",(0,1):"right"}
+        faces = box_faces(p,f["points"])
+        require(len(faces)==2 and faces<=names.keys())
+        cap = " + body0.".join(names[i] for i in sorted(faces))
+        base = stock(p)
+    elif f["points"]:
         z = local(p,f["points"][0])[2]
-        require(min(abs(z),abs(z-h))<1e-8)
+        if min(abs(z),abs(z-h))>=1e-8:
+            require(kind=="extrude")
+            face = "body0.near("+vec(f["points"][0])+")"
+            return stock(p)[:-2]+f"  cup = shell(open:{face},wall:{num(t)})\n}}\n"
         cap = "top" if abs(z-h)<1e-8 else "bottom"
         base = stock(p)
     else:
