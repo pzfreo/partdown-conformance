@@ -36,6 +36,7 @@ CONSTRUCTIONS = {
     "Meeting rounds": "Preserve the short flat and moved joins, see UpPart issues 3 and 4",
 }
 SPECIAL = {
+    "helices": (EVIDENCE, "Moved intersection requires a tilted helical tool. See round 41 and UpPart issue 5 for the additive alternative"),
     "lofts": (EVIDENCE, "Homothetic off-axis arcs need oblique conical faces"),
     "lofts-equal-curved-sections": (EVIDENCE, "Exact 6 by 3 ellipse through shifted profile starts"),
     "sweeps": (EVIDENCE, "Placed partial turns or a local trim that preserves the adjoining bend"),

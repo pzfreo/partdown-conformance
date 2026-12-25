@@ -24,7 +24,7 @@ six passes in rounds 27–28 lie outside its inventory.
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,026 IDs in the post-combined trials. A blank means no
+path for the 1,035 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -48,6 +48,30 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 41
+
+Three rectangular screws and three circular screws on either side of
+two turns were selected from the [30 inputs](helices.csv). All
+[nine replays](round41/outcomes.csv) stop at the moved intersection.
+The [helical cuts](../screws.py) use the [public Partdown 2 evidence](../../../evidence/discovery/helical-motion.md).
+For pitch P and T turns, start with the radial annulus spanning the
+entire profile and rise. At azimuth 2πa with 0 ≤ a < 1 the section
+appears at heights P(a+k) for integers 0 ≤ k ≤ T−a. Sweep the gap
+between consecutive sections for T−1 turns. Cut below the first
+section in two half turns and above the last in two intervals split
+at the fractional part of T. Reversing the axis reverses both rise
+and rotation. Long circular gaps touch the next turn at the two
+extreme radii if used whole, so split them halfway up the pitch.
+
+As a separate check, the cylindrical map has Jacobian equal to radius.
+The volume is the section's first radial moment times the angle.
+[All nine standalone operands](round41/volume.csv) had one geometrically
+valid solid and absolute volume difference below 1.83e-10 mm³. Reproduce
+with `cargo run --release --locked --manifest-path original/Cargo.toml --example screw_volume`
+and the pinned UPPART. This earns no credit. The placed sketch for
+a tilted screw was rejected and the reviewed public examples only
+establish the XZ profile here. No expansion.
 
 ## Partdown 2 round 40
 

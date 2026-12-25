@@ -1,0 +1,35 @@
+partdown 2
+part "Benchmark" {
+  sketch plan0 on place(origin:[0,0,0.0],z:[0,0,1],x:[1,0,0]) {
+    r0_0 = circle(r:4.280125986118847,center:[0,0])
+    r0_1 = circle(r:3.249291469991269,center:[0,0])
+    r0_2 = r0_0 - r0_1
+  }
+  body0 = extrude(plan0,10.353682729542136)
+  frame spindle = place(origin:[0,0,0],z:[0,0,1],x:[1,0,0])
+  sketch plan1 on xz(0) {
+    r1_0 = rect(2.030834516127578,1.0709682413173742,center:[3.7647087280550577,2.380760440253831])
+  }
+  body1 = cut(plan1,along:helix(pitch:2.9162445609125185,turns:1.9175901513845037,about:spindle))
+  sketch plan2 on xz(0) {
+    r2_0 = rect(2.030834516127578,5.832489121825037,center:[3.7647087280550577,-2.9162445609125185])
+  }
+  body2 = cut(plan2,along:helix(pitch:2.9162445609125185,turns:0.5,about:spindle))
+  frame descending = place(origin:[0,0,0],z:[0,0,-1],x:[1,0,0])
+  sketch plan3 on xz(0) {
+    r3_0 = rect(2.030834516127578,5.832489121825037,center:[3.7647087280550577,0])
+  }
+  body3 = cut(plan3,along:helix(pitch:2.9162445609125185,turns:0.5,about:descending))
+  sketch plan4 on xz(0) {
+    r4_0 = rect(2.030834516127578,5.832489121825038,center:[3.7647087280550577,10.5940100023327])
+  }
+  body4 = cut(plan4,along:helix(pitch:2.9162445609125185,turns:0.9175901513845037,about:spindle))
+  sketch plan5 on xz(0) {
+    r5_0 = rect(2.030834516127578,5.832489121825038,center:[3.7647087280550577,10.5940100023327])
+  }
+  body5 = cut(plan5,along:helix(pitch:2.9162445609125185,turns:0.08240984861549627,about:descending))
+  sketch plan6 on place(origin:[-0.2529733493970199,-1.6259586125371646,1.2256717237836168],z:[0.059104182965046846,0.37988568976951054,0.9231433032115748],x:[0.9982518197108555,-0.02249215365361784,-0.054657181302988724]) {
+    r6_0 = circle(r:1.0038501917589395,center:[0,0])
+  }
+  body6 = extrude(plan6,8.560251972237694)
+}

@@ -1,0 +1,45 @@
+partdown 2
+part "Benchmark" {
+  sketch plan0 on place(origin:[0,0,0.0],z:[0,0,1],x:[1,0,0]) {
+    r0_0 = circle(r:8.612904612915289,center:[0,0])
+    r0_1 = circle(r:7.449890364278481,center:[0,0])
+    r0_2 = r0_0 - r0_1
+  }
+  body0 = extrude(plan0,2.5143055278679673)
+  frame spindle = place(origin:[0,0,0],z:[0,0,1],x:[1,0,0])
+  sketch plan1 on xz(0) {
+    r1_0 = rect(2.1630142486368076,0.4643463731193106,center:[8.031397488596884,0.9021919327100216])
+  }
+  body1 = cut(plan1,along:helix(pitch:1.1343651192696769,turns:0.625831710080246,about:spindle))
+  sketch plan2 on xz(0) {
+    r2_0 = rect(2.1630142486368076,2.2687302385393537,center:[8.031397488596884,-1.1343651192696769])
+  }
+  body2 = cut(plan2,along:helix(pitch:1.1343651192696769,turns:0.5,about:spindle))
+  frame descending = place(origin:[0,0,0],z:[0,0,-1],x:[1,0,0])
+  sketch plan3 on xz(0) {
+    r3_0 = rect(2.1630142486368076,2.2687302385393537,center:[8.031397488596884,0])
+  }
+  body3 = cut(plan3,along:helix(pitch:1.1343651192696769,turns:0.5,about:descending))
+  sketch plan4 on xz(0) {
+    r4_0 = rect(2.1630142486368076,2.2687302385393537,center:[8.031397488596884,2.9387489846897203])
+  }
+  body4 = cut(plan4,along:helix(pitch:1.1343651192696769,turns:0.625831710080246,about:spindle))
+  sketch plan5 on xz(0) {
+    r5_0 = rect(2.1630142486368076,2.2687302385393537,center:[8.031397488596884,2.9387489846897203])
+  }
+  body5 = cut(plan5,along:helix(pitch:1.1343651192696769,turns:0.37416828991975404,about:descending))
+  sketch plan6 on place(origin:[0.0,0.0,-1.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r6_0 = rect(52.50884056313302,52.50884056313302,center:[0,0])
+  }
+  body6 = cut(plan6,depth:26.25442028156651)
+  sketch plan7 on place(origin:[0.0,0.0,-1.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r7_0 = rect(52.50884056313302,52.50884056313302,center:[0,0])
+  }
+  body7 = cut(plan7,from:-30.76872580943448,depth:26.25442028156651)
+  sketch plan8 on place(origin:[0.0,0.0,-1.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r8_0 = rect(52.50884056313302,52.50884056313302,center:[0,0])
+    r8_1 = circle(r:7.945162077789594,center:[0,0])
+    r8_2 = r8_0 - r8_1
+  }
+  body8 = cut(plan8,from:-4.514305527867967,depth:4.514305527867967)
+}

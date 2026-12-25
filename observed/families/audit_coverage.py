@@ -183,7 +183,11 @@ def audit(index_only=False, generators=False):
                         assert text.count("  sketch ") == 2
                         assert all(f"  sketch plan{n} on xy(" in text for n in range(2))
                         text = text[:-len(suffix)] + "}\n"
-                    validate(text)
+                    if name == "round41":
+                        from families.screws import validate_screw
+                        validate_screw(text)
+                    else:
+                        validate(text)
     writer = csv.writer(sys.stdout, lineterminator="\n")
     if generators:
         return write_generators(writer, base, wins)

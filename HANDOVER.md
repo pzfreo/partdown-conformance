@@ -8,6 +8,13 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 41](observed/families/coverage/README.md#partdown-2-round-41)
+recovered nine standalone screw volumes but all nine moved intersections remain unsupported.
+Combined remains **3,011/5,217**. The **855 isolated wins** comprise
+843 unsupported, seven refusals and five failures. Remaining gaps are
+886 unsupported, seven refusals and 30 failures, plus 428 exclusions.
+Next test the two springs and washer, three nuts and three socket screws without arbitrary-axis motion.
+
 [Reader expansion](diagnostics/outer-sheet/expanded.csv) confirmed all
 five remaining apple and rounded polygon controls. The diagnostic build
 now clears 22 of 23 matched failures. All 22 stay open in the pinned

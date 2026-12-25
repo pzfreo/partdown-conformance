@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 41))
+ROUNDS = tuple(f"round{i}" for i in range(1, 42))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -165,7 +165,18 @@ def group40(i):
             "fillet-crossing-an-earlier-round-tight": "Tight crossings"}[i.rsplit("-",1)[0]]
 
 
+def group41(i):
+    with (HERE / "coverage/helices.csv").open() as f:
+        row, = (r for r in csv.DictReader(f) if r["id"] == i)
+    if row["edges"] == "4":
+        return "Rectangular screws"
+    if row["edges"] != "1":
+        raise ValueError("need circular section")
+    return "Long circular screws" if float(row["turns"]) > 2 else "Short circular screws"
+
+
 GEOMETRY = {
+    "round41": group41,
     "round40": group40,
     "round39": lambda i: i.rsplit("-", 1)[0],
     "round38": group38,
