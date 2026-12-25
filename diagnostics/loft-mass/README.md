@@ -37,3 +37,13 @@ refusal and no integration refusal. The entire solid consequently
 has no volume or area. Investigate either a missing diagnostic or
 a lost integral on that patch. This symptom alone does not establish
 which component is responsible. Keep the original checks in force.
+
+## Longer shoulder control
+
+On [0.2.2](../release022/README.md), [long.part](long.part) uses the
+[same tool construction](long-tool.part) with R = 1.9 and length 11.
+Place the two shoulders at depths 2.75R and 1.25R and use R/4 for
+the upper blend. The reader returns 578.353474123615 mm³. The
+original short version still has no mass. These volumes are not
+expected to match since the transition region changes. This control
+only tests whether the integral exists.

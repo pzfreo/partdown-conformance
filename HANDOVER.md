@@ -8,6 +8,13 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 86](observed/families/coverage/README.md#partdown-2-round-86)
+added five strict unequal corners on 0.2.2. All three expansion cases lacked STEP mass. Eleven of 20 unequal corners now pass and all have been attempted.
+Combined remains **3,011/5,217**. The **1,332 isolated wins** comprise
+1,285 unsupported, 14 refusals and 33 failures. Remaining gaps are
+444 unsupported, 0 uncredited refusals and 2 failures, plus 428 exclusions.
+Across records **4,343 distinct IDs** have credit including 12 permitted refusals. Of the 446 remaining modelling gaps, 422 lack language evidence, 18 have infrastructure problems and six have compiler blockers.
+
 [Direct limits](observed/direct/v022/README.md) added 11 strict direct variants in 15 attempts. All nine remaining turned profiles passed both fillets. Across releases 1,344 of 1,364 direct IDs pass and 22 are still untried. Four B15 ambiguities remain in this round. Geometry credit is unchanged.
 
 The [public design refresh](evidence/discovery/dec25/README.md#search-update-at-1355-utc) verified a new version 3 bushing against its published STEP. Equal chamfer setbacks reproduce its volume. Keep the version 2 command inventory unchanged.

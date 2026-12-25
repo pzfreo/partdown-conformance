@@ -1,6 +1,6 @@
 # Pilot coverage of the 38 frozen families
 
-[Family ledger](families.csv) · [Pilot selections](selection.csv) · [Translator](../followup.py) · [Earlier compiler](../healing/compiler.json) · [Compiler from round 50](../../../diagnostics/c310/README.md) · [Compiler from round 62](../../../diagnostics/v020/README.md) · [Compiler from round 81](../../../diagnostics/release021/README.md)
+[Family ledger](families.csv) · [Pilot selections](selection.csv) · [Translator](../followup.py) · [Earlier compiler](../healing/compiler.json) · [Compiler from round 50](../../../diagnostics/c310/README.md) · [Compiler from round 62](../../../diagnostics/v020/README.md) · [Compiler from round 81](../../../diagnostics/release021/README.md) · [Compiler from round 86](../../../diagnostics/release022/README.md)
 
 The [initial survey](../reports/results.csv) sampled three IDs in each of
 38 families. All 30 modelling families now also have a follow-up or
@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,327 isolated wins comprise the previous 343
-and 984 additional passes below. Of 1,729 combined unsupported IDs,
-1,280 now have a strict isolated win and 449 remain open. Another
+distinct strict wins outside the combined passes. The 1,332 isolated wins comprise the previous 343
+and 989 additional passes below. Of 1,729 combined unsupported IDs,
+1,285 now have a strict isolated win and 444 remain open. Another
 14 came from 14 refusals and 33 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 451 unresolved modelling cases.
-The historical family ledger contains 1,300 isolated wins because
+covers all 5,217 cases, leaving 446 unresolved modelling cases.
+The historical family ledger contains 1,305 isolated wins because
 27 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,383 IDs in the post-combined trials. A blank means no
+path for the 1,385 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -46,8 +46,8 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 451 open modelling IDs after round 85, 422 need language evidence,
-two await translation, six have compiler blockers and 21
+Of 446 open modelling IDs after round 86, 422 need language evidence,
+six have compiler blockers and 18
 need infrastructure investigation. The [14 skew bevels](../../../diagnostics/skew-setbacks/README.md) require variable ruling lengths. The
 affine cones, helices, threads and lofts previously blocked on #18 and
 #20 have independent constructions in rounds 73–75. These tests do
@@ -124,6 +124,36 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 then remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 86
+
+[Live and standalone outcomes](round86/outcomes.csv) · [Independent control](../../../diagnostics/loft-mass/README.md#longer-shoulder-control) · [Expansion audit](expansions86.csv)
+
+On [UpPart 0.2.2](../../../diagnostics/release022/README.md), retain
+the three radius-ratio bands from round 85. Among 14 unresolved
+corners take each band's minimum, lower median and maximum ratio.
+This selects the last two untried members and seven earlier Q2 failures.
+
+Use the [same spherical corner](../../../diagnostics/unequal-rounds/README.md)
+and a longer transition. For maximum radius R and smaller radius r ≥ R/3
+the slope (R − r)/(1.5R) is at most 4/9. On the retained quadrant
+the moving circle's normal speed is the slope times
+|cos θ + sin θ − 1| for 0 ≤ θ ≤ π/2. Thus the maximum turn is below
+atan(0.185). For a rolling radius R/4 the normal-section tangent
+setback is below 0.024R, well within the R/4 clearance at either
+end of the [R,3R] corner interval. The joining stations are 1.25R
+and 2.75R from the corner. The original three cylindrical radii,
+attachment frames and corner octant are unchanged.
+
+Use the round 84 independent input check with `--long` and the
+round86 folder. It also checks that both shoulder fillets use R/4.
+
+Five pilots passed at 1e-7 in both modes. The large-contrast group
+qualified for [three additional cases](extend86/outcomes.csv).
+Those three and the other four pilots all lacked STEP mass. The
+maximum placement or station discrepancy was below 3 × 10⁻¹⁵ mm.
+All 20 unequal corners now have a recorded trial, 11 with strict
+passes. The remaining nine have missing mass in their latest trial.
 
 ## Partdown 2 round 85
 

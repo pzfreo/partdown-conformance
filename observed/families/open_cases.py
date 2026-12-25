@@ -95,6 +95,8 @@ def blocker(r, controls):
     if i in ("fillet-surface-pair-matrix-ed67d6856de13359","fillet-surface-pair-matrix-bc42242bc197e2e8"):
         return EVIDENCE, "Hyperbolic face with conic weight above one before the rolling fillet"
     if name=="fillet-uneven-corners":
+        if r["isolated_batch"] in ("round86","extend86"):
+            return INFRA, "Long join with missing STEP mass. See diagnostics/loft-mass and round 86"
         if r["isolated_batch"]=="round85":
             return INFRA, "Fixed-slope join with missing STEP mass. See diagnostics/loft-mass and round 85"
         if r["isolated_batch"]=="round84":

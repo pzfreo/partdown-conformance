@@ -10,7 +10,7 @@ def nums(text):
     return [float(v) for v in re.findall(r"[-+]?\d+(?:\.\d+)?(?:e[-+]?\d+)?",text)]
 
 
-def check(folder,row,fixed):
+def check(folder,row,mode):
     w = row["stock"]["size"]
     assert row["stock"]["frame"] == dict(origin=[0]*3,x=[1,0,0],y=[0,1,0],z=[0,0,1])
     radii = row["radii"]
@@ -51,8 +51,13 @@ def check(folder,row,fixed):
             assert nums(circle)==[r,r,r]
         heights = [float(h) for h,_ in stations]
         assert heights[0]<0 and heights[-1]>w[i]-R
-        expected = ([w[i]-3*R+radii[i],w[i]-R-radii[i]] if fixed else
+        expected = ([w[i]-3*R+radii[i],w[i]-R-radii[i]] if mode=="--fixed" else
                     [w[i]-2.5*R,w[i]-1.5*R])
+        if mode=="--long":
+            assert radii[i]>=R/3
+            expected = [w[i]-3*R+R/4,w[i]-R-R/4]
+            rolls = re.findall(r"fillet\(edges\(near: .*?\),([^)]*)\)",tool)
+            assert len(rolls)==2 and all(float(t)==R/4 for t in rolls)
         errors.append(dist(heights[1:3],expected))
         assert all(0<float(t)<radii[i] and float(t)<=R/2 for t in
                    re.findall(r"fillet\(edges\(near: .*?\),([^)]*)\)",tool))
@@ -65,8 +70,8 @@ if __name__=="__main__":
         raise RuntimeError("enable assertions")
     inputs = {r["id"]:r for r in map(json.loads,sys.stdin) if r["family"]=="fillet-uneven-corners"}
     assert len(inputs)==20
-    fixed = "--fixed" in sys.argv
-    folders = [p for arg in sys.argv[1:] if arg!="--fixed" for p in (Path(arg)/"cases").iterdir()]
+    mode = sys.argv[1] if sys.argv[1] in ("--fixed","--long") else None
+    folders = [p for arg in sys.argv[1:] if arg!=mode for p in (Path(arg)/"cases").iterdir()]
     assert len(set(p.name for p in folders))==len(folders)
     print(len(folders),"cases, maximum attachment or station error in mm",
-          max(check(p,inputs[p.name],fixed) for p in folders))
+          max(check(p,inputs[p.name],mode) for p in folders))
