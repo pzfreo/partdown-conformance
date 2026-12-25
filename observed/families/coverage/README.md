@@ -1,6 +1,6 @@
 # Pilot coverage of the 38 frozen families
 
-[Family ledger](families.csv) · [Pilot selections](selection.csv) · [Translator](../followup.py) · [Earlier compiler](../healing/compiler.json) · [Compiler from round 50](../../../diagnostics/c310/README.md) · [Compiler from round 62](../../../diagnostics/v020/README.md) · [Compiler from round 81](../../../diagnostics/release021/README.md) · [Compiler from round 86](../../../diagnostics/release022/README.md)
+[Family ledger](families.csv) · [Pilot selections](selection.csv) · [Translator](../followup.py) · [Earlier compiler](../healing/compiler.json) · [Compiler from round 50](../../../diagnostics/c310/README.md) · [Compiler from round 62](../../../diagnostics/v020/README.md) · [Compiler from round 81](../../../diagnostics/release021/README.md) · [Compiler from round 86](../../../diagnostics/release022/README.md) · [Compiler from round 91](../../../diagnostics/release023/README.md)
 
 The [initial survey](../reports/results.csv) sampled three IDs in each of
 38 families. All 30 modelling families now also have a follow-up or
@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,368 isolated wins comprise the previous 343
-and 1,025 additional passes below. Of 1,729 combined unsupported IDs,
-1,321 now have a strict isolated win and 408 remain open. Another
+distinct strict wins outside the combined passes. The 1,380 isolated wins comprise the previous 343
+and 1,037 additional passes below. Of 1,729 combined unsupported IDs,
+1,333 now have a strict isolated win and 396 remain open. Another
 14 came from 14 refusals and 33 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 410 unresolved modelling cases.
-The historical family ledger contains 1,341 isolated wins because
+covers all 5,217 cases, leaving 398 unresolved modelling cases.
+The historical family ledger contains 1,353 isolated wins because
 27 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,418 IDs in the post-combined trials. A blank means no
+path for the 1,428 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -46,8 +46,8 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 410 open modelling IDs after the intermediate junction trial, 392 need language evidence,
-six have compiler blockers and 12
+Of 398 open modelling IDs after round 91, 382 need language evidence,
+six have compiler blockers and 10
 need infrastructure investigation. The [14 skew bevels](../../../diagnostics/skew-setbacks/README.md) require variable ruling lengths. The
 affine cones, helices, threads and lofts previously blocked on #18 and
 #20 have independent constructions in rounds 73–75. These tests do
@@ -124,6 +124,69 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 then remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 91
+
+[Live](round91/live.csv) · [Replay](round91/outcomes.csv) · [Expansion](extend91/outcomes.csv) · [Audit](expansions91.csv) · [0.2.3 wheel and independent controls](../../../diagnostics/release023/README.md)
+
+### Elliptic drums
+
+The [constructor](../../../upstream/suite/src/generate/rims.rs#L435-L483)
+names the top or the wall. Measure t across the top and w down
+the wall. Exchange the two input distances when the wall is named.
+The [translator](../drum.py) extrudes the full ellipse to height
+8−w and adds a second extrusion drafted inward through atan(t/w)
+for height w. Its cross-section at height 8−w+z is the inward
+parallel at distance zt/w. All t are at most 2 mm, below the
+minimum curvature radius 6²/10 = 3.6 mm.
+
+Write A = 60π and let L be the ellipse perimeter. At distance s the
+parallel section has area A−Ls+πs² and perimeter L−2πs by the
+[normal strip calculation](../../../diagnostics/oval-parallel/README.md).
+Integrating gives volume 8A−tw(L−2πt/3)/2. Adding both caps, the
+straight wall and the drafted wall gives surface area
+
+    2A − Lt + πt² + (8−w)L + hypot(t,w)(L−πt).
+
+This tests unequal chamfer geometry through established draft syntax.
+It adds no direct two-distance command. The pilot covers both face
+choices and both √3 orders. Each group passed 3/3 in both modes on
+0.2.3. The remaining one top and three wall cases passed as well.
+The independent [input check](../check_drum.py) reconstructs the
+request hashes, verifies all placements and recovers both setbacks
+from the emitted lengths and angles. The maximum setback discrepancy
+over both poses of all ten was below 5 × 10⁻¹⁶ mm.
+
+### Unequal corners
+
+The three remaining high corners use the largest radius R at the
+sphere. A smaller radius r grows to R over a length R−r, centred
+at depth 2R. Thus the slope is one even for nearly equal radii.
+The maximum normal section turn is atan(√2−1) = π/8. A shoulder
+radius min(r,R−r)/2 has tangent setback bounded by
+(R−r)tan(π/16)/2, less than a tenth of the span. Both shoulders
+remain between depths R and 3R. No feature radius changes.
+Two cases passed live and standalone. One still lacks STEP mass.
+This brings unequal corners to 19/20 across all constructions.
+
+Initial recording lacked the three-radius capability and moved
+oval support. After correcting both, the same nine cases on 0.2.2
+gave two strict corner passes and six draft refusals. Keep the
+[older live](../../../diagnostics/release023/previous/live.csv)
+and [replay](../../../diagnostics/release023/previous/outcomes.csv)
+records separate. Only the new 0.2.3 run contributes to this
+round's ledger.
+
+~~~sh
+python3 -B observed/families/rims.py target/new91 --pilot round91
+python3 -B observed/families/rims.py target/more91 --pilot extend91
+cargo run --offline --locked -q --release --manifest-path original/Cargo.toml \
+  --features observed --example operation_inputs -- --elliptic-drums |
+  python3 -B observed/families/check_drum.py target/new91 target/more91
+original/target/release/examples/operation_inputs |
+  python3 -B observed/families/check_uneven.py --unit target/new91
+python3 -B observed/families/expansion_audit.py --small-corner --middle-corner
+~~~
 
 ## Round 87 alternative with an intermediate junction
 

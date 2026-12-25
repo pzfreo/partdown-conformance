@@ -42,7 +42,6 @@ SPECIAL = {
     "fillet-variable-dies-out-where-its-faces-touch": (EVIDENCE, "Radius varies with arc length on crossed cylinders. See diagnostics/curve-inventory/sections.md"),
     "helices": (TRANSLATION, "Apply the inverse tool attachment to triangular sections. See round 73"),
     "lofts": (COMPILER, "Moved intersection requires a placed loft of parallel sections. See PartUp #20"),
-    "chamfer-two-elliptic-drum": (EVIDENCE, "No two-distance command evidenced. Inward parallel and drafted ellipse refused on 0.2.2, PartUp #70"),
     "lofts-equal-curved-sections": (TRANSLATION, "Map equal sections to a 12 by 6 ellipse extrusion and verify the Boolean tools on c310fa9"),
     "conic-profiles": (EVIDENCE, "Exact hyperbolic arc with weight greater than one. See round 77"),
     "fillet-conic": (EVIDENCE, "Hyperbolic shoulder with weight greater than one. See round 76"),
@@ -92,13 +91,15 @@ def blocker(r, controls):
     family = r["historical_family"]
     last = r["isolated"] or r["combined"]
     if i in ("sweeps-twisted-45d01cd83ce270d5","sweeps-twisted-b9dd1be5123dbfad"):
-        return INFRA, "Both moved intersections exceeded 60 s independently. See round 89 supplements and #57"
+        return INFRA, "Both moved intersections exceeded 60 s independently. See round 89 supplements and PartUp #72"
     if i in ("fillet-surface-pair-matrix-27ef7435cbd0795b","fillet-surface-pair-matrix-77c4901027456ee0"):
         order = 3 if i.endswith("795b") else 2
         return EVIDENCE, f"Generalized order {order} profile with negative shape parameter"
     if i in ("fillet-surface-pair-matrix-ed67d6856de13359","fillet-surface-pair-matrix-bc42242bc197e2e8"):
         return EVIDENCE, "Hyperbolic face with conic weight above one before the rolling fillet"
     if name=="fillet-uneven-corners":
+        if r["isolated_batch"]=="round91":
+            return INFRA, "Unit-slope shoulder with missing STEP mass. See round 91 and diagnostics/loft-mass"
         if r["isolated_batch"]=="round87":
             return INFRA, "Missing STEP mass on the small spherical junction alternative. See round 87 and diagnostics/loft-mass"
         if r["isolated_batch"] in ("round86","extend86"):

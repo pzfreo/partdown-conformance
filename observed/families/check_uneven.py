@@ -76,6 +76,12 @@ def check(folder,row,mode):
             assert list(map(float,rolls))==[radii[i]/2,joint/2]
             errors.append(dist(heights[1:3],expected))
             continue
+        if mode=="--unit":
+            delta = R-radii[i]
+            expected = [w[i]-2*R-delta/2,w[i]-2*R+delta/2]
+            assert abs((heights[2]-heights[1])-delta)<1e-12
+            rolls = re.findall(r"fillet\(edges\(near: .*?\),([^)]*)\)",tool)
+            assert list(map(float,rolls))==[min(radii[i],delta)/2]*2
         if mode=="--long":
             assert radii[i]>=R/3
             expected = [w[i]-3*R+R/4,w[i]-R-R/4]
@@ -93,8 +99,11 @@ if __name__=="__main__":
         raise RuntimeError("enable assertions")
     inputs = {r["id"]:r for r in map(json.loads,sys.stdin) if r["family"]=="fillet-uneven-corners"}
     assert len(inputs)==20
-    mode = sys.argv[1] if sys.argv[1] in ("--fixed","--long","--scaled","--small","--middle") else None
-    folders = [p for arg in sys.argv[1:] if arg!=mode for p in (Path(arg)/"cases").iterdir()]
+    mode = sys.argv[1] if sys.argv[1] in ("--fixed","--long","--scaled","--small","--middle","--unit") else None
+    folders = [p for arg in sys.argv[1:] if arg!=mode for p in (Path(arg)/"cases").iterdir()
+               if mode!="--unit" or p.name.startswith("fillet-uneven-corners-")]
     assert len(set(p.name for p in folders))==len(folders)
+    if mode=="--unit":
+        assert len(folders)==3
     print(len(folders),"cases, maximum attachment or station error in mm",
           max(check(p,inputs[p.name],mode) for p in folders))

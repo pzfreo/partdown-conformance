@@ -1,0 +1,11 @@
+partdown 2
+part "Elliptic drum" {
+  sketch base on xy(0) {
+    baseOval = ellipse(12.0,8.0,center:[0,0])
+  }
+  baseBody = extrude(base,3.0)
+  sketch rim on xy(3.0) {
+    rimOval = ellipse(12.0,8.0,center:[0,0])
+  }
+  rimBody = extrude(rim,1.0,draft:45.0 deg)
+}

@@ -25,6 +25,9 @@ def cutter(length,r,big,limit=None):
     if scaled:
         span = sqrt(big*(big-r))
         a,b = length-2*big-span/2,length-2*big+span/2
+    unit = os.getenv("PARTDOWN_COVERAGE_TRIAL")=="round91"
+    if unit:
+        a,b = length-2*big-(big-r)/2,length-2*big+(big-r)/2
     lo,hi = -1.5*big,length-big/2
     start,depth = -big,length
     if limit is not None:
@@ -48,6 +51,8 @@ def cutter(length,r,big,limit=None):
     for j,(z,t) in enumerate(((a,r),(b,big))):
         if scaled:
             rho = t/2
+        if unit:
+            rho = min(r,big-r)/2
         if limit is not None:
             rho = min(t/2,limit/4)
         witness = vec([.4*t,.2*t,z])

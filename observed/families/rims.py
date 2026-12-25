@@ -14,9 +14,10 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 91))
+ROUNDS = tuple(f"round{i}" for i in range(1, 92))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
+    "extend91": ("round91", 4),
     "extend88": ("round88", 15),
     "extend1": ("round1", 111), "extend2": ("round2", 103),
     "extend4": ("round4", 5), "extend5": ("contacts", 250),
@@ -576,6 +577,21 @@ SCALED = {
 
 
 GEOMETRY = {
+    "round91": {
+        "chamfer-two-elliptic-drum-aad87f16f17f5c2a":"Top named",
+        "chamfer-two-elliptic-drum-4206e4eaf8d29ef5":"Wall named",
+        "chamfer-two-elliptic-drum-25dab62bd6d3e8e5":"Wall named",
+        "chamfer-two-elliptic-drum-c07739b595f4c95c":"Wall named",
+        "fillet-uneven-corners-4aff8497372797ce":"Unit slope corners",
+        "fillet-uneven-corners-a17c4708ebe6f8f2":"Unit slope corners",
+        "fillet-uneven-corners-ea945919cb3c6b8c":"Unit slope corners",
+        "chamfer-two-elliptic-drum-b3fd3cf4ae4230be":"Top named",
+        "chamfer-two-elliptic-drum-8935a74d20294572":"Top named",
+        "chamfer-two-elliptic-drum-6591b873e12f5667":"Top named",
+        "chamfer-two-elliptic-drum-0cb63644641591ae":"Wall named",
+        "chamfer-two-elliptic-drum-8159f28835e58529":"Wall named",
+        "chamfer-two-elliptic-drum-db26745d51715700":"Wall named",
+    }.__getitem__,
     "round90": lambda i: i.rsplit("-",1)[0],
     "round89": {
         "fixture-sew-ball-3fc2af95450d7288": "Curved face sets",
@@ -742,6 +758,13 @@ def plan(pilot="rims"):
             wins = Counter(samples[r["id"]] for r in csv.DictReader(f)
                            if (r["outcome"], r["result"]) == ("pass", "1e-7"))
         previous = set(samples)
+        if batch=="round91":
+            assert wins["Top named"]==wins["Wall named"]==3
+            drums = {r["id"]:GEOMETRY[batch](r["id"]) for r in rows
+                     if r["id"].startswith("chamfer-two-elliptic-drum-")
+                     and r["baseline"]=="unsupported" and r["id"] not in previous}
+            assert Counter(drums.values())=={"Top named":1,"Wall named":3}
+            return drums, {}
         if batch == "round51":
             # The four equal circular sections already passed before
             # this trial of the other four, which are elliptical.

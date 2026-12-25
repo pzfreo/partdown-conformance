@@ -320,3 +320,21 @@ share the name LPG cylinder scale. The
 uses a single radius on two corners and a single chamfer distance
 on a selection including the fillet. The assembly header alone cannot
 verify individual setbacks. No variable radius or Partdown 2 rule follows.
+
+### Public GitHub update at 16:11 UTC
+
+Accessed 25 December 2026 UTC. A public repository search for
+Partdown in the name, description or README, pushed after 15:37 UTC,
+found the following changes. Counts are outside the original survey.
+All 20 new or revised source files declare Partdown 3.
+
+| Repository and commit | Changed sources | Published STEP | Licence |
+|---|---:|---|---|
+| [boodskap/lpg-scale](https://github.com/boodskap/lpg-scale/tree/24c8af78624060826e420c8cf1d096e9dc52bfec/hardware/source) · `24c8af78624060826e420c8cf1d096e9dc52bfec` | 3 | [Assembly](https://github.com/boodskap/lpg-scale/blob/24c8af78624060826e420c8cf1d096e9dc52bfec/hardware/lpg_scale.step) | [MIT](https://github.com/boodskap/lpg-scale/blob/24c8af78624060826e420c8cf1d096e9dc52bfec/LICENSE) |
+| [devidodu55/labrax-matx](https://github.com/devidodu55/labrax-matx/tree/65653046b0eefecb6ad725514e1fe08a4fb4a7c2/sources) · `65653046b0eefecb6ad725514e1fe08a4fb4a7c2` | 11 | [Six files](https://github.com/devidodu55/labrax-matx/tree/65653046b0eefecb6ad725514e1fe08a4fb4a7c2/step) | No root licence detected |
+| [Icoolhed/iphone-panel](https://github.com/Icoolhed/iphone-panel/tree/c28f01846d044c44c7be42a75b4d63b8bd644967/stand/model) · `c28f01846d044c44c7be42a75b4d63b8bd644967` | 6 | None found | No root licence detected |
+
+The six Labrax STEP headers all name body.step. The names alone
+cannot establish the source-to-export mapping. The scale's hub and
+arm still use single-size edge treatments. No Partdown 2 rule or
+geometry credit follows from this search.

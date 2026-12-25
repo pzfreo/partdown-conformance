@@ -236,6 +236,12 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
+    if batch=="round91":
+        if req.get("kind")=="extrude" or req.get("action")=="chamfer_two":
+            from families.drum import render
+        else:
+            from families.uneven import render
+        return render(req)
     if batch=="round90":
         from families.cubic import render
         return render(req)

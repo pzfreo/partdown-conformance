@@ -111,6 +111,11 @@ def audit(index_only=False, generators=False):
     # Rounds grouped by geometry may cross the historical inventory.
     # Pin the exact old records for any such repeat, including failures.
     revisits = {
+        "round91": {
+            "fillet-uneven-corners-4aff8497372797ce": ("round87", "refused"),
+            "fillet-uneven-corners-a17c4708ebe6f8f2": ("round87", "fail"),
+            "fillet-uneven-corners-ea945919cb3c6b8c": ("round87", "fail"),
+        },
         "round89": {
             "fixture-sew-ball-3fc2af95450d7288": ("round5", "unsupported"),
             "fixture-sew-cone-f5fc1b1a96ce1b55": ("round5", "unsupported"),
@@ -474,7 +479,7 @@ def audit(index_only=False, generators=False):
         assert {p.name for p in (folder / "cases").iterdir()} == ids.keys()
         for i, r in outcomes.items():
             assert base[i]["outcome"] in ("unsupported", "refused", "fail")
-            if name not in GEOMETRY and name not in ("extend44", "extend67", "extend68"):
+            if name not in GEOMETRY and name not in ("extend44", "extend67", "extend68", "extend91"):
                 assert families[i] == ids[i]
             stages[families.get(i, "Outside inventory")].append(name)
             if r["outcome"] == "pass":
@@ -491,7 +496,11 @@ def audit(index_only=False, generators=False):
                     assert last["op"]=="difference"
                     assert (index.parent/last["file"]).read_text().count("axis:y,at:0")==2
             files = {s["file"] for s in record["steps"] if "file" in s}
-            if name in ("round84","extend84","round85","extend85","round86","extend86","round87"):
+            if name in ("round91","extend91") and i.startswith("chamfer-two-elliptic-drum-"):
+                from families.drum import audit
+                audit(record,index.parent)
+                continue
+            if name in ("round91","round84","extend84","round85","extend85","round86","extend86","round87"):
                 from families.uneven import audit
                 audit(record,index.parent)
                 continue

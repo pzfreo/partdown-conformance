@@ -14,6 +14,16 @@ This merge incorporates the public evidence record from f7662f76 and the owner's
 
 ## Resume here
 
+[PartUp 0.2.3](diagnostics/release023/README.md) installed from the official tagged wheel. Its digest matches the pinned binary branch. Independent controls for #68, #69 and #70 match the derived volumes. #55 and #71 remain open. [Round 91](observed/families/coverage/README.md#partdown-2-round-91) verified all ten elliptic drums with drafted caps and two more unequal corners at 1e-7 live and standalone. Only 4aff8497372797ce remains in the latter family. The [public update](evidence/discovery/dec25/README.md#public-github-update-at-1611-utc) found only version 3 sources.
+
+**4,391 distinct strict passes across records** include 2,999 from the combined run, 12 solid alternatives and 1,380 isolated wins. The published score remains 3,011/5,217. The [398 open modelling IDs](observed/families/coverage/open.csv) comprise 382 needing evidence, ten infrastructure problems and six compiler defects. The other 428 exclusions are separate. No new combined run, CI or push.
+
+[PartUp #72](https://github.com/pzfreo/partup/issues/72) requests removal of the 100-turn ceiling. [Original example and derivation](diagnostics/transverse-helix/limit.md). The two 128-turn cases already use two 64-turn halves. Retest a single sweep with a supplied fix, preserving the 60-second timeout.
+
+Compiler-session prompt
+
+> In pzfreo/partup, address issue #72. Remove the fixed 100-turn ceiling for valid helix sweeps while retaining geometric validation and safe resource checks. Verify 100, 101 and 128 turns using the independent example and volume Nπ/16 mm³ from the issue. Add regression tests including invalid inputs. Publish a commit-pinned Linux x86-64 pip wheel with its SHA-256 and return the install command. Leave the conformance repository and judge unchanged.
+
 [Intermediate junction](observed/families/coverage/README.md#round-87-alternative-with-an-intermediate-junction) verified e26ccf30be882c99 live and standalone, reaching 17/20 unequal corners. Across records **4,379 distinct strict passes** include 1,368 isolated wins. The 410 open modelling IDs comprise 392 needing evidence, 12 infrastructure problems and six compiler defects. The [section analysis](diagnostics/curve-inventory/sections.md) rules out the four-point interpolation shortcut for generalized blends, the cubic ridges and the variable drum's spiral. The crossed cylinders require a separate changing contact law.
 
 [Smaller spherical junction](observed/families/coverage/README.md#round-87-alternative-with-a-smaller-junction) added three distinct strict passes on PartUp 0.2.2 live and standalone. Of 20 unequal corners 16 have passed. The four remaining ones lack STEP mass in this alternative. Two older successes failed here and retain their previous credit. Across records **4,378 strict IDs** include 1,367 isolated wins. Of 411 modelling gaps 392 need evidence, 13 infrastructure work and six compiler fixes. The combined 3,011 and 428 exclusions remain unchanged.
