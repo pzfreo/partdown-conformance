@@ -88,7 +88,7 @@ def blocker(r, controls):
     family = r["historical_family"]
     last = r["isolated"] or r["combined"]
     if i in ("sweeps-twisted-45d01cd83ce270d5","sweeps-twisted-b9dd1be5123dbfad"):
-        return INFRA, "Both splits timed out live. One replay lacked a moved request. See round 82 and #57"
+        return INFRA, "Both moved intersections exceeded 60 s independently. See round 89 supplements and #57"
     if i in ("fillet-surface-pair-matrix-27ef7435cbd0795b","fillet-surface-pair-matrix-77c4901027456ee0"):
         order = 3 if i.endswith("795b") else 2
         return EVIDENCE, f"Generalized order {order} profile with negative shape parameter"
@@ -109,7 +109,7 @@ def blocker(r, controls):
     if name == "paraboloid-tips":
         return COMPILER, "Symmetric quadratic needs a half-window before revolution. See PartUp #55"
     if name.startswith("part-gears-meshing-"):
-        return INFRA, "Both gears build but their union exceeds the 60 s budget. See rounds 80 and 82"
+        return INFRA, "Both gears build but their union exceeds the 60 s budget. See rounds 80, 82 and 89"
     if name.startswith(("part-gear-spur-", "part-gear-internal")):
         return TRANSLATION, "Restore oblique ellipse segments over each tooth chord. See diagnostics/spun-cut"
     if name.endswith("-cut-across-a-knot-then-blended"):
@@ -170,7 +170,7 @@ def blocker(r, controls):
         return TRANSLATION, "Use the #6 ellipse profile and verify edge selection and finishing on c310fa9"
     if family == "Helices and threads" and name != "helices":
         if name.startswith("part-gear-helical-"):
-            return INFRA, "Repeated helical patches exceed the 60 s limit on 0.2.1. See round 82"
+            return INFRA, "Helical patches and the repeated tooth-space tool exceed 60 s on 0.2.2. See round 89"
         if name.startswith("thread-runout-"):
             return TRANSLATION, "Apply the round 73 inverse attachment to the axial thread interval and core"
         return TRANSLATION, "Adapt the round 42 trapezoidal thread to this stock and its finishing operations"

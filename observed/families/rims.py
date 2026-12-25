@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 89))
+ROUNDS = tuple(f"round{i}" for i in range(1, 90))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend88": ("round88", 15),
@@ -576,6 +576,17 @@ SCALED = {
 
 
 GEOMETRY = {
+    "round89": {
+        "fixture-sew-ball-3fc2af95450d7288": "Curved face sets",
+        "fixture-sew-cone-f5fc1b1a96ce1b55": "Curved face sets",
+        "fixture-sew-lens-3c8748df63ca1261": "Curved face sets",
+        "part-gear-helical-left-30-150ec6914b8b5c6a": "Long helical builds",
+        "part-gear-helical-right-15-f737dd03aff75558": "Long helical builds",
+        "part-gears-meshing-equal-91c29246e1f6e7f7": "Expensive Booleans",
+        "part-gears-meshing-pinion-and-wheel-8b7a1d2f01630c05": "Expensive Booleans",
+        "sweeps-twisted-45d01cd83ce270d5": "Expensive Booleans",
+        "sweeps-twisted-b9dd1be5123dbfad": "Long helical builds",
+    }.__getitem__,
     "round88": {
         "sewing-e546658408185bad": "Many-sided caps",
         "sewing-c5e6c75a7abe9137": "Many-sided caps",
@@ -883,7 +894,7 @@ def trial(folder, ids, mode, pilot):
         PARTUP=str(compiler),
     )
     pilot = EXPANSIONS.get(pilot, pilot)
-    if pilot in ("round19", "round20", "round21", "round28", "round30", "round38", "round47", "round51", "round58", "round62", "round63", "round64", "round65", "round66", "round67", "round68", "round69", "round70", "round71", "round72", "round73", "round74", "round76", "round79", "round80", "round81", "round82", "round83"):
+    if pilot in ("round19", "round20", "round21", "round28", "round30", "round38", "round47", "round51", "round58", "round62", "round63", "round64", "round65", "round66", "round67", "round68", "round69", "round70", "round71", "round72", "round73", "round74", "round76", "round79", "round80", "round81", "round82", "round83", "round89"):
         env["PARTDOWN_HEALING_TRIAL"] = "1"
         env["PARTDOWN_SECTIONS_TRIAL"] = "1"
     if pilot in ("round59", "round75"):

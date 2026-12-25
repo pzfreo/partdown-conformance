@@ -115,8 +115,7 @@ def pattern(edges,inside):
     return count,period
 
 
-def spaced(p):
-    from solids import local
+def space_profile(p):
     edges = p["profile"][-1]
     inside = len(p["profile"])==2
     count,period = pattern(edges,inside)
@@ -137,6 +136,12 @@ def spaced(p):
     end = plus(o,plus(last,o,-1),s)
     begin = plus(o,plus(first,o,-1),s)
     steps += [dict(line=[last,end]),dict(line=[end,begin])]
+    return edges,inside,count,o,radius,start,span,steps
+
+
+def spaced(p):
+    from solids import local
+    edges,inside,count,o,radius,start,span,steps = space_profile(p)
     # The local cutter is used at successive integer pitches.
     canonical = dict(AXES,origin=[0,0,0])
     stock = p if o==[0,0] and p["frame"]==canonical else dict(p,frame=canonical)

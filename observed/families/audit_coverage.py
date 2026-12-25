@@ -111,6 +111,16 @@ def audit(index_only=False, generators=False):
     # Rounds grouped by geometry may cross the historical inventory.
     # Pin the exact old records for any such repeat, including failures.
     revisits = {
+        "round89": {
+            "fixture-sew-ball-3fc2af95450d7288": ("round5", "unsupported"),
+            "fixture-sew-cone-f5fc1b1a96ce1b55": ("round5", "unsupported"),
+            "part-gear-helical-left-30-150ec6914b8b5c6a": ("round82", "timeout"),
+            "part-gear-helical-right-15-f737dd03aff75558": ("round82", "timeout"),
+            "part-gears-meshing-equal-91c29246e1f6e7f7": ("round82", "timeout"),
+            "part-gears-meshing-pinion-and-wheel-8b7a1d2f01630c05": ("round82", "timeout"),
+            "sweeps-twisted-45d01cd83ce270d5": ("round82", "unsupported"),
+            "sweeps-twisted-b9dd1be5123dbfad": ("round82", "timeout"),
+        },
         "extend88": {"sewing-0c740abaaaaa1c4d": ("round5", "unsupported")},
         "round87": {
             "fillet-uneven-corners-015adea5441a06c2": ("round86", "fail"),
@@ -485,10 +495,16 @@ def audit(index_only=False, generators=False):
                 from families.uneven import audit
                 audit(record,index.parent)
                 continue
-            if name in ("round79","extend79","round80","round81","extend81","round82","round83","extend83"):
+            if name == "round89" and i.startswith("fixture-sew-"):
+                from families.quadratic import check
+                assert files == {"01-read.part"} == {p.name for p in index.parent.glob("*.part")}
+                assert len(record["steps"]) == 1
+                check((index.parent/"01-read.part").read_text())
+                continue
+            if name in ("round89","round79","extend79","round80","round81","extend81","round82","round83","extend83"):
                 if name in ("round83","extend83"):
                     from families.setback import check
-                elif name=="round82":
+                elif name in ("round82","round89"):
                     from families.recheck import check
                 elif name in ("round81","extend81"):
                     from families.collars import check

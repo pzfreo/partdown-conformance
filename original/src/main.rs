@@ -275,7 +275,7 @@ impl Kernel for Bridge {
                 }
                 Ok("direct") if env::var("PARTDOWN_DIRECT_BATCH").as_deref() == Ok("components022") => " slab screw",
                 Ok("direct") => " slab",
-                Ok("round88") => " sew",
+                Ok("round88" | "round89") => " sew",
                 Ok("round1") => " fillet_faces full_round",
                 Ok("round2") => " thicken",
                 Ok("round3") => " slab fillet_g2 fillet_radii chamfer_distances",

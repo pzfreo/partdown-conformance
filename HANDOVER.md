@@ -10,13 +10,19 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 Public Partdown files and the matching STEP files published with them may inform compiler and conformance work. Record links, commit, access date and licence under the [public evidence policy](CLEAN_ROOM.md#public-evidence). Keep private test results and our own ShapeKit runs out of language evidence. PartUp outputs are allowed for implementation checks against independently derived expectations.
 
-This merge incorporates the public evidence record from f7662f76 and the owner's clarification about locally run ShapeKit. The snapshot includes round 88 and the PartUp rename. Round 89 remains separate until its full nine-ID reconciliation.
+This merge incorporates the public evidence record from f7662f76 and the owner's clarification about locally run ShapeKit. The snapshot includes round 88 and the PartUp rename. Round 89 was completed separately after the push.
 
 ## Resume here
 
+Synced origin/main and pushed b1cb656a through round 88 with permission for CI. The [corpus](https://github.com/pzfreo/partdown-conformance/actions/runs/51807316171) and [Springcraft smoke](https://github.com/pzfreo/partdown-conformance/actions/runs/51807316097) checks passed. The [standalone replay](https://github.com/pzfreo/partdown-conformance/actions/runs/51807316113) is running. Round 89 remains local.
+
+[Round 89](observed/families/coverage/README.md#partdown-2-round-89) verified the ball, cone and lens in both modes on 0.2.2 under B36, completing all 27 sewing cases. The [audit](observed/families/coverage/expansions89.csv) and formed ledger give **4,372 distinct strict passes across records** (2,999 combined solids, 12 formed alternatives, 1,361 isolated). The published combined score remains 3,011/5,217. The [417 modelling gaps](observed/families/coverage/open.csv) comprise 395 needing evidence, 16 infrastructure problems and six compiler defects. Another 428 are excluded. The [LPG scale](evidence/discovery/dec25/README.md#lpg-scale-follow-up) is version 3 only.
+
+The other six cases timed out live. Replay recorded five timeouts and one unsupported result for sweep 45d01cd83ce270d5. Both helical space cutters timed out in live and standalone mode. The public motion constructors supplied three additional programs for incomplete moved traces. The moved box exported and both intersections timed out independently. No diagnostic credit.
+
 PartUp is now the project name throughout the maintained suite. Use `PARTUP`, `PARTUP_POINT_EDGES`, `partup` and `partup-driver`. The [wheel setup](diagnostics/release022/README.md) exposes the new command for the old 0.2.2 package. Preserve literal package and pinned tool names and raw historical run metadata. The renamed baselines retain the same bytes. Only the compiler column heading changed in results/comparison.csv. Frozen archives remain unchanged.
 
-The compiler repository was renamed to [pzfreo/partup](https://github.com/pzfreo/partup). Use it for new issues. Verified [#71](https://github.com/pzfreo/partup/issues/71) and the exact SHA-256 of the 0.2.2 wheel at the new URL. Preserve the wheel metadata and the original build pins. The three workflow checkout targets now use the new repository name. No workflows were started.
+The compiler repository was renamed to [pzfreo/partup](https://github.com/pzfreo/partup). Use it for new issues. Verified [#71](https://github.com/pzfreo/partup/issues/71) and the exact SHA-256 of the 0.2.2 wheel at the new URL. Preserve the wheel metadata and the original build pins. The three workflow checkout targets now use the new repository name. The subsequent push exercised those targets.
 
 The [length bounds](diagnostics/closed-spline/README.md#why-extra-through-points-do-not-repair-133-ids-under-this-model) rule out even additional samples on 133 IDs under one regular chord-length cubic interpolator. Exact rational checks establish a minimum incompatible length gap of 0.049177369923 mm. Separate local curve commands remain unproved.
 
@@ -25,8 +31,6 @@ The [length bounds](diagnostics/closed-spline/README.md#why-extra-through-points
 [0.2.2 pattern checks](diagnostics/release022/README.md#imported-patterns-and-earlier-limits) verify fixes to #59 and #62. A new [helical slot](diagnostics/helical-ports/README.md) verifies the volume and area of one and four imported cuts. This supersedes the 0.2.1 warning for the tested version. Try spinning one tooth space on an axial blank. The 100-turn limit is explicit (#57). The spline window remains blocked (#55).
 
 The [specialized command audit](observed/direct/special/README.md#geometry-only-fillets) reconciles the request digests and identifies the 26 remaining geometry-only IDs. Twenty require changing radii and six use elliptical arcs. Thirteen other specialized IDs already contain ordinary fillets. The catalogue totals exclude both groups.
-
-Round 89 in progress. All three curved sewing requests passed B36 in both modes on 0.2.2. The rational nets, paired edges and quadratic lens traces are checked in [curved_sew.py](observed/families/curved_sew.py). Keep results under target/r89Curved separate until the other six timeout rechecks and the nine-case audit are finished.
 
 [Round 88](observed/families/coverage/README.md#partdown-2-round-88) verified all 24 planar sewing requests under B36 on 0.2.2. The translator fits the loose STEP loops to a common prism within the requested tolerance. No new command is claimed. Nine pilots and 15 additions passed live and standalone. Three curved sewing requests remain. **4,369 strict IDs across records** include 2,999 original solids, the 12 formed alternatives and 1,358 isolated wins (1,311 unsupported, 14 refusals and 33 failures). The combined run remains 3,011. Remaining modelling gaps total 420 (418 unsupported and two failures) plus 428 exclusions.
 

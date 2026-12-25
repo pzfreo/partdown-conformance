@@ -236,6 +236,15 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
+    if batch=="round89" and os.getenv("PARTDOWN_SPACE_CUTTER")=="1":
+        from families.space_cutter import render
+        return render(req)
+    if batch=="round89":
+        if req.get("op")=="read":
+            from families.curved_sew import render
+        else:
+            from families.recheck import render
+        return render(req)
     if batch=="round88":
         from families.sewing import render
         return render(req)

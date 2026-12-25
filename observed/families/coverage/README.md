@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,358 isolated wins comprise the previous 343
-and 1,015 additional passes below. Of 1,729 combined unsupported IDs,
-1,311 now have a strict isolated win and 418 remain open. Another
+distinct strict wins outside the combined passes. The 1,361 isolated wins comprise the previous 343
+and 1,018 additional passes below. Of 1,729 combined unsupported IDs,
+1,314 now have a strict isolated win and 415 remain open. Another
 14 came from 14 refusals and 33 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 420 unresolved modelling cases.
-The historical family ledger contains 1,331 isolated wins because
+covers all 5,217 cases, leaving 417 unresolved modelling cases.
+The historical family ledger contains 1,334 isolated wins because
 27 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,385 IDs in the post-combined trials. A blank means no
+path for the 1,409 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -46,7 +46,7 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 420 open modelling IDs after round 88, 398 need language evidence,
+Of 417 open modelling IDs after round 89, 395 need language evidence,
 six have compiler blockers and 16
 need infrastructure investigation. The [14 skew bevels](../../../diagnostics/skew-setbacks/README.md) require variable ruling lengths. The
 affine cones, helices, threads and lofts previously blocked on #18 and
@@ -124,6 +124,84 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 then remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 89
+
+[Live](round89/live.csv) · [Replay](round89/outcomes.csv) · [Curved translator](../curved_sew.py) · [Alternative cutters](round89/spaces/outcomes.csv)
+
+The three remaining sewing cases passed live and on standalone replay.
+Follow the open shells and oriented boundaries of the supplied STEP
+surface model. Every directed edge must have exactly one opposite mate,
+including interior control points. A seam on a single face pairs with
+itself in reverse. The fit requires exact closure, so these inputs
+require no movement within the sewing tolerance.
+
+* For the ball, the meridian comprises two rational quadratic quadrants.
+  The angular direction comprises four. Each control corner between
+  consecutive axis points has weight 1/√2 and the tensor net uses the
+  product of the two weights. The rational quadratic with controls
+  (1,0), (1,1), (0,1) and weights 1, 1/√2, 1 lies on the unit circle
+  by expansion of x²+y². Check every net position and weight and
+  both pole positions before revolving the semicircle.
+* For the cone the same four quadrants shrink linearly to the common
+  apex. Verify the matching base circle and its plane. Revolve the
+  resulting right triangle.
+* For the lens require two linear extrusions of quadratic Bézier
+  segments and two matching caps. Equal-length control legs place
+  the halfway sample at the midpoint parameter. The segments share
+  endpoints and have distinct middle controls, so the cap retains
+  both edges. Use the [symmetric interpolation control](../../../diagnostics/quadratic-path/README.md).
+
+The first construction for the remaining two triples repeats the
+round 82 gear and sweep programs on 0.2.2. For the two helical gears
+also try [one tooth-space cutter](../space_cutter.py) using the
+[helical slot and relief controls](../../../diagnostics/helical-ports/README.md).
+Cut each elliptical patch out of the swept negative tool. For the
+left-handed gear, begin below XY with the last section and reflect
+the sweep and each cut. Remove the negative copy. Spin the imported
+cut at the tooth period around the cylindrical blank. Both alternative
+programs exceeded 60 seconds on the base in both modes.
+
+~~~sh
+PYTHONPATH=observed python3 -B observed/families/test_curved_sew.py
+python3 -B observed/families/check_sewing.py
+python3 -B observed/families/rims.py target/new89 --pilot round89
+~~~
+
+### Completing the moved requests
+
+In [the judge](../../../upstream/suite/src/run.rs#L4718), a timeout
+on the moved operands can prevent the following intersection request.
+A replay may reach it instead. The case index can therefore be
+incomplete even when the overall verdict says timeout.
+
+For the two 128-turn inputs, [generate](../../../original/examples/moved_operands.rs)
+the moved operands from the same public model and motion. The
+[completion tool](../moved_inputs.py) verifies the recorded moved
+sweep by exact request digest and program bytes, checks the box
+where present and writes an independent copy with any missing
+requests. Preserve the original index and both verdicts. The
+[supplements](round89/supplements/supplements.json) are unscored.
+The extra box exported a STEP file. Both extra intersections exceeded
+60 seconds with the standalone driver on PartUp 0.2.2.
+
+~~~sh
+grep '^round89,.*sweeps-twisted-' observed/families/coverage/selection.csv |
+  cut -d, -f3 | cargo run --quiet --locked --release --manifest-path original/Cargo.toml \
+    --features observed --example moved_operands |
+  python3 -B observed/families/moved_inputs.py target/completed89
+diff target/completed89/supplements.json observed/families/coverage/round89/supplements/supplements.json
+~~~
+
+
+The [live results](round89/live.csv) contain three strict passes and
+six timeouts. [Standalone replay](round89/outcomes.csv) recorded the
+same three passes, five timeouts and one unsupported result. Both sweep
+traces lack the moved intersection. The judge reports unsupported for
+`45d01cd83ce270d5` and timeout for `b9dd1be5123dbfad` even though both
+replay reasons mention the missing request. Neither supplement changes
+the recorded result. All 27 sewing IDs now have strict passes across
+rounds 88 and 89.
 
 ## Partdown 2 round 88
 

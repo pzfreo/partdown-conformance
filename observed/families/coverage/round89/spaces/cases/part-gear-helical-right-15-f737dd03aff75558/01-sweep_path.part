@@ -1,0 +1,10 @@
+partdown 2
+part "Benchmark" {
+  sketch plan0 on place(origin:[0.0,0.0,0.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r0_0 = circle(r:19.5,center:[0,0])
+  }
+  body0 = extrude(plan0,10.0)
+  use cutter = part("tool-35fe884cc2538e94f2a8a775f88b0808aa8c9a9feb36fba5b3ede35c5507f944.part")
+  keep = cut(import: cutter, origin: place(origin:[0.0,0.0,0.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]))
+  spaces = spin(keep, count: 24, about: z)
+}
