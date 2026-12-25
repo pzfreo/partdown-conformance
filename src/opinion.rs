@@ -91,16 +91,24 @@ pub fn compare(old: &Path, dir: &Path) -> ResultBox<()> {
     {
         return Err("incompatible second report".into());
     }
-    let sessions = fs::read_dir(dir.join("session-1"))?.collect::<Result<Vec<_>, _>>()?;
-    if sessions.len() != 1 {
-        return Err("incomplete second opinion, worker restarted".into());
+    let mut folders = std::collections::BTreeMap::new();
+    for worker in fs::read_dir(dir.join("session-1"))? {
+        for case in fs::read_dir(worker?.path())? {
+            let case = case?;
+            if !case.file_type()?.is_dir() {
+                continue;
+            }
+            let index = case.file_name().to_string_lossy().parse::<usize>()?;
+            if index >= misses.len() || folders.insert(index, case.path()).is_some() {
+                return Err("ambiguous second opinion case index".into());
+            }
+        }
     }
-    let root = sessions[0].path();
     let mut comparisons = vec![];
     for (index, (_, row)) in misses.iter().enumerate() {
         let second = &other["cases"][index];
         let mut exports = std::collections::BTreeMap::new();
-        for call in fs::read_dir(root.join(format!("{index:05}")))? {
+        for call in fs::read_dir(folders.get(&index).ok_or("missing comparison folder")?)? {
             let call = call?;
             let path = call.path().join("measurements.json");
             if path.exists() {
@@ -125,7 +133,14 @@ pub fn compare(old: &Path, dir: &Path) -> ResultBox<()> {
             second["result"],
             if differs { " (disagree)" } else { "" }
         );
-        comparisons.push(json!({"id":row["id"],"quiddity":mark(row),"occt":mark(second),"marks_differ":differs,"reasons_differ":reasons_differ,"exports":exports}));
+        comparisons.push(json!({
+            "id": row["id"],
+            "quiddity": mark(row),
+            "occt": mark(second),
+            "marks_differ": differs,
+            "reasons_differ": reasons_differ,
+            "exports": exports
+        }));
     }
     let summary =
         json!({"primary":report["kernel"],"secondary":other["kernel"],"cases":comparisons});

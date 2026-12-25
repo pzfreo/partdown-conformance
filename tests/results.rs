@@ -27,6 +27,18 @@ fn reviewed_outcomes_match_original_reports() {
             dir.join("selection.ids")
         };
         let selection = fs::read_to_string(selection).unwrap();
+        let mut latest = BTreeMap::new();
+        if dir.join("retest/record.json").exists() {
+            let repeated: serde_json::Value =
+                serde_json::from_slice(&fs::read(dir.join("retest/record.json")).unwrap()).unwrap();
+            let repeated_ids = fs::read_to_string(dir.join("retest/selection.ids")).unwrap();
+            let repeated_cases = repeated["cases"].as_array().unwrap();
+            assert_eq!(repeated_cases.len(), repeated_ids.lines().count());
+            for (id, row) in repeated_ids.lines().zip(repeated_cases) {
+                assert_eq!(id, row["id"]);
+                assert!(latest.insert(id.to_string(), row.clone()).is_none());
+            }
+        }
         let data = fs::read(dir.join("record.json")).unwrap();
         let report: serde_json::Value = serde_json::from_slice(&data).unwrap();
         let cases = report["cases"].as_array().unwrap();
@@ -40,12 +52,33 @@ fn reviewed_outcomes_match_original_reports() {
             let row = lines.next().unwrap().split(',').collect::<Vec<_>>();
             assert_eq!(row.len(), 4);
             assert_eq!(row[0], id);
-            assert_eq!(case["outcome"], row[1], "{id}");
+            if let Some(new) = latest.remove(id) {
+                assert_eq!(case["outcome"], "unsupported");
+                assert_eq!(new["outcome"], row[1], "{id}");
+            } else {
+                assert_eq!(case["outcome"], row[1], "{id}");
+            }
             assert!(dir.join(row[3]).is_file(), "{id}");
             match row[2] {
                 "Pass" => assert_eq!(row[1], "pass", "{id}"),
                 "PartUp issue" | "Partdown expressivity issue" => {
-                    assert_ne!(row[1], "pass", "{id}");
+                    if row[1] == "pass" {
+                        // Two empty intersections conceal the direction error confirmed below.
+                        assert_eq!(row[2], "PartUp issue");
+                        assert!(matches!(
+                            id,
+                            "revolutions-31f50c04e9e64412" | "revolutions-afea45e01d7dabc0"
+                        ));
+                        for op in ["a ∩ b", "moved a ∩ moved b"] {
+                            let check = case["ops"]
+                                .as_array()
+                                .unwrap()
+                                .iter()
+                                .find(|x| x["op"] == op)
+                                .unwrap();
+                            assert_eq!(check["volume"], 0.0);
+                        }
+                    }
                     assert_ne!(row[3], "record.json", "{id}");
                 }
                 "" => continue, // Under investigation, no final outcome.
@@ -54,6 +87,7 @@ fn reviewed_outcomes_match_original_reports() {
             *totals.entry(row[2].to_string()).or_insert(0usize) += 1;
         }
         assert!(lines.next().is_none());
+        assert!(latest.is_empty());
     }
     eprintln!(
         "{totals:?}, awaiting review {}",
@@ -111,44 +145,54 @@ fn rejected_lofts_have_parallel_distinct_planes() {
 
 #[test]
 fn partial_turn_centroids_reverse_the_transverse_component() {
-    let base = Path::new("results/pilot4");
-    let report: serde_json::Value =
-        serde_json::from_slice(&fs::read(base.join("record.json")).unwrap()).unwrap();
-    let mut count = 0;
-    for case in report["cases"].as_array().unwrap() {
-        let id = case["id"].as_str().unwrap();
-        if !id.starts_with("revolutions-") {
-            continue;
+    for (folder, expected) in [("pilot4", 3), ("round4b", 20)] {
+        let base = Path::new("results").join(folder);
+        let report: serde_json::Value =
+            serde_json::from_slice(&fs::read(base.join("record.json")).unwrap()).unwrap();
+        let mut count = 0;
+        for case in report["cases"].as_array().unwrap() {
+            let id = case["id"].as_str().unwrap();
+            if !id.starts_with("revolutions-")
+                || case["a"]["angle"].as_f64().unwrap() == std::f64::consts::TAU
+            {
+                continue;
+            }
+            let path = base.join("moved").join(id);
+            let centroid: [f64; 3] =
+                serde_json::from_slice(&fs::read(path.with_extension("json")).unwrap()).unwrap();
+            let source = fs::read_to_string(path.with_extension("part")).unwrap();
+            let coords = |label: &str| -> [f64; 3] {
+                let field = source
+                    .split_once(label)
+                    .unwrap()
+                    .1
+                    .split_once(']')
+                    .unwrap()
+                    .0;
+                serde_json::from_str(&format!("{field}]")).unwrap()
+            };
+            let origin = coords("origin: ");
+            let normal = coords("z: ");
+            // In the XZ meridian the positive transverse axis is -normal.
+            let transverse: f64 = (0..3).map(|i| (origin[i] - centroid[i]) * normal[i]).sum();
+            let initial = case["ops"][0]["centroid"][1].as_f64().unwrap();
+            assert!(initial > 0. && transverse < 0., "{id}");
+            assert!((transverse + initial).abs() < 1e-7, "{id}");
+            count += 1;
         }
-        let path = base.join("moved").join(id);
-        let centroid: [f64; 3] =
-            serde_json::from_slice(&fs::read(path.with_extension("json")).unwrap()).unwrap();
-        let source = fs::read_to_string(path.with_extension("part")).unwrap();
-        let coords = |label: &str| -> [f64; 3] {
-            let field = source
-                .split_once(label)
-                .unwrap()
-                .1
-                .split_once(']')
-                .unwrap()
-                .0;
-            serde_json::from_str(&format!("{field}]")).unwrap()
-        };
-        let origin = coords("origin: ");
-        let normal = coords("z: ");
-        // In the XZ meridian the positive transverse axis is -normal.
-        let transverse: f64 = (0..3).map(|i| (origin[i] - centroid[i]) * normal[i]).sum();
-        let initial = case["ops"][0]["centroid"][1].as_f64().unwrap();
-        assert!(initial > 0. && transverse < 0., "{id}");
-        assert!((transverse + initial).abs() < 1e-7, "{id}");
-        count += 1;
+        assert_eq!(count, expected);
     }
-    assert_eq!(count, 3);
 }
 
 #[test]
 fn paired_reports_retain_both_marks_and_hashes() {
-    for batch in ["round2", "pilot4", "pilot4/before-correction"] {
+    for batch in [
+        "round2",
+        "pilot4",
+        "pilot4/before-correction",
+        "round4b",
+        "round8",
+    ] {
         let read = |name: &str| -> serde_json::Value {
             serde_json::from_slice(&fs::read(format!("results/{batch}/{name}.json")).unwrap())
                 .unwrap()
@@ -187,4 +231,65 @@ fn paired_reports_retain_both_marks_and_hashes() {
             }
         }
     }
+}
+
+#[test]
+fn direct_step_rejections_keep_original_inputs() {
+    use sha2::{Digest, Sha256};
+    let digest = |path: &Path| {
+        Sha256::digest(fs::read(path).unwrap())
+            .iter()
+            .map(|b| format!("{b:02x}"))
+            .collect::<String>()
+    };
+    let mut counts = [0; 3];
+    for batch in ["pilot6", "round6", "pilot7", "round7"] {
+        let base = Path::new("results").join(batch);
+        let report: serde_json::Value =
+            serde_json::from_slice(&fs::read(base.join("record.json")).unwrap()).unwrap();
+        let cases = report["cases"].as_array().unwrap();
+        let hashes = fs::read_to_string(base.join("sources.csv")).unwrap();
+        assert_eq!(cases.len() + 1, hashes.lines().count());
+        for (case, line) in cases.iter().zip(hashes.lines().skip(1)) {
+            let cols: Vec<_> = line.split(',').collect();
+            let [id, fixture, program] = cols[..] else {
+                panic!("bad input manifest")
+            };
+            assert_eq!(case["id"], id);
+            assert_eq!(case["outcome"], "unsupported");
+            let op = case["ops"].as_array().unwrap().last().unwrap();
+            assert_eq!(
+                op["error"],
+                "unsupported: PartUp declined source: expected sibling .part file: input.step"
+            );
+            let source = Path::new("suite/cases").join(id);
+            let roundtrip = id.starts_with("chain-round-trip");
+            let name = if roundtrip {
+                "step-02.part"
+            } else {
+                "read.part"
+            };
+            assert_eq!(digest(&source.join(name)), program);
+            if roundtrip {
+                assert_eq!(case["ops"][1]["outcome"], "done");
+                assert_eq!(op["op"], "2 write_step+read_step");
+                assert!(fixture.len() == 64 && fixture.bytes().all(|b| b.is_ascii_hexdigit()));
+                counts[0] += 1;
+            } else {
+                assert_eq!(op["op"], "read_step");
+                let index: serde_json::Value =
+                    serde_json::from_slice(&fs::read(source.join("index.json")).unwrap()).unwrap();
+                let path = if let Some(path) = index["external_input"].as_str() {
+                    counts[1] += 1;
+                    assert!(path.starts_with("upstream/nist/"));
+                    Path::new(path).to_owned()
+                } else {
+                    counts[2] += 1;
+                    source.join("input.step")
+                };
+                assert_eq!(digest(&path), fixture, "{id}");
+            }
+        }
+    }
+    assert_eq!(counts, [20, 33, 110]);
 }

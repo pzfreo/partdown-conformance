@@ -1,5 +1,42 @@
 # Handover
 
+## Eleven rounds and a second-opinion restart fix, 25 December 2026 UTC
+
+[Family counts](results/families.csv) cover 33 complete families (1,116
+different IDs). Of those, 892 passed review, 221 reproduced a PartUp
+problem and three need investigation. All cases in 23 families passed.
+4,101 IDs are untested. Do not extrapolate a benchmark score. Regenerate
+the family table with the [offline command](results/README.md#current-position).
+The verifier checks it against the reviewed IDs.
+
+* 17 full revolutions passed. All 23 partial turns show the centroid sign
+  reversal of #95. Preserve the two raw passes with empty intersections.
+* The [STEP runs](results/README.md#step-input-and-round-trips) cover
+  163 import attempts including all 33 NIST files. All stopped at #80.
+  Include `--step-input` for these selections. The harness checks input
+  bytes and never reads the fixture as the answer.
+* Five Boolean chains now submit the original history even after an
+  empty intermediate. An ambiguous empty diagnostic cannot certify
+  a later result. [The retest](results/round8/retest/README.md) records
+  PartUp #96 and supersedes only those five earlier marks.
+* The remaining three are the two thin box differences and
+  random-chains-0e59080274b93a96. The latter passed OCCT but Quiddity
+  returned an ambiguous classification. Isolate the point before any
+  change. The primary marks have not been overwritten.
+* The first OCCT revolution expansion exposed an index reset after
+  timeout. The worker now resumes at the prior case and Springcraft's
+  reset advances it once. The collector rejects gaps and duplicates.
+  The cylinder control covers restart. Linux also stops the helper
+  with its parent. No judge thresholds or deadlines changed.
+  The repeat matched 16 of 18 primary marks in round 4b. OCCT timed out
+  twice on moved intersections. The remaining cases resumed at their own
+  IDs. All 237 paired exports there and 22 in round 8 matched original
+  bytes and the recorded digests.
+
+Next pilot thin-solids, voids and boxes-touching. Continue extending
+validated families and keep issue diagnoses distinct from raw marks.
+No full benchmark, CI or push.
+
 ## Secondary reader and fourth pilots, 25 December 2026 UTC
 
 Quiddity remains primary. Use the [second opinion policy](AGENTS.md#independent-second-opinions)

@@ -17,6 +17,10 @@
 #include <sstream>
 #include <string>
 #include <vector>
+#ifdef __linux__
+#include <sys/prctl.h>
+#include <csignal>
+#endif
 
 static constexpr double integration = 1e-10;
 
@@ -108,6 +112,10 @@ static void measure(const TopoDS_Shape& s, std::istream& in, std::ostream& out) 
 }
 
 int main() {
+#ifdef __linux__
+    // Remote may kill a worker at its call deadline. End its reader too.
+    if (prctl(PR_SET_PDEATHSIG, SIGTERM) != 0) return 1;
+#endif
     // Keep reader diagnostics off the response channel.
     std::ostream reply(std::cout.rdbuf());
     std::cout.rdbuf(std::cerr.rdbuf());

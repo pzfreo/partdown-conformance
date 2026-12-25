@@ -20,9 +20,10 @@ For example, the 33 NIST programs use direct STEP import, which PartUp 0.2.4
 declines ([#80](https://github.com/pzfreo/partup/issues/80)).
 
 [Reviewed outcomes](results/README.md) follow the [three case outcomes](AGENTS.md#case-outcomes).
-Across 443 tested IDs, 408 passed and 33 reproduced PartUp issues. Two
-measurement failures remain under review. The other 4,774 cases have
-not been assessed with this harness. Source counts alone do not establish
+Across 33 complete families, 892 cases passed review, 221 showed one of
+four PartUp issues and three remain under investigation. Another 4,101
+are untested. [Family counts](results/families.csv) keep all raw marks
+separate from reviewed outcomes. Source counts alone do not establish
 language limits.
 
 ## What gets compiled
@@ -97,7 +98,7 @@ After preparing the pinned upstream tree and NIST inputs above, set
 
 ~~~sh
 cargo build --release --locked --bins
-cargo test --release --locked --test cli -- --ignored
+cargo test --release --locked --test cli normal_cli_and_independent_reader -- --ignored
 target/release/partdown-corpus run pilot.ids target/record
 target/release/partdown-corpus run pilot.ids target/replay --replay target/record
 ~~~

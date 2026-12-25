@@ -1,5 +1,31 @@
 # Reviewed Springcraft cases
 
+## Current position
+
+**1,116 cases tested across 33 complete families.** All cases passed in
+23 families. The [family table](families.csv) accounts for every ID,
+including the 4,101 still untested. Rebuild with
+`cargo run --locked --release --example status >results/families.csv`.
+These selections are deliberate and cannot predict the full-suite score.
+
+| Reviewed outcome | Cases | Evidence |
+|---|---:|---|
+| Pass | 892 | Original judge checks at 1e-7, subject to the review below |
+| PartUp issue | 221 | Four reproducible limitations |
+| Partdown expressivity issue | 0 | All selected operations have source programs |
+| Under review | 3 | Two near-coincident boxes and one point-classification disagreement |
+
+| PartUp issue | Affected IDs |
+|---|---:|
+| [#80 Direct STEP input](https://github.com/pzfreo/partup/issues/80) | 163 |
+| [#20 Moved loft planes](https://github.com/pzfreo/partup/issues/20) | 30 |
+| [#95 Placed partial revolutions](https://github.com/pzfreo/partup/issues/95) | 23 |
+| [#96 Empty intermediate Booleans](https://github.com/pzfreo/partup/issues/96) | 5 |
+
+The current raw Springcraft marks are 894 passes, 24 failures, 193
+unsupported and five refused. The two additional raw passes are preserved
+in the ledger. Both have independently demonstrated reversed operands.
+
 These batches use [the pilot toolchain](pilot/README.md) and the original
 Springcraft 3.1.1 judge. The [run instructions](../README.md#run-the-compiler-benchmark)
 apply to each selection. Run from the repository root. For example,
@@ -25,6 +51,15 @@ presuming the cause. Timings are incidental and vary across machines.
 | [Expansion 2](round2/selection.ids) | All remaining cases from the second pilot's families | 111 |
 | [Pilot 3](pilot3/selection.ids) | Coaxial cylinders, sphere pairs and nearly touching spheres | 9 |
 | [Expansion 3](round3/selection.ids) | All remaining cases from the third pilot's families | 111 |
+| [Pilot 4](pilot4/selection.ids) | Crossing cylinders, extrusions and revolutions | 9 |
+| [Expansion 4](round4/selection.ids) and [4b](round4b/selection.ids) | Remaining extrusions and crossing cylinders, then revolutions | 74 + 37 |
+| [Pilot 5](pilot5/selection.ids) and [expansion](round5/selection.ids) | Circle contact, inscribed solids and line contact | 9 + 87 |
+| [Pilot 6](pilot6/selection.ids) and [expansion](round6/selection.ids) | STEP corpus, NIST and STEP schemas | 9 + 84 |
+| [Pilot 7](pilot7/selection.ids) and [expansion](round7/selection.ids) | STEP revolved, tessellated and round trips after fillets | 9 + 61 |
+| [Pilot 8](pilot8/selection.ids) and [expansion](round8/selection.ids) | Cones touching, random chains, seams and poles | 9 + 98 |
+| [Pilot 9](pilot9/selection.ids) and [expansion](round9/selection.ids) | Parallel cylinders, sphere halfspaces and shaved spheres | 9 + 81 |
+| [Pilot 10](pilot10/selection.ids) and [expansion](round10/selection.ids) | Flush pockets, hole rims and self Booleans | 9 + 81 |
+| [Pilot 11](pilot11/selection.ids) and [expansion](round11/selection.ids) | Chamfered prisms, chamfered rims and filleted prisms | 9 + 81 |
 
 Each pilot takes sorted IDs at zero-based positions 0, floor(n/2) and n−1
 per family. The first pilot also has an independent replay. Expansions
@@ -105,10 +140,54 @@ diagonal, impossible for positive unit density. The helper refuses its
 moments. No mark has been upgraded. Combining one direction from each
 reader would conceal the disagreement.
 
-## Fourth round and cumulative counts
+## Moved revolutions
 
-[The fourth pilot](pilot4/README.md) and [its expansion](round4/selection.ids)
-add 80 passes and three PartUp issues. Across all four rounds, 443 unique
-IDs have been exercised. There are 408 passes, 33 PartUp issues and two
-cases under review. The remaining 4,774 IDs have not been run. None has
-been classified as an expressivity issue from missing source alone.
+The [centroid argument](pilot4/README.md) applies to all 23 partial
+revolutions. All 17 full turns passed. Quiddity's measured transverse
+centroid changed sign under rigid placement in all 23 partial turns.
+The [remaining 20 operands and centroids](round4b/moved) supplement
+the first three pilots. The offline check covers every one.
+
+Springcraft missed two reversals because both intersections were empty.
+For revolutions-31f50c04e9e64412 the centroid component flips from
++3.351625 to −3.351625 mm. For revolutions-afea45e01d7dabc0 it flips
+from +1.655728 to −1.655728 mm. Both retain their original raw pass.
+The [review](round4b/outcomes.csv) records the demonstrated compiler issue.
+
+The [secondary report](round4b/occt.json) and [comparison](round4b/comparison.json)
+retain the 18 raw misses in this expansion. OCCT matched 16 marks. On
+revolutions-9b3903b267085bc3 and revolutions-ce80c112c5912ffc the
+secondary moved intersection timed out at 60 seconds. These are reader
+timeouts. The independent centroid evidence predates the intersection.
+All 237 paired measurements have matching STEP hashes. An interrupted
+call without a complete measurement pair is absent from the export list.
+
+## STEP input and round trips
+
+Use `--step-input` on both record and replay for rounds 6 and 7. Every
+one of the 163 calls returned `expected sibling .part file: input.step`.
+The [published tray](../evidence/discovery/edits/README.md#direct-step-import)
+establishes sibling STEP import. The CLI stopped before measuring imported
+geometry. No downstream reader or substitute geometry was involved.
+
+The [first pilot](pilot6/sources.csv) and [expansion](round6/sources.csv)
+cover 33 original NIST inputs and 60 other Springcraft inputs.
+The [second pilot](pilot7/sources.csv) and [expansion](round7/sources.csv)
+cover 50 further fixtures and 20 round trips. In every case the program
+and staged STEP matched the source bytes. For each round trip call 0003
+received exactly the export from call 0002. The first two builds succeeded.
+The manifests identify each file by SHA-256. Offline tests recheck the
+143 fixed input hashes and all program hashes. Generated exports may
+carry different timestamps on a new run.
+
+## Random chains
+
+Of 40 chains, 34 pass. Five expose [an empty intermediate](round8/retest/README.md).
+Use the [five-case repeat](round8/retest/record.json) for those IDs only.
+Their original marks in [the initial report](round8/record.json) reflect
+a retired harness guard. The outcome table uses the later marks.
+
+For random-chains-0e59080274b93a96 Quiddity could not classify a sample
+point for B9. [OCCT passed at 1e-7](round8/comparison.json) on the same
+exports. The case remains open until the ambiguous point can be checked
+independently. No result from the second reader replaces a primary mark.

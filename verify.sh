@@ -7,6 +7,8 @@ git -C upstream diff --quiet HEAD --
 mkdir -p target
 work=$(mktemp -d target/check.XXXXXXXX)
 cargo test --locked --release
+cargo run --quiet --locked --release --example status >"$work/families.csv"
+cmp results/families.csv "$work/families.csv"
 cargo run --locked --release -- export "$work/suite"
 diff --recursive --brief --no-dereference suite "$work/suite"
 test "$(find suite/cases -name index.json | wc -l)" -eq 5217

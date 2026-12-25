@@ -33,6 +33,8 @@ enum Source {
     Boolean(Op, Rc<Source>, Rc<Source>),
     Edit(Rc<Source>, Feature),
     Import(String),
+    // Keep the actual standalone recipe even when its previous build was empty.
+    KnownEmpty(Rc<Source>),
 }
 
 impl Source {
@@ -42,6 +44,7 @@ impl Source {
         input: &mut Option<&'a str>,
     ) -> Result<String, String> {
         match self {
+            Self::KnownEmpty(recipe) => recipe.write(doc, input),
             Self::Make(p) => doc.direct(p),
             Self::Loft(frame, profiles, heights) => {
                 let sections = profiles
@@ -90,6 +93,29 @@ struct Compiler {
     case: usize,
     call: usize,
     step_input: bool,
+}
+
+// The upstream Remote starts a replacement with a reset command. Resume at
+// the *last* case, so that this reset advances exactly once. The single
+// worker's case folders are already persisted before any measurement.
+fn last_recorded_case(parent: &Path) -> std::io::Result<usize> {
+    let mut last = 0;
+    if parent.exists() {
+        for worker in fs::read_dir(parent)? {
+            for entry in fs::read_dir(worker?.path())? {
+                let entry = entry?;
+                if entry.file_type()?.is_dir() {
+                    let name = entry.file_name();
+                    let index = name
+                        .to_string_lossy()
+                        .parse::<usize>()
+                        .map_err(|_| std::io::Error::other("unexpected case folder"))?;
+                    last = last.max(index);
+                }
+            }
+        }
+    }
+    Ok(last)
 }
 
 impl Compiler {
@@ -167,6 +193,11 @@ impl Compiler {
             }
             (version, "Quiddity 0.7.3".to_owned())
         };
+        let case = if secondary.is_some() {
+            last_recorded_case(&parent).map_err(|e| e.to_string())?
+        } else {
+            0
+        };
         let root = parent.join(format!(
             "{}-{}",
             std::process::id(),
@@ -191,7 +222,7 @@ impl Compiler {
             version,
             root,
             replay,
-            case: 0,
+            case,
             call: 0,
             step_input,
         })
@@ -311,21 +342,16 @@ impl Compiler {
                 refusal(&recipe, &file, &error)?
             }
         };
-        Ok(Solid {
-            source: Rc::new(recipe),
-            export,
-        })
+        let mut source = Rc::new(recipe);
+        if matches!(export, Export::Empty) {
+            source = Rc::new(Source::KnownEmpty(source));
+        }
+        Ok(Solid { source, export })
     }
     fn pair(&mut self, op: Op, a: &Solid, b: &Solid) -> R<Solid> {
-        if matches!(a.export, Export::Empty) || matches!(b.export, Export::Empty) {
-            return Err(Refusal::unsupported("no Partdown empty stock"));
-        }
         self.compile(Source::Boolean(op, a.source.clone(), b.source.clone()))
     }
     fn edit(&mut self, act: Act, s: &Solid, points: &[Point], size: f64) -> R<Solid> {
-        if matches!(s.export, Export::Empty) {
-            return Err(Refusal::unsupported("no Partdown empty stock"));
-        }
         let f = Feature {
             act,
             points: points.to_vec(),
@@ -346,12 +372,16 @@ fn refusal(source: &Source, file: &Path, error: &str) -> R<Export> {
         .strip_prefix(&format!("error: {}:", file.display()))
         .unwrap_or(error)
         .trim();
-    if matches!(
-        source,
-        Source::Boolean(Op::Difference | Op::Intersection, ..)
-    ) && msg == "kernel: boolean removed all material"
+    if msg == "kernel: boolean removed all material"
+        && let Source::Boolean(Op::Difference | Op::Intersection, left, right) = source
     {
-        return Ok(Export::Empty);
+        // A generic error cannot tell us whether the compiler reached the
+        // final Boolean after repeating a known empty intermediate.
+        if !matches!(left.as_ref(), Source::KnownEmpty(_))
+            && !matches!(right.as_ref(), Source::KnownEmpty(_))
+        {
+            return Ok(Export::Empty);
+        }
     }
     if msg.starts_with("kernel: invalid input:")
         || msg.starts_with("expected positive length")
@@ -497,9 +527,16 @@ mod tests {
         let stock = Rc::new(Source::Import("example".into()));
         let file = Path::new("input.part");
         let signal = "error: input.part:kernel: boolean removed all material\n";
-        let source = Source::Boolean(Op::Intersection, stock.clone(), stock.clone());
+        let source = Rc::new(Source::Boolean(
+            Op::Intersection,
+            stock.clone(),
+            stock.clone(),
+        ));
         assert!(matches!(refusal(&source, file, signal), Ok(Export::Empty)));
         assert!(refusal(&stock, file, signal).is_err());
+        let empty = Rc::new(Source::KnownEmpty(source.clone()));
+        let nested = Source::Boolean(Op::Difference, stock.clone(), empty);
+        assert!(matches!(refusal(&nested,file,signal), Err(e) if e.kind==Kind::Failed));
         for message in [
             "expected sibling .part file",
             "unsupported: input",

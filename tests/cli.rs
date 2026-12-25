@@ -111,7 +111,7 @@ fn independent_occt_measurements_of_same_cylinder() {
     fs::create_dir(&dir).unwrap();
     let original = dir.join("original");
     let map = dir.join("positions");
-    fs::write(&map, "0\n").unwrap();
+    fs::write(&map, "0\n0\n0\n").unwrap();
     let shape = Primitive::Extrude {
         frame: Frame::at([0.; 3]),
         profile: Profile {
@@ -130,19 +130,22 @@ fn independent_occt_measurements_of_same_cylinder() {
     .unwrap();
     let s = primary.make(&shape).unwrap();
     let step = primary.write_step(&s).unwrap();
-    let mut other = Remote::new(
-        vec![
-            env!("CARGO_BIN_EXE_partup-springcraft").into(),
-            "--archive".into(),
-            dir.join("secondary").display().to_string(),
-            "--replay".into(),
-            original.display().to_string(),
-            "--occt-recording".into(),
-            map.display().to_string(),
-        ],
-        Duration::from_secs(60),
-    )
-    .unwrap();
+    let open_reader = || {
+        Remote::new(
+            vec![
+                env!("CARGO_BIN_EXE_partup-springcraft").into(),
+                "--archive".into(),
+                dir.join("secondary").display().to_string(),
+                "--replay".into(),
+                original.display().to_string(),
+                "--occt-recording".into(),
+                map.display().to_string(),
+            ],
+            Duration::from_secs(60),
+        )
+        .unwrap()
+    };
+    let mut other = open_reader();
     assert!(other.name().contains("OCCT"));
     let t = other.make(&shape).unwrap();
     assert_eq!(other.write_step(&t).unwrap(), step);
@@ -185,4 +188,24 @@ fn independent_occt_measurements_of_same_cylinder() {
     assert_eq!(hits.len(), 2);
     close(hits[0], 2.);
     close(hits[1], 6.);
+    // Remote sends reset to the new process after losing its predecessor.
+    // Reuse the same recorded cylinder at three consecutive indices.
+    other.reset();
+    other.make(&shape).unwrap();
+    drop(other);
+    let mut replacement = open_reader();
+    replacement.reset();
+    let next = replacement.make(&shape).unwrap();
+    close(replacement.volume(&next).unwrap(), 12. * pi);
+    let mut indices = vec![];
+    for worker in fs::read_dir(dir.join("secondary")).unwrap() {
+        for case in fs::read_dir(worker.unwrap().path()).unwrap() {
+            let case = case.unwrap();
+            if case.path().is_dir() {
+                indices.push(case.file_name().to_string_lossy().into_owned());
+            }
+        }
+    }
+    indices.sort();
+    assert_eq!(indices, ["00000", "00001", "00002"]);
 }
