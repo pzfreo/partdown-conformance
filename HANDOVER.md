@@ -8,6 +8,9 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Direct variants](observed/direct/README.md) on 0.2.1 now have **177/178** strict passes in both modes. All 56 drafts passed. Every requested operation now has strict standalone examples. No duplicate geometry credit.
+
+
 [Direct variants](observed/direct/README.md) on 0.2.1 now have **121/122** strict passes in both modes. All 29 offset expansions passed. One spindle pilot failed B15, so the remaining circular profiles require separate triples. No duplicate geometry credit.
 
 

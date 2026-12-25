@@ -1,0 +1,11 @@
+partdown 2
+part "Drawn block" {
+  sketch plan0 on xy(0) {
+    r0_0 = rect(28.23454277210761,26.4126279859315,center:[-5.0346057467544085,-5.945563139842464])
+  }
+  body0 = extrude(plan0,2.0015715696029424,draft:77.56328970243823 deg)
+  sketch plan1 on xy(0) {
+    r1_0 = rect(9.082665639299396,7.260750853123286,center:[4.541332819649698,3.630375426561643])
+  }
+  body1 = cut(plan1,outside:true)
+}

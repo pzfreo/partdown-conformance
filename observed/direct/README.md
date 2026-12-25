@@ -13,8 +13,9 @@ geometry coverage. A second successful version earns no additional ID.
 | --- | ---: | ---: | --- |
 | [Prisms](prisms.csv) | [9/9](prisms/pilot/outcomes.csv) | [75/75](prisms/expand/outcomes.csv) | 30 chamfer, 30 fillet, 24 shell |
 | [Parallels](parallels.csv) | [8/9](parallels/pilot/outcomes.csv) | [29/29](parallels/expand/outcomes.csv) | 38 offset |
+| [Drafts](drafts.csv) | [9/9](drafts/pilot/outcomes.csv) | [47/47](drafts/expand/outcomes.csv) | 56 draft |
 
-More examples using [offset](parallels/pilot/cases/offset-cones-to-apex-3875dabc2acac1d0/02-offset.part). The operations column counts attempts.
+More examples using [offset](parallels/pilot/cases/offset-cones-to-apex-3875dabc2acac1d0/02-offset.part) and [draft](drafts/pilot/cases/closing-drafts-64f793a18369079a/02-draft.part). The operations column counts attempts.
 A dash means no group qualified for expansion. The first circular
 meridian triple includes a spindle with three B15 disagreements
 in 4,096 samples, above the allowed one. Keep that failure. The

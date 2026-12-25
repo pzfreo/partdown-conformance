@@ -1,0 +1,10 @@
+partdown 2
+part "Benchmark" {
+  sketch plan0 on place(origin:[0.0,0.0,0.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r0_0 = rect(4.283465673522775,6.813385241604443,center:[2.1417328367613875,3.4066926208022217])
+  }
+  body0 = extrude(plan0,3.945327566383923)
+  use wedge = part("tool-5534c811c711295ec66cd36ea8c15266b80a06a234420d11cef8ec2dd59329a9.part")
+  side0 = cut(import: wedge, origin: place(origin:[0.0,0.0,4.945327566383924],z:[0.0,0.0,-1.0],x:[0.0,1.0,-0.0]))
+  side1 = cut(import: wedge, origin: place(origin:[6.813385241604443,0.0,4.945327566383924],z:[-0.0,0.0,-1.0],x:[-0.0,-1.0,-0.0]))
+}
