@@ -8,6 +8,8 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+Filed [Quiddity #915](https://github.com/pzfreo/quiddity/issues/915) for the extra inner-sheet ray hit on imported outer spindle faces in 0.7.3. Revalidate the 23 [diagnostic-only recoveries](diagnostics/outer-sheet/README.md) when a versioned fix is available. No score change.
+
 [Round 49](observed/families/coverage/README.md#partdown-2-round-49)
 verified all eight adjacent-edge cases, including both expansion cases. Both near-coincident box differences and the room retained their failures.
 Combined remains **3,011/5,217**. The **922 isolated wins** comprise
