@@ -14,6 +14,8 @@ This merge incorporates the public evidence record from f7662f76 and the owner's
 
 ## Resume here
 
+[PartUp #77](diagnostics/projected/rim/README.md) isolates a chamfer failure on two adjacent projected cubic spans. Each span alone builds. The original eight-span fillet control passed its independent volume check.
+
 [Projected cubic strips](diagnostics/projected/README.md) give exact geometric candidates for 60 prism pairs. The nine unextended pilots have eight live passes and one union refusal on 0.2.3. The 18 operand checks recovered the curves within 1.71 × 10⁻¹² mm. Await replay before changing credit. The next three groups use 1–2, 3–4 or 5–8 continued spans across both operands. [Frozen screen](diagnostics/projected/screen.csv).
 
 [PartUp #76](diagnostics/rotated-rims/README.md) isolates three failures of a rotated elliptical cut on 0.2.3. The larger rotation passes the independent volume calculation. The original example establishes a compiler problem with small rotations. Whether the same cause affects cubic Booleans is unknown.
