@@ -15,14 +15,16 @@ def check(folder,row,mode):
     assert row["stock"]["frame"] == dict(origin=[0]*3,x=[1,0,0],y=[0,1,0],z=[0,0,1])
     radii = row["radii"]
     R = max(radii)
-    k = radii.index(R)
+    small = mode=="--small"
+    joint = min(radii) if small else R
+    k = radii.index(joint)
     assert min(w)>3*R
     index = json.loads((folder/"index.json").read_text())
     assert index["case"]==row["id"]
     entry, = [s for s in index["steps"] if s["op"]=="fillet_radii"]
     text = (folder/entry["file"]).read_text()
     witness, = re.findall(r"mainRound = fillet\((.*)\)",text)
-    assert nums(witness)==row["points"][k]+[R]
+    assert nums(witness)==row["points"][k]+[joint]
     errors = []
     for i in set(range(3))-{k}:
         child, = re.findall(rf'use side{i} = part\("([^"]+)"\)',text)
@@ -33,20 +35,33 @@ def check(folder,row,mode):
         assert sorted(map(abs,x+y+z))==[0]*6+[1]*3
         def apply(v):
             return [o[j]+sum(c*a[j] for c,a in zip(v,(x,y,z))) for j in range(3)]
-        # The selected edge runs through the origin of the tool's disks
-        # coordinate system, from local height zero to local height w[i].
+        # The selected edge lies on the tool axis in either direction.
         for h in (0,w[i]):
             q = w.copy()
             q[i] = h
-            errors.append(dist(apply(q),[0,0,h]))
+            errors.append(dist(apply(q),[0,0,w[i]-h if small else h]))
         for j in set(range(3))-{i}:
             q = w.copy()
             q[j] -= 1
             u,v,h = apply(q)
-            assert sorted((u,v))==[0,1] and h==w[i]
+            assert sorted((u,v))==[0,1] and h==(0 if small else w[i])
         tool = (folder/child).read_text()
         stations = re.findall(r"sketch ring\d on xy\(([^)]+)\).*circle\((.*)\)",tool)
         assert len(stations)==4
+        if small:
+            for (_,circle),r in zip(stations,[joint]*2+[radii[i]]*2):
+                assert nums(circle)==[r,r,r]
+            heights = [float(h) for h,_ in stations]
+            expected = [joint+5*R/4,11*R/4]
+            errors.append(dist(heights[1:3],expected))
+            assert heights[0]<joint and heights[3]>w[i]+R
+            assert heights[1]>2*joint and heights[2]<3*R
+            blank, = re.findall(r"sketch blank on xy\(([^)]+)\)",tool)
+            depth, = re.findall(r"extrude\(blank,([^)]+)\)",tool)
+            assert float(blank)==joint and float(depth)+joint>w[i]
+            rolls = re.findall(r"fillet\(edges\(near: .*?\),([^)]*)\)",tool)
+            assert list(map(float,rolls))==[min(r/2,R/4) for r in (joint,radii[i])]
+            continue
         for (_,circle),r in zip(stations,[radii[i]]*2+[R]*2):
             assert nums(circle)==[r,r,r]
         heights = [float(h) for h,_ in stations]
@@ -78,7 +93,7 @@ if __name__=="__main__":
         raise RuntimeError("enable assertions")
     inputs = {r["id"]:r for r in map(json.loads,sys.stdin) if r["family"]=="fillet-uneven-corners"}
     assert len(inputs)==20
-    mode = sys.argv[1] if sys.argv[1] in ("--fixed","--long","--scaled") else None
+    mode = sys.argv[1] if sys.argv[1] in ("--fixed","--long","--scaled","--small") else None
     folders = [p for arg in sys.argv[1:] if arg!=mode for p in (Path(arg)/"cases").iterdir()]
     assert len(set(p.name for p in folders))==len(folders)
     print(len(folders),"cases, maximum attachment or station error in mm",

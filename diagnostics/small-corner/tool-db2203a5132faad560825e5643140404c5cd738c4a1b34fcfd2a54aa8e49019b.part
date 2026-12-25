@@ -1,0 +1,16 @@
+partdown 2
+part "Transition cutter" {
+  sketch blank on xy(1.0) { base = rect(10.0,10.0,center:[1.0,1.0]) }
+  stock = extrude(blank,11.0)
+  sketch ring0 on xy(0) { disk0 = circle(r:1.0,center:[1.0,1.0]) }
+  sketch ring1 on xy(3.5) { disk1 = circle(r:1.0,center:[1.0,1.0]) }
+  sketch ring2 on xy(5.5) { disk2 = circle(r:2.0,center:[2.0,2.0]) }
+  sketch ring3 on xy(13.0) { disk3 = circle(r:2.0,center:[2.0,2.0]) }
+  bore = cut(loft: [ring0,ring1,ring2,ring3])
+  blend0 = fillet(edges(near: [0.4,0.2,3.5]),0.5)
+  blend1 = fillet(edges(near: [0.8,0.4,5.5]),0.5)
+  sketch limit0 on xz(0) { outline0 = path([1.0,0],line([1.0,3.5]),line([2.0,5.5]),line([2.0,13.0]),line([8.0,13.0]),line([8.0,0])) }
+  trim0 = cut(limit0)
+  sketch limit1 on yz(0) { outline1 = path([1.0,0],line([1.0,3.5]),line([2.0,5.5]),line([2.0,13.0]),line([8.0,13.0]),line([8.0,0])) }
+  trim1 = cut(limit1)
+}

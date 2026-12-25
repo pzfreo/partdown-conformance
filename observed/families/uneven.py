@@ -11,8 +11,8 @@ from translate import num, place, vec
 from worker import Program, rules, source
 
 
-def cutter(length,r,big):
-    # Inward radial coordinates, longitudinal coordinate measured from the far end.
+def cutter(length,r,big,limit=None):
+    # Inward radial coordinates, axial distance from the far end unless limit is set.
     a,b = length-2.5*big,length-1.5*big
     fixed_slope = os.getenv("PARTDOWN_COVERAGE_TRIAL")=="round85"
     if fixed_slope:
@@ -26,9 +26,17 @@ def cutter(length,r,big):
         span = sqrt(big*(big-r))
         a,b = length-2*big-span/2,length-2*big+span/2
     lo,hi = -1.5*big,length-big/2
+    start,depth = -big,length
+    if limit is not None:
+        # Measure inward from the corner. Keep the first 2r clear of
+        # the growth region so the whole joining sphere fits.
+        require(0<r<big<=limit and length>3*limit)
+        a,b = r+1.25*limit,2.75*limit
+        lo,hi = 0,length+1.5*limit
+        start,depth = r,length+limit-r
     lines = ['partdown 2','part "Transition cutter" {',
-             '  sketch blank on xy('+num(-big)+') { base = '+rules.rect(5*big,5*big,big/2,big/2)+' }',
-             '  stock = extrude(blank,'+num(length)+')']
+             '  sketch blank on xy('+num(start)+') { base = '+rules.rect(5*big,5*big,big/2,big/2)+' }',
+             '  stock = extrude(blank,'+num(depth)+')']
     for j,(z,t) in enumerate(((lo,r),(a,r),(b,big),(hi,big))):
         lines.append('  sketch ring'+str(j)+' on xy('+num(z)+') { disk'+str(j)+' = '+rules.circle(t,t,t)+' }')
     lines.append('  bore = cut(loft: [ring0,ring1,ring2,ring3])')
@@ -40,6 +48,8 @@ def cutter(length,r,big):
     for j,(z,t) in enumerate(((a,r),(b,big))):
         if scaled:
             rho = t/2
+        if limit is not None:
+            rho = min(t/2,limit/4)
         witness = vec([.4*t,.2*t,z])
         lines.append(f'  blend{j} = fillet(edges(near: {witness}),{num(rho)})')
     # Keep only the southwest quadrant of the cavity at each height.
@@ -66,28 +76,35 @@ def render(req):
         require(0<q[i]<w[i] and r>0)
         radii[i],points[i] = r,pt
     require(len(radii)==3 and len(set(radii.values()))==3)
-    k = max(radii,key=radii.get)
-    big = radii[k]
-    require(3*big<min(w))
-    text = source(p)[:-2]+f'  mainRound = fillet(edges(near: {vec(points[k])}),{num(big)})\n}}\n'
-    centre = [x-big for x in w]
+    inward = os.getenv("PARTDOWN_SMALL_CORNER")=="1"
+    k = (min if inward else max)(radii,key=radii.get)
+    joint = radii[k]
+    require(3*max(radii.values())<min(w))
+    text = source(p)[:-2]+f'  mainRound = fillet(edges(near: {vec(points[k])}),{num(joint)})\n}}\n'
+    centre = [x-joint for x in w]
     o = shifted(p,centre)["frame"]["origin"]
     text = append(text,place(o,[-t for t in f["z"]],f["x"]),
-                  rules.rect(2*big,2*big,big,-big),"cut({plan},depth:"+num(2*big)+")")
+                  rules.rect(2*joint,2*joint,joint,-joint),"cut({plan},depth:"+num(2*joint)+")")
     tools = []
     for i in sorted(set(radii)-{k}):
-        tool = cutter(w[i],radii[i],big)
+        if inward:
+            tool = cutter(w[i],joint,radii[i],max(radii.values()))
+        else:
+            tool = cutter(w[i],radii[i],joint)
         tools.append(tool)
         origin = w.copy()
-        origin[i] = 0
+        if not inward:
+            origin[i] = 0
         z = f["xyz"[i]]
-        x = [-t for t in f["xyz"[(i+1)%3]]]
+        if inward:
+            z = [-t for t in z]
+        x = [-t for t in f["xyz"[(i+(2 if inward else 1))%3]]]
         frame = dict(origin=shifted(p,origin)["frame"]["origin"],x=x,y=rules.cross(z,x),z=z)
         inv = place(local(dict(frame=frame),[0,0,0]),[frame[t][2] for t in "xyz"],
                     [frame[t][0] for t in "xyz"])
         text = (text[:-2]+f'  use side{i} = part("{filename(tool)}")\n'
                 +f'  cut{i} = cut(import: side{i}, origin: {inv})\n}}\n')
-    disk = path([0,-big],[0,big,big,0])
+    disk = path([0,-joint],[0,joint,joint,0])
     text = append(text,place(o,[-t for t in f["y"]],f["x"]),disk,"revolve({plan},axis:y,at:0)")
     return Program(text,*tools)
 

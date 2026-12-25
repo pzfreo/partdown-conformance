@@ -684,20 +684,27 @@ def audit(index_only=False, generators=False):
                         validate_screw(text)
                     else:
                         validate(text)
-    # A second, complete nine-case run uses wider join rolls. Keep both
-    # outcome files and preserve every earlier strict win in the ID ledger.
+    # Complete alternative triples keep their own outcomes. A new strict
+    # win can fill a gap but never replaces a previous strict recording.
     from families.uneven import audit
-    alternate = HERE/"coverage/round84/wide"
-    results = by_id(alternate/"outcomes.csv")
-    assert set(results)==set(plan("round84")[0])=={p.name for p in (alternate/"cases").iterdir()}
-    for i,row in results.items():
-        index = alternate/"cases"/i/"index.json"
-        audit(json.loads(index.read_text()),index.parent)
-        if row["outcome"]=="pass" and i not in wins:
-            assert row["result"]=="1e-7" and trials[i][0]=="round84"
-            wins.add(i)
-            trials[i] = ("round84/wide","pass","1e-7",index.relative_to(ROOT))
-            stages[families[i]].append("round84/wide")
+    for parent,variant in (("round84","wide"),("round87","small")):
+        stage = parent+"/"+variant
+        alternate = HERE/"coverage"/stage
+        results = by_id(alternate/"outcomes.csv")
+        assert set(results)==set(plan(parent)[0])=={p.name for p in (alternate/"cases").iterdir()}
+        if variant=="small":
+            live = by_id(alternate/"live.csv")
+            assert live.keys()==results.keys()
+            assert all((live[i]["outcome"],live[i]["result"])==(r["outcome"],r["result"])
+                       for i,r in results.items())
+        for i,row in results.items():
+            index = alternate/"cases"/i/"index.json"
+            audit(json.loads(index.read_text()),index.parent)
+            if row["outcome"]=="pass" and i not in wins:
+                assert row["result"]=="1e-7" and trials[i][0]==parent
+                wins.add(i)
+                trials[i] = (stage,"pass","1e-7",index.relative_to(ROOT))
+                stages[families[i]].append(stage)
     writer = csv.writer(sys.stdout, lineterminator="\n")
     if generators:
         return write_generators(writer, base, wins)

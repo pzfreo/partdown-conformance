@@ -1,0 +1,20 @@
+partdown 2
+part "Benchmark" {
+  sketch plan0 on place(origin:[0,0,0],z:[0,0,1],x:[1,0,0]) {
+    r0_0 = rect(10,10,center:[5.0,5.0])
+  }
+  body0 = extrude(plan0,10)
+  mainRound = fillet(edges(near: [5,10,10]),1.0)
+  sketch plan1 on place(origin:[9.0,9.0,9.0],z:[0,0,-1],x:[1,0,0]) {
+    r1_0 = rect(2.0,2.0,center:[1.0,-1.0])
+  }
+  body1 = cut(plan1,depth:2.0)
+  use side1 = part("tool-c319d8cf9dda3c33e84042346f48b6b8f80d614b90e82f0cf7ab90754c3921a3.part")
+  cut1 = cut(import: side1, origin: place(origin:[10,10,10],z:[0,-1,0],x:[-1,0,0]))
+  use side2 = part("tool-db2203a5132faad560825e5643140404c5cd738c4a1b34fcfd2a54aa8e49019b.part")
+  cut2 = cut(import: side2, origin: place(origin:[10,10,10],z:[0,0,-1],x:[0,-1,0]))
+  sketch plan2 on place(origin:[9.0,9.0,9.0],z:[0,-1,0],x:[1,0,0]) {
+    r2_0 = path([0,-1.0],arc([0,1.0],through:[1.0,0]))
+  }
+  body2 = revolve(plan2,axis:y,at:0)
+}

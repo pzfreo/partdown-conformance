@@ -96,9 +96,7 @@ def blocker(r, controls):
         return EVIDENCE, "Hyperbolic face with conic weight above one before the rolling fillet"
     if name=="fillet-uneven-corners":
         if r["isolated_batch"]=="round87":
-            if r["isolated"] in ("timeout","refused"):
-                return INFRA, "Earlier STEP mass unavailable. Scaled shoulder "+r["isolated"]+" in round 87"
-            return INFRA, "Scaled shoulder with missing STEP mass. See diagnostics/loft-mass and round 87"
+            return INFRA, "Missing STEP mass on the small spherical junction alternative. See round 87 and diagnostics/loft-mass"
         if r["isolated_batch"] in ("round86","extend86"):
             return INFRA, "Long join with missing STEP mass. See diagnostics/loft-mass and round 86"
         if r["isolated_batch"]=="round85":

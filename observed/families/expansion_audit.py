@@ -23,6 +23,8 @@ def outcomes(stage):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--through", type=int, default=len(ROUNDS), choices=range(52,len(ROUNDS)+1))
+    parser.add_argument("--small-corner",action="store_true",
+                        help="include the later round 87 small-corner alternative")
     args = parser.parse_args()
     writer = csv.writer(sys.stdout, lineterminator="\n")
     writer.writerow(["round", "pilot_group", "strict_of_three", "expansion",
@@ -49,14 +51,15 @@ def main():
             assert not additional or strict == 3
             writer.writerow([stage, group, strict, f"extend{n}" if additional else "",
                              len(additional), sum(additional.values()), " ".join(sorted(ids))])
-        if n==84 and args.through>=85:
+        if (n==84 and args.through>=85) or (n==87 and args.small_corner):
+            variant = "round84/wide" if n==84 else "round87/small"
             # The alternative joins are a complete second trial. Keep
             # triples separate even when they use exactly the same IDs.
-            alt = read("round84/wide/outcomes.csv")
+            alt = read(variant+"/outcomes.csv")
             assert len(alt)==9 and {r["id"] for r in alt}==set(plan(stage)[0])
-            wide = {r["id"] for r in alt if (r["outcome"],r["result"])==("pass","1e-7")}
+            alternate = {r["id"] for r in alt if (r["outcome"],r["result"])==("pass","1e-7")}
             for group, ids in sorted(samples.items()):
-                writer.writerow(["round84/wide",group,len(wide.intersection(ids)),
+                writer.writerow([variant,group,len(alternate.intersection(ids)),
                                  "",0,0," ".join(sorted(ids))])
     assert len(outcomes("extend19circles")) == 1
 

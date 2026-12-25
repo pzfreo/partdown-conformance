@@ -14,6 +14,8 @@ This merge incorporates the public evidence record from f7662f76 and the owner's
 
 ## Resume here
 
+[Smaller spherical junction](observed/families/coverage/README.md#round-87-alternative-with-a-smaller-junction) added three distinct strict passes on PartUp 0.2.2 live and standalone. Of 20 unequal corners 16 have passed. The four remaining ones lack STEP mass in this alternative. Two older successes failed here and retain their previous credit. Across records **4,378 strict IDs** include 1,367 isolated wins. Of 411 modelling gaps 392 need evidence, 13 infrastructure work and six compiler fixes. The combined 3,011 and 428 exclusions remain unchanged. Try the intermediate radius as the common spherical junction with one transition in each direction.
+
 [Height-field audit](diagnostics/curve-inventory/README.md#oblique-rulings-and-rotary-sweeps) rules out any open ruled or constant screw-motion patch on all 333 cells of 79 doubly curved inputs. The remaining eight ridges have one translation direction. This is an offline constructor audit with no credit.
 
 [Round 90](observed/families/coverage/README.md#partdown-2-round-90) on the 0.2.2 wheel completed all three remaining spline revolutions in both modes. The [four-point construction and exact span tests](diagnostics/cubic-spans/README.md) cover all 136 periodic cubic IDs. The other 133 each have a certified obstruction to this particular interpolation method. Independent segments bypass single-command closure on the regular octagons. PartUp #71 remains separate. No compiler update or new CI run.
