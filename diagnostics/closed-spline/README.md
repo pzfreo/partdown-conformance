@@ -41,3 +41,51 @@ dir=$(mktemp -d)
 "$UPPART" build diagnostics/closed-spline/chords.part -o "$dir/chords.step"
 original/target/release/examples/oval_mass "$dir/chords.step"
 ~~~
+
+## Why extra through-points do not repair 133 IDs under this model
+
+This conditional test addresses one regular C¹ piecewise polynomial
+interpolator of degree at most three, with its only breaks at samples,
+and parameter increments proportional to successive chord lengths.
+It assumes a single traversal of the requested smooth profile. It
+does not assert that Partdown specifies such an interpolator.
+
+For each unit span with active controls A,B,C,D the cubic Bézier
+controls are
+
+    P = (A + 4B + C)/6
+    Q = (2B + C)/3
+    R = (B + 2C)/3
+    S = (B + 4C + D)/6.
+
+Every forward control edge projects strictly positively on S−P.
+The derivative is a positive multiple of a convex combination of
+these edges, so it never vanishes. The audit checks that each span
+is noncollinear and genuinely cubic, and adjacent third derivatives
+−A + 3B − 3C + D differ, including at closure.
+
+**Parameter scale.** On any one span, take linear combinations of the
+two coordinates to obtain a cubic f(t) and a nonconstant polynomial
+g(t) of degree one or two. The linear case immediately recovers t.
+In the quadratic case, completing the square expresses t² in terms
+of g and t. Substituting twice gives f = a(g) + t b(g), with b a
+nonzero linear polynomial because the cubic coefficient survives.
+Thus the original parameter is a rational function of the coordinates.
+For another polynomial traversal this gives a rational parameter
+change on each open subarc. A nonconstant denominator in lowest terms
+would give a pole of the composed cubic over the complex numbers,
+contradicting polynomiality. Comparing degrees forces an affine
+change. Continuity of the nonzero derivative forces the same scale
+on adjoining spans. Since the third derivatives differ, there must
+be a sample at every original break.
+
+**Length bounds.** Each original unit interval must therefore consume
+the same total sample chord length. The triangle inequality bounds it
+below by |S−P| and above by the arc length. Integrating the Bézier
+derivative bounds arc length by |Q−P| + |R−Q| + |S−R|. On 133 IDs,
+one span's lower bound exceeds another's upper bound even after
+allowing arbitrarily many extra samples. The smallest certified gap
+is 0.049177369923 mm. The checker uses exact fractions for the supplied
+binary coordinates, integer square roots rounded down at 10⁻¹² mm
+and one extra unit for each upper bound. These bounds concern the
+parametric representation only. No judge tolerance changes.

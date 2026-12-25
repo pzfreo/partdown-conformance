@@ -8,6 +8,8 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+The [length bounds](diagnostics/closed-spline/README.md#why-extra-through-points-do-not-repair-133-ids-under-this-model) rule out even additional samples on 133 IDs under one regular chord-length cubic interpolator. Exact rational checks establish a minimum incompatible length gap of 0.049177369923 mm. Separate local curve commands remain unproved.
+
 [UpPart #71](https://github.com/pzfreo/uppart/issues/71) asks for single-spline closure or a precise diagnostic. The [chord audit](diagnostics/closed-spline/README.md) found 133 of 136 cubic IDs have unequal knot-sample distances. Three tangent-to-axis IDs have equal distances but no established periodic closure convention. No pilot credit. The helical port controls now include swept elliptical relief in both hands.
 
 [0.2.2 pattern checks](diagnostics/release022/README.md#imported-patterns-and-earlier-limits) verify fixes to #59 and #62. A new [helical slot](diagnostics/helical-ports/README.md) verifies the volume and area of one and four imported cuts. This supersedes the 0.2.1 warning for the tested version. Try spinning one tooth space on an axial blank. The 100-turn limit is explicit (#57). The spline window remains blocked (#55).
