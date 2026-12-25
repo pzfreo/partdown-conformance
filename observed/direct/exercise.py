@@ -84,6 +84,7 @@ def run(manifest, root, phase):
     ids = sorted(r["id"] for r in chosen)
     env = dict(os.environ,PARTDOWN_CASES=str(folder/"cases"),PARTDOWN_TIMEOUT="60",
                PARTDOWN_COVERAGE_TRIAL="direct",
+               PARTDOWN_DIRECT_SHELF="transverse" if manifest.stem=="shelves" else "near",
                PARTDOWN_DIRECT_TAPER="turned" if manifest.stem in ("frustums","turned","components") else "draft",
                PARTDOWN_DIRECT_ROOTS="sharp" if manifest.stem=="shoulders" else "original")
     assert not any(env.get(k) for k in ("PARTDOWN_OCCT_POINTS","UPPART_POINT_EDGES",

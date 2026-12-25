@@ -131,6 +131,29 @@ def turned_shell(p,f):
     return text
 
 
+def shelf(p,f):
+    """Expose the opening as the surviving top of a transverse extrusion."""
+    (q,) = f["points"]
+    h = p["height"]
+    x,y,z = local(p,q)
+    edges, = p["profile"]
+    require(len(edges)==6 and all("line" in e for e in edges))
+    vertices = [e["line"][0] for e in edges]
+    require([e["line"][1] for e in edges]==vertices[1:]+vertices[:1])
+    w,b = vertices[2]
+    a,c = vertices[4]
+    d = vertices[3][0]
+    require(vertices==[[0,0],[w,0],[w,b],[d,b],[a,c],[0,c]])
+    require(0<d<x<w and abs(y-b)<1e-8 and 0<z<h and 0<b<c and a>0)
+    frame = shifted(p,[0,0,h])["frame"]
+    support = place(frame["origin"],frame["y"],frame["x"])
+    base = append('partdown 2\npart "Open step" {\n}\n',support,
+                  rules.rect(w,h,w/2,h/2),"extrude({plan},"+num(b)+")")
+    arm = path([0,b],[d,b],[a,c],[0,c])
+    text = append(base,plane(p),arm,"extrude({plan},"+num(h)+")")
+    return text[:-2]+f"  cup = shell(open:body0.top,wall:{num(f['size'])})\n}}\n"
+
+
 def shell(p,f):
     import os
     if p["kind"]=="cone" and os.getenv("PARTDOWN_DIRECT_TAPER")=="turned":
@@ -167,6 +190,8 @@ def shell(p,f):
         z = local(p,f["points"][0])[2]
         if min(abs(z),abs(z-h))>=1e-8:
             require(kind=="extrude")
+            if os.getenv("PARTDOWN_DIRECT_SHELF")=="transverse":
+                return shelf(p,f)
             face = "body0.near("+vec(f["points"][0])+")"
             return stock(p)[:-2]+f"  cup = shell(open:{face},wall:{num(t)})\n}}\n"
         cap = "top" if abs(z-h)<1e-8 else "bottom"

@@ -8,6 +8,9 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Direct variants](observed/direct/README.md) on 0.2.1 now have **1319/1335** strict passes in both modes. All ten component cases and 16 transverse shelves passed. All nine earlier proximity refusals now have verified named-opening versions. Both approaches are archived. These two batches used 0.2.1. No duplicate geometry credit.
+
+
 [Direct variants](observed/direct/README.md) on 0.2.1 now have **1293/1318** strict passes in both modes. All 22 turned shell runs passed. Nine replace earlier B43 failures in the distinct tally, with both manifests retained. The frustum, top and bottom opening and cone-base cases now have verified shell variants. No duplicate geometry credit.
 
 
