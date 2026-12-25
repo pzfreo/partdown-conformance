@@ -247,7 +247,8 @@ def audit(record,folder):
             if second:
                 assert 'part "Cubic prism"' in text
                 assert "r1_2 = r1_0 & r1_1" in text
-            assert text.count(" = extrude(")==1+int(second) and imports
+            extra = record["case"].startswith("chamfer-spline-against-spline-") and "setback = extrude(tip," in text
+            assert text.count(" = extrude(")==1+int(second)+int(extra) and imports
             if 'part "Cubic prism"' in text:
                 assert text.count(" = cut(import: side")>=8
             else:
@@ -258,7 +259,15 @@ def audit(record,folder):
             validate((folder/step["file"]).read_text())
             visited.add(step["file"])
             continue
-        if step["op"] in ("fillet","chamfer"):
+        if step["op"] in ("chamfer","chamfer_two") and '  setback = ' in (folder/step["file"]).read_text():
+            text=(folder/step["file"]).read_text()
+            assert record["case"].startswith("chamfer-spline-against-spline-")
+            assert text.count("chord = polygon(")==1
+            assert text.count("setback = extrude(tip,6.0)")+text.count("setback = cut(tip,from:-7.0,depth:8.0)")==1
+        elif step["op"]=="chamfer" and record["steps"][0]["op"]!="slab" and '  treatment = ' not in (folder/step["file"]).read_text():
+            assert record["case"].startswith("chamfer-spline-walls-at-a-sharp-corner-")
+            assert sum("  bevel = chamfer(edges(near: " in t.read_text() for t in folder.glob("tool-*.part"))==2
+        elif step["op"] in ("fillet","chamfer"):
             text=(folder/step["file"]).read_text()
             if record["steps"][0]["op"]=="slab" and 'part "Enclosure"' in text:
                 chain,=[p for p in folder.glob("tool-*.part") if 'part "Roof chain"' in p.read_text()]

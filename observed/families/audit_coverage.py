@@ -113,6 +113,13 @@ def audit(index_only=False, generators=False, through=len(ROUNDS)):
     # Rounds grouped by geometry may cross the historical inventory.
     # Pin the exact old records for any such repeat, including failures.
     revisits = {
+        "round100": {
+            "chamfer-spline-against-spline-44106da53b9b3293": ("round99","refused"),
+            "chamfer-spline-against-spline-eb8cf57400a51386": ("round99","refused"),
+            "chamfer-spline-walls-at-a-sharp-corner-1d501084ad2fc2a3": ("round95","refused"),
+            "chamfer-spline-walls-at-a-sharp-corner-53dcdc85d10c1913": ("round95","refused"),
+            "chamfer-spline-walls-at-a-sharp-corner-96fa6f4ed865d1d1": ("round95","refused"),
+        },
         "round97": {
             "spline-prisms-10c11419dd83630b": ("round96","refused"),
             "spline-prisms-2dac118d578ab1d3": ("round96","refused"),
@@ -492,7 +499,7 @@ def audit(index_only=False, generators=False, through=len(ROUNDS)):
         outcomes = by_id(folder / "outcomes.csv")
         ids, extra = plan(name)
         assert outcomes.keys() == ids.keys()
-        if name in ("round92","round93","extend93","round94","round95","round96","round97","round98","round99","extend99"):
+        if name in ("round92","round93","extend93","round94","round95","round96","round97","round98","round99","extend99","round100"):
             live=by_id(folder/"live.csv")
             replay=by_id(folder/"replay.csv") if name=="round93" else outcomes
             assert live.keys()==replay.keys()==ids.keys()
@@ -541,7 +548,7 @@ def audit(index_only=False, generators=False, through=len(ROUNDS)):
                 from families.uneven import audit
                 audit(record,index.parent)
                 continue
-            if name in ("round92","round93","extend93","round94","round95","round96","round97","round98","round99","extend99"):
+            if name in ("round92","round93","extend93","round94","round95","round96","round97","round98","round99","extend99","round100"):
                 from families.projected import audit
                 audit(record,index.parent)
                 continue

@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 100))
+ROUNDS = tuple(f"round{i}" for i in range(1, 101))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend99": ("round99", 2),
@@ -580,6 +580,8 @@ SCALED = {
 
 
 GEOMETRY = {
+    "round100": {r["id"]:r["family"] for r in csv.DictReader(
+        (ROOT/"diagnostics/chord/selection.csv").read_text().splitlines())}.__getitem__,
     "round99": {r["id"]:r["family"] for r in csv.DictReader(
         (ROOT/"diagnostics/ridge/local.csv").read_text().splitlines())}.__getitem__,
     "round98": {r["id"]:r["family"] for r in csv.DictReader(

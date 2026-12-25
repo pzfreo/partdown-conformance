@@ -236,6 +236,9 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
+    if batch=="round100":
+        from families.chord import render
+        return render(req)
     if batch=="round99":
         from families.local_roof import render
         return render(req)

@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,439 isolated wins comprise the previous 343
-and 1,096 additional passes below. Of 1,729 combined unsupported IDs,
-1,392 now have a strict isolated win and 337 remain open. Another
+distinct strict wins outside the combined passes. The 1,445 isolated wins comprise the previous 343
+and 1,102 additional passes below. Of 1,729 combined unsupported IDs,
+1,398 now have a strict isolated win and 331 remain open. Another
 14 came from 14 refusals and 33 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 339 unresolved modelling cases.
-The historical family ledger contains 1,412 isolated wins because
+covers all 5,217 cases, leaving 333 unresolved modelling cases.
+The historical family ledger contains 1,418 isolated wins because
 27 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,507 IDs in the post-combined trials. A blank means no
+path for the 1,511 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -46,8 +46,8 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 339 open modelling IDs after round 99, 282 need language evidence,
-27 need translation work,
+Of 333 open modelling IDs after round 100, 278 need language evidence,
+25 need translation work,
 12 have compiler blockers and 18
 need infrastructure investigation. The [14 skew bevels](../../../diagnostics/skew-setbacks/README.md) require variable ruling lengths. The
 affine cones, helices, threads and lofts previously blocked on #18 and
@@ -149,6 +149,22 @@ original/target/release/examples/operation_inputs |
   python3 -B observed/families/check_uneven.py --small-unit observed/families/coverage/round87/small-unit
 python3 -B observed/families/expansion_audit.py --small-corner --middle-corner --small-unit
 ~~~
+
+## Partdown 2 round 100
+
+[Construction and independent checks](../../../diagnostics/chord/README.md) · [Live](round100/live.csv) · [Standalone](round100/outcomes.csv) · [Audit](expansions100.csv)
+
+All three unequal chamfers naming the first spline wall passed. The
+other three intersection chords also passed. These complete the eight
+upright spline chamfers, including the two earlier union passes.
+The first bottom-plane cut missed the stock. The corrected programs
+cut from above the top through the base. Each contact pair was checked
+against the original cubic basis. The direct command still has a
+[separate limitation](../../../diagnostics/projected/chamfer-seam/README.md).
+
+The three raised boss chamfers tried intersecting separately bevelled
+prisms. Each was refused on a curved bevel before the intersection.
+The remaining boss was excluded from expansion.
 
 ## Partdown 2 round 99
 

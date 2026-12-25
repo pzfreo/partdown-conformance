@@ -136,6 +136,9 @@ def blocker(r, controls):
         if name=="chamfer-spline-against-spline":
             return TRANSLATION, "Isolate curved chamfer end contact beyond the end face. See round 98"
         return TRANSLATION, "Isolate the sloped rim treatment. See round 99"
+    if r["isolated_batch"]=="round100":
+        assert last=="refused" and name=="chamfer-spline-walls-at-a-sharp-corner"
+        return TRANSLATION, "A single projected boss chamfer fails before the mitre. Compare #77 before attribution"
     if r["isolated_batch"]=="round95":
         if last=="timeout":
             return INFRA, "Boss fillet exceeded 60 seconds in both modes. See round 95"
