@@ -18,6 +18,7 @@ from run import ADAPTER, batch, inventory, write  # noqa: E402
 ROUNDS = tuple(f"round{i}" for i in range(1, 102))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
+    "extend97": ("round97", 6),
     "extend99": ("round99", 2),
     "extend93": ("round93", 20),
     "extend91": ("round91", 4),
@@ -816,13 +817,16 @@ def plan(pilot="rims"):
             wins = Counter(samples[r["id"]] for r in csv.DictReader(f)
                            if (r["outcome"], r["result"]) == ("pass", "1e-7"))
         previous = set(samples)
-        if batch in ("round93","round99"):
+        if batch in ("round93","round96","round97","round99"):
             with (folder/"live.csv").open() as f:
                 live = {r["id"] for r in csv.DictReader(f)
                         if (r["outcome"],r["result"])==("pass","1e-7")}
             groups = {g for g,n in wins.items() if n==3
                       and all(i in live for i,h in samples.items() if h==g)}
-            if batch=="round99":
+            if batch in ("round96","round97"):
+                assert groups=={"Tilted axes" if batch=="round96" else "Counterclockwise"}
+                screen="projected/axes.csv"
+            elif batch=="round99":
                 assert groups=={"Named roof chain","Sloped rim"}
                 screen="ridge/local.csv"
             else:

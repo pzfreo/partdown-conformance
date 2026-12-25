@@ -14,6 +14,8 @@ This merge incorporates the public evidence record from f7662f76 and the owner's
 
 ## Resume here
 
+[Counterclockwise expansion](observed/families/coverage/extend97/outcomes.csv) verified five more strict passes in both modes. The sixth had a distance calculation refusal. Across builds, **4,606 strict geometry passes** comprise 2,999 full-run passes, 12 solid alternatives, 1,453 isolated passes and 142 STEP adapter results. Separately there are 178 required refusals and one NIST validity pass. The remaining 432 cases comprise 325 modelling, 36 exchange and 71 rejection cases.
+
 [Round 101](observed/families/coverage/README.md#partdown-2-round-101) added three strict upright fillets on PartUp 0.2.4. Six horizontal mitres timed out in both modes. Strict results across builds now total **4,601 of 5,217** including 142 STEP adapter cases. Keep 178 required refusals and one NIST validity pass separate. The open set comprises 330 modelling IDs, 36 exchange and 71 rejection cases. No full run, CI or push.
 [FTC08 inventory](diagnostics/nist/README.md) recovers one closed triangle mesh. Binary STL preserves the six printed decimal places but moves the vertices slightly. No conformance credit from the input analysis.
 
@@ -27,7 +29,7 @@ This merge incorporates the public evidence record from f7662f76 and the owner's
 
 [Plane trials](observed/rejections/planes/selection.csv) added 16 required rejections using the common loft frame and the original draft angles. Crossed polygon outlines remain unsupported. [Round 99](observed/families/coverage/README.md#partdown-2-round-99) finished eight double-knot roof and four sloped rim cases. The 33 NIST public inputs were verified locally and use Q1/Q2. Keep them separate.
 
-**Provisional work outside those totals.** Round 102 runs in target/r102 with rotated copies, periodic rims and common axial intervals. The common interval group reuses a refusal from target/x97 and waits for its replay. Require strict live and standalone results before expansion. Two axis expansions are running in target/x96 (seven tilted on 0.2.3) and target/x97 (six counterclockwise on 0.2.4). Check their logs before restarting any tests. [PartUp #81](diagnostics/imported-faces/README.md) isolates feature-pair selection after a sibling cut.
+**Provisional work outside those totals.** Round 102 runs in target/r102 with rotated copies, periodic rims and common axial intervals. The common interval group reuses a refusal from target/x97 verified in both modes. Require strict live and standalone results before expansion. The tilted expansion is replaying in target/x96 (seven on 0.2.3). Check its log before restarting any tests. [PartUp #81](diagnostics/imported-faces/README.md) isolates feature-pair selection after a sibling cut.
 
 [PartUp 0.2.4](diagnostics/release024/README.md) installed in a separate environment from the verified tagged Linux wheel. STEP import, wall exceptions, bounded solid offsets, closed splines and spline windows remain rejected. The 100, 101 and 128 turn sketch sweeps each yielded a single valid solid within 2 × 10⁻¹⁰ mm³ of Nπ/16. This verifies the requested #72 examples. The separate wire coil limit remains 100. Keep existing trials on their original binary. The [fillet limit round](observed/rejections/fillets/selection.csv) passed all nine plus all 18 additional cases live and standalone on 0.2.4. No changes to the judge.
 

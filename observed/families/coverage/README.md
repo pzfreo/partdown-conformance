@@ -13,18 +13,18 @@ has been inferred from a compiler response. The 428 published exclusions have a 
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,448 isolated wins comprise the previous 343
-and 1,105 additional passes below. Of 1,729 combined unsupported IDs,
-1,401 now have a strict isolated win and 328 remain open. Another
+distinct strict wins outside the combined passes. The 1,453 isolated wins comprise the previous 343
+and 1,110 additional passes below. Of 1,729 combined unsupported IDs,
+1,406 now have a strict isolated win and 323 remain open. Another
 14 came from 14 refusals and 33 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 330 unresolved modelling cases.
-The historical family ledger contains 1,421 isolated wins because
+covers all 5,217 cases, leaving 325 unresolved modelling cases.
+The historical family ledger contains 1,426 isolated wins because
 27 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,511 IDs in the post-combined trials. A blank means no
+path for the 1,517 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -46,8 +46,8 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 330 open modelling IDs after round 101, 278 need language evidence,
-25 need translation work,
+Of 325 open modelling IDs after round 101 and the round 97 expansion, 278 need language evidence,
+20 need translation work,
 6 have compiler blockers and 21
 need infrastructure investigation. The [14 skew bevels](../../../diagnostics/skew-setbacks/README.md) require variable ruling lengths. The
 affine cones, helices, threads and lofts previously blocked on #18 and
@@ -216,6 +216,14 @@ order. All three counterclockwise pairs passed on 0.2.4. Two clockwise
 pairs passed and the last timed out. The unions produced two refusals
 and a timeout. Both modes agreed on all nine. The 18 original operands
 checked within 9.15 × 10⁻¹³ mm.
+
+[Expansion live](extend97/live.csv) · [Standalone](extend97/outcomes.csv)
+
+The remaining six counterclockwise pairs yielded five strict passes
+on PartUp 0.2.4. This gives eight of nine overall. The distance check
+on 54e4f9845b8be5c1 reported an open face split in both modes.
+The twelve additional operand checks had maximum projection error
+below 3.09 × 10⁻¹² mm.
 
 ## Partdown 2 round 96
 
