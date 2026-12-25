@@ -1,0 +1,15 @@
+partdown 2
+part "Offset supports" {
+  sketch plan on place(origin:[30.64384722666597,-25.295150976419727,-6.973107667580503],z:[-0.33245936331598197,0.11503676358780987,-0.9360754856136201],x:[-0.8358063896703256,0.4238744832654103,0.3489385353077785]) {
+    Foot = rect(28.0,44.0,center:[-6.0,2.0])
+    movedFoot = offset(Foot,3.0)
+    Stem = rect(23.0,52.0,center:[-8.5,6.0])
+    movedStem = offset(Stem,3.0)
+    base = rect(12.0,10.0,center:[6.0,2.0])
+    shaft = rect(7.0,8.0,center:[3.5,11.0])
+    foot = movedFoot & base
+    head = movedStem & shaft
+    profile = foot + head
+  }
+  result = revolve(plan,axis:y,at:0)
+}

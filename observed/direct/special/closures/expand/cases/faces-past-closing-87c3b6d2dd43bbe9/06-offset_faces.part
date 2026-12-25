@@ -1,0 +1,15 @@
+partdown 2
+part "Offset supports" {
+  sketch plan on place(origin:[-1.9586139757098184,-3.160143112112527,-3.549516776265315],z:[0.004265900613011797,-0.9260113872361704,-0.37747147283060056],x:[-0.9986935826316087,-0.023166691063345013,0.04554593764121667]) {
+    Ball = circle(r:4.0,center:[0,9.0])
+    movedBall = offset(Ball,1.0)
+    Wall = rect(23.0,40,center:[-8.5,0])
+    movedWall = offset(Wall,1.0)
+    lower = rect(15,9.0,center:[7.5,4.5])
+    upper = rect(15,11.0,center:[7.5,14.5])
+    dome = upper & movedBall
+    blank = lower + dome
+    profile = blank & movedWall
+  }
+  result = revolve(plan,axis:y,at:0)
+}

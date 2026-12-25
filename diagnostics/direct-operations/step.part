@@ -1,0 +1,12 @@
+partdown 2
+part "Merge a step" {
+  sketch footprint on xy(0) {
+    shortSide = rect(40,24,center:[0,-8])
+    moved = offset(shortSide,2)
+    strip = rect(6,12,center:[7,6])
+    right = moved & strip
+    left = rect(4,6,center:[2,3])
+    section = left + right
+  }
+  body = extrude(footprint,3)
+}

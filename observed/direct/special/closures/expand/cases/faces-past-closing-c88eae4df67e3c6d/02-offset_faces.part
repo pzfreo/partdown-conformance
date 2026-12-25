@@ -1,0 +1,13 @@
+partdown 2
+part "Offset supports" {
+  sketch plan on place(origin:[-3.275007094318637,3.1573531746592316,0.6609936249097279],z:[-0.9189732675985379,0.3438570853509685,0.19300372611222516],x:[0.356469584860853,0.9336943943454463,0.033826218189763724]) {
+    Bore0 = circle(r:3.0,center:[15.0,15.0])
+    movedBore0 = offset(Bore0,3.0)
+    Bore1 = circle(r:3.0,center:[25.0,15.0])
+    movedBore1 = offset(Bore1,3.0)
+    plate = rect(40,30,center:[20.0,15.0])
+    holes = movedBore0 + movedBore1
+    profile = plate - holes
+  }
+  result = extrude(plan,8.0)
+}

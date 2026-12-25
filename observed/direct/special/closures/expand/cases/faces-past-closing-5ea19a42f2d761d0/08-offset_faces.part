@@ -1,0 +1,10 @@
+partdown 2
+part "Offset supports" {
+  sketch plan on place(origin:[3.311662826325904,-4.123044925381,-2.992295287014165],z:[-0.33863209475213135,0.8632084222280598,0.3744322691733801],x:[-0.2748294712560966,0.28984886257516507,-0.9167640910250452]) {
+    Drum = rect(12.0,10.0,center:[0,5.0])
+    movedDrum = offset(Drum,-3.0)
+    half = rect(6.0,10.0,center:[3.0,5.0])
+    profile = movedDrum & half
+  }
+  result = revolve(plan,axis:y,at:0)
+}

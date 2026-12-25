@@ -10,6 +10,7 @@ fn main() {
             Act::Chamfer => "chamfer",
             Act::Shell => "shell",
             Act::Offset => "offset",
+            Act::OffsetFaces => "offset_faces",
             Act::Draft => "draft",
             Act::FilletSetback => "fillet_setback",
             Act::FilletRadii => "fillet_radii",

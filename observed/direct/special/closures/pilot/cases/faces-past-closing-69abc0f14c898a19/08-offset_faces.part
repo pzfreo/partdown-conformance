@@ -1,0 +1,10 @@
+partdown 2
+part "Offset supports" {
+  sketch plan on place(origin:[-1.0314060311090758,-1.6438041628096034,-4.5181705900486415],z:[-0.27251834814142983,-0.8413945838286827,-0.46667858771324017],x:[0.6376131054841727,-0.5211694242684377,0.5673023522977272]) {
+    Ball = circle(r:5.0,center:[0,0])
+    movedBall = offset(Ball,-1.0)
+    half = rect(10,14.5,center:[5.0,-2.75])
+    profile = movedBall & half
+  }
+  result = revolve(plan,axis:y,at:0)
+}

@@ -8,6 +8,8 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Selected face offsets](observed/direct/special/README.md#selected-face-offsets) passed 78 of 78 in both modes, including all 60 expansion cases. With the specialized fillet cases the catalogue now has 1,479 strict IDs of 1,506. No new geometry credit.
+
 [Standalone variants](observed/direct/catalog/variants.csv) now cover every missing command in the five ordinary operation types. Across releases there are 1,359 strict IDs, 24 failures and three B18 permitted refusals. [Specialized fillet reductions](observed/direct/special/README.md) added 42 strict direct versions in both modes. No duplicate geometry credit. Rebuild the inventory with `python3 -B observed/direct/catalog.py`. [UpPart #68](https://github.com/pzfreo/uppart/issues/68) records a disappearing diagonal in a negative offset. Next investigate specialized face offsets using the independently verified support planes.
 
 [Direct relief](observed/direct/v022/README.md) passed nine strict cases including all eight drafted pockets. Two groove trials failed B15. The three literal zero operations produced B18 permitted refusals in both modes. Strict wins are 1,353 of 1,377 distinct direct trials, with nine still untried. Record specialized request reductions separately.

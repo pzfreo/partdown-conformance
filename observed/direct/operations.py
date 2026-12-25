@@ -240,6 +240,15 @@ def shell(p,f):
 
 def render(req):
     op = req.get("op")
+    if os.getenv("PARTDOWN_DIRECT_BATCH")=="closures":
+        if req.get("action")=="offset_faces":
+            from direct.closures import render as closures
+            return closures(req)
+        from families.extensions import compact
+        return compact(req)
+    if os.getenv("PARTDOWN_DIRECT_BATCH")=="supports" and req.get("action")=="offset_faces":
+        from direct.supports import render as supports
+        return supports(req)
     if os.getenv("PARTDOWN_DIRECT_BATCH")=="reductions" and op=="direct":
         from direct.reductions import render as reduced
         return reduced(req,stock)

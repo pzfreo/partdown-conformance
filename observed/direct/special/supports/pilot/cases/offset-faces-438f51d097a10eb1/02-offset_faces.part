@@ -1,0 +1,13 @@
+partdown 2
+part "Selected faces" {
+  sketch plan on place(origin:[0.0,0.0,0.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    window = rect(22.628718433658268,16.12391553000166,center:[-4.809556313172527,8.06195776500083])
+    xMin = rect(32.24783106000332,64.49566212000664,center:[16.12391553000166,0])
+    movedxMin = offset(xMin,1.3414692153211316)
+    stage0 = window & movedxMin
+    yMax = rect(64.49566212000664,38.96831960968302,center:[0,-12.763671255161812])
+    movedyMax = offset(yMax,1.3414692153211316)
+    profile = stage0 & movedyMax
+  }
+  result = extrude(plan,6.394333100830414)
+}

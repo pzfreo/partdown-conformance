@@ -1,0 +1,8 @@
+partdown 2
+part "Selected faces" {
+  sketch plan on place(origin:[0.0,0.0,0.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    wall = circle(r:3.8797009331819794,center:[0,0])
+    profile = offset(wall,1.3318926861871159)
+  }
+  result = extrude(plan,4.394344035749933)
+}

@@ -1,0 +1,12 @@
+partdown 2
+part "Selected faces" {
+  sketch plan on place(origin:[0.0,0.0,0.0],z:[0.0,-1.0,0.0],x:[1.0,0.0,0.0]) {
+    yMax = rect(79.74731324747722,45.48841810940737,center:[0,-17.129447569034927])
+    movedyMax = offset(yMax,-3.841904283454034)
+    fixedStrip = rect(2.2424047202859763,1.772857202214726,center:[5.00530751233763,0.886428601107363])
+    window = rect(3.8841051521946426,19.936828311869306,center:[1.9420525760973213,9.968414155934653])
+    shiftedStrip = movedyMax & window
+    profile = fixedStrip + shiftedStrip
+  }
+  result = extrude(plan,4.927141015353043)
+}

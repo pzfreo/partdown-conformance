@@ -29,3 +29,39 @@ for phase in pilot expand; do
   python3 -B observed/direct/exercise.py observed/direct/special/reductions.csv "$dir" "$phase"
 done
 ~~~
+
+## Selected face offsets
+
+All 78 archived offset_faces IDs passed both modes at 1e-7 on 0.2.2.
+Substitute supports or closures for reductions in both commands above.
+These use actual sketch offsets. They make no claim about a solid-level
+offset command. See [negative offset evidence](../../../diagnostics/direct-operations/shrink.md).
+
+| Inputs | Pilots | Expansion |
+| --- | ---: | ---: |
+| [Boxes, cylinders and orthogonal steps](supports.csv) | [9/9](supports/pilot/outcomes.csv) | [45/45](supports/expand/outcomes.csv) |
+| [Disappearing and merging boundaries](closures.csv) | [9/9](closures/pilot/outcomes.csv) | [15/15](closures/expand/outcomes.csv) |
+
+For the [first group](../supports.py), an offset circle moves the
+cylinder wall. Each selected planar support is one edge of an oversized
+rectangle. All other edges are farther than the absolute displacement
+from the working window. Intersect the resulting parallels with that
+window. Keep the unselected strips of the stepped sections and join
+the translated strip. The [independent step](../../../diagnostics/direct-operations/step.part)
+has area 4 × 6 + 6 × (4 + 2) and height 3. Expected volume is 180 mm³,
+measured 180.00000000000009. For −2 the volume is 108 mm³, measured
+108.00000000000001. Box cap movements adjust the extrusion limits.
+
+For the [second group](../closures.py), select the three different
+meridian lengths, the three planar loop types and the three spherical
+selections. A bore has reversed outward normal, so its disk grows
+when the material shrinks. Union the two disks before cutting.
+A clipped corner can be dropped only if the offset diagonal lies
+outside the inset rectangle. Use the shifted inequality in the
+translator to test it. A rounded rectangle eroded by its corner radius
+returns its centre rectangle. The same argument applies to a rounded
+drum in axial section. Continue a taper to the bore only after checking
+the shifted tip lies below the shifted top. For the stepped shaft
+with a disappearing concave root, the two shifted walls meet beyond
+the old arc when the offset reaches its radius. Intersect the shifted
+spherical disk with the cap plane or cylindrical wall as applicable.
