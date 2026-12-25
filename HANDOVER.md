@@ -14,6 +14,12 @@ This merge incorporates the public evidence record from f7662f76 and the owner's
 
 ## Resume here
 
+[Exclusion audit](observed/families/exclusions.csv) reconciles 428 IDs against the full suite, combined results, family inventory and earlier adapter. Of 249 rejection cases, 59 had a previous mapping and 190 did not. None earn standard credit. The 179 STEP cases comprise 106 solid imports, 33 external NIST files, 20 meshes and 20 round trips. Preserve all in the denominator.
+
+Through round 95 the committed total is **4,410/5,217 (84.53%)** across runs. Eight further IDs passed live and standalone in target/x93/Few0 and Few4. Pending expansion audit, that gives 4,418/5,217 (84.68%) or 92.25% of the 4,789 after exclusions. Published full-run 3,011/5,217 (57.72%) unchanged. No push, CI or full benchmark.
+
+In progress. target/expand93.py is handling the 20 Few continuations additions. The last four are being recorded separately by target/finish93 and will appear in target/x93/Few16. Check target/x93.log and target/final93.log before restarting anything. Round 96 (target/real96, target/r96.log) samples nine of the remaining 22 pairs by axis and orientation in diagnostics/projected/axes.csv. For shared axes the intersection uses both sets of radial cutters within the common height interval. Tilted axes exchange the operands of the relative complement. Two IDs revisit unsupported round 90 records, 072cec4a05af8d48 and fa67760bb38a91b6. Finish the archive and audit before counting any of these.
+
 [Round 95](observed/families/coverage/README.md#partdown-2-round-95) has three boss fillet timeouts and six refusals in both modes. The three pocket fillets share the [PartUp #79](diagnostics/projected/pocket/README.md) corner failure. The boss chamfer diagnostic needs a smaller control. No new credit or expansions. The 379 open cases now include 290 evidence gaps, 61 translations, 16 infrastructure cases and 12 compiler blockers. The round 93 expansion is still in progress.
 [Contained sweep supplement](diagnostics/release023/contained/README.md) complete. Seven pilot passes plus one expansion pass duplicate earlier wins. Both 128-turn cases timed out live and standalone. The partial records and all successful controls passed the offline audit.
 

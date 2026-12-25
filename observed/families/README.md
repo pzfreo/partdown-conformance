@@ -85,6 +85,14 @@ Every row below had three attempts and zero passes. Counts are whole-family size
 
 ### File operations and invalid inputs
 
+[All 428 excluded IDs](exclusions.csv) remain in the denominator with zero credit.
+The 179 STEP cases test file exchange. No standard import route has been
+established for these tests. The 249 required rejections include 190
+unmapped inputs and 59 previously mapped by the [earlier adapter](../../ORIGINAL.md).
+That adapter accepted specific invalid-input diagnostics with no STEP output.
+Those findings alone cannot establish a portable Partdown 2 rejection contract.
+Rebuild the cross-check with `python3 -B observed/families/exclusions.py`.
+
 | Family | Cases | Finding and next test |
 | --- | ---: | --- |
 | STEP solid import | 106 | No evidenced STEP import operation. A native reader can measure exports but does not establish Partdown import syntax. |
