@@ -22,6 +22,7 @@ def main():
     for sub,category,kind in (("exchange","STEP fixture","1e-7"),
                               ("exchange/chains","STEP fixture","1e-7"),
                               ("rejections/limits","unverified rejection policy","refused-as-required"),
+                              ("rejections/fillets","unverified rejection policy","refused-as-required"),
                               ("rejections/selectors","unverified rejection policy","refused-as-required"),
                               ("rejections","unverified rejection policy","refused-as-required"),
                               ("rejections/meridians","unverified rejection policy","refused-as-required")):

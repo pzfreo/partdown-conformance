@@ -69,3 +69,20 @@ valid upright edge. Five fillets and six chamfers use the centre of the
 top face, strictly inside its boundary by half the smaller horizontal
 dimension. The latter require the no-edge diagnostic at that exact point.
 Run `python3 -B observed/rejections/check.py observed/rejections/selectors audit selectors`.
+
+## Fillet limits on prisms and cylinders
+
+[Selection](fillets/selection.csv) · [Nine pilots](fillets/pilot/outcomes.csv) · [Eighteen additions](fillets/expand/outcomes.csv)
+
+All 27 passed live and standalone on [PartUp 0.2.4](../../diagnostics/release024/README.md).
+Each build first checks the positive stock. Two upright rolls along the
+same wall need twice their radius in wall width (16 cases). Applying
+the same roll to both rims of a plate needs twice that radius between
+parallel caps (8 cases, including oblique parallelograms). Verify all
+twelve picks on the actual line segments. A circular rim of radius R
+requires a rolling centre at radial distance R − r, negative in the
+three remaining cases. Each diagnostic must identify the supplied
+radius and either the axis crossing or the exact limiting face pair
+and separation. No refusal from stock alone qualifies.
+
+Run `python3 -B observed/rejections/check.py observed/rejections/fillets audit fillets`.

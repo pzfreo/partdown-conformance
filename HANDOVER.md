@@ -14,11 +14,13 @@ This merge incorporates the public evidence record from f7662f76 and the owner's
 
 ## Resume here
 
+[PartUp 0.2.4](diagnostics/release024/README.md) installed in a separate environment from the verified tagged Linux wheel. STEP import, wall exceptions, bounded solid offsets, closed splines and spline windows remain rejected. Longer helix exports under measurement. Keep existing trials on their original binary. The [fillet limit round](observed/rejections/fillets/selection.csv) passed all nine plus all 18 additional cases live and standalone on 0.2.4. No changes to the judge.
+
 [Public edit review](evidence/discovery/edits/README.md) independently confirms Partdown 2 STEP import. The [PartUp guide](evidence/discovery/partup-reference.md) describes a subset. Version 0.2.3 rejects even its own sibling STEP. [Issue 80](https://github.com/pzfreo/partup/issues/80) includes a control, minimal input and geometry expectations. Retest native STEP separately when supported. Shell exceptions and bounded solid offsets remain open in #50 and #53. No geometry credit from language probes.
 
-[Supplement ledger](observed/supplements.csv) resolves 204 of 428 exclusions. [B22](observed/exchange/README.md) covers 110 translated inputs and 20 fillet chains through a fresh adapter read. [B18](observed/rejections/README.md) covers 15 dimensions, 13 boxes and meridians, 26 oversized edits and 20 size and selector errors. Every case passed live and standalone. The 74 required rejections are separate from 4,410 modelling + 130 exchange = 4,540 strict passes. Remaining exclusions are 49 exchange and 175 rejections.
+[Supplement ledger](observed/supplements.csv) resolves 231 of 428 exclusions. [B22](observed/exchange/README.md) covers 110 translated inputs and 20 fillet chains through a fresh adapter read. [B18](observed/rejections/README.md) covers 15 dimensions, 13 boxes and meridians, 26 oversized edits, 20 size and selector errors and 27 fillet limits. Every case passed live and standalone. The 101 required rejections are separate from 4,410 modelling + 130 exchange = 4,540 strict passes. Remaining exclusions are 49 exchange and 148 rejections.
 
-Regenerate with `python3 -B observed/supplements.py`. Six archive audits, three reader tests, two diagnostic tests and 14 suite tests passed. Spline expansion and axis pilots remain provisional. Published combined run unchanged. No full benchmark, CI or push.
+Regenerate with `python3 -B observed/supplements.py`. Seven archive audits, three reader tests, four diagnostic tests and 14 suite tests passed. Spline expansion and axis pilots remain provisional. Published combined run unchanged. No full benchmark, CI or push.
 
 [Exclusion audit](observed/families/exclusions.csv) reconciles 428 IDs against the full suite, combined results, family inventory and earlier adapter. Of 249 rejection cases, 59 had a previous mapping and 190 did not. The original ledger leaves these uncredited. See the supplemental ledger above. The 179 STEP cases comprise 106 solid imports, 33 external NIST files, 20 meshes and 20 round trips. Preserve all in the denominator.
 

@@ -1,6 +1,6 @@
 # Partdown Conformance
 
-Use [PartUp](https://github.com/pzfreo/partup) through the `PARTUP` executable setting and `partup-driver`. See the [pinned wheel instructions](diagnostics/release023/README.md) for the 0.2.3 build.
+Use [PartUp](https://github.com/pzfreo/partup) through the `PARTUP` executable setting and `partup-driver`. See the [0.2.4 wheel and controls](diagnostics/release024/README.md) and [pinned 0.2.3 build](diagnostics/release023/README.md).
 
 [Direct operation variants](observed/direct/README.md) exercise fillet, chamfer, shell, sketch offset and extrusion draft under the same Springcraft judge. See the [command inventory](observed/direct/catalog/variants.csv) for individual cases.
 
@@ -24,7 +24,7 @@ Across separate runs, **4,410 distinct modelling IDs** have strict geometry pass
 
 The full run retained all 2,793 prior passes and added 218, including all 180 wins from the first three [family trials](observed/families). The [case lookup](observed/families/coverage/cases.csv) lists all 5,217 published outcomes alongside the latest isolated recordings. [Follow-up tests](observed/families/coverage) have passed 1,399 additional cases at 1e-7 in isolation, including 1,352 previously unsupported cases, 14 refusals and 33 failures. The published full-run score is unchanged.
 
-[Supplemental tests](observed/supplements.csv) cover 204 of the 428 published exclusions. The [STEP adapter](observed/exchange/README.md) passed 110 translated inputs and 20 fillet chain round trips at 1e-7. That brings the cumulative strict total to **4,540 of 5,217 (87.02%)** including adapter tests. [Native STEP import](evidence/discovery/edits/README.md) remains open in PartUp. Separately, [74 invalid inputs](observed/rejections/README.md) earned required-rejection passes. The remaining 224 exclusions comprise 49 exchange and 175 rejection cases.
+[Supplemental tests](observed/supplements.csv) cover 231 of the 428 published exclusions. The [STEP adapter](observed/exchange/README.md) passed 110 translated inputs and 20 fillet chain round trips at 1e-7. That brings the cumulative strict total to **4,540 of 5,217 (87.02%)** including adapter tests. [Native STEP import](evidence/discovery/edits/README.md) remains open in PartUp. Separately, [101 invalid inputs](observed/rejections/README.md) earned required-rejection passes. The remaining 197 exclusions comprise 49 exchange and 148 rejection cases.
 
 ## Individual program results
 
