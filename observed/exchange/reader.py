@@ -206,6 +206,10 @@ def render(req):
     require(req.get("op")=="read" and "sew" not in req)
     try:
         text = req["text"]
+        if (text.count("TOROIDAL_SURFACE(")==4 and "ADVANCED_BREP_SHAPE_REPRESENTATION(" in text
+                and "FACE_BOUND(" in text and "B_SPLINE_CURVE_WITH_KNOTS(" in text):
+            from exchange import ring
+            return ring.render(text)
         if ("CYLINDRICAL_SURFACE(" in text and "CONVERSION_BASED_UNIT(" in text
                 and "FACE_BOUND(" in text and "TOROIDAL_SURFACE(" not in text):
             from exchange import plate

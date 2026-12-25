@@ -127,3 +127,12 @@ with a concavity filter in mounting hardware and an unfiltered pair
 of port cuts in a cylinder head. The [pedestal reproduction](../../diagnostics/feature-pair/issue.md)
 contains the three links and their provenance. These designs select
 edges by feature identity. No coordinate selector is inferred.
+
+## PartUp evidence follow-up, 25 December 2026
+
+[Issue 83](https://github.com/pzfreo/partup/issues/83) records the
+Partdown 2 shell and chamfer pairs above and the [interacting
+rounds](dec25/README.md#additional-public-designs-and-two-matching-exports).
+[Issue 84](https://github.com/pzfreo/partup/issues/84) records the knob
+separately for Partdown 3. [Issue 80](https://github.com/pzfreo/partup/issues/80)
+already includes the published [STEP import pair](edits/README.md).

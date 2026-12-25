@@ -170,3 +170,30 @@ construction does not apply.
 Run `python3 -B observed/exchange/check.py observed/exchange/recovery audit recovery`.
 The [independent integrals](../../diagnostics/nist/README.md#plate-check)
 check dimensions separately from the NIST validity score.
+
+## Engraved annulus on 0.2.4
+
+[Selection](markings/selection.csv) · [Live](markings/pilot/live.csv) ·
+[Replay](markings/pilot/outcomes.csv)
+
+The AP242 FTC11 input has eight full circular boundaries in a single
+closed meridian. The four toroidal supports give tangent minor arcs.
+The two marks have 12 and 20 edges each. A few opening vertices lie
+below the deck. Intersect the vertical supporting walls with the deck
+plane at z = 0.43 instead. Each floor edge at z = 0.325 has a matching
+opening edge in XY and shares a plane or coaxial cylinder with it.
+The difference gives two 0.105 mm deep cuts.
+
+Run `python3 -B diagnostics/nist/ring_mass.py` with the public NIST inputs.
+Analytic integration gives 5135.041127747727 mm³ and 5473.624100075976 mm².
+Quiddity measured 5135.041127747732 and 5473.6241000759765 on the PartUp
+export. The public validation entry is empty. Only the original Q1/Q2
+read and validity checks count. This is an adapter result.
+
+The two 06 designs also need spherical and conical faces. The three
+CTC01 designs need intersecting bore axes, and the 10 designs have
+repeated blends beyond a single revolved profile. All eight remain
+unsupported in both modes. No group qualified for expansion.
+
+Run `python3 -B observed/exchange/check.py observed/exchange/markings audit markings`
+to check the receipts.

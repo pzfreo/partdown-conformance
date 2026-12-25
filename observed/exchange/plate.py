@@ -13,6 +13,8 @@ EPS = 1e-7
 
 def units(data, context):
     length, = [data[k] for k in ids(data[context]) if "LENGTH_UNIT(" in data[k]]
+    if "SI_UNIT(.MILLI.,.METRE.)" in length:
+        return 1.0
     key, = ids(length)[:1]
     unit, = ids(data[key])
     require("SI_UNIT(.MILLI.,.METRE.)" in data[unit])
@@ -24,7 +26,7 @@ def units(data, context):
     return factor
 
 
-def read(text):
+def geometry(text, vertical):
     require(text.startswith("ISO-10303-21;") and text.rstrip().endswith("END-ISO-10303-21;"))
     records = re.findall(r"#(\d+)\s*=\s*([^;]+);", text.replace("\n", "").replace("\r", ""))
     data = dict(records)
@@ -43,13 +45,13 @@ def read(text):
 
     def point(key):
         x,y,z = triple(key, "CARTESIAN_POINT")
-        return x*scale, -z*scale, y*scale
+        return (x*scale,y*scale,z*scale) if vertical else (x*scale,-z*scale,y*scale)
 
     def axis(curve):
         frame, = ids(data[curve])
         origin, normal, *_ = refs(frame, "AXIS2_PLACEMENT_3D")
         x,y,z = triple(normal, "DIRECTION")
-        return point(origin), y/hypot(x,y,z)
+        return point(origin), (z if vertical else y)/hypot(x,y,z)
 
     def flag(key):
         require(data[key].endswith((",.T.)",",.F.)")))
@@ -95,7 +97,8 @@ def read(text):
         return [(p,arc[-1] if arc else None) for _,_,p,q,arc in edges]
 
     shell, = refs(solid,"MANIFOLD_SOLID_BREP")
-    levels, cones, uses = [], [], Counter()
+    uses = Counter()
+    faces = []
     for face in refs(shell,"CLOSED_SHELL"):
         *bounds,surf = refs(face,"ADVANCED_FACE")
         for b in bounds:
@@ -103,6 +106,15 @@ def read(text):
             for oe in refs(loop,"EDGE_LOOP"):
                 e, = refs(oe,"ORIENTED_EDGE")
                 uses[e,flag(oe)==flag(b)] += 1
+        faces.append((bounds,surf))
+    require(all(uses[e,not f]==n==1 for (e,f),n in uses.items()))
+    return data,faces,axis,section,scale,vertex
+
+
+def read(text):
+    data,faces,axis,section,scale,_ = geometry(text,False)
+    levels, cones = [], []
+    for bounds,surf in faces:
         origin, direction = axis(surf)
         kind = data[surf].split("(")[0]
         if kind=="PLANE":
@@ -119,7 +131,6 @@ def read(text):
                 r,angle = float(radius),float(semiangle)
                 require(direction>0 and (abs(angle-pi/4)<1e-12 or angle==45))
                 cones.append((origin,r*scale))
-    require(all(uses[e,not f]==n==1 for (e,f),n in uses.items()))
     return sorted(levels,key=lambda row:row[0]),cones
 
 

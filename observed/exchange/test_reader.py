@@ -80,6 +80,20 @@ class ReaderTests(unittest.TestCase):
             with self.assertRaises(worker.Gap):
                 render(dict(op="read",text=broken))
 
+    def test_engraved_ring_when_installed(self):
+        path = ROOT/"upstream/nist/ap242/nist_ftc_11_asme1_ap242-e2.stp"
+        if not path.is_file():
+            self.skipTest("public NIST inputs absent")
+        data = path.read_text()
+        folder = ROOT/"observed/exchange/markings/pilot/cases/step-nist-929023a20ca7bd13"
+        self.assertEqual(render(dict(op="read",text=data)),(folder/"01-read.part").read_text())
+        for old,new in (("#1311,30.,1.5","#1311,30.,1.4"),
+                        ("0.8950242061589","0.8850242061589")):
+            changed = data.replace(old,new,1)
+            self.assertNotEqual(changed,data)
+            with self.assertRaises(worker.Gap):
+                render(dict(op="read",text=changed))
+
     def test_plate_archive_when_installed(self):
         import csv
         folder = ROOT/"observed/exchange/recovery"
