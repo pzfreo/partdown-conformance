@@ -47,3 +47,29 @@ MIT. The STEP product is Hood. Planes #1149 and #1153 have normals
 are one wall thickness, 3.6 mm, inward from the planes through
 (±55,0,26). This corresponds to the later shell. The standalone
 draft call in that design stays outside the Partdown 2 suite.
+
+## Spline side on PartUp 0.2.4
+
+[Reproduction](spline/issue.md) · [PartUp #89](https://github.com/pzfreo/partup/issues/89)
+
+For an upright wall a bevel with horizontal setback d and height h
+would follow inward parallels of distance z d/h in a slab of height h.
+A uniform positive draft of arctan(d/h) has this geometry if it acts
+by normal offsets. The eight lens and four periodic prism unequal edits
+still need a way to realize those moving contacts. The original controls
+below test one possible operation independently of the Springcraft IDs.
+They do not establish the semantics of a curved draft in other compilers.
+
+On 0.2.4 both line controls and the two zero drafts built. The other
+four returned "unsupported: drafting an extrusion face". File names
+encode the middle sample height and draft angle.
+
+~~~sh
+dir=$(mktemp -d)
+for f in diagnostics/placed-draft/spline/*.part; do
+  out="$dir/$(basename "$f").step"
+  if "$PARTUP" build "$f" -o "$out"; then
+    original/target/release/examples/oval_mass "$out" | tail -1
+  fi
+done
+~~~
