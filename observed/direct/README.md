@@ -20,13 +20,14 @@ geometry coverage. A second successful version earns no additional ID.
 | [Angles](angles.csv) | [9/9](angles/pilot/outcomes.csv) | [55/55](angles/expand/outcomes.csv) | 64 fillet |
 | [Turns](turns.csv) | [9/9](turns/pilot/outcomes.csv) | [15/15](turns/expand/outcomes.csv) | 16 chamfer, 8 fillet |
 | [Steps](steps.csv) | [0/9](steps/pilot/outcomes.csv) | — | 9 shell |
+| [Circular](circular.csv) | [8/9](circular/pilot/outcomes.csv) | [6/6](circular/expand/outcomes.csv) | 15 offset |
 
 More examples using [offset](parallels/pilot/cases/offset-cones-to-apex-3875dabc2acac1d0/02-offset.part) and [draft](drafts/pilot/cases/closing-drafts-64f793a18369079a/02-draft.part). The operations column counts attempts.
 A dash means no group qualified for expansion. The first circular
 meridian triple includes a spindle with three B15 disagreements
 in 4,096 samples, above the allowed one. Keep that failure. The
 circular manifest partitions the 17 untested IDs by shape and
-whether the parallel closes the central hole. Each needs a new triple.
+whether the parallel closes the central hole. Each has its own triple.
 
 ## What each program exercises
 

@@ -8,6 +8,9 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Direct variants](observed/direct/README.md) on 0.2.1 now have **471/483** strict passes in both modes. All ten spheres and all four open rings passed across both manifests. Two spindle B15 failures keep the final two spindle cases unexpanded. No duplicate geometry credit.
+
+
 [Direct variants](observed/direct/README.md) on 0.2.1 now have **457/468** strict passes in both modes. All nine stepped openings reproduced #64 and stay unexpanded. No duplicate geometry credit.
 
 
