@@ -305,3 +305,18 @@ SHA-256 digests in source and STEP order are
 `8e9ca775ce9475d2eb9087c61fb2793d609ce358f0e56b4483edd8d7f8d46645`
 and `5e2b79b41710f0995e5d258ca8f5a1c38c815b40d74a4a974daa7fd1c06050b0`.
 This adds no evidence for unequal setbacks or new Partdown 2 syntax.
+
+### LPG scale follow-up
+
+Accessed 25 December 2026 UTC, outside the original survey counts.
+[boodskap/lpg-scale](https://github.com/boodskap/lpg-scale/tree/b8c4203dcff0615f2b957bcdcbe441945402e69c/hardware/source)
+at `b8c4203dcff0615f2b957bcdcbe441945402e69c` carries an
+[MIT licence](https://github.com/boodskap/lpg-scale/blob/b8c4203dcff0615f2b957bcdcbe441945402e69c/LICENSE).
+All 17 parts and both assemblies declare Partdown 3. The
+[main assembly](https://github.com/boodskap/lpg-scale/blob/b8c4203dcff0615f2b957bcdcbe441945402e69c/hardware/source/main.asm.txt)
+and [published AP214 STEP](https://github.com/boodskap/lpg-scale/blob/b8c4203dcff0615f2b957bcdcbe441945402e69c/hardware/lpg_scale.step)
+share the name LPG cylinder scale. The
+[lid](https://github.com/boodskap/lpg-scale/blob/b8c4203dcff0615f2b957bcdcbe441945402e69c/hardware/source/lid.part.txt)
+uses a single radius on two corners and a single chamfer distance
+on a selection including the fillet. The assembly header alone cannot
+verify individual setbacks. No variable radius or Partdown 2 rule follows.
