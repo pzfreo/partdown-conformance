@@ -8,6 +8,9 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Direct variants](observed/direct/README.md) on 0.2.1 now have **457/468** strict passes in both modes. All nine stepped openings reproduced #64 and stay unexpanded. No duplicate geometry credit.
+
+
 [Direct variants](observed/direct/README.md) on 0.2.1 now have **457/459** strict passes in both modes. All 24 turned rim and rounded top loop variants passed. A repeated offset control checks the nested form. No duplicate geometry credit.
 
 
