@@ -107,6 +107,16 @@ def audit(index_only=False, generators=False):
     # Rounds grouped by geometry may cross the historical inventory.
     # Pin the exact old records for any such repeat, including failures.
     revisits = {
+        "extend51": {
+            "lofts-equal-curved-sections-bad6c3df1fbc7570": ("round19","unsupported"),
+        },
+        "round51": {
+            "fillet-pocket-floor-loop-tight-a17b4072b1a55543": ("round6", "fail"),
+            "fillet-pocket-floor-loop-tight-d07c46dfa57f7622": ("round6", "fail"),
+            "fillet-pocket-floor-loop-tight-da6d810b0ce9b59f": ("round6", "fail"),
+            "lofts-equal-curved-sections-0602adf6bf28edc3": ("round9", "unsupported"),
+            "lofts-equal-curved-sections-b00f0de0aeaf35eb": ("round9", "unsupported"),
+        },
         "extend50": {
             "fillet-leaning-cylinder-foot-789ec3235c2b783c": ("extend5", "unsupported"),
             "fillet-pipe-tee-junction-0671b8fa5e5e11ea": ("extend5", "unsupported"),
@@ -229,6 +239,12 @@ def audit(index_only=False, generators=False):
             trials[i] = (name, r["outcome"], r["result"], index.relative_to(ROOT))
             record = json.loads(index.read_text())
             assert record["case"] == i
+            if name in ("round51", "extend51"):
+                assert all("file" in step for step in record["steps"])
+                if i.startswith("fillet-pocket-floor-loop-tight-"):
+                    last = record["steps"][-1]
+                    assert last["op"]=="difference"
+                    assert (index.parent/last["file"]).read_text().count("axis:y,at:0")==2
             files = {s["file"] for s in record["steps"] if "file" in s}
             assert files == {p.name for p in index.parent.glob("*.part")}
             if name in coverage:
@@ -241,6 +257,10 @@ def audit(index_only=False, generators=False):
                         assert text.count("  sketch ") == 2
                         assert all(f"  sketch plan{n} on xy(" in text for n in range(2))
                         text = text[:-len(suffix)] + "}\n"
+                    if name in ("round51","extend51"):
+                        from families.oval_loops import check
+                        check(text)
+                        continue
                     if name in ("round50","extend50"):
                         from families.near_edges import check
                         check(text)

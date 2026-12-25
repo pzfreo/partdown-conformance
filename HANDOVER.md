@@ -8,6 +8,26 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 51](observed/families/coverage/README.md#partdown-2-round-51)
+closed all three families. Nine pilots and five expansion cases passed at 1e-7 live and on standalone replay with c310fa9.
+Combined remains **3,011/5,217**. The **956 isolated wins** comprise
+927 unsupported, 14 refusals and 15 failures. Remaining gaps are
+802 unsupported, 0 uncredited refusals and 20 failures, plus 428 exclusions.
+The ledger records 3,967 distinct passing IDs across the combined and isolated results, including 12 permitted refusals. The 822 modelling gaps in 115 generators comprise 630 evidence gaps, 144 translations, 29 measurement investigations and 19 compiler blockers. The 23 diagnostic-only reader results remain uncredited.
+
+The archived pocket tests include both sphere subtractions for Q4.
+The initial pilot skipped the second cut and was superseded by a
+complete live recording and replay. All 114 requests have files.
+No new compiler defect was established in round 51.
+
+Next investigate elliptical rim chamfers, elliptical foot and hole
+fillets, and elliptical foot and hole chamfers. Check public selector
+evidence for the chamfers before sampling. Keep unequal setbacks on
+elliptical drums separate. UpPart #14 remains relevant to clipping
+a half-ellipse for spheroids.
+
+## Previous wheel milestones
+
 [Round 50](observed/families/coverage/README.md#partdown-2-round-50)
 closed all 20 pipe tee, leaning cylinder foot and slant-cut rim cases on c310fa9. All passed live and on standalone replay at 1e-7.
 Combined remains **3,011/5,217**. The **942 isolated wins** comprise
@@ -15,8 +35,7 @@ Combined remains **3,011/5,217**. The **942 isolated wins** comprise
 816 unsupported, 0 uncredited refusals and 20 failures, plus 428 exclusions.
 There are 836 open modelling IDs across 118 generators. The latest breakdown is 630 evidence gaps, 158 missing translations, 29 measurement investigations and 19 spheroids blocked on the half-ellipse route. The isolated records now span two compiler builds. The 23 diagnostic-only reader recoveries remain uncredited.
 
-Next sample three tight pocket floors, three equal elliptical lofts
-and three elliptical rim fillets. Keep the published near syntax
+Keep the published near syntax
 distinct from experimental selectors. Repeat archived horn cuts in
 a separate axis-contact group. No full benchmark has been run on
 the new wheel.

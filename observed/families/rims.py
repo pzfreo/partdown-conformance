@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 51))
+ROUNDS = tuple(f"round{i}" for i in range(1, 52))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -49,6 +49,7 @@ BATCHES = {
     "extend46": ("round46", 1),
     "extend49": ("round49", 2),
     "extend50": ("round50", 11),
+    "extend51": ("round51", 5),
 }
 EXPANSIONS = {k: v[0] for k, v in BATCHES.items()}
 SUBGROUPS = {"round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32", "round35", "round36", "round38"}
@@ -249,6 +250,7 @@ def group49(i):
 
 
 GEOMETRY = {
+    "round51": lambda i: i.rsplit("-",1)[0],
     "round50": lambda i: i.rsplit("-",1)[0],
     "round49": group49,
     "round48": group48,
@@ -312,6 +314,17 @@ def plan(pilot="rims"):
             wins = Counter(samples[r["id"]] for r in csv.DictReader(f)
                            if (r["outcome"], r["result"]) == ("pass", "1e-7"))
         previous = set(samples)
+        if batch == "round51":
+            # The four equal circular sections already passed before
+            # this trial of the other four, which are elliptical.
+            circles = set()
+            for prior in ("round9", "round19", "extend19circles"):
+                with (HERE / "coverage" / prior / "outcomes.csv").open() as f:
+                    circles.update(r["id"] for r in csv.DictReader(f)
+                                   if r["id"].startswith("lofts-equal-curved-sections-")
+                                   and (r["outcome"],r["result"])==("pass","1e-7"))
+            assert len(circles)==4 and circles.isdisjoint(previous)
+            previous.update(circles)
         if batch == "round33":
             # Two lone ledges already passed in contacts and extend5.
             previous.update({"fillet-rim-onto-a-lone-eave-0913d0c2098ad6d1",
@@ -454,7 +467,7 @@ def trial(folder, ids, mode, pilot):
         UPPART=str(compiler),
     )
     pilot = EXPANSIONS.get(pilot, pilot)
-    if pilot in ("round19", "round20", "round21", "round28", "round30", "round38", "round47"):
+    if pilot in ("round19", "round20", "round21", "round28", "round30", "round38", "round47", "round51"):
         env["PARTDOWN_HEALING_TRIAL"] = "1"
         env["PARTDOWN_SECTIONS_TRIAL"] = "1"
     if pilot == "round10":

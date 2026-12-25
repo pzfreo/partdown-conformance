@@ -1,6 +1,6 @@
 # Pilot coverage of the 38 frozen families
 
-[Family ledger](families.csv) · [Pilot selections](selection.csv) · [Translator](../followup.py) · [Earlier compiler](../healing/compiler.json) · [Round 50 compiler](../../../diagnostics/c310/README.md)
+[Family ledger](families.csv) · [Pilot selections](selection.csv) · [Translator](../followup.py) · [Earlier compiler](../healing/compiler.json) · [Compiler from round 50](../../../diagnostics/c310/README.md)
 
 The [initial survey](../reports/results.csv) sampled three IDs in each of
 38 families. All 30 modelling families now also have a follow-up or
@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 942 isolated wins comprise the previous 343
-and 599 additional passes below. Of 1,729 combined unsupported IDs,
-913 now have a strict isolated win and 816 remain open. Another
+distinct strict wins outside the combined passes. The 956 isolated wins comprise the previous 343
+and 613 additional passes below. Of 1,729 combined unsupported IDs,
+927 now have a strict isolated win and 802 remain open. Another
 14 came from 14 refusals and 15 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 836 unresolved modelling cases.
-The historical family ledger contains 932 isolated wins because
+covers all 5,217 cases, leaving 822 unresolved modelling cases.
+The historical family ledger contains 946 isolated wins because
 10 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,105 IDs in the post-combined trials. A blank means no
+path for the 1,113 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -34,12 +34,13 @@ See [round 50](#partdown-2-round-50) for the first results with the
 new wheel. The [live ledger](open.csv) classifies the next obstacle
 using the current controls while retaining each latest scored result.
 
-Of 836 open modelling IDs after round 50, 630 need language evidence,
-158 need translations, 29 need measurement investigation and 19 need
+Of 822 open modelling IDs after round 51, 630 need language evidence,
+144 need translations, 29 need measurement investigation and 19 need
 the half-ellipse construction blocked by [#14](../../../diagnostics/ellipse-band/README.md).
-The 42 cases moved from old compiler blockers to translation work
+In round 50 the 42 cases moved from old compiler blockers to translation work
 include 36 ellipse cases, four tight pockets and two partial horns.
-No credit was awarded for passing an issue control.
+No credit was awarded for passing an issue control. The
+[round 51 recordings](#partdown-2-round-51) resolved 14 of those 42.
 
 ### Historical breakdown after round 49
 
@@ -99,13 +100,62 @@ The [circular expansion](extend19circles/outcomes.csv) recovered one
 more strict live and replayed pass. The same radius 5 circle occurs
 at every height in four cases of bends.rs curved_equal_lofts.
 Rounds 9 and 19 already verified three of them. The fourth uses
-the same extrusion across the full height. The four remaining inputs
+the same extrusion across the full height. The four other inputs
 have elliptical sections with semiaxes 6 and 3 and differing starts.
+They passed in round 51.
 The 19 remaining two-section lofts all scale at least one off-centre
 arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 51
+
+[All five remaining cases](extend51/outcomes.csv) passed at 1e-7
+live and on replay. This adds 14 distinct strict passes in total.
+The three generators now have 4/4 tight pockets, 6/6 filleted
+elliptical rims and 8/8 equal curved lofts, including the four
+circular lofts already verified. The 14 new cases contain 92
+standalone programs for 114 requests.
+
+The [nine pilots](round51/outcomes.csv) use three tight pocket
+floors, three equal-section elliptical lofts and three elliptical
+rims spanning the low, middle and high axis ratios. All passed
+live and on standalone replay with the [c310fa9 wheel](../../../diagnostics/c310/README.md).
+The [translator](../oval_loops.py) uses only protocol geometry.
+
+**Equal sections.** Each quarter has endpoints on consecutive
+coordinate axes, the intersection of their tangents as control and
+weight √½. Scaling a unit rational circular quadrant by a and b
+gives exactly this conic. Check all four quarters in cyclic order
+at every height, allowing different starting vertices. Equal sections
+therefore give an [ellipse](../../../diagnostics/ellipse/issue.md)
+of full widths 2a and 2b extruded from first to last height in the
+supplied frame. Its volume is πab times the height. Keep the box
+operations, including reverse subtraction and the moved intersection.
+For intersection, remove both axial exteriors and then the lateral
+complement over the box height. The finite clip distance exceeds
+the frame separation plus both bounding diagonals.
+
+**Elliptical rims.** The upper cap meets one closed wall loop.
+The supplied point lies on that ellipse at the top height. The
+[cap and sides selector](#partdown-2-round-44) rounds the whole loop.
+For a≥b the radius of curvature is
+(a² sin² θ + b² cos² θ)^(3/2)/(ab), so its minimum is b²/a.
+Each rolling radius is strictly below this minimum and the stock
+height. At depth d in [0,r] the inset is r−√(2rd−d²).
+The area removed from an ellipse of perimeter L by inset u is
+Lu−πu² in this range, giving an independent section check.
+
+**Tight floors.** A blind cut with a single closed outline selects
+the [floor and wall loop](../../../diagnostics/pocket-rim/issue.md).
+The picked point is on exactly one boundary segment at the floor.
+Retain the two tight corners and the requested radius. Q4 removes
+two spherical zones sequentially. Each sphere is a revolved
+semicircle about its diameter. The initial pilot translation missed
+the second subtraction, which the judge can skip. The archived
+pocket recordings and replays include both cuts. No missing request
+is counted as a construction.
 
 ## Partdown 2 round 50
 
