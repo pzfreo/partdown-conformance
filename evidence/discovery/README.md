@@ -85,3 +85,5 @@ and its [published export](https://github.com/HermiTech-L3C/RAVEN-AMPS/blob/e7bd
 The [hardware licence](https://github.com/HermiTech-L3C/RAVEN-AMPS/blob/e7bdb30f4bc8b0554663903a45d4ba58c56df125/LICENSE)
 reserves all rights. Commit and export timestamps establish evidence of use.
 No official Partdown 3 release date was located in the public search.
+
+[Helical motion follow-up](helical-motion.md) records the thread and spring evidence and the limits of the screw construction.

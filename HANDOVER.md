@@ -8,6 +8,12 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+Filed [UpPart #5](https://github.com/pzfreo/uppart/issues/5) for a
+reproducible parser rejection of the public helical sweep form.
+[Evidence](evidence/discovery/helical-motion.md) and [compiler prompt](diagnostics/helical-sweep/compiler-prompt.txt)
+are recorded. This issue counts for no passes. Round 41 is investigating
+the corresponding positive-pitch cut construction independently.
+
 The [matched follow-up](diagnostics/outer-sheet/matched.csv) reproduced
 nine pinned failures and cleared eight in the isolated reader build.
 The near-equal room retained 304 unanswered Q11 samples. Total diagnostic
