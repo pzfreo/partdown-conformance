@@ -20,7 +20,11 @@ def main():
     assert len(exclusions)==428
     seen = {}
     for sub,category,kind in (("exchange","STEP fixture","1e-7"),
-                              ("rejections","unverified rejection policy","refused-as-required")):
+                              ("exchange/chains","STEP fixture","1e-7"),
+                              ("rejections/limits","unverified rejection policy","refused-as-required"),
+                              ("rejections/selectors","unverified rejection policy","refused-as-required"),
+                              ("rejections","unverified rejection policy","refused-as-required"),
+                              ("rejections/meridians","unverified rejection policy","refused-as-required")):
         selection = read(sub+"/selection.csv")
         for phase in ("pilot","expand"):
             base = Path(sub)/phase

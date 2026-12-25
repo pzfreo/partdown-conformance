@@ -1,0 +1,6 @@
+partdown 2
+part "Dimension" {
+  sketch profile on place(origin:[0.0,0.0,0.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) { section = rect(4.298382569758436,4.407155793917163,center:[2.149191284879218,2.2035778969585813]) }
+  solid = extrude(profile,3.969833287274304)
+  edit = shell(open:solid.top,wall:2.859474032083861)
+}

@@ -1,5 +1,7 @@
 # Public design search, 24 December 2026 UTC
 
+See also the [December edit and STEP import evidence](edits/README.md).
+
 [25 December follow-up](dec25/README.md)
 
 [Repository snapshots](snapshots.csv) · [Added paths](additions.csv) ·

@@ -1,4 +1,4 @@
-# Required rejection of nonpositive dimensions
+# Required rejections for invalid inputs
 
 PartUp 0.2.3 on Linux x86-64 passed nine [pilots](pilot/outcomes.csv) and six
 [additional cases](expand/outcomes.csv) under Springcraft 3.1.1 B18. These
@@ -31,3 +31,41 @@ python3 -B observed/rejections/test_dimensions.py
 python3 -B observed/rejections/check.py observed/rejections audit
 python3 -B observed/rejections/check.py target/dimensions-new run
 ~~~
+
+## Nonpositive box sizes and axis crossings
+
+[Selection](meridians/selection.csv) · [Pilot](meridians/pilot/outcomes.csv) · [Expansion](meridians/expand/outcomes.csv)
+
+All 13 passed B18 live and standalone on PartUp 0.2.3. The first two
+and last IDs in each sorted group formed the pilot. The five boxes
+have one nonpositive extent. The sketch preserves the signed side
+length or the extrusion preserves the signed depth. Four rectangular
+meridians straddle the axis, with radial range [−1,w] for w>0.
+In four spindle tori the distance from axis to disk centre is less
+than the disk radius. Both meridians cover points on either side
+of the axis and overlap themselves under a full turn. The adapter
+requires the explicit axis-crossing diagnostic and no STEP file.
+Use `python3 -B observed/rejections/check.py observed/rejections/meridians audit meridians`.
+
+## Oversized box edits
+
+[Selection](limits/selection.csv) · [Pilot](limits/pilot/outcomes.csv) · [Expansion](limits/expand/outcomes.csv)
+
+All 26 cases passed live and standalone. Each builds the original box
+first. For a vertical corner of a w × d × h box a fillet of radius r or
+an equal chamfer of setback r needs r on both adjoining edges. Each of
+the seven fillets and six chamfers exceeds min(w,d). Opening the top
+with wall t requires positive inner dimensions w−2t, d−2t and h−t.
+The 13 shells violate at least one condition. Only the matching
+whole-face or collapsed-solid error earns rejection credit.
+Use `python3 -B observed/rejections/check.py observed/rejections/limits audit limits`.
+
+## Edge sizes and selectors
+
+[Selection](selectors/selection.csv) · [Nine pilots](selectors/pilot/outcomes.csv) · [Eleven additions](selectors/expand/outcomes.csv)
+
+All 20 passed live and standalone. Nine give a negative finish size on a
+valid upright edge. Five fillets and six chamfers use the centre of the
+top face, strictly inside its boundary by half the smaller horizontal
+dimension. The latter require the no-edge diagnostic at that exact point.
+Run `python3 -B observed/rejections/check.py observed/rejections/selectors audit selectors`.

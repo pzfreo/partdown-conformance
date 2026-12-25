@@ -255,6 +255,9 @@ impl Kernel for Bridge {
         if cfg!(feature = "observed") && env::var("PARTDOWN_EXCHANGE").as_deref() == Ok("read") {
             capabilities.push_str(" read_step");
         }
+        if cfg!(feature = "observed") && env::var("PARTDOWN_EXCHANGE").as_deref() == Ok("roundtrip") {
+            capabilities.push_str(" read_step write_step");
+        }
         // Scope new request types to the separately recorded family trial.
         if cfg!(feature = "observed") && env::var("PARTDOWN_SECTIONS_TRIAL").as_deref() == Ok("1") {
             capabilities.push_str(" loft loft_through fillet_variable chamfer_distances fillet_conic fillet_g2 fillet_setback fillet_setback_g2");
@@ -324,7 +327,9 @@ impl Kernel for Bridge {
 
     #[cfg(any(feature = "supplement", feature = "observed"))]
     fn read_step(&mut self, text: &str) -> R<Solid> {
-        if cfg!(feature = "observed") && env::var("PARTDOWN_EXCHANGE").as_deref() != Ok("read") {
+        if cfg!(feature = "observed")
+            && !matches!(env::var("PARTDOWN_EXCHANGE").as_deref(), Ok("read" | "roundtrip"))
+        {
             return Err(Refusal::unsupported("STEP input requires the exchange adapter"));
         }
         self.compile(json!({"op":"read","text":text}))
@@ -333,8 +338,11 @@ impl Kernel for Bridge {
     fn sew(&mut self, text: &str, t: f64) -> R<Solid> {
         self.compile(json!({"op":"read","text":text,"sew":t}))
     }
-    #[cfg(feature = "supplement")]
+    #[cfg(any(feature = "supplement", feature = "observed"))]
     fn write_step(&mut self, s: &Solid) -> R<String> {
+        if cfg!(feature = "observed") && env::var("PARTDOWN_EXCHANGE").as_deref() != Ok("roundtrip") {
+            return Err(Refusal::unsupported("STEP write requires the round-trip adapter"));
+        }
         self.output_text(s)
     }
     #[cfg(any(feature = "supplement", feature = "observed"))]
@@ -708,6 +716,9 @@ fn main() -> Result<(), String> {
         }
         Ok("record" | "replay") if rejection => Some("suite/dimensions.py"),
         Err(_) if rejection => return Err("missing B18 session mode".into()),
+        Ok("record" | "replay") if env::var("PARTDOWN_EXCHANGE").as_deref() == Ok("roundtrip") => {
+            Some("suite/roundtrip.py")
+        }
         Ok("record") => Some("suite/record.py"),
         Ok("replay") => Some("suite/replay.py"),
         _ => return Err("unknown suite mode".into()),

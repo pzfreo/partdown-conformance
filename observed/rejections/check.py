@@ -29,20 +29,31 @@ def verify(folder, ids):
     assert results[0] == results[1]
     for i in ids:
         case = folder/"cases"/i
-        entry, = lookup(case).values()
-        assert "file" in entry and entry["op"] in ("extrude", "cylinder")
-        assert (case/entry["file"]).read_text().startswith("partdown 2\n")
+        entries = list(lookup(case).values())
+        assert len(entries) in (1,2)
+        for entry in entries:
+            assert "file" in entry and entry["op"] in (
+                "extrude", "cylinder", "box", "torus", "revolve","fillet","shell","chamfer")
+            assert (case/entry["file"]).read_text().startswith("partdown 2\n")
+        if len(entries)==2:
+            stock,edit = entries
+            assert stock["op"]=="box"
+            assert (case/edit["file"]).read_text().startswith(
+                (case/stock["file"]).read_text()[:-2]+"  edit = "+edit["op"]+"(")
     return results[0]
 
 
-def main(out, audit):
-    selection = rows(HERE/"selection.csv")
-    assert len(selection) == len({r["id"] for r in selection}) == 15
+EXPANSION = {".":[2,2,2],"meridians":[1,1,2],"limits":[3,4,10],"selectors":[2,3,6]}
+
+
+def main(out, audit, series):
+    selection = rows(HERE/series/"selection.csv")
+    assert len(selection) == len({r["id"] for r in selection}) == 9+sum(EXPANSION[series])
     items = inventory(ROOT/"suite")
     assert all(items[r["id"]]["excluded"]=="unverified rejection policy" for r in selection)
     for phase in ("pilot", "expand"):
         group = {r["id"]: r["family"] for r in selection if r["phase"] == phase}
-        assert sorted(Counter(group.values()).values()) == [3 if phase=="pilot" else 2]*3
+        assert sorted(Counter(group.values()).values()) == ([3]*3 if phase=="pilot" else EXPANSION[series])
         if phase == "expand":
             group = {i:g for i,g in group.items() if qualified[g] == 3}
         if not group:
@@ -65,6 +76,8 @@ def main(out, audit):
 
 
 if __name__ == "__main__":
-    if not __debug__ or len(sys.argv)!=3 or sys.argv[2] not in ("run","audit"):
-        raise SystemExit("usage: check.py output-folder run|audit")
-    main(Path(sys.argv[1]).resolve(), sys.argv[2]=="audit")
+    if not __debug__ or len(sys.argv) not in (3,4) or sys.argv[2] not in ("run","audit"):
+        raise SystemExit("usage: check.py output-folder run|audit [meridians|limits|selectors]")
+    series = sys.argv[3] if len(sys.argv)==4 else "."
+    assert series in EXPANSION
+    main(Path(sys.argv[1]).resolve(), sys.argv[2]=="audit",series)

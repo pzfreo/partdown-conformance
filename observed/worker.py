@@ -455,6 +455,11 @@ def run(request, cli, root, index, convert=None, record=None, render=None):
             dest.write_bytes(data)
 
     def diagnostic(message):
+        if os.getenv("PARTDOWN_B18")=="dimensions" and request.get("op") in ("chamfer","fillet"):
+            # The CLI exited 1 and emitted no STEP. The opt-in worker
+            # checks the exact operation, point and diagnostic again.
+            if message=="invalid edge finish edit" or message.startswith("kernel: edit: no edge at "):
+                return {"invalid": message}
         if request.get("op") in ("intersection", "difference", "half"):
             last = text.splitlines()[-2].strip().split(" = ", 1)
             if (
