@@ -236,6 +236,9 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
+    if batch == "round70":
+        from families.cavities import render as cavities
+        return cavities(req)
     if batch == "round69":
         from families.trimmed import render as trimmed
         return trimmed(req)

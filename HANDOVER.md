@@ -8,6 +8,13 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 70](observed/families/coverage/README.md#partdown-2-round-70)
+added nine strict passes with the 0.2.0 wheel. All six adjoining paths and three elliptical horns passed live and on replay. No eligible sibling remains.
+Combined remains **3,011/5,217**. The **1,156 isolated wins** comprise
+1,109 unsupported, 14 refusals and 33 failures. Remaining gaps are
+620 unsupported, 0 uncredited refusals and 2 failures, plus 428 exclusions.
+Across records 4,167 IDs have credit including 12 permitted refusals. An offline conic inventory found three more true ellipses among face deletions. Next test these and the two triples of post and hole junctions.
+
 [Round 69](observed/families/coverage/README.md#partdown-2-round-69)
 added six strict passes on 0.2.0. All 23 former diagnostic spindle recoveries now pass on the pinned reader. Both partial horns also passed.
 Combined remains **3,011/5,217**. The **1,147 isolated wins** comprise

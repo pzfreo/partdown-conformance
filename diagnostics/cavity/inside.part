@@ -1,0 +1,13 @@
+partdown 2
+part "Cavity" {
+  sketch blank on xy(-5) {
+    outside = rect(24,24,center:[0,0])
+  }
+  stock = extrude(blank,20)
+  sketch pocket on xy(0) {
+    center = circle(r:6,center:[0,0])
+  }
+  hollow = cut(pocket,from:-8,depth:8)
+  lower = fillet(edges(near: [0,6,0]),1)
+  upper = fillet(edges(near: [0,6,8]),1)
+}

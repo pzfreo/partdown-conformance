@@ -12,7 +12,7 @@ from translate import num, place
 from worker import append_cut, rules, source
 
 
-def build(p, other, op, reverse):
+def build(p, other, op, reverse, cavity=None):
     track = p["path"]
     require(len(track) in (3,4))
     # Reuse the section and curvature checks for each bend separately.
@@ -43,7 +43,7 @@ def build(p, other, op, reverse):
         length += R*a
         end = point(c,t,-R)
     tip = point(end,t,0,tail)
-    if reverse and op=="difference":
+    if reverse and op=="difference" and cavity is None:
         # A proof of separation from the entire curved portion permits
         # subtraction of just the straight runs.
         def clearance(x,y,z):
@@ -131,6 +131,11 @@ def build(p, other, op, reverse):
     loop.extend([[w,0],[-w,0,0,-w]])
     g = shifted(p,[0,h,0])["frame"]
     g = dict(origin=g["origin"],x=f["x"],y=f["z"],z=[-v for v in f["y"]])
+    if cavity is not None:
+        require(reverse and op=="difference")
+        masks = [rules.arc(point(c,a,-1.05*w),point(c,a,1.05*w),point(c,a,0,1.05*w))
+                 for c,a in (([0,0],pi),(tip,t))]
+        return cavity(p, other, path(*loop), masks, length, lead, w, h, r)
     text = sweep(dict(frame=g,height=2*h),path(*loop))
     text = text[:-2]+f"  finish = fillet(edges(body0.start + body0.end,body0.sides),{num(r)})\n}}\n"
     # Only the two semicircular extensions lie in these local half disks.

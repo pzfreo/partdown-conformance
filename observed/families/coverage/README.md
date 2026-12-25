@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,147 isolated wins comprise the previous 343
-and 804 additional passes below. Of 1,729 combined unsupported IDs,
-1,100 now have a strict isolated win and 629 remain open. Another
+distinct strict wins outside the combined passes. The 1,156 isolated wins comprise the previous 343
+and 813 additional passes below. Of 1,729 combined unsupported IDs,
+1,109 now have a strict isolated win and 620 remain open. Another
 14 came from 14 refusals and 33 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 631 unresolved modelling cases.
-The historical family ledger contains 1,120 isolated wins because
+covers all 5,217 cases, leaving 622 unresolved modelling cases.
+The historical family ledger contains 1,129 isolated wins because
 27 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,222 IDs in the post-combined trials. A blank means no
+path for the 1,225 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -46,7 +46,7 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 631 open modelling IDs after round 69, 548 need language evidence,
+Of 622 open modelling IDs after round 70, 539 need language evidence,
 14 need translations and three need measurement investigation. The 66
 compiler blockers comprise
 six three-edge post treatments under [#16](../../../diagnostics/edge-addition/issue.md),
@@ -124,6 +124,31 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 then remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 70
+
+All [nine pilots](round70/outcomes.csv) passed live and on standalone
+replay. These exhaust the six remaining adjoining sweeps and all
+three elliptical horns. The [70-round expansion audit](expansions70.csv)
+keeps the attempts separate from distinct IDs.
+
+For stock minus sweep, enclose the entire extended round 47 footprint
+and stock in a box. Cut an internal prism of height 2h and roll the
+two interior rims from witnesses on the straight lead. The lower
+round reaches at most halfway to the upper edge. Its complement is
+exactly the rounded tool section by the [round 47](#partdown-2-round-47)
+offset argument. At r = h the rounds meet in the middle. Restore
+the two outward end masks, then intersect with the original stock.
+See the [independent cavity controls](../../../diagnostics/cavity/README.md)
+for the finite wall and limiting cases.
+
+For each horn, scaling local coordinates about (4,0) by 1/4 and
+1/9 gives four exact unit quarter circles with tangent intersection
+controls and weight √½. Thus the meridian is an 8 × 18 ellipse
+tangent to the axis. A complete turn can start on the opposite
+side. Remove the appropriate half-planes in the original frame to
+keep 90°, 180° or 270°. For the reverse difference, cut the whole
+turn, restore the excluded angles and clip to the stock.
 
 ## Partdown 2 round 69
 
