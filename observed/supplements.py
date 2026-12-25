@@ -29,6 +29,7 @@ def main():
                               ("rejections/displacement","unverified rejection policy","refused-as-required"),
                               ("rejections/planes","unverified rejection policy","refused-as-required"),
                               ("rejections/contacts","unverified rejection policy","refused-as-required"),
+                              ("rejections/joints","unverified rejection policy","refused-as-required"),
                               ("rejections/folds","unverified rejection policy","refused-as-required"),
                               ("rejections/rolling","unverified rejection policy","refused-as-required"),
                               ("rejections/selectors","unverified rejection policy","refused-as-required"),
@@ -52,7 +53,8 @@ def main():
                 group=selection[i]["family"]
                 blocked=(sub=="rejections/folds" and (group=="Retrace" or
                          group=="Dip" and not i.endswith("013117eb896de564")))
-                if blocked or (sub=="rejections/planes" and group=="Crossed outline"):
+                if (blocked or (sub=="rejections/planes" and group=="Crossed outline")
+                            or (sub=="rejections/joints" and group=="Crossing arc")):
                     assert all((r[i]["outcome"],r[i]["result"])==("unsupported","unsupported")
                                for r in (live,replay))
                     continue

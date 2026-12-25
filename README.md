@@ -26,7 +26,9 @@ Across separate runs, **4,464 distinct modelling IDs** have strict geometry pass
 
 The full run retained all 2,793 prior passes and added 218, including all 180 wins from the first three [family trials](observed/families). The [case lookup](observed/families/coverage/cases.csv) lists all 5,217 published outcomes alongside the latest isolated recordings. [Follow-up tests](observed/families/coverage) have passed 1,453 additional cases at 1e-7 in isolation, including 1,406 previously unsupported cases, 14 refusals and 33 failures. The published full-run score is unchanged.
 
-[Supplemental tests](observed/supplements.csv) cover 321 of the 428 published exclusions. The [STEP adapter](observed/exchange/README.md) passed 110 generated inputs, 12 handwritten fixtures and 20 fillet chain round trips at 1e-7. That brings the cumulative strict total to **4,606 of 5,217 (88.29%)** including adapter tests. [Native STEP import](evidence/discovery/edits/README.md) remains open in PartUp. Separately, [178 invalid inputs](observed/rejections/README.md) earned required-rejection passes. One NIST file passed the separate Q1 and Q2 validity checks. The [remaining 107 exclusions](observed/open_supplements.csv) comprise 36 exchange and 71 rejection cases.
+[Supplemental tests](observed/supplements.csv) cover 329 of the 428 published exclusions. The [STEP adapter](observed/exchange/README.md) passed 110 generated inputs, 12 handwritten fixtures and 20 fillet chain round trips at 1e-7. That brings the cumulative strict total to **4,606 of 5,217 (88.29%)** including adapter tests. [Native STEP import](evidence/discovery/edits/README.md) remains open in PartUp. Separately, [186 invalid inputs](observed/rejections/README.md) earned required-rejection passes. One NIST file passed the separate Q1 and Q2 validity checks. The [remaining 99 exclusions](observed/open_supplements.csv) comprise 36 exchange and 63 rejection cases.
+
+Run `python3 -B observed/position.py` to reconcile the 5,217 IDs under their respective judging rules and report how many open cases are needed for 95% and 100%.
 
 ## Individual program results
 

@@ -10,10 +10,10 @@ TRANSLATION = "Missing translation coverage"
 COMPILER = "Independently reproducible compiler defect"
 
 # A native import refusal cannot be inferred from an adapter rejection.
-# The three malformed inputs require the reader to see the offending data.
+# Springcraft permits recovery of held components and collapsed box edges.
 OPEN = {
-    "fixture-assembly-missing-part": (COMPILER, "Need native STEP input to test a missing product occurrence. See PartUp #80"),
-    "fixture-box-zero-length-edge": (COMPILER, "Need native STEP input to test a collapsed edge. See PartUp #80"),
+    "fixture-assembly-missing-part": (TRANSLATION, "Resolve only the held occurrences. See HeldOrRefused in generate/files.rs"),
+    "fixture-box-zero-length-edge": (TRANSLATION, "Contract the zero-length edge and preserve the closed solid. See generate/files.rs"),
     "fixture-void-outside": (COMPILER, "Need native STEP input to test shell containment. See PartUp #80"),
     "fixture-hyperbola-prism": (EVIDENCE, "Exact hyperbolic section needs a rational arc or equivalent. See exchange/components"),
     "step-nist": (TRANSLATION, "Recover the boundary and placements from public STEP input. Grade only by the NIST checks"),

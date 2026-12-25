@@ -232,3 +232,28 @@ geometric reasons for rejection.
 
 Replay the archive audit with
 `python3 -B observed/rejections/check.py observed/rejections/contacts audit contacts`.
+
+## Four-face edge and crossed semicircle
+
+[Selection](joints/selection.csv) · [Pilot](joints/pilot/outcomes.csv) · [Expansion](joints/expand/outcomes.csv)
+
+[Springcraft](../../upstream/suite/src/generate/limits.rs#L243-L268)
+requires refusal of either finish along the line where the two cubes
+touch. The eight directed boundary segments split at the repeated corner
+into two squares of side h. Extrude both by h with no gap. At (h,h,z),
+0 < z < h, four walls meet. No unique pair defines an edge to finish.
+Keep the exact witness and size. Require a successful stock build and
+a refusal naming that precise point. A missing edge elsewhere, another
+failure or an unchanged solid earns no credit.
+
+Choose the first, upper middle and last ID for each finish. On PartUp
+0.2.4 both triples and both remaining IDs passed live and standalone.
+As controls, take the two rectangles [−4,0] × [−5,0] and [0,7] × [0,2]
+at height 3. At z = 1.5 both operations of size 0.25 build on each
+outer corner (−4,−5) and (7,2) and refuse (0,0).
+
+For the third triple, normalize the semicircle to unit radius and centre
+(0,0). From (−1,0) and (1,0) the lines to (1/2,2) meet the circle again
+at parameters 12/25 and 4/17 respectively, both strictly inside.
+The two extrusions and one revolution returned unsupported and remain
+uncredited. Run `python3 -B observed/rejections/check.py observed/rejections/joints audit joints`.

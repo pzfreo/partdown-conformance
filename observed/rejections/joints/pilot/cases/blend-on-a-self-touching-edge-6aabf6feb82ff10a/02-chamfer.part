@@ -1,0 +1,8 @@
+partdown 2
+part "Boundary contact" {
+  sketch lower on xy(0) { lowerSquare = rect(6.780796423478628,6.780796423478628,center:[3.390398211739314,3.390398211739314]) }
+  lowerBlock = extrude(lower,6.780796423478628)
+  sketch upper on xy(0) { upperSquare = rect(6.780796423478628,6.780796423478628,center:[10.171194635217942,10.171194635217942]) }
+  upperBlock = extrude(upper,6.780796423478628)
+  edit = chamfer(edges(near: [6.780796423478628,6.780796423478628,4.411717786681691]),1.3132776588206474)
+}

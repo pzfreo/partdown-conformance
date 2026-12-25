@@ -65,7 +65,7 @@ def verify(folder, ids):
     return results[0]
 
 
-EXPANSION = {".":[2,2,2],"meridians":[1,1,2],"limits":[3,4,10],"selectors":[2,3,6],"fillets":[5,13],"profiles":[2,2],"displacement":[2,2,5],"rolling":[1,1],"folds":[1],"planes":[5,5],"contacts":[1,2,2]}
+EXPANSION = {".":[2,2,2],"meridians":[1,1,2],"limits":[3,4,10],"selectors":[2,3,6],"fillets":[5,13],"profiles":[2,2],"displacement":[2,2,5],"rolling":[1,1],"folds":[1],"planes":[5,5],"contacts":[1,2,2],"joints":[1,1]}
 
 
 def main(out, audit, series):
@@ -106,7 +106,7 @@ def main(out, audit, series):
 
 if __name__ == "__main__":
     if not __debug__ or len(sys.argv) not in (3,4) or sys.argv[2] not in ("run","audit"):
-        raise SystemExit("usage: check.py output-folder run|audit [meridians|limits|selectors|fillets|profiles|displacement|rolling|folds|planes|contacts]")
+        raise SystemExit("usage: check.py output-folder run|audit [meridians|limits|selectors|fillets|profiles|displacement|rolling|folds|planes|contacts|joints]")
     series = sys.argv[3] if len(sys.argv)==4 else "."
     assert series in EXPANSION
     main(Path(sys.argv[1]).resolve(), sys.argv[2]=="audit",series)

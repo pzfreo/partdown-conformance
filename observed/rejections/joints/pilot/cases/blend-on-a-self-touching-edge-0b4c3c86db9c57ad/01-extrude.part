@@ -1,0 +1,7 @@
+partdown 2
+part "Boundary contact" {
+  sketch lower on xy(0) { lowerSquare = rect(8.184565103546959,8.184565103546959,center:[4.092282551773479,4.092282551773479]) }
+  lowerBlock = extrude(lower,8.184565103546959)
+  sketch upper on xy(0) { upperSquare = rect(8.184565103546959,8.184565103546959,center:[12.276847655320438,12.276847655320438]) }
+  upperBlock = extrude(upper,8.184565103546959)
+}

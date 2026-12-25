@@ -8,6 +8,7 @@ import rolling
 import folds
 import plane_limits
 import contact_limits
+import joint_limits
 from protocol import serve
 from replay import Replay
 
@@ -115,6 +116,8 @@ def edit(p):
 
 
 def dimension(p):
+    if joint_limits.applies(p):
+        return joint_limits.diagnostic(p)
     if contact_limits.applies(p):
         return contact_limits.diagnostic(p)
     if plane_limits.applies(p):
@@ -178,6 +181,8 @@ def dimension(p):
 def render(p):
     from worker import num, place
     dimension(p)
+    if joint_limits.applies(p):
+        return joint_limits.render(p)
     if contact_limits.applies(p):
         return contact_limits.render(p,render)
     if plane_limits.applies(p):

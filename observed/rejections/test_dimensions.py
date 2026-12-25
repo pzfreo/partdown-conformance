@@ -123,5 +123,27 @@ class TestDimensions(unittest.TestCase):
                 dimension(p)
 
 
+    def test_joint_requires_four_faces_and_interior_pick(self):
+        from rolling import WORLD
+        nodes = [[0,0],[4,0],[4,4],[8,4],[8,8],[4,8],[4,4],[0,4],[0,0]]
+        edges = [dict(line=nodes[i:i+2]) for i in range(8)]
+        stock = dict(kind="extrude", frame=WORLD, height=4, profile=[edges])
+        def request(op, xyz, size=.25):
+            return dict(op=op, a=stock, feature=dict(act=op, points=[xyz], size=size))
+        for op in ("chamfer","fillet"):
+            point = [4.,4.,1.5]
+            _, why = dimension(request(op,point))
+            self.assertEqual(why, "kernel: edit: no edge at [4.0, 4.0, 1.5]")
+            for q in ([0,0,1.5],[4,4,0],[4,4,4],[4,3.99,1.5]):
+                with self.assertRaises(ValueError):
+                    dimension(request(op,q))
+            with self.assertRaises(ValueError):
+                dimension(request(op,point,2))
+            self.assertIn("unsupported", classify({"invalid":"kernel: edit: no edge at [0,0,1.5]"},why,True))
+        edges[4]["line"][0] = [7,8]
+        with self.assertRaises(ValueError):
+            dimension(request("fillet",point))
+
+
 if __name__ == "__main__":
     unittest.main()

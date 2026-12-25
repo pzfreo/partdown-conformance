@@ -83,9 +83,9 @@ Every row below had three attempts and zero passes. Counts are whole-family size
 | Other solid offsets | 29 | Sloped walls and disappearing holes change topology. Test offset planes or trimmed meridians. |
 | Sewing | 27 | Loose faces need stitching and orientation before there is a solid. Keep exchange behaviour separate from sketch construction. |
 
-### File operations and invalid inputs
+### File operations and invalid inputs at the frozen baseline
 
-[All 428 excluded IDs](exclusions.csv) remain in the denominator with zero credit.
+The combined run gave [428 excluded IDs](exclusions.csv) zero credit. See the [current supplement ledger](../supplements.csv) and [public STEP import evidence](../../evidence/discovery/edits/README.md) for later work. The following findings describe the initial survey.
 The 179 STEP cases test file exchange. No standard import route has been
 established for these tests. The 249 required rejections include 190
 unmapped inputs and 59 previously mapped by the [earlier adapter](../../ORIGINAL.md).
@@ -96,7 +96,7 @@ Rebuild the cross-check with `python3 -B observed/families/exclusions.py`.
 | Family | Cases | Finding and next test |
 | --- | ---: | --- |
 | STEP solid import | 106 | No evidenced STEP import operation. A native reader can measure exports but does not establish Partdown import syntax. |
-| STEP external files | 33 | The observed adapter can now select the NIST fixtures. All three require unavailable STEP import. |
+| STEP external files | 33 | The observed adapter can now select the NIST fixtures. The initial three required unavailable STEP import. |
 | STEP meshes | 20 | Tessellated input additionally needs a mesh interpretation. |
 | STEP round trips | 20 | The test requires both writing and reading back a solid during a history. |
 | Invalid construction | 94 | One native build succeeded, one rejected a size and one stopped at a conic profile. |
