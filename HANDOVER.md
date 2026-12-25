@@ -8,6 +8,13 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 46](observed/families/coverage/README.md#partdown-2-round-46)
+confirmed nine strict passes for two tangent runs crossing an earlier round. Both sequential box cases pass.
+Combined remains **3,011/5,217**. The **909 isolated wins** comprise
+880 unsupported, 14 refusals and 15 failures. Remaining gaps are
+849 unsupported, 0 uncredited refusals and 20 failures, plus 428 exclusions.
+Expand the same trim to the remaining single upright.
+
 [Round 45](observed/families/coverage/README.md#partdown-2-round-45)
 expanded to all ten remaining tight chains. All passed at 1e-7 live and on replay. The one combined win plus 19 strict isolated wins cover this generator.
 Combined remains **3,011/5,217**. The **900 isolated wins** comprise

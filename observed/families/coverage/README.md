@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 900 isolated wins comprise the previous 343
-and 557 additional passes below. Of 1,729 combined unsupported IDs,
-871 now have a strict isolated win and 858 remain open. Another
+distinct strict wins outside the combined passes. The 909 isolated wins comprise the previous 343
+and 566 additional passes below. Of 1,729 combined unsupported IDs,
+880 now have a strict isolated win and 849 remain open. Another
 14 came from 14 refusals and 15 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 878 unresolved modelling cases.
-The historical family ledger contains 890 isolated wins because
+covers all 5,217 cases, leaving 869 unresolved modelling cases.
+The historical family ledger contains 899 isolated wins because
 10 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,075 IDs in the post-combined trials. A blank means no
+path for the 1,079 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -48,6 +48,29 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 46
+
+[Two-run corners](../end_trims.py) use the same through-arc outline
+and end-rim selector as round 44. The [input register](crossings.csv)
+groups upright radius ρ relative to rolling radius r into ρ/r below
+0.4, 0.4 through 0.5 and above 0.5. These are sampling groups only.
+The construction uses the original two radii in all cases.
+
+Extend the ends to x = −4r and y = b+4r and round the four uprights
+to ρ. The target upright remains at (a−ρ,ρ). Its centre-path pivot
+is at (a−r,r,h−r). Each added pivot is at least 3r beyond one of
+the original ends. Springcraft tight.rs gives the corner neighbourhood
+radius (1+√2)r, strictly less than 3r. The auxiliary turns and the
+two return runs therefore disappear when cutting back to x ≥ 0 and
+y ≤ b. Only the requested tangent runs and corner remain.
+For the two-call box use the right-handed coordinates (w,a−u,b−v)
+to map that same construction into the box frame. Keep the first
+edge operation as a separate program.
+
+[All nine pilots](round46/outcomes.csv) passed live and on replay,
+including spherical outside-volume cuts. This replaces the failed
+pivot transitions for three crossings and both two-call boxes.
 
 ## Partdown 2 round 45
 

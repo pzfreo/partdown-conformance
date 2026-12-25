@@ -236,6 +236,9 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
+    if batch == "round46":
+        from families.end_trims import render as end_trims
+        return end_trims(req)
     if batch in ("round44","round45"):
         from families.placed_rims import render as placed_rims
         return placed_rims(req)

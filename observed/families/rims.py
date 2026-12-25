@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 46))
+ROUNDS = tuple(f"round{i}" for i in range(1, 47))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -208,7 +208,18 @@ def group45(i):
     return "Four turns" if n==4 else "Five or six turns" if n<=6 else "Seven or eight turns"
 
 
+def group46(i):
+    with (HERE/"coverage/crossings.csv").open() as f:
+        row, = (r for r in csv.DictReader(f) if r["id"]==i)
+    ratio = float(row["earlier_radius"])/float(row["rolling_radius"])
+    assert 0 < ratio < 1
+    if ratio < 0.4:
+        return "Upright below 40 percent"
+    return "Upright up to half" if ratio <= 0.5 else "Upright over half"
+
+
 GEOMETRY = {
+    "round46": group46,
     "round45": group45,
     "round44": group44,
     "round43": group43,

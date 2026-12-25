@@ -107,6 +107,13 @@ def audit(index_only=False, generators=False):
     # Rounds grouped by geometry may cross the historical inventory.
     # Pin the exact old records for any such repeat, including failures.
     revisits = {
+        "round46": {
+            "fillet-crossing-an-earlier-round-tight-0c35e393d7facd58": ("round40", "fail"),
+            "fillet-crossing-an-earlier-round-tight-0e7f639856d86d65": ("round40", "fail"),
+            "fillet-crossing-an-earlier-round-tight-38bad2d9c0790bfb": ("round40", "fail"),
+            "fillet-second-round-wider-than-the-first-25ce54b80977fe2d": ("round25", "fail"),
+            "fillet-second-round-wider-than-the-first-b293291acfa18dc3": ("round25", "fail"),
+        },
         "extend44": {
             "fillet-corner-radius-equals-round-422480fc7ec5d950": ("round39", "fail"),
             "fillet-corner-radius-equals-round-6988d1d73009ec2c": ("round39", "fail"),
@@ -200,7 +207,7 @@ def audit(index_only=False, generators=False):
                         assert text.count("  sketch ") == 2
                         assert all(f"  sketch plan{n} on xy(" in text for n in range(2))
                         text = text[:-len(suffix)] + "}\n"
-                    if name in ("round44","extend44","round45","extend45"):
+                    if name in ("round44","extend44","round45","extend45","round46"):
                         from families.placed_rims import validate_finish
                         validate_finish(text)
                     elif name in ("round41", "round42", "extend42", "round43"):
