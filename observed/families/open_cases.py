@@ -96,7 +96,9 @@ def blocker(r, controls):
         return EVIDENCE, "Hyperbolic face with conic weight above one before the rolling fillet"
     if name == "paraboloid-tips":
         return COMPILER, "Symmetric quadratic needs a half-window before revolution. See UpPart #55"
-    if name.startswith(("part-gear-spur-", "part-gear-internal", "part-gears-meshing-")):
+    if name.startswith("part-gears-meshing-"):
+        return INFRA, "Both gears build but their union exceeds the 60 s budget. See round 80"
+    if name.startswith(("part-gear-spur-", "part-gear-internal")):
         return TRANSLATION, "Restore oblique ellipse segments over each tooth chord. See diagnostics/spun-cut"
     if name.endswith("-cut-across-a-knot-then-blended"):
         return EVIDENCE, "Two extruded cubic spans meeting at a double knot. See diagnostics/curve-inventory"
@@ -156,7 +158,9 @@ def blocker(r, controls):
         return TRANSLATION, "Use the #6 ellipse profile and verify edge selection and finishing on c310fa9"
     if family == "Helices and threads" and name != "helices":
         if name.startswith("part-gear-helical-"):
-            return EVIDENCE, "Twist is available. Need the full elliptic tooth profile in one transverse section"
+            if name.startswith("part-gear-helical-left-"):
+                return TRANSLATION, "Mirror the transverse sweep and array separately. See diagnostics/release021"
+            return TRANSLATION, "Apply the round 80 elliptic patches as transverse sweeps. See diagnostics/release021"
         if name.startswith("thread-runout-"):
             return TRANSLATION, "Apply the round 73 inverse attachment to the axial thread interval and core"
         return TRANSLATION, "Adapt the round 42 trapezoidal thread to this stock and its finishing operations"

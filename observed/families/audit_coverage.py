@@ -443,8 +443,11 @@ def audit(index_only=False, generators=False):
                     assert last["op"]=="difference"
                     assert (index.parent/last["file"]).read_text().count("axis:y,at:0")==2
             files = {s["file"] for s in record["steps"] if "file" in s}
-            if name in ("round79","extend79"):
-                from families.twisted import check
+            if name in ("round79","extend79","round80"):
+                if name=="round80":
+                    from families.elliptic_teeth import check
+                else:
+                    from families.twisted import check
                 from families.imported import audit
                 for step in record["steps"]:
                     if "unsupported" in step:

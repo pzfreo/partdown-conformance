@@ -8,6 +8,13 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 80](observed/families/coverage/README.md#partdown-2-round-80)
+added four strict passes on 0.2.0. All three external spur gears and the internal gear passed. The two meshing unions timed out and three tips were refused in both modes.
+Combined remains **3,011/5,217**. The **1,277 isolated wins** comprise
+1,230 unsupported, 14 refusals and 33 failures. Remaining gaps are
+499 unsupported, 0 uncredited refusals and 2 failures, plus 428 exclusions.
+Across records **4,288 distinct IDs** have credit including 12 permitted refusals. Use 0.2.1 from round 81. The [release checks](diagnostics/release021/README.md) confirm the quarter turn and spun cut fixes and an opposing helical array. The seam split and nested import still fail. Next try three lofts each with three, four and five stations.
+
 [UpPart 0.2.1 controls](diagnostics/release021/README.md) verified the three groove volumes for #18. A placed transverse elliptic patch also builds. Revisit both helical gears after the loft pilots. Round 80 stays on 0.2.0. The [new switch designs](evidence/discovery/dec25/README.md#search-update-at-1127-utc) use Partdown 3.
 
 The 40-tooth wheel passed in both modes, completing all three external spur gears. Both meshing pairs are pending replay. [UpPart #61](https://github.com/pzfreo/uppart/issues/61) records the [nested cutter diagnostic](diagnostics/nested-cutter/issue.md). A [rounded cavity control](diagnostics/loft/README.md#rounded-transitions-between-stations) suggests a route to smooth lofts. It interpolates the given circles on untouched spans and fillets only intervening seams.

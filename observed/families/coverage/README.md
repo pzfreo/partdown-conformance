@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,273 isolated wins comprise the previous 343
-and 930 additional passes below. Of 1,729 combined unsupported IDs,
-1,226 now have a strict isolated win and 503 remain open. Another
+distinct strict wins outside the combined passes. The 1,277 isolated wins comprise the previous 343
+and 934 additional passes below. Of 1,729 combined unsupported IDs,
+1,230 now have a strict isolated win and 499 remain open. Another
 14 came from 14 refusals and 33 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 505 unresolved modelling cases.
-The historical family ledger contains 1,246 isolated wins because
+covers all 5,217 cases, leaving 501 unresolved modelling cases.
+The historical family ledger contains 1,250 isolated wins because
 27 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,312 IDs in the post-combined trials. A blank means no
+path for the 1,321 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -46,9 +46,9 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 505 open modelling IDs after round 79, 488 need language evidence,
-eight have compiler blockers, six are translation candidates and three
-need measurement investigation. The [14 skew bevels](../../../diagnostics/skew-setbacks/README.md) require variable ruling lengths. The
+Of 501 open modelling IDs after round 80, 486 need language evidence,
+eight have compiler blockers, two are translation candidates and five
+need infrastructure investigation. The [14 skew bevels](../../../diagnostics/skew-setbacks/README.md) require variable ruling lengths. The
 affine cones, helices, threads and lofts previously blocked on #18 and
 #20 have independent constructions in rounds 73–75. These tests do
 not exercise the original placement defects.
@@ -124,6 +124,89 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 then remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 80
+
+[Programs and outcomes](round80/outcomes.csv) · [Generator](../elliptic_teeth.py) · [Additive control](../../../diagnostics/spun-cut/README.md)
+
+The gear flanks in [Springcraft](../../../upstream/suite/src/generate/parts.rs#L496-L528)
+are chains of rational quadratics, each given by endpoints A and B,
+tangent intersection P and weight 0 < w < 1. Preserve these exact
+segments, including the generator's own approximation of the involute.
+Set M = (A+B)/2, D = P−M, E = (B−A)/2 and k = 1−w².
+
+    C = M − w²D/k
+    U = wD/k
+    V = E/√k
+
+The ellipse C + U cos θ + V sin θ has endpoints at cos θ = w,
+sin θ = ±√k. Their tangents meet at C + U/w = P, so the minor
+arc has the original weight and controls. Diagonalize UUᵀ + VVᵀ
+for the two semiaxes. The installed sketch uses full diameters.
+Orient the major axis along the positive projection of the chord.
+Both local endpoint ordinates lie below zero. The lower graph
+between the two abscissas therefore gives exactly the requested arc.
+
+Extrude the outline with all conics replaced by their chords and
+add each clipped ellipse from the lower graph to slightly above the
+higher endpoint, still below zero. This includes the segment and
+a strip inside the blank. A separating axis check excludes other
+edges from the open strip, enclosing each circular arc by its two
+endpoints and tangent intersection. The first tooth repeats about Z
+only after checking the rotated control data and weights. The first
+implementation emitted each displaced segment individually and
+subtracted a complete gear from the ring. Large histories reached
+the [feature limit](../../../diagnostics/history-bound/issue.md) or timed out.
+The repeated cutter below avoids spinning cuts directly (#59).
+
+For the tips the quadratic controls (0,0), (4,0), (8,8) give
+(r,z) = (8t,8t²). The symmetric extension z = r²/8 is a round 77
+quadratic through (−8,8), (0,0), (8,8). Clip to r ≥ 0 before the
+turn. A single one-sided interpolating list would have different
+chord lengths and does not justify the half parameter. The three
+pilots span box heights 1.01, 1.0001 and 1.000001.
+
+### Pairs
+
+For each profile, join the gear centre to an enclosing triangle
+of every curved boundary piece and to each line segment. Use the
+control triangle for a positive-weight conic, and subdivide each
+circular arc into eight arcs before computing its tangent triangles.
+These convex hulls cover the complete profile because any ray from
+the centre to an interior point can be extended to the boundary.
+A separating projection for every cross-pair certifies clearance.
+Consequently the directed differences are exactly the corresponding
+left operands. The intersection can use two enclosing extrusions with
+the convex elliptic flanks enlarged to their tangent edges. The
+enclosures still miss. The union needs both exact tooth sets.
+Start with the displaced wheel, rotating each space about its own
+centre in the local plane. Add the centred pinion and its complete
+elliptic array. Preserve the placement of the original request.
+
+### Repeating a tooth space
+
+[Placement](../../../diagnostics/attached-cutter/README.md) · [Two slots](../../../diagnostics/spun-cut/slots.part)
+
+For a larger wheel start with the tip cylinder. Follow the profile
+from the end of one tip arc to the start of the next, carrying the
+root arcs and intervening lines intact. Extend the two radial ends
+out to 1.1 times the tip radius and close the tool. The closing
+chord stays outside since 1.1 cos(π/N) > 1 for these tooth counts N.
+Remove the elliptic segments from this tool. Its exposed side now
+follows the full profile. For an internal gear start with an annulus
+and cut the tooth spaces outwards from its bore, extending the
+cutter inwards to 0.9 of the bore radius. Add the elliptic segments
+to that tool. Place each cut by the inverse rotation at successive
+integer pitches. The independent slot example starts with volume
+432 mm³ and removes two disjoint 2 × 2 × 3 prisms. The reader
+measured 408 mm³.
+
+On 0.2.0 the three external gears and the internal ring all pass
+at 1e-7 live and standalone. This exhausts the external spur group.
+Both meshing pairs timed out on union in both modes. The three
+one-sided tips were refused. No credit for those five. The later
+[0.2.1 control](../../../diagnostics/release021/README.md) resolves
+the four-port example for #59. It does not change these results.
 
 ## Partdown 2 round 79
 

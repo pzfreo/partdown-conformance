@@ -236,6 +236,9 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
+    if batch == "round80":
+        from families.elliptic_teeth import render as elliptic_teeth
+        return elliptic_teeth(req)
     if batch == "round79":
         from families.twisted import render as twisted
         return twisted(req)

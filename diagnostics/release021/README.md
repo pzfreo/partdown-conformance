@@ -26,3 +26,24 @@ area. The ordinate runs from −2√(1−x²/25) to zero over −3 ≤ x ≤ 1.
 Integrate with primitive x√(1−x²/25) + 5 asin(x/5) and multiply by
 3 mm travel. Both volumes should be 22.812273135 mm³ to nine decimals.
 No benchmark credit.
+
+The [quarter turn](../axis-parabola/quarter-turn.part) now ends at
+(0,−6,0) within roundoff (#121) in agreement with the
+[public sector evidence](../../evidence/discovery/dec25/README.md)
+for #36. The [four ports](../spun-cut/plate.part) now build with
+volume 394.3008881569226 mm³, agreeing with 432 − 12π. Reported
+[on #59](https://github.com/pzfreo/uppart/issues/59#issuecomment-8064722242).
+The [seam split](../axis-parabola/spout.part) still fails with
+“a hole lies in no region” and the [nested tool](../nested-cutter/frame.part)
+still returns “tool requires source path”. Use the same build command
+above with these four inputs. These rechecks leave prior scores intact.
+
+The executable SHA-256 was
+`335c2d630dcf8cbbf5ac365a2f9e2076f65b2a9df44fd658802c34efae71a35b`.
+The [crown](crown.part) adds a fourfold array of clipped elliptical
+sweeps. The [opposing twist](reverse.part) starts at −3, mirrors
+the blank and array across XY and discards the negative half.
+Reflection preserves volume and area. The reader gives respectively
+166.2187245302813 and 166.21872453028132 mm³, and areas
+195.77968022040278 and 195.7796802204027 mm². For a prescribed
+start profile rotate the source back through the full twist first.
