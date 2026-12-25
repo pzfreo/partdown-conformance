@@ -1,6 +1,6 @@
-UpPart CLI 0.2.0, 20a73caa3a9642e2a360c5671e3bf658e283296c, Linux x86-64, default options. The parser accepts the point list in isolation. Intersecting this closed outline with a rectangle is rejected.
+PartUp CLI 0.2.0, 20a73caa3a9642e2a360c5671e3bf658e283296c, Linux x86-64, default options. The parser accepts the point list in isolation. Intersecting this closed outline with a rectangle is rejected.
 
-Save as window.part and run `uppart build window.part -o window.step`.
+Save as window.part and run `partup build window.part -o window.step`.
 
 ```text
 partdown 2

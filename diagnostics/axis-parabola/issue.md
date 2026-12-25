@@ -1,6 +1,6 @@
-UpPart CLI 0.2.0 at 20a73caa3a9642e2a360c5671e3bf658e283296c on Linux x86-64 with default options. Related to #13 and #15, here the surface is a spline revolution with a parabolic meridian. The cut depends on the position of the revolution seam.
+PartUp CLI 0.2.0 at 20a73caa3a9642e2a360c5671e3bf658e283296c on Linux x86-64 with default options. Related to #13 and #15, here the surface is a spline revolution with a parabolic meridian. The cut depends on the position of the revolution seam.
 
-Save as spout.part and run `uppart build spout.part -o spout.step`.
+Save as spout.part and run `partup build spout.part -o spout.step`.
 
 ```text
 partdown 2

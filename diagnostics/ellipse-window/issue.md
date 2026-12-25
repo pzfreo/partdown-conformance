@@ -1,6 +1,6 @@
-Linux x86-64 UpPart CLI 0.2.0, 20a73caa3a9642e2a360c5671e3bf658e283296c, default options. Original Partdown 2 reproduction. This concerns intersection with a four-line rectangular region, separate from the subtraction failure reported separately.
+Linux x86-64 PartUp CLI 0.2.0, 20a73caa3a9642e2a360c5671e3bf658e283296c, default options. Original Partdown 2 reproduction. This concerns intersection with a four-line rectangular region, separate from the subtraction failure reported separately.
 
-Save as `polygon.part` and run `uppart build polygon.part -o polygon.step`.
+Save as `polygon.part` and run `partup build polygon.part -o polygon.step`.
 
 ```text
 partdown 2

@@ -45,5 +45,5 @@ if __name__ == "__main__":
     probe(
         Path(sys.argv[1]),
         Path(sys.argv[2]),
-        str(ROOT.parent / "uppart/target/release/uppart"),
+        str(ROOT.parent / "partup/target/release/partup"),
     )

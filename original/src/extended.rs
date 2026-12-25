@@ -1,4 +1,4 @@
-//! Opt-in UpPart commands. Every modelling call builds a file in the worker.
+//! Opt-in PartUp commands. Every modelling call builds a file in the worker.
 //! Query extensions operate on its exported STEP, never on the original stimulus.
 use super::*;
 pub(super) use springrep::math::Vec3;

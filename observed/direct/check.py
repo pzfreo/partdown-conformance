@@ -56,7 +56,7 @@ def main():
     env = dict(os.environ,PARTDOWN_SUITE_MODE="replay",PARTDOWN_CASES=str(folder/"cases"),
                PARTDOWN_TIMEOUT="60",PARTDOWN_COVERAGE_TRIAL="direct",
                PARTDOWN_DIRECT_BATCH=Path(args.name).name,PARTDOWN_CWD=os.getcwd())
-    for key in ("PARTDOWN_OCCT_POINTS","UPPART_POINT_EDGES","PARTDOWN_FAMILY_PILOT",
+    for key in ("PARTDOWN_OCCT_POINTS","PARTUP_POINT_EDGES","PARTDOWN_FAMILY_PILOT",
                 "PARTDOWN_SECTIONS_TRIAL","PARTDOWN_HEALING_TRIAL","PARTDOWN_CONTACTS_TRIAL"):
         env.pop(key,None)
     results = batch(sorted(verdict),env,json.dumps(shlex.split(args.driver)),"3.1.1",out)

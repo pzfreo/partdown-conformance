@@ -1,6 +1,6 @@
 # Direct Partdown 2 operation checks
 
-Independent examples on [UpPart 0.2.1](../release021/README.md).
+Independent examples on [PartUp 0.2.1](../release021/README.md).
 These are controls without benchmark credit. The ordinary Partdown 2
 forms are pinned below. No version 3 features are assumed.
 
@@ -46,7 +46,7 @@ quarter cylinders and eight octants. The parallel distance is one.
 dir=$(mktemp -d)
 for f in diagnostics/edge-addition/*.part diagnostics/direct-operations/*.part; do
     out="$dir/$(basename "$f").step"
-    "$UPPART" build "$f" -o "$out" && original/target/release/examples/oval_mass "$out" | tail -1
+    "$PARTUP" build "$f" -o "$out" && original/target/release/examples/oval_mass "$out" | tail -1
 done
 ```
 
@@ -79,7 +79,7 @@ the brick above. The integral again gives 272.1710873550433 mm³.
 
 ## Inward offset losing a straight edge
 
-[UpPart #68](https://github.com/pzfreo/partup/issues/68) records the
+[PartUp #68](https://github.com/pzfreo/partup/issues/68) records the
 [derivation and reproduction](shrink.md) on 0.2.2. Compare
 [shrink.part](shrink.part) with [remains.part](remains.part).
 

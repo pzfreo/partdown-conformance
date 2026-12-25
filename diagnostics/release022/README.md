@@ -1,4 +1,4 @@
-# UpPart 0.2.2 black-box checks
+# PartUp 0.2.2 black-box checks
 
 25 December 2026 UTC. Linux x86-64 build
 7d12454cb62d1c1c8df58aae1028d05ea97ebbe1. The supplied
@@ -8,7 +8,11 @@ metadata and SHA-256 matched. Use a fresh environment.
 
 ~~~sh
 python3 -m pip install 'https://raw.githubusercontent.com/pzfreo/partup/de2fb4be6b12e9b2cd190b0ee7b15f0da304786c/wheels/uppart_cli-0.2.2+g7d12454cb62d1c1c8df58aae1028d05ea97ebbe1-py3-none-manylinux_2_35_x86_64.whl#sha256=7406467f981e39464dd351b68b28af4e6e6eaeac1948f14eeaf165d708a2ddee'
-export UPPART="$(python3 -c 'import uppart_cli; print(uppart_cli.executable_path())')"
+export PARTUP="$(python3 -c 'import uppart_cli; print(uppart_cli.executable_path())')"
+# Expose the versioned executable under the current command name.
+mkdir -p target/bin
+ln -sf "$PARTUP" target/bin/partup
+export PATH="$PWD/target/bin:$PATH"
 cargo build --locked --release --manifest-path original/Cargo.toml --features observed \
   --bins --example oval_mass --example trace_point
 bash diagnostics/release022/controls.sh

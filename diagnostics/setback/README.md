@@ -33,7 +33,7 @@ At the three new edges the angle between outward normals is
 Using [0.2.1](../release021/README.md) from the root
 
 ```sh
-"$UPPART" build diagnostics/setback/patch.part -o target/setback.step
+"$PARTUP" build diagnostics/setback/patch.part -o target/setback.step
 original/target/release/examples/oval_mass target/setback.step
 ```
 
@@ -51,7 +51,7 @@ The volume and area on 0.2.2 are 1715.9131826222695 and 843.9087235618598
 in mm³ and mm², in agreement with the independent calculation above.
 
 A different cut plane with sum 33 and all six edges selected gives
-the [minimal refusal](six.part) reported as [UpPart #69](https://github.com/pzfreo/partup/issues/69).
+the [minimal refusal](six.part) reported as [PartUp #69](https://github.com/pzfreo/partup/issues/69).
 The [reproduction and calculation](six.md) use d = √3. The sector
 construction with r = 1 and s = 1 + √3 independently yielded
 1717.1027977915653 mm³ on this build.

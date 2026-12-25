@@ -14,7 +14,7 @@ and 10 mm with leftmost X coordinates −4, −2 and −4 mm. A ruled
 connection gives slopes +0.4 and −0.4 in that meridian. The unequal
 one-sided derivatives preclude a smooth join.
 
-Run `"$UPPART" build diagnostics/loft/waist.part -o target/waist.step`
+Run `"$PARTUP" build diagnostics/loft/waist.part -o target/waist.step`
 from the repository root. The pinned ec626ea0 executable wrote two
 degree (2,1) surfaces. The left meridian of #37 goes from (−4.2,0,−0.5)
 to (−1.8,0,5.5) at the extended limits (#27 and #28). The corresponding
@@ -38,7 +38,7 @@ have independent uses elsewhere in the suite.
 
 ```sh
 for stem in turned bulb; do
-    "$UPPART" build "diagnostics/loft/$stem.part" -o "target/$stem.step"
+    "$PARTUP" build "diagnostics/loft/$stem.part" -o "target/$stem.step"
     original/target/release/examples/oval_mass "target/$stem.step"
 done
 ```

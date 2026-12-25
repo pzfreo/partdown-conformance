@@ -1,6 +1,6 @@
-Default Linux x86-64 UpPart CLI at `c310fa9ab6861a49434c8ad2daddef67e5749b8e`. Original independent controls.
+Default Linux x86-64 PartUp CLI at `c310fa9ab6861a49434c8ad2daddef67e5749b8e`. Original independent controls.
 
-Save as `three.part` and run `uppart build three.part -o three.step`.
+Save as `three.part` and run `partup build three.part -o three.step`.
 
 ```text
 partdown 2
@@ -13,7 +13,7 @@ part "Three corners" {
 }
 ```
 
-Save as `two.part` and run `uppart build two.part -o two.step`.
+Save as `two.part` and run `partup build two.part -o two.step`.
 
 ```text
 partdown 2

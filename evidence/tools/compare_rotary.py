@@ -19,7 +19,7 @@ def measure(source):
     with tempfile.TemporaryDirectory() as directory:
         step = Path(directory) / "part.step"
         subprocess.run(
-            ["uppart", "build", source, "-o", step],
+            ["partup", "build", source, "-o", step],
             check=True, stdout=subprocess.DEVNULL, timeout=30,
         )
         reader = STEPControl_Reader()

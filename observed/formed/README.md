@@ -23,6 +23,6 @@ checks that direct successes do not represent extra uncounted IDs.
 ~~~sh
 python3 -B observed/formed/check.py
 python3 -B observed/formed/ledger.py | diff - observed/formed/coverage.csv
-# With the observed adapter built and UPPART set
+# With the observed adapter built and PARTUP set
 python3 -B observed/formed/check.py --record target/new-formed
 ~~~

@@ -1,6 +1,6 @@
 # Reflection changes a loft shoulder fillet into a parameter loop failure
 
-On UpPart 0.2.1 e1b0e31f2ad1c3b05797d3ef97fbb335d80e62bc
+On PartUp 0.2.1 e1b0e31f2ad1c3b05797d3ef97fbb335d80e62bc
 save these two original Partdown 2 files as down.part and up.part.
 
 ~~~
@@ -28,8 +28,8 @@ part "Negative corner" {
 }
 ~~~
 
-Run `"$UPPART" build down.part -o down.step` and
-`"$UPPART" build up.part -o up.step` in a fresh directory.
+Run `"$PARTUP" build down.part -o down.step` and
+`"$PARTUP" build up.part -o up.step` in a fresh directory.
 
 Down fails with “face 6 (nurbs) loop 0 does not close in parameters
 after coedge 28” at (0.5,1) versus (−0.5,1). Up exports a solid with

@@ -1,4 +1,4 @@
-UpPart 0.2.1 Linux x86-64 build e1b0e31f2ad1c3b05797d3ef97fbb335d80e62bc.
+PartUp 0.2.1 Linux x86-64 build e1b0e31f2ad1c3b05797d3ef97fbb335d80e62bc.
 Save these original standalone programs as loft.part and turned.part.
 Both describe a frustum of radii 7 and 4, height 6, shelled from the top.
 
@@ -26,8 +26,8 @@ part "Tapered shell" {
 Run in a fresh directory.
 
 ~~~sh
-uppart build loft.part -o loft.step
-uppart build turned.part -o turned.step
+partup build loft.part -o loft.step
+partup build turned.part -o turned.step
 ~~~
 
 At z=3 intersect both solids along the radial ray from (0,0,3) in direction (0.6,0.8,0).

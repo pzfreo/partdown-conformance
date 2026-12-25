@@ -13,7 +13,7 @@ Run the following from the repository root on [0.2.1](../release021/README.md).
 ```sh
 dir=$(mktemp -d)
 for name in taper single-xy steep-xy close inclined; do
-    "$UPPART" build "diagnostics/placed-draft/$name.part" -o "$dir/$name.step"
+    "$PARTUP" build "diagnostics/placed-draft/$name.part" -o "$dir/$name.step"
     original/target/release/examples/oval_mass "$dir/$name.step" | tail -1
 done
 ```

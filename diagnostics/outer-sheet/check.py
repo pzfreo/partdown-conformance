@@ -28,11 +28,11 @@ def main():
     ids = sorted(r["id"] for r in rows)
     env = dict(os.environ, PARTDOWN_SUITE_MODE="replay", PARTDOWN_CASES=str(pilot/"cases"),
                PARTDOWN_TIMEOUT="60")
-    for key in ("PARTDOWN_OCCT_POINTS", "UPPART_POINT_EDGES"):
+    for key in ("PARTDOWN_OCCT_POINTS", "PARTUP_POINT_EDGES"):
         if env.get(key):
             raise ValueError("need native settings")
     run.ADAPTER = HERE/"build/release/partdown-original"
-    driver = json.dumps([str(run.ADAPTER.with_name("uppart-driver"))])
+    driver = json.dumps([str(run.ADAPTER.with_name("partup-driver"))])
     results = run.batch(ids, env, driver, "3.1.1", HERE)
     writer = csv.writer(sys.stdout, lineterminator="\n")
     writer.writerow(["id", "diagnostic_only", "result", "reason"])

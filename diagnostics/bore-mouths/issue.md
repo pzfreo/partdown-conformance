@@ -1,4 +1,4 @@
-UpPart 0.2.0 Linux x86-64 at `20a73caa3a9642e2a360c5671e3bf658e283296c`, default settings. Save this original example as `bore.part`.
+PartUp 0.2.0 Linux x86-64 at `20a73caa3a9642e2a360c5671e3bf658e283296c`, default settings. Save this original example as `bore.part`.
 
 ```text
 partdown 2
@@ -11,7 +11,7 @@ part "Bore mouths" {
 }
 ```
 
-Run `uppart build bore.part -o bore.step` with a fresh output path. It exits 1 at 7:35 with `expected cap`. Reproduced twice. Changing only the selector to `edges(bore, deck)` builds successfully. This form combines a through-cut wall group and a whole extrusion, distinct from the blind floor in #9, the side-face filter in #12 and the concave root in #24.
+Run `partup build bore.part -o bore.step` with a fresh output path. It exits 1 at 7:35 with `expected cap`. Reproduced twice. Changing only the selector to `edges(bore, deck)` builds successfully. This form combines a through-cut wall group and a whole extrusion, distinct from the blind floor in #9, the side-face filter in #12 and the concave root in #24.
 
 Expected two 1 mm equal chamfers where the radius 5 through wall meets the two outer faces. The resulting void is a length 6 cylinder and two height 1 frusta with radii 5 and 6. The remaining volume is 28·22·8 − π(6·25 + 2·(25+30+36)/3) = 4266.17114764375 mm³. The feature-pair control returns 4266.1711476437495 mm³ via Quiddity 0.7.3.
 

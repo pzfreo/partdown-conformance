@@ -1,4 +1,4 @@
-UpPart CLI 0.2.0, commit 20a73caa3a9642e2a360c5671e3bf658e283296c, Linux x86-64 with default options. This is a capacity and diagnostics request. A guard on feature count may be intentional. Please document what counts against it and include the observed count and limit in the error. Consider supporting larger histories where resource budgets permit.
+PartUp CLI 0.2.0, commit 20a73caa3a9642e2a360c5671e3bf658e283296c, Linux x86-64 with default options. This is a capacity and diagnostics request. A guard on feature count may be intentional. Please document what counts against it and include the observed count and limit in the error. Consider supporting larger histories where resource budgets permit.
 
 Save this original minimal generator as rail.py.
 
@@ -16,8 +16,8 @@ print('}')
 ```sh
 python3 rail.py 512 > rail512.part
 python3 rail.py 513 > rail513.part
-uppart build rail512.part -o rail512.step
-uppart build rail513.part -o rail513.step
+partup build rail512.part -o rail512.step
+partup build rail513.part -o rail513.step
 ```
 
 The first builds. The second exits 1 at line 1027 with `feature history limit`, reproduced twice. In both designs the intervals [i,i+1] meet along full faces and partition [0,n]. With width 2 and height 3 the resulting single rectangular rail should have volume 6n and area 10n + 12 mm². A separate reader measures 3072.0000000000005 mm³ and 5132.000000000001 mm² at 512. The corresponding geometric values at 513 are 3078 mm³ and 5142 mm².

@@ -1,4 +1,4 @@
-On UpPart `ec626ea0733bd74c05dd694f780d33728f906f50` (native Linux x86-64, default features), two additive extrusions sharing a complete rectangular interface fail to join. Both work separately. No revolution or edge selector is involved.
+On PartUp `ec626ea0733bd74c05dd694f780d33728f906f50` (native Linux x86-64, default features), two additive extrusions sharing a complete rectangular interface fail to join. Both work separately. No revolution or edge selector is involved.
 
 Save this original Partdown 2 example as `Two.part`.
 
@@ -16,7 +16,7 @@ part "Cap" {
 }
 ```
 
-Run `uppart build Two.part -o two.step` with a fresh output path. Repeated builds exit 1 on body1 with `invalid result: edge 18 ends 5.656854249373393e-6 mm from vertex 0`. Edges 20 and 24 also fail. Reversing the operations and renumbering the plans still fails.
+Run `partup build Two.part -o two.step` with a fresh output path. Repeated builds exit 1 on body1 with `invalid result: edge 18 ends 5.656854249373393e-6 mm from vertex 0`. Edges 20 and 24 also fail. Reversing the operations and renumbering the plans still fails.
 
 ### Expected solid
 

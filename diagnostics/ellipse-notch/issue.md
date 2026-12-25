@@ -1,6 +1,6 @@
-UpPart Linux x86-64 0.2.0, 20a73caa3a9642e2a360c5671e3bf658e283296c, default settings. This is a remaining mixed-profile case after #14. The washer and the half-ellipse intersection both build in this wheel.
+PartUp Linux x86-64 0.2.0, 20a73caa3a9642e2a360c5671e3bf658e283296c, default settings. This is a remaining mixed-profile case after #14. The washer and the half-ellipse intersection both build in this wheel.
 
-Save as `notch.part` and run `uppart build notch.part -o notch.step`.
+Save as `notch.part` and run `partup build notch.part -o notch.step`.
 
 ```text
 partdown 2

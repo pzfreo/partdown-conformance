@@ -1,4 +1,4 @@
-Default Linux x86-64 CLI at `c310fa9ab6861a49434c8ad2daddef67e5749b8e`. Save this original example as `chamfer.part` and run `uppart build chamfer.part -o chamfer.step`.
+Default Linux x86-64 CLI at `c310fa9ab6861a49434c8ad2daddef67e5749b8e`. Save this original example as `chamfer.part` and run `partup build chamfer.part -o chamfer.step`.
 
 ```text
 partdown 2

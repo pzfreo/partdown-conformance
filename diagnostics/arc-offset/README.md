@@ -1,8 +1,8 @@
 # Sketch offset past a concave arc
 
-UpPart 0.2.1 build e1b0e31f2ad1c3b05797d3ef97fbb335d80e62bc.
+PartUp 0.2.1 build e1b0e31f2ad1c3b05797d3ef97fbb335d80e62bc.
 Save this original Partdown 2 example as grown.part. Run
-`"$UPPART" build grown.part -o grown.step` with a fresh destination.
+`"$PARTUP" build grown.part -o grown.step` with a fresh destination.
 
 ```
 partdown 2

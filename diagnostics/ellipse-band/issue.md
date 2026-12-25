@@ -10,7 +10,7 @@ part "Oval washer" {
 }
 ```
 
-Run `uppart build washer.part -o washer.step` with default settings. It exits 1 with `ellipse requires a standalone outline`. Removing the subtraction builds. Replacing the band with `circle(d:14) - circle(d:10)` also builds.
+Run `partup build washer.part -o washer.step` with default settings. It exits 1 with `ellipse requires a standalone outline`. Removing the subtraction builds. Replacing the band with `circle(d:14) - circle(d:10)` also builds.
 
 Expected one solid with a through opening. The outer semiaxes are 7 and 5 mm. The inner semiaxes are 5 and 3 mm. Every point in the inner ellipse lies inside the outer one, so there are no curve intersections to resolve. The area is π(7 × 5 − 5 × 3) = 20π mm² and the volume is 40π mm³. The centroid is (0,0,1) mm.
 

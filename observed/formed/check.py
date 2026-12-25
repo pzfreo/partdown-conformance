@@ -66,8 +66,8 @@ def main():
                        PARTDOWN_CASES=str(folder/"cases"))
             def run(mode,driver):
                 return batch(sorted(ids),dict(env,PARTDOWN_SUITE_MODE=mode),driver,"3.1.1",folder)
-            live = run("record",env["UPPART"])
-            replay = run("replay",json.dumps([str(ADAPTER.with_name("uppart-driver"))]))
+            live = run("record",env["PARTUP"])
+            replay = run("replay",json.dumps([str(ADAPTER.with_name("partup-driver"))]))
             assert live.keys()==replay.keys()==ids.keys()
             assert all(live[i][:2]==replay[i][:2] for i in ids)
             write(folder,inventory(ROOT/"suite"),replay)

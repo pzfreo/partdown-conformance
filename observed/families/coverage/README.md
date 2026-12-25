@@ -165,7 +165,7 @@ python3 -B observed/families/rims.py target/more88 --pilot extend88
 
 All nine remaining unequal corners have previous missing mass records.
 Partition by minimum/maximum radius ratios below 1/2, from 1/2 up to
-2/3 and at least 2/3. Each band contains three cases. On UpPart 0.2.2
+2/3 and at least 2/3. Each band contains three cases. On PartUp 0.2.2
 keep the spherical junction and the original three radii. Adjust the
 two smaller edge transitions to have rolling radii half the local
 circle radius, r/2 and R/2.
@@ -190,7 +190,7 @@ available alongside their current outcomes.
 
 [Live and standalone outcomes](round86/outcomes.csv) · [Independent control](../../../diagnostics/loft-mass/README.md#longer-shoulder-control) · [Expansion audit](expansions86.csv)
 
-On [UpPart 0.2.2](../../../diagnostics/release022/README.md), retain
+On [PartUp 0.2.2](../../../diagnostics/release022/README.md), retain
 the three radius-ratio bands from round 85. Among 14 unresolved
 corners take each band's minimum, lower median and maximum ratio.
 This selects the last two untried members and seven earlier Q2 failures.
@@ -321,7 +321,7 @@ geometry and earn no direct fillet command credit.
   For negative twist start at the rotated end, sweep positively
   from −h to zero, then reflect across the base. Both base builds
   exceeded 60 seconds. Two earlier meshing pairs still timed out at
-  union. A single spun cut would need [UpPart #62](../../../diagnostics/spun-cut/README.md).
+  union. A single spun cut would need [PartUp #62](../../../diagnostics/spun-cut/README.md).
 * [Placed sweeps](../placed_twist.py) split at 64 integral turns.
   The second sketch therefore has the original orientation halfway
   along the actual axis. Both 128-turn IDs timed out. The small
@@ -374,7 +374,7 @@ The ball blend supplies tangency between spans.
 Use a local rounded cavity to trim covering stock or the actual
 crossing box. For the reverse subtraction use the positive loft
 as cutter. Place both by the inverse attachment frame. All pilots
-use [UpPart 0.2.1](../../../diagnostics/release021/README.md).
+use [PartUp 0.2.1](../../../diagnostics/release021/README.md).
 
 [Full expansion](extend81/outcomes.csv) · [Station checker](../check_stations.py)
 
@@ -498,7 +498,7 @@ qualified for expansion.
   Its angle is T + |T|(h−s)/h = Ts/h. Clear the construction on the
   negative side. The threaded core and both bands are above z = 0.
   See [knurls.py](../knurls.py).
-* The 128-turn pilot was refused both ways. [UpPart #57](https://github.com/pzfreo/partup/issues/57)
+* The 128-turn pilot was refused both ways. [PartUp #57](https://github.com/pzfreo/partup/issues/57)
   records independent 100 and 101 turn controls. Two 64-turn sections
   would meet at the same phase. This separate diagnostic reached the
   unchanged 60 s timeout both ways. Its first operand took 132.8 s
@@ -522,7 +522,7 @@ in each pose. Each triple covers the straight, tilted and oblique rod.
 
 All three partial parabolic turns also passed live and standalone.
 Cutting quadrants out of the full turn failed twice with different
-seams. See [UpPart #56](../../../diagnostics/axis-parabola/issue.md).
+seams. See [PartUp #56](../../../diagnostics/axis-parabola/issue.md).
 The public [angle evidence](../../../evidence/discovery/dec25/README.md#partial-revolution-direction)
 establishes the syntax but exposes a sign issue under #36. A single
 placed sweep passed all three on this wheel. It is excluded from
@@ -845,7 +845,7 @@ Seven of nine passed on 0.2.0. The [last cap chamfer](extend66/outcomes.csv)
 also passed. All 24 spheroid Boolean cases and all 12 spheroid cap
 treatments now have strict passes. Two perpendicular ring fillets passed.
 The ring chamfer failed to close a loop in this representation.
-[UpPart #27](https://github.com/pzfreo/partup/issues/27) includes an
+[PartUp #27](https://github.com/pzfreo/partup/issues/27) includes an
 [original two-ring control](../../../diagnostics/ring-chamfer/issue.md).
 This goes beyond the seam-dependent fillet in #22.
 
@@ -876,7 +876,7 @@ the fillet. Revolve a subtractive profile along that arc and close
 the tool outside the retained cap.
 
 All nine pilots and all [twelve expansion cases](extend65/outcomes.csv)
-passed at 1e-7 on UpPart 0.2.0, including six previous round 62
+passed at 1e-7 on PartUp 0.2.0, including six previous round 62
 failures and two previous round 63 failures. The 84 pilot and 116
 expansion requests all have standalone files. Replay matched the
 live outcomes. This covers every touching pair, spheroid and box,
@@ -931,7 +931,7 @@ outside the circular construction.
 
 Nine IDs on [0.2.0](../../../diagnostics/v020/README.md), 72 standalone
 requests. The first construction had six missing mass results and
-three refusals for sketch subtraction. [UpPart #26](https://github.com/pzfreo/partup/issues/26)
+three refusals for sketch subtraction. [PartUp #26](https://github.com/pzfreo/partup/issues/26)
 has an [original rectangular control](../../../diagnostics/ellipse-notch/issue.md).
 Retesting the same nine with the following exact specialisations
 gave one strict pass per triple. All outcomes matched on replay.
@@ -956,7 +956,7 @@ classifications near the blend. Keep both B15 failures open.
 
 [Programs and outcomes](round62/outcomes.csv) · [Translator](../spheroids.py) · [Audit](expansions62.csv)
 
-On [UpPart 0.2.0](../../../diagnostics/v020/README.md), all 90 requests
+On [PartUp 0.2.0](../../../diagnostics/v020/README.md), all 90 requests
 had standalone files. The live and replay outcomes agreed. Two rational
 quadrants of weight √½ with tangent-intersection control points describe
 the right half of the ellipse. Clip to x ≥ 0 by intersecting with a
@@ -1027,14 +1027,14 @@ The 19 moving two-section lofts require the original judge's
 transformed intersection (Springcraft 3.1.1, suite/src/run.rs lines 4718–4722).
 For all 19 input rotations the greatest absolute component of the
 transformed Z direction is below 0.992. No principal plane represents
-those sections. The direct loft route is blocked by [UpPart #20](../../../diagnostics/placed-loft/issue.md).
+those sections. The direct loft route is blocked by [PartUp #20](../../../diagnostics/placed-loft/issue.md).
 A [subtractive control](../../../diagnostics/placed-loft/placed-bore.part)
 fails as well. No loft score changed.
 
 A lexical screen of 5,705 distinct cached public Partdown 2 texts
 found 195 chamfer calls. Two had a third argument, both run_on.
 Two indexed arrays selected a single value. No call demonstrated two
-independent setbacks. [UpPart #21](../../../diagnostics/run-on/issue.md)
+independent setbacks. [PartUp #21](../../../diagnostics/run-on/issue.md)
 records the two public option examples and independent parser controls.
 This evidence is limited to the surveyed texts.
 
@@ -1074,7 +1074,7 @@ The original affine matrix is used even in the near-similarity cases.
 For frusta use u,v directly in the same diagonalisation. At each
 height the disk centre and both semiaxes interpolate linearly between
 the two caps. Corresponding angular parameters therefore give a
-two-section loft on parallel placed frames. [UpPart #20](../../../diagnostics/placed-loft/issue.md)
+two-section loft on parallel placed frames. [PartUp #20](../../../diagnostics/placed-loft/issue.md)
 rejects even axis-aligned explicit frames in this operation, although
 the equivalent xy control builds. The seven affected cone inputs
 include two near-similarity transforms. Only three cones were run.
@@ -1161,7 +1161,7 @@ become tangent is determined by the geometry. No substitute stopping
 plane or adjusted radius is used.
 
 A separate [placed helical cut control](../../../diagnostics/placed-helix/issue.md)
-reproduces [UpPart #18](https://github.com/pzfreo/partup/issues/18).
+reproduces [PartUp #18](https://github.com/pzfreo/partup/issues/18).
 The pinned reader measured one valid solid of volume 1091.494937688037
 mm³ for standard.part. Both straight.part and tilt.part were rejected.
 This blocks the current moved-intersection construction in rounds 41
@@ -1381,7 +1381,7 @@ failed B15. The unchanged judge alone determines the ledger.
 
 Four quarter arcs through the horn's extrema let the full horn union
 build, followed by an extra B26 ray crossing. Both partial turns still
-refuse on splitting at the pinch. [UpPart #13](../../../diagnostics/horn/issue.md)
+refuse on splitting at the pinch. [PartUp #13](../../../diagnostics/horn/issue.md)
 reproduces that split on a separate radius 4 disk and includes controls.
 The full horn B26 discrepancy has no assigned cause.
 
@@ -1547,7 +1547,7 @@ order. The judge checks the resulting parts without an arbitrary
 rotation. The earlier unsupported spring recording remains in round 4.
 
 The updated [open ledger](open.csv) distinguishes a tested compiler
-blocker from a missing language rule. [UpPart #6](../../../diagnostics/ellipse/issue.md)
+blocker from a missing language rule. [PartUp #6](../../../diagnostics/ellipse/issue.md)
 blocks the ellipse profile for 55 proposed reductions. Four equal
 section lofts can use a 12 × 6 ellipse, 19 spheroids can use a half
 ellipse closed on its axis, and 32 rim or foot cases start with an
@@ -1576,7 +1576,7 @@ The volume is the section's first radial moment times the angle.
 [All nine standalone operands](round41/volume.csv) had one geometrically
 valid solid and absolute volume difference below 1.83e-10 mm³. Reproduce
 with `cargo run --release --locked --manifest-path original/Cargo.toml --example screw_volume`
-and the pinned UPPART. This earns no credit. The placed sketch for
+and the pinned PARTUP. This earns no credit. The placed sketch for
 a tilted screw was rejected and the reviewed public examples only
 establish the XZ profile here. No expansion.
 
@@ -1853,7 +1853,7 @@ validated by generator and recorded separately from historical families.
 
 An independent [two-extrusion diagnostic](../../../diagnostics/short-flat/issue.md)
 failed in both orders on the pinned wheel. The separate pieces and
-the larger-flat control built. Filed [UpPart #4](https://github.com/pzfreo/partup/issues/4).
+the larger-flat control built. Filed [PartUp #4](https://github.com/pzfreo/partup/issues/4).
 This diagnostic contributes no benchmark credit.
 
 ## Partdown 2 round 25
@@ -2242,8 +2242,8 @@ To inspect the recorded B15 failure with the same reader and analytic
 membership, use a fresh output path. This diagnostic never supplies a verdict.
 
 ```sh
-"$UPPART" build observed/families/coverage/round3/cases/offset-tori-past-the-hole-02186cb79c128848/02-offset.part -o target/spindle.step
+"$PARTUP" build observed/families/coverage/round3/cases/offset-tori-past-the-hole-02186cb79c128848/02-offset.part -o target/spindle.step
 cargo run --release --locked --manifest-path original/Cargo.toml --features observed --example spindle -- target/spindle.step
-"$UPPART" build observed/families/coverage/round22/cases/offset-tori-past-the-hole-2e50f3612cc3ddd8/02-offset.part -o target/spindle22.step
+"$PARTUP" build observed/families/coverage/round22/cases/offset-tori-past-the-hole-2e50f3612cc3ddd8/02-offset.part -o target/spindle22.step
 original/target/release/examples/spindle target/spindle22.step round22
 ```

@@ -1,16 +1,16 @@
-# UpPart 0.2.1 black-box checks
+# PartUp 0.2.1 black-box checks
 
 [Linux wheel and checksum](https://github.com/pzfreo/partup/tree/12cd04e0a173ef14056324c901d5ffafc5d57545/wheels)
 published 25 December 2026 at 11:17 UTC, build e1b0e31f2ad1c3b05797d3ef97fbb335d80e62bc.
 The downloaded wheel matched SHA-256
 `78bad5859095e8169fb82625c4931371bf20bd1b029c073b16c747adb8e7e0ad`.
-Use the wheel's executable as UPPART. From the repository root run
+Use the wheel's executable as PARTUP. From the repository root run
 
 ```sh
 cargo build --locked --release --manifest-path original/Cargo.toml --features observed --example oval_mass
 for src in diagnostics/placed-helix/*.part diagnostics/release021/*.part; do
     dst="target/$(basename "$src").step"
-    "$UPPART" build "$src" -o "$dst" && original/target/release/examples/oval_mass "$dst"
+    "$PARTUP" build "$src" -o "$dst" && original/target/release/examples/oval_mass "$dst"
 done
 ```
 
@@ -68,7 +68,7 @@ would give tip radius 28, root radius 23.5 and two root fillets
 of radius 0.76 per tooth, plus rational quadratic flanks.
 
 ```sh
-"$UPPART" build diagnostics/release021/cog.part -o target/cog.step
+"$PARTUP" build diagnostics/release021/cog.part -o target/cog.step
 grep '=CYLINDRICAL_SURFACE(' target/cog.step | cut -d, -f3 | sort | uniq -c
 grep -c '=PLANE(' target/cog.step
 ```

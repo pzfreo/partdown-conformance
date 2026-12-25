@@ -1,6 +1,6 @@
 The default Linux x86-64 CLI at `c310fa9ab6861a49434c8ad2daddef67e5749b8e` rejects a placed axial sketch for a helical cut, even when its axes coincide with the standard XZ plane. This is a limitation of sketch placement for helical motion separate from #5.
 
-Save this original example as `straight.part` and run `uppart build straight.part -o straight.step`.
+Save this original example as `straight.part` and run `partup build straight.part -o straight.step`.
 
 ```text
 partdown 2

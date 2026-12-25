@@ -3,7 +3,7 @@
 [Fillet manifest](reductions.csv) · [Pilots](reductions/pilot/outcomes.csv) ·
 [Expansion](reductions/expand/outcomes.csv) · [Construction](../reductions.py)
 
-UpPart 0.2.2 passed all nine pilots and all 33 further cases at 1e-7
+PartUp 0.2.2 passed all nine pilots and all 33 further cases at 1e-7
 in both modes. These versions exercise ordinary edge fillets. They
 establish no new syntax for specialized requests.
 

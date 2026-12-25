@@ -127,7 +127,7 @@ def report(out, smoke=False):
     columns = OUTCOMES + ["excluded"]
     lines = [
         "# Springcraft 3.1.1 · seed 1 · "
-        + ("smoke test" if smoke else "UpPart via Partdown and STEP"),
+        + ("smoke test" if smoke else "PartUp via Partdown and STEP"),
         "",
         f"Springcraft judged {len(by_id):,} IDs. Its pass count includes required and allowed refusals. The result table separates those from numerical passes. A case can fail the strict tolerance and meet a looser one.",
         "",
@@ -162,7 +162,7 @@ def report(out, smoke=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out", type=Path)
-    parser.add_argument("--compiler", default="uppart")
+    parser.add_argument("--compiler", default="partup")
     parser.add_argument("--jobs", default=4, type=int)
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument(
@@ -189,7 +189,7 @@ def main():
                         args.out / f"{name}.json",
                     ],
                     env=dict(
-                        os.environ, RUST_MIN_STACK="33554432", UPPART_POINT_EDGES="0"
+                        os.environ, RUST_MIN_STACK="33554432", PARTUP_POINT_EDGES="0"
                     ),
                     stderr=log,
                     check=True,

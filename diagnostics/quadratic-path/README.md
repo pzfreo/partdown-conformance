@@ -5,7 +5,7 @@ A separate point list starts at the previous path endpoint. With two
 additional points, equal chords and an interpolating polynomial of
 degree at most two, these points determine the curve uniquely. The
 public examples alone do not specify an interpolation law. The
-controls test this narrow hypothesis on UpPart 0.2.0.
+controls test this narrow hypothesis on PartUp 0.2.0.
 
 * In [Arch](parabola.part), y = 2 − x²/8. The area above y=0 is
   32/3. The rectangle below it contributes 24. Height 3 gives
@@ -23,7 +23,7 @@ These diagnostics have no benchmark credit.
 
 ```sh
 for name in parabola turned; do
-    "$UPPART" build "diagnostics/quadratic-path/$name.part" -o "target/$name.step"
+    "$PARTUP" build "diagnostics/quadratic-path/$name.part" -o "target/$name.step"
     original/target/release/examples/oval_mass "target/$name.step"
 done
 ```

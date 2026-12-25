@@ -12,6 +12,6 @@ part "Two turn coil" {
 }
 ```
 
-Run `uppart build coil.part -o coil.step` with experimental features off. The result is `coil.part:6:29: expected "["` at the helix expression.
+Run `partup build coil.part -o coil.step` with experimental features off. The result is `coil.part:6:29: expected "["` at the helix expression.
 
 The parser should accept a helical path here. For positive right-handed screw motion, the centre of the swept disk at angle t is (3t/(2π), −4 sin t, 4 cos t) for 0 ≤ t ≤ 4π. It starts at (0,0,4) and ends at (6,0,4). Consecutive turns are separated by 3 mm, three wire diameters. With a rigid radial section, the swept volume is 4π times the first radial moment of the disk, or 4π² mm³. The parse failure occurs before any choice of section transport. Please verify transport independently before using the conditional volume as a regression assertion.

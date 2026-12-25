@@ -41,7 +41,7 @@ def judge(root, group, ids):
     subprocess.run(
         [
             ROOT / "original/target/release/partdown-original",
-            ROOT.parent / "uppart/target/release/uppart",
+            ROOT.parent / "partup/target/release/partup",
             path,
             "4",
             report,
@@ -74,7 +74,7 @@ def judge(root, group, ids):
 
 def run(root, requests):
     if not __debug__ or any(
-        os.getenv(k) == "1" for k in ("PARTDOWN_OCCT_POINTS", "UPPART_POINT_EDGES")
+        os.getenv(k) == "1" for k in ("PARTDOWN_OCCT_POINTS", "PARTUP_POINT_EDGES")
     ):
         raise ValueError("need native defaults and evidence checks")
     root = root.resolve()

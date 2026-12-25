@@ -1,4 +1,4 @@
-# Native UpPart replay
+# Native PartUp replay
 
 [Run metadata](run.json) · [All outcomes](outcomes.csv) · [Historical live report](../../observed/reports/outcomes.csv) · [How to replay](../../suite)
 
@@ -14,7 +14,7 @@ Springcraft assigned the same outcome and result to **all 5,217 IDs** in the his
 | Timeout | 0 | 0 |
 | Excluded | 428 | 428 |
 
-The historical adapter distinguishes invalid input from other refusals. The portable driver protocol has one refusal response. The bridge reports it to Springcraft as a failed operation and retains the compiler's message. Five reversed intersections therefore have different reason text. UpPart reports a self-crossing region at the same coordinates in both runs. All five remain refused, with no credit.
+The historical adapter distinguishes invalid input from other refusals. The portable driver protocol has one refusal response. The bridge reports it to Springcraft as a failed operation and retains the compiler's message. Five reversed intersections therefore have different reason text. PartUp reports a self-crossing region at the same coordinates in both runs. All five remain refused, with no credit.
 
 - [touching-curved-profiles-aac09ee1f9c24e1d](../../suite/cases/touching-curved-profiles-aac09ee1f9c24e1d)
 - [touching-curved-profiles-b019e9b48b4516ed](../../suite/cases/touching-curved-profiles-b019e9b48b4516ed)

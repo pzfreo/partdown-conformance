@@ -42,15 +42,15 @@ jobs:
           (cd observed/reports && sha256sum -c SHA256SUMS)
           python3 -B suite/test_suite.py
           python3 -B suite/audit.py
-      - name: Build native UpPart, driver and original judge
+      - name: Build native PartUp, driver and original judge
         run: |
-          cargo build --locked --release --manifest-path compiler/Cargo.toml --bin uppart
+          bash tools/build_partup.sh compiler
           cargo build --locked --release --manifest-path original/Cargo.toml --features observed
       - name: Replay without the translator and compare every ID
         run: |
-          export UPPART="$PWD/compiler/target/release/uppart"
+          export PARTUP="$PWD/compiler/target/release/partup"
           mv observed/worker.py "$RUNNER_TEMP/worker.py"
-          python3 -B suite/run.py --suite suite --driver original/target/release/uppart-driver --out replay-results
+          python3 -B suite/run.py --suite suite --driver original/target/release/partup-driver --out replay-results
           python3 -B suite/compare.py results/combined/live/outcomes.csv replay-results/outcomes.csv
           python3 -B suite/verify.py replay-results/outcomes.csv
           status=0
@@ -59,11 +59,11 @@ jobs:
           diff -u results/combined/changes.txt changes.txt
       - name: Check isolated edge pilot outcomes without the translator
         env:
-          UPPART: ${{ github.workspace }}/compiler/target/release/uppart
+          PARTUP: ${{ github.workspace }}/compiler/target/release/partup
         run: python3 -B observed/families/rims.py observed/families/rims --replay-only
       - name: Check the nine section and corner samples independently
         env:
-          UPPART: ${{ github.workspace }}/compiler/target/release/uppart
+          PARTUP: ${{ github.workspace }}/compiler/target/release/partup
         run: python3 -B observed/families/rims.py observed/families/sections --pilot sections --replay-only
       - uses: actions/upload-artifact@v4
         if: always()

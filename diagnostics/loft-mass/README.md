@@ -2,7 +2,7 @@
 
 Standalone reader handover for the symptom in [Quiddity #790](https://github.com/pzfreo/quiddity/issues/790).
 Use Quiddity 0.7.3 from the existing lockfile and the
-[UpPart 0.2.1 wheel](../release021/README.md). These original controls
+[PartUp 0.2.1 wheel](../release021/README.md). These original controls
 require no Springcraft run. They use the [changing radius tool](../unequal-rounds/README.md)
 on just one straight edge. Keep the four Partdown files together.
 
@@ -10,7 +10,7 @@ on just one straight edge. Keep the four Partdown files together.
 cargo build --release --locked --manifest-path original/Cargo.toml --features observed --example oval_mass
 out=$(mktemp -d)
 for f in base brief; do
-    "$UPPART" build "diagnostics/loft-mass/$f.part" -o "$out/$f.step"
+    "$PARTUP" build "diagnostics/loft-mass/$f.part" -o "$out/$f.step"
     original/target/release/examples/oval_mass "$out/$f.step"
 done
 ```

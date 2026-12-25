@@ -1,6 +1,6 @@
-Default Linux x86-64 UpPart CLI at `c310fa9ab6861a49434c8ad2daddef67e5749b8e`. Original independent controls.
+Default Linux x86-64 PartUp CLI at `c310fa9ab6861a49434c8ad2daddef67e5749b8e`. Original independent controls.
 
-Save as `skin.part` and run `uppart build skin.part -o skin.step`.
+Save as `skin.part` and run `partup build skin.part -o skin.step`.
 
 ```text
 partdown 2

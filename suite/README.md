@@ -18,14 +18,14 @@ python3 suite/run.py --suite suite --driver 'my-driver' --out my-results
 python3 suite/compare.py results/combined/live/outcomes.csv my-results/outcomes.csv
 ```
 
-For UpPart use the default features. The following commands assume a sibling checkout.
+For PartUp use the default features. The following commands assume a sibling checkout.
 
 ```sh
-git -C ../uppart checkout ec626ea0733bd74c05dd694f780d33728f906f50
-cargo build --release --locked --manifest-path ../uppart/Cargo.toml --bin uppart
-export UPPART="$PWD/../uppart/target/release/uppart"
-python3 suite/run.py --suite suite --driver original/target/release/uppart-driver --out uppart-results
-python3 suite/compare.py results/combined/live/outcomes.csv uppart-results/outcomes.csv
+git -C ../partup checkout ec626ea0733bd74c05dd694f780d33728f906f50
+bash tools/build_partup.sh ../partup
+export PARTUP="$PWD/../partup/target/release/partup"
+python3 suite/run.py --suite suite --driver original/target/release/partup-driver --out partup-results
+python3 suite/compare.py results/combined/live/outcomes.csv partup-results/outcomes.csv
 ```
 
 Repeat the same command to resume. The runner replaces the CSV atomically after each completed batch. Interrupted batches run again. Use a new output directory if the configuration, suite revision or files change. Four independent processes run by default. Use `--jobs 1` for a serial run. Each process gives Springcraft one thread. A failed build stays with its case. A native process abort triggers smaller batches to isolate the affected ID.
@@ -41,7 +41,7 @@ The runner splits the quoted command into arguments without a shell. It appends 
 | `{"refused":"message"}` | The compiler declined the construction. |
 | `{"crash":"message"}` | The compiler or driver broke. |
 
-Only a STEP response may leave a file. A nonzero exit or malformed response is a crash. The driver process group has a 60-second deadline per invocation, adjustable with `--timeout`. The [UpPart driver](drivers/uppart.rs) recognises the exact final-cut empty diagnostic only for the same three operations as the live worker. All geometry checks still belong to Springcraft.
+Only a STEP response may leave a file. A nonzero exit or malformed response is a crash. The driver process group has a 60-second deadline per invocation, adjustable with `--timeout`. The [PartUp driver](drivers/partup.rs) recognises the exact final-cut empty diagnostic only for the same three operations as the live worker. All geometry checks still belong to Springcraft.
 
 Use `--compiler-version 'name and revision'` to identify a compiler explicitly. Otherwise the runner asks the driver for `--version` and reports an unavailable version as unreported. The metadata also includes the driver executable digest, suite revision and input digest, seed, tolerance, Springcraft and Quiddity versions. Both STEP readers share the dependency pinned in [Cargo.toml](../Cargo.toml).
 
@@ -67,7 +67,7 @@ Springcraft runs its original seed-1 checks at 1e-7. The CSV has one row per ID 
 Only maintainers refreshing the files need the observed translator. The combined translator tries the original rules first and calls the earlier family translators only for unsupported requests. Leave PARTDOWN_FAMILY_PILOT and PARTDOWN_SECTIONS_TRIAL unset. Keep experimental features off. Use fresh output directories.
 
 ```sh
-python3 suite/capture.py --suite /tmp/new-suite --compiler "$UPPART" --out /tmp/live
+python3 suite/capture.py --suite /tmp/new-suite --compiler "$PARTUP" --out /tmp/live
 diff -qr suite/cases /tmp/new-suite/cases
 python3 suite/compare.py results/combined/live/outcomes.csv /tmp/live/outcomes.csv
 python3 suite/audit.py

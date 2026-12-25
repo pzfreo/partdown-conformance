@@ -40,7 +40,7 @@ fn main() {
         let want = moment * p["angle"].as_f64().unwrap();
         let part = folder.join(&case.id).join("01-screw.part");
         let step = output.join(format!("{}.step", case.id));
-        let status = Command::new(env::var_os("UPPART").expect("set UPPART"))
+        let status = Command::new(env::var_os("PARTUP").expect("set PARTUP"))
             .arg("build").arg(part).arg("-o").arg(&step).output().unwrap();
         assert!(status.status.success(), "{}", String::from_utf8_lossy(&status.stderr));
         let shape = read_step(&fs::read(step).unwrap()).expect("parse screw");

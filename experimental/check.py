@@ -74,7 +74,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("inputs", type=Path)
     p.add_argument("output", type=Path)
-    p.add_argument("--compiler", default="uppart")
+    p.add_argument("--compiler", default="partup")
     p.add_argument("--verifier", default="partdown-measure")
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--build-only", action="store_true")

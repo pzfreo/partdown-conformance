@@ -1,6 +1,6 @@
 The Linux x86-64 0.2.1 wheel at e1b0e31f2ad1c3b05797d3ef97fbb335d80e62bc rejects a drafted rectangular extrusion on the identity frame. The equivalent xy(0) sketch builds.
 
-Save this original control as placed.part and run `uppart build placed.part -o placed.step` with default settings.
+Save this original control as placed.part and run `partup build placed.part -o placed.step` with default settings.
 
 ```text
 partdown 2

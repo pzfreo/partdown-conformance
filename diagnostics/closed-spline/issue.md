@@ -1,4 +1,4 @@
-UpPart CLI 0.2.2 at 7d12454cb62d1c1c8df58aae1028d05ea97ebbe1 on Linux x86-64. The following original point list returns to its start. Save it as loop.part and run `uppart build loop.part -o loop.step`.
+PartUp CLI 0.2.2 at 7d12454cb62d1c1c8df58aae1028d05ea97ebbe1 on Linux x86-64. The following original point list returns to its start. Save it as loop.part and run `partup build loop.part -o loop.step`.
 
 ~~~text
 partdown 2

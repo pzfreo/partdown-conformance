@@ -35,7 +35,7 @@ def run(output, compiler, adapter, jobs):
     if os.getenv("PARTDOWN_FAMILY_PILOT") in ("1", "largest"):
         raise ValueError("use families/trial.py for pilot runs")
     if not __debug__ or any(
-        os.environ.get(k) == "1" for k in ("PARTDOWN_OCCT_POINTS", "UPPART_POINT_EDGES")
+        os.environ.get(k) == "1" for k in ("PARTDOWN_OCCT_POINTS", "PARTUP_POINT_EDGES")
     ):
         raise ValueError("use native defaults and enable assertions")
     output = output.resolve()
@@ -58,7 +58,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument(
-        "--compiler", type=Path, default=ROOT.parent / "uppart/target/release/uppart"
+        "--compiler", type=Path, default=ROOT.parent / "partup/target/release/partup"
     )
     parser.add_argument(
         "--adapter",

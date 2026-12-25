@@ -11,7 +11,7 @@ part "Pedestal" {
 }
 ```
 
-Run `uppart build post.part -o post.step` with experimental features off. The CLI exits 1 with `post.part:7:29: expected "circular"`. Omitting `, concave` gives the same parser failure. Removing the fillet line builds the pedestal.
+Run `partup build post.part -o post.step` with experimental features off. The CLI exits 1 with `post.part:7:29: expected "circular"`. Omitting `, concave` gives the same parser failure. Removing the fillet line builds the pedestal.
 
 Expected the concave edge shared by the slab and boss to receive a 1 mm root fillet. Their only shared boundary edge is the circle of radius 4 at z = 4. The top edge of the boss stays sharp. In a meridian the quarter circle is centred at (radius 5, z 5) and is tangent to both faces. Added height above the base at radius r is 1 − √(1 − (r−5)²) for 4 ≤ r ≤ 5. Its integral weighted by 2πr gives a volume increase of 2π(29/6 − 5π/4) mm³ over 1920 + 128π mm³.
 

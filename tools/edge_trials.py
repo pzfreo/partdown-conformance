@@ -1,4 +1,4 @@
-"""Compare the 965 preselected cases with and without UpPart point selection."""
+"""Compare the 965 preselected cases with and without PartUp point selection."""
 
 import argparse
 import csv
@@ -57,7 +57,7 @@ def main():
     p.add_argument(
         "trial", type=Path, help="new directory for the separate extension run"
     )
-    p.add_argument("--compiler", default="uppart")
+    p.add_argument("--compiler", default="partup")
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--summarize", action="store_true")
     p.add_argument(
@@ -81,7 +81,7 @@ def main():
                 ],
                 check=True,
                 stderr=log,
-                env=dict(os.environ, UPPART_POINT_EDGES="1", RUST_MIN_STACK="33554432"),
+                env=dict(os.environ, PARTUP_POINT_EDGES="1", RUST_MIN_STACK="33554432"),
             )
     return 0 if compare(args.shared, args.trial, args.followup) else 1
 

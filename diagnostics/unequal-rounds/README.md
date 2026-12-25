@@ -40,7 +40,7 @@ do not attempt curvature continuity.
 ```sh
 dir=$(mktemp -d)
 for name in unrounded cube xCube yCube; do
-    "$UPPART" build "diagnostics/unequal-rounds/$name.part" -o "$dir/$name.step"
+    "$PARTUP" build "diagnostics/unequal-rounds/$name.part" -o "$dir/$name.step"
     original/target/release/examples/oval_mass "$dir/$name.step" | tail -1
 done
 ```

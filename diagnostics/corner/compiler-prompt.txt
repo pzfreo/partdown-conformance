@@ -1,10 +1,10 @@
-Investigate and fix an independently reproduced UpPart compiler defect.
+Investigate and fix an independently reproduced PartUp compiler defect.
 Work only in pzfreo/partup. Do not open any comparison or benchmark
 repository. Use this original standalone Partdown 2 example, the published
 language evidence for placed sketches, mixed paths and additive full turns,
 and independent geometry. Keep experimental features off.
 
-Reproduced twice using native UpPart ec626ea0733bd74c05dd694f780d33728f906f50
+Reproduced twice using native PartUp ec626ea0733bd74c05dd694f780d33728f906f50
 (executable SHA-256 ca778d6997b20420bc1959c33edd2b95377f97ee59165a678b9c4af74a0f7e4f).
 Save the following as Corner.part.
 
@@ -20,7 +20,7 @@ part "Corner" {
   body1 = revolve(plan1,axis:y,at:0)
 }
 
-Run uppart build Corner.part -o corner.step in a fresh directory.
+Run partup build Corner.part -o corner.step in a fresh directory.
 The compiler exits 1 on body1, reporting an invalid result with edges
 used by one face. Each operation alone builds. For a control, copy the
 first sketch's place expression to the second sketch, retaining both
@@ -45,6 +45,6 @@ Preserve the narrow band. The result must be a single closed solid.
 Add independent regression tests for both orientations and verify the
 analytic volume and topology. Do not relax checks or tolerances. Report
 the root cause, fix and tests. Supply a frozen default-feature Linux
-x86_64 uppart-cli wheel for the corrected commit, with its SHA-256,
+x86_64 partup-cli wheel for the corrected commit, with its SHA-256,
 executable SHA-256 and installation instructions. Do not include source
 in the wheel or publish it publicly without permission.

@@ -34,7 +34,7 @@ Run from the repository root with the release reader built.
 ~~~sh
 dir=$(mktemp -d)
 for part in slot one rotor; do
-  "$UPPART" build "diagnostics/helical-ports/$part.part" -o "$dir/$part.step"
+  "$PARTUP" build "diagnostics/helical-ports/$part.part" -o "$dir/$part.step"
   original/target/release/examples/oval_mass "$dir/$part.step" | tail -1
 done
 ~~~

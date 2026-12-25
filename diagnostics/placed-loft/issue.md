@@ -1,4 +1,4 @@
-Default Linux x86-64 CLI at `c310fa9ab6861a49434c8ad2daddef67e5749b8e`. Save this original example as `frustum.part` and run `uppart build frustum.part -o frustum.step`.
+Default Linux x86-64 CLI at `c310fa9ab6861a49434c8ad2daddef67e5749b8e`. Save this original example as `frustum.part` and run `partup build frustum.part -o frustum.step`.
 
 ```text
 partdown 2
@@ -19,7 +19,7 @@ The frames are independent, have exactly the same unit normal and X axis, and ar
 
 Public Partdown 2 [quill loft](https://github.com/gerardoortega74-rgb/volante-de-badminton-3d/blob/7beab763981e05a3464361725a39c6c428eeb160/project/cuerpo.part.txt#L31-L33) uses parallel explicit frames and two circular sketches. Snapshot 7beab763981e05a3464361725a39c6c428eeb160, 2026-12-24 UTC, no detected root licence. This establishes usage. The equivalence above follows from the coordinate maps.
 
-The same message occurs for a subtractive loft. Save as `placed-bore.part` and run `uppart build placed-bore.part -o placed-bore.step` on c310fa9.
+The same message occurs for a subtractive loft. Save as `placed-bore.part` and run `partup build placed-bore.part -o placed-bore.step` on c310fa9.
 
 ```text
 partdown 2

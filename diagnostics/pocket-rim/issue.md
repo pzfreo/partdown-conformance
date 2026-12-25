@@ -13,7 +13,7 @@ part "Shallow cup" {
 }
 ```
 
-Run `uppart build dish.part -o dish.step` with experimental features off. It exits 1 with `dish.part:7:33: expected cap`. The control omitting the last feature builds.
+Run `partup build dish.part -o dish.step` with experimental features off. It exits 1 with `dish.part:7:33: expected cap`. The control omitting the last feature builds.
 
 The floor at z = 2 meets the wall at radius 5. A 1 mm fillet adds material at this concave junction and leaves the upper mouth unchanged. In a meridian its circle centre is at (radius 4, z 3), with tangencies (4,2) and (5,3). The added height is 1 − √(1 − (r−4)²) for 4 ≤ r ≤ 5. Integrating this with weight 2πr gives 2π(25/6 − π) mm³. The expected volume is 2880 − 100π + 2π(25/6 − π) mm³.
 

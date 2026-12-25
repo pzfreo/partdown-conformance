@@ -1,4 +1,4 @@
-# UpPart c310fa9 controls
+# PartUp c310fa9 controls
 
 [Supplied Linux wheel](https://raw.githubusercontent.com/pzfreo/partup/2a48b9f34412c06cf486525484321b5361e4cc63/wheels/uppart_cli-0.1.0+gc310fa9ab6861a49434c8ad2daddef67e5749b8e-py3-none-manylinux_2_35_x86_64.whl) for commit `c310fa9ab6861a49434c8ad2daddef67e5749b8e`.
 The following SHA-256 values were measured locally after download.
@@ -19,11 +19,11 @@ Python environment and experimental options disabled.
 
 ```bash
 set -eu
-export UPPART="$(python3 -c 'import uppart_cli; print(uppart_cli.executable_path())')"
+export PARTUP="$(python3 -c 'import uppart_cli; print(uppart_cli.executable_path())')"
 out=$(mktemp -d)
 for fixture in helical-sweep/coil ellipse/oval spline-path/straight feature-pair/post pocket-rim/dish all-edges/block near/block side-wall/notch horn/horn
 do
-  "$UPPART" build "diagnostics/$fixture.part" -o "$out/${fixture%/*}.step"
+  "$PARTUP" build "diagnostics/$fixture.part" -o "$out/${fixture%/*}.step"
 done
 cargo run --locked --release --manifest-path original/Cargo.toml --features observed --example controls -- "$out"
 ```

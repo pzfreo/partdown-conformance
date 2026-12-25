@@ -1,8 +1,8 @@
 # Support an inward sketch offset when a straight edge disappears
 
-On UpPart 0.2.2 Linux x86-64 build 7d12454cb62d1c1c8df58aae1028d05ea97ebbe1,
+On PartUp 0.2.2 Linux x86-64 build 7d12454cb62d1c1c8df58aae1028d05ea97ebbe1,
 save this original program as shrink.part and run
-`"$UPPART" build shrink.part -o shrink.step` with a fresh destination.
+`"$PARTUP" build shrink.part -o shrink.step` with a fresh destination.
 
 ```
 partdown 2

@@ -24,7 +24,7 @@ Names alone do not establish that two cases use the same construction.
 | Shared generator or generators | Open IDs | Scope check |
 |---|---:|---|
 | stretches, transform-limits | 33 | All attempted. The outstanding stock is curved and the affine box reduction does not apply. |
-| spheroids | 19 | The round 20 reduction needs equal radii. The unequal half-ellipse is blocked by UpPart #14. |
+| spheroids | 19 | The round 20 reduction needs equal radii. The unequal half-ellipse is blocked by PartUp #14. |
 | lofts | 19 | Each has a moving off-centre arc. Neither equal sections nor the round 30 polygon construction suffices. |
 | tangent-to-axis | 11 | Nine conic or spline profiles and [two partial horn retries](../../../diagnostics/horn-placements/README.md). |
 | blend-post-foot-on-a-ball-by-kind, fillet-square-hole-rim-in-a-ball | 7 | Four G2 joins and three conic blends remain beyond the circular wall offsets of round 32. |

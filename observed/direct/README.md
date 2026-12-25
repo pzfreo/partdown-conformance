@@ -9,7 +9,7 @@ Including [second constructions](followup/README.md) and [specialized requests](
 
 [Additional 0.2.2 direct variants](v022/README.md) include the cross-release tally.
 
-[UpPart 0.2.2 follow-up](../../diagnostics/release022/README.md) verifies all
+[PartUp 0.2.2 follow-up](../../diagnostics/release022/README.md) verifies all
 16 drafted tapered shells, including the nine earlier B43 failures.
 The table below retains the original release results.
 
@@ -36,7 +36,7 @@ retains the required pair of setbacks. The **chamfer_distances** tests
 apply the individual chamfers directly to the original box. Rebuild the combined catalogue offline with
 `python3 -B observed/direct/catalog.py` from the repository root.
 
-## Results on UpPart 0.2.1
+## Results on PartUp 0.2.1
 
 **1,319 of 1,335 distinct cases passed at 1e-7** during live generation
 and standalone replay. The 46 rounds used 414 pilot runs and 939
@@ -66,7 +66,7 @@ compiler declining a complete program is a refusal. Missing source
 is a translation gap. Neither contributes to the strict totals.
 
 The [drafted taper pilots](tapers/pilot/outcomes.csv) failed B43 on a
-rotated plane ([UpPart #63](https://github.com/pzfreo/partup/issues/63)).
+rotated plane ([PartUp #63](https://github.com/pzfreo/partup/issues/63)).
 The [turned pilots](turned/pilot/outcomes.csv) revisit those same nine
 IDs. Similarly, the [shelves](shelves/pilot/outcomes.csv) pilots revisit
 the nine [step refusals](steps/pilot/outcomes.csv) using a transverse
@@ -233,7 +233,7 @@ python3 -B observed/direct/check.py prisms pilot --driver my-driver --out target
 Use the [pinned compiler](../../diagnostics/release021/README.md) for
 the recorded version. From the repository root build the unchanged
 Springcraft adapter and driver as described in [suite](../../suite/README.md).
-Set UPPART to the executable's absolute path. Choose a manifest and
+Set PARTUP to the executable's absolute path. Choose a manifest and
 a fresh output directory. For example
 
 ```sh

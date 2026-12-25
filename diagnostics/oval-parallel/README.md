@@ -1,6 +1,6 @@
 # Support regular inward parallels of an ellipse for offset and draft
 
-UpPart 0.2.2 Linux x86-64 build 7d12454cb62d1c1c8df58aae1028d05ea97ebbe1.
+PartUp 0.2.2 Linux x86-64 build 7d12454cb62d1c1c8df58aae1028d05ea97ebbe1.
 Both examples need the same regular family of parallel curves.
 This is a request to extend supported inputs. The public examples
 establish the command syntax independently, without establishing
@@ -32,8 +32,8 @@ part "Oval inset" {
 Run with fresh destinations.
 
 ```sh
-"$UPPART" build inset.part -o inset.step
-"$UPPART" build draft.part -o draft.step
+"$PARTUP" build inset.part -o inset.step
+"$PARTUP" build draft.part -o draft.step
 ```
 
 The first reports `expected ellipse or axis-aligned rectangle` even

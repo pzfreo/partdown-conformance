@@ -4,7 +4,7 @@ This investigation describes the [1,400-pass baseline](https://github.com/pzfreo
 
 [Results](RESULTS.md) · [Earlier case index](https://github.com/pzfreo/partdown-conformance/blob/b96dd868dfb5d32550a74d2a454a70334871a300/springcraft.csv) · [Adapter method](ORIGINAL.md)
 
-The scored run uses UpPart and Quiddity throughout. The diagnostic runs below change how the same exported geometry is measured. They do not change the published score. All runs use Springcraft 3.1.1, seed 1. No tolerance was relaxed.
+The scored run uses PartUp and Quiddity throughout. The diagnostic runs below change how the same exported geometry is measured. They do not change the published score. All runs use Springcraft 3.1.1, seed 1. No tolerance was relaxed.
 
 ## The 54 repaired cases
 
@@ -22,7 +22,7 @@ All [54 original failures](original/edge-regression.ids) now pass both B45 compa
 | 1 | For the random chain, OCCT resolved both the ambiguous points and the extra ray hit. The reversed operation still requires a composite right operand the adapter cannot express. All executed checks passed. Overall coverage remains incomplete. |
 | 1 | An exactly tangent cavity produced a STEP boundary that OCCT rejected. The same problem reproduced with SpringRep alone. |
 
-These results give no confirmed Partdown translation error among the 21. The tangent cavity is a real interoperability problem for an UpPart user. The other results point to reader or adapter limitations. They do not prove that every aspect of every file is correct.
+These results give no confirmed Partdown translation error among the 21. The tangent cavity is a real interoperability problem for an PartUp user. The other results point to reader or adapter limitations. They do not prove that every aspect of every file is correct.
 
 ### Why the six fillets need a separate test
 
@@ -49,7 +49,7 @@ The reverse subtraction in the same test empties the solid. Even a reader able t
 
 ## Why 2,796 cases are unsupported
 
-This is a count of whole Springcraft cases. A case can require many operations. One missing capability can prevent the entire case from passing even when several files were built correctly. An unsupported case does not establish that UpPart rejected a valid Partdown program.
+This is a count of whole Springcraft cases. A case can require many operations. One missing capability can prevent the entire case from passing even when several files were built correctly. An unsupported case does not establish that PartUp rejected a valid Partdown program.
 
 | First reported obstacle | Cases |
 |---|---:|
@@ -62,6 +62,6 @@ This is a count of whole Springcraft cases. A case can require many operations. 
 | Screw, slab or path sweep without a mapping | 22 |
 | **Total** | **2,796** |
 
-The 1,430 cases with no recorded operations comprise 502 modifications, 277 queries, 262 fillets, 226 constructions, 154 chamfers, five engineering parts and four Booleans. Examples include face offsets, variable fillets, lofts, nearest-point queries and plane sections. Some features already exist in UpPart but lack a faithful mapping in this adapter. Some queries need a separate geometry API. The case index names the upstream test when the runner gave no more specific reason.
+The 1,430 cases with no recorded operations comprise 502 modifications, 277 queries, 262 fillets, 226 constructions, 154 chamfers, five engineering parts and four Booleans. Examples include face offsets, variable fillets, lofts, nearest-point queries and plane sections. Some features already exist in PartUp but lack a faithful mapping in this adapter. Some queries need a separate geometry API. The case index names the upstream test when the runner gave no more specific reason.
 
 The largest explicit translation gap is selecting edges after previous features, including 451 composite-body cases. That is a useful next target. These counts describe the first visible obstacle and cannot predict how many cases would pass once it is removed.

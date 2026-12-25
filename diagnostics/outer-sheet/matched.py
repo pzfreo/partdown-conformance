@@ -54,11 +54,11 @@ def main():
             assert len(passed)==3
         groups = {i: name for name, ids in EXPANSION.items() for i in ids}
         assert len(groups)==5
-    for key in ("PARTDOWN_OCCT_POINTS", "UPPART_POINT_EDGES"):
+    for key in ("PARTDOWN_OCCT_POINTS", "PARTUP_POINT_EDGES"):
         if os.getenv(key):
             raise ValueError("need native settings")
     pinned = run.ADAPTER
-    driver = json.dumps([str(pinned.with_name("uppart-driver"))])
+    driver = json.dumps([str(pinned.with_name("partup-driver"))])
     with tempfile.TemporaryDirectory(dir=HERE) as tmp:
         for i in groups:
             row = rows[i]

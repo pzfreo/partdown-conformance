@@ -100,7 +100,7 @@ The rejection probes do not establish which inputs Partdown should reject. A tra
 
 ## Reproduce
 
-Use the compiler, locked observed adapter and pinned Springcraft checkout in [the parent instructions](../README.md), including the upstream NIST fixtures and the neutral request export. Run from the conformance repository. Use new output directories. The pilot environment variable is set only for the subprocess. Keep UpPart's experimental feature disabled.
+Use the compiler, locked observed adapter and pinned Springcraft checkout in [the parent instructions](../README.md), including the upstream NIST fixtures and the neutral request export. Run from the conformance repository. Use new output directories. The pilot environment variable is set only for the subprocess. Keep PartUp's experimental feature disabled.
 
 ```sh
 git show 133fbad:observed/reports/outcomes.csv > /tmp/family-baseline.csv

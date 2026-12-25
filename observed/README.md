@@ -44,7 +44,7 @@ The [raw judge report](reports/judge.json.gz) covers 4,789 IDs. [All 5,217 outco
 
 ## Scope
 
-The language basis is UpPart's [audit of 326 public design files](https://github.com/pzfreo/partup/blob/62762f6/docs/language-audit.md). OBSERVED describes support in these designs. Authorship of every file by Claude is unverified, and this is an independently derived subset without an official Anthropic grammar. Neither another Partdown compiler nor its outputs supply language rules.
+The language basis is PartUp's [audit of 326 public design files](https://github.com/pzfreo/partup/blob/62762f6/docs/language-audit.md). OBSERVED describes support in these designs. Authorship of every file by Claude is unverified, and this is an independently derived subset without an official Anthropic grammar. Neither another Partdown compiler nor its outputs supply language rules.
 
 The worker receives only modelling requests. It converts the requests to sketch and sweep parameters, rewrites the history and applies the [evidence validator](../evidence/tools/split.py) before every compilation. The only Partdown programs passed to the compiler are the validated results. The compiler uses default features. Coordinate edge picks, direct edits, control geometry commands and STEP imports are disabled. The [experimental trial](../experimental/README.md) has its own inputs and score.
 
@@ -67,12 +67,12 @@ The selection comes from [coverage.tsv](../coverage.tsv) and [unmapped-invalid.i
 
 ## Reproduce
 
-Use sibling checkouts of this repository and [UpPart 62762f6](https://github.com/pzfreo/partup/tree/62762f6). From the conformance root, use the pinned upstream revision and a new output directory. The observed feature belongs to the judge adapter. Keep UpPart on its defaults.
+Use sibling checkouts of this repository and [PartUp 62762f6](https://github.com/pzfreo/partup/tree/62762f6). From the conformance root, use the pinned upstream revision and a new output directory. The observed feature belongs to the judge adapter. Keep PartUp on its defaults.
 
 ```sh
 git clone https://github.com/springcraft-ai/brep-conformance.git upstream
 git -C upstream checkout --detach a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269
-cargo build --release --locked --manifest-path ../uppart/Cargo.toml --bin uppart
+bash tools/build_partup.sh ../partup
 cargo build --release --locked --manifest-path original/Cargo.toml --features observed
 python3 -B observed/test_worker.py
 python3 -B observed/run.py /tmp/observed-run --jobs 4

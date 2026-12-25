@@ -1,8 +1,8 @@
 # Partdown 2 shell rejects a face selected by proximity
 
-On [UpPart 0.2.1](../release021/README.md) build
+On [PartUp 0.2.1](../release021/README.md) build
 e1b0e31f2ad1c3b05797d3ef97fbb335d80e62bc, save this original example
-as side.part and run `"$UPPART" build side.part -o side.step` with a fresh output path.
+as side.part and run `"$PARTUP" build side.part -o side.step` with a fresh output path.
 
 ```
 partdown 2

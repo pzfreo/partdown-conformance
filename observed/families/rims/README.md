@@ -30,7 +30,7 @@ The 326 rows in the [public register](https://github.com/pzfreo/partup/blob/9f45
 
 ## Reproduce
 
-Follow the [standalone build instructions](../../../suite) for Springcraft 3.1.1 and default UpPart 62762f6. Run from the conformance root. The first command checks the recorded files without the translator. The second runs the frozen triples, advances only groups with three strict passes, records every request and verifies the replay. Use a fresh directory.
+Follow the [standalone build instructions](../../../suite) for Springcraft 3.1.1 and default PartUp 62762f6. Run from the conformance root. The first command checks the recorded files without the translator. The second runs the frozen triples, advances only groups with three strict passes, records every request and verifies the replay. Use a fresh directory.
 
 ```sh
 python3 -B observed/families/rims.py observed/families/rims --replay-only

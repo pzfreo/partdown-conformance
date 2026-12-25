@@ -1,4 +1,4 @@
-Default Linux x86-64 CLI at `c310fa9ab6861a49434c8ad2daddef67e5749b8e`. Save the original design below as `root.part` and run `uppart build root.part -o root.step`.
+Default Linux x86-64 CLI at `c310fa9ab6861a49434c8ad2daddef67e5749b8e`. Save the original design below as `root.part` and run `partup build root.part -o root.step`.
 
 ```text
 partdown 2

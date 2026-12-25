@@ -29,7 +29,7 @@ def verify(report, ids):
         report["contract"],
         report["tolerance"],
         report["kernel"]["name"],
-    ) != ("3.1.1", "3.1.1", 1e-7, "uppart-experimental"):
+    ) != ("3.1.1", "3.1.1", 1e-7, "partup-experimental"):
         raise ValueError("wrong judge, tolerance or adapter")
     cases = report["cases"]
     if sorted(c["id"] for c in cases) != sorted(ids):

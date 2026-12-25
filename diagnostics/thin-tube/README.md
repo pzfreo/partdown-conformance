@@ -5,7 +5,7 @@ root, using the [0.2.0 wheel](../v020/README.md) and the pinned reader:
 
 ```sh
 folder=$(mktemp -d)
-"$UPPART" build diagnostics/thin-tube/sleeve.part -o "$folder/sleeve.step"
+"$PARTUP" build diagnostics/thin-tube/sleeve.part -o "$folder/sleeve.step"
 cargo run --offline --quiet --locked --release --manifest-path original/Cargo.toml \
   --features observed --example trace_point -- 0 0 10 "$folder/sleeve.step"
 python3 diagnostics/thin-tube/check.py

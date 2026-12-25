@@ -1,4 +1,4 @@
-UpPart 0.2.1 Linux x86-64, e1b0e31f2ad1c3b05797d3ef97fbb335d80e62bc, default options. The loft-cut example in #59 now works. This independent example uses an imported tool. Spinning its cut succeeds silently and leaves three holes missing.
+PartUp 0.2.1 Linux x86-64, e1b0e31f2ad1c3b05797d3ef97fbb335d80e62bc, default options. The loft-cut example in #59 now works. This independent example uses an imported tool. Spinning its cut succeeds silently and leaves three holes missing.
 
 Save these sibling files as hole.part and ports.part.
 
@@ -20,7 +20,7 @@ part "Slots" {
 }
 ```
 
-Run `uppart build ports.part -o ports.step`. Inspect the plate or integrate its STEP solid. Both runs gave 420 mm³ and 448 mm², identical to omitting the final spin. Only the original port is open.
+Run `partup build ports.part -o ports.step`. Inspect the plate or integrate its STEP solid. Both runs gave 420 mm³ and 448 mm², identical to omitting the final spin. Only the original port is open.
 
 With four rotational copies the square ports have centres (±4,0) and (0,±4). They are disjoint and fully inside the stock. Expected volume is 12 × 12 × 3 − 4 × 2 × 2 × 3 = 384 mm³. The 432 mm² external area loses two 4 mm² squares per port and gains 24 mm² of port walls per port, giving 496 mm². Replacing the spin with three extra imported cuts using x directions [0,-1,0], [-1,0,0] and [0,1,0] gives both predicted quantities.
 

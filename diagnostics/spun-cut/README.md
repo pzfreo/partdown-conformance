@@ -1,6 +1,6 @@
 # Repeated circular features
 
-[UpPart #59](https://github.com/pzfreo/partup/issues/59) · [Original example and public syntax evidence](issue.md)
+[PartUp #59](https://github.com/pzfreo/partup/issues/59) · [Original example and public syntax evidence](issue.md)
 
 The additive control [crown.part](crown.part) has four identical
 elliptical segments. Its base area by the shoelace formula is
@@ -19,7 +19,7 @@ Run from the repository root with the [0.2.0 wheel](../v020/README.md).
 
 ```sh
 for name in crown four plate; do
-    "$UPPART" build "diagnostics/spun-cut/$name.part" -o "target/$name.step" &&
+    "$PARTUP" build "diagnostics/spun-cut/$name.part" -o "target/$name.step" &&
         original/target/release/examples/oval_mass "target/$name.step"
 done
 ```

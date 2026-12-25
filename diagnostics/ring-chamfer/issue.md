@@ -1,6 +1,6 @@
-UpPart 0.2.0 Linux x86-64 at 20a73caa3a9642e2a360c5671e3bf658e283296c, default settings. Original control for a curved-edge chamfer with a loop closure error. The rolling fillet in #22 used a different finishing operation and a different seam change.
+PartUp 0.2.0 Linux x86-64 at 20a73caa3a9642e2a360c5671e3bf658e283296c, default settings. Original control for a curved-edge chamfer with a loop closure error. The rolling fillet in #22 used a different finishing operation and a different seam change.
 
-Save as `axial-back.part` and run `uppart build axial-back.part -o back.step`.
+Save as `axial-back.part` and run `partup build axial-back.part -o back.step`.
 
 ```text
 partdown 2

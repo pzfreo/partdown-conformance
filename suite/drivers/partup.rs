@@ -1,4 +1,4 @@
-//! UpPart CLI adapter. All compiler diagnostic interpretation stays here.
+//! PartUp CLI adapter. All compiler diagnostic interpretation stays here.
 use serde_json::{Value, json};
 use std::{env, fs, path::Path, process::Command};
 
@@ -53,7 +53,7 @@ fn build(cli: &str, file: &Path, step: &Path) -> std::io::Result<Value> {
 }
 
 fn main() {
-    let cli = env::var("UPPART").unwrap_or_else(|_| "uppart".into());
+    let cli = env::var("PARTUP").unwrap_or_else(|_| "partup".into());
     let args: Vec<_> = env::args_os().skip(1).collect();
     if args.len() == 1 && args[0] == "--version" {
         let status = Command::new(cli)
@@ -63,7 +63,7 @@ fn main() {
         std::process::exit(status.code().unwrap_or(1));
     }
     let [file, step] = args.as_slice() else {
-        panic!("usage: uppart-driver FILE.part OUT.step")
+        panic!("usage: partup-driver FILE.part OUT.step")
     };
     println!(
         "{}",

@@ -226,7 +226,7 @@ impl Kernel for Bridge {
         if cfg!(feature = "observed") {
             "partdown-observed"
         } else if cfg!(feature = "supplement") {
-            "uppart-experimental"
+            "partup-experimental"
         } else if self.occt {
             "partdown-step-occt-points"
         } else {

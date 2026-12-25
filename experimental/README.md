@@ -1,6 +1,6 @@
-# Experimental UpPart syntax
+# Experimental PartUp syntax
 
-These trials explore proposals for feedback to Anthropic. Keep them separate from [examples using observed Partdown syntax](../examples). The [four small examples](examples) are copies from the trial archive and require an UpPart build with `--features experimental`. The STEP file belongs beside its reader example. The independent adapter retains its own Cargo feature named `supplement`.
+These trials explore proposals for feedback to Anthropic. Keep them separate from [examples using observed Partdown syntax](../examples). The [four small examples](examples) are copies from the trial archive and require an PartUp build with `--features experimental`. The STEP file belongs beside its reader example. The independent adapter retains its own Cargo feature named `supplement`.
 
 | Proposal | Modelling need |
 | --- | --- |
@@ -15,7 +15,7 @@ The archive keeps the 851 basic controls with their experimental groups. No case
 
 [coverage.tsv](coverage.tsv) joins all **5,217 original IDs** to files. Paths in frozen rows refer to [expanded.tar.gz](../results/expanded.tar.gz). Paths in supplementary rows refer to [programs.tar.gz](programs.tar.gz). The frozen archive has 5,452 files for 2,067 IDs. This supplement adds 5,482 files for 3,150 IDs. No IDs overlap. The separate shared 387 overlap the frozen collection. The first column is the upstream key. The last column lists one or more paths separated by commas.
 
-File coverage is 5,217/5,217. This is not a conformance score. UpPart 0fb61a7 parsed all 5,482 additional files. Some operations fail at build time, some tests require refusal and some require measurement of the generated outputs. The upstream runner may also request additional probes, transforms, round trips or Boolean combinations. Use the live judge for those checks.
+File coverage is 5,217/5,217. This is not a conformance score. PartUp 0fb61a7 parsed all 5,482 additional files. Some operations fail at build time, some tests require refusal and some require measurement of the generated outputs. The upstream runner may also request additional probes, transforms, round trips or Boolean combinations. Use the live judge for those checks.
 
 | Role in the supplement | IDs | Scope |
 | --- | ---: | --- |
@@ -26,7 +26,7 @@ File coverage is 5,217/5,217. This is not a conformance score. UpPart 0fb61a7 pa
 | validation | 1 | The reader may refuse or identify an invalid solid |
 | **Total** | **3,150** | |
 
-The directories identify the most specialized command used in each program. There are 851 basic, 914 point-edges, 924 direct, 2,606 precision and 187 exchange files. A case can span directories. 408 IDs use only basic translation, including 292 sets of query operands. Basic translation does not confer OBSERVED status. Point witnesses, directEdit, precisionSweep and readStep are experimental [UpPart extensions](https://github.com/pzfreo/partup/blob/0fb61a7/docs/compatibility.md#experimental-modelling-commands). No programs in this supplement are added to the language evidence or the frozen score.
+The directories identify the most specialized command used in each program. There are 851 basic, 914 point-edges, 924 direct, 2,606 precision and 187 exchange files. A case can span directories. 408 IDs use only basic translation, including 292 sets of query operands. Basic translation does not confer OBSERVED status. Point witnesses, directEdit, precisionSweep and readStep are experimental [PartUp extensions](https://github.com/pzfreo/partup/blob/0fb61a7/docs/compatibility.md#experimental-modelling-commands). No programs in this supplement are added to the language evidence or the frozen score.
 
 ## Inspect and check
 
@@ -48,8 +48,8 @@ git clone https://github.com/springcraft-ai/brep-conformance.git upstream
 git -C upstream checkout --detach a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269
 python3 upstream/nist/fetch.py
 python3 experimental/nist.py /tmp/extra
-cargo build --release --locked --manifest-path ../uppart/Cargo.toml --features experimental --bin uppart
-compiler="$PWD/../uppart/target/release/uppart"
+bash tools/build_partup.sh ../partup --features experimental
+compiler="$PWD/../partup/target/release/partup"
 python3 experimental/check.py /tmp/extra /tmp/builds.csv --compiler "$compiler" --build-only --timeout 600
 ```
 
@@ -62,7 +62,7 @@ cargo build --locked --release --manifest-path original/Cargo.toml --features su
 python3 -B experimental/judge.py /tmp/extra /tmp/extra-results --compiler "$compiler" --jobs 4
 ```
 
-The optional adapter identifies itself as uppart-experimental. It takes only IDs from the inventory. The unmodified upstream runner issues requests to the worker, which builds fresh Partdown histories. These need not be byte-identical to the static programs. The worker never receives expected solids, scores or probes for construction. The judge checks the resulting geometry using contract 3.1.1 at 1e-7. It records each cohort in JSON, including failures, crashes, refusals, unsupported operations and permitted refusals. See outcomes.csv for individual results. The default adapter continues to use the earlier capability list.
+The optional adapter identifies itself as partup-experimental. It takes only IDs from the inventory. The unmodified upstream runner issues requests to the worker, which builds fresh Partdown histories. These need not be byte-identical to the static programs. The worker never receives expected solids, scores or probes for construction. The judge checks the resulting geometry using contract 3.1.1 at 1e-7. It records each cohort in JSON, including failures, crashes, refusals, unsupported operations and permitted refusals. See outcomes.csv for individual results. The default adapter continues to use the earlier capability list.
 
 Quiddity reads the exported STEP for mass, validity, classification and rays. The additional queries use SpringRep 2.6.1 on exported STEP. Sections explicitly repeat their first vertex as required by the protocol. Empty intersections and subtractions require an explicit empty-result diagnostic at the last operation. For an unscoped named combination the preceding history must also export. Only an ordinary diagnostic exit without an output may indicate invalid input or topology refusal. Crashes, missing outputs, timeouts and unrelated errors are never accepted as rejections. The protocol distinguishes invalid inputs and kernel failures. B18 accepts both kinds of refusal and excludes unsupported requests. The adapter uses no Open CASCADE.
 
@@ -80,7 +80,7 @@ The exporter uses seed 1, excludes answer solids from edits, carries STEP stimul
 
 ## Reports
 
-The original Springcraft judge passed **3,078 of 3,150 additional IDs (97.71%)** using native UpPart 0fb61a7 and the experimental adapter. It recorded 68 failures and 4 refusals from compiler timeouts. Of the failures, 39 report ambiguous STEP points. No requests were unsupported and none crashed. The passes include 2,883 at 1e-7, 190 required rejections and 5 permitted refusals.
+The original Springcraft judge passed **3,078 of 3,150 additional IDs (97.71%)** using native PartUp 0fb61a7 and the experimental adapter. It recorded 68 failures and 4 refusals from compiler timeouts. Of the failures, 39 report ambiguous STEP points. No requests were unsupported and none crashed. The passes include 2,883 at 1e-7, 190 required rejections and 5 permitted refusals.
 
 [All outcomes](reports/outcomes.csv) and [remaining issues](reports/issues.csv) come from the original runner JSON files in reports/. Each completed cohort replaces its exploratory run in full. The 2,067 frozen IDs have a separate program score. A combined live pass rate would require judging them again with this adapter.
 

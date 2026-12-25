@@ -1,4 +1,4 @@
-Linux x86-64, supplied UpPart 0.2.0 CLI at 20a73caa3a9642e2a360c5671e3bf658e283296c with default options. Save as plate.part and run `uppart build plate.part -o plate.step`.
+Linux x86-64, supplied PartUp 0.2.0 CLI at 20a73caa3a9642e2a360c5671e3bf658e283296c with default options. Save as plate.part and run `partup build plate.part -o plate.step`.
 
 ```text
 partdown 2

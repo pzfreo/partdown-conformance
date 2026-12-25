@@ -2,17 +2,19 @@
 
 ## Session boundary
 
-Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This checkout supports independent mathematical conformance. Choose one role per fresh session. Keep private comparisons and locally produced ShapeKit exports isolated. Public Partdown designs and accompanying published STEP may inform language behaviour under the provenance rules in CLEAN_ROOM.md. UpPart outputs are permitted. Never resume technical work here from an exposed conversation. Use only independently sourced evidence and controls. Record milestones in this handover without reference-derived details.
+Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This checkout supports independent mathematical conformance. Choose one role per fresh session. Keep private comparisons and locally produced ShapeKit exports isolated. Public Partdown designs and accompanying published STEP may inform language behaviour under the provenance rules in CLEAN_ROOM.md. PartUp outputs are permitted. Never resume technical work here from an exposed conversation. Use only independently sourced evidence and controls. Record milestones in this handover without reference-derived details.
 
-[Feedback procedure](CLEAN_ROOM.md#what-may-cross-back) — For private tester feedback accept only the approved general question. Establish the rule independently before designing a test. Send only independently reproduced defects and their basis to UpPart.
+[Feedback procedure](CLEAN_ROOM.md#what-may-cross-back) — For private tester feedback accept only the approved general question. Establish the rule independently before designing a test. Send only independently reproduced defects and their basis to PartUp.
 
 ## Resume here
 
-The compiler repository was renamed to [pzfreo/partup](https://github.com/pzfreo/partup). Use it for new issues. Verified [#71](https://github.com/pzfreo/partup/issues/71) and the exact SHA-256 of the 0.2.2 wheel at the new URL. Keep the original release names, Python module, driver paths, build pins and UPPART variable for archived runs. The three workflow checkout targets now use the new repository name. No workflows were started.
+PartUp is now the project name throughout the maintained suite. Use `PARTUP`, `PARTUP_POINT_EDGES`, `partup` and `partup-driver`. The [wheel setup](diagnostics/release022/README.md) exposes the new command for the old 0.2.2 package. Preserve literal package and pinned tool names and raw historical run metadata. The renamed baselines retain the same bytes. Only the compiler column heading changed in results/comparison.csv. Frozen archives remain unchanged.
+
+The compiler repository was renamed to [pzfreo/partup](https://github.com/pzfreo/partup). Use it for new issues. Verified [#71](https://github.com/pzfreo/partup/issues/71) and the exact SHA-256 of the 0.2.2 wheel at the new URL. Preserve the wheel metadata and the original build pins. The three workflow checkout targets now use the new repository name. No workflows were started.
 
 The [length bounds](diagnostics/closed-spline/README.md#why-extra-through-points-do-not-repair-133-ids-under-this-model) rule out even additional samples on 133 IDs under one regular chord-length cubic interpolator. Exact rational checks establish a minimum incompatible length gap of 0.049177369923 mm. Separate local curve commands remain unproved.
 
-[UpPart #71](https://github.com/pzfreo/partup/issues/71) asks for single-spline closure or a precise diagnostic. The [chord audit](diagnostics/closed-spline/README.md) found 133 of 136 cubic IDs have unequal knot-sample distances. Three tangent-to-axis IDs have equal distances but no established periodic closure convention. No pilot credit. The helical port controls now include swept elliptical relief in both hands.
+[PartUp #71](https://github.com/pzfreo/partup/issues/71) asks for single-spline closure or a precise diagnostic. The [chord audit](diagnostics/closed-spline/README.md) found 133 of 136 cubic IDs have unequal knot-sample distances. Three tangent-to-axis IDs have equal distances but no established periodic closure convention. No pilot credit. The helical port controls now include swept elliptical relief in both hands.
 
 [0.2.2 pattern checks](diagnostics/release022/README.md#imported-patterns-and-earlier-limits) verify fixes to #59 and #62. A new [helical slot](diagnostics/helical-ports/README.md) verifies the volume and area of one and four imported cuts. This supersedes the 0.2.1 warning for the tested version. Try spinning one tooth space on an axial blank. The 100-turn limit is explicit (#57). The spline window remains blocked (#55).
 
@@ -33,15 +35,15 @@ Combined remains **3,011/5,217**. The **1,334 isolated wins** comprise
 442 unsupported, 0 uncredited refusals and 2 failures, plus 428 exclusions.
 Across records **4,345 distinct IDs** have credit including 12 permitted refusals in the combined run. Of the 444 remaining modelling gaps, 422 lack language evidence, 16 have infrastructure problems and six have compiler blockers.
 
-[Turned bevels](observed/direct/special/README.md#turned-bevels) verified ten more direct variants. One cap lacked STEP mass. The [catalogue](observed/direct/catalog/variants.csv) now covers 1,601 IDs with 1,571 strict, 25 failed, two refused and three B18 permitted refusals. This includes reductions using a larger blank. The five ordinary operation names and all previously translated selected-face offsets and chamfers have been tried. [UpPart #70](https://github.com/pzfreo/partup/issues/70) records both independently tested [ellipse limitations](diagnostics/oval-parallel/README.md) that prevent the drafted-wall route to the ten elliptic drums. The absence of a demonstrated two-distance command remains a separate evidence gap.
+[Turned bevels](observed/direct/special/README.md#turned-bevels) verified ten more direct variants. One cap lacked STEP mass. The [catalogue](observed/direct/catalog/variants.csv) now covers 1,601 IDs with 1,571 strict, 25 failed, two refused and three B18 permitted refusals. This includes reductions using a larger blank. The five ordinary operation names and all previously translated selected-face offsets and chamfers have been tried. [PartUp #70](https://github.com/pzfreo/partup/issues/70) records both independently tested [ellipse limitations](diagnostics/oval-parallel/README.md) that prevent the drafted-wall route to the ten elliptic drums. The absence of a demonstrated two-distance command remains a separate evidence gap.
 
 [Planar bevels](observed/direct/special/README.md#planar-bevels) verified 53 direct variants across two modes on 0.2.2. Twenty are successive chamfers and 33 use a chamfered blank with a finite outside trim. The separate catalogue now has 1,561 strict IDs of 1,590.
 
-[Junctions](observed/direct/special/README.md#three-way-corners-and-post-feet) added 29 direct passes. Both refusals were multi-edge feet. Across all variants, 1,508 of 1,537 IDs pass strictly. [UpPart #69](https://github.com/pzfreo/partup/issues/69) documents a separate six-edge refusal. The partial constructions retain the original geometry score.
+[Junctions](observed/direct/special/README.md#three-way-corners-and-post-feet) added 29 direct passes. Both refusals were multi-edge feet. Across all variants, 1,508 of 1,537 IDs pass strictly. [PartUp #69](https://github.com/pzfreo/partup/issues/69) documents a separate six-edge refusal. The partial constructions retain the original geometry score.
 
 [Selected face offsets](observed/direct/special/README.md#selected-face-offsets) passed 78 of 78 in both modes, including all 60 expansion cases. With the specialized fillet cases the catalogue now has 1,479 strict IDs of 1,506. No new geometry credit.
 
-[Standalone variants](observed/direct/catalog/variants.csv) now cover every missing command in the five ordinary operation types. Across releases there are 1,359 strict IDs, 24 failures and three B18 permitted refusals. [Specialized fillet reductions](observed/direct/special/README.md) added 42 strict direct versions in both modes. No duplicate geometry credit. Rebuild the inventory with `python3 -B observed/direct/catalog.py`. [UpPart #68](https://github.com/pzfreo/partup/issues/68) records a disappearing diagonal in a negative offset. Next investigate specialized face offsets using the independently verified support planes.
+[Standalone variants](observed/direct/catalog/variants.csv) now cover every missing command in the five ordinary operation types. Across releases there are 1,359 strict IDs, 24 failures and three B18 permitted refusals. [Specialized fillet reductions](observed/direct/special/README.md) added 42 strict direct versions in both modes. No duplicate geometry credit. Rebuild the inventory with `python3 -B observed/direct/catalog.py`. [PartUp #68](https://github.com/pzfreo/partup/issues/68) records a disappearing diagonal in a negative offset. Next investigate specialized face offsets using the independently verified support planes.
 
 [Direct relief](observed/direct/v022/README.md) passed nine strict cases including all eight drafted pockets. Two groove trials failed B15. The three literal zero operations produced B18 permitted refusals in both modes. Strict wins are 1,353 of 1,377 distinct direct trials, with nine still untried. Record specialized request reductions separately.
 
@@ -58,14 +60,14 @@ The [public design refresh](evidence/discovery/dec25/README.md#search-update-at-
 
 [Additional direct trials](observed/direct/v022/README.md) on 0.2.2 verified 14 of 23 IDs. All seven opening cases and four disappearing roots passed. The nine B15 failures remain visible. Across releases 1,333 of 1,349 unique direct cases have strict passes, with 37 IDs still missing a trial. No additional geometry credit.
 
-Use [UpPart 0.2.2](diagnostics/release022/README.md), supplied build
+Use [PartUp 0.2.2](diagnostics/release022/README.md), supplied build
 7d12454cb62d1c1c8df58aae1028d05ea97ebbe1. In this workspace run
 `source /workspace/scratch/activate-022`. The pinned wheel SHA-256 matched.
 Nested cutters (#61) and placed drafts (#63) now pass the original
 controls. All 16 drafted taper cases passed both modes. Keep the 0.2.2
 results separate from the baseline. Placed loft, proximity shell,
 arc loss, reflected shoulder, missing mass and the groove classification
-control still reproduce. [UpPart #67](https://github.com/pzfreo/partup/issues/67)
+control still reproduce. [PartUp #67](https://github.com/pzfreo/partup/issues/67)
 reports an incorrect normal thickness on a circular loft, independently
 reproduced on both releases.
 
@@ -97,7 +99,7 @@ Combined remains **3,011/5,217**. The **1,325 isolated wins** comprise
 451 unsupported, 0 uncredited refusals and 2 failures, plus 428 exclusions.
 Across records **4,336 distinct IDs** have credit including 12 permitted refusals. 453 modelling gaps remain.
 
-[UpPart #66](https://github.com/pzfreo/partup/issues/66) records a
+[PartUp #66](https://github.com/pzfreo/partup/issues/66) records a
 [reflected loft shoulder](diagnostics/loft-reflection/issue.md)
 whose parameter loop fails for one orientation. The recorder and
 replay now verify two case-local sibling cutters independently.
@@ -113,7 +115,7 @@ Combined remains **3,011/5,217**. The **1,321 isolated wins** comprise
 455 unsupported, 0 uncredited refusals and 2 failures, plus 428 exclusions.
 Across records **4,332 distinct IDs** have credit including 12 permitted refusals. There are 457 remaining modelling gaps.
 
-[Direct variants](observed/direct/README.md) on UpPart 0.2.1 cover
+[Direct variants](observed/direct/README.md) on PartUp 0.2.1 cover
 **823 distinct IDs**. All 19 nine-case rounds and their qualified
 expansions are archived with **804 strict passes**, 14 refusals
 and five B15 failures. The [command inventory](observed/direct/coverage.csv)
@@ -124,13 +126,13 @@ now distinguishes refusal of a complete program from missing
 translation. The same nine IDs then agreed in both modes. All
 11 transport tests passed.
 
-* [UpPart #63](https://github.com/pzfreo/partup/issues/63) covers
+* [PartUp #63](https://github.com/pzfreo/partup/issues/63) covers
   [placed draft](diagnostics/placed-draft/README.md). Use the Partdown 2
   extrusion argument on XY with inverse attachments in moved frames.
-* [UpPart #64](https://github.com/pzfreo/partup/issues/64) blocks
+* [PartUp #64](https://github.com/pzfreo/partup/issues/64) blocks
   nine [stepped openings](diagnostics/shell-face/README.md). A tenth
   refusal on a tilted box needs evidence about the right selector.
-* [UpPart #65](https://github.com/pzfreo/partup/issues/65) covers
+* [PartUp #65](https://github.com/pzfreo/partup/issues/65) covers
   four [disappearing arcs](diagnostics/arc-offset/README.md).
   Two spindle offsets, one closed bore, a rounded corner and a nearly vanished cap fail B15.
 * Next recheck affected triples on a new binary. Keep standard
@@ -144,12 +146,12 @@ Combined remains **3,011/5,217**. The **1,301 isolated wins** comprise
 475 unsupported, 0 uncredited refusals and 2 failures, plus 428 exclusions.
 Across records **4,312 distinct IDs** have credit. No change to the combined result.
 
-[UpPart #62](https://github.com/pzfreo/partup/issues/62) reproduces a wrong solid for [spun imported cuts](diagnostics/spun-import/issue.md) on 0.2.1. The original four explicit cuts give 384 mm³. The spun cutter leaves 420 mm³. Do not apply the spin shortcut to imported tooth spaces.
+[PartUp #62](https://github.com/pzfreo/partup/issues/62) reproduces a wrong solid for [spun imported cuts](diagnostics/spun-import/issue.md) on 0.2.1. The original four explicit cuts give 384 mm³. The spun cutter leaves 420 mm³. Do not apply the spin shortcut to imported tooth spaces.
 
 [Printer evidence](evidence/discovery/dec25/README.md#printer-assemblies-at-1152-utc) adds 64 public version 2 files without paired STEP. The [independent gear control](diagnostics/release021/README.md#gear-outline) has planar flanks. Retain the explicit elliptic patches.
 
 [Round 81](observed/families/coverage/README.md#partdown-2-round-81)
-closed all 24 smooth lofts on UpPart 0.2.1. The 9 pilots and 15 expansion cases passed at 1e-7 in both modes. All 77 cutter programs also passed the station audit.
+closed all 24 smooth lofts on PartUp 0.2.1. The 9 pilots and 15 expansion cases passed at 1e-7 in both modes. All 77 cutter programs also passed the station audit.
 Combined remains **3,011/5,217**. The **1,301 isolated wins** comprise
 1,254 unsupported, 14 refusals and 33 failures. Remaining gaps are
 475 unsupported, 0 uncredited refusals and 2 failures, plus 428 exclusions.
@@ -165,11 +167,11 @@ Combined remains **3,011/5,217**. The **1,277 isolated wins** comprise
 499 unsupported, 0 uncredited refusals and 2 failures, plus 428 exclusions.
 Across records **4,288 distinct IDs** have credit including 12 permitted refusals. Use 0.2.1 from round 81. The [release checks](diagnostics/release021/README.md) confirm the quarter turn and spun cut fixes and an opposing helical array. The seam split and nested import still fail. Next try three lofts each with three, four and five stations.
 
-[UpPart 0.2.1 controls](diagnostics/release021/README.md) verified the three groove volumes for #18. A placed transverse elliptic patch also builds. Revisit both helical gears after the loft pilots. Round 80 stays on 0.2.0. The [new switch designs](evidence/discovery/dec25/README.md#search-update-at-1127-utc) use Partdown 3.
+[PartUp 0.2.1 controls](diagnostics/release021/README.md) verified the three groove volumes for #18. A placed transverse elliptic patch also builds. Revisit both helical gears after the loft pilots. Round 80 stays on 0.2.0. The [new switch designs](evidence/discovery/dec25/README.md#search-update-at-1127-utc) use Partdown 3.
 
-The 40-tooth wheel passed in both modes, completing all three external spur gears. Both meshing pairs are pending replay. [UpPart #61](https://github.com/pzfreo/partup/issues/61) records the [nested cutter diagnostic](diagnostics/nested-cutter/issue.md). A [rounded cavity control](diagnostics/loft/README.md#rounded-transitions-between-stations) suggests a route to smooth lofts. It interpolates the given circles on untouched spans and fillets only intervening seams.
+The 40-tooth wheel passed in both modes, completing all three external spur gears. Both meshing pairs are pending replay. [PartUp #61](https://github.com/pzfreo/partup/issues/61) records the [nested cutter diagnostic](diagnostics/nested-cutter/issue.md). A [rounded cavity control](diagnostics/loft/README.md#rounded-transitions-between-stations) suggests a route to smooth lofts. It interpolates the given circles on untouched spans and fillets only intervening seams.
 
-[UpPart #60](https://github.com/pzfreo/partup/issues/60) documents a capacity boundary with [independent rectangular rails](diagnostics/history-bound/issue.md). 512 pads build, 513 are rejected. In the same nine round 80 pilots the pinion, internal gear and lightened gear have strict results in both modes. Repeating the same [cutter](diagnostics/spun-cut/notch.part) at different [placements](diagnostics/spun-cut/slots.part) gave the predicted 408 mm³. The spur wheel passed live with this reduction and is replaying. No provisional additions to the ledger.
+[PartUp #60](https://github.com/pzfreo/partup/issues/60) documents a capacity boundary with [independent rectangular rails](diagnostics/history-bound/issue.md). 512 pads build, 513 are rejected. In the same nine round 80 pilots the pinion, internal gear and lightened gear have strict results in both modes. Repeating the same [cutter](diagnostics/spun-cut/notch.part) at different [placements](diagnostics/spun-cut/slots.part) gave the predicted 408 mm³. The spur wheel passed live with this reduction and is replaying. No provisional additions to the ledger.
 
 The [curve inventory](diagnostics/curve-inventory/README.md) checks 260 open IDs offline. It separates 138 periodic profiles, 35 nonplanar paths, 79 height nets curved in both parameters and eight extruded double-knot cubic ridges. No diagnostic credit. Round 80 is in progress with six gear IDs and three tips. The pinion passed live, awaiting replay.
 
@@ -184,21 +186,21 @@ Across records **4,284 distinct IDs** have credit including 12 permitted refusal
 
 The [affine symmetry diagnostic](diagnostics/affine-axes/README.md) checked every remaining affine ID. None of the eight spheres or eight tori can be represented by a single revolution. This is an offline geometric result only.
 
-[UpPart #59](https://github.com/pzfreo/partup/issues/59) reproduces rejection of a repeated loft cut. The [additive control](diagnostics/spun-cut/README.md) repeats obliquely clipped ellipse segments correctly. Both dense 64-turn IDs passed live and await replay. Gear flank weights in all eight first operands lie between 0 and 1. Investigate clipped elliptic segments repeated at the tooth pitch.
+[PartUp #59](https://github.com/pzfreo/partup/issues/59) reproduces rejection of a repeated loft cut. The [additive control](diagnostics/spun-cut/README.md) repeats obliquely clipped ellipse segments correctly. Both dense 64-turn IDs passed live and await replay. Gear flank weights in all eight first operands lie between 0 and 1. Investigate clipped elliptic segments repeated at the tooth pitch.
 
 [All 14 unequal curved joints](diagnostics/skew-setbacks/README.md) require varying ruling lengths. No independent setbacks were found in 205 public chamfer calls. Reclassified as insufficient language evidence without changing outcomes. The fourth moderate twist passed both ways. Dense checks continue.
 
 A split 128-turn pilot reached the existing 60 s compiler timeout in both modes. The live adapter classified this as refused while replay reported timeout. The observed worker now sends the established timeout status. No thresholds changed. The split operand took 132.8 s outside the judge. No credit.
 
 [Round 78](observed/families/coverage/README.md#partdown-2-round-78)
-added 15 strict live and standalone passes on 0.2.0. All 12 bowed wall inputs passed, and both directions from the bisector avoid the [angle ambiguity](evidence/discovery/dec25/README.md#partial-revolution-direction) for three parabolic turns. Single-direction results are excluded. The original clipping route exposed [UpPart #56](https://github.com/pzfreo/partup/issues/56).
+added 15 strict live and standalone passes on 0.2.0. All 12 bowed wall inputs passed, and both directions from the bisector avoid the [angle ambiguity](evidence/discovery/dec25/README.md#partial-revolution-direction) for three parabolic turns. Single-direction results are excluded. The original clipping route exposed [PartUp #56](https://github.com/pzfreo/partup/issues/56).
 Combined remains **3,011/5,217**. The **1,265 isolated wins** comprise
 1,218 unsupported, 14 refusals and 33 failures. Remaining gaps are
 511 unsupported, 0 uncredited refusals and 2 failures, plus 428 exclusions.
 Across records 4,276 distinct IDs have credit including 12 permitted refusals. Of 513 modelling gaps, 496 need language evidence, 14 need translations and three need measurement work. Investigate transverse twist with helical tools next.
 
 [Round 77](observed/families/coverage/README.md#partdown-2-round-77)
-added nine strict passes live and standalone on 0.2.0 with [symmetric quadratic spans](diagnostics/quadratic-path). This uses the three-point interpolation property measured in the original controls. Six hyperbolic profiles remain open. [UpPart #55](https://github.com/pzfreo/partup/issues/55) records the independent spline window failure.
+added nine strict passes live and standalone on 0.2.0 with [symmetric quadratic spans](diagnostics/quadratic-path). This uses the three-point interpolation property measured in the original controls. Six hyperbolic profiles remain open. [PartUp #55](https://github.com/pzfreo/partup/issues/55) records the independent spline window failure.
 Combined remains **3,011/5,217**. The **1,250 isolated wins** comprise
 1,203 unsupported, 14 refusals and 33 failures. Remaining gaps are
 526 unsupported, 0 uncredited refusals and 2 failures, plus 428 exclusions.
@@ -223,7 +225,7 @@ added ten strict passes with the 0.2.0 wheel. All nine pilots and the last leani
 Combined remains **3,011/5,217**. The **1,175 isolated wins** comprise
 1,128 unsupported, 14 refusals and 33 failures. Remaining gaps are
 601 unsupported, 0 uncredited refusals and 2 failures, plus 428 exclusions.
-Across records 4,186 distinct IDs have credit including 12 permitted refusals. [UpPart #30](https://github.com/pzfreo/partup/issues/30) records the independent [ellipse and polygon reproduction](diagnostics/ellipse-window/issue.md). No score from that control. Review placement evidence for lofts and helical cuts next.
+Across records 4,186 distinct IDs have credit including 12 permitted refusals. [PartUp #30](https://github.com/pzfreo/partup/issues/30) records the independent [ellipse and polygon reproduction](diagnostics/ellipse-window/issue.md). No score from that control. Review placement evidence for lofts and helical cuts next.
 
 [Round 71](observed/families/coverage/README.md#partdown-2-round-71)
 added nine strict passes on 0.2.0, live and on replay. The elliptical closure and two post junction triples exhaust their groups.
@@ -262,7 +264,7 @@ Across records 4,144 distinct IDs pass including 12 permitted refusals. Of 645 m
 [Horn-ray diagnosis](diagnostics/horn-ray/README.md) — B26 counts a torus exit 0.114109067 mm inside the cylinder. The inner STEP loop winds −1 at this hit, confirming the trim excludes it. Recheck trimmed_hits on a newer reader. No score change.
 
 [Round 66](observed/families/coverage/README.md#partdown-2-round-66)
-added eight strict passes on 0.2.0. Seven of nine pilots and the last cap chamfer passed live and on replay. All 24 spheroid Booleans and all 12 cap treatments now pass. The horn still has B26 and the ring chamfer reproduced [UpPart #27](https://github.com/pzfreo/partup/issues/27).
+added eight strict passes on 0.2.0. Seven of nine pilots and the last cap chamfer passed live and on replay. All 24 spheroid Booleans and all 12 cap treatments now pass. The horn still has B26 and the ring chamfer reproduced [PartUp #27](https://github.com/pzfreo/partup/issues/27).
 Combined remains **3,011/5,217**. The **1,120 isolated wins** comprise
 1,089 unsupported, 14 refusals and 17 failures. Remaining gaps are
 640 unsupported, 0 uncredited refusals and 18 failures, plus 428 exclusions.
@@ -287,7 +289,7 @@ added three strict wins on 0.2.0 with a circular cap arc and a separate revolved
 Combined remains **3,011/5,217**. The **1,081 isolated wins** comprise
 1,050 unsupported, 14 refusals and 17 failures. Remaining gaps are
 679 unsupported, 0 uncredited refusals and 18 failures, plus 428 exclusions.
-Across records 4,092 distinct IDs pass including 12 permitted refusals. Of 697 modelling gaps, 552 need evidence, 35 translations, 42 measurement investigation and 68 have compiler blockers. Filed [UpPart #26](https://github.com/pzfreo/partup/issues/26) with an independent ellipse subtraction control. Next investigate unequal cap finishes, sloped circular intersections and exact groove tangency.
+Across records 4,092 distinct IDs pass including 12 permitted refusals. Of 697 modelling gaps, 552 need evidence, 35 translations, 42 measurement investigation and 68 have compiler blockers. Filed [PartUp #26](https://github.com/pzfreo/partup/issues/26) with an independent ellipse subtraction control. Next investigate unequal cap finishes, sloped circular intersections and exact groove tangency.
 
 [Round 62](observed/families/coverage/README.md#partdown-2-round-62)
 added one strict coincident spheroid on the [0.2.0 wheel](diagnostics/v020/README.md). All nine standalone replays agreed. Eight B1 failures prevent expansion.
@@ -298,7 +300,7 @@ Across records 4,089 distinct IDs pass including 12 permitted refusals. Of 700 m
 
 The [exact translation pair](diagnostics/v020/README.md#exact-translation-pair-for-quiddity-073) isolates reader sensitivity with identical topology and integer coordinates. Related open [Quiddity #790](https://github.com/pzfreo/quiddity/issues/790) covers the missing pole mass symptom. Recheck this pair with a new reader alongside #915. No score change.
 
-[README search](evidence/discovery/dec25/README.md#readme-search-and-verified-through-cut-chamfers) added 173 Partdown 2 paths and 34 STEP paths to the survey. The tray supports [UpPart #25](https://github.com/pzfreo/partup/issues/25), reproduced with an original bore and a working feature-pair control. Three wire covers confirm combined edge selections for #16. No change to scores.
+[README search](evidence/discovery/dec25/README.md#readme-search-and-verified-through-cut-chamfers) added 173 Partdown 2 paths and 34 STEP paths to the survey. The tray supports [PartUp #25](https://github.com/pzfreo/partup/issues/25), reproduced with an original bore and a working feature-pair control. Three wire covers confirm combined edge selections for #16. No change to scores.
 
 ## Previous wheel milestones
 
@@ -309,9 +311,9 @@ Combined remains **3,011/5,217**. The **1,077 isolated wins** comprise
 683 unsupported, 0 uncredited refusals and 18 failures, plus 428 exclusions.
 Across records 4,088 distinct IDs pass including 12 permitted refusals. Of 701 modelling gaps in 93 generators, 570 need evidence, 15 translations, 29 measurement work and 87 had a blocked compiler route at this checkpoint.
 
-[Additional public designs](evidence/discovery/dec25/README.md#additional-public-designs-and-two-matching-exports) support [UpPart #24](https://github.com/pzfreo/partup/issues/24). The [0.2.0 controls](diagnostics/v020/README.md) reopen the 19 spheroids under #14. Next test prolate and oblate stock against boxes and other spheroids. The frozen binary still fails #15–19 despite upstream closures.
+[Additional public designs](evidence/discovery/dec25/README.md#additional-public-designs-and-two-matching-exports) support [PartUp #24](https://github.com/pzfreo/partup/issues/24). The [0.2.0 controls](diagnostics/v020/README.md) reopen the 19 spheroids under #14. Next test prolate and oblate stock against boxes and other spheroids. The frozen binary still fails #15–19 despite upstream closures.
 
-The [14 unequal chamfers](diagnostics/unequal/README.md) have a 2:1 ratio and skew contact lines. Parallel and homothetic rulings failed the numerical screen. No scores changed. Filed [UpPart #22](https://github.com/pzfreo/partup/issues/22) with an [independent pair](diagnostics/ring-seam/issue.md) where a remote change of meridian switches a root fillet between refusal and success. Repeated with fresh output paths. Build success alone leaves geometry unverified.
+The [14 unequal chamfers](diagnostics/unequal/README.md) have a 2:1 ratio and skew contact lines. Parallel and homothetic rulings failed the numerical screen. No scores changed. Filed [PartUp #22](https://github.com/pzfreo/partup/issues/22) with an [independent pair](diagnostics/ring-seam/issue.md) where a remote change of meridian switches a root fillet between refusal and success. Repeated with fresh output paths. Build success alone leaves geometry unverified.
 
 [Round 60](observed/families/coverage/README.md#partdown-2-round-60)
 added seven strict passes on c310fa9. Six pilot wins and the final crowned bar replayed at 1e-7. The three perpendicular ring cases remain uncredited. All 93 requests have standalone files.
@@ -320,7 +322,7 @@ Combined remains **3,011/5,217**. The **1,075 isolated wins** comprise
 683 unsupported, 0 uncredited refusals and 20 failures, plus 428 exclusions.
 Across records 4,086 distinct IDs pass including 12 permitted refusals. Of 703 modelling gaps in 94 generators, 570 need evidence, 15 translations, 31 measurement work and 87 have a blocked compiler route.
 
-[UpPart #21](https://github.com/pzfreo/partup/issues/21) reproduces the run_on parser rejection for chamfers and fillets. Added a subtractive loft control to [#20](https://github.com/pzfreo/partup/issues/20). All 19 remaining two-section lofts need moved intersections. The direct route requires placed planes. Ten unequal elliptic drum chamfers lack an exact offset construction. Next investigate the other 14 unequal treatments, the ring refusal and reader ambiguities.
+[PartUp #21](https://github.com/pzfreo/partup/issues/21) reproduces the run_on parser rejection for chamfers and fillets. Added a subtractive loft control to [#20](https://github.com/pzfreo/partup/issues/20). All 19 remaining two-section lofts need moved intersections. The direct route requires placed planes. Ten unequal elliptic drum chamfers lack an exact offset construction. Next investigate the other 14 unequal treatments, the ring refusal and reader ambiguities.
 
 The [expansion audit](observed/families/coverage/expansions60.csv) now covers 180 triples. The historical --through 52 report reproduces byte for byte.
 
@@ -331,7 +333,7 @@ Combined remains **3,011/5,217**. The **1,068 isolated wins** comprise
 690 unsupported, 0 uncredited refusals and 20 failures, plus 428 exclusions.
 Across records 4,079 distinct IDs pass including 12 permitted refusals. Of 710 modelling gaps in 96 generators, 579 need evidence, 32 translations, 31 measurement work and 68 compiler fixes.
 
-[UpPart #20](https://github.com/pzfreo/partup/issues/20) blocks the placed loft route for seven affine cones. See the [original example](diagnostics/placed-loft/issue.md). Check moving two-section lofts and grouped edge operations next.
+[PartUp #20](https://github.com/pzfreo/partup/issues/20) blocks the placed loft route for seven affine cones. See the [original example](diagnostics/placed-loft/issue.md). Check moving two-section lofts and grouped edge operations next.
 
 [Round 58](observed/families/coverage/README.md#partdown-2-round-58)
 added 11 strict passes with 94 standalone programs on c310fa9. All nine pilots and both expansion cases passed live and on replay at 1e-7.
@@ -340,7 +342,7 @@ Combined remains **3,011/5,217**. The **1,058 isolated wins** comprise
 700 unsupported, 0 uncredited refusals and 20 failures, plus 428 exclusions.
 Across records 4,069 distinct IDs pass including 12 permitted refusals. Of 720 modelling gaps in 96 generators, 596 need evidence, 32 translations, 31 measurement work and 61 compiler fixes.
 
-The 40 other slabs fail the linearity screen in both directions. [UpPart #19](https://github.com/pzfreo/partup/issues/19#issuecomment-8061146709) has a narrower midpoint control. Keep two-call drafted angles separate. Investigate affine maps of cylinders and cones, multi-edge selections and unequal setbacks next.
+The 40 other slabs fail the linearity screen in both directions. [PartUp #19](https://github.com/pzfreo/partup/issues/19#issuecomment-8061146709) has a narrower midpoint control. Keep two-call drafted angles separate. Investigate affine maps of cylinders and cones, multi-edge selections and unequal setbacks next.
 
 The 08:31 UTC [GitHub refresh](evidence/discovery/dec25/README.md#0831-utc-refresh) found no further matching files across 49 tracked repositories and four new leads.
 
@@ -351,7 +353,7 @@ Combined remains **3,011/5,217**. The **1,047 isolated wins** comprise
 711 unsupported, 0 uncredited refusals and 20 failures, plus 428 exclusions.
 Across records 4,058 distinct IDs pass including 12 permitted refusals. Of 731 modelling gaps in 98 generators, 596 need evidence, 43 translations, 31 measurement work and 61 compiler fixes.
 
-Filed [UpPart #19](https://github.com/pzfreo/partup/issues/19) with an [original control](diagnostics/saddle/issue.md) for a straight chamfer crossing a change of convexity. No scoring credit. Next check bilinear slabs and drafted angles.
+Filed [PartUp #19](https://github.com/pzfreo/partup/issues/19) with an [original control](diagnostics/saddle/issue.md) for a straight chamfer crossing a change of convexity. No scoring credit. Next check bilinear slabs and drafted angles.
 
 [Round 55](observed/families/coverage/README.md#partdown-2-round-55)
 added 19 strict passes on c310fa9. All nine pilots and ten expansion cases passed live and on replay. The three tangent transition groups are complete.
@@ -360,7 +362,7 @@ Combined remains **3,011/5,217**. The **1,017 isolated wins** comprise
 741 unsupported, 0 uncredited refusals and 20 failures, plus 428 exclusions.
 Across records 4,028 distinct IDs pass including 12 permitted refusals. Of 761 open modelling IDs in 108 generators, 596 need evidence, 73 need translations, 31 need measurement investigation and 61 have blocked compiler routes.
 
-[UpPart #18](https://github.com/pzfreo/partup/issues/18) reproduces the rejection of placed helical cuts even when the section coincides with xz(0). This is a route blocker for 30 helices and four thread runouts. #14 closed upstream, but the supplied wheel still fails its controls. Keep the next wheel checks separate from scoring.
+[PartUp #18](https://github.com/pzfreo/partup/issues/18) reproduces the rejection of placed helical cuts even when the section coincides with xz(0). This is a route blocker for 30 helices and four thread runouts. #14 closed upstream, but the supplied wheel still fails its controls. Keep the next wheel checks separate from scoring.
 
 Next investigate rounds riding a rod root or hole rim. The selection point lies on the original stock edge away from the tool. Keep the bowed-wall spline cases separate.
 
@@ -371,7 +373,7 @@ Combined remains **3,011/5,217**. The **998 isolated wins** comprise
 760 unsupported, 0 uncredited refusals and 20 failures, plus 428 exclusions.
 The combined and isolated records now cover 4,009 distinct passing cases including 12 permitted refusals. The 780 unresolved modelling IDs in 111 generators comprise 630 evidence gaps, 92 missing translations, 31 measurement investigations and 27 compiler blockers.
 
-The [25 December public evidence survey](evidence/discovery/dec25/README.md) covers 49 repositories. Filed [UpPart #16](https://github.com/pzfreo/partup/issues/16) for adding edge selections and [#17](https://github.com/pzfreo/partup/issues/17) for 3D grids in skin. The first blocks the direct route for six three-witness fillets. The second leaves curved interpolation unresolved. No STEP file was attributed to those forms. Keep version 3 examples separate.
+The [25 December public evidence survey](evidence/discovery/dec25/README.md) covers 49 repositories. Filed [PartUp #16](https://github.com/pzfreo/partup/issues/16) for adding edge selections and [#17](https://github.com/pzfreo/partup/issues/17) for 3D grids in skin. The first blocks the direct route for six three-witness fillets. The second leaves curved interpolation unresolved. No STEP file was attributed to those forms. Keep version 3 examples separate.
 
 Continue across rounds autonomously. Prioritize independent public evidence for spline or surface construction and test the remaining single-witness nested edges. Keep the two ring union B15 failures open. Recheck the three-edge controls on a newer supplied wheel before scoring leaning-wall treatments.
 
@@ -382,14 +384,14 @@ Combined remains **3,011/5,217**. The **987 isolated wins** comprise
 771 unsupported, 0 uncredited refusals and 20 failures, plus 428 exclusions.
 Across records, 3,998 distinct IDs pass including 12 permitted refusals. The 791 open modelling IDs in 112 generators comprise 630 evidence gaps, 109 missing translations, 31 measurement investigations and 21 compiler blockers. The 23 diagnostic reader recoveries remain uncredited.
 
-[Expansion audit](observed/families/coverage/expansions52.md) covered 156 triples through round 52. Of 110 successful triples, 91 had direct additions. All 112 then-open cases sharing a generator with a successful triple were reviewed. The three [horn retries](diagnostics/horn-placements/README.md) reproduced the previous outcomes. Filed [UpPart #15](https://github.com/pzfreo/partup/issues/15) for the partial cuts. The full horn B26 discrepancy remains unassigned.
+[Expansion audit](observed/families/coverage/expansions52.md) covered 156 triples through round 52. Of 110 successful triples, 91 had direct additions. All 112 then-open cases sharing a generator with a successful triple were reviewed. The three [horn retries](diagnostics/horn-placements/README.md) reproduced the previous outcomes. Filed [PartUp #15](https://github.com/pzfreo/partup/issues/15) for the partial cuts. The full horn B26 discrepancy remains unassigned.
 
 [Round 52](observed/families/coverage/README.md#partdown-2-round-52)
-closed all 16 cases across elliptical rim chamfers and elliptical foot and hole fillets and chamfers. All nine pilots and seven expansion cases passed live and on standalone replay at 1e-7 with c310fa9. All 88 requests have programs. No new UpPart defect was observed.
+closed all 16 cases across elliptical rim chamfers and elliptical foot and hole fillets and chamfers. All nine pilots and seven expansion cases passed live and on standalone replay at 1e-7 with c310fa9. All 88 requests have programs. No new PartUp defect was observed.
 Combined remains **3,011/5,217**. The **972 isolated wins** comprise
 943 unsupported, 14 refusals and 15 failures. Remaining gaps are
 786 unsupported, 0 uncredited refusals and 20 failures, plus 428 exclusions.
-Across the combined and isolated records, 3,983 distinct IDs pass, including 12 permitted refusals. The 806 open modelling cases span 112 generators. Of these, 630 need language evidence, 128 need translations, 29 need measurement work and 19 remain blocked on the half-ellipse route in UpPart #14. The 23 diagnostic reader recoveries remain uncredited.
+Across the combined and isolated records, 3,983 distinct IDs pass, including 12 permitted refusals. The 806 open modelling cases span 112 generators. Of these, 630 need language evidence, 128 need translations, 29 need measurement work and 19 remain blocked on the half-ellipse route in PartUp #14. The 23 diagnostic reader recoveries remain uncredited.
 
 [Round 51](observed/families/coverage/README.md#partdown-2-round-51)
 closed all three families. Nine pilots and five expansion cases passed at 1e-7 live and on standalone replay with c310fa9.
@@ -415,13 +417,13 @@ distinct from experimental selectors. Repeat archived horn cuts in
 a separate axis-contact group. No full benchmark has been run on
 the new wheel.
 
-Filed [UpPart #14](https://github.com/pzfreo/partup/issues/14).
+Filed [PartUp #14](https://github.com/pzfreo/partup/issues/14).
 [Ellipse subtraction and intersection](diagnostics/ellipse-band/README.md)
 still need support on c310fa9. The washer and half-section fail while
 the circular washer and single ellipse controls build.
 
 The [c310fa9 wheel](diagnostics/c310/README.md) builds all nine original
-controls for UpPart #5–13. Each gave a single valid solid with volume
+controls for PartUp #5–13. Each gave a single valid solid with volume
 within 1e-10 mm³ of the analytic calculation. The checksum was measured
 locally. Controls carry no benchmark credit. Prior combined and isolated
 verdicts stay pinned to their original compiler. Round 50 starts a
@@ -443,18 +445,18 @@ Across the two records 3,933 distinct IDs have a pass, including the
 families have been surveyed. Keep this Partdown 2 archive separate
 from experimental selectors and Partdown 3.
 
-Filed [UpPart #13](https://github.com/pzfreo/partup/issues/13) with
+Filed [PartUp #13](https://github.com/pzfreo/partup/issues/13) with
 [the original horn and controls](diagnostics/horn/issue.md). Both partial
 horn cuts refuse. The full horn builds but fails B26. See the
 [round 48 diagnostic](diagnostics/outer-sheet/README.md#round-48).
 
-Filed [UpPart #12](https://github.com/pzfreo/partup/issues/12) for
+Filed [PartUp #12](https://github.com/pzfreo/partup/issues/12) for
 [extrusion sides meeting cut walls](diagnostics/side-wall/issue.md).
 The sharp slot builds, but selecting its two convex vertical lips
 fails before geometry. The public witness is a different part.
 No score change from this diagnostic.
 
-Filed [UpPart #11](https://github.com/pzfreo/partup/issues/11) for
+Filed [PartUp #11](https://github.com/pzfreo/partup/issues/11) for
 [edges near a point](diagnostics/near/issue.md). The public Partdown 2
 spelling fails on the midpoint of a single straight edge. Retest the
 original coupon before trying partial joins. The drafted L also needs
@@ -464,7 +466,7 @@ angle β the two inward corner planes intersect parallel to
 in an ellipse for nonzero draft. A vertical circular corner substitution
 would change the rolling path. No new case credit.
 
-Filed [UpPart #10](https://github.com/pzfreo/partup/issues/10) for the
+Filed [PartUp #10](https://github.com/pzfreo/partup/issues/10) for the
 [unary edge selector](diagnostics/all-edges/issue.md). The sharp block
 builds and the public form fails to parse. No score change.
 [Joint compiler prompt for issues 5–13](diagnostics/compiler-session.txt)
@@ -522,7 +524,7 @@ Combined remains **3,011/5,217**. The **890 isolated wins** comprise
 861 unsupported, 0 uncredited refusals and 27 failures, plus 428 exclusions.
 Expand to all ten remaining tight chains.
 
-Filed [UpPart #9](https://github.com/pzfreo/partup/issues/9) for the
+Filed [PartUp #9](https://github.com/pzfreo/partup/issues/9) for the
 [blind pocket floor and walls selector](diagnostics/pocket-rim/issue.md).
 The sharp pocket builds. The documented selector is rejected.
 See the [compiler prompt](diagnostics/pocket-rim/compiler-prompt.txt).
@@ -550,7 +552,7 @@ Combined remains **3,011/5,217**. The **870 isolated wins** comprise
 871 unsupported, seven refusals and 30 failures, plus 428 exclusions.
 Next test single and paired placed rim selectors for the thin plates and two rounded prism families.
 
-Filed [UpPart #8](https://github.com/pzfreo/partup/issues/8) for the
+Filed [PartUp #8](https://github.com/pzfreo/partup/issues/8) for the
 [feature-pair fillet parser](diagnostics/feature-pair/issue.md).
 [Compiler prompt](diagnostics/feature-pair/compiler-prompt.txt).
 A fix would allow testing unique joined seams such as the union tee.
@@ -574,14 +576,14 @@ Combined remains **3,011/5,217**. The **864 isolated wins** comprise
 877 unsupported, seven refusals and 30 failures, plus 428 exclusions.
 Expand the internal threads to the fine-pitch nut. Then check the hex heads and remaining thread starts.
 
-Filed [UpPart #7](https://github.com/pzfreo/partup/issues/7) for a
+Filed [PartUp #7](https://github.com/pzfreo/partup/issues/7) for a
 [reproduced spline point-list parser rejection](diagnostics/spline-path/issue.md).
 The [114-source scan](evidence/discovery/README.md#follow-up-on-planar-profiles)
 found no explicit knot or degree keyword. The 186 open spline cases
 still require a basis or an exact geometric reduction. See the
 [compiler prompt](diagnostics/spline-path/compiler-prompt.txt). No score change.
 
-Filed [UpPart #6](https://github.com/pzfreo/partup/issues/6) for missing
+Filed [PartUp #6](https://github.com/pzfreo/partup/issues/6) for missing
 Partdown 2 ellipse support. The [independent example and public evidence](diagnostics/ellipse/issue.md)
 give full dimensions, centre and analytic mass. Both centred and default
 placements failed, while the rectangle control built. See the
@@ -601,7 +603,7 @@ five remaining apple and rounded polygon controls. The diagnostic build
 now clears 22 of 23 matched failures. All 22 stay open in the pinned
 ledger, which checks them by ID. No compiler change or benchmark credit.
 
-Filed [UpPart #5](https://github.com/pzfreo/partup/issues/5) for a
+Filed [PartUp #5](https://github.com/pzfreo/partup/issues/5) for a
 reproducible parser rejection of the public helical sweep form.
 [Evidence](evidence/discovery/helical-motion.md) and [compiler prompt](diagnostics/helical-sweep/compiler-prompt.txt)
 are recorded. This issue counts for no passes. Round 41 is investigating
@@ -631,7 +633,7 @@ cleared all nine round 39 failures in a **diagnostic build only**.
 The independent control went from 865 disagreed and 234 ambiguous
 to zero of each. The original reader, judge and scores are unchanged.
 The local [reader handover](diagnostics/outer-sheet/reader-prompt.txt)
-is for Quiddity, separate from the UpPart issues. A versioned reader
+is for Quiddity, separate from the PartUp issues. A versioned reader
 fix is needed before considering a new scoring baseline.
 
 [Open work](observed/families/coverage/open.csv) reconciles all 925
@@ -763,7 +765,7 @@ additional strict wins, 706 previously unsupported and five previously
 refused. **1,023** unsupported IDs remain open. Combined stays at
 3,011/5,217. No full run, push or CI.
 
-Filed [UpPart #4](https://github.com/pzfreo/partup/issues/4) with an
+Filed [PartUp #4](https://github.com/pzfreo/partup/issues/4) with an
 independent [two-extrusion example](diagnostics/short-flat/Two.part).
 The [compiler prompt](diagnostics/short-flat/compiler-prompt.txt)
 is ready for a separate compiler session. Keep the four round 26
@@ -808,7 +810,7 @@ Rounds 14–24 together recorded 1,135 programs for 1,539 requests across
 cases and two B15 failures. Round 23 handles six linear spline prisms,
 seven within-limit similarities and three box edges. Round 24 handles
 13 corner edits including the prescribed equal-radius limit. No new
-UpPart defect. Next investigate the two wider-than-first rounds beyond
+PartUp defect. Next investigate the two wider-than-first rounds beyond
 the equal-radius limit, the unresolved turned shoulder and remaining
 partial edge chains. Look for independently exact constructions before
 expanding. The largest open groups still require general spline
@@ -825,7 +827,7 @@ now traces the first two clean rays at an incorrect point in rounds 3
 and 22. The locked reader counts intersections on the excluded inner
 sheet of an outer-only STEP face. Retain both B15 failures until a
 reader fix can be tested independently. The separate rounded cap B15
-ambiguity still needs isolation. No new UpPart issue justified.
+ambiguity still needs isolation. No new PartUp issue justified.
 Next investigate exact reductions for overlapping turned shoulders,
 straight spline special cases and affine transforms.
 
@@ -855,7 +857,7 @@ straight chord and failed B14. Trimming at the chord fixed the translation.
 Round 18 added 23 strict results on stopped valley fillets, consecutive
 rounds on a prism and edges crossing openings. Next investigate placed
 sweeps, equal curved sections and circular special cases of conics.
-No new UpPart defect established.
+No new PartUp defect established.
 
 ### Earlier checkpoints
 
@@ -898,7 +900,7 @@ and checks that no success is counted twice.
   Check inventory groups before freezing. Keep reader diagnostics
   separate from score-bearing replay.
 
-Filed [UpPart #3](https://github.com/pzfreo/partup/issues/3) after
+Filed [PartUp #3](https://github.com/pzfreo/partup/issues/3) after
 reproducing the independently derived full-turn orientation failure.
 Retest with a corrected wheel. No other compiler defect established here.
 
@@ -931,7 +933,7 @@ source additions plus 31 STEP paths relative to the previous UTC day.
 Three public pairs have observations with provenance. The owner permits
 published Partdown and accompanying STEP for compiler and conformance
 language research. Exclude private results and locally run ShapeKit outputs.
-UpPart outputs are allowed. Retain independently derived benchmark answers.
+PartUp outputs are allowed. Retain independently derived benchmark answers.
 No compiler repository changes. The independent moved-plate compiler
 handover below remains outstanding.
 
@@ -1039,7 +1041,7 @@ selected face sets before expanding. The three exact reductions cover only
 grooves, bosses and spherical caps. Keep other edits unsupported until
 independently justified. Preserve the spline and sweep evidence gaps.
 
-The supplied uppart-cli wheel is installed in a workspace-local Python 3.12
+The supplied PartUp CLI wheel is installed in a workspace-local Python 3.12
 environment. In this workspace run `source /workspace/scratch/activate-partdown`
 to select the native executable and local Rust 1.101.0. Pip verified the
 wheel digest. The package reports ec626ea0733bd74c05dd694f780d33728f906f50.
@@ -1060,7 +1062,7 @@ extensions. Six standalone stock and healed programs passed evidence
 validation. The remaining six lack sufficient evidence for exact bicubic
 heights, placed partial turns or path sweeps. No compilation, judge verdict,
 expansion or score change. Use the isolated healing command in the linked
-notes when a supplied default UpPart binary and stable Rust are available.
+notes when a supplied default PartUp binary and stable Rust are available.
 The bridge change is opt-in and unbuilt. No compiler defect established.
 
 ## Audit at 9d4a776f before the next nine
@@ -1075,7 +1077,7 @@ Compared combined live and replay CSVs by ID, all 5217 outcomes and tiers
 agree, two refusal texts differ. No benchmark rerun. The next frozen groups
 are face deletion and healing (78), height fields (65) and path sweeps (57).
 Their nine inputs are present in observed/families/reports/models.json.gz.
-No supplied UpPart executable or Rust toolchain found here.
+No supplied PartUp executable or Rust toolchain found here.
 
 The largest previously investigated unsupported families remain splines
 (204), joined edges (171) and cut or nested edges (138). Revisit joined
@@ -1088,9 +1090,9 @@ references also checked out.
 
 ## Verified combined baseline
 
-The [combined recording](results/combined) with UpPart ec626ea reached 3011/5217 (2999 strict, 12 permitted refusals). All 2793 prior passes held. The previous native compiler reached 3003 with the combined translations, including all 180 distinct pilot wins and 30 other strict passes. Strict containment recovered three empty box cuts and separating tangent cuts recovered five refusals. All 32899 files passed the evidence validator and parsed with default features. The independent replay of suite commit 1ed126c4 matched all 5217 outcomes and tiers. Only two moved plate refusal messages differ in wording. See results/combined in partdown-conformance for both raw reports. Replay with suite/run.py and compare using suite/verify.py.
+The [combined recording](results/combined) with PartUp ec626ea reached 3011/5217 (2999 strict, 12 permitted refusals). All 2793 prior passes held. The previous native compiler reached 3003 with the combined translations, including all 180 distinct pilot wins and 30 other strict passes. Strict containment recovered three empty box cuts and separating tangent cuts recovered five refusals. All 32899 files passed the evidence validator and parsed with default features. The independent replay of suite commit 1ed126c4 matched all 5217 outcomes and tiers. Only two moved plate refusal messages differ in wording. See results/combined in partdown-conformance for both raw reports. Replay with suite/run.py and compare using suite/verify.py.
 
-Keep 35 failures, 14 uncredited refusals, 1729 unsupported and 428 excluded visible. Investigate the ten tight chains with four Q11 creases, eight moved plate refusals and B15 offset ambiguity documented in the report. Leave answers and tolerances untouched. Use only independent public evidence and default native Rust. The new UpPart docs/dec24-designs.tsv registers 38 more public files, 13 using additive loft lists. R085a covers named sections only. Keep general curved interpolation inferred.
+Keep 35 failures, 14 uncredited refusals, 1729 unsupported and 428 excluded visible. Investigate the ten tight chains with four Q11 creases, eight moved plate refusals and B15 offset ambiguity documented in the report. Leave answers and tolerances untouched. Use only independent public evidence and default native Rust. The new PartUp docs/dec24-designs.tsv registers 38 more public files, 13 using additive loft lists. R085a covers named sections only. Keep general curved interpolation inferred.
 
 The [sections trial](observed/families/sections) passed one of three per group. No expansion or credit in the combined run. Next try the frozen triples for face deletion and healing (78), height fields (65) and path sweeps (57). The largest remaining gaps are spline boundaries (204), joined solid edges (171) and cut or nested solid edges (138). Seek public spline control semantics and split edge cases by contact geometry. Older counts and plans below are historical.
 
@@ -1102,7 +1104,7 @@ The next three modelling triples reached 3/3 on partial edge selections, 2/3 on 
 
 ## Standalone Springcraft suite
 
-Use [suite/README.md](suite/README.md) for builds, comparison and re-recording. The portable suite was recorded at b937445 and evaluated with default UpPart 62762f6. Every one of 5217 IDs has a folder, index and outcome. There were 48275 requests including 14088 repeats. The 32506 files in 3875 folders match the old archived bytes. The remaining folders cover exclusions and tests without a translated build. The three unused archived programs were calibration only. No pilots, translator changes, experimental features or check changes contributed.
+Use [suite/README.md](suite/README.md) for builds, comparison and re-recording. The portable suite was recorded at b937445 and evaluated with default PartUp 62762f6. Every one of 5217 IDs has a folder, index and outcome. There were 48275 requests including 14088 repeats. The 32506 files in 3875 folders match the old archived bytes. The remaining folders cover exclusions and tests without a translated build. The three unused archived programs were calibration only. No pilots, translator changes, experimental features or check changes contributed.
 
 The live recording matched the historical report including reasons. The [standalone replay](results/standalone) matched every outcome and result. There were 2793 passes, 26 failures, 11 refusals, 1959 unsupported and 428 excluded. Five self-crossing profiles have different refusal wording, documented with links in the report. An interrupted checkpoint with two missing cases resumed to a byte-identical CSV.
 
@@ -1122,7 +1124,7 @@ Four families passed all three samples. The pilot then passed 105 of their other
 
 Next isolate ambiguous STEP classification for offset-past-holes-e6f7afc6cf60f80f and the moved refusal for fillet-plate-all-edges-at-half-thickness-013968220f283b30. Review two unscored invalid inputs that built. For broader coverage, prioritise spline boundaries (204), joined solid edges (182) and cut or nested solid edges (154). Use the existing samples first. Run the full original suite before promoting pilot gains. See observed/families/README.md for the full list and commands.
 
-Default UpPart 62762f6 with the observed adapter passed **2793/5217 (53.54%)** original Springcraft 3.1.1 seed-1 IDs. There were 2781 strict 1e-7 passes and 12 permitted limit refusals. Keep 26 failures, 11 refusals, 1959 unsupported and 428 exclusions visible. The 249 rejection policies and 179 STEP cases have no credited pass. The 326 public texts matched their registered hashes. This is independent public design evidence, with no claim of official Anthropic verification. No experimental syntax or Open CASCADE was used.
+Default PartUp 62762f6 with the observed adapter passed **2793/5217 (53.54%)** original Springcraft 3.1.1 seed-1 IDs. There were 2781 strict 1e-7 passes and 12 permitted limit refusals. Keep 26 failures, 11 refusals, 1959 unsupported and 428 exclusions visible. The 249 rejection policies and 179 STEP cases have no credited pass. The 326 public texts matched their registered hashes. This is independent public design evidence, with no claim of official Anthropic verification. No experimental syntax or Open CASCADE was used.
 
 Use partdown-conformance/observed/README.md to reproduce the full run and audit the reports. The original judge saw 4789 IDs. Archive and CSV integrity checks cover all 31245 distinct programs and 5217 verdict rows. Of the original 3150 gaps, 938 passed. The 387 shared examples overlap the frozen set and 386 passed the full test. The reversed operand check for case-0345 failed topology validation. Reproduced the refusal with the default CLI on the archived reverse-intersection file. Preserve all answers and tolerances.
 
@@ -1138,7 +1140,7 @@ The 3150 previously unmapped cases include 1830 unsupported, 369 excluded, 9 fai
 
 ## Default language boundary
 
-Keep UpPart's `experimental` Cargo feature off for Partdown conformance. The four opt-in proposals are `edges(at:…)`, `directEdit`, `precisionSweep` and `readStep`. Keep them available for feedback to Anthropic. Do not count these trials toward Partdown coverage. The goal is compatibility with independently evidenced syntax, even if some Springcraft requests cannot be expressed.
+Keep PartUp's `experimental` Cargo feature off for Partdown conformance. The four opt-in proposals are `edges(at:…)`, `directEdit`, `precisionSweep` and `readStep`. Keep them available for feedback to Anthropic. Do not count these trials toward Partdown coverage. The goal is compatibility with independently evidenced syntax, even if some Springcraft requests cannot be expressed.
 
 In partdown-conformance, `examples/` is the byte-for-byte OBSERVED shared suite including its manifest. Keep `cases/` unchanged for historical comparisons. The former supplement now lives in `experimental/` with its own examples, archive and reports. The live adapter still uses the separate `supplement` Cargo feature. Run the default compiler on the main examples and use an explicitly enabled compiler for the experimental suite. Next investigate existing syntax for gaps with public design evidence before adding to the standard set.
 
@@ -1150,17 +1152,17 @@ Count original seed-1 IDs separately. The frozen 5452 programs map to 2067 of 52
 
 The new supplement maps 3150 previously empty IDs to 5482 additional programs. The join audit against the original expanded archive finds exactly 5217 distinct IDs. Of the 3150, 2475 request modelling operations, 299 supply query operands and query metadata, 190 require rejection, 185 read or sew STEP, and one checks validation. The 33 NIST dependencies are external. Only 408 of these 3150 use exclusively the basic translator, including 292 query inputs. That is a syntax inventory, not public confirmation. Do not add these counts to the evidence scores.
 
-The original Springcraft judge passed **3,078 of 3,150 additional IDs (97.71%)** using native UpPart 0fb61a7 and the experimental adapter. It recorded 68 failures and 4 refusals from compiler timeouts. Of the failures, 39 report ambiguous STEP points. No requests were unsupported and none crashed. The passes include 2,883 at 1e-7, 190 required rejections and 5 permitted refusals.
+The original Springcraft judge passed **3,078 of 3,150 additional IDs (97.71%)** using native PartUp 0fb61a7 and the experimental adapter. It recorded 68 failures and 4 refusals from compiler timeouts. Of the failures, 39 report ambiguous STEP points. No requests were unsupported and none crashed. The passes include 2,883 at 1e-7, 190 required rejections and 5 permitted refusals.
 
-All 5482 files parsed. A complete standalone build at 600 seconds per file recorded 5156 exports, 117 empty Boolean diagnostics and 209 other diagnostics including all 190 negative cases. The 33 locally restored NIST inputs matched their hashes. See experimental/README.md in partdown-conformance for reproduction. Check experimental/reports/issues.csv for unresolved IDs and the compressed JSON for individual checks. The adapter now preserves grouped tools after edits and uses affine_join for a union with a transformed copy of the same source. This resolved 20 unsupported mirror joins. UpPart passed 92 default and 88 no-default Rust tests and strict Clippy.
+All 5482 files parsed. A complete standalone build at 600 seconds per file recorded 5156 exports, 117 empty Boolean diagnostics and 209 other diagnostics including all 190 negative cases. The 33 locally restored NIST inputs matched their hashes. See experimental/README.md in partdown-conformance for reproduction. Check experimental/reports/issues.csv for unresolved IDs and the compressed JSON for individual checks. The adapter now preserves grouped tools after edits and uses affine_join for a union with a transformed copy of the same source. This resolved 20 unsupported mirror joins. PartUp passed 92 default and 88 no-default Rust tests and strict Clippy.
 
 Next isolate ambiguous STEP classifications using independent analytic controls, starting with thin annular walls, spline chamfers and fillets. Check the eight stretch failures against the affine transform, then investigate spheroid mass and classification, the sewn ball, and spline build cost under the unchanged live time limit. Temporary face splitting did not fix the thin-wall or spheroid probes. Do not infer a cause from a failing measurement alone. Recheck whole cohorts after changes. Run the other 2067 original IDs through the same adapter before reporting any combined live score.
 
-Engineering decisions include checking edge witnesses against trimmed physical edges, retaining signed sphere radii and real hole loops, periodic controls for single B-spline loops, separate full affine and rigid operations and restricted sibling STEP paths. Imported STEP and new editing syntax are experimental. Known limits include empty intersections, some blends at their limits, complex spline operations and STEP readback. Run the four original controls in UpPart tests/extensions.rs and the complete Rust checks before publishing changes. Keep the frozen manifests, expected answers, original judge and tolerances unchanged.
+Engineering decisions include checking edge witnesses against trimmed physical edges, retaining signed sphere radii and real hole loops, periodic controls for single B-spline loops, separate full affine and rigid operations and restricted sibling STEP paths. Imported STEP and new editing syntax are experimental. Known limits include empty intersections, some blends at their limits, complex spline operations and STEP readback. Run the four original controls in PartUp tests/extensions.rs and the complete Rust checks before publishing changes. Keep the frozen manifests, expected answers, original judge and tolerances unchanged.
 
 ## Native Rust milestone
 
-[UpPart 3077983](https://github.com/pzfreo/partup/tree/30779832030d96fea4fd64e0f66ef90f30994506) passes **5452/5452 expanded and 387/387 shared** with the locked verifier, without Open Cascade. Expanded comprises 5387 observed and 65 inferred programs. All 59 required rejections are included. Shared overlaps expanded. Follow [evidence/README.md](evidence/README.md) for exact reproduction and [the compiler handover](https://github.com/pzfreo/partup/blob/30779832030d96fea4fd64e0f66ef90f30994506/HANDOVER.md) for the geometry decisions. No reference data, input, scorer, tolerance or evidence classification changed.
+[PartUp 3077983](https://github.com/pzfreo/partup/tree/30779832030d96fea4fd64e0f66ef90f30994506) passes **5452/5452 expanded and 387/387 shared** with the locked verifier, without Open Cascade. Expanded comprises 5387 observed and 65 inferred programs. All 59 required rejections are included. Shared overlaps expanded. Follow [evidence/README.md](evidence/README.md) for exact reproduction and [the compiler handover](https://github.com/pzfreo/partup/blob/30779832030d96fea4fd64e0f66ef90f30994506/HANDOVER.md) for the geometry decisions. No reference data, input, scorer, tolerance or evidence classification changed.
 
 All ten failures in ef8fd53 reproduced, then passed after native partition of periodic trims. See evidence/scores/native-changes.csv. Separate solids must stay separate. Regression tests cover a clipped ring with a disconnected pad, a pole-bearing spindle and a short tip. The 15 evidence tests check archived inputs and recorded results. The legacy split-scores files remain a historical comparison. Use evidence/scores for native work.
 
@@ -1168,7 +1170,7 @@ Next seek independent evidence for 59 rejection contracts, three placed partial 
 
 ## Previous runs at ef8fd53
 
-Start with [evidence/README.md](evidence/README.md) and [UpPart HANDOVER.md](https://github.com/pzfreo/partup/blob/5d1954ba0df687472c06ff786da4a128cea2c6ec/HANDOVER.md). Use UpPart 5d1954b and the locked partdown-measure from the benchmark checkout. Preserve clean-room independence, all reference answers and all tolerances. No other compiler or reference geometry supplies language evidence.
+Start with [evidence/README.md](evidence/README.md) and [PartUp HANDOVER.md](https://github.com/pzfreo/partup/blob/5d1954ba0df687472c06ff786da4a128cea2c6ec/HANDOVER.md). Use PartUp 5d1954b and the locked partdown-measure from the benchmark checkout. Preserve clean-room independence, all reference answers and all tolerances. No other compiler or reference geometry supplies language evidence.
 
 Relative to conformance 8f5177d the tangent cylinder now passes natively. The native run passed **5442/5452**. Six random-chain programs still disagree on containment and four lemons-and-apples programs lack mass. See evidence/scores/all-programs.csv. The split-face run passed **5452/5452** with the same program archive, manifests, scorer and verifier. Both passed the overlapping shared suite **387/387**. The complete native and split-face runs were independent local builds of every input. CI checks regeneration, recorded entries and checksums separately.
 

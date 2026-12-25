@@ -10,7 +10,7 @@
 
 [All verdicts](outcomes.csv) · [Source links](matches.csv) · [444 distinct validated programs](inputs.tar.gz) · [Sample judge report](sample.json.gz) · [Follow-up judge report](remaining.json.gz)
 
-Each passing case has a source match for the initial shape and every requested edit in the original pose. Both reports use the pinned Springcraft 3.1.1 judge, seed 1, and default native UpPart. No answers, tolerances or language rules changed. The adapter receives only modelling requests. The report and sample IDs never enter the construction code.
+Each passing case has a source match for the initial shape and every requested edit in the original pose. Both reports use the pinned Springcraft 3.1.1 judge, seed 1, and default native PartUp. No answers, tolerances or language rules changed. The adapter receives only modelling requests. The report and sample IDs never enter the construction code.
 
 ## Joined solid edges
 

@@ -114,13 +114,13 @@ def run(manifest, root, phase):
                PARTDOWN_DIRECT_SHELF="transverse" if manifest.stem=="shelves" else "near",
                PARTDOWN_DIRECT_TAPER="turned" if manifest.stem in ("frustums","turned","components") else "draft",
                PARTDOWN_DIRECT_ROOTS="sharp" if manifest.stem in ("shoulders","meridians") else "original")
-    assert not any(env.get(k) for k in ("PARTDOWN_OCCT_POINTS","UPPART_POINT_EDGES",
+    assert not any(env.get(k) for k in ("PARTDOWN_OCCT_POINTS","PARTUP_POINT_EDGES",
                    "PARTDOWN_FAMILY_PILOT","PARTDOWN_SECTIONS_TRIAL","PARTDOWN_HEALING_TRIAL",
                    "PARTDOWN_CONTACTS_TRIAL"))
-    live = batch(ids,dict(env,PARTDOWN_SUITE_MODE="record"),env["UPPART"],"3.1.1",folder)
+    live = batch(ids,dict(env,PARTDOWN_SUITE_MODE="record"),env["PARTUP"],"3.1.1",folder)
     audit(folder,chosen,live)
     print("live",Counter(v[:2] for v in live.values()),flush=True)
-    driver = json.dumps([str(ADAPTER.with_name("uppart-driver"))])
+    driver = json.dumps([str(ADAPTER.with_name("partup-driver"))])
     replay = batch(ids,dict(env,PARTDOWN_SUITE_MODE="replay"),driver,"3.1.1",folder)
     audit(folder,chosen,replay)
     for i in ids:

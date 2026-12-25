@@ -73,7 +73,7 @@ def check(entry, args):
     except subprocess.CalledProcessError as exc:
         error = exc.stderr.decode(errors="replace")[:500]
         if stage == "build" and exc.returncode == 1 and not step.exists():
-            # These diagnostics are specific to the optional UpPart adapter.
+            # These diagnostics are specific to the optional PartUp adapter.
             reason = error.partition(".part:")[2]
             if reject and reason.startswith(
                 (
@@ -105,9 +105,9 @@ def main():
         "steps", type=Path, help="STEP directory using matching filename stems"
     )
     parser.add_argument(
-        "--build", action="store_true", help="create a new STEP directory with UpPart"
+        "--build", action="store_true", help="create a new STEP directory with PartUp"
     )
-    parser.add_argument("--compiler", default="uppart")
+    parser.add_argument("--compiler", default="partup")
     parser.add_argument("--verifier", default="target/release/partdown-measure")
     parser.add_argument("--report", type=Path, required=True)
     parser.add_argument("--jobs", type=int, default=1)

@@ -1,6 +1,6 @@
 # Can the knot samples supply the public point list?
 
-[UpPart #71](https://github.com/pzfreo/partup/issues/71) ·
+[PartUp #71](https://github.com/pzfreo/partup/issues/71) ·
 [Control and provenance](issue.md) · [Per-profile measurements](chords.csv)
 
 The [four-point test](chords.part) separates chord length from uniform
@@ -38,7 +38,7 @@ tail -n +2 diagnostics/closed-spline/chords.csv | cut -d, -f1 | sort -u |
   original/target/release/examples/curve_inputs |
   python3 diagnostics/closed-spline/check.py | diff - diagnostics/closed-spline/chords.csv
 dir=$(mktemp -d)
-"$UPPART" build diagnostics/closed-spline/chords.part -o "$dir/chords.step"
+"$PARTUP" build diagnostics/closed-spline/chords.part -o "$dir/chords.step"
 original/target/release/examples/oval_mass "$dir/chords.step"
 ~~~
 

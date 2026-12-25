@@ -4,13 +4,13 @@
 
 [Public search and published STEP observations](discovery/README.md) · [Provenance](discovery/pairs.csv)
 
-[UpPart’s rotary review](https://github.com/pzfreo/partup/blob/10d21c845a86775e3e835f1bd774bd4d63599164/docs/rotary.md) documents the public design evidence for full turns on explicit frames, ordered addition, subtraction and rotary intersection. See also the [placement review](https://github.com/pzfreo/partup/blob/10d21c845a86775e3e835f1bd774bd4d63599164/docs/place.md) and [rule register](https://github.com/pzfreo/partup/blob/10d21c845a86775e3e835f1bd774bd4d63599164/docs/language-audit.md). The compiler already implemented these operations.
+[PartUp’s rotary review](https://github.com/pzfreo/partup/blob/10d21c845a86775e3e835f1bd774bd4d63599164/docs/rotary.md) documents the public design evidence for full turns on explicit frames, ordered addition, subtraction and rotary intersection. See also the [placement review](https://github.com/pzfreo/partup/blob/10d21c845a86775e3e835f1bd774bd4d63599164/docs/place.md) and [rule register](https://github.com/pzfreo/partup/blob/10d21c845a86775e3e835f1bd774bd4d63599164/docs/language-audit.md). The compiler already implemented these operations.
 
 [Programs and manifests](programs.tar.gz) · [Scores](scores/summary.json) · [Remaining cases](scores/unrewritten.csv) · [Rotary changes](scores/rotary-changes.csv) · [Geometry comparison](scores/rotary-geometry.csv) · [Historical failure diagnostics](scores/rotary-occt.csv)
 
 The programs are modified translations of the benchmark inputs described in the repository [NOTICE](../NOTICE). The original suites remain available.
 
-## Native Rust on [UpPart 3077983](https://github.com/pzfreo/partup/tree/30779832030d96fea4fd64e0f66ef90f30994506)
+## Native Rust on [PartUp 3077983](https://github.com/pzfreo/partup/tree/30779832030d96fea4fd64e0f66ef90f30994506)
 
 | Suite | OBSERVED | INFERRED | Total |
 |---|---:|---:|---:|
@@ -23,7 +23,7 @@ The [ten status changes](scores/native-changes.csv) are all recoveries. The six 
 
 The [Rust writer](https://github.com/pzfreo/partup/blob/30779832030d96fea4fd64e0f66ef90f30994506/src/step/partition.rs) partitions trimmed periodic faces using SpringRep. It splits individual solids, matches contact edges, removes internal cut faces and sews the exterior. It checks topology, names, bounds, centroid, area and volume before accepting a new representation. This export operates independently of any reference data. Neither building nor scoring requires Open Cascade.
 
-## Historical STEP transfer on [UpPart 5d1954b](https://github.com/pzfreo/partup/tree/5d1954ba0df687472c06ff786da4a128cea2c6ec)
+## Historical STEP transfer on [PartUp 5d1954b](https://github.com/pzfreo/partup/tree/5d1954ba0df687472c06ff786da4a128cea2c6ec)
 
 | Exporter | Expanded OBSERVED | Expanded INFERRED | Expanded total | Shared |
 |---|---:|---:|---:|---:|
@@ -73,7 +73,7 @@ At the rotary milestone the pinned reader reported point failures on six random-
 The inputs come from [partdown-conformance at daeb8ed](https://github.com/pzfreo/partdown-conformance/tree/daeb8edb1bc4e62251fef3cb6dd23bd75feb82c0). This covers cases/ and results/expanded.tar.gz, excluding archived releases and live generators. The archive SHA-256 is bef9f13357564fb6915d39613ed2d223d6385932101b739d4825e07016fe83a1.
 
 
-Use Python 3.11+, the [release binary built from UpPart 3077983](https://github.com/pzfreo/partup/tree/30779832030d96fea4fd64e0f66ef90f30994506) and partdown-measure built from the benchmark revision with its locked dependencies (Quiddity 0.7.3). Put the binaries on PATH. From this directory, with BENCH pointing to the pinned benchmark checkout, run
+Use Python 3.11+, the [release binary built from PartUp 3077983](https://github.com/pzfreo/partup/tree/30779832030d96fea4fd64e0f66ef90f30994506) and partdown-measure built from the benchmark revision with its locked dependencies (Quiddity 0.7.3). Put the binaries on PATH. From this directory, with BENCH pointing to the pinned benchmark checkout, run
 
 ```sh
 sha256sum -c SHA256SUMS
@@ -87,12 +87,12 @@ diff -qr programs regenerated
 python3 tools/score.py regenerated new-scores --jobs 4
 ```
 
-The commands above reproduce the current native results. For the historical optional profile only, use a Python 3.12 virtual environment and set UPPART_ROOT to a separate release build of UpPart 5d1954b.
+The commands above reproduce the current native results. For the historical optional profile only, use a Python 3.12 virtual environment and set PARTUP_ROOT to a separate release build of PartUp 5d1954b.
 
 ```sh
 python -m pip install --only-binary=:all: cadquery-ocp==7.8.1.1.post1
-export UPPART="$UPPART_ROOT/target/release/uppart"
-python tools/score.py regenerated new-split-scores --jobs 4 --compiler "$UPPART_ROOT/tools/uppart_split.py"
+export PARTUP="$PARTUP_ROOT/target/release/partup"
+python tools/score.py regenerated new-split-scores --jobs 4 --compiler "$PARTUP_ROOT/tools/uppart_split.py"
 ```
 
 The scorer calls the bundled upstream check function with a fresh temporary STEP directory for every program. It checks that the two subsets exhaust each original manifest and that each entry equals its original. Use fresh output directories.

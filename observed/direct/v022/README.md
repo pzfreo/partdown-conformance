@@ -1,4 +1,4 @@
-# Additional direct operations on UpPart 0.2.2
+# Additional direct operations on PartUp 0.2.2
 
 These attempts are separate from the [0.2.1 baseline](../README.md)
 and the [release recheck](../../../diagnostics/release022/README.md).

@@ -873,14 +873,14 @@ def plan(pilot="rims"):
 
 def trial(folder, ids, mode, pilot):
     compiler = Path(
-        os.environ.get("UPPART", ROOT.parent / "uppart/target/release/uppart")
+        os.environ.get("PARTUP", ROOT.parent / "partup/target/release/partup")
     ).resolve()
     env = dict(
         os.environ,
         PARTDOWN_SUITE_MODE=mode,
         PARTDOWN_CASES=str(folder / "cases"),
         PARTDOWN_TIMEOUT="60",
-        UPPART=str(compiler),
+        PARTUP=str(compiler),
     )
     pilot = EXPANSIONS.get(pilot, pilot)
     if pilot in ("round19", "round20", "round21", "round28", "round30", "round38", "round47", "round51", "round58", "round62", "round63", "round64", "round65", "round66", "round67", "round68", "round69", "round70", "round71", "round72", "round73", "round74", "round76", "round79", "round80", "round81", "round82", "round83"):
@@ -905,7 +905,7 @@ def trial(folder, ids, mode, pilot):
     arg = (
         str(compiler)
         if mode == "record"
-        else json.dumps([str(ADAPTER.with_name("uppart-driver"))])
+        else json.dumps([str(ADAPTER.with_name("partup-driver"))])
     )
     result = batch(sorted(ids), env, arg, "3.1.1", folder)
     print(mode, Counter((ids[k], v[1]) for k, v in result.items()), flush=True)
@@ -917,7 +917,7 @@ def run(folder, replay_only=False, pilot="rims"):
         os.getenv(k)
         for k in (
             "PARTDOWN_OCCT_POINTS",
-            "UPPART_POINT_EDGES",
+            "PARTUP_POINT_EDGES",
             "PARTDOWN_FAMILY_PILOT",
             "PARTDOWN_SECTIONS_TRIAL",
             "PARTDOWN_HEALING_TRIAL",

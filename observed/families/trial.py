@@ -14,7 +14,7 @@ ROOT = HERE.parents[1]
 
 def run(folder, cli, adapter, baseline):
     if not __debug__ or any(
-        os.getenv(key) == "1" for key in ("PARTDOWN_OCCT_POINTS", "UPPART_POINT_EDGES")
+        os.getenv(key) == "1" for key in ("PARTDOWN_OCCT_POINTS", "PARTUP_POINT_EDGES")
     ):
         raise ValueError("use the native compiler with validation enabled")
     with (HERE / "inventory.csv").open() as f:
@@ -98,7 +98,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("folder", type=Path)
     parser.add_argument(
-        "--cli", type=Path, default=ROOT.parent / "uppart/target/release/uppart"
+        "--cli", type=Path, default=ROOT.parent / "partup/target/release/partup"
     )
     parser.add_argument(
         "--adapter",

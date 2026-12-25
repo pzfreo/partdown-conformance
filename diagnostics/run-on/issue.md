@@ -1,4 +1,4 @@
-Linux x86-64 default UpPart CLI c310fa9ab6861a49434c8ad2daddef67e5749b8e. Save as `tab.part` and run `uppart build tab.part -o tab.step`. Change just chamfer to fillet and use a second output path.
+Linux x86-64 default PartUp CLI c310fa9ab6861a49434c8ad2daddef67e5749b8e. Save as `tab.part` and run `partup build tab.part -o tab.step`. Change just chamfer to fillet and use a second output path.
 
 ```text
 partdown 2

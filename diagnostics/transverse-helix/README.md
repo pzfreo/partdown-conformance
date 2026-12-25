@@ -17,7 +17,7 @@ below XY at −z₀−h, with the section pre-rotated by −T. Mirror in XY
 and remove the negative half. At height z₀+s the phase becomes
 −T + (h−s)T/h = −sT/h.
 
-| Original program | Expected volume (mm³) | UpPart 0.2.0 and pinned reader |
+| Original program | Expected volume (mm³) | PartUp 0.2.0 and pinned reader |
 |---|---:|---:|
 | [Two turns](spiralXY.part) | 2π | 6.283185307157731 |
 | [Two-turn cut](socket.part) | 8000 − 2π | 7993.7168146928425 |
@@ -25,13 +25,13 @@ and remove the negative half. At height z₀+s the phase becomes
 | [Two turns followed by ¼](double.part) | 8000 − 9π/4 | 7992.931416529445 |
 | [Mirror then trim](mirrored.part) | 2π | 6.283185307157711 |
 
-The [101-turn diagnostic](issue.md) is [UpPart #57](https://github.com/pzfreo/partup/issues/57).
+The [101-turn diagnostic](issue.md) is [PartUp #57](https://github.com/pzfreo/partup/issues/57).
 These are independent controls outside the benchmark.
 
 ```sh
 folder=$(mktemp -d)
 for name in spiralXY socket dense double mirrored; do
-    "$UPPART" build "diagnostics/transverse-helix/$name.part" -o "$folder/$name.step"
+    "$PARTUP" build "diagnostics/transverse-helix/$name.part" -o "$folder/$name.step"
 done
 original/target/release/examples/oval_mass "$folder"/*.step | grep 'step mass'
 ```

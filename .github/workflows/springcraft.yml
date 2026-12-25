@@ -45,15 +45,15 @@ jobs:
           ref: 5c9806059b7855b6db8dfd73a29e10e717c68f52
           path: compiler
           persist-credentials: false
-      - name: Build UpPart and the Springcraft adapter
+      - name: Build PartUp and the Springcraft adapter
         run: |
-          cargo build --locked --release --manifest-path compiler/Cargo.toml --bin uppart
+          bash tools/build_partup.sh compiler
           CARGO_TARGET_DIR="$PWD/target" cargo build --locked --release --manifest-path original/Cargo.toml
           echo "$PWD/compiler/target/release" >> "$GITHUB_PATH"
       - name: Verify nested operations and isolated point selection
         run: |
           cargo build --release --locked
-          python3 tools/test_named.py uppart
+          python3 tools/test_named.py partup
       - uses: actions/setup-python@v5
         if: inputs.point_reader
         with:
@@ -63,9 +63,9 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/points"
           "$RUNNER_TEMP/points/bin/pip" install --only-binary=:all: cadquery-ocp==7.8.1.1.post1
-          "$RUNNER_TEMP/points/bin/python" tools/test_occt_points.py uppart
+          "$RUNNER_TEMP/points/bin/python" tools/test_occt_points.py partup
       - name: Check 54 edge histories and detect a wrong intersection
-        run: python3 tools/test_original.py uppart
+        run: python3 tools/test_original.py partup
       - name: Check a box and an invalid design
         if: ${{ !inputs.full }}
         run: python3 tools/original.py original-results --smoke

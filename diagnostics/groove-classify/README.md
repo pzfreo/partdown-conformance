@@ -4,13 +4,13 @@ Conformance infrastructure investigation on Quiddity 0.7.3 with the
 [0.2.1 executable](../release021/README.md). This original unscored
 control uses a 16 mm drum and a 1 mm rolling radius.
 
-From the repository root, with UPPART set to the supplied binary, run
+From the repository root, with PARTUP set to the supplied binary, run
 
 ```sh
 cargo build --locked --release --manifest-path original/Cargo.toml --features observed \
   --example trace_point --example trace_ray --example oval_mass
 dst=$(mktemp -d)/lip.step
-"$UPPART" build diagnostics/groove-classify/lip.part -o "$dst"
+"$PARTUP" build diagnostics/groove-classify/lip.part -o "$dst"
 tools=original/target/release/examples
 "$tools/trace_ray" 0 0 6.03 0.6 0.8 0 "$dst"
 "$tools/trace_point" 4.32 5.76 6.03 "$dst"

@@ -1,4 +1,4 @@
-# UpPart 0.2.0 black-box controls
+# PartUp 0.2.0 black-box controls
 
 The [Linux binary wheel](https://raw.githubusercontent.com/pzfreo/partup/02381d3ee640f7f53c2fac61a813be43a8e2ab4d/wheels/uppart_cli-0.2.0+g20a73caa3a9642e2a360c5671e3bf658e283296c-py3-none-manylinux_2_35_x86_64.whl)
 was frozen on the binary-artifacts branch on 2026-12-25 UTC, commit
@@ -9,7 +9,7 @@ SHA-256 digests before black-box use.
 * Wheel `ceeb81d7d67c531ea4a1f23a69a4734172e7cab36045947285b7717cc8b25138`
 * Executable `4037c2229aa746630f6d72c14d67afca7d38f979140df84e2497c1d65fb8335c`
 
-Run `"$UPPART" build diagnostics/v020/placed.part -o target/placed.step`.
+Run `"$PARTUP" build diagnostics/v020/placed.part -o target/placed.step`.
 The half-ellipse control from [#14](../ellipse-band/README.md) and
 this displaced copy each give one geometrically valid solid. Quiddity
 0.7.3 solid_mass returns None for the XZ version and a volume of
@@ -26,12 +26,12 @@ No control contributes to the Springcraft ledger.
 
 ## Five rigid placements of the same spheroid
 
-From the repository root with the pinned binary in UPPART, run
+From the repository root with the pinned binary in PARTUP, run
 
 ```sh
 mkdir -p target/oval
 for f in diagnostics/ellipse-band/oval-turn.part diagnostics/v020/placed.part diagnostics/v020/same.part diagnostics/v020/shift.part diagnostics/v020/tilt.part; do
-    "$UPPART" build "$f" -o "target/oval/$(basename "$f" .part).step"
+    "$PARTUP" build "$f" -o "target/oval/$(basename "$f" .part).step"
 done
 cargo run --quiet --release --offline --locked --manifest-path original/Cargo.toml \
   --features observed --example oval_mass -- target/oval/*.step
@@ -60,7 +60,7 @@ refusals. This control reproduces that symptom on two quadrant sweeps.
 
 ```sh
 mkdir -p target/oval-pair
-"$UPPART" build diagnostics/v020/large.part -o target/oval-pair/large.step
+"$PARTUP" build diagnostics/v020/large.part -o target/oval-pair/large.step
 python3 diagnostics/v020/translate_control.py
 cargo run --quiet --release --offline --locked --manifest-path original/Cargo.toml \
   --features observed --example oval_mass -- target/oval-pair/origin.step target/oval-pair/moved.step
@@ -79,7 +79,7 @@ are 4450.036868597068 mm² and the solid gives 75398.22368615503 mm³
 and 8900.073737194136 mm² as expected from 24000π and 25 times the
 small control area. Neither face reports a net or integration refusal.
 This establishes translation sensitivity in the reader independently
-of how UpPart rounds coordinates. Individual pilot failures may have
+of how PartUp rounds coordinates. Individual pilot failures may have
 other causes. Keep the scored files and pinned reader unchanged.
 
 ## Reflecting the meridian

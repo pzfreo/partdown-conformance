@@ -103,7 +103,7 @@ class Expanded(unittest.TestCase):
             steps=Path("."),
             build=False,
             verifier="measure",
-            compiler="uppart",
+            compiler="partup",
             cases=Path("."),
         )
         entry = {

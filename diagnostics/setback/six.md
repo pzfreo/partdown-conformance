@@ -1,8 +1,8 @@
 # Support six unit fillets meeting at a clipped cube corner
 
-UpPart 0.2.2, Linux x86-64 build 7d12454cb62d1c1c8df58aae1028d05ea97ebbe1.
+PartUp 0.2.2, Linux x86-64 build 7d12454cb62d1c1c8df58aae1028d05ea97ebbe1.
 Save this original example as six.part and run
-`"$UPPART" build six.part -o six.step` in an empty directory.
+`"$PARTUP" build six.part -o six.step` in an empty directory.
 
 ```
 partdown 2

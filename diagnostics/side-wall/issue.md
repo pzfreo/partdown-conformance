@@ -13,7 +13,7 @@ part "Open slot" {
 }
 ```
 
-Run `uppart build notch.part -o notch.step`. It exits 1 with `notch.part:7:33: expected cap`. Removing the lips line builds the sharp control.
+Run `partup build notch.part -o notch.step`. It exits 1 with `notch.part:7:33: expected cap`. Removing the lips line builds the sharp control.
 
 Expected two convex vertical fillets where the slot opens through the slab side at (±4,10), each spanning 0 ≤ z ≤ 6. The reentrant edges at (±4,4) belong to the slot alone and remain sharp. The slot removes 8 × 6 mm² per section. Each lip removes 1 − π/4 mm² more, so the volume should be 6(24 × 20 − 8 × 6 − 2(1 − π/4)) = 2580 + 3π mm³.
 

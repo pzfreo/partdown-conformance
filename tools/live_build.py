@@ -169,7 +169,7 @@ def program(shape, point_edges=False):
 def build(shape, compiler, root, source=None, diagnostic=None, *, report_timeout=False):
     try:
         if source is None:
-            source = program(shape, os.environ.get("UPPART_POINT_EDGES") == "1")
+            source = program(shape, os.environ.get("PARTUP_POINT_EDGES") == "1")
     except Gap as e:
         return {"unsupported": str(e)}
     path = root / "input.part"

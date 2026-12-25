@@ -8,9 +8,9 @@ Each family passed one of its three frozen samples at 1e-7. The live trial and s
 | Variable or noncircular blends (90) | [Changing radius](cases/fillet-variable-1531d47ad78ffb76) joins two rounded sketches. | No verified control for a conic or curvature-continuous transition. |
 | Corner transitions (80) | [Unequal chamfers](cases/chamfer-uneven-corners-138ba9916633d7e3) use separate plane cuts. | Both require a three-way setback patch. |
 
-The [public design evidence](https://github.com/pzfreo/partup/blob/ec626ea/docs/loft-evidence.md) supports the additive list of named sections. UpPart chooses how to interpolate curved sections. One passing example does not establish general interpolation semantics.
+The [public design evidence](https://github.com/pzfreo/partup/blob/ec626ea/docs/loft-evidence.md) supports the additive list of named sections. PartUp chooses how to interpolate curved sections. One passing example does not establish general interpolation semantics.
 
-Build the [native adapter and compiler](../../../suite/README.md) and set UPPART as there. From the repository root run
+Build the [native adapter and compiler](../../../suite/README.md) and set PARTUP as there. From the repository root run
 
 ```sh
 python3 -B observed/families/rims.py observed/families/sections --pilot sections --replay-only

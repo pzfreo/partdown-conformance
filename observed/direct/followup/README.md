@@ -1,4 +1,4 @@
-# Second constructions on UpPart 0.2.2
+# Second constructions on PartUp 0.2.2
 
 The [selection](complements.csv) identifies eight previous attempts and one
 new post. The catalogue keeps earlier failures when a retry also fails.
@@ -16,7 +16,7 @@ All nine live outcomes matched [standalone replay](complements/pilot/outcomes.cs
   radii r and r−wall. All three returned ambiguous STEP points at B15.
 
 The posts exhaust this group. Neither failing family qualifies for expansion.
-To reproduce from the root with the adapter built and UPPART set, run
+To reproduce from the root with the adapter built and PARTUP set, run
 
 ```sh
 python3 -B observed/direct/exercise.py observed/direct/followup/complements.csv target/new-complements pilot

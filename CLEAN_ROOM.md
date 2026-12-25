@@ -7,7 +7,7 @@ This is a working procedure for independent development. It gives no legal certi
 | Role | Permitted inputs | Output |
 | --- | --- | --- |
 | Language research | Public Partdown text, accompanying published STEP files and public documentation, independent mathematics | Cited notes distinguishing observed syntax, established behaviour and unresolved assumptions |
-| Compiler development in `uppart` | Public language evidence, reviewed independent notes, standards, mathematics and original fixtures | Compiler code, provenance and frozen executable |
+| Compiler development in `partup` | Public language evidence, reviewed independent notes, standards, mathematics and original fixtures | Compiler code, provenance and frozen executable |
 | Mathematical testing in `partdown-conformance` | Publicly evidenced constructs, original designs, independent calculations and pinned benchmark contracts | Reproducible tests, readers, judge reports and independently derived diagnostics |
 | Black-box testing in `partdown-compatibility` | Frozen executables, pinned public source files and permitted published exports | Isolated comparison reports and screening records |
 
@@ -23,7 +23,7 @@ about one design from a general rule.
 
 Private test results and outputs from ShapeKit runs we perform ourselves
 are excluded from language evidence. This restriction does not apply to
-UpPart outputs. Use UpPart for black-box testing, diagnostics and implementation
+PartUp outputs. Use PartUp for black-box testing, diagnostics and implementation
 checks. Establish expected behaviour independently of the compiler under test. Never derive benchmark answers,
 tolerances or expected failures from a public export. Keep private comparisons
 in the testing environment. The feedback procedure below applies to private
@@ -42,7 +42,7 @@ tester feedback.
 1. **Tester.** Privately propose a broad question about an independently documented feature. Use the form “How can we test [feature] from first principles?” Keep all findings private. Never contact compiler development directly.
 2. **Reviewer.** Someone other than the tester, such as the project owner, checks only the proposed wording without opening the report. Could the same question have been asked without seeing a comparison? Remove design identities, links, examples, results, failure details, dimensions, coordinates, measurements, screenshots, geometry, suggested behaviour, code and fixes. If the topic itself hints at the answer or identifies the case, send nothing. Anyone who sees restricted details stays out of the affected technical work.
 3. **Handoff.** The tester records the reviewer’s approval on one line in the private compatibility HANDOVER.md using `date | reviewer | conformance | exact approved question`. The reviewer manually copies only the question into a fresh conformance session. Never forward the log, conversation or attachments, link issues across the boundary or automate delivery.
-4. **Conformance.** Treat the question as a topic only. Independently establish and record the rule from permitted language evidence and mathematics before writing an original test. If evidence is insufficient, record the uncertainty and stop. For a reproducible defect, give UpPart only the independent test, derivation and reproduction steps. An ordinary compiler issue is optional.
+4. **Conformance.** Treat the question as a topic only. Independently establish and record the rule from permitted language evidence and mathematics before writing an original test. If evidence is insufficient, record the uncertainty and stop. For a reproducible defect, give PartUp only the independent test, derivation and reproduction steps. An ordinary compiler issue is optional.
 5. **Compiler and retest.** Verify that independent basis before making a change. Compatibility testers may rerun their private checks when the next frozen build is available. Keep retest results private. Never use reference observations to set expectations, change tolerances, design fixtures, choose fixes or alter scores.
 
 ## Exposure and review

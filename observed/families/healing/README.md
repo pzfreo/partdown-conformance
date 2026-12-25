@@ -83,12 +83,12 @@ python3 -B observed/families/check_healing.py
 
 For the isolated live run use the pinned Springcraft checkout in
 [suite setup](../../../suite/README.md), stable Rust and a supplied native
-default-feature UpPart executable. Set UPPART to its absolute path and
+default-feature PartUp executable. Set PARTUP to its absolute path and
 record its version and digest. Use a fresh output directory.
 
 ```sh
 mkdir -p target
-test -x "$UPPART" && sha256sum "$UPPART"
+test -x "$PARTUP" && sha256sum "$PARTUP"
 cargo build --release --locked --manifest-path original/Cargo.toml --features observed
 python3 -B observed/families/rims.py target/healing-nine --pilot healing
 ```
@@ -98,7 +98,7 @@ nine frozen IDs, records and replays the same IDs, and disables automatic
 expansion. Inspect the live selections, any downstream Booleans and the
 replay tiers before deciding on a larger study.
 
-To replay the archived selection with the same bridge and UPPART setting run
+To replay the archived selection with the same bridge and PARTUP setting run
 
 ```sh
 python3 -B observed/families/rims.py observed/families/healing --pilot healing --replay-only

@@ -8,7 +8,7 @@ The script targets its specific entity numbering.
 folder=$(mktemp -d)
 for f in observed/families/coverage/round66/cases/horn-tori-2be847034ea1a56e/0[123]-*.part
 do
-    "$UPPART" build "$f" -o "$folder/$(basename "$f" .part).step"
+    "$PARTUP" build "$f" -o "$folder/$(basename "$f" .part).step"
 done
 python3 diagnostics/horn-ray/check.py "$folder/03-union.step"
 cargo run --offline --quiet --locked --release --manifest-path original/Cargo.toml \

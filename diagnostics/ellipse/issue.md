@@ -1,4 +1,4 @@
-The default x86-64 Linux UpPart CLI at `ec626ea0733bd74c05dd694f780d33728f906f50` rejects the Partdown 2 ellipse profile. This is a missing profile implementation. No geometry is emitted.
+The default x86-64 Linux PartUp CLI at `ec626ea0733bd74c05dd694f780d33728f906f50` rejects the Partdown 2 ellipse profile. This is a missing profile implementation. No geometry is emitted.
 
 Save this original example as `oval.part`.
 
@@ -12,7 +12,7 @@ part "Oval coupon" {
 }
 ```
 
-Run `uppart build oval.part -o oval.step` without experimental flags. It exits 1 with `error: oval.part:4:23: unsupported profile ellipse`. Removing the centre argument gives the same error. Changing only the function name to `rect` builds successfully.
+Run `partup build oval.part -o oval.step` without experimental flags. It exits 1 with `error: oval.part:4:23: unsupported profile ellipse`. Removing the centre argument gives the same error. Changing only the function name to `rect` builds successfully.
 
 Two independent public Partdown 2 designs support this interpretation.
 

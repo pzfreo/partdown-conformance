@@ -11,7 +11,7 @@ part "Pad" {
 }
 ```
 
-Run `uppart build block.part -o block.step`. Exit 1 with `block.part:7:29: expected ","` at the colon. Removing the finish line builds the sharp solid.
+Run `partup build block.part -o block.step`. Exit 1 with `block.part:7:29: expected ","` at the colon. Removing the finish line builds the sharp solid.
 
 Expected the single upper edge at y = −10 to receive a 1 mm round. The given point lies exactly at the midpoint of that edge, away from every other edge. Each perpendicular section loses a unit square minus a quarter disk. Volume should be 24 × 20 × 6 − 24(1 − π/4) = 2856 + 6π mm³. This example needs no tie breaking or off-edge distance rule.
 

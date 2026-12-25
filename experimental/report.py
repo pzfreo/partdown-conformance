@@ -44,7 +44,14 @@ def summarize(inputs, reports, output):
         path = reports / f"{cohort}.json.gz"
         if path.exists():
             with gzip.open(path, "rt") as f:
-                rows = verify(json.load(f), ids)
+                report = json.load(f)
+            # Preserve the exact archived kernel identity while applying the
+            # same strict verification to current and pre-rename reports.
+            published = Path(__file__).resolve().parent/"reports"/path.name
+            if (report["kernel"]["name"] == "uppart-experimental"
+                    and published.is_file() and path.read_bytes() == published.read_bytes()):
+                report["kernel"]["name"] = "partup-experimental"
+            rows = verify(report, ids)
             outcomes.extend((r["id"], cohort, r["outcome"], r["result"]) for r in rows)
             issues.extend(
                 (r["id"], r["outcome"], r["why"])

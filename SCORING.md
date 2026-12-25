@@ -11,7 +11,7 @@ A case can produce several programs. For example, two overlapping boxes can be u
 * For 860 Boolean programs with no usable volume formula, the upstream geometry oracle classifies points from 96 samples per padded operand box. Points near a boundary are omitted. Both inside and outside samples are required. Quiddity reads the STEP and must agree on every retained point. A sample can miss a small feature.
 * The bounds and point classification programs use upstream expectations. Bounds use an absolute 10⁻⁶ mm tolerance per coordinate. They test the exported geometry through the independent reader. They do not establish that a compiler exposes those queries itself.
 * Each positive check also requires nonempty, resolved geometry with valid solids and finite positive volume and area. A volume match alone cannot verify shape, orientation or position.
-* Negative programs require explicit rejection. The UpPart adapter recognises specific input diagnostics. Missing files alone never count as successful rejections. When comparing existing exports, report the 59 negative programs separately as unobserved unless an invalid input produced a STEP.
+* Negative programs require explicit rejection. The PartUp adapter recognises specific input diagnostics. Missing files alone never count as successful rejections. When comparing existing exports, report the 59 negative programs separately as unobserved unless an invalid input produced a STEP.
 
 ## Equivalent constructions
 

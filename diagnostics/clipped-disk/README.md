@@ -6,7 +6,7 @@ Run with the [0.2.0 wheel](../v020/README.md) from the repository root.
 folder=$(mktemp -d)
 for name in apple button
 do
-    "$UPPART" build "diagnostics/clipped-disk/$name.part" -o "$folder/$name.step"
+    "$PARTUP" build "diagnostics/clipped-disk/$name.part" -o "$folder/$name.step"
 done
 cargo run --offline --quiet --locked --release --manifest-path original/Cargo.toml \
     --features observed --example trace_ray -- 0 0 0 1 0 0 "$folder/apple.step"

@@ -22,7 +22,7 @@ mm³ respectively. Reproduce from the repository root:
 ```sh
 folder=$(mktemp -d)
 for name in inside limit; do
-    "$UPPART" build "diagnostics/cavity/$name.part" -o "$folder/$name.step"
+    "$PARTUP" build "diagnostics/cavity/$name.part" -o "$folder/$name.step"
 done
 cargo run --offline --locked --quiet --release --manifest-path original/Cargo.toml \
   --features observed --example oval_mass -- "$folder"/*.step | grep 'step mass'

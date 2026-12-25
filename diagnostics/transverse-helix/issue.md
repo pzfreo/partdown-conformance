@@ -1,6 +1,6 @@
-UpPart CLI 0.2.0, 20a73caa3a9642e2a360c5671e3bf658e283296c, Linux x86-64, default options. This looks like a capacity boundary. Please support larger valid turn counts or document the bound and identify it in the diagnostic.
+PartUp CLI 0.2.0, 20a73caa3a9642e2a360c5671e3bf658e283296c, Linux x86-64, default options. This looks like a capacity boundary. Please support larger valid turn counts or document the bound and identify it in the diagnostic.
 
-Save as long.part and run `uppart build long.part -o long.step`.
+Save as long.part and run `partup build long.part -o long.step`.
 
 ```text
 partdown 2

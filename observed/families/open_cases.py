@@ -33,12 +33,12 @@ CONSTRUCTIONS = {
     "Turned rim edits": "Trace the wall contact along the turned surface",
     "Other solid offsets": "Validate the outer spindle sheet before expanding",
     "Revolutions and axis contact": "Clip the partial revolution while preserving the axis contact",
-    "Meeting rounds": "Preserve the short flat and moved joins, see UpPart issues 3 and 4",
+    "Meeting rounds": "Preserve the short flat and moved joins, see PartUp issues 3 and 4",
 }
 SPECIAL = {
     "helices": (TRANSLATION, "Apply the inverse tool attachment to triangular sections. See round 73"),
-    "lofts": (COMPILER, "Moved intersection requires a placed loft of parallel sections. See UpPart #20"),
-    "chamfer-two-elliptic-drum": (EVIDENCE, "No two-distance command evidenced. Inward parallel and drafted ellipse refused on 0.2.2, UpPart #70"),
+    "lofts": (COMPILER, "Moved intersection requires a placed loft of parallel sections. See PartUp #20"),
+    "chamfer-two-elliptic-drum": (EVIDENCE, "No two-distance command evidenced. Inward parallel and drafted ellipse refused on 0.2.2, PartUp #70"),
     "lofts-equal-curved-sections": (TRANSLATION, "Map equal sections to a 12 by 6 ellipse extrusion and verify the Boolean tools on c310fa9"),
     "conic-profiles": (EVIDENCE, "Exact hyperbolic arc with weight greater than one. See round 77"),
     "fillet-conic": (EVIDENCE, "Hyperbolic shoulder with weight greater than one. See round 76"),
@@ -107,7 +107,7 @@ def blocker(r, controls):
             return INFRA, "STEP mass unavailable at loft shoulders in the narrow variant. See round 84"
         return TRANSLATION, "No qualified triple for changing radii. See rounds 84 and 85"
     if name == "paraboloid-tips":
-        return COMPILER, "Symmetric quadratic needs a half-window before revolution. See UpPart #55"
+        return COMPILER, "Symmetric quadratic needs a half-window before revolution. See PartUp #55"
     if name.startswith("part-gears-meshing-"):
         return INFRA, "Both gears build but their union exceeds the 60 s budget. See rounds 80 and 82"
     if name.startswith(("part-gear-spur-", "part-gear-internal")):
@@ -126,7 +126,7 @@ def blocker(r, controls):
         if i in STRETCHED_CONES or i in (
             "transform-limits-527a02810ad38d19", "transform-limits-8dbbd85d3db2920e"
         ):
-            return COMPILER, "Parallel placed lofts for affine cone sections rejected on c310fa9. See UpPart #20"
+            return COMPILER, "Parallel placed lofts for affine cone sections rejected on c310fa9. See PartUp #20"
         return EVIDENCE, "General affine image of a sphere or torus needs a non-axisymmetric quadric or quartic"
     if name == "fillet-analytic-pairs-ring-ring" and last == "refused":
         return TRANSLATION, "Reversed seam rejected for rolling sections. Original seam had B15 ambiguity. See round 60"
@@ -138,9 +138,9 @@ def blocker(r, controls):
         assert last=="fail"
         return INFRA, "Cleared only by diagnostic outer-sheet filtering"
     if name == "tangent-to-axis" and r["isolated_batch"]=="round48":
-        return COMPILER, "Partial horn trim still refused on c310fa9. See UpPart #15"
+        return COMPILER, "Partial horn trim still refused on c310fa9. See PartUp #15"
     if i == "chamfer-analytic-pairs-ring-ring-28972a50a0fcc67f":
-        return COMPILER, "Reflected ring chamfer breaks a trim loop. See UpPart #27"
+        return COMPILER, "Reflected ring chamfer breaks a trim loop. See PartUp #27"
     if name == "horn-tori" and r["isolated_batch"]=="round66":
         return INFRA, "B26 extra hit inside a STEP face hole. See diagnostics/horn-ray"
     if name == "horn-tori" and r["isolated_batch"]=="round61":
@@ -175,7 +175,7 @@ def blocker(r, controls):
             return TRANSLATION, "Apply the round 73 inverse attachment to the axial thread interval and core"
         return TRANSLATION, "Adapt the round 42 trapezoidal thread to this stock and its finishing operations"
     if name in ("fillet-post-hole-in-a-leaning-wall", "fillet-post-sunk-into-a-leaning-wall"):
-        return COMPILER, "Combining three edge witnesses fails to parse on c310fa9. See UpPart #16"
+        return COMPILER, "Combining three edge witnesses fails to parse on c310fa9. See PartUp #16"
     if name == "fillet-pipe-tee-junction":
         return TRANSLATION, "Verify selection of the pipe contact loop on joined and bored tees"
     if name in SPECIAL:

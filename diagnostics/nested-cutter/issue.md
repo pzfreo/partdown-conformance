@@ -1,4 +1,4 @@
-UpPart CLI 0.2.0 on Linux x86-64 at 20a73caa3a9642e2a360c5671e3bf658e283296c. Three original sibling files, no flags. The intermediate part builds from disk. Importing it in turn gives `tool requires source path` even with all three files present. Please preserve the intermediate source location when resolving its own sibling tool, or identify a nesting restriction in the diagnostic if intentional.
+PartUp CLI 0.2.0 on Linux x86-64 at 20a73caa3a9642e2a360c5671e3bf658e283296c. Three original sibling files, no flags. The intermediate part builds from disk. Importing it in turn gives `tool requires source path` even with all three files present. Please preserve the intermediate source location when resolving its own sibling tool, or identify a nesting restriction in the diagnostic if intentional.
 
 Save as `notch.part`.
 
@@ -35,8 +35,8 @@ part "Retaining ring" {
 ```
 
 ```sh
-uppart build window.part -o window.step
-uppart build frame.part -o frame.step
+partup build window.part -o window.step
+partup build frame.part -o frame.step
 ```
 
 The first builds. The second exits 1 with `tool requires source path`. Reproduced from the sibling directory and from its parent tree with a fresh destination. Removing the use and cut lines in window.part lets frame.part build.

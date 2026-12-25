@@ -1,4 +1,4 @@
-# Native UpPart with the combined family translations
+# Native PartUp with the combined family translations
 
 Springcraft 3.1.1, seed 1, awarded **3,011 of 5,217 cases (57.72%)**. The [live recording](live/outcomes.csv) contains 2,999 strict 1e-7 passes, 12 permitted refusals, 35 failures, 14 uncredited refusals, 1,729 unsupported cases and 428 exclusions. No crashes or timeouts occurred. The exclusions remain 249 rejection-policy tests and 179 STEP cases. Every ID counts in the denominator.
 
@@ -13,7 +13,7 @@ All 5,217 outcomes and result tiers agreed without the translator. The only CSV 
 The [original recording](../../observed/reports/outcomes.csv) had 2,793 passes. All retained their original result tier. See the [outcome table and all 238 changed IDs](changes.txt).
 
 1. [Translation alone](translation-only.csv) reached 3,003 on the previous native compiler (62762f6). The original rules run first. Only a translation gap invokes the earlier [family rules](../../observed/combined.py). All 180 distinct pilot wins reproduced. The same rules passed 30 other cases. Of the 230 newly evaluated cases, 210 passed strictly, 12 failed and eight were refused.
-2. [UpPart ec626ea](https://github.com/pzfreo/partup/commit/ec626ea0733bd74c05dd694f780d33728f906f50) preserves an empty cut when a large box strictly encloses the stock. This recovered two far-from-origin cases and one scaled case. Five more passes came from intersecting a rectangle with a wall-tangent bore by cutting the exterior and bore separately. Those eight were the only outcome changes between the two full recordings.
+2. [PartUp ec626ea](https://github.com/pzfreo/partup/commit/ec626ea0733bd74c05dd694f780d33728f906f50) preserves an empty cut when a large box strictly encloses the stock. This recovered two far-from-origin cases and one scaled case. Five more passes came from intersecting a rectangle with a wall-tangent bore by cutting the exterior and bore separately. Those eight were the only outcome changes between the two full recordings.
 
 The 218 gains comprise 129 fillet, 73 modification, eight chamfer, five construction and three Boolean passes. All used native Rust without Open CASCADE or experimental syntax. The original checks, expected answers and tolerances are unchanged. No wins from the [separate nine trials](../../observed/families/sections) are counted. The new [public loft evidence](https://github.com/pzfreo/partup/blob/ec626ea/docs/loft-evidence.md) establishes a list of named sections. Interpolation between curved sections remains an implementation choice.
 

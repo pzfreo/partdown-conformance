@@ -1,4 +1,4 @@
-Default Linux x86-64 UpPart CLI at `ec626ea0733bd74c05dd694f780d33728f906f50` fails to parse a single extrusion name inside `edges`.
+Default Linux x86-64 PartUp CLI at `ec626ea0733bd74c05dd694f780d33728f906f50` fails to parse a single extrusion name inside `edges`.
 
 Save this original fixture as `block.part`.
 
@@ -13,7 +13,7 @@ part "Pad" {
 }
 ```
 
-Run `uppart build block.part -o block.step` with experimental features off. The CLI exits 1 with `block.part:7:30: expected ","`. Removing the finish line builds the block. The same parser failure occurs with an explicit sketch frame.
+Run `partup build block.part -o block.step` with experimental features off. The CLI exits 1 with `block.part:7:30: expected ","`. Removing the finish line builds the block. The same parser failure occurs with an explicit sketch frame.
 
 Two public MIT-licensed Partdown 2 designs provide the single-feature form.
 

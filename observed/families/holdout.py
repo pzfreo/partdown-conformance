@@ -39,7 +39,7 @@ def selection(results):
 
 if __name__ == "__main__":
     if not __debug__ or any(
-        os.getenv(key) == "1" for key in ("PARTDOWN_OCCT_POINTS", "UPPART_POINT_EDGES")
+        os.getenv(key) == "1" for key in ("PARTDOWN_OCCT_POINTS", "PARTUP_POINT_EDGES")
     ):
         raise ValueError("use the native compiler with validation enabled")
     ids = selection(Path(sys.argv[1]))
@@ -53,7 +53,7 @@ if __name__ == "__main__":
     subprocess.run(
         [
             ROOT / "original/target/release/partdown-original",
-            ROOT.parent / "uppart/target/release/uppart",
+            ROOT.parent / "partup/target/release/partup",
             path,
             "4",
             report,

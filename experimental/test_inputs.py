@@ -123,7 +123,7 @@ class Requests(unittest.TestCase):
             "suite": "3.1.1",
             "contract": "3.1.1",
             "tolerance": 1e-7,
-            "kernel": {"name": "uppart-experimental"},
+            "kernel": {"name": "partup-experimental"},
             "cases": [{"id": "a", "outcome": "fail"}],
         }
         self.assertEqual(verify(report, ["a"])[0]["outcome"], "fail")

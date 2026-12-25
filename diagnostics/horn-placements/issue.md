@@ -1,6 +1,6 @@
-Follow-up to #13 on the supplied Linux x86-64 UpPart CLI at `c310fa9ab6861a49434c8ad2daddef67e5749b8e` with default settings. The original #13 example now builds. These two original variations still exit 1.
+Follow-up to #13 on the supplied Linux x86-64 PartUp CLI at `c310fa9ab6861a49434c8ad2daddef67e5749b8e` with default settings. The original #13 example now builds. These two original variations still exit 1.
 
-Save as `placed.part` and run `uppart build placed.part -o placed.step`.
+Save as `placed.part` and run `partup build placed.part -o placed.step`.
 
 ```text
 partdown 2
@@ -18,7 +18,7 @@ part "Half horn" {
 
 Observed `half: numerical failure: face split: a hole lies in no region`. Replacing just the section support with `xz(0)` builds. Both sections are radius 4 disks in the global XZ plane centred at (4,0,0). Either sign for the local vertical gives the identical disk and full revolution.
 
-Save as `three.part` and run `uppart build three.part -o three.step`.
+Save as `three.part` and run `partup build three.part -o three.step`.
 
 ```text
 partdown 2

@@ -1,6 +1,6 @@
 # Partdown Conformance
 
-The compiler project is now [PartUp](https://github.com/pzfreo/partup). Historical results retain the UpPart name. The [pinned 0.2.2 wheel](diagnostics/release022/README.md) still uses `uppart_cli` and the suite accepts its executable through `UPPART`.
+Use [PartUp](https://github.com/pzfreo/partup) through the `PARTUP` executable setting and `partup-driver`. See the [pinned wheel instructions](diagnostics/release022/README.md) for the 0.2.2 build.
 
 [Direct operation variants](observed/direct/README.md) exercise fillet, chamfer, shell, sketch offset and extrusion draft under the same Springcraft judge. See the [command inventory](observed/direct/catalog/variants.csv) for individual cases.
 
@@ -10,15 +10,15 @@ Read the [clean-room policy](CLEAN_ROOM.md) before contributing. Record provenan
 
 [Learn Partdown 2](PARTDOWN.md) with a drilled plate, a bevelled bushing and a worked example from the test suite.
 
-[Compare another producer’s STEP exports](SHARED.md) against the same 387 inputs and an UpPart baseline. The shared input files do not use UpPart’s point selector.
+[Compare another producer’s STEP exports](SHARED.md) against the same 387 inputs and an PartUp baseline. The shared input files do not use PartUp’s point selector.
 
-[Run the standalone Springcraft suite](suite/README.md) with any Partdown compiler. Each [case](suite/cases) contains numbered, self-contained programs and an ordered request index. The runner uses Springcraft’s own judge. Only the driver needs to know how to call your compiler. See a [worked case](suite/cases/box-box-e228192c31259d78/index.json). The [earlier native UpPart replay](results/standalone) matched all 5,217 original outcomes and results. The suite contains 32,899 standalone files across 3,875 cases.
+[Run the standalone Springcraft suite](suite/README.md) with any Partdown compiler. Each [case](suite/cases) contains numbered, self-contained programs and an ordered request index. The runner uses Springcraft’s own judge. Only the driver needs to know how to call your compiler. See a [worked case](suite/cases/box-box-e228192c31259d78/index.json). The [earlier native PartUp replay](results/standalone) matched all 5,217 original outcomes and results. The suite contains 32,899 standalone files across 3,875 cases.
 
 Start with [examples/](examples), the 387 shared programs rewritten using only rules observed in public Partdown designs. CI compares every file and the manifest with the [OBSERVED archive](evidence/README.md). The original [cases/](cases) remain frozen for historical comparisons.
 
-[experimental/](experimental/README.md) holds the proposed UpPart syntax, separate examples and trial results. Those trials are excluded from standard Partdown scores.
+[experimental/](experimental/README.md) holds the proposed PartUp syntax, separate examples and trial results. Those trials are excluded from standard Partdown scores.
 
-The [original Springcraft judge](results/combined) passed **3,011 of 5,217 cases (57.72%)** with native UpPart and syntax observed in public designs. That includes 2,999 strict geometry passes and 12 permitted refusals. A full case can require several builds, measurements and transformations. The separate program scores below measure individual files.
+The [original Springcraft judge](results/combined) passed **3,011 of 5,217 cases (57.72%)** with native PartUp and syntax observed in public designs. That includes 2,999 strict geometry passes and 12 permitted refusals. A full case can require several builds, measurements and transformations. The separate program scores below measure individual files.
 
 Across separate runs, **4,369 distinct IDs** have strict geometry passes. These comprise 2,999 from the full run, 1,358 [additional cases](observed/families/coverage/README.md) and [solid alternatives for all 12 permitted refusals](observed/formed/README.md). The runs used different compiler builds.
 
@@ -26,23 +26,23 @@ The full run retained all 2,793 prior passes and added 218, including all 180 wi
 
 ## Individual program results
 
-[UpPart 85ce4ef](https://github.com/pzfreo/partup/tree/85ce4ef50994bc92f1e9a5620a1ab2d2f37db845) passed **5,440 of 5,452 programs** on the [rebuilt inputs](results/expanded.tar.gz). All 5,393 positive programs exported STEP. The reader confirmed 5,381 of them. The compiler also rejected all 59 invalid inputs as expected. [Results and reproduction instructions](results/README.md) explain the 32 recoveries and compare the native SpringRep run.
+[PartUp 85ce4ef](https://github.com/pzfreo/partup/tree/85ce4ef50994bc92f1e9a5620a1ab2d2f37db845) passed **5,440 of 5,452 programs** on the [rebuilt inputs](results/expanded.tar.gz). All 5,393 positive programs exported STEP. The reader confirmed 5,381 of them. The compiler also rejected all 59 invalid inputs as expected. [Results and reproduction instructions](results/README.md) explain the 32 recoveries and compare the native SpringRep run.
 
-The [language evidence split](evidence/README.md) separates programs that rely on observed Partdown rules from those that still need inferred behaviour. On these inputs UpPart 3077983 passed **5,452 of 5,452** using native Rust export, including 65 inferred originals. No Open Cascade installation is needed. The overlapping shared comparison passed **387 of 387** using observed rules. [Download the rewritten suites](evidence/programs.tar.gz) or [inspect the remaining cases](evidence/scores/unrewritten.csv).
+The [language evidence split](evidence/README.md) separates programs that rely on observed Partdown rules from those that still need inferred behaviour. On these inputs PartUp 3077983 passed **5,452 of 5,452** using native Rust export, including 65 inferred originals. No Open Cascade installation is needed. The overlapping shared comparison passed **387 of 387** using observed rules. [Download the rewritten suites](evidence/programs.tar.gz) or [inspect the remaining cases](evidence/scores/unrewritten.csv).
 
 The benchmark is evolving. [The v1 kit](benchmark/v1/README.md) preserves the earlier 5,383-pass run for comparison. Use the same inputs and reader for both producers. No ShapeKit result has been recorded.
 
-## Who scores UpPart?
+## Who scores PartUp?
 
-**Springcraft scores the live tests.** Suppose a design calls for a through hole. Springcraft knows the centre should be empty. UpPart writes a STEP file. Our adapter uses Quiddity to read that file and tell Springcraft whether the centre contains material. Springcraft compares the answer with its own calculation.
+**Springcraft scores the live tests.** Suppose a design calls for a through hole. Springcraft knows the centre should be empty. PartUp writes a STEP file. Our adapter uses Quiddity to read that file and tell Springcraft whether the centre contains material. Springcraft compares the answer with its own calculation.
 
 If the reader cannot answer, the check fails. The result alone cannot tell us whether the exporter made the wrong part or the reader struggled to measure it. [The diagnostic run](EDGES.md#checking-the-same-points-with-a-second-reader) keeps the same judge and changes only the point reader.
 
 ## Earlier Springcraft adapter
 
-[The live adapter](ORIGINAL.md) runs Springcraft’s own judge on 4,848 original IDs. It builds Partdown with UpPart and measures the exported STEP with Quiddity. The judge can request repeat builds, swap the operands and move the parts. Results distinguish correct geometry, expected rejections, failed checks, refusals and unsupported operations.
+[The live adapter](ORIGINAL.md) runs Springcraft’s own judge on 4,848 original IDs. It builds Partdown with PartUp and measures the exported STEP with Quiddity. The judge can request repeat builds, swap the operands and move the parts. Results distinguish correct geometry, expected rejections, failed checks, refusals and unsupported operations.
 
-[Earlier live UpPart results](RESULTS.md) and [every original ID](springcraft.csv) · 1,524 cases passed the strictest geometry tier, 73 passed by refusal and 21 failed. A further 558 were refused, 2,672 were unsupported and 369 were excluded.
+[Earlier live PartUp results](RESULTS.md) and [every original ID](springcraft.csv) · 1,524 cases passed the strictest geometry tier, 73 passed by refusal and 21 failed. A further 558 were refused, 2,672 were unsupported and 369 were excluded.
 
 [Investigation of the 21 failures](INVESTIGATION.md) · [Separate edge and Boolean trial](EDGES.md) — 947 strict passes across 965 previously unsupported IDs, including 124 already counted in the shared score.
 
@@ -70,7 +70,7 @@ cargo build --release --locked
 python3 tools/check_partdown_cases.py expanded steps --report results.json --jobs 4
 ```
 
-For the last command, supply a directory of STEP exports with the same stems as the input files. Add `--build --compiler uppart` to create that directory using UpPart. Reports separate individual program results from source IDs passing all translated checks. See [how scoring works](SCORING.md) before comparing producers.
+For the last command, supply a directory of STEP exports with the same stems as the input files. Add `--build --compiler partup` to create that directory using PartUp. Reports separate individual program results from source IDs passing all translated checks. See [how scoring works](SCORING.md) before comparing producers.
 
 ## Original intersection set
 
@@ -91,10 +91,10 @@ Compile each file in [cases](cases) using your own tool. Keep the filename stem,
 python3 tools/check_partdown_cases.py cases steps --report results.json
 ```
 
-For UpPart, the runner can also create a new output directory and invoke the CLI for each input.
+For PartUp, the runner can also create a new output directory and invoke the CLI for each input.
 
 ```sh
-python3 tools/check_partdown_cases.py cases steps --build --compiler uppart --report results-uppart.json
+python3 tools/check_partdown_cases.py cases steps --build --compiler partup --report results-partup.json
 ```
 
 The command exits nonzero on any failure. Missing files count against the total. The report records source IDs, expected and actual values, limits and diagnostic information. Keep compiler versions, corpus revision and command lines with any published results. An unsupported Partdown construct is useful evidence in its own right. Record it separately from geometry errors.

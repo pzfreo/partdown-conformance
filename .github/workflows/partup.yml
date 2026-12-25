@@ -1,9 +1,9 @@
-name: UpPart geometry regression
+name: PartUp geometry regression
 on:
   workflow_dispatch:
     inputs:
       revision:
-        description: UpPart commit or branch to evaluate
+        description: PartUp commit or branch to evaluate
         required: true
         default: main
 permissions:
@@ -28,14 +28,14 @@ jobs:
           git -C compiler rev-parse HEAD > run/compiler.txt
           (cd results && sha256sum -c SHA256SUMS)
           tar -xzf results/expanded.tar.gz
-          gzip -dc results/uppart.json.gz > previous.json
-          cargo build --release --locked --manifest-path compiler/Cargo.toml --bin uppart
+          gzip -dc results/partup.json.gz > previous.json
+          bash tools/build_partup.sh compiler
           cargo build --release --locked
       - name: Compare each program with the last published run
         run: |
           status=0
           python3 tools/check_partdown_cases.py expanded steps --build \
-            --compiler compiler/target/release/uppart --verifier target/release/partdown-measure \
+            --compiler compiler/target/release/partup --verifier target/release/partdown-measure \
             --jobs 3 --report run/results.json || status=$?
           # The evaluator returns 1 for any non-pass. Fail on crashes or missing reports.
           test "$status" -le 1 && test -s run/results.json || exit 1
@@ -43,6 +43,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: uppart-comparison
+          name: partup-comparison
           path: run/
           if-no-files-found: error

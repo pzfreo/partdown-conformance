@@ -33,7 +33,7 @@ Keep the sibling sources together. From the repository root:
 ```sh
 folder=$(mktemp -d)
 for name in moved keep loft pin cone; do
-    "$UPPART" build "diagnostics/attached-cutter/$name.part" -o "$folder/$name.step"
+    "$PARTUP" build "diagnostics/attached-cutter/$name.part" -o "$folder/$name.step"
 done
 cargo run --offline --locked --quiet --release --manifest-path original/Cargo.toml \
   --features observed --example oval_mass -- "$folder"/*.step | grep 'step mass'

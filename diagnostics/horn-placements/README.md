@@ -1,6 +1,6 @@
 # Axis-contact retry with c310fa9
 
-[UpPart #15](https://github.com/pzfreo/partup/issues/15) contains the
+[PartUp #15](https://github.com/pzfreo/partup/issues/15) contains the
 [original reproduction and volume derivation](issue.md). The initial
 [#13 fixture](../horn/horn.part) built. Both [placed](placed.part)
 and [three-quarter](three.part) controls failed. The placed control
@@ -13,7 +13,7 @@ Partdown file matched the archived round 48 files byte for byte. The
 two partial horns still refuse. The full horn still fails B26 and its
 cause remains unassigned. These retries add no wins.
 
-To replay only this trio from the repository root with UPPART exported
+To replay only this trio from the repository root with PARTUP exported
 and default options, use a scratch directory for judge output.
 
 ```bash

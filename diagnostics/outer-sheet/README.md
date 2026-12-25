@@ -1,7 +1,7 @@
 # Outer spindle reader diagnostic
 
 This is a measurement experiment for the nine [round 39 programs](../../observed/families/coverage/round39).
-It has no scoring path. It uses the same driver, UpPart binary, Springcraft
+It has no scoring path. It uses the same driver, PartUp binary, Springcraft
 judge, points and tolerances. Only a private build under target changes
 the ray intersection code of Haecceity, the geometry reader underneath
 Quiddity. No dependency pin, cached crate, STEP file or acceptance rule changes.
@@ -21,7 +21,7 @@ axis root stays. The reader already checks sheet selection when loading
 the face in step.rs, but the polynomial in geom.rs can still return both
 sheets. This diagnostic concerns imported analytic outer sheets only.
 It does not validate changes to general native surfaces or classify an
-UpPart defect.
+PartUp defect.
 
 For the first round 39 cylinder the retained flat radius M is
 0.00044314184272842283 mm. At z=r/2 relative to the centre, a ray
@@ -37,7 +37,7 @@ with the original Cargo dependencies already fetched. From the repository root r
 
 ```sh
 python3 diagnostics/outer-sheet/build.py
-"$UPPART" build observed/families/coverage/round39/cases/fillet-rim-takes-the-whole-end-6d7dd2370451c697/02-fillet.part -o target/cap39.step
+"$PARTUP" build observed/families/coverage/round39/cases/fillet-rim-takes-the-whole-end-6d7dd2370451c697/02-fillet.part -o target/cap39.step
 cargo run --release --locked --manifest-path original/Cargo.toml --features observed --example rim -- target/cap39.step
 target/outer-sheet/build/release/examples/rim target/cap39.step
 python3 -B diagnostics/outer-sheet/check.py > target/outer39.csv
