@@ -30,7 +30,7 @@ From the repository root with the pinned binary in UPPART, run
 
 ```sh
 mkdir -p target/oval
-for f in diagnostics/ellipse-band/oval-turn.part diagnostics/v020/*.part; do
+for f in diagnostics/ellipse-band/oval-turn.part diagnostics/v020/placed.part diagnostics/v020/same.part diagnostics/v020/shift.part diagnostics/v020/tilt.part; do
     "$UPPART" build "$f" -o "target/oval/$(basename "$f" .part).step"
 done
 cargo run --quiet --release --offline --locked --manifest-path original/Cargo.toml \
@@ -51,3 +51,33 @@ For oval-turn, same (explicit XZ), shift and tilt, face 1 has area
 has mass. integration_refused is false on both faces and
 solid_volume_refused is false. This isolates a frame-sensitive
 measurement symptom. Export and reader causes remain to be distinguished.
+
+## Exact translation pair for Quiddity 0.7.3
+
+Related open report [Quiddity #790](https://github.com/pzfreo/quiddity/issues/790)
+describes missing face mass at poles with neither net nor integration
+refusals. This control reproduces that symptom on two quadrant sweeps.
+
+```sh
+mkdir -p target/oval-pair
+"$UPPART" build diagnostics/v020/large.part -o target/oval-pair/large.step
+python3 diagnostics/v020/translate_control.py
+cargo run --quiet --release --offline --locked --manifest-path original/Cargo.toml \
+  --features observed --example oval_mass -- target/oval-pair/origin.step target/oval-pair/moved.step
+```
+
+The diagnostic script only accepts the nine expected 3D points of
+the original radius 30 × 20 control within 1e-12 mm of their integer
+coordinates. It writes two new files with exact integer coordinates.
+They differ only by adding (10,15,5) mm to every 3D point. Directions,
+weights, surface parameters, trims, topology and units are identical.
+No Springcraft input or output is used.
+
+Both imports are valid with no unresolved faces. At the origin face 0
+has no mass and the solid has no mass. After translation both areas
+are 4450.036868597068 mm² and the solid gives 75398.22368615503 mm³
+and 8900.073737194136 mm² as expected from 24000π and 25 times the
+small control area. Neither face reports a net or integration refusal.
+This establishes translation sensitivity in the reader independently
+of how UpPart rounds coordinates. Individual pilot failures may have
+other causes. Keep the scored files and pinned reader unchanged.

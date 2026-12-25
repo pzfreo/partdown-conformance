@@ -11,7 +11,12 @@ fn main() {
         let faces = &part.solids[0].faces;
         println!("shell {:?}, refused {}", part.shell_mass(faces), part.solid_volume_refused(0));
         for &face in faces {
-            println!("face {face} {:?} integration refused {}", part.face_mass(face), part.integration_refused(face));
+            println!(
+                "face {face} {:?} integration refused {} net {:?}",
+                part.face_mass(face),
+                part.integration_refused(face),
+                part.net_refusal(face)
+            );
         }
         println!("{path} mass {:?}", part.solid_mass(0));
     }

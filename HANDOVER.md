@@ -15,6 +15,8 @@ Combined remains **3,011/5,217**. The **1,078 isolated wins** comprise
 682 unsupported, 0 uncredited refusals and 18 failures, plus 428 exclusions.
 Across records 4,089 distinct IDs pass including 12 permitted refusals. Of 700 modelling gaps in 93 generators, 570 need evidence, 25 translations, 37 measurement investigation and 68 have compiler blockers. The five independent oval controls reproduce missing face mass in four placements. Investigate the reader and check for a later binary covering #15–19.
 
+The [exact translation pair](diagnostics/v020/README.md#exact-translation-pair-for-quiddity-073) isolates reader sensitivity with identical topology and integer coordinates. Related open [Quiddity #790](https://github.com/pzfreo/quiddity/issues/790) covers the missing pole mass symptom. Recheck this pair with a new reader alongside #915. No score change.
+
 ## Previous wheel milestones
 
 [Round 61](observed/families/coverage/README.md#partdown-2-round-61)
