@@ -1,0 +1,6 @@
+partdown 2
+part "Frustum" {
+  sketch base on place(origin:[-5.453970558180174,-4.70410228324909,-1.1430917194408057],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) { low = circle(r:0.0) }
+  sketch cap on place(origin:[-5.453970558180174,-4.70410228324909,3.669383263668678],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) { high = circle(r:0.0) }
+  solid = loft([base,cap])
+}

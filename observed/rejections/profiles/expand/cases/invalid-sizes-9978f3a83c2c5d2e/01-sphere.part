@@ -1,0 +1,9 @@
+partdown 2
+part "Ball" {
+  sketch profile on place(origin:[-0.988660098815604,3.441037624297225,6.080183429895364],z:[-0.0,-1.0,-0.0],x:[1.0,0.0,0.0]) {
+    disk = circle(r:-1.1277666604340844)
+    left = rect(2.1277666604340846,4.255533320868169,center:[-1.0638833302170423,0])
+    half = disk - left
+  }
+  solid = revolve(profile,axis:y,at:0)
+}

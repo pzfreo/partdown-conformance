@@ -23,6 +23,7 @@ def main():
                               ("exchange/chains","STEP fixture","1e-7"),
                               ("rejections/limits","unverified rejection policy","refused-as-required"),
                               ("rejections/fillets","unverified rejection policy","refused-as-required"),
+                              ("rejections/profiles","unverified rejection policy","refused-as-required"),
                               ("rejections/selectors","unverified rejection policy","refused-as-required"),
                               ("rejections","unverified rejection policy","refused-as-required"),
                               ("rejections/meridians","unverified rejection policy","refused-as-required")):

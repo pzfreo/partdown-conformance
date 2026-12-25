@@ -1,0 +1,6 @@
+partdown 2
+part "Dimension" {
+  sketch profile on place(origin:[0.0,0.0,0.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) { section = ellipse(21.61474287104228,8.82250395351481,center:[0,0]) }
+  solid = extrude(profile,5.401630947509238)
+  edit = chamfer(edges(near: [6.492180298241773,3.526624591757047,5.401630947509238]),1.801543649169746)
+}

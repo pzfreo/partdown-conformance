@@ -56,10 +56,38 @@ def fillet_limit(stock, f):
     return name, prefix+f" does not fit between faces {faces}, parallel and {distance} apart"
 
 
+def ellipse(p):
+    """Check all four rational quadrants before using an ellipse."""
+    from math import sqrt
+    loop, = p["profile"]
+    a,b = loop[0]["conic"]["apex"]
+    points = [[a,0],[0,b],[-a,0],[0,-b],[a,0]]
+    corners = [[a,b],[-a,b],[-a,-b],[a,-b]]
+    exact = [{"conic":dict(a=u,apex=c,b=v,w=sqrt(0.5))}
+             for u,c,v in zip(points,corners,points[1:])]
+    if loop!=exact or not a>b>0 or p["height"]<=0:
+        raise ValueError("expected an elliptic prism")
+    return a,b
+
+
+def curvature_limit(stock,f):
+    from math import isclose
+    a,b = ellipse(stock)
+    (x,y,z), = f["points"]
+    if (stock["frame"]!=dict(origin=[0,0,0],x=[1,0,0],y=[0,1,0],z=[0,0,1])
+            or not isclose((x/a)**2+(y/b)**2,1,rel_tol=1e-14)
+            or z!=stock["height"] or not b*b/a<f["size"]<min(b,z)):
+        raise ValueError("expected a rim chamfer past minimum curvature radius")
+    return "Oval", ("kernel: invalid input: a chamfer along a curved edge whose "
+                    "sections fold back past the chain's centre of curvature")
+
+
 def edit(p):
     stock = p["a"]
     f = p["feature"]
     op = p["op"]
+    if op==f["act"]=="chamfer" and stock["kind"]=="extrude":
+        return curvature_limit(stock,f)
     if op==f["act"]=="fillet" and stock["kind"] in ("extrude","cylinder"):
         return fillet_limit(stock,f)
     if f["act"]!=op or stock["kind"]!="box":
@@ -82,6 +110,10 @@ def edit(p):
 
 
 def dimension(p):
+    if p.get("kind")=="sphere" and p["radius"]<=0:
+        return "Sphere", "expected positive length"
+    if p.get("kind")=="cone" and p["bottom"]==p["top"]==0 and p["height"]>0:
+        return "Frustum", "expected positive length"
     if p.get("op") in ("shell","fillet","chamfer"):
         return edit(p)
     if p.get("kind") == "box":
@@ -108,7 +140,10 @@ def dimension(p):
         if h == 0 < r:
             return "Cylinder height", "expected positive sweep depth"
     if p.get("kind") == "extrude" and p["height"] > 0:
-        prism(p)
+        if "conic" in p["profile"][0][0]:
+            ellipse(p)
+        else:
+            prism(p)
         return "Stock", None
     if p.get("kind") == "extrude" and p["height"] == 0:
         path, = p["profile"]
@@ -134,6 +169,25 @@ def render(p):
         return stock[:-2]+f"  edit = {action}\n}}\n"
     f = p["frame"]
     plane = place(f["origin"], f["z"], f["x"])
+    if p["kind"]=="sphere":
+        # Subtract the left half of the disk's bounding square. Keep
+        # the cutter nondegenerate even when the disk itself is invalid.
+        plane = place(f["origin"], [-v for v in f["y"]], f["x"])
+        r = p["radius"]
+        length = abs(r)+1
+        return ('partdown 2\npart "Ball" {\n'
+                f'  sketch profile on {plane} {{\n'
+                f'    disk = circle(r:{num(r)})\n'
+                f'    left = rect({num(length)},{num(2*length)},center:[{num(-length/2)},0])\n'
+                '    half = disk - left\n  }\n'
+                '  solid = revolve(profile,axis:y,at:0)\n}\n')
+    if p["kind"]=="cone":
+        end = [o+p["height"]*z for o,z in zip(f["origin"],f["z"])]
+        cap = place(end,f["z"],f["x"])
+        return ('partdown 2\npart "Frustum" {\n'
+                f'  sketch base on {plane} {{ low = circle(r:{num(p["bottom"])}) }}\n'
+                f'  sketch cap on {cap} {{ high = circle(r:{num(p["top"])}) }}\n'
+                '  solid = loft([base,cap])\n}\n')
     if p["kind"] in ("torus", "revolve"):
         plane = place(f["origin"], [-x for x in f["y"]], f["x"])
         if p["kind"] == "torus":
@@ -150,6 +204,9 @@ def render(p):
         region = f"rect({num(w)},{num(d)},center:[{num(w/2)},{num(d/2)}])"
     elif p["kind"] == "cylinder":
         region = f'circle(r:{num(p["radius"])})'
+    elif "conic" in p["profile"][0][0]:
+        a,b = ellipse(p)
+        region = f"ellipse({num(2*a)},{num(2*b)},center:[0,0])"
     elif p["height"]>0 and p["profile"][0][2]["line"][1][0]!=0:
         from translate import vec
         region = "polygon(["+",".join(vec(e["line"][0]) for e in p["profile"][0])+"])"

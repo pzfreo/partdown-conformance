@@ -86,3 +86,24 @@ radius and either the axis crossing or the exact limiting face pair
 and separation. No refusal from stock alone qualifies.
 
 Run `python3 -B observed/rejections/check.py observed/rejections/fillets audit fillets`.
+
+## Spheres, frusta and elliptic chamfers
+
+[Selection](profiles/selection.csv) · [Nine pilots](profiles/pilot/outcomes.csv) · [Four additions](profiles/expand/outcomes.csv)
+
+On PartUp 0.2.4 all 13 passed live and standalone. Five spheres retain
+their nonpositive radius in a disk trimmed to a meridian before turning.
+Five cones have zero radius at both ends. Linear interpolation leaves
+zero area at every height. Both groups require a length error. These
+complete the 30 invalid-size cases. Positive controls with radius 2
+and a frustum of radii 3 and 2 at height 6 measured 33.510321638291
+and 119.380520836412 mm³, agreeing with 32π/3 and 38π.
+
+Three chamfers use an ellipse reconstructed from four quadratic arcs
+with weights √½. Its curvature radius at parameter t is
+(a² sin² t + b² cos² t)^(3/2)/(ab) with minimum b²/a for a > b.
+A larger inward setback folds the offset. Require the specific
+foldback diagnostic after the stock builds. For axes 8 and 4, a
+1 mm chamfer built and a 2.001 mm chamfer hit this limit.
+
+Run `python3 -B observed/rejections/check.py observed/rejections/profiles audit profiles`.

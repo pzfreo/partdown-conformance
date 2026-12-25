@@ -33,7 +33,7 @@ def verify(folder, ids):
         assert len(entries) in (1,2)
         for entry in entries:
             assert "file" in entry and entry["op"] in (
-                "extrude", "cylinder", "box", "torus", "revolve","fillet","shell","chamfer")
+                "extrude", "cylinder", "box", "torus", "revolve","sphere","cone","fillet","shell","chamfer")
             assert (case/entry["file"]).read_text().startswith("partdown 2\n")
         if len(entries)==2:
             stock,edit = entries
@@ -43,7 +43,7 @@ def verify(folder, ids):
     return results[0]
 
 
-EXPANSION = {".":[2,2,2],"meridians":[1,1,2],"limits":[3,4,10],"selectors":[2,3,6],"fillets":[5,13]}
+EXPANSION = {".":[2,2,2],"meridians":[1,1,2],"limits":[3,4,10],"selectors":[2,3,6],"fillets":[5,13],"profiles":[2,2]}
 
 
 def main(out, audit, series):
@@ -77,7 +77,7 @@ def main(out, audit, series):
 
 if __name__ == "__main__":
     if not __debug__ or len(sys.argv) not in (3,4) or sys.argv[2] not in ("run","audit"):
-        raise SystemExit("usage: check.py output-folder run|audit [meridians|limits|selectors|fillets]")
+        raise SystemExit("usage: check.py output-folder run|audit [meridians|limits|selectors|fillets|profiles]")
     series = sys.argv[3] if len(sys.argv)==4 else "."
     assert series in EXPANSION
     main(Path(sys.argv[1]).resolve(), sys.argv[2]=="audit",series)
