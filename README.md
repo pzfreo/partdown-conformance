@@ -19,9 +19,11 @@ still fail, be declined by PartUp, or need unavailable measurements.
 For example, the 33 NIST programs use direct STEP import, which PartUp 0.2.4
 declines ([#80](https://github.com/pzfreo/partup/issues/80)).
 
-[Reviewed outcomes](results/pilot/outcomes.csv) use the [three case outcomes](AGENTS.md#case-outcomes).
-The first nine have six passes and three PartUp issues. The other 5,208
-await review. Source counts alone do not establish language limits.
+[Reviewed outcomes](results/README.md) follow the [three case outcomes](AGENTS.md#case-outcomes).
+Across nine families, 328 passed and 30 reproduced a PartUp issue. Two
+measurement failures need investigation. The remaining 4,857 cases have
+not been assessed with this harness. Source counts alone do not establish
+language limits.
 
 ## What gets compiled
 

@@ -1,5 +1,24 @@
 # Handover
 
+## Family expansions, 25 December 2026 UTC
+
+The [review ledger](results/README.md) records individual case outcomes,
+evidence and original Springcraft reports for PartUp 0.2.4 and Quiddity 0.7.3.
+The first expansion confirmed all 60 box pairs and 30 rim fillets pass at
+1e-7. All 30 lofts reproduce [PartUp #20](https://github.com/pzfreo/partup/issues/20).
+The new offline test checks the actual saved plane parameters for every
+rejection. The 30 moved intersections could not be reached after rejection
+of the moved lofts. All other 750 checked-in programs in these three
+families matched compiled inputs within their own case.
+
+Pilots 2 and 3 passed all 18 checks at 1e-7. Their expansions exclude pilot
+IDs. All 1,920 static sources from these six families matched archived inputs
+within their own case. Across nine families, 328 passed, 30 are PartUp
+issues and two raw failures await investigation. See [the two reverse
+differences](results/README.md#two-unresolved-measurements). Start there
+with the measurement path. 4,857 IDs remain outside the nine families.
+No full run, CI or push.
+
 ## Standalone CLI benchmark and three outcomes, 25 December 2026 UTC
 
 The new goal is active. Prepare all 5,217 IDs for publication with Springcraft
