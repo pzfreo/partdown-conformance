@@ -8,6 +8,13 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 66](observed/families/coverage/README.md#partdown-2-round-66)
+added eight strict passes on 0.2.0. Seven of nine pilots and the last cap chamfer passed live and on replay. All 24 spheroid Booleans and all 12 cap treatments now pass. The horn still has B26 and the ring chamfer reproduced [UpPart #27](https://github.com/pzfreo/uppart/issues/27).
+Combined remains **3,011/5,217**. The **1,120 isolated wins** comprise
+1,089 unsupported, 14 refusals and 17 failures. Remaining gaps are
+640 unsupported, 0 uncredited refusals and 18 failures, plus 428 exclusions.
+Across records 4,131 distinct IDs pass including 12 permitted refusals. Of 658 modelling gaps in 88 generators, 548 need evidence, 14 translations, 27 measurement investigation and 69 have compiler blockers. Next isolate the B26 horn ray, check the current artifact branch and investigate the remaining reader classifications. The six leaning-wall selections meet at common vertices, so separate one-edge fillets need independent justification.
+
 [Round 65](observed/families/coverage/README.md#partdown-2-round-65)
 added 21 strict passes on 0.2.0. Every pilot and expansion passed live and on replay. The reflected meridian and explicit tangent cut clear all touching pairs, spheroids with boxes and cap fillets.
 Combined remains **3,011/5,217**. The **1,112 isolated wins** comprise

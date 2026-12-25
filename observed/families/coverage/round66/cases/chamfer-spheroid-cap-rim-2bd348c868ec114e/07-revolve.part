@@ -1,0 +1,9 @@
+partdown 2
+part "Benchmark" {
+  sketch plan0 on place(origin:[0.0,0.0,0.0],z:[-0.7694070714679673,0.6387587638342713,-0.0],x:[-0.6387587638342713,-0.7694070714679673,0.0]) {
+    r0_0 = ellipse(4,6,center:[0,0])
+    r0_1 = rect(4,3,center:[-2,3])
+    r0_2 = r0_0 & r0_1
+  }
+  body0 = revolve(plan0,axis:y,at:0)
+}

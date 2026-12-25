@@ -236,6 +236,9 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
+    if batch == "round66":
+        from families.reflected import render as reflected
+        return reflected(req)
     if batch == "round65":
         from families.cap_turns import render as cap_turns
         return cap_turns(req)

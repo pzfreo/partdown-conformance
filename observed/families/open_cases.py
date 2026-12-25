@@ -98,6 +98,10 @@ def blocker(r, controls):
         return INFRA, "Cleared only by diagnostic outer-sheet filtering"
     if name == "tangent-to-axis" and r["isolated_batch"]=="round48":
         return COMPILER, "Partial horn trim still refused on c310fa9. See UpPart #15"
+    if i == "chamfer-analytic-pairs-ring-ring-28972a50a0fcc67f":
+        return COMPILER, "Reflected ring chamfer breaks a trim loop. See UpPart #27"
+    if name == "horn-tori" and r["isolated_batch"]=="round66":
+        return INFRA, "B26 extra crossing on reflected full turn. Prior quarter arcs gave the same symptom"
     if name == "horn-tori" and r["isolated_batch"]=="round61":
         return TRANSLATION, "Full horn union refused with semicircles, quarter arcs had B26 extra crossing"
     if name == "horn-tori" and r["isolated_batch"]=="round48":
@@ -106,12 +110,6 @@ def blocker(r, controls):
         return TRANSLATION, "Test the #9 floor and walls selector on the tight loop after its c310fa9 control passed"
     if name == "lofts-smooth":
         return EVIDENCE, "Need a smooth arbitrary-pose loft through circular stations. The waist control has a crease"
-    if name == "chamfer-spheroid-cap-rim" and r["isolated_batch"] == "round64":
-        return INFRA, "B1 or B43 missing mass on an unequal-axis cap after a two-setback cut. See round 64"
-    if name == "chamfer-spheroid-cap-rim":
-        return INFRA, "B1 or B16 missing mass on an unequal-axis cap. See round 63"
-    if name == "spheroids":
-        return INFRA, "B1 mass unavailable on coincident spheroids. See diagnostics/v020 for a reflected control"
     if last == "fail":
         if name in ("fillet-crossing-an-earlier-round-tight","fillet-chains-tight","fillet-pocket-floor-loop-tight",
                     "fillet-top-loop-with-tight-corners","fillet-second-round-wider-than-the-first"):

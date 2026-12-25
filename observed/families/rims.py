@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 66))
+ROUNDS = tuple(f"round{i}" for i in range(1, 67))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -60,10 +60,11 @@ BATCHES = {
     "extend60": ("round60", 1),
     "extend64": ("round64", 3),
     "extend65": ("round65", 12),
+    "extend66": ("round66", 1),
     "extend56": ("round56", 5),
 }
 EXPANSIONS = {k: v[0] for k, v in BATCHES.items()}
-SUBGROUPS = {"round65", "round64", "round60", "round59", "round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32", "round35", "round36", "round38", "round56", "round57", "round58", "round53", "round54"}
+SUBGROUPS = {"round66", "round65", "round64", "round60", "round59", "round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32", "round35", "round36", "round38", "round56", "round57", "round58", "round53", "round54"}
 
 
 def group26(i):
@@ -327,7 +328,18 @@ SPHEROIDS = {
 }
 
 
+def group66(i):
+    if i.startswith("chamfer-spheroid-cap-rim-"):
+        return "Cap chamfers"
+    if "analytic-pairs-ring-ring" in i:
+        return "Perpendicular rings"
+    if i.startswith(("spheroids-", "horn-tori-")):
+        return "Full turn Booleans"
+    raise ValueError(i)
+
+
 GEOMETRY = {
+    "round66": group66,
     "round65": lambda i: "Cap fillets" if i.startswith("fillet-") else SPHEROIDS[i],
     "round64": lambda i: i.rsplit("-", 1)[0],
     "round63": lambda i: i.rsplit("-", 1)[0],
@@ -560,7 +572,7 @@ def trial(folder, ids, mode, pilot):
         UPPART=str(compiler),
     )
     pilot = EXPANSIONS.get(pilot, pilot)
-    if pilot in ("round19", "round20", "round21", "round28", "round30", "round38", "round47", "round51", "round58", "round62", "round63", "round64", "round65"):
+    if pilot in ("round19", "round20", "round21", "round28", "round30", "round38", "round47", "round51", "round58", "round62", "round63", "round64", "round65", "round66"):
         env["PARTDOWN_HEALING_TRIAL"] = "1"
         env["PARTDOWN_SECTIONS_TRIAL"] = "1"
     if pilot == "round59":

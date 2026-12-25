@@ -1,0 +1,12 @@
+partdown 2
+part "Linked tubes" {
+  sketch first on xz(0) {
+    left = circle(r:2.9,center:[9.5,0])
+  }
+  a = revolve(first,axis:y,at:0)
+  sketch second on place(origin:[14.4,0,0],z:[0,0,-1],x:[-1,0,0]) {
+    right = circle(r:2.9,center:[9.5,0])
+  }
+  b = revolve(second,axis:y,at:0)
+  root = chamfer(edges(near: [7.2,2.1,2.1]),1)
+}

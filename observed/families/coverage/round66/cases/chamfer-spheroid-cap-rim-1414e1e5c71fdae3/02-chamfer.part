@@ -1,0 +1,13 @@
+partdown 2
+part "Benchmark" {
+  sketch plan0 on place(origin:[0.0,0.0,0.0],z:[-0.0,-1.0,-0.0],x:[1.0,0.0,0.0]) {
+    r0_0 = ellipse(6,4,center:[0,0])
+    r0_1 = rect(6,2,center:[-3,2])
+    r0_2 = r0_0 & r0_1
+  }
+  body0 = revolve(plan0,axis:y,at:0)
+  sketch plan1 on place(origin:[0.0,0.0,0.0],z:[-0.0,-1.0,-0.0],x:[1.0,0.0,0.0]) {
+    r1_0 = polygon([[2.210068738643974,0.7877285502642437],[6,0.7877285502642437],[6,1.4245428994715126],[2.4740911567720003,1.4245428994715126]])
+  }
+  body1 = cut(plan1,axis:y,at:0)
+}

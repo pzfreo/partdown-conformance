@@ -13,12 +13,12 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,112 isolated wins comprise the previous 343
-and 769 additional passes below. Of 1,729 combined unsupported IDs,
-1,081 now have a strict isolated win and 648 remain open. Another
+distinct strict wins outside the combined passes. The 1,120 isolated wins comprise the previous 343
+and 777 additional passes below. Of 1,729 combined unsupported IDs,
+1,089 now have a strict isolated win and 640 remain open. Another
 14 came from 14 refusals and 17 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 666 unresolved modelling cases.
-The historical family ledger contains 1,100 isolated wins because
+covers all 5,217 cases, leaving 658 unresolved modelling cases.
+The historical family ledger contains 1,108 isolated wins because
 12 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
@@ -46,9 +46,9 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 666 open modelling IDs after round 65, 548 need language evidence,
-15 need translations and 35 need measurement investigation. The 68
-compiler blockers comprise two partial
+Of 658 open modelling IDs after round 66, 548 need language evidence,
+14 need translations and 27 need measurement investigation. The 69
+compiler blockers comprise one [ring chamfer](../../../diagnostics/ring-chamfer/issue.md), two partial
 horn cuts under [#15](../../../diagnostics/horn-placements/README.md),
 six three-edge post treatments under [#16](../../../diagnostics/edge-addition/issue.md),
 34 helical constructions under [#18](../../../diagnostics/placed-helix/issue.md),
@@ -125,6 +125,32 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 then remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 66
+
+[Pilots](round66/outcomes.csv) · [Translator](../reflected.py) · [Audit](expansions66.csv)
+
+For a complete circular orbit the start direction may be reversed.
+Use the left half ellipse for both operands of the coincident cases.
+On the horn and perpendicular ring pairs, reverse both transverse
+basis vectors, keeping the axis and handedness. No dimensions or
+witness coordinates change. For the chamfers use the left cap from
+round 65 and the round 64 chord tool. An equal chamfer uses the
+same distance along the flat and as a chord on the curved face.
+
+Seven of nine passed on 0.2.0. The [last cap chamfer](extend66/outcomes.csv)
+also passed. All 24 spheroid Boolean cases and all 12 spheroid cap
+treatments now have strict passes. Two perpendicular ring fillets passed.
+The ring chamfer failed to close a loop in this representation.
+[UpPart #27](https://github.com/pzfreo/uppart/issues/27) includes an
+[original two-ring control](../../../diagnostics/ring-chamfer/issue.md).
+This goes beyond the seam-dependent fillet in #22.
+
+The initial audit detected two missing programs when the cylinder
+preceded the horn. After routing both operand orders through the horn
+translator, that same case still had three crossings against two (B26).
+All 98 pilot requests and eight expansion requests are backed by
+standalone files. Every final replay agreed with its live result.
 
 ## Partdown 2 round 65
 

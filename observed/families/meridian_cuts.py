@@ -12,10 +12,15 @@ from translate import num, place, vec
 from rounds import sweep
 
 
-def rotary_cut(stock, profile):
+def rotary_cut(stock, profile, left=False):
     f = stock["frame"]
     plane = place(f["origin"], [-y for y in f["y"]], f["x"])
-    return append(oval.render(stock), plane, profile, "cut({plan},axis:y,at:0)")
+    if left:
+        from families.cap_turns import cap
+        text = cap(stock, None)
+    else:
+        text = oval.render(stock)
+    return append(text, plane, profile, "cut({plan},axis:y,at:0)")
 
 
 def root(error, lo, hi):
@@ -29,18 +34,24 @@ def root(error, lo, hi):
     return (lo + hi)/2
 
 
-def bevel(req):
+def bevel(req, left=False, equal=False):
     stock = req["a"]
-    require(req["action"] == "chamfer_two")
-    flat, chord = req["values"]
-    edge, face = req["points"]
+    if equal:
+        flat = chord = req["feature"]["size"]
+        edge, = req["feature"]["points"]
+    else:
+        require(req["action"] == "chamfer_two")
+        flat, chord = req["values"]
+        edge, face = req["points"]
     region, rims = oval.geometry(stock)
     (a, c), = [(a, c) for a, c in oval.AXES if region == oval.cap(a, c)]
     (radius, base), = rims
     x, y, z = local(stock, edge)
     require(dist((hypot(x, y), z), (radius, base)) < EPS)
-    x, y, z = local(stock, face)
-    require(abs(z-base) < EPS and hypot(x, y) < radius and 0 < flat < radius)
+    require(0 < flat < radius)
+    if not equal:
+        x, y, z = local(stock, face)
+        require(abs(z-base) < EPS and hypot(x, y) < radius)
     # Euclidean setback from the original rim to the curved face.
     def point(t):
         return a*cos(t), c*sin(t)
@@ -51,7 +62,7 @@ def bevel(req):
     dx, dz = u-p, v-base
     require(p-dx > 0 and 0 < u+dx < 2*a and dz > 0)
     corners = [[p-dx, base-dz], [2*a, base-dz], [2*a, v+dz], [u+dx, v+dz]]
-    return rotary_cut(stock, "polygon([" + ",".join(map(vec, corners)) + "])")
+    return rotary_cut(stock, "polygon([" + ",".join(map(vec, corners)) + "])", left=left)
 
 
 def groove(stock, f):
@@ -126,9 +137,9 @@ def render(req):
     return text
 
 
-def check(text):
+def check(text, left=False):
     # Only plain four-vertex polygons, as in the ruled-section grammar.
     pt = rf"\[{NUMBER},{NUMBER}\]"
     quad = ",".join([pt]*4)
     text = re.sub(rf"    r[01]_0 = polygon\(\[{quad}\]\)\n", "", text)
-    oval.check(text)
+    oval.check(text, left=left)

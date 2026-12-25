@@ -10,7 +10,7 @@ chamfer-analytic-pairs-off-axis-5df00fe8bc48ec2a,Missing translation coverage,Ma
 chamfer-analytic-pairs-off-axis-afe11cdedcea21c3,Missing translation coverage,Map both setbacks along the curved intersection,combined,unsupported
 chamfer-analytic-pairs-off-axis-c03dd0fbcb37aad6,Missing translation coverage,Map both setbacks along the curved intersection,combined,unsupported
 chamfer-analytic-pairs-off-axis-c81015fadab1e108,Missing translation coverage,Map both setbacks along the curved intersection,combined,unsupported
-chamfer-analytic-pairs-ring-ring-28972a50a0fcc67f,Conformance infrastructure problem,"B15 ambiguous STEP point, inspect sheet selection and trims",round61,fail
+chamfer-analytic-pairs-ring-ring-28972a50a0fcc67f,Independently reproducible compiler defect,Reflected ring chamfer breaks a trim loop. See UpPart #27,round66,refused
 chamfer-analytic-pairs-ring-ring-3b01562d69edca63,Missing translation coverage,Map both setbacks along the curved intersection,combined,unsupported
 chamfer-analytic-pairs-ring-ring-cf48e9e8a7072df0,Missing translation coverage,Map both setbacks along the curved intersection,combined,unsupported
 chamfer-curved-slab-top-with-boss-and-hole-0add8b23a9bd43e8,Insufficient language evidence,Bicubic height field with its specified control net,healing,unsupported
@@ -42,10 +42,6 @@ chamfer-loft-caps-eedc3e82aac96fb9,Insufficient language evidence,Smooth section
 chamfer-pipe-tee-junction-04b3814257a98289,Missing translation coverage,Map both setbacks along the curved intersection,combined,unsupported
 chamfer-pipe-tee-junction-1bd8ea80bdfbe5c9,Missing translation coverage,Map both setbacks along the curved intersection,combined,unsupported
 chamfer-pipe-tee-junction-8e68e2e5d8aa7615,Missing translation coverage,Map both setbacks along the curved intersection,combined,unsupported
-chamfer-spheroid-cap-rim-1414e1e5c71fdae3,Conformance infrastructure problem,B1 or B16 missing mass on an unequal-axis cap. See round 63,round63,fail
-chamfer-spheroid-cap-rim-1fcb12b18346089c,Conformance infrastructure problem,B1 or B43 missing mass on an unequal-axis cap after a two-setback cut. See round 64,round64,fail
-chamfer-spheroid-cap-rim-2bd348c868ec114e,Conformance infrastructure problem,B1 or B16 missing mass on an unequal-axis cap. See round 63,round63,fail
-chamfer-spheroid-cap-rim-ae0aad38834911d2,Conformance infrastructure problem,B1 or B43 missing mass on an unequal-axis cap after a two-setback cut. See round 64,round64,fail
 chamfer-spline-against-spline-0b1bb2956fd2c4cc,Insufficient language evidence,"Exact spline degree, control data, knots and endpoint behaviour",combined,unsupported
 chamfer-spline-against-spline-44106da53b9b3293,Insufficient language evidence,"Exact spline degree, control data, knots and endpoint behaviour",combined,unsupported
 chamfer-spline-against-spline-6af61517b5f44b00,Insufficient language evidence,"Exact spline degree, control data, knots and endpoint behaviour",combined,unsupported
@@ -114,8 +110,6 @@ delete-closing-fb0df921b265e6cb,Insufficient language evidence,Continuation of t
 fillet-across-a-repeated-knot-0c5ef6996ce4b82d,Insufficient language evidence,"Exact spline degree, control data, knots and endpoint behaviour",combined,unsupported
 fillet-across-a-repeated-knot-0d4415b821c9336f,Insufficient language evidence,"Exact spline degree, control data, knots and endpoint behaviour",combined,unsupported
 fillet-across-a-repeated-knot-2162d9099ff78d4e,Insufficient language evidence,"Exact spline degree, control data, knots and endpoint behaviour",combined,unsupported
-fillet-analytic-pairs-ring-ring-18df7f7c093a2a7b,Conformance infrastructure problem,"B15 ambiguous STEP point, inspect sheet selection and trims",round61,fail
-fillet-analytic-pairs-ring-ring-eb0fd9aacf0a5a73,Conformance infrastructure problem,"B15 ambiguous STEP point, inspect sheet selection and trims",round61,fail
 fillet-conic-19bd03fcb5fdcab1,Insufficient language evidence,Radius law or specified conic or curvature-continuous section,sections,unsupported
 fillet-conic-25b0a79863685878,Insufficient language evidence,Radius law or specified conic or curvature-continuous section,combined,unsupported
 fillet-conic-36f5e20c19db09b7,Insufficient language evidence,Radius law or specified conic or curvature-continuous section,combined,unsupported
@@ -379,7 +373,7 @@ helices-e72c453421a403fe,Independently reproducible compiler defect,UpPart #18 r
 helices-eda145534f8a8850,Independently reproducible compiler defect,UpPart #18 rejects placed helical cuts for moved intersections. See round 41,combined,unsupported
 helices-f05deed2a8404851,Independently reproducible compiler defect,UpPart #18 rejects placed helical cuts for moved intersections. See round 41,round41,unsupported
 helices-fa184c2d6e740974,Independently reproducible compiler defect,UpPart #18 rejects placed helical cuts for moved intersections. See round 41,combined,unsupported
-horn-tori-2be847034ea1a56e,Missing translation coverage,"Full horn union refused with semicircles, quarter arcs had B26 extra crossing",round61,refused
+horn-tori-2be847034ea1a56e,Conformance infrastructure problem,B26 extra crossing on reflected full turn. Prior quarter arcs gave the same symptom,round66,fail
 lemons-and-apples-0874ded2127e8faa,Conformance infrastructure problem,Cleared only by diagnostic outer-sheet filtering,round27,fail
 lemons-and-apples-095fa40569f1ca79,Conformance infrastructure problem,Cleared only by diagnostic outer-sheet filtering,combined,fail
 lemons-and-apples-3fd3ed33d6682dbd,Conformance infrastructure problem,Cleared only by diagnostic outer-sheet filtering,combined,fail
@@ -524,8 +518,6 @@ slabs-e6eb9b8004bb52d8,Insufficient language evidence,Bicubic height field with 
 slabs-f1cbd6edc64aa5ac,Insufficient language evidence,Bicubic height field with its specified control net,combined,unsupported
 slabs-f9a4dc70afd45eca,Insufficient language evidence,Bicubic height field with its specified control net,combined,unsupported
 slabs-ff8e9507e91389d0,Insufficient language evidence,Bicubic height field with its specified control net,combined,unsupported
-spheroids-7f3ba94be87361ea,Conformance infrastructure problem,B1 mass unavailable on coincident spheroids. See diagnostics/v020 for a reflected control,round62,fail
-spheroids-bd46f6929f7eb475,Conformance infrastructure problem,B1 mass unavailable on coincident spheroids. See diagnostics/v020 for a reflected control,round62,fail
 spline-prisms-072cec4a05af8d48,Insufficient language evidence,"Exact spline degree, control data, knots and endpoint behaviour",combined,unsupported
 spline-prisms-10c11419dd83630b,Insufficient language evidence,"Exact spline degree, control data, knots and endpoint behaviour",combined,unsupported
 spline-prisms-1242bad8b3ba045e,Insufficient language evidence,"Exact spline degree, control data, knots and endpoint behaviour",combined,unsupported
