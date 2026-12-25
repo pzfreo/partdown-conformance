@@ -58,3 +58,23 @@ direct use of the new grid support for curved slabs in this build.
 The [spline window](../spline-window/window.part) still needs a
 standalone outline (#55). The [101-turn sweep](../transverse-helix/long.part)
 still gives `invalid helix pitch or turn count` (#57).
+
+## Gear outline
+
+The [printer evidence](../../evidence/discovery/dec25/README.md#printer-assemblies-at-1152-utc)
+motivated [a 26-tooth control](cog.part). With module 2 the pitch
+radius is 26 mm. The [Springcraft definition](../../upstream/suite/src/generate/parts.rs#L475-L484)
+would give tip radius 28, root radius 23.5 and two root fillets
+of radius 0.76 per tooth, plus rational quadratic flanks.
+
+```sh
+"$UPPART" build diagnostics/release021/cog.part -o target/cog.step
+grep '=CYLINDRICAL_SURFACE(' target/cog.step | cut -d, -f3 | sort | uniq -c
+grep -c '=PLANE(' target/cog.step
+```
+
+Observed 26 cylinders of each major radius, no fillet cylinders,
+and 678 planes including the two ends. The profile uses planar
+flank segments. The observed syntax specifies neither a root
+fillet nor a conic interpolation law. This difference disqualifies
+the shortcut without establishing a compiler defect.

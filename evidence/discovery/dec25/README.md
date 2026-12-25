@@ -259,3 +259,23 @@ sources use Partdown 3. The lid combines selected sides for a chamfer
 and names a concave root for a fillet. The bought gear has a backlash
 argument and no separate STEP. None establishes these behaviours in
 Partdown 2 or reproduces the Springcraft gear flank definition.
+
+### Printer assemblies at 11:52 UTC
+
+[Korvova/3dhend](https://github.com/Korvova/3dhend/tree/151a3f7f08b390934c5889973f333b077db05ba1)
+at 151a3f7f08b390934c5889973f333b077db05ba1, 25 December 2026 at
+11:45 UTC. No licence detected. The public tree contains 61 Partdown
+2 parts and three version 2 assemblies in the first project. Its
+108 version 3 files in the second project were screened separately.
+No matching STEP or STP found. Use these as syntax leads only.
+
+* [Shoulder pinion](https://github.com/Korvova/3dhend/blob/151a3f7f08b390934c5889973f333b077db05ba1/1-printer-sborshchik/project/shoulder_pinion.part.txt#L7)
+  uses gear with module, turn and backlash. [Tube gear](https://github.com/Korvova/3dhend/blob/151a3f7f08b390934c5889973f333b077db05ba1/1-printer-sborshchik/project/tube_gear.part.txt#L9)
+  subtracts a circle from the gear in the sketch. See the
+  [independent check](../../../diagnostics/release021/README.md#gear-outline).
+* [Cabin](https://github.com/Korvova/3dhend/blob/151a3f7f08b390934c5889973f333b077db05ba1/1-printer-sborshchik/project/cabin.part.txt#L13-L15)
+  shares one section between two lofts. This does not establish
+  tangent continuity. [Car](https://github.com/Korvova/3dhend/blob/151a3f7f08b390934c5889973f333b077db05ba1/1-printer-sborshchik/project/car.part.txt#L9-L13)
+  uses a fillet and a later pocket chamfer with named faces.
+* Pressure angle on the vise gear and tube along a helix on the arm
+  spring occur in version 3. Do not transfer those forms to version 2.

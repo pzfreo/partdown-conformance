@@ -1,0 +1,7 @@
+partdown 2
+part "Index cog" {
+  sketch blank on xy(0) {
+    teeth = gear(26, module: 2, turn: 30 deg, backlash: 0.12)
+  }
+  wheel = extrude(blank, 3)
+}

@@ -8,6 +8,8 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Printer evidence](evidence/discovery/dec25/README.md#printer-assemblies-at-1152-utc) adds 64 public version 2 files without paired STEP. The [independent gear control](diagnostics/release021/README.md#gear-outline) has planar flanks. Retain the explicit elliptic patches.
+
 [Round 81](observed/families/coverage/README.md#partdown-2-round-81)
 closed all 24 smooth lofts on UpPart 0.2.1. The 9 pilots and 15 expansion cases passed at 1e-7 in both modes. All 77 cutter programs also passed the station audit.
 Combined remains **3,011/5,217**. The **1,301 isolated wins** comprise
