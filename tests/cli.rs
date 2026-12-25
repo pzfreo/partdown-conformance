@@ -1,0 +1,99 @@
+//! Original analytic control. Run explicitly with PARTUP pointing to a CLI.
+use brep_protocol::{
+    Kernel, Kind, Remote,
+    model::{Frame, Primitive, Side},
+    profile::{Profile, circle},
+};
+use std::{
+    fs,
+    time::{Duration, SystemTime, UNIX_EPOCH},
+};
+
+#[test]
+#[ignore = "requires a supplied PartUp executable"]
+fn normal_cli_and_independent_reader() {
+    let archive = std::path::PathBuf::from("target").join(format!(
+        "control-{}",
+        SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_nanos()
+    ));
+    let mut k = Remote::new(
+        vec![
+            env!("CARGO_BIN_EXE_partup-springcraft").to_owned(),
+            "--archive".into(),
+            archive.display().to_string(),
+            "--step-input".into(),
+        ],
+        Duration::from_secs(60),
+    )
+    .unwrap();
+    assert!(k.name().contains("Quiddity"));
+    let frame = Frame::at([0.; 3]);
+    let native = Primitive::Cylinder {
+        frame,
+        radius: 2.,
+        height: 3.,
+    };
+    assert!(!k.supports().contains(&"cylinder".to_owned()));
+    assert_eq!(k.make(&native).unwrap_err().kind, Kind::Unsupported);
+    let p = Primitive::Extrude {
+        frame,
+        profile: Profile {
+            loops: vec![circle([0., 0.], 2., true)],
+        },
+        height: 3.,
+    };
+    let s = k.make(&p).unwrap();
+    assert!(k.check(&s).unwrap().is_empty());
+    assert!((k.volume(&s).unwrap() - 12. * std::f64::consts::PI).abs() < 1e-7);
+    assert!((k.area(&s).unwrap() - 20. * std::f64::consts::PI).abs() < 1e-7);
+    assert_eq!(
+        k.classify(&s, &[[0., 0., 1.], [2., 0., 1.], [4., 0., 1.]])
+            .unwrap(),
+        [Side::In, Side::On, Side::Out]
+    );
+    let center = k.centroid(&s).unwrap().unwrap();
+    for (x, y) in center.into_iter().zip([0., 0., 1.5]) {
+        assert!((x - y).abs() < 1e-7);
+    }
+    assert_eq!(k.offset(&s, 1.).unwrap_err().kind, Kind::Unsupported);
+    let root = fs::read_dir(&archive)
+        .unwrap()
+        .next()
+        .unwrap()
+        .unwrap()
+        .path();
+    let doc = root.join("00000/0002");
+    assert!(
+        fs::read_to_string(doc.join("input.part"))
+            .unwrap()
+            .contains("extrude(")
+    );
+    assert_eq!(
+        fs::read_to_string(doc.join("output.step")).unwrap(),
+        k.write_step(&s).unwrap()
+    );
+    // A compiler can decline STEP import. It must still receive the exact
+    // bytes, with no attempt by the harness to read the stock as geometry.
+    let text = k.write_step(&s).unwrap();
+    match k.read_step(&text) {
+        Ok(loaded) => {
+            assert!((k.volume(&loaded).unwrap() - 12. * std::f64::consts::PI).abs() < 1e-7)
+        }
+        Err(e) => assert_eq!(e.kind, Kind::Unsupported),
+    }
+    let imported = root.join("00000/0003");
+    assert_eq!(
+        fs::read_to_string(imported.join("input.step")).unwrap(),
+        text
+    );
+    assert!(
+        fs::read_to_string(imported.join("input.part"))
+            .unwrap()
+            .contains("import(\"input.step\")")
+    );
+    k.reset();
+    assert!(k.volume(&s).is_err());
+}

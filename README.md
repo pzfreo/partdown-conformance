@@ -2,7 +2,7 @@
 
 The [case inventory](suite/inventory.csv) covers all **5,217 Springcraft 3.1.1 IDs**.
 Each directory in [suite/cases](suite/cases) records the requested operation, any
-standalone programs and any missing capability. **There is no native score yet.**
+standalone programs and any missing capability. **There is no full-run score yet.**
 The previous percentage combined geometry reconstructions and results from
 different releases. None of those results carry over.
 
@@ -15,9 +15,13 @@ different releases. None of those results carry over.
 
 These are source counts. The 16,346 files include separate operands, Boolean
 orders, changed placements and intermediate programs. A supplied program can
-still fail, be declined by PartUp, or need queries the CLI cannot answer.
+still fail, be declined by PartUp, or need unavailable measurements.
 For example, the 33 NIST programs use direct STEP import, which PartUp 0.2.4
 declines ([#80](https://github.com/pzfreo/partup/issues/80)).
+
+[Reviewed outcomes](results/pilot/outcomes.csv) use the [three case outcomes](AGENTS.md#case-outcomes).
+The first nine have six passes and three PartUp issues. The other 5,208
+await review. Source counts alone do not establish language limits.
 
 ## What gets compiled
 
@@ -76,24 +80,66 @@ bash verify.sh
 Verification regenerates the corpus into a new directory, checks all files
 byte for byte and runs serializer tests. It does not run the benchmark.
 
-## Springcraft scoring
+## Run the compiler benchmark
 
-Only the original Springcraft runner can award credit. The separate
-`judge` command passes an explicit list of IDs to that runner and connects
-it directly to a Springcraft protocol worker. The worker must be supplied
-by PartUp and comply with the [adapter contract](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/doc/contract.md#what-an-adapter-may-do).
-The judge obtains its operations and expectations from Springcraft. It does
-not read the standalone examples or any historical results.
+Our goal is to publish a reproducible benchmark with Springcraft showing
+both what Partdown can express and what PartUp builds correctly. The
+[worker](worker/main.rs) lives in this repository. Each modelling request
+produces a standalone Partdown 2 program and invokes the normal
+`partup build input.part -o output.step` command. The [measurement
+module](worker/measure.rs) uses Quiddity 0.7.3 on that export alone.
+The unmodified Springcraft 3.1.1 runner awards the verdicts.
+
+After preparing the pinned upstream tree and NIST inputs above, set
+`PARTUP` to the executable and use fresh run directories.
 
 ~~~sh
-printf '%s\n' fillet-rims-07f7419440703a54 > target/selection.ids
-cargo run --locked --release -- judge target/selection.ids target/report.json "$PARTUP_WORKER"
+cargo build --release --locked --bins
+cargo test --release --locked --test cli -- --ignored
+target/release/partdown-corpus run pilot.ids target/record
+target/release/partdown-corpus run pilot.ids target/replay --replay target/record
 ~~~
 
-The ordinary 0.2.4 build CLI is not a protocol worker. It does not expose
-the required area, validity and classification interface. This repository
-does not supply another kernel to answer those calls. A successful STEP
-export or a CLI error therefore earns no automatic credit.
+The [nine pilots](results/pilot/README.md) include three box pairs, three
+rim fillets and three lofts. For other selections use one exact case ID per
+line. The runner records the sorted order in order.ids. Each run writes a
+new report.json with all original checks. A completed run can contain
+failures or unsupported cases. Inspect the case outcomes.
+
+* The checked-in programs cover primary calls. Springcraft also requests
+  other operands, placements and checks. The worker uses the same source
+  formatter on the actual requests. It receives no expected answers or IDs.
+  Springcraft supplies its allowed constructor alternatives automatically.
+  An unsupported shape, profile or edit gets no substitute.
+* Each run separates calibration from the selected cases. In a normal
+  uninterrupted session, session-1 contains one worker directory. Its
+  zero-based case directories follow order.ids. Inside each, numbered calls
+  preserve input.part, any required input.step, output.step when produced,
+  stdout and stderr. A missing translation gets unsupported.txt.
+  The judge enforces a 60-second call limit. A worker restart can separate
+  a session into multiple directories. Replay requires an uninterrupted
+  recording.
+* Replay checks the selection and each requested program against the
+  archived bytes, recompiles the saved inputs in a new directory and
+  compares every case outcome and result. It never uses a saved STEP
+  result as the answer. Reproduce an individual operation by running
+  PartUp on its saved input.part with the sibling input.step left in place.
+* PartUp 0.2.4 rejects STEP imports. Its default capability list omits
+  read_step. To exercise native import on a supporting release, pass
+  `--step-input` on both runs. This passes the supplied file unchanged
+  to Partdown's import command. There is no fallback STEP translator.
+* Quiddity checks exported solids, volume, area, centroid, inertia, bounds,
+  ray hits and point classification. The harness aggregates measurements
+  across solids. Only an explicit empty Boolean diagnostic can represent
+  the empty set without an export. Parser limitations do not earn credit
+  for invalid inputs. No compiler-specific CAD API is needed.
+
+These are **Partdown compiler results with independent STEP measurement**.
+Springcraft's [kernel contract](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/doc/contract.md#what-an-adapter-may-do)
+expects a kernel's own queries. Agree the publication category and measurement
+method with Springcraft before making any official comparison. The judge
+target is 1e-7 mm. The CLI uses default settings and does not declare its
+internal tolerance.
 
 See [language evidence](evidence/README.md), [clean-room rules](CLEAN_ROOM.md)
 and [handover](HANDOVER.md).

@@ -1,0 +1,411 @@
+//! Springcraft calls become complete Partdown documents. The only geometry
+//! builder is the normal PartUp CLI. The only reader is Quiddity.
+mod measure;
+use brep_conformance::{
+    generate::{Act, Feature},
+    run::TOLERANCE,
+};
+use brep_protocol::{
+    Kernel, Refusal,
+    model::{Frame, Op, Primitive, Side, Vec3},
+    profile::Profile,
+};
+use measure::Export;
+use partdown_corpus::partdown::Document;
+use std::{
+    env,
+    ffi::OsString,
+    fs,
+    path::{Path, PathBuf},
+    process::{Command, Stdio},
+    rc::Rc,
+    time::{SystemTime, UNIX_EPOCH},
+};
+
+type R<T> = Result<T, Refusal>;
+type Point = Vec3;
+type Matrix = [Point; 3];
+
+enum Source {
+    Make(Primitive),
+    Loft(Frame, Vec<Profile>, Vec<f64>),
+    Boolean(Op, Rc<Source>, Rc<Source>),
+    Edit(Rc<Source>, Feature),
+    Import(String),
+}
+
+impl Source {
+    fn write<'a>(
+        &'a self,
+        doc: &mut Document,
+        input: &mut Option<&'a str>,
+    ) -> Result<String, String> {
+        match self {
+            Self::Make(p) => doc.direct(p),
+            Self::Loft(frame, profiles, heights) => {
+                let sections = profiles
+                    .iter()
+                    .zip(heights.iter().copied())
+                    .collect::<Vec<_>>();
+                doc.loft(frame, &sections)
+            }
+            Self::Boolean(op, a, b) => {
+                let left = a.write(doc, input)?;
+                let right = if Rc::ptr_eq(a, b) {
+                    left.clone()
+                } else {
+                    b.write(doc, input)?
+                };
+                Ok(doc.boolean(*op, &left, &right))
+            }
+            Self::Edit(s, f) => {
+                let stock = s.write(doc, input)?;
+                doc.edit(&stock, f)
+            }
+            Self::Import(text) => {
+                if input.is_some() {
+                    return Err("multiple STEP inputs in a single document".into());
+                }
+                *input = Some(text);
+                Ok(doc.input())
+            }
+        }
+    }
+}
+
+struct Solid {
+    source: Rc<Source>,
+    export: Export,
+}
+
+struct Compiler {
+    cli: OsString,
+    version: String,
+    root: PathBuf,
+    replay: Option<PathBuf>,
+    case: usize,
+    call: usize,
+    step_input: bool,
+}
+
+impl Compiler {
+    fn new() -> Result<Self, String> {
+        let cli = env::var_os("PARTUP").unwrap_or_else(|| "partup".into());
+        let mut parent = PathBuf::from("target/partdown-runs");
+        let mut step_input = false;
+        let mut replay = None;
+        let mut args = env::args_os().skip(1);
+        while let Some(arg) = args.next() {
+            if arg == "--archive" {
+                parent = args.next().ok_or("missing archive directory")?.into();
+            } else if arg == "--replay" {
+                let session = PathBuf::from(args.next().ok_or("missing replay directory")?);
+                let mut dirs = fs::read_dir(session).map_err(|e| e.to_string())?;
+                let source = dirs
+                    .next()
+                    .ok_or("empty replay directory")?
+                    .map_err(|e| e.to_string())?
+                    .path();
+                if dirs.next().is_some() || !source.join("version.txt").is_file() {
+                    return Err("expected one uninterrupted recorded session".into());
+                }
+                replay = Some(source);
+            } else if arg == "--step-input" {
+                step_input = true;
+            } else {
+                return Err(
+                    "usage: partup-springcraft [--archive DIR] [--replay DIR] [--step-input]"
+                        .into(),
+                );
+            }
+        }
+        let v = Command::new(&cli)
+            .arg("--version")
+            .stdin(Stdio::null())
+            .output()
+            .map_err(|e| format!("cannot run {cli:?}: {e}"))?;
+        let version = String::from_utf8_lossy(&v.stdout).trim().to_string();
+        if !v.status.success() || version.is_empty() {
+            return Err("PartUp --version failed".into());
+        }
+        let root = parent.join(format!(
+            "{}-{}",
+            std::process::id(),
+            SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        fs::create_dir_all(&parent)
+            .and_then(|_| fs::create_dir(&root))
+            .map_err(|e| e.to_string())?;
+        fs::write(
+            root.join("version.txt"),
+            format!("{version}\nQuiddity 0.7.3\nSTEP input enabled: {step_input}\n"),
+        )
+        .map_err(|e| e.to_string())?;
+        Ok(Self {
+            cli,
+            version,
+            root,
+            replay,
+            case: 0,
+            call: 0,
+            step_input,
+        })
+    }
+
+    fn compile(&mut self, recipe: Source) -> R<Solid> {
+        self.call += 1;
+        let relative = format!("{:05}/{:04}", self.case, self.call);
+        let dir = self.root.join(&relative);
+        let prior = self.replay.as_ref().map(|base| base.join(&relative));
+        fs::create_dir_all(&dir).expect("cannot create build directory");
+        let mut doc = Document::default();
+        let mut input = None;
+        if let Err(reason) = recipe.write(&mut doc, &mut input) {
+            if let Some(record) = prior {
+                assert_eq!(
+                    fs::read_to_string(record.join("unsupported.txt")).unwrap(),
+                    reason
+                );
+            }
+            fs::write(dir.join("unsupported.txt"), &reason).unwrap();
+            return Err(Refusal::unsupported(reason));
+        }
+        let file = dir.join("input.part");
+        if let Some(record) = prior {
+            // Recompile the archived bytes only if the live request is identical.
+            // A missing or mismatched file is a harness fault, never a refusal.
+            let saved = fs::read(record.join("input.part")).unwrap();
+            assert!(saved == doc.finish().as_bytes(), "replay source mismatch");
+            fs::write(&file, saved).unwrap();
+            let sibling = record.join("input.step");
+            assert_eq!(sibling.exists(), input.is_some());
+            if let Some(text) = input {
+                let bytes = fs::read(sibling).unwrap();
+                assert!(bytes == text.as_bytes(), "replay STEP mismatch");
+                fs::write(dir.join("input.step"), bytes).unwrap();
+            }
+        } else {
+            fs::write(&file, doc.finish()).unwrap();
+            if let Some(text) = input {
+                fs::write(dir.join("input.step"), text).unwrap();
+            }
+        }
+        let output = dir.join("output.step");
+        let result = Command::new(&self.cli)
+            .arg("build")
+            .arg(&file)
+            .arg("-o")
+            .arg(&output)
+            .stdin(Stdio::null())
+            .output()
+            .expect("cannot launch PartUp");
+        fs::write(dir.join("stderr.txt"), &result.stderr).unwrap();
+        fs::write(dir.join("stdout.txt"), &result.stdout).unwrap();
+        let export = if result.status.success() {
+            Export::parse(fs::read(output).expect("compiler returned no STEP"))
+        } else {
+            let error = String::from_utf8_lossy(&result.stderr);
+            assert!(
+                result.status.code() == Some(1) && !output.exists(),
+                "PartUp {}: {error}",
+                result.status
+            );
+            refusal(&recipe, &file, &error)?
+        };
+        Ok(Solid {
+            source: Rc::new(recipe),
+            export,
+        })
+    }
+    fn pair(&mut self, op: Op, a: &Solid, b: &Solid) -> R<Solid> {
+        if matches!(a.export, Export::Empty) || matches!(b.export, Export::Empty) {
+            return Err(Refusal::unsupported("no Partdown empty stock"));
+        }
+        self.compile(Source::Boolean(op, a.source.clone(), b.source.clone()))
+    }
+    fn edit(&mut self, act: Act, s: &Solid, points: &[Point], size: f64) -> R<Solid> {
+        if matches!(s.export, Export::Empty) {
+            return Err(Refusal::unsupported("no Partdown empty stock"));
+        }
+        let f = Feature {
+            act,
+            points: points.to_vec(),
+            size,
+            pull: None,
+            radii: vec![],
+            matrix: None,
+        };
+        self.compile(Source::Edit(s.source.clone(), f))
+    }
+}
+
+// Only the compiler's explicit empty-set signal represents an empty result.
+// Parser/unsupported diagnostics are never counted as required rejections.
+fn refusal(source: &Source, file: &Path, error: &str) -> R<Export> {
+    let msg = error
+        .trim()
+        .strip_prefix(&format!("error: {}:", file.display()))
+        .unwrap_or(error)
+        .trim();
+    if matches!(
+        source,
+        Source::Boolean(Op::Difference | Op::Intersection, ..)
+    ) && msg == "kernel: boolean removed all material"
+    {
+        return Ok(Export::Empty);
+    }
+    if msg.starts_with("kernel: invalid input:")
+        || msg.starts_with("expected positive length")
+        || msg.starts_with("expected positive sweep depth")
+    {
+        return Err(Refusal::invalid(msg));
+    }
+    if msg.starts_with("kernel:") && !msg.contains("unsupported") {
+        return Err(Refusal::failed(msg));
+    }
+    Err(Refusal::unsupported(format!(
+        "PartUp declined source: {msg}"
+    )))
+}
+
+impl Kernel for Compiler {
+    type Solid = Solid;
+    fn name(&self) -> String {
+        "Partdown 2 / PartUp CLI / Quiddity".into()
+    }
+    fn version(&self) -> String {
+        format!("{} / Quiddity 0.7.3", self.version)
+    }
+    fn tolerance(&self) -> f64 {
+        TOLERANCE
+    }
+    fn configuration(&self) -> String {
+        format!(
+            "Compiler benchmark, independent STEP measurements. 1e-7 mm is the judge target. PartUp CLI defaults, internal tolerance unknown. STEP input enabled: {}",
+            self.step_input
+        )
+    }
+    fn supports(&self) -> Vec<String> {
+        let mut ops:Vec<String>="extrude revolve loft loft_through union intersection difference fillet chamfer shell volume area check classify centroid inertia bounding_box raycast write_step".split_whitespace().map(str::to_owned).collect();
+        if self.step_input {
+            ops.push("read_step".into());
+        }
+        ops
+    }
+    fn make(&mut self, p: &Primitive) -> R<Solid> {
+        self.compile(Source::Make(p.clone()))
+    }
+    fn loft_through(&mut self, f: &Frame, p: &[Profile], h: &[f64]) -> R<Solid> {
+        if p.len() != h.len() {
+            return Err(Refusal::unsupported("unpaired loft sections"));
+        }
+        self.compile(Source::Loft(*f, p.to_vec(), h.to_vec()))
+    }
+    fn union(&mut self, a: &Solid, b: &Solid) -> R<Solid> {
+        self.pair(Op::Union, a, b)
+    }
+    fn intersection(&mut self, a: &Solid, b: &Solid) -> R<Solid> {
+        self.pair(Op::Intersection, a, b)
+    }
+    fn difference(&mut self, a: &Solid, b: &Solid) -> R<Solid> {
+        self.pair(Op::Difference, a, b)
+    }
+    fn fillet(&mut self, s: &Solid, e: &[Point], r: f64) -> R<Solid> {
+        self.edit(Act::Fillet, s, e, r)
+    }
+    fn chamfer(&mut self, s: &Solid, e: &[Point], r: f64) -> R<Solid> {
+        self.edit(Act::Chamfer, s, e, r)
+    }
+    fn shell(&mut self, s: &Solid, f: &[Point], t: f64) -> R<Solid> {
+        self.edit(Act::Shell, s, f, t)
+    }
+    fn write_step(&mut self, s: &Solid) -> R<String> {
+        match &s.export {
+            Export::Empty => Err(Refusal::unsupported("no STEP for empty set")),
+            Export::Step { text, .. } => Ok(text.clone()),
+        }
+    }
+    fn read_step(&mut self, text: &str) -> R<Solid> {
+        if !self.step_input {
+            return Err(Refusal::unsupported(
+                "STEP import disabled for this compiler",
+            ));
+        }
+        self.compile(Source::Import(text.into()))
+    }
+    fn volume(&mut self, s: &Solid) -> R<f64> {
+        Ok(s.export.mass()?.0)
+    }
+    fn area(&mut self, s: &Solid) -> R<f64> {
+        Ok(s.export.mass()?.1)
+    }
+    fn check(&mut self, s: &Solid) -> R<Vec<String>> {
+        Ok(s.export.issues())
+    }
+    fn centroid(&mut self, s: &Solid) -> R<Option<Point>> {
+        Ok(s.export.moments()?.0)
+    }
+    fn inertia(&mut self, s: &Solid) -> R<Matrix> {
+        Ok(s.export.moments()?.1)
+    }
+    fn classify(&mut self, s: &Solid, p: &[Point]) -> R<Vec<Side>> {
+        s.export.classify(p)
+    }
+    fn bounding_box(&mut self, s: &Solid) -> R<[Point; 2]> {
+        s.export.bounds()
+    }
+    fn raycast(&mut self, s: &Solid, o: Point, d: Point) -> R<Vec<f64>> {
+        Ok(s.export.hits(&[(o, d)])?.pop().unwrap())
+    }
+    fn raycasts(&mut self, s: &Solid, rays: &[(Point, Point)]) -> R<Vec<Vec<f64>>> {
+        s.export.hits(rays)
+    }
+    fn reset(&mut self) {
+        self.case += 1;
+        self.call = 0;
+    }
+}
+fn main() -> Result<(), String> {
+    brep_protocol::serve(&mut Compiler::new()?).map_err(|e| e.to_string())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use brep_protocol::Kind;
+
+    #[test]
+    fn no_reconstructed_geometry_or_replacement_operands() {
+        let src = Rc::new(Source::Import("opaque".into()));
+        let difference = Source::Boolean(Op::Difference, src.clone(), src.clone());
+        let mut d = Document::default();
+        let mut input = None;
+        difference.write(&mut d, &mut input).unwrap();
+        assert_eq!(input, Some("opaque"));
+        assert_eq!(d.finish().matches("import(").count(), 1);
+        assert!(d.finish().contains("difference(solid0, solid0)"));
+    }
+
+    #[test]
+    fn exact_empty_signal_only_for_relevant_boolean() {
+        let stock = Rc::new(Source::Import("example".into()));
+        let file = Path::new("input.part");
+        let signal = "error: input.part:kernel: boolean removed all material\n";
+        let source = Source::Boolean(Op::Intersection, stock.clone(), stock.clone());
+        assert!(matches!(refusal(&source, file, signal), Ok(Export::Empty)));
+        assert!(refusal(&stock, file, signal).is_err());
+        for message in [
+            "expected sibling .part file",
+            "unsupported: input",
+            "expected parallel independent loft planes",
+        ] {
+            let e = refusal(&source, file, &format!("error: input.part:{message}"))
+                .err()
+                .unwrap();
+            assert_eq!(e.kind, Kind::Unsupported);
+        }
+    }
+}

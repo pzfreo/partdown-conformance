@@ -155,6 +155,10 @@ impl Document {
         Ok(self.feature(format!("loft([{}])", names.join(", "))))
     }
 
+    pub fn direct(&mut self, p: &Primitive) -> Result<String> {
+        self.primitive(p, false)
+    }
+
     fn primitive(&mut self, p: &Primitive, permit: bool) -> Result<String> {
         // A direct arm always wins, including when its input cannot be
         // serialized or a compiler later refuses it. Never retry.

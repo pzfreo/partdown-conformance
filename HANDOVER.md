@@ -1,5 +1,31 @@
 # Handover
 
+## Standalone CLI benchmark and three outcomes, 25 December 2026 UTC
+
+The new goal is active. Prepare all 5,217 IDs for publication with Springcraft
+under [the three outcomes](AGENTS.md#case-outcomes). Confirm the independent
+reader methodology with Springcraft before making official comparisons.
+
+The [run and replay commands](README.md#run-the-compiler-benchmark) use
+Springcraft's original protocol and judge. Each modelling call compiles a
+standalone file with PartUp 0.2.4. Quiddity 0.7.3 measures only the export.
+No native CAD session is needed. Direct STEP input is opt-in with
+`--step-input` because this version declines it (#80).
+
+[Record and replay](results/pilot/README.md) agreed on all nine cases.
+Six passed at 1e-7. Three are PartUp issues (#20) with a raw unsupported
+verdict. PartUp declined the moved operand of lofts-00ec5de2ad180fe1,
+lofts-76bae6d37c413dfb and lofts-f8af4eccce8c9289 despite parallel section
+planes. Each run made 113 modelling calls outside calibration. All 51
+reached static programs matched the corresponding archived input bytes.
+The cylinder control checked volume, area, centroid and point classification.
+Offline regeneration matched the complete suite. No full benchmark, CI or push.
+
+5,208 cases await review. Continue in groups of three families, three pilots
+per family, then expand validated approaches. Review missing translations
+against public evidence before classifying expressivity. Keep the original
+judge verdict separate from the cause in each results directory.
+
 ## Direct corpus rewrite, 25 December 2026 UTC
 
 The user stopped the autonomous goal and superseded the previous strategy.
@@ -38,8 +64,5 @@ declined explicit place frames. The final inputs produced these observations.
 | fillet-rims edit.part | 07f7419440703a54, 82a9de3f7eba52bf, fb90d67fba208893 | Three exports |
 | lofts a.part | 00ec5de2ad180fe1, 76bae6d37c413dfb, f8af4eccce8c9289 | Three exports |
 
-No pilot is credited as a case. The CLI cannot supply the full kernel
-measurement interface. Use the [judge path](README.md#springcraft-scoring)
-only with a supplied native PartUp protocol worker. No full run, CI or push
-was performed during the rewrite. The old jobs depended on retired scripts.
-Their replacement is a manually triggered corpus consistency check.
+These were individual compiler calls. The subsequent judged pilot above
+supersedes them for case reporting.

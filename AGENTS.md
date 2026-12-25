@@ -1,5 +1,26 @@
 # Independent mathematical conformance
 
+## Purpose and publication
+
+Build a reproducible benchmark we can publish with Springcraft to show
+what Partdown can express and how accurately PartUp compiles it. Report
+these two questions separately. Keep failures and unsupported cases visible.
+
+Springcraft supplies the inputs, mathematical checks, tolerances and judge.
+Each modelling request must go through a readable standalone Partdown 2
+file that another compiler could run. Invoke the existing PartUp build CLI.
+Quiddity independently reads and measures only the exported STEP. Never
+bypass the language with a CAD session or call a kernel to create, repair
+or edit geometry in the harness. Keep STEP input fixtures opaque.
+
+Distinguish missing evidence, language limits, compiler gaps or defects,
+and harness or measurement problems. Name affected cases and explain why
+they cannot run. A compiled file is not a passed case. Preserve exact
+inputs, versions and results for reproduction. Label compiler-plus-reader
+results explicitly. Confirm the methodology with Springcraft before making
+any official kernel-comparison claim. Publication is a goal and requires
+separate authorization.
+
 Read [CLEAN_ROOM.md](CLEAN_ROOM.md), [HANDOVER.md](HANDOVER.md) and [evidence/README.md](evidence/README.md) before technical work. Use a clean session with only the benchmark workspace, documented inputs and necessary tools.
 
 Public Partdown files and the matching STEP files published with them may inform compiler and conformance work. Record links, commit, access date and licence under the [public evidence policy](CLEAN_ROOM.md#public-evidence). Keep private test results and our own ShapeKit runs out of language evidence. PartUp outputs are allowed for implementation checks against independently derived expectations.
@@ -19,3 +40,21 @@ permits. Never synthesize a missing operation, modify a witness or
 reconstruct geometry in a harness. Python may stage inputs, invoke PartUp
 and collect measurements only. Keep compiler observations separate from
 original Springcraft verdicts. Do not restore the legacy translation paths.
+
+## Case outcomes
+
+Give each Springcraft ID exactly one final outcome for the release under test.
+
+* **Partdown expressivity issue** means no clear, faithful standalone program
+  is supported by public Partdown 2 evidence. Name the missing operation and
+  distinguish missing evidence from a documented language limit.
+* **PartUp issue** means a faithful program is rejected or produces an
+  independently verified incorrect result. Save a reproducer, the expected
+  behaviour and compiler version. Link the issue where available.
+* **Pass** requires the original Springcraft checks to pass for the complete
+  request with the intended operation.
+
+Keep raw verdicts unchanged alongside these outcomes. Investigate translation,
+harness and reader problems before assigning a cause. Cases awaiting review
+have no outcome yet. Never infer language limits from gaps in the serializer
+or compiler defects from a judge verdict alone.

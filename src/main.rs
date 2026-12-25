@@ -1,5 +1,5 @@
 mod corpus;
-mod partdown;
+use partdown_corpus::partdown;
 
 use brep_conformance::{
     generate::{self, Case},
@@ -26,37 +26,131 @@ fn selection(path: &str) -> Result<BTreeSet<String>, String> {
     Ok(ids)
 }
 
-// The judge speaks directly to a protocol-capable PartUp. The ordinary
-// build CLI cannot implement the protocol's measurement interface.
-fn judge(ids: &str, out: &str, command: &[String]) -> Result<(), Box<dyn std::error::Error>> {
+type ResultBox<T> = Result<T, Box<dyn std::error::Error>>;
+
+fn selected_cases(ids: &str) -> ResultBox<Vec<Case>> {
     let selected = selection(ids)?;
-    if Path::new(out).exists() {
-        return Err("report already exists".into());
-    }
     let mut all = cases()?;
     all.retain(|c| selected.contains(&c.id));
     if selected.len() != all.len() {
         return Err("unknown case ID".into());
     }
+    Ok(all)
+}
+
+// Keep the original judge, including its calibration and case ordering.
+// The worker receives modelling calls only. The ID map stays on this side.
+fn judge(all: &[Case], out: &Path, command: impl Fn(usize) -> Vec<String> + Sync) -> ResultBox<()> {
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    if out.exists() {
+        return Err("report already exists".into());
+    }
     let limit = Duration::from_secs(60);
+    let sessions = AtomicUsize::new(0);
     let result = run::run(
-        || Remote::new(command.to_vec(), limit),
-        &all,
+        || Remote::new(command(sessions.fetch_add(1, Ordering::Relaxed)), limit),
+        all,
         1,
         None,
         &run::Exports::default(),
         Some(limit),
     )?;
-    serde_json::to_writer(fs::File::create_new(out)?, &result)?;
+    serde_json::to_writer_pretty(fs::File::create_new(out)?, &result)?;
+    let rows = result["cases"].as_array().ok_or("missing judge outcomes")?;
+    if rows.len() != all.len() {
+        return Err("incomplete report".into());
+    }
+    for (case, row) in all.iter().zip(rows) {
+        if row["id"] != case.id {
+            return Err("wrong case order".into());
+        }
+        println!("{} {} {}", case.id, row["outcome"], row["result"]);
+    }
     Ok(())
 }
 
-fn main() -> Result<(), Box<dyn std::error::Error>> {
+fn run_cli(ids: &str, dir: &Path, opts: &[String]) -> ResultBox<()> {
+    let mut step = false;
+    let mut replay = None;
+    let mut args = opts.iter();
+    while let Some(arg) = args.next() {
+        match arg.as_str() {
+            "--step-input" => step = true,
+            "--replay" => replay = Some(Path::new(args.next().ok_or("missing previous run")?)),
+            _ => return Err(format!("unexpected argument {arg}").into()),
+        }
+    }
+    if dir.exists() {
+        return Err("choose a new run directory".into());
+    }
+    let exe = env::current_exe()?
+        .with_file_name(format!("partup-springcraft{}", env::consts::EXE_SUFFIX));
+    if !exe.is_file() {
+        return Err("build the worker with cargo build --locked --release --bins".into());
+    }
+    let all = selected_cases(ids)?;
+    let order = all
+        .iter()
+        .map(|c| format!("{}\n", c.id))
+        .collect::<String>();
+    if let Some(old) = replay {
+        if fs::read_to_string(old.join("order.ids"))? != order {
+            return Err("replay selection differs".into());
+        }
+        if !old.join("report.json").is_file() {
+            return Err("missing previous report".into());
+        }
+    }
+    if let Some(parent) = dir.parent() {
+        fs::create_dir_all(parent)?;
+    }
+    fs::create_dir(dir)?;
+    fs::write(dir.join("order.ids"), order)?;
+    let report = dir.join("report.json");
+    judge(&all, &report, |i| {
+        let label = if i == 0 {
+            "calibration".to_string()
+        } else {
+            format!("session-{i}")
+        };
+        let mut cmd = vec![
+            exe.display().to_string(),
+            "--archive".into(),
+            dir.join(&label).display().to_string(),
+        ];
+        if step {
+            cmd.push("--step-input".into());
+        }
+        if let Some(old) = replay {
+            cmd.extend(["--replay".into(), old.join(label).display().to_string()]);
+        }
+        cmd
+    })?;
+    if let Some(old) = replay {
+        let outcomes = |path: &Path| -> ResultBox<Vec<serde_json::Value>> {
+            let r: serde_json::Value = serde_json::from_slice(&fs::read(path)?)?;
+            Ok(r["cases"]
+                .as_array()
+                .ok_or("missing cases")?
+                .iter()
+                .map(|c| serde_json::json!([c["id"], c["outcome"], c["result"]]))
+                .collect())
+        };
+        if outcomes(&old.join("report.json"))? != outcomes(&report)? {
+            return Err("replay outcomes differ, inspect both reports".into());
+        }
+        println!("Replay matched each case outcome and result.");
+    }
+    Ok(())
+}
+
+fn main() -> ResultBox<()> {
     let args = env::args().skip(1).collect::<Vec<_>>();
-    match args.as_slice() {
-        [mode,path] if mode=="export" => corpus::export(&cases()?,Path::new(path))?,
-        [mode,ids,out,command @ ..] if mode=="judge" && !command.is_empty() => judge(ids,out,command)?,
-        _=>return Err("usage: partdown-corpus export NEW_FOLDER | judge ID_FILE NEW_RESULT PARTUP_PROTOCOL_BINARY [ARGS...]".into()),
+    match args.as_slice(){
+        [mode,path] if mode=="export"=>corpus::export(&cases()?,Path::new(path))?,
+        [mode,ids,dir,opts @ ..] if mode=="run"=>run_cli(ids,Path::new(dir),opts)?,
+        [mode,ids,out,command @ ..] if mode=="judge" && !command.is_empty()=>judge(&selected_cases(ids)?,Path::new(out),|_|command.to_vec())?,
+        _=>return Err("usage: partdown-corpus export NEW_FOLDER | run IDS NEW_DIR [--replay DIR] [--step-input] | judge IDS NEW_REPORT WORKER [ARGS...]".into()),
     }
     Ok(())
 }
