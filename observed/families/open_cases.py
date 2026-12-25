@@ -10,6 +10,9 @@ TRANSLATION = "Missing translation coverage"
 INFRA = "Conformance infrastructure problem"
 COMPILER = "Independently reproducible compiler defect"
 
+with (HERE.parents[2]/"diagnostics/projected/edits.csv").open() as f:
+    TWO_DISTANCES={r["id"] for r in csv.DictReader(f) if r["operation"]=="chamfer_two"}
+
 # A capability needed for a general solution, not an impossibility claim.
 EVIDENCE_GAPS = {
     "Asymmetric bevels": "Two independent setbacks with varying ruling length. See diagnostics/skew-setbacks",
@@ -121,10 +124,22 @@ def blocker(r, controls):
         return EVIDENCE, "Bicubic height net curved in both directions. See diagnostics/curve-inventory"
     if name == "sweeps-spline" or name.endswith("-sweep-path-caps"):
         return EVIDENCE, "Nonplanar cubic path with prescribed section transport. See diagnostics/curve-inventory"
+    if name=="spline-prisms":
+        if r["isolated_batch"]=="round92":
+            return TRANSLATION, "Projected prisms exported. Near-aligned union fails on a face split. Try a different Boolean construction"
+        return TRANSLATION, "Project tilted cubic lofts, continuing the polynomial before clipping to its sector. See diagnostics/projected"
+    if name in ("fillet-spline-prism-rim","fillet-spline-against-spline",
+                "fillet-spline-walls-at-a-sharp-corner","chamfer-spline-walls-at-a-sharp-corner",
+                "fillet-sloped-rim","part-machined-plate-cam"):
+        return TRANSLATION, "Apply the requested edits to a projected spline prism. See diagnostics/projected"
+    if name in ("chamfer-spline-prism-rim","chamfer-spline-against-spline","fillet-spline-walls-chamfer-two"):
+        if i in TWO_DISTANCES:
+            return EVIDENCE, "Projected stock available. Need unequal setbacks on a curved wall. See diagnostics/projected/edits.csv"
+        return TRANSLATION, "Try an equal chamfer on projected stock. See diagnostics/projected/rim"
     if family == "Spline boundaries":
         degree = 5 if name=="fillet-surface-pair-matrix" else 3
         if degree==3:
-            return EVIDENCE, "Periodic cubic. Four samples per span excluded by diagnostics/cubic-spans"
+            return EVIDENCE, "Periodic cubic. The projected straight extrusion does not construct the turned profile"
         return EVIDENCE, f"Periodic degree {degree} profile with uniform knots. See diagnostics/curve-inventory"
     if family == "Affine transforms":
         from rims import STRETCHED_CONES

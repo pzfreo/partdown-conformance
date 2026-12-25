@@ -141,3 +141,29 @@ for which in first second; do
 done
 python3 -B "$d/screen.py" "$work/first" "$work/second" | diff - "$d/screen.csv"
 ~~~
+
+## Following a projected cut with an edge operation
+
+The [feature inventory](edits.csv) covers 47 additional inputs with a
+straight spline wall. It reads only the requested operations and point
+counts, including the single-action chains. Sixteen require two chamfer
+distances. Projecting the stock alone does not solve unequal distances.
+
+~~~sh
+d=diagnostics/projected
+tail -n +2 "$d/edits.csv" | cut -d, -f1 |
+  cargo run --locked --release --manifest-path original/Cargo.toml --features observed --example curve_features |
+  python3 -B "$d/edits.py" | diff - "$d/edits.csv"
+~~~
+
+The [direct fillet control](fillet.part) adds a 0.25 mm tangent
+fillet to the upper perimeter of the first octagon. In a normal
+section the rounded corner removes area r²(1−π/4) with inward
+first moment r³(5/6−π/4). Integrate the Jacobian 1−κu around
+the simple contour, whose total signed turning is 2π. The perimeter
+is 23.09503311569 mm by integration of the polynomial speed.
+Expected volume is 127.27375579252 − 23.09503311569 r²(1−π/4)
++ 2π r³(5/6−π/4) = 126.96869703413 mm³. The measured 0.2.3
+volume was 126.96869703406 mm³, both with one witness and when
+selecting all eight edges. The [paired chamfer](rim/README.md)
+has a separate refusal.

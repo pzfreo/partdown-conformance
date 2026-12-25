@@ -14,6 +14,12 @@ This merge incorporates the public evidence record from f7662f76 and the owner's
 
 ## Resume here
 
+[Round 92](observed/families/coverage/README.md#partdown-2-round-92) verified 8/9 projected prism pairs at 1e-7 on PartUp 0.2.3 live and standalone. The ten-span union 5047af56fefb81d4 remains open. The projection and polynomial continuation method supersedes the blanket cubic evidence gap for straight extrusions. Sixteen [edits](diagnostics/projected/edits.csv) still need two unequal distances.
+
+**4,399 distinct strict IDs** across records comprise 2,999 full-run passes, 12 solid alternatives and 1,388 isolated wins. The published score remains 3,011/5,217. Of 390 open modelling cases, 290 need evidence, 84 need translation, ten need infrastructure work and six have independently reproduced compiler blockers. The 428 exclusions are separate. No full benchmark, CI or push.
+
+Round 93 is testing nine [continued spline pairs](diagnostics/projected/screen.csv). Keep live and replay results separate until reconciled. The contained-sweep pilot is independent. The new optional `--jobs` argument to rims.py splits disjoint IDs between original judge processes and leaves the 60-second limit intact. Each new recording saves live.csv before standalone replay.
+
 [PartUp #77](diagnostics/projected/rim/README.md) isolates a chamfer failure on two adjacent projected cubic spans. Each span alone builds. The original eight-span fillet control passed its independent volume check.
 
 [Projected cubic strips](diagnostics/projected/README.md) give exact geometric candidates for 60 prism pairs. The nine unextended pilots have eight live passes and one union refusal on 0.2.3. The 18 operand checks recovered the curves within 1.71 × 10⁻¹² mm. Await replay before changing credit. The next three groups use 1–2, 3–4 or 5–8 continued spans across both operands. [Frozen screen](diagnostics/projected/screen.csv).

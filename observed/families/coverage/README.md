@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,380 isolated wins comprise the previous 343
-and 1,037 additional passes below. Of 1,729 combined unsupported IDs,
-1,333 now have a strict isolated win and 396 remain open. Another
+distinct strict wins outside the combined passes. The 1,388 isolated wins comprise the previous 343
+and 1,045 additional passes below. Of 1,729 combined unsupported IDs,
+1,341 now have a strict isolated win and 388 remain open. Another
 14 came from 14 refusals and 33 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 398 unresolved modelling cases.
-The historical family ledger contains 1,353 isolated wins because
+covers all 5,217 cases, leaving 390 unresolved modelling cases.
+The historical family ledger contains 1,361 isolated wins because
 27 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,428 IDs in the post-combined trials. A blank means no
+path for the 1,437 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -46,7 +46,8 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 398 open modelling IDs after round 91, 382 need language evidence,
+Of 390 open modelling IDs after round 92, 290 need language evidence,
+84 have translation work available through projected cubic profiles,
 six have compiler blockers and 10
 need infrastructure investigation. The [14 skew bevels](../../../diagnostics/skew-setbacks/README.md) require variable ruling lengths. The
 affine cones, helices, threads and lofts previously blocked on #18 and
@@ -147,6 +148,36 @@ PARTDOWN_SMALL_CORNER=small-unit python3 -B observed/families/rims.py target/sma
 original/target/release/examples/operation_inputs |
   python3 -B observed/families/check_uneven.py --small-unit observed/families/coverage/round87/small-unit
 python3 -B observed/families/expansion_audit.py --small-corner --middle-corner --small-unit
+~~~
+
+## Partdown 2 round 92
+
+[Live](round92/live.csv) · [Standalone](round92/outcomes.csv) · [Expansion audit](expansions92.csv) · [Projection and geometry controls](../../../diagnostics/projected/README.md)
+
+**Irregular cubic prism pairs.** These are all nine pairs for which
+both operands passed the unextended sample search. Group by the
+number of spans on the first operand. PartUp 0.2.3 passed 3/3
+eight-span, 2/3 ten-span and 3/3 twelve-span cases in both modes.
+The ten-span union 5047af56fefb81d4 failed when the enclosure was cut
+by nearly aligned splines. [PartUp #76](../../../diagnostics/rotated-rims/README.md)
+concerns small rotations of ellipses and has a separate reproducer.
+It does not establish the cause of this failure.
+
+The [offline check](../../../diagnostics/projected/check.py) matches both
+operand request digests and projects each lifted polynomial back to
+the original coordinates. Over 18 solids the largest discrepancy
+was below 1.71 × 10⁻¹² mm. The 51 other pairs need at least one
+continued arc in the sampled construction.
+
+~~~sh
+python3 -B observed/families/rims.py target/pairs92 --pilot round92 --jobs 3
+for arg in 1 2; do
+  which=first
+  if [ "$arg" = 2 ]; then which=second; fi
+  grep '^round92,' observed/families/coverage/selection.csv | cut -d, -f3 |
+    original/target/release/examples/curve_inputs "--$which" |
+    python3 -B diagnostics/projected/check.py "$arg" observed/families/coverage/round92
+done
 ~~~
 
 ## Partdown 2 round 91

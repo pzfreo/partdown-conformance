@@ -1,6 +1,7 @@
 """Record the next frozen pilot samples and replay without translation."""
 
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 import argparse
 import csv
 import json
@@ -14,7 +15,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 92))
+ROUNDS = tuple(f"round{i}" for i in range(1, 93))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend91": ("round91", 4),
@@ -577,6 +578,17 @@ SCALED = {
 
 
 GEOMETRY = {
+    "round92": {
+        "spline-prisms-1d012f1188527c07":"Eight spans",
+        "spline-prisms-35efd02c68275321":"Twelve spans",
+        "spline-prisms-48d38421daa701f0":"Ten spans",
+        "spline-prisms-5047af56fefb81d4":"Ten spans",
+        "spline-prisms-94a1e287fc7ba0f2":"Twelve spans",
+        "spline-prisms-9f34d9caa27bd450":"Ten spans",
+        "spline-prisms-9fea3867f70b8dac":"Eight spans",
+        "spline-prisms-ec5dbebfbc94c030":"Eight spans",
+        "spline-prisms-f9531df2be22fc11":"Twelve spans",
+    }.__getitem__,
     "round91": {
         "chamfer-two-elliptic-drum-aad87f16f17f5c2a":"Top named",
         "chamfer-two-elliptic-drum-4206e4eaf8d29ef5":"Wall named",
@@ -906,7 +918,20 @@ def plan(pilot="rims"):
     }
 
 
-def trial(folder, ids, mode, pilot):
+def trial(folder, ids, mode, pilot, jobs=1):
+    if jobs<1:
+        raise ValueError("need a positive job count")
+    if jobs>1 and len(ids)>1:
+        # Each judge receives disjoint IDs and creates its own receipt.
+        keys=sorted(ids)
+        count=min(jobs,len(ids))
+        chunks=[{i:ids[i] for i in keys[k::count]} for k in range(count)]
+        with ThreadPoolExecutor(count) as pool:
+            tasks=[pool.submit(trial,folder,chunk,mode,pilot) for chunk in chunks]
+            result={i:v for task in tasks for i,v in task.result().items()}
+        if result.keys()!=ids.keys():
+            raise ValueError("parallel judge coverage differs")
+        return result
     compiler = Path(
         os.environ.get("PARTUP", ROOT.parent / "partup/target/release/partup")
     ).resolve()
@@ -947,7 +972,7 @@ def trial(folder, ids, mode, pilot):
     return result
 
 
-def run(folder, replay_only=False, pilot="rims"):
+def run(folder, replay_only=False, pilot="rims",jobs=1):
     if not __debug__ or any(
         os.getenv(k)
         for k in (
@@ -973,13 +998,13 @@ def run(folder, replay_only=False, pilot="rims"):
                 for r in csv.DictReader(src)
             }
     else:
-        rows = trial(folder, ids, "record", pilot)
+        rows = trial(folder, ids, "record", pilot,jobs)
     wins = Counter(
         ids[k] for k, v in rows.items() if k in ids and v[:2] == ("pass", "1e-7")
     )
     extra = {i: g for i, g in rest.items() if wins[g] == 3}
     if extra and not replay_only:
-        rows.update(trial(folder, extra, "record", pilot))
+        rows.update(trial(folder, extra, "record", pilot,jobs))
     if (
         rows.keys() != set(ids) | set(extra)
         or {p.name for p in (folder / "cases").iterdir()} != rows.keys()
@@ -987,7 +1012,8 @@ def run(folder, replay_only=False, pilot="rims"):
         raise ValueError("wrong pilot selection")
     if not replay_only:
         write(folder, items, rows)
-    replay = trial(folder, ids | extra, "replay", pilot)
+        (folder/"outcomes.csv").rename(folder/"live.csv")
+    replay = trial(folder, ids | extra, "replay", pilot,jobs)
     if {k: v[:2] for k, v in rows.items()} != {k: v[:2] for k, v in replay.items()}:
         raise ValueError("replay differs")
     if not replay_only:
@@ -998,5 +1024,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("--pilot", choices=["rims", "sections", "healing", "deletions", "contacts", *ROUNDS, *EXPANSIONS], default="rims")
+    parser.add_argument("--jobs",type=int,default=1,help="parallel independent judge batches")
     parser.add_argument("--replay-only", action="store_true")
     run(**vars(parser.parse_args()))

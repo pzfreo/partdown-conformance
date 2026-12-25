@@ -60,7 +60,7 @@ def write_generators(writer, base, wins):
     writer.writerows(sorted(table, key=lambda row: (-row[-1], row[0])))
 
 
-def audit(index_only=False, generators=False):
+def audit(index_only=False, generators=False, through=len(ROUNDS)):
     base = by_id(ROOT / "results/combined/outcomes.csv")
     inventory = by_id("inventory.csv")
     survey = by_id("reports/results.csv")
@@ -83,6 +83,8 @@ def audit(index_only=False, generators=False):
                 for stage in (name, f"extend{number}") if stage in (*ROUNDS, *EXPANSIONS)]
     coverage.append("extend19circles")
     assert set(coverage) == set(ROUNDS) | set(EXPANSIONS)
+    if through<len(ROUNDS):
+        coverage=[stage for stage in coverage if EXPANSIONS.get(stage,stage) not in ROUNDS[through:]]
     # Keep both the earlier
     # recording and its successor, with an explicit count per stage.
     retries = {
@@ -467,6 +469,11 @@ def audit(index_only=False, generators=False):
         outcomes = by_id(folder / "outcomes.csv")
         ids, extra = plan(name)
         assert outcomes.keys() == ids.keys()
+        if name=="round92":
+            live=by_id(folder/"live.csv")
+            assert live.keys()==ids.keys()
+            for i,r in outcomes.items():
+                assert (r["outcome"],r["result"])==(live[i]["outcome"],live[i]["result"])
         repeated = seen.keys() & ids.keys()
         prior, expected = retries.get(name, (None, 0))
         if name in revisits:
@@ -502,6 +509,10 @@ def audit(index_only=False, generators=False):
                 continue
             if name in ("round91","round84","extend84","round85","extend85","round86","extend86","round87"):
                 from families.uneven import audit
+                audit(record,index.parent)
+                continue
+            if name=="round92":
+                from families.projected import audit
                 audit(record,index.parent)
                 continue
             if name == "round90":
@@ -745,8 +756,10 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("enable audit assertions")
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--through",type=int,choices=range(91,len(ROUNDS)+1),default=len(ROUNDS),
+                        help="only include completed rounds up to this number")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--index", action="store_true", help="list all 5,217 cases")
     mode.add_argument("--generators", action="store_true", help="group all cases by generator")
     args = parser.parse_args()
-    audit(index_only=args.index, generators=args.generators)
+    audit(index_only=args.index, generators=args.generators,through=args.through)
