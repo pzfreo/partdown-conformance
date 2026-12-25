@@ -44,6 +44,7 @@ BATCHES = {
     "extend36": ("round36", 8),
     "extend38": ("round38", 2),
     "extend42": ("round42", 1),
+    "extend44": ("round44", 6),
 }
 EXPANSIONS = {k: v[0] for k, v in BATCHES.items()}
 SUBGROUPS = {"round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32", "round35", "round36", "round38"}
@@ -217,6 +218,21 @@ GEOMETRY = {
 def plan(pilot="rims"):
     with (HERE / "inventory.csv").open() as f:
         rows = list(csv.DictReader(f))
+    if pilot == "extend44":
+        chosen,_ = plan("round44")
+        with (HERE/"coverage/round44/outcomes.csv").open() as f:
+            proven = {r["id"] for r in csv.DictReader(f)
+                      if (r["outcome"],r["result"]) == ("pass","1e-7")}
+        if proven != set(chosen):
+            raise ValueError("need three strict triples")
+        with (ROOT/"results/combined/outcomes.csv").open() as f:
+            ids = {r["id"]: group44(r["id"]) for r in csv.DictReader(f)
+                   if r["id"] not in proven and r["outcome"] in ("refused","fail","unsupported")
+                   and r["id"].startswith(("fillet-corner-radius-equals-round-",
+                                           "fillet-top-loop-with-tight-corners-"))}
+        if Counter(ids.values()) != {"Near-equal polygon rims": 5, "Tight top loops": 1}:
+            raise ValueError("changed rim expansion")
+        return ids, {}
     if pilot == "extend19circles":
         # The circular half of curved_equal_lofts spans two pilot rounds.
         prefix = "lofts-equal-curved-sections-"

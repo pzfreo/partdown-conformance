@@ -9,6 +9,13 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 ## Resume here
 
 [Round 44](observed/families/coverage/README.md#partdown-2-round-44)
+expanded to six remaining rim cases. Two more passed live and on replay, clearing the final prior refusal. Four B15 ambiguities remain.
+Combined remains **3,011/5,217**. The **881 isolated wins** comprise
+862 unsupported, 14 refusals and 5 failures. Remaining gaps are
+867 unsupported, no refusals and 30 failures, plus 428 exclusions.
+Next apply placed top rims to the tight chains, grouped by the number of turns.
+
+[Round 44](observed/families/coverage/README.md#partdown-2-round-44)
 confirmed nine strict replayed passes. Explicit spherical subtractions also passed Q4 on the three tight loops.
 Combined remains **3,011/5,217**. The **879 isolated wins** comprise
 861 unsupported, 13 refusals and 5 failures. Remaining gaps are

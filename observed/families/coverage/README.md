@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 879 isolated wins comprise the previous 343
-and 536 additional passes below. Of 1,729 combined unsupported IDs,
-861 now have a strict isolated win and 868 remain open. Another
-13 came from 14 refusals and 5 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 899 unresolved modelling cases.
-The historical family ledger contains 870 isolated wins because
-9 passes lie outside its inventory.
+distinct strict wins outside the combined passes. The 881 isolated wins comprise the previous 343
+and 538 additional passes below. Of 1,729 combined unsupported IDs,
+862 now have a strict isolated win and 867 remain open. Another
+14 came from 14 refusals and 5 from 35 failures. The [generator ledger](generators.csv)
+covers all 5,217 cases, leaving 897 unresolved modelling cases.
+The historical family ledger contains 871 isolated wins because
+10 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,053 IDs in the post-combined trials. A blank means no
+path for the 1,056 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -50,6 +50,10 @@ affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
 
 ## Partdown 2 round 44
+
+The [six remaining cases](extend44/outcomes.csv) gave two more strict
+passes. Four polygon rims still failed B15. Earlier diagnostic reader
+successes for those IDs used different programs and remain uncredited.
 
 The [placed tank rim](https://github.com/moshrell/demo/blob/c17405a45ea4629f394a737234ffdaf4ed6576af/gegenlauf/tools/motor-cad/ladeluftkuehler_black.part.txt#L8-L11)
 uses a frame and selects the end and sides of its extrusion. The

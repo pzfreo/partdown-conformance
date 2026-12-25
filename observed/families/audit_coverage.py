@@ -107,6 +107,11 @@ def audit(index_only=False, generators=False):
     # Rounds grouped by geometry may cross the historical inventory.
     # Pin the exact old records for any such repeat, including failures.
     revisits = {
+        "extend44": {
+            "fillet-corner-radius-equals-round-422480fc7ec5d950": ("round39", "fail"),
+            "fillet-corner-radius-equals-round-6988d1d73009ec2c": ("round39", "fail"),
+            "fillet-corner-radius-equals-round-a2592faf1b3bca98": ("round39", "fail"),
+        },
         "round44": {
             "fillet-corner-radius-equals-round-10e4686733da79ed": ("round26", "refused"),
             "fillet-corner-radius-equals-round-7b2a4924ddf35c5d": ("round26", "refused"),
@@ -173,7 +178,7 @@ def audit(index_only=False, generators=False):
         assert {p.name for p in (folder / "cases").iterdir()} == ids.keys()
         for i, r in outcomes.items():
             assert base[i]["outcome"] in ("unsupported", "refused", "fail")
-            if name not in GEOMETRY:
+            if name not in GEOMETRY and name != "extend44":
                 assert families[i] == ids[i]
             stages[families.get(i, "Outside inventory")].append(name)
             if r["outcome"] == "pass":
@@ -195,7 +200,7 @@ def audit(index_only=False, generators=False):
                         assert text.count("  sketch ") == 2
                         assert all(f"  sketch plan{n} on xy(" in text for n in range(2))
                         text = text[:-len(suffix)] + "}\n"
-                    if name == "round44":
+                    if name in ("round44","extend44"):
                         from families.placed_rims import validate_finish
                         validate_finish(text)
                     elif name in ("round41", "round42", "extend42", "round43"):
