@@ -2,17 +2,17 @@
 
 ## Current position
 
-**1,116 cases tested across 33 complete families.** All cases passed in
-23 families. The [family table](families.csv) accounts for every ID,
-including the 4,101 still untested. Rebuild with
+**1,703 cases reviewed across 54 complete families.** All cases passed in
+37 families. The [family table](families.csv) accounts for every ID,
+including the 3,514 still untested. Rebuild with
 `cargo run --locked --release --example status >results/families.csv`.
 These selections are deliberate and cannot predict the full-suite score.
 
 | Reviewed outcome | Cases | Evidence |
 |---|---:|---|
-| Pass | 892 | Original judge checks at 1e-7, subject to the review below |
-| PartUp issue | 221 | Four reproducible limitations |
-| Partdown expressivity issue | 0 | All selected operations have source programs |
+| Pass | 1,284 | Original judge checks at 1e-7, subject to the review below |
+| PartUp issue | 245 | Five reproducible limitations |
+| Partdown expressivity issue | 171 | 81 profiles and 90 solid edits with insufficient public evidence |
 | Under review | 3 | Two near-coincident boxes and one point-classification disagreement |
 
 | PartUp issue | Affected IDs |
@@ -20,10 +20,11 @@ These selections are deliberate and cannot predict the full-suite score.
 | [#80 Direct STEP input](https://github.com/pzfreo/partup/issues/80) | 163 |
 | [#20 Moved loft planes](https://github.com/pzfreo/partup/issues/20) | 30 |
 | [#95 Placed partial revolutions](https://github.com/pzfreo/partup/issues/95) | 23 |
+| [#97 Shell opening](https://github.com/pzfreo/partup/issues/97) | 24 |
 | [#96 Empty intermediate Booleans](https://github.com/pzfreo/partup/issues/96) | 5 |
 
-The current raw Springcraft marks are 894 passes, 24 failures, 193
-unsupported and five refused. The two additional raw passes are preserved
+The current raw Springcraft marks are 1,286 passes, 24 failures, 364
+unsupported and 29 refused. The two additional raw passes are preserved
 in the ledger. Both have independently demonstrated reversed operands.
 
 These batches use [the pilot toolchain](pilot/README.md) and the original
@@ -60,6 +61,13 @@ presuming the cause. Timings are incidental and vary across machines.
 | [Pilot 9](pilot9/selection.ids) and [expansion](round9/selection.ids) | Parallel cylinders, sphere halfspaces and shaved spheres | 9 + 81 |
 | [Pilot 10](pilot10/selection.ids) and [expansion](round10/selection.ids) | Flush pockets, hole rims and self Booleans | 9 + 81 |
 | [Pilot 11](pilot11/selection.ids) and [expansion](round11/selection.ids) | Chamfered prisms, chamfered rims and filleted prisms | 9 + 81 |
+| [Pilot 12](pilot12/selection.ids) and [expansion](round12/selection.ids) | Thin solids, voids and touching boxes | 9 + 81 |
+| [Pilot 13](pilot13/selection.ids) and [expansion](round13/selection.ids) | Cone against box, cone against coaxial cylinder, nearly equal coaxial solids | 9 + 81 |
+| [Pilot 14](pilot14/selection.ids) and [expansion](round14/selection.ids) | Periodic spline prisms, low degrees and rational conics | 9 + 72 |
+| [Pilot 15](pilot15/selection.ids) and [expansion](round15/selection.ids) | Far from origin, nearly tangent crossings and sphere pole cuts | 9 + 75 |
+| [Pilot 16](pilot16/selection.ids) and [expansion](round16/selection.ids) | Boundary classification, bounding boxes and stacked boxes | 9 + 71 |
+| [Pilot 17](pilot17/selection.ids) and [expansion](round17/selection.ids) | Solid and face offsets, unequal chamfers | 9 + 81 |
+| [Pilot 18](pilot18/selection.ids), [fillets](round18/selection.ids) and [shells](round18b/selection.ids) | Rounded prisms, fillet chains and opening a rounded extrusion | 9 + 42 + 21 |
 
 Each pilot takes sorted IDs at zero-based positions 0, floor(n/2) and n−1
 per family. The first pilot also has an independent replay. Expansions
@@ -191,3 +199,24 @@ For random-chains-0e59080274b93a96 Quiddity could not classify a sample
 point for B9. [OCCT passed at 1e-7](round8/comparison.json) on the same
 exports. The case remains open until the ambiguous point can be checked
 independently. No result from the second reader replaces a primary mark.
+
+## Source coverage and measurements in rounds 12–18
+
+The [profile review](../evidence/profile-gaps.md) and
+[solid edit review](../evidence/solid-edit-gaps.md) document why 171
+requests remain unsupported. The original judge reports retain the
+requested parameters. For the edits Springcraft detects the missing
+capability before submitting stock. For profiles the serializer declines
+operand A. Other operands can compile independently. No compiler failure
+is attributed to unavailable syntax.
+
+Round 16 adds 60 standalone stock files. For the 30 B33 bounding boxes
+and 30 B41 boundary classifications Springcraft builds operand A and
+asks a measurement question about that solid. PartUp produces the STEP
+and Quiddity answers the query. These passes test the compiler and reader
+together. They do not demonstrate in-language query operations. All 60
+stock programs matched the compiled requests byte for byte.
+
+Rounds 12, 13, 15 and 16 passed in full. Round 18 passed all 48 fillet
+requests. All 24 [rounded shell openings](pilot18/README.md) were refused.
+There were no raw failures requiring a secondary reader in these rounds.

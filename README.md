@@ -8,22 +8,22 @@ different releases. None of those results carry over.
 
 | Case status | IDs |
 |---|---:|
-| Primary Partdown programs supplied | 3,149 |
+| Primary Partdown programs supplied | 3,209 |
 | Only the stock or an earlier step can be expressed | 893 |
-| No supported program | 1,175 |
+| No supported program | 1,115 |
 | Total | 5,217 |
 
-These are source counts. The 16,346 files include separate operands, Boolean
+These are source counts. The 16,406 files include separate operands, Boolean
 orders, changed placements and intermediate programs. A supplied program can
 still fail, be declined by PartUp, or need unavailable measurements.
 For example, the 33 NIST programs use direct STEP import, which PartUp 0.2.4
 declines ([#80](https://github.com/pzfreo/partup/issues/80)).
 
 [Reviewed outcomes](results/README.md) follow the [three case outcomes](AGENTS.md#case-outcomes).
-Across 33 complete families, 892 cases passed review, 221 showed one of
-four PartUp issues and three remain under investigation. Another 4,101
-are untested. [Family counts](results/families.csv) keep all raw marks
-separate from reviewed outcomes. Source counts alone do not establish
+Across 54 complete families, 1,284 cases passed review, 245 showed one of
+five PartUp issues and 171 lack an established Partdown expression. Three
+remain under investigation and 3,514 are untested. [Family counts](results/families.csv)
+keep all raw marks separate from reviewed outcomes.
 language limits.
 
 ## What gets compiled

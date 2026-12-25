@@ -177,10 +177,21 @@ impl Entry {
             self.files.insert("input.step".into(), text);
             return self.unsupported("sew");
         }
+        // Springcraft builds operand A only, then queries the exported solid.
+        // The point list and expected bounds stay exclusively in the judge.
+        if x.bbox.is_some() || !x.sides.is_empty() {
+            self.request = if x.bbox.is_some() {
+                "bounding_box"
+            } else {
+                "classify"
+            }
+            .into();
+            d.shape(&c.a, true)?;
+            self.add("a", d);
+            return Ok(());
+        }
         for (active, op) in [
-            (x.bbox.is_some(), "bounding_box"),
             (!x.closest.is_empty(), "closest"),
-            (!x.sides.is_empty(), "classify"),
             (x.split.is_some(), "split"),
             (x.section.is_some(), "section"),
             (x.curvature.is_some(), "curvature"),

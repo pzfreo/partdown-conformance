@@ -1,5 +1,27 @@
 # Handover
 
+## Rounds 12–18, 25 December 2026 UTC
+
+[Current ledger](results/README.md) covers 1,703 IDs across 54 complete
+families. The seven rounds add 392 passes, 24 PartUp issues and 171
+expressivity issues. Across all rounds 1,284 passed review, 245 reproduce
+five PartUp issues and 171 lack public language evidence. Three cases
+still need independent measurement review and 3,514 remain untested.
+
+The exporter now emits operand A for the original B33 and B41 measurements.
+This restores 60 standalone files and brings the inventory to 3,209
+primary sets, 893 partial and 1,115 without programs, 16,406 programs in
+all. The judge retains expected bounds and classification points.
+Rounds 14 and 17 are evidence-limited. See [profiles](evidence/profile-gaps.md)
+and [edits](evidence/solid-edit-gaps.md) before trying further mappings.
+The [rounded shell control](results/pilot18/README.md) reproduces
+[PartUp #97](https://github.com/pzfreo/partup/issues/97). All 24 witnesses
+are interior to planar caps. No full benchmark, CI or push.
+
+Next pilot the 32 fillets at half thickness, 28 slight kinks and 24
+extreme angles. Verify the original limit rules, including any permitted
+refusal, before reporting the results.
+
 ## Eleven rounds and a second-opinion restart fix, 25 December 2026 UTC
 
 [Family counts](results/families.csv) cover 33 complete families (1,116

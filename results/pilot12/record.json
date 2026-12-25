@@ -1,0 +1,5584 @@
+{
+  "calibration_ms": 152.882188,
+  "cases": [
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          3.0,
+          5.0,
+          2.0
+        ]
+      },
+      "asset": "6a815f7e31211ed9",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            3.0,
+            5.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          3.0,
+          1.0,
+          4.0
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a ∪ b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a ∩ b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "b ∩ a; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a ∖ b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "b ∖ a; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "a; volume off by 1.066e-14 of 1.000e-4 mm³ allowed; area off by 7.105e-15 of 6.200e-5 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.00010004200000000002,
+              "error": 1.0658141036401503e-14,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.000062001,
+              "error": 7.105427357601002e-15,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "b; volume off by -1.776e-15 of 1.000e-4 mm³ allowed; area off by 1.421e-14 of 3.800e-5 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.00010004200000000002,
+              "error": -1.7763568394002505e-15,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.000038001,
+              "error": 1.4210854715202004e-14,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B2",
+          "counts": [],
+          "detail": "a ∩ b volume 0.000000000 against 0.000000000; volume 0.000000000 against 0.000000000, off by 0.000e0 of 1.000e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.00010004200000000002,
+              "error": 0.0,
+              "got": 0.0,
+              "measure": "volume",
+              "unit": "mm³",
+              "want": 0.0
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B2",
+          "counts": [],
+          "detail": "a ∩ b area 0.000000000 against 0.000000000; area 0.000000000 against 0.000000000, off by 0.000e0 of 1.000e-9 mm² allowed",
+          "measures": [
+            {
+              "bound": 1e-9,
+              "error": 0.0,
+              "got": 0.0,
+              "measure": "area",
+              "unit": "mm²",
+              "want": 0.0
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B3",
+          "counts": [],
+          "detail": "|a∪b| + |a∩b| − |a| − |b| = -1.776e-15; volume off by -1.776e-15 of 1.000e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.00010004200000000002,
+              "error": -1.7763568394002505e-15,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B4",
+          "counts": [],
+          "detail": "|a∖b| + |a∩b| − |a| = 0.000e0; volume off by 0.000e0 of 1.000e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.00010004200000000002,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B4",
+          "counts": [],
+          "detail": "|b∖a| + |a∩b| − |b| = 0.000e0; volume off by 0.000e0 of 1.000e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.00010004200000000002,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B5",
+          "counts": [],
+          "detail": "|a∩b| − |b∩a| = 0.000e0; volume off by 0.000e0 of 1.000e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.00010004200000000002,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B6",
+          "counts": [],
+          "detail": "|a∩b| moved − unmoved = 0.000e0; volume off by 0.000e0 of 1.000e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.00010004200000000002,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B7",
+          "counts": [],
+          "detail": "operand volumes after the operations",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B10",
+          "counts": [],
+          "detail": "a moments; first moment off by 8.527e-14 of 9.385e-4 mm⁴ allowed; second moment off by 1.990e-13 of 8.804e-3 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.0009384771468885113,
+              "error": 8.526512829121202e-14,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.008803696000000001,
+              "error": 1.9895196601282805e-13,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B10",
+          "counts": [],
+          "detail": "b moments; first moment off by 5.684e-14 of 9.385e-4 mm⁴ allowed; second moment off by 2.842e-13 of 8.804e-3 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.0009384771468885113,
+              "error": 5.684341886080802e-14,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.008803696000000001,
+              "error": 2.8421709430404007e-13,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B11",
+          "counts": [],
+          "detail": "a∪b + a∩b against a + b; first moment off by 2.842e-14 of 9.385e-4 mm⁴ allowed; second moment off by 1.137e-13 of 8.804e-3 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.0009384771468885113,
+              "error": 2.842170943040401e-14,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.008803696000000001,
+              "error": 1.1368683772161603e-13,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B11",
+          "counts": [],
+          "detail": "a∖b + a∩b against its operand; first moment off by 0.000e0 of 9.385e-4 mm⁴ allowed; second moment off by 0.000e0 of 8.804e-3 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.0009384771468885113,
+              "error": 0.0,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.008803696000000001,
+              "error": 0.0,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B11",
+          "counts": [],
+          "detail": "b∖a + a∩b against its operand; first moment off by 0.000e0 of 9.385e-4 mm⁴ allowed; second moment off by 0.000e0 of 8.804e-3 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.0009384771468885113,
+              "error": 0.0,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.008803696000000001,
+              "error": 0.0,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B12",
+          "counts": [],
+          "detail": "moved a∩b against a∩b moved; first moment off by 0.000e0 of 5.379e-3 mm⁴ allowed; second moment off by 0.000e0 of 2.893e-1 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.005379365046179138,
+              "error": 0.0,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.28925419623811877,
+              "error": 0.0,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B20",
+          "counts": [],
+          "detail": "a ∩ b twice: volumes 0 and 0, areas 0 and 0",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": true,
+      "family": "boxes-touching",
+      "id": "boxes-touching-04e83e41eb1fe137",
+      "interop": null,
+      "kind": "exact",
+      "ops": [
+        {
+          "area": 62.00000000000001,
+          "centroid": [
+            1.5,
+            2.5,
+            1.0
+          ],
+          "ms": 1.3593380000000002,
+          "op": "a",
+          "outcome": "done",
+          "volume": 30.00000000000001
+        },
+        {
+          "area": 38.000000000000014,
+          "centroid": [
+            4.5,
+            5.5,
+            2.0
+          ],
+          "ms": 0.9610270000000001,
+          "op": "b",
+          "outcome": "done",
+          "volume": 11.999999999999998
+        },
+        {
+          "area": 100.00000000000003,
+          "centroid": [
+            2.357142857142857,
+            3.357142857142857,
+            1.2857142857142858
+          ],
+          "ms": 12.530602,
+          "op": "a ∪ b",
+          "outcome": "done",
+          "volume": 42.00000000000001
+        },
+        {
+          "area": 0.0,
+          "ms": 8.426013,
+          "op": "a ∩ b",
+          "outcome": "done",
+          "volume": 0.0
+        },
+        {
+          "area": 0.0,
+          "ms": 5.7233730000000005,
+          "op": "b ∩ a",
+          "outcome": "done",
+          "volume": 0.0
+        },
+        {
+          "area": 62.00000000000001,
+          "centroid": [
+            1.5,
+            2.5,
+            1.0
+          ],
+          "ms": 11.828263999999999,
+          "op": "a ∖ b",
+          "outcome": "done",
+          "volume": 30.00000000000001
+        },
+        {
+          "area": 38.000000000000014,
+          "centroid": [
+            4.5,
+            5.5,
+            2.0
+          ],
+          "ms": 9.920665,
+          "op": "b ∖ a",
+          "outcome": "done",
+          "volume": 11.999999999999998
+        },
+        {
+          "area": 0.0,
+          "ms": 20.108883000000002,
+          "op": "moved a ∩ moved b",
+          "outcome": "done",
+          "volume": 0.0
+        },
+        {
+          "area": 0.0,
+          "ms": 6.623638000000001,
+          "op": "a ∩ b again",
+          "outcome": "done",
+          "volume": 0.0
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "test": "booleans/touching/boxes-face-to-face",
+      "time_ms": 77.481803
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          7.0,
+          4.0,
+          4.0
+        ]
+      },
+      "asset": "6d74c3838b4c05e7",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            7.0,
+            4.0,
+            2.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          2.0,
+          3.0,
+          8.0
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a ∪ b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a ∩ b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "b ∩ a; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a ∖ b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "b ∖ a; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "a; volume off by 1.421e-14 of 2.362e-4 mm³ allowed; area off by 2.842e-14 of 1.440e-4 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.00023616000000000004,
+              "error": 1.4210854715202004e-14,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.000144001,
+              "error": 2.842170943040401e-14,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "b; volume off by 0.000e0 of 2.362e-4 mm³ allowed; area off by 2.842e-14 of 9.200e-5 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.00023616000000000004,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.000092001,
+              "error": 2.842170943040401e-14,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B2",
+          "counts": [],
+          "detail": "a ∩ b volume 0.000000000 against 0.000000000; volume 0.000000000 against 0.000000000, off by 0.000e0 of 2.362e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.00023616000000000004,
+              "error": 0.0,
+              "got": 0.0,
+              "measure": "volume",
+              "unit": "mm³",
+              "want": 0.0
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B2",
+          "counts": [],
+          "detail": "a ∩ b area 0.000000000 against 0.000000000; area 0.000000000 against 0.000000000, off by 0.000e0 of 1.000e-9 mm² allowed",
+          "measures": [
+            {
+              "bound": 1e-9,
+              "error": 0.0,
+              "got": 0.0,
+              "measure": "area",
+              "unit": "mm²",
+              "want": 0.0
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B3",
+          "counts": [],
+          "detail": "|a∪b| + |a∩b| − |a| − |b| = -1.421e-14; volume off by -1.421e-14 of 2.362e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.00023616000000000004,
+              "error": -1.4210854715202004e-14,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B4",
+          "counts": [],
+          "detail": "|a∖b| + |a∩b| − |a| = 0.000e0; volume off by 0.000e0 of 2.362e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.00023616000000000004,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B4",
+          "counts": [],
+          "detail": "|b∖a| + |a∩b| − |b| = 0.000e0; volume off by 0.000e0 of 2.362e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.00023616000000000004,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B5",
+          "counts": [],
+          "detail": "|a∩b| − |b∩a| = 0.000e0; volume off by 0.000e0 of 2.362e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.00023616000000000004,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B6",
+          "counts": [],
+          "detail": "|a∩b| moved − unmoved = 0.000e0; volume off by 0.000e0 of 2.362e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.00023616000000000004,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B7",
+          "counts": [],
+          "detail": "operand volumes after the operations",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B10",
+          "counts": [],
+          "detail": "a moments; first moment off by 4.547e-13 of 3.582e-3 mm⁴ allowed; second moment off by 1.364e-12 of 5.432e-2 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.003581543729734429,
+              "error": 4.547473508864641e-13,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.054316800000000005,
+              "error": 1.3642420526593924e-12,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B10",
+          "counts": [],
+          "detail": "b moments; first moment off by 3.979e-13 of 3.582e-3 mm⁴ allowed; second moment off by 3.183e-12 of 5.432e-2 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.003581543729734429,
+              "error": 3.979039320256561e-13,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.054316800000000005,
+              "error": 3.183231456205249e-12,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B11",
+          "counts": [],
+          "detail": "a∪b + a∩b against a + b; first moment off by 0.000e0 of 3.582e-3 mm⁴ allowed; second moment off by 4.547e-13 of 5.432e-2 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.003581543729734429,
+              "error": 0.0,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.054316800000000005,
+              "error": 4.547473508864641e-13,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B11",
+          "counts": [],
+          "detail": "a∖b + a∩b against its operand; first moment off by 0.000e0 of 3.582e-3 mm⁴ allowed; second moment off by 0.000e0 of 5.432e-2 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.003581543729734429,
+              "error": 0.0,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.054316800000000005,
+              "error": 0.0,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B11",
+          "counts": [],
+          "detail": "b∖a + a∩b against its operand; first moment off by 0.000e0 of 3.582e-3 mm⁴ allowed; second moment off by 0.000e0 of 5.432e-2 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.003581543729734429,
+              "error": 0.0,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.054316800000000005,
+              "error": 0.0,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B12",
+          "counts": [],
+          "detail": "moved a∩b against a∩b moved; first moment off by 0.000e0 of 1.481e-2 mm⁴ allowed; second moment off by 0.000e0 of 9.294e-1 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.01481495950661969,
+              "error": 0.0,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.9293827285856247,
+              "error": 0.0,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B20",
+          "counts": [],
+          "detail": "a ∩ b twice: volumes 0 and 0, areas 0 and 0",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "boxes-touching",
+      "id": "boxes-touching-9067c3ed2bf59e1e",
+      "interop": null,
+      "kind": "exact",
+      "ops": [
+        {
+          "area": 144.00000000000003,
+          "centroid": [
+            3.5,
+            2.0,
+            2.0
+          ],
+          "ms": 1.0271869999999999,
+          "op": "a",
+          "outcome": "done",
+          "volume": 112.00000000000001
+        },
+        {
+          "area": 92.00000000000003,
+          "centroid": [
+            8.0,
+            5.5,
+            6.0
+          ],
+          "ms": 0.9652890000000001,
+          "op": "b",
+          "outcome": "done",
+          "volume": 48.0
+        },
+        {
+          "area": 236.00000000000006,
+          "centroid": [
+            4.85,
+            3.05,
+            3.2
+          ],
+          "ms": 11.047202,
+          "op": "a ∪ b",
+          "outcome": "done",
+          "volume": 160.0
+        },
+        {
+          "area": 0.0,
+          "ms": 5.086147,
+          "op": "a ∩ b",
+          "outcome": "done",
+          "volume": 0.0
+        },
+        {
+          "area": 0.0,
+          "ms": 4.767863,
+          "op": "b ∩ a",
+          "outcome": "done",
+          "volume": 0.0
+        },
+        {
+          "area": 144.00000000000003,
+          "centroid": [
+            3.5,
+            2.0,
+            2.0
+          ],
+          "ms": 7.921309,
+          "op": "a ∖ b",
+          "outcome": "done",
+          "volume": 112.00000000000001
+        },
+        {
+          "area": 92.00000000000003,
+          "centroid": [
+            8.0,
+            5.5,
+            6.0
+          ],
+          "ms": 8.677738000000002,
+          "op": "b ∖ a",
+          "outcome": "done",
+          "volume": 48.0
+        },
+        {
+          "area": 0.0,
+          "ms": 15.469751,
+          "op": "moved a ∩ moved b",
+          "outcome": "done",
+          "volume": 0.0
+        },
+        {
+          "area": 0.0,
+          "ms": 5.042367,
+          "op": "a ∩ b again",
+          "outcome": "done",
+          "volume": 0.0
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "test": "booleans/touching/boxes-face-to-face",
+      "time_ms": 60.004853
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          5.0,
+          8.0,
+          5.0
+        ]
+      },
+      "asset": "f90c8fa7977a2149",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            5.0,
+            8.0,
+            2.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          4.0,
+          2.0,
+          5.0
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a ∪ b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a ∩ b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "b ∩ a; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a ∖ b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "b ∖ a; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "a; volume off by 2.842e-14 of 2.862e-4 mm³ allowed; area off by 0.000e0 of 2.100e-4 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.00028624,
+              "error": 2.842170943040401e-14,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.00021000099999999997,
+              "error": 0.0,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "b; volume off by 7.105e-15 of 2.862e-4 mm³ allowed; area off by 0.000e0 of 7.600e-5 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.00028624,
+              "error": 7.105427357601002e-15,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.00007600099999999999,
+              "error": 0.0,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B2",
+          "counts": [],
+          "detail": "a ∩ b volume 0.000000000 against 0.000000000; volume 0.000000000 against 0.000000000, off by 0.000e0 of 2.862e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.00028624,
+              "error": 0.0,
+              "got": 0.0,
+              "measure": "volume",
+              "unit": "mm³",
+              "want": 0.0
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B2",
+          "counts": [],
+          "detail": "a ∩ b area 0.000000000 against 0.000000000; area 0.000000000 against 0.000000000, off by 0.000e0 of 1.000e-9 mm² allowed",
+          "measures": [
+            {
+              "bound": 1e-9,
+              "error": 0.0,
+              "got": 0.0,
+              "measure": "area",
+              "unit": "mm²",
+              "want": 0.0
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B3",
+          "counts": [],
+          "detail": "|a∪b| + |a∩b| − |a| − |b| = -3.553e-14; volume off by -3.553e-14 of 2.862e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.00028624,
+              "error": -3.552713678800501e-14,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B4",
+          "counts": [],
+          "detail": "|a∖b| + |a∩b| − |a| = 0.000e0; volume off by 0.000e0 of 2.862e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.00028624,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B4",
+          "counts": [],
+          "detail": "|b∖a| + |a∩b| − |b| = 0.000e0; volume off by 0.000e0 of 2.862e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.00028624,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B5",
+          "counts": [],
+          "detail": "|a∩b| − |b∩a| = 0.000e0; volume off by 0.000e0 of 2.862e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.00028624,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B6",
+          "counts": [],
+          "detail": "|a∩b| moved − unmoved = 0.000e0; volume off by 0.000e0 of 2.862e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.00028624,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B7",
+          "counts": [],
+          "detail": "operand volumes after the operations",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B10",
+          "counts": [],
+          "detail": "a moments; first moment off by 5.684e-13 of 4.341e-3 mm⁴ allowed; second moment off by 2.728e-12 of 6.584e-2 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.004341044534210631,
+              "error": 5.684341886080801e-13,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.0658352,
+              "error": 2.7284841053187847e-12,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B10",
+          "counts": [],
+          "detail": "b moments; first moment off by 3.979e-13 of 4.341e-3 mm⁴ allowed; second moment off by 3.183e-12 of 6.584e-2 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.004341044534210631,
+              "error": 3.979039320256561e-13,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.0658352,
+              "error": 3.183231456205249e-12,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B11",
+          "counts": [],
+          "detail": "a∪b + a∩b against a + b; first moment off by 2.274e-13 of 4.341e-3 mm⁴ allowed; second moment off by 9.095e-13 of 6.584e-2 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.004341044534210631,
+              "error": 2.2737367544323206e-13,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.0658352,
+              "error": 9.094947017729282e-13,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B11",
+          "counts": [],
+          "detail": "a∖b + a∩b against its operand; first moment off by 0.000e0 of 4.341e-3 mm⁴ allowed; second moment off by 0.000e0 of 6.584e-2 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.004341044534210631,
+              "error": 0.0,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.0658352,
+              "error": 0.0,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B11",
+          "counts": [],
+          "detail": "b∖a + a∩b against its operand; first moment off by 0.000e0 of 4.341e-3 mm⁴ allowed; second moment off by 0.000e0 of 6.584e-2 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.004341044534210631,
+              "error": 0.0,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.0658352,
+              "error": 0.0,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B12",
+          "counts": [],
+          "detail": "moved a∩b against a∩b moved; first moment off by 0.000e0 of 7.912e-3 mm⁴ allowed; second moment off by 0.000e0 of 2.187e-1 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.007912188098935301,
+              "error": 0.0,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.21870710072992391,
+              "error": 0.0,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B20",
+          "counts": [],
+          "detail": "a ∩ b twice: volumes 0 and 0, areas 0 and 0",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "boxes-touching",
+      "id": "boxes-touching-fe344ca4710b85ed",
+      "interop": null,
+      "kind": "exact",
+      "ops": [
+        {
+          "area": 210.0,
+          "centroid": [
+            2.5,
+            4.0,
+            2.5
+          ],
+          "ms": 1.055881,
+          "op": "a",
+          "outcome": "done",
+          "volume": 200.00000000000003
+        },
+        {
+          "area": 76.0,
+          "centroid": [
+            7.0,
+            9.0,
+            4.5
+          ],
+          "ms": 1.085885,
+          "op": "b",
+          "outcome": "done",
+          "volume": 40.00000000000001
+        },
+        {
+          "area": 286.0,
+          "centroid": [
+            3.25,
+            4.833333333333333,
+            2.8333333333333335
+          ],
+          "ms": 16.112508000000002,
+          "op": "a ∪ b",
+          "outcome": "done",
+          "volume": 240.0
+        },
+        {
+          "area": 0.0,
+          "ms": 5.242768,
+          "op": "a ∩ b",
+          "outcome": "done",
+          "volume": 0.0
+        },
+        {
+          "area": 0.0,
+          "ms": 4.649244,
+          "op": "b ∩ a",
+          "outcome": "done",
+          "volume": 0.0
+        },
+        {
+          "area": 210.0,
+          "centroid": [
+            2.5,
+            4.0,
+            2.5
+          ],
+          "ms": 8.249687999999999,
+          "op": "a ∖ b",
+          "outcome": "done",
+          "volume": 200.00000000000003
+        },
+        {
+          "area": 76.0,
+          "centroid": [
+            7.0,
+            9.0,
+            4.5
+          ],
+          "ms": 9.657183999999999,
+          "op": "b ∖ a",
+          "outcome": "done",
+          "volume": 40.00000000000001
+        },
+        {
+          "area": 0.0,
+          "ms": 16.02411,
+          "op": "moved a ∩ moved b",
+          "outcome": "done",
+          "volume": 0.0
+        },
+        {
+          "area": 0.0,
+          "ms": 4.829826,
+          "op": "a ∩ b again",
+          "outcome": "done",
+          "volume": 0.0
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "test": "booleans/touching/boxes-face-to-face",
+      "time_ms": 66.907094
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          11.089277476803899,
+          7.520625601750974,
+          7.149194070194343
+        ]
+      },
+      "asset": "73a6e5ea26f04881",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            -1.0,
+            3.2891935265562235,
+            5.6667418223959585
+          ],
+          "x": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "z": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "height": 13.089277476803899,
+        "kind": "cylinder",
+        "radius": 0.00659695288259806
+      },
+      "checks": [
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a ∪ b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a ∩ b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "b ∩ a; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a ∖ b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "b ∖ a; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "a; volume off by 2.274e-13 of 4.340e-4 mm³ allowed; area off by 2.274e-13 of 4.329e-4 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.00043402728050670686,
+              "error": 2.2737367544323206e-13,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.00043288922566613557,
+              "error": 2.2737367544323206e-13,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "b; volume off by -4.792e-17 of 4.340e-4 mm³ allowed; area off by 1.110e-16 of 5.438e-7 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.00043402728050670686,
+              "error": -4.7921736023859296e-17,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 5.438223898718603e-7,
+              "error": 1.1102230246251565e-16,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B2",
+          "counts": [],
+          "detail": "a ∩ b volume 0.001516142 against 0.001516142; volume 0.001516142 against 0.001516142, off by -2.602e-18 of 4.340e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.00043402728050670686,
+              "error": -2.6020852139652106e-18,
+              "got": 0.0015161420315204551,
+              "measure": "volume",
+              "unit": "mm³",
+              "want": 0.0015161420315204577
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B2",
+          "counts": [],
+          "detail": "a ∩ b area 0.459922635 against 0.459922635; area 0.459922635 against 0.459922635, off by 1.665e-16 of 1.400e-4 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.00013997874208033196,
+              "error": 1.6653345369377348e-16,
+              "got": 0.4599226350236682,
+              "measure": "area",
+              "unit": "mm²",
+              "want": 0.45992263502366804
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B3",
+          "counts": [],
+          "detail": "|a∪b| + |a∩b| − |a| − |b| = -4.270e-14; volume off by -4.270e-14 of 4.340e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.00043402728050670686,
+              "error": -4.2695231031175673e-14,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B4",
+          "counts": [],
+          "detail": "|a∖b| + |a∩b| − |a| = 0.000e0; volume off by 0.000e0 of 4.340e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.00043402728050670686,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B4",
+          "counts": [],
+          "detail": "|b∖a| + |a∩b| − |b| = 4.120e-17; volume off by 4.120e-17 of 4.340e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.00043402728050670686,
+              "error": 4.119968255444917e-17,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B5",
+          "counts": [],
+          "detail": "|a∩b| − |b∩a| = 0.000e0; volume off by 0.000e0 of 4.340e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.00043402728050670686,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B6",
+          "counts": [],
+          "detail": "|a∩b| moved − unmoved = -4.402e-17; volume off by -4.402e-17 of 4.340e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.00043402728050670686,
+              "error": -4.401860820291148e-17,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B7",
+          "counts": [],
+          "detail": "operand volumes after the operations",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B8",
+          "counts": [],
+          "detail": "|a∩b| 0.001516 against a sampled 0.001513 ± 4.97e-4; volume 0.001516142 against 0.001513319, off by 2.823e-6 of 4.970e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0004970384540794266,
+              "error": 2.8234524716904286e-6,
+              "got": 0.0015161420315204551,
+              "measure": "volume",
+              "unit": "mm³",
+              "want": 0.0015133185790487647
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B12",
+          "counts": [],
+          "detail": "a∩b moments against the sample's: 0.00 of the allowance",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B9",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "0 of 4096 sample points classified against the operands; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B10",
+          "counts": [],
+          "detail": "a moments; first moment off by 2.274e-12 of 6.592e-3 mm⁴ allowed; second moment off by 4.002e-11 of 1.001e-1 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.006591542176178331,
+              "error": 2.2737367544323206e-12,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.10010529340370895,
+              "error": 4.001776687800884e-11,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B10",
+          "counts": [],
+          "detail": "b moments; first moment off by 2.689e-16 of 6.592e-3 mm⁴ allowed; second moment off by 1.527e-15 of 1.001e-1 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.006591542176178331,
+              "error": 2.688821387764051e-16,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.10010529340370895,
+              "error": 1.5265566588595902e-15,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B11",
+          "counts": [],
+          "detail": "a∪b + a∩b against a + b; first moment off by 0.000e0 of 6.592e-3 mm⁴ allowed; second moment off by 1.819e-12 of 1.001e-1 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.006591542176178331,
+              "error": 0.0,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.10010529340370895,
+              "error": 1.8189894035458565e-12,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B11",
+          "counts": [],
+          "detail": "a∖b + a∩b against its operand; first moment off by 0.000e0 of 6.592e-3 mm⁴ allowed; second moment off by 3.638e-12 of 1.001e-1 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.006591542176178331,
+              "error": 0.0,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.10010529340370895,
+              "error": 3.637978807091713e-12,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B11",
+          "counts": [],
+          "detail": "b∖a + a∩b against its operand; first moment off by 2.359e-16 of 6.592e-3 mm⁴ allowed; second moment off by 1.339e-15 of 1.001e-1 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.006591542176178331,
+              "error": 2.3592239273284576e-16,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.10010529340370895,
+              "error": 1.339206523454095e-15,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B12",
+          "counts": [],
+          "detail": "moved a∩b against a∩b moved; first moment off by 2.248e-15 of 3.022e-2 mm⁴ allowed; second moment off by 1.141e-13 of 2.104e0 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.030216846584474013,
+              "error": 2.248201624865942e-15,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 2.103687621763512,
+              "error": 1.141309269314661e-13,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B20",
+          "counts": [],
+          "detail": "a ∩ b twice: volumes 0.0015161420315204551 and 0.0015161420315204551, areas 0.4599226350236682 and 0.4599226350236682",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B9",
+          "counts": [
+            {
+              "count": "marked points placed wrongly",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "b ∖ a: 0 of 2 marked points placed differently; 0 marked points placed wrongly, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "thin-solids",
+      "id": "thin-solids-01221d4180fa628c",
+      "interop": null,
+      "kind": "exact",
+      "ops": [
+        {
+          "area": 432.8882256661358,
+          "centroid": [
+            5.544638738401949,
+            3.760312800875487,
+            3.5745970350971716
+          ],
+          "ms": 1.112406,
+          "op": "a",
+          "outcome": "done",
+          "volume": 596.2306611143359
+        },
+        {
+          "area": 0.5428223898718605,
+          "centroid": [
+            5.544638738401949,
+            3.2891935265562235,
+            5.666741822395958
+          ],
+          "ms": 2.555831,
+          "op": "b",
+          "outcome": "done",
+          "volume": 0.0017895849198766372
+        },
+        {
+          "area": 432.97112542098387,
+          "centroid": [
+            5.544638738401949,
+            3.760312584811195,
+            3.574597994594709
+          ],
+          "ms": 14.461655,
+          "op": "a ∪ b",
+          "outcome": "done",
+          "volume": 596.2309345572243
+        },
+        {
+          "area": 0.4599226350236682,
+          "centroid": [
+            5.544638738401951,
+            3.2891935265562235,
+            5.6667418223959585
+          ],
+          "ms": 11.064849,
+          "op": "a ∩ b",
+          "outcome": "done",
+          "volume": 0.0015161420315204551
+        },
+        {
+          "area": 0.45992263502366815,
+          "centroid": [
+            5.544638738401951,
+            3.2891935265562235,
+            5.6667418223959585
+          ],
+          "ms": 16.469562,
+          "op": "b ∩ a",
+          "outcome": "done",
+          "volume": 0.0015161420315204551
+        },
+        {
+          "area": 433.34760141538266,
+          "centroid": [
+            5.544638738401949,
+            3.76031399887753,
+            3.5745917150139874
+          ],
+          "ms": 17.642573000000002,
+          "op": "a ∖ b",
+          "outcome": "done",
+          "volume": 596.2291449723044
+        },
+        {
+          "area": 0.08344664062490478,
+          "centroid": [
+            5.54463873840195,
+            3.289193526556224,
+            5.666741822395959
+          ],
+          "ms": 18.532348,
+          "op": "b ∖ a",
+          "outcome": "done",
+          "volume": 0.00027344288835622326
+        },
+        {
+          "area": 0.45992263502366854,
+          "centroid": [
+            -31.81248136706065,
+            50.1932448332474,
+            -17.64746140815578
+          ],
+          "ms": 34.161142999999996,
+          "op": "moved a ∩ moved b",
+          "outcome": "done",
+          "volume": 0.0015161420315204111
+        },
+        {
+          "area": 0.4599226350236682,
+          "centroid": [
+            5.544638738401951,
+            3.2891935265562235,
+            5.6667418223959585
+          ],
+          "ms": 11.754929,
+          "op": "a ∩ b again",
+          "outcome": "done",
+          "volume": 0.0015161420315204551
+        },
+        {
+          "excused": 0,
+          "first": [],
+          "mismatched": 0,
+          "ms": 19.756442999999997,
+          "op": "classify a ∩ b",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "test": "booleans/tolerance/thin-walls",
+      "time_ms": 147.511739
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          6.2039592723992705,
+          11.383691950359392,
+          11.319051928057375
+        ]
+      },
+      "asset": "eac4fa1883fad8aa",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            -1.0,
+            3.3893080201635546,
+            6.75088335264694
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          2.9027657222621333,
+          6.012621470023852,
+          0.006600090046307905
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a ∪ b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a ∩ b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "b ∩ a; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a ∖ b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "b ∖ a; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "a; volume off by 0.000e0 of 5.752e-4 mm³ allowed; area off by 0.000e0 of 5.394e-4 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.0005752226566272733,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.0005393999974250723,
+              "error": 0.0,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "b; volume off by -1.138e-15 of 5.752e-4 mm³ allowed; area off by 1.421e-14 of 3.503e-5 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.0005752226566272733,
+              "error": -1.1379786002407855e-15,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.000035025147724778764,
+              "error": 1.4210854715202004e-14,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B2",
+          "counts": [],
+          "detail": "a ∩ b volume 0.075509056 against 0.075509056; volume 0.075509056 against 0.075509056, off by 3.886e-15 of 5.752e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0005752226566272733,
+              "error": 3.885780586188048e-15,
+              "got": 0.07550905640974935,
+              "measure": "volume",
+              "unit": "mm³",
+              "want": 0.07550905640974546
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B2",
+          "counts": [],
+          "detail": "a ∩ b area 22.985704605 against 22.985704605; area 22.985704605 against 22.985704605, off by 0.000e0 of 7.020e-3 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.007020062834184076,
+              "error": 0.0,
+              "got": 22.98570460463845,
+              "measure": "area",
+              "unit": "mm²",
+              "want": 22.98570460463845
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B3",
+          "counts": [],
+          "detail": "|a∪b| + |a∩b| − |a| − |b| = 1.192e-14; volume off by 1.192e-14 of 5.752e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0005752226566272733,
+              "error": 1.1921019726912618e-14,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B4",
+          "counts": [],
+          "detail": "|a∖b| + |a∩b| − |a| = -2.274e-13; volume off by -2.274e-13 of 5.752e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0005752226566272733,
+              "error": -2.2737367544323206e-13,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B4",
+          "counts": [],
+          "detail": "|b∖a| + |a∩b| − |b| = 2.373e-15; volume off by 2.373e-15 of 5.752e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0005752226566272733,
+              "error": 2.373101715136272e-15,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B5",
+          "counts": [],
+          "detail": "|a∩b| − |b∩a| = 0.000e0; volume off by 0.000e0 of 5.752e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0005752226566272733,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B6",
+          "counts": [],
+          "detail": "|a∩b| moved − unmoved = -2.309e-14; volume off by -2.309e-14 of 5.752e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0005752226566272733,
+              "error": -2.3092638912203256e-14,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B7",
+          "counts": [],
+          "detail": "operand volumes after the operations",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B8",
+          "counts": [],
+          "detail": "|a∩b| 0.075509 against a sampled 0.075509 ± 6.12e-4; volume 0.075509056 against 0.075509056, off by 3.886e-15 of 6.121e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0006120923130773443,
+              "error": 3.885780586188048e-15,
+              "got": 0.07550905640974935,
+              "measure": "volume",
+              "unit": "mm³",
+              "want": 0.07550905640974546
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B12",
+          "counts": [],
+          "detail": "a∩b moments against the sample's: 0.00 of the allowance",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B9",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "0 of 4096 sample points classified against the operands; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B10",
+          "counts": [],
+          "detail": "a moments; first moment off by 4.547e-12 of 9.900e-3 mm⁴ allowed; second moment off by 3.638e-11 of 1.704e-1 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.009899822395203855,
+              "error": 4.547473508864641e-12,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.17038008209069033,
+              "error": 3.637978807091713e-11,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B10",
+          "counts": [],
+          "detail": "b moments; first moment off by 7.772e-15 of 9.900e-3 mm⁴ allowed; second moment off by 5.418e-14 of 1.704e-1 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.009899822395203855,
+              "error": 7.771561172376096e-15,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.17038008209069033,
+              "error": 5.417888360170764e-14,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B11",
+          "counts": [],
+          "detail": "a∪b + a∩b against a + b; first moment off by 9.095e-13 of 9.900e-3 mm⁴ allowed; second moment off by 7.276e-12 of 1.704e-1 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.009899822395203855,
+              "error": 9.094947017729282e-13,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.17038008209069033,
+              "error": 7.275957614183426e-12,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B11",
+          "counts": [],
+          "detail": "a∖b + a∩b against its operand; first moment off by 1.819e-12 of 9.900e-3 mm⁴ allowed; second moment off by 2.183e-11 of 1.704e-1 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.009899822395203855,
+              "error": 1.8189894035458565e-12,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.17038008209069033,
+              "error": 2.1827872842550278e-11,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B11",
+          "counts": [],
+          "detail": "b∖a + a∩b against its operand; first moment off by 1.599e-14 of 9.900e-3 mm⁴ allowed; second moment off by 1.075e-13 of 1.704e-1 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.009899822395203855,
+              "error": 1.5987211554602254e-14,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.17038008209069033,
+              "error": 1.0746958878371515e-13,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B12",
+          "counts": [],
+          "detail": "moved a∩b against a∩b moved; first moment off by 9.979e-13 of 3.557e-2 mm⁴ allowed; second moment off by 4.312e-11 of 2.200e0 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.03557024538939655,
+              "error": 9.978684545330907e-13,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 2.199569753528893,
+              "error": 4.311573320592288e-11,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B20",
+          "counts": [],
+          "detail": "a ∩ b twice: volumes 0.07550905640974935 and 0.07550905640974935, areas 22.98570460463845 and 22.98570460463845",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B9",
+          "counts": [
+            {
+              "count": "marked points placed wrongly",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "b ∖ a: 0 of 1 marked points placed differently; 0 marked points placed wrongly, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "thin-solids",
+      "id": "thin-solids-82feee8bca919264",
+      "interop": null,
+      "kind": "exact",
+      "ops": [
+        {
+          "area": 539.3989974250724,
+          "centroid": [
+            3.1019796361996352,
+            5.691845975179697,
+            5.6595259640286875
+          ],
+          "ms": 1.577056,
+          "op": "a",
+          "outcome": "done",
+          "volume": 799.3962845226033
+        },
+        {
+          "area": 35.02414772477878,
+          "centroid": [
+            0.4513828611310666,
+            6.39561875517548,
+            6.754183397670094
+          ],
+          "ms": 1.113898,
+          "op": "b",
+          "outcome": "done",
+          "volume": 0.11519289952626595
+        },
+        {
+          "area": 551.4374405452127,
+          "centroid": [
+            3.1018008346439783,
+            5.691880910321092,
+            5.659580302606862
+          ],
+          "ms": 13.369806,
+          "op": "a ∪ b",
+          "outcome": "done",
+          "volume": 799.4359683657199
+        },
+        {
+          "area": 22.98570460463845,
+          "centroid": [
+            0.9513828611310667,
+            6.39561875517548,
+            6.754183397670094
+          ],
+          "ms": 14.248285,
+          "op": "a ∩ b",
+          "outcome": "done",
+          "volume": 0.07550905640974935
+        },
+        {
+          "area": 22.985704604638446,
+          "centroid": [
+            0.9513828611310667,
+            6.39561875517548,
+            6.754183397670094
+          ],
+          "ms": 12.636076,
+          "op": "b ∩ a",
+          "outcome": "done",
+          "volume": 0.07550905640974935
+        },
+        {
+          "area": 562.3053343434779,
+          "centroid": [
+            3.102182795604705,
+            5.6917794922104346,
+            5.659422555544331
+          ],
+          "ms": 15.216088,
+          "op": "a ∖ b",
+          "outcome": "done",
+          "volume": 799.3207754661934
+        },
+        {
+          "area": 12.117810806373368,
+          "centroid": [
+            -0.5,
+            6.395618755175479,
+            6.754183397670093
+          ],
+          "ms": 14.650310999999999,
+          "op": "b ∖ a",
+          "outcome": "done",
+          "volume": 0.039683843116518965
+        },
+        {
+          "area": 22.985704604638475,
+          "centroid": [
+            14.90765267705895,
+            -17.14707684511538,
+            43.08387334437613
+          ],
+          "ms": 32.592365,
+          "op": "moved a ∩ moved b",
+          "outcome": "done",
+          "volume": 0.07550905640972626
+        },
+        {
+          "area": 22.98570460463845,
+          "centroid": [
+            0.9513828611310667,
+            6.39561875517548,
+            6.754183397670094
+          ],
+          "ms": 14.529884,
+          "op": "a ∩ b again",
+          "outcome": "done",
+          "volume": 0.07550905640974935
+        },
+        {
+          "excused": 0,
+          "first": [],
+          "mismatched": 0,
+          "ms": 15.096893,
+          "op": "classify a ∩ b",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "test": "booleans/tolerance/thin-walls",
+      "time_ms": 135.030662
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          8.90123559754989,
+          6.857266618339601,
+          8.609907565656838
+        ]
+      },
+      "asset": "9fc4d35be7806e5b",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            -1.0,
+            3.5024468052691926,
+            4.167735374437957
+          ],
+          "x": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "z": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "height": 10.90123559754989,
+        "kind": "cylinder",
+        "radius": 0.003910401340095639
+      },
+      "checks": [
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a ∪ b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a ∩ b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "b ∩ a; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a ∖ b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "b ∖ a; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "a; volume off by 1.137e-13 of 3.942e-4 mm³ allowed; area off by 1.137e-13 of 3.934e-4 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.00039422825666759326,
+              "error": 1.1368683772161603e-13,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.00039343578635412394,
+              "error": 1.1368683772161603e-13,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "b; volume off by -3.133e-17 of 3.942e-4 mm³ allowed; area off by -2.220e-16 of 2.689e-7 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.00039422825666759326,
+              "error": -3.133344278483108e-17,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 2.68936997114666e-7,
+              "error": -2.220446049250313e-16,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B2",
+          "counts": [],
+          "detail": "a ∩ b volume 0.000427605 against 0.000427605; volume 0.000427605 against 0.000427605, off by -6.711e-17 of 3.942e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.00039422825666759326,
+              "error": -6.711211447685272e-17,
+              "got": 0.0004276050591778406,
+              "measure": "volume",
+              "unit": "mm³",
+              "want": 0.0004276050591779077
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B2",
+          "counts": [],
+          "detail": "a ∩ b area 0.218797445 against 0.218797445; area 0.218797445 against 0.218797445, off by -1.943e-16 of 1.122e-4 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.0001121743235816381,
+              "error": -1.942890293094024e-16,
+              "got": 0.21879744462413722,
+              "measure": "area",
+              "unit": "mm²",
+              "want": 0.21879744462413742
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B3",
+          "counts": [],
+          "detail": "|a∪b| + |a∩b| − |a| − |b| = 7.766e-14; volume off by 7.766e-14 of 3.942e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.00039422825666759326,
+              "error": 7.765500482231902e-14,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B4",
+          "counts": [],
+          "detail": "|a∖b| + |a∩b| − |a| = 0.000e0; volume off by 0.000e0 of 3.942e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.00039422825666759326,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B4",
+          "counts": [],
+          "detail": "|b∖a| + |a∩b| − |b| = -4.608e-17; volume off by -4.608e-17 of 3.942e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.00039422825666759326,
+              "error": -4.607859233063394e-17,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B5",
+          "counts": [],
+          "detail": "|a∩b| − |b∩a| = 0.000e0; volume off by 0.000e0 of 3.942e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.00039422825666759326,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B6",
+          "counts": [],
+          "detail": "|a∩b| moved − unmoved = -7.047e-18; volume off by -7.047e-18 of 3.942e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.00039422825666759326,
+              "error": -7.047314121155779e-18,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B7",
+          "counts": [],
+          "detail": "operand volumes after the operations",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B8",
+          "counts": [],
+          "detail": "|a∩b| 0.000428 against a sampled 0.000427 ± 4.12e-4; volume 0.000427605 against 0.000426809, off by 7.963e-7 of 4.120e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0004119996105673416,
+              "error": 7.963123084864829e-7,
+              "got": 0.0004276050591778406,
+              "measure": "volume",
+              "unit": "mm³",
+              "want": 0.0004268087468693541
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B12",
+          "counts": [],
+          "detail": "a∩b moments against the sample's: 0.00 of the allowance",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B9",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "0 of 4096 sample points classified against the operands, 1 more within 10ε of the boundary excused; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B10",
+          "counts": [],
+          "detail": "a moments; first moment off by 2.274e-12 of 5.581e-3 mm⁴ allowed; second moment off by 2.547e-11 of 7.900e-2 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.005580587605321539,
+              "error": 2.2737367544323206e-12,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.07899727504040284,
+              "error": 2.546585164964199e-11,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B10",
+          "counts": [],
+          "detail": "b moments; first moment off by 1.388e-16 of 5.581e-3 mm⁴ allowed; second moment off by 6.366e-16 of 7.900e-2 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.005580587605321539,
+              "error": 1.3877787807814457e-16,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.07899727504040284,
+              "error": 6.366435156834882e-16,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B11",
+          "counts": [],
+          "detail": "a∪b + a∩b against a + b; first moment off by 4.547e-13 of 5.581e-3 mm⁴ allowed; second moment off by 1.819e-12 of 7.900e-2 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.005580587605321539,
+              "error": 4.547473508864641e-13,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.07899727504040284,
+              "error": 1.8189894035458565e-12,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B11",
+          "counts": [],
+          "detail": "a∖b + a∩b against its operand; first moment off by 0.000e0 of 5.581e-3 mm⁴ allowed; second moment off by 1.819e-12 of 7.900e-2 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.005580587605321539,
+              "error": 0.0,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.07899727504040284,
+              "error": 1.8189894035458565e-12,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B11",
+          "counts": [],
+          "detail": "b∖a + a∩b against its operand; first moment off by 2.056e-16 of 5.581e-3 mm⁴ allowed; second moment off by 9.090e-16 of 7.900e-2 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.005580587605321539,
+              "error": 2.0556473190325164e-16,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.07899727504040284,
+              "error": 9.08995101411847e-16,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B12",
+          "counts": [],
+          "detail": "moved a∩b against a∩b moved; first moment off by 2.914e-16 of 2.655e-2 mm⁴ allowed; second moment off by 1.210e-14 of 1.788e0 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.026549530180864898,
+              "error": 2.914335439641036e-16,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 1.7879934806880091,
+              "error": 1.2101430968414206e-14,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B20",
+          "counts": [],
+          "detail": "a ∩ b twice: volumes 0.0004276050591778406 and 0.0004276050591778406, areas 0.21879744462413722 and 0.21879744462413722",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B9",
+          "counts": [
+            {
+              "count": "marked points placed wrongly",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "b ∖ a: 0 of 2 marked points placed differently; 0 marked points placed wrongly, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "thin-solids",
+      "id": "thin-solids-fbdf280852b7258b",
+      "interop": null,
+      "kind": "exact",
+      "ops": [
+        {
+          "area": 393.43478635412407,
+          "centroid": [
+            4.450617798774945,
+            3.4286333091698005,
+            4.304953782828419
+          ],
+          "ms": 1.235702,
+          "op": "a",
+          "outcome": "done",
+          "volume": 525.5327926718159
+        },
+        {
+          "area": 0.2679369971146658,
+          "centroid": [
+            4.450617798774945,
+            3.5024468052691926,
+            4.167735374437957
+          ],
+          "ms": 2.962628,
+          "op": "b",
+          "outcome": "done",
+          "volume": 0.0005236827451332078
+        },
+        {
+          "area": 393.48392590661456,
+          "centroid": [
+            4.450617798774945,
+            3.4286333226643504,
+            4.3049537577422115
+          ],
+          "ms": 22.737298,
+          "op": "a ∪ b",
+          "outcome": "done",
+          "volume": 525.5328887495019
+        },
+        {
+          "area": 0.21879744462413722,
+          "centroid": [
+            4.450617798774945,
+            3.5024468052691926,
+            4.167735374437957
+          ],
+          "ms": 11.867188,
+          "op": "a ∩ b",
+          "outcome": "done",
+          "volume": 0.0004276050591778406
+        },
+        {
+          "area": 0.21879744462413722,
+          "centroid": [
+            4.450617798774945,
+            3.5024468052691926,
+            4.167735374437957
+          ],
+          "ms": 12.527773000000002,
+          "op": "b ∩ a",
+          "outcome": "done",
+          "volume": 0.0004276050591778406
+        },
+        {
+          "area": 393.6533916433763,
+          "centroid": [
+            4.450617798774945,
+            3.4286332491106557,
+            4.304953894477652
+          ],
+          "ms": 13.776273,
+          "op": "a ∖ b",
+          "outcome": "done",
+          "volume": 525.5323650667567
+        },
+        {
+          "area": 0.04933170786243917,
+          "centroid": [
+            4.450617798774945,
+            3.5024468052691926,
+            4.167735374437957
+          ],
+          "ms": 21.876437,
+          "op": "b ∖ a",
+          "outcome": "done",
+          "volume": 0.00009607768595532105
+        },
+        {
+          "area": 0.21879744462413755,
+          "centroid": [
+            -5.833521503044705,
+            -41.77269680053038,
+            -41.095256380172565
+          ],
+          "ms": 30.116084,
+          "op": "moved a ∩ moved b",
+          "outcome": "done",
+          "volume": 0.00042760505917783354
+        },
+        {
+          "area": 0.21879744462413722,
+          "centroid": [
+            4.450617798774945,
+            3.5024468052691926,
+            4.167735374437957
+          ],
+          "ms": 12.149177,
+          "op": "a ∩ b again",
+          "outcome": "done",
+          "volume": 0.0004276050591778406
+        },
+        {
+          "excused": 1,
+          "first": [],
+          "mismatched": 0,
+          "ms": 15.373660000000001,
+          "op": "classify a ∩ b",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "test": "booleans/tolerance/thin-walls",
+      "time_ms": 144.62222
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          8.550487164667183,
+          9.830558179294597,
+          11.866710429385797
+        ]
+      },
+      "asset": "1eb9fb98ba07bb3e",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            4.275243582333592,
+            4.915279089647298,
+            5.933355214692899
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "sphere",
+        "radius": 1.558172168558215
+      },
+      "checks": [
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a ∪ b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a ∩ b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "b ∩ a; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a ∖ b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "b ∖ a; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "a; volume off by 2.274e-13 of 6.359e-4 mm³ allowed; area off by 0.000e0 of 6.044e-4 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.0006358804211234793,
+              "error": 2.2737367544323206e-13,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.0006043582080395539,
+              "error": 0.0,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "b; volume off by 1.776e-15 of 6.359e-4 mm³ allowed; area off by 3.553e-15 of 3.051e-5 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.0006358804211234793,
+              "error": 1.7763568394002505e-15,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.000030510897584111496,
+              "error": 3.552713678800501e-15,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B2",
+          "counts": [],
+          "detail": "a ∩ b volume 15.846557760 against 15.846557760; volume 15.846557760 against 15.846557760, off by 1.776e-15 of 6.359e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0006358804211234793,
+              "error": 1.7763568394002505e-15,
+              "got": 15.846557760374688,
+              "measure": "volume",
+              "unit": "mm³",
+              "want": 15.846557760374687
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B2",
+          "counts": [],
+          "detail": "a ∩ b area 30.509897584 against 30.509897584; area 30.509897584 against 30.509897584, off by 3.553e-15 of 8.925e-5 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.00008925260443735828,
+              "error": 3.552713678800501e-15,
+              "got": 30.509897584111503,
+              "measure": "area",
+              "unit": "mm²",
+              "want": 30.5098975841115
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B3",
+          "counts": [],
+          "detail": "|a∪b| + |a∩b| − |a| − |b| = 1.954e-14; volume off by 1.954e-14 of 6.359e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0006358804211234793,
+              "error": 1.9539925233402755e-14,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B4",
+          "counts": [],
+          "detail": "|a∖b| + |a∩b| − |a| = 0.000e0; volume off by 0.000e0 of 6.359e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0006358804211234793,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B4",
+          "counts": [],
+          "detail": "|b∖a| + |a∩b| − |b| = 0.000e0; volume off by 0.000e0 of 6.359e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0006358804211234793,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B5",
+          "counts": [],
+          "detail": "|a∩b| − |b∩a| = 0.000e0; volume off by 0.000e0 of 6.359e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0006358804211234793,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B6",
+          "counts": [],
+          "detail": "|a∩b| moved − unmoved = 0.000e0; volume off by 0.000e0 of 6.359e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0006358804211234793,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B7",
+          "counts": [],
+          "detail": "operand volumes after the operations",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B8",
+          "counts": [],
+          "detail": "|a∩b| 15.846558 against a sampled 15.753011 ± 1.20e0; volume 15.846557760 against 15.753010702, off by 9.355e-2 of 1.197e0 mm³ allowed",
+          "measures": [
+            {
+              "bound": 1.1966334233130356,
+              "error": 0.09354705846362599,
+              "got": 15.846557760374688,
+              "measure": "volume",
+              "unit": "mm³",
+              "want": 15.753010701911062
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B12",
+          "counts": [],
+          "detail": "a∩b moments against the sample's: 0.09 of the allowance",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B9",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "0 of 4096 sample points classified against the operands; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B10",
+          "counts": [],
+          "detail": "a moments; first moment off by 3.638e-12 of 1.121e-2 mm⁴ allowed; second moment off by 2.183e-11 of 1.975e-1 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.011206109697532406,
+              "error": 3.637978807091713e-12,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.19748507798252293,
+              "error": 2.1827872842550278e-11,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B10",
+          "counts": [],
+          "detail": "b moments; first moment off by 1.563e-13 of 1.121e-2 mm⁴ allowed; second moment off by 1.251e-12 of 1.975e-1 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.011206109697532406,
+              "error": 1.5631940186722204e-13,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.19748507798252293,
+              "error": 1.2505552149377763e-12,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B11",
+          "counts": [],
+          "detail": "a∪b + a∩b against a + b; first moment off by 0.000e0 of 1.121e-2 mm⁴ allowed; second moment off by 0.000e0 of 1.975e-1 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.011206109697532406,
+              "error": 0.0,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.19748507798252293,
+              "error": 0.0,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B11",
+          "counts": [],
+          "detail": "a∖b + a∩b against its operand; first moment off by 9.095e-13 of 1.121e-2 mm⁴ allowed; second moment off by 7.276e-12 of 1.975e-1 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.011206109697532406,
+              "error": 9.094947017729282e-13,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.19748507798252293,
+              "error": 7.275957614183426e-12,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B11",
+          "counts": [],
+          "detail": "b∖a + a∩b against its operand; first moment off by 0.000e0 of 1.121e-2 mm⁴ allowed; second moment off by 0.000e0 of 1.975e-1 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.011206109697532406,
+              "error": 0.0,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.19748507798252293,
+              "error": 0.0,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B12",
+          "counts": [],
+          "detail": "moved a∩b against a∩b moved; first moment off by 0.000e0 of 3.259e-2 mm⁴ allowed; second moment off by 9.095e-13 of 1.670e0 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.03259008730203118,
+              "error": 0.0,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 1.6703042821753524,
+              "error": 9.094947017729282e-13,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B20",
+          "counts": [],
+          "detail": "a ∩ b twice: volumes 15.846557760374688 and 15.846557760374688, areas 30.509897584111503 and 30.509897584111503",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B26",
+          "counts": [],
+          "detail": "2 crossings against 2, off by up to 1.886e-11, along [8.891563815109466, 1.3041746980744353, -19.90337504833884] + t [-0.2385812851172866, 0.12427975595199059, 0.9631373280339091]; distance off by 1.886e-11 of 1.053e-6 mm allowed",
+          "measures": [
+            {
+              "bound": 1.0528689482736392e-6,
+              "error": 1.885780420707306e-11,
+              "measure": "distance",
+              "unit": "mm"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "voids",
+      "id": "voids-099b902980e2d14e",
+      "interop": null,
+      "kind": "exact",
+      "ops": [
+        {
+          "area": 604.3572080395539,
+          "centroid": [
+            4.275243582333592,
+            4.915279089647298,
+            5.933355214692899
+          ],
+          "ms": 1.147494,
+          "op": "a",
+          "outcome": "done",
+          "volume": 997.4689420535387
+        },
+        {
+          "area": 30.509897584111503,
+          "centroid": [
+            4.275243582333592,
+            4.915279089647298,
+            5.933355214692899
+          ],
+          "ms": 0.185579,
+          "op": "b",
+          "outcome": "done",
+          "volume": 15.846557760374688
+        },
+        {
+          "area": 604.3572080395539,
+          "centroid": [
+            4.275243582333592,
+            4.915279089647298,
+            5.933355214692899
+          ],
+          "ms": 9.240961,
+          "op": "a ∪ b",
+          "outcome": "done",
+          "volume": 997.4689420535387
+        },
+        {
+          "area": 30.509897584111503,
+          "centroid": [
+            4.275243582333592,
+            4.915279089647298,
+            5.933355214692899
+          ],
+          "ms": 6.759543,
+          "op": "a ∩ b",
+          "outcome": "done",
+          "volume": 15.846557760374688
+        },
+        {
+          "area": 30.509897584111503,
+          "centroid": [
+            4.275243582333592,
+            4.915279089647298,
+            5.933355214692899
+          ],
+          "ms": 5.557372,
+          "op": "b ∩ a",
+          "outcome": "done",
+          "volume": 15.846557760374688
+        },
+        {
+          "area": 634.8671056236655,
+          "centroid": [
+            4.275243582333592,
+            4.915279089647298,
+            5.933355214692899
+          ],
+          "ms": 10.803505999999999,
+          "op": "a ∖ b",
+          "outcome": "done",
+          "volume": 981.622384293164
+        },
+        {
+          "area": 0.0,
+          "ms": 4.4977860000000005,
+          "op": "b ∖ a",
+          "outcome": "done",
+          "volume": 0.0
+        },
+        {
+          "area": 30.509897584111503,
+          "centroid": [
+            15.171407693484223,
+            9.610607403663991,
+            -34.13089838831228
+          ],
+          "ms": 14.560595000000001,
+          "op": "moved a ∩ moved b",
+          "outcome": "done",
+          "volume": 15.846557760374688
+        },
+        {
+          "area": 30.509897584111503,
+          "centroid": [
+            4.275243582333592,
+            4.915279089647298,
+            5.933355214692899
+          ],
+          "ms": 6.636543,
+          "op": "a ∩ b again",
+          "outcome": "done",
+          "volume": 15.846557760374688
+        },
+        {
+          "excused": 0,
+          "first": [],
+          "mismatched": 0,
+          "ms": 10.601195,
+          "op": "classify a ∩ b",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "section": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          4.275243582333592,
+          4.915279089647298,
+          5.933355214692899
+        ]
+      },
+      "step_ms": null,
+      "test": "booleans/overlap/solid-with-a-void",
+      "time_ms": 69.99057400000001
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          8.178396283686599,
+          7.473299895177748,
+          8.21412057306421
+        ]
+      },
+      "asset": "2e5f7655cc004f78",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            4.089198141843299,
+            3.736649947588874,
+            4.107060286532105
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "torus",
+        "major": 1.985217852143761,
+        "minor": 0.7587969417503014
+      },
+      "checks": [
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a ∪ b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a ∩ b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "b ∩ a; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a ∖ b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "b ∖ a; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "a; volume off by -1.137e-13 of 4.394e-4 mm³ allowed; area off by 1.137e-13 of 3.794e-4 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.0004393630513268633,
+              "error": -1.1368683772161603e-13,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.0003793700553515145,
+              "error": 1.1368683772161603e-13,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "b; volume off by 1.066e-14 of 4.394e-4 mm³ allowed; area off by 2.132e-14 of 5.947e-5 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.0004393630513268633,
+              "error": 1.0658141036401503e-14,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.000059470389549663236,
+              "error": 2.1316282072803006e-14,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B2",
+          "counts": [],
+          "detail": "a ∩ b volume 22.562595459 against 22.562595459; volume 22.562595459 against 22.562595459, off by 1.066e-14 of 4.394e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0004393630513268633,
+              "error": 1.0658141036401503e-14,
+              "got": 22.56259545902091,
+              "measure": "volume",
+              "unit": "mm³",
+              "want": 22.562595459020898
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B2",
+          "counts": [],
+          "detail": "a ∩ b area 59.469389550 against 59.469389550; area 59.469389550 against 59.469389550, off by 2.132e-14 of 2.162e-4 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.00021621690835477706,
+              "error": 2.1316282072803006e-14,
+              "got": 59.469389549663255,
+              "measure": "area",
+              "unit": "mm²",
+              "want": 59.469389549663234
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B3",
+          "counts": [],
+          "detail": "|a∪b| + |a∩b| − |a| − |b| = -2.487e-14; volume off by -2.487e-14 of 4.394e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0004393630513268633,
+              "error": -2.4868995751603507e-14,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B4",
+          "counts": [],
+          "detail": "|a∖b| + |a∩b| − |a| = -5.684e-14; volume off by -5.684e-14 of 4.394e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0004393630513268633,
+              "error": -5.684341886080802e-14,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B4",
+          "counts": [],
+          "detail": "|b∖a| + |a∩b| − |b| = 0.000e0; volume off by 0.000e0 of 4.394e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0004393630513268633,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B5",
+          "counts": [],
+          "detail": "|a∩b| − |b∩a| = 0.000e0; volume off by 0.000e0 of 4.394e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0004393630513268633,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B6",
+          "counts": [],
+          "detail": "|a∩b| moved − unmoved = -7.105e-15; volume off by -7.105e-15 of 4.394e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0004393630513268633,
+              "error": -7.105427357601002e-15,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B7",
+          "counts": [],
+          "detail": "operand volumes after the operations",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B8",
+          "counts": [],
+          "detail": "|a∩b| 22.562595 against a sampled 22.619461 ± 1.81e0; volume 22.562595459 against 22.619461240, off by -5.687e-2 of 1.808e0 mm³ allowed",
+          "measures": [
+            {
+              "bound": 1.8081169428780606,
+              "error": -0.0568657805806545,
+              "got": 22.56259545902091,
+              "measure": "volume",
+              "unit": "mm³",
+              "want": 22.619461239601563
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B12",
+          "counts": [],
+          "detail": "a∩b moments against the sample's: 0.02 of the allowance",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B9",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "0 of 4096 sample points classified against the operands; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B10",
+          "counts": [],
+          "detail": "a moments; first moment off by 1.819e-12 of 6.060e-3 mm⁴ allowed; second moment off by 7.276e-12 of 8.357e-2 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.006059518237352348,
+              "error": 1.8189894035458565e-12,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.08357043487821555,
+              "error": 7.275957614183426e-12,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B10",
+          "counts": [],
+          "detail": "b moments; first moment off by 1.847e-13 of 6.060e-3 mm⁴ allowed; second moment off by 8.527e-13 of 8.357e-2 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.006059518237352348,
+              "error": 1.8474111129762605e-13,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.08357043487821555,
+              "error": 8.526512829121202e-13,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B11",
+          "counts": [],
+          "detail": "a∪b + a∩b against a + b; first moment off by 0.000e0 of 6.060e-3 mm⁴ allowed; second moment off by 0.000e0 of 8.357e-2 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.006059518237352348,
+              "error": 0.0,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.08357043487821555,
+              "error": 0.0,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B11",
+          "counts": [],
+          "detail": "a∖b + a∩b against its operand; first moment off by 4.547e-13 of 6.060e-3 mm⁴ allowed; second moment off by 1.819e-12 of 8.357e-2 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.006059518237352348,
+              "error": 4.547473508864641e-13,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.08357043487821555,
+              "error": 1.8189894035458565e-12,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B11",
+          "counts": [],
+          "detail": "b∖a + a∩b against its operand; first moment off by 0.000e0 of 6.060e-3 mm⁴ allowed; second moment off by 0.000e0 of 8.357e-2 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.006059518237352348,
+              "error": 0.0,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.08357043487821555,
+              "error": 0.0,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B12",
+          "counts": [],
+          "detail": "moved a∩b against a∩b moved; first moment off by 3.411e-13 of 2.704e-2 mm⁴ allowed; second moment off by 1.091e-11 of 1.664e0 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.02703703164931078,
+              "error": 3.410605131648481e-13,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 1.6637745895978993,
+              "error": 1.0913936421275139e-11,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B20",
+          "counts": [],
+          "detail": "a ∩ b twice: volumes 22.56259545902091 and 22.56259545902091, areas 59.469389549663255 and 59.469389549663255",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B26",
+          "counts": [],
+          "detail": "2 crossings against 2, off by up to 1.538e-11, along [18.627533252000845, -9.226225118087962, 11.211362506791575] + t [-0.6523966845647069, 0.6672861240074113, -0.3593157311837934]; distance off by 1.538e-11 of 1.041e-6 mm allowed",
+          "measures": [
+            {
+              "bound": 1.041374791660697e-6,
+              "error": 1.5376144801848568e-11,
+              "measure": "distance",
+              "unit": "mm"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "voids",
+      "id": "voids-8c58c2c755668365",
+      "interop": null,
+      "kind": "exact",
+      "ops": [
+        {
+          "area": 379.36905535151465,
+          "centroid": [
+            4.089198141843299,
+            3.736649947588874,
+            4.107060286532105
+          ],
+          "ms": 1.587181,
+          "op": "a",
+          "outcome": "done",
+          "volume": 502.04383022638154
+        },
+        {
+          "area": 59.469389549663255,
+          "centroid": [
+            4.089198141843299,
+            3.736649947588874,
+            4.107060286532105
+          ],
+          "ms": 11.459192999999999,
+          "op": "b",
+          "outcome": "done",
+          "volume": 22.56259545902091
+        },
+        {
+          "area": 379.36905535151465,
+          "centroid": [
+            4.089198141843299,
+            3.736649947588874,
+            4.107060286532105
+          ],
+          "ms": 12.405197999999999,
+          "op": "a ∪ b",
+          "outcome": "done",
+          "volume": 502.04383022638154
+        },
+        {
+          "area": 59.469389549663255,
+          "centroid": [
+            4.089198141843299,
+            3.736649947588874,
+            4.107060286532105
+          ],
+          "ms": 17.536464000000002,
+          "op": "a ∩ b",
+          "outcome": "done",
+          "volume": 22.56259545902091
+        },
+        {
+          "area": 59.469389549663255,
+          "centroid": [
+            4.089198141843299,
+            3.736649947588874,
+            4.107060286532105
+          ],
+          "ms": 17.689633999999998,
+          "op": "b ∩ a",
+          "outcome": "done",
+          "volume": 22.56259545902091
+        },
+        {
+          "area": 438.8384449011779,
+          "centroid": [
+            4.089198141843299,
+            3.7366499475888744,
+            4.107060286532105
+          ],
+          "ms": 21.366823,
+          "op": "a ∖ b",
+          "outcome": "done",
+          "volume": 479.4812347673606
+        },
+        {
+          "area": 0.0,
+          "ms": 5.3908510000000005,
+          "op": "b ∖ a",
+          "outcome": "done",
+          "volume": 0.0
+        },
+        {
+          "area": 59.46938954966324,
+          "centroid": [
+            -24.900013366243574,
+            34.667429742174576,
+            28.19832208296899
+          ],
+          "ms": 42.779726999999994,
+          "op": "moved a ∩ moved b",
+          "outcome": "done",
+          "volume": 22.5625954590209
+        },
+        {
+          "area": 59.469389549663255,
+          "centroid": [
+            4.089198141843299,
+            3.736649947588874,
+            4.107060286532105
+          ],
+          "ms": 18.129391000000002,
+          "op": "a ∩ b again",
+          "outcome": "done",
+          "volume": 22.56259545902091
+        },
+        {
+          "excused": 0,
+          "first": [],
+          "mismatched": 0,
+          "ms": 34.433995,
+          "op": "classify a ∩ b",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "section": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          4.089198141843299,
+          3.736649947588874,
+          4.107060286532105
+        ]
+      },
+      "step_ms": null,
+      "test": "booleans/overlap/solid-with-a-void",
+      "time_ms": 182.778457
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          10.727722374784065,
+          6.566890538582813,
+          10.549369500119262
+        ]
+      },
+      "asset": "7080b1fc99a50b9e",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            5.3638611873920325,
+            3.2834452692914065,
+            5.274684750059631
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "torus",
+        "major": 2.3331315319199164,
+        "minor": 0.49742820957835127
+      },
+      "checks": [
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a ∪ b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a ∩ b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "b ∩ a; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a ∖ b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "b ∖ a; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "a; volume off by -2.274e-13 of 5.524e-4 mm³ allowed; area off by 1.137e-13 of 5.058e-4 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.0005523619432709105,
+              "error": -2.2737367544323206e-13,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.0005057910810963077,
+              "error": 1.1368683772161603e-13,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "b; volume off by 1.243e-14 of 5.524e-4 mm³ allowed; area off by 1.421e-14 of 4.582e-5 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.0005523619432709105,
+              "error": 1.2434497875801753e-14,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.00004581828712252309,
+              "error": 1.4210854715202004e-14,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B2",
+          "counts": [],
+          "detail": "a ∩ b volume 11.395405551 against 11.395405551; volume 11.395405551 against 11.395405551, off by 1.243e-14 of 5.524e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0005523619432709105,
+              "error": 1.2434497875801753e-14,
+              "got": 11.395405550546968,
+              "measure": "volume",
+              "unit": "mm³",
+              "want": 11.395405550546956
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B2",
+          "counts": [],
+          "detail": "a ∩ b area 45.817287123 against 45.817287123; area 45.817287123 against 45.817287123, off by 1.421e-14 of 2.300e-4 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.00023003496900858038,
+              "error": 1.4210854715202004e-14,
+              "got": 45.817287122523105,
+              "measure": "area",
+              "unit": "mm²",
+              "want": 45.81728712252309
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B3",
+          "counts": [],
+          "detail": "|a∪b| + |a∩b| − |a| − |b| = -5.684e-14; volume off by -5.684e-14 of 5.524e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0005523619432709105,
+              "error": -5.684341886080802e-14,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B4",
+          "counts": [],
+          "detail": "|a∖b| + |a∩b| − |a| = 0.000e0; volume off by 0.000e0 of 5.524e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0005523619432709105,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B4",
+          "counts": [],
+          "detail": "|b∖a| + |a∩b| − |b| = 0.000e0; volume off by 0.000e0 of 5.524e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0005523619432709105,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B5",
+          "counts": [],
+          "detail": "|a∩b| − |b∩a| = 0.000e0; volume off by 0.000e0 of 5.524e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0005523619432709105,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B6",
+          "counts": [],
+          "detail": "|a∩b| moved − unmoved = 2.309e-14; volume off by 2.309e-14 of 5.524e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0005523619432709105,
+              "error": 2.3092638912203256e-14,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B7",
+          "counts": [],
+          "detail": "operand volumes after the operations",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B8",
+          "counts": [],
+          "detail": "|a∩b| 11.395406 against a sampled 11.419188 ± 1.21e0; volume 11.395405551 against 11.419187781, off by -2.378e-2 of 1.210e0 mm³ allowed",
+          "measures": [
+            {
+              "bound": 1.2103985782250615,
+              "error": -0.023782230269134175,
+              "got": 11.395405550546968,
+              "measure": "volume",
+              "unit": "mm³",
+              "want": 11.419187780816102
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B12",
+          "counts": [],
+          "detail": "a∩b moments against the sample's: 0.03 of the allowance",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B9",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "0 of 4096 sample points classified against the operands; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B10",
+          "counts": [],
+          "detail": "a moments; first moment off by 1.364e-12 of 9.068e-3 mm⁴ allowed; second moment off by 7.276e-12 of 1.489e-1 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.009067779238701357,
+              "error": 1.3642420526593924e-12,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.14886003882692478,
+              "error": 7.275957614183426e-12,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B10",
+          "counts": [],
+          "detail": "b moments; first moment off by 1.563e-13 of 9.068e-3 mm⁴ allowed; second moment off by 9.095e-13 of 1.489e-1 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.009067779238701357,
+              "error": 1.5631940186722204e-13,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.14886003882692478,
+              "error": 9.094947017729282e-13,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B11",
+          "counts": [],
+          "detail": "a∪b + a∩b against a + b; first moment off by 0.000e0 of 9.068e-3 mm⁴ allowed; second moment off by 0.000e0 of 1.489e-1 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.009067779238701357,
+              "error": 0.0,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.14886003882692478,
+              "error": 0.0,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B11",
+          "counts": [],
+          "detail": "a∖b + a∩b against its operand; first moment off by 4.547e-13 of 9.068e-3 mm⁴ allowed; second moment off by 3.638e-12 of 1.489e-1 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.009067779238701357,
+              "error": 4.547473508864641e-13,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.14886003882692478,
+              "error": 3.637978807091713e-12,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B11",
+          "counts": [],
+          "detail": "b∖a + a∩b against its operand; first moment off by 0.000e0 of 9.068e-3 mm⁴ allowed; second moment off by 0.000e0 of 1.489e-1 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.009067779238701357,
+              "error": 0.0,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.14886003882692478,
+              "error": 0.0,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B12",
+          "counts": [],
+          "detail": "moved a∩b against a∩b moved; first moment off by 1.137e-12 of 3.524e-2 mm⁴ allowed; second moment off by 5.457e-11 of 2.249e0 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.035243435200085084,
+              "error": 1.1368683772161603e-12,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 2.2487061967869835,
+              "error": 5.4569682106375694e-11,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B20",
+          "counts": [],
+          "detail": "a ∩ b twice: volumes 11.395405550546968 and 11.395405550546968, areas 45.817287122523105 and 45.817287122523105",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B26",
+          "counts": [],
+          "detail": "2 crossings against 2, off by up to 9.688e-12, along [0.5725592041050294, 13.7764515680168, 27.092202639460137] + t [0.1297737205624896, -0.44168777936221226, -0.8877334549364726]; distance off by 9.688e-12 of 1.049e-6 mm allowed",
+          "measures": [
+            {
+              "bound": 1.0492491165394462e-6,
+              "error": 9.688250202088966e-12,
+              "measure": "distance",
+              "unit": "mm"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "voids",
+      "id": "voids-fcc88a3f453937c9",
+      "interop": null,
+      "kind": "exact",
+      "ops": [
+        {
+          "area": 505.79008109630786,
+          "centroid": [
+            5.3638611873920325,
+            3.2834452692914065,
+            5.274684750059631
+          ],
+          "ms": 1.156582,
+          "op": "a",
+          "outcome": "done",
+          "volume": 743.1796465290754
+        },
+        {
+          "area": 45.817287122523105,
+          "centroid": [
+            5.3638611873920325,
+            3.283445269291406,
+            5.274684750059631
+          ],
+          "ms": 11.13331,
+          "op": "b",
+          "outcome": "done",
+          "volume": 11.395405550546968
+        },
+        {
+          "area": 505.79008109630786,
+          "centroid": [
+            5.3638611873920325,
+            3.2834452692914065,
+            5.274684750059631
+          ],
+          "ms": 10.376028,
+          "op": "a ∪ b",
+          "outcome": "done",
+          "volume": 743.1796465290754
+        },
+        {
+          "area": 45.817287122523105,
+          "centroid": [
+            5.3638611873920325,
+            3.283445269291406,
+            5.274684750059631
+          ],
+          "ms": 16.894527,
+          "op": "a ∩ b",
+          "outcome": "done",
+          "volume": 11.395405550546968
+        },
+        {
+          "area": 45.817287122523105,
+          "centroid": [
+            5.3638611873920325,
+            3.283445269291406,
+            5.274684750059631
+          ],
+          "ms": 21.104833,
+          "op": "b ∩ a",
+          "outcome": "done",
+          "volume": 11.395405550546968
+        },
+        {
+          "area": 551.607368218831,
+          "centroid": [
+            5.3638611873920325,
+            3.283445269291407,
+            5.274684750059631
+          ],
+          "ms": 23.533541000000003,
+          "op": "a ∖ b",
+          "outcome": "done",
+          "volume": 731.7842409785285
+        },
+        {
+          "area": 0.0,
+          "ms": 9.584552,
+          "op": "b ∖ a",
+          "outcome": "done",
+          "volume": 0.0
+        },
+        {
+          "area": 45.817287122523126,
+          "centroid": [
+            1.2517131996545374,
+            16.79884564720882,
+            -47.92280580963829
+          ],
+          "ms": 43.887013,
+          "op": "moved a ∩ moved b",
+          "outcome": "done",
+          "volume": 11.395405550546991
+        },
+        {
+          "area": 45.817287122523105,
+          "centroid": [
+            5.3638611873920325,
+            3.283445269291406,
+            5.274684750059631
+          ],
+          "ms": 17.999446,
+          "op": "a ∩ b again",
+          "outcome": "done",
+          "volume": 11.395405550546968
+        },
+        {
+          "excused": 0,
+          "first": [],
+          "mismatched": 0,
+          "ms": 33.349697,
+          "op": "classify a ∩ b",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "section": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          5.3638611873920325,
+          3.2834452692914065,
+          5.274684750059631
+        ]
+      },
+      "step_ms": null,
+      "test": "booleans/overlap/solid-with-a-void",
+      "time_ms": 189.019529
+    }
+  ],
+  "contract": "3.1.1",
+  "environment": {
+    "arch": "x86_64",
+    "cores": 4,
+    "os": "linux",
+    "threads": 1
+  },
+  "format": 1,
+  "kernel": {
+    "configuration": "Compiler benchmark, independent STEP measurements. 1e-7 mm is the judge target. PartUp CLI defaults, internal tolerance unknown. STEP input enabled: false",
+    "name": "Partdown 2 / PartUp CLI / Quiddity",
+    "tolerance": 1e-7,
+    "version": "partup 0.2.4 / Quiddity 0.7.3"
+  },
+  "stand_ins": {
+    "box": "extrude",
+    "cone": "revolve",
+    "cylinder": "extrude",
+    "sphere": "revolve",
+    "torus": "revolve"
+  },
+  "started_unix": 1798237158,
+  "suite": "3.1.1",
+  "time_limit_ms": 60000.0,
+  "tolerance": 1e-7,
+  "unix": 1798237162,
+  "unsupported": [
+    "box",
+    "cylinder",
+    "sphere",
+    "torus",
+    "cone",
+    "screw",
+    "sweep",
+    "sweep_path",
+    "slab",
+    "union_all",
+    "difference_all",
+    "fillet_radii",
+    "fillet_variable",
+    "fillet_conic",
+    "fillet_g2",
+    "fillet_setback",
+    "fillet_setback_g2",
+    "fillet_faces",
+    "full_round",
+    "chamfer_two",
+    "chamfer_distances",
+    "offset",
+    "offset_faces",
+    "delete_faces",
+    "move_faces",
+    "thicken",
+    "draft",
+    "sew",
+    "read_step",
+    "closest",
+    "normal",
+    "curvature",
+    "distance",
+    "interference",
+    "betti",
+    "section_area",
+    "section",
+    "project",
+    "split",
+    "mesh",
+    "display",
+    "transform",
+    "affine"
+  ],
+  "wall_ms": 3887.99161
+}

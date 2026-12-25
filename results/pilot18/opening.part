@@ -1,0 +1,8 @@
+partdown 2
+part "Cap witness" {
+  sketch plan on xy(0) {
+    loop = path([0,5], arc([5,0],through:[2,1]), line([19,0]), arc([24,5],through:[23,2]), line([24,15]), arc([19,20],through:[22,19]), line([5,20]), arc([0,15],through:[1,18]))
+  }
+  base = extrude(plan, 10)
+  body = shell(open: base.near([12,10,10]), wall: 1)
+}

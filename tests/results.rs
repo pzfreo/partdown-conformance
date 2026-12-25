@@ -293,3 +293,102 @@ fn direct_step_rejections_keep_original_inputs() {
     }
     assert_eq!(counts, [20, 33, 110]);
 }
+
+fn recorded_cases(batch: &str) -> Vec<serde_json::Value> {
+    let report: serde_json::Value =
+        serde_json::from_slice(&fs::read(format!("results/{batch}/record.json")).unwrap()).unwrap();
+    report["cases"].as_array().unwrap().clone()
+}
+
+#[test]
+fn missing_profile_evidence_matches_requested_parameters() {
+    let mut counts = [0; 5];
+    for case in ["pilot14", "round14"].into_iter().flat_map(recorded_cases) {
+        assert_eq!(case["outcome"], "unsupported");
+        let seg = &case["a"]["profile"][0][0];
+        if let Some(curve) = seg.get("spline") {
+            let degree = curve["degree"].as_u64().unwrap() as usize;
+            assert!((1..=3).contains(&degree));
+            let ctrl = curve["ctrl"].as_array().unwrap();
+            let knots = curve["knots"].as_array().unwrap();
+            assert_eq!(knots.len(), ctrl.len() + degree + 1);
+            assert_eq!(&ctrl[..degree], &ctrl[ctrl.len() - degree..]);
+            counts[degree - 1] += 1;
+            assert_eq!(
+                case["why"],
+                "making an operand: unsupported: periodic control spline"
+            );
+        } else {
+            let w = seg["conic"]["w"].as_f64().unwrap();
+            assert!(w >= 1.);
+            counts[if w == 1. { 3 } else { 4 }] += 1;
+            assert_eq!(
+                case["why"],
+                "making an operand: unsupported: rational conic"
+            );
+        }
+    }
+    assert_eq!(counts, [6, 3, 60, 6, 6]);
+}
+
+#[test]
+fn requested_edits_require_more_than_region_offsets_or_equal_bevels() {
+    let mut counts = [0; 3];
+    for case in ["pilot17", "round17"].into_iter().flat_map(recorded_cases) {
+        let edit = &case["feature"];
+        assert_eq!(case["outcome"], "unsupported");
+        assert!(case["ops"].as_array().unwrap().is_empty());
+        let points = edit["points"].as_array().unwrap();
+        let size = edit["size"].as_f64().unwrap();
+        match edit["act"].as_str().unwrap() {
+            "offset" => {
+                assert!(points.is_empty() && size > 0.);
+                counts[0] += 1;
+            }
+            "offset_faces" => {
+                assert!(!points.is_empty() && size != 0.);
+                counts[1] += 1;
+            }
+            "chamfer_two" => {
+                assert_eq!(points.len(), 2);
+                assert_ne!(size, edit["radii"][0].as_f64().unwrap());
+                counts[2] += 1;
+            }
+            op => panic!("unexpected request {op}"),
+        }
+    }
+    assert_eq!(counts, [30; 3]);
+}
+
+#[test]
+fn shell_witness_is_in_the_planar_cap() {
+    let mut count = 0;
+    for case in ["pilot18", "round18b"].into_iter().flat_map(recorded_cases) {
+        if case["family"] != "shelled-rounds" {
+            continue;
+        }
+        let stock = &case["a"];
+        assert_eq!(stock["kind"], "extrude");
+        let segments = stock["profile"][0].as_array().unwrap();
+        let radius = segments[0]["arc"]["radius"].as_f64().unwrap();
+        let width = segments[3]["line"][0][0].as_f64().unwrap();
+        let depth = segments[5]["line"][0][1].as_f64().unwrap();
+        let height = stock["height"].as_f64().unwrap();
+        let point = &case["feature"]["points"][0];
+        assert!(radius > 0. && radius < width.min(depth) / 2.);
+        for (i, expected) in [width / 2., depth / 2., height].into_iter().enumerate() {
+            assert!((point[i].as_f64().unwrap() - expected).abs() < 1e-12);
+        }
+        assert_eq!(case["outcome"], "refused");
+        let calls = case["ops"].as_array().unwrap();
+        assert_eq!(calls.len(), 2);
+        for call in calls {
+            assert_eq!(
+                call["error"],
+                "failed: kernel: missing planar shell opening at witness"
+            );
+        }
+        count += 1;
+    }
+    assert_eq!(count, 24);
+}
