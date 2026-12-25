@@ -236,6 +236,12 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
+    if batch == "round76":
+        from families.shoulders import render as shoulders
+        return shoulders(req)
+    if batch == "round75":
+        from families.posed import render as posed
+        return posed(req)
     if batch == "round74":
         from families.loft_tools import render as loft_tools
         return loft_tools(req)

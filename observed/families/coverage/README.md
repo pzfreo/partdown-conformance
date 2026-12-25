@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,222 isolated wins comprise the previous 343
-and 879 additional passes below. Of 1,729 combined unsupported IDs,
-1,175 now have a strict isolated win and 554 remain open. Another
+distinct strict wins outside the combined passes. The 1,241 isolated wins comprise the previous 343
+and 898 additional passes below. Of 1,729 combined unsupported IDs,
+1,194 now have a strict isolated win and 535 remain open. Another
 14 came from 14 refusals and 33 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 556 unresolved modelling cases.
-The historical family ledger contains 1,195 isolated wins because
+covers all 5,217 cases, leaving 537 unresolved modelling cases.
+The historical family ledger contains 1,214 isolated wins because
 27 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,268 IDs in the post-combined trials. A blank means no
+path for the 1,279 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -46,11 +46,11 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 556 open modelling IDs after round 74, 526 need language evidence,
-20 need translations and three need measurement investigation. The
-seven remaining compiler blockers are affine cones under
-[#20](../../../diagnostics/placed-loft/issue.md). Try a local oblique
-socket with the same inverse attachment as round 74.
+Of 537 open modelling IDs after round 76, 520 need language evidence,
+14 need translations and three need measurement investigation. The
+affine cones, helices, threads and lofts previously blocked on #18 and
+#20 have independent constructions in rounds 73–75. These tests do
+not exercise the original placement defects.
 In round 50 the 42 cases moved from old compiler blockers to translation work
 include 36 ellipse cases, four tight pockets and two partial horns.
 No credit was awarded for passing an issue control. The
@@ -123,6 +123,57 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 then remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 76
+
+[Shoulder inventory](shoulders.csv) · [Translator](../shoulders.py) · [Original control](../../../diagnostics/elliptic-shoulder)
+
+A conic prism asks for two contacts at distance d along the incident
+edges and shoulder parameter ρ, with weight w = ρ/(1−ρ). Use the corner
+as origin and the inward bisector as X. The contacts are (h,±k).
+The rational Bézier numerator is (h((1−t)²+t²), k(2t−1)) with
+denominator (1−t)²+2wt(1−t)+t². Eliminating t gives
+
+    y²/k² = (x/h)² − (1−x/h)²/w².
+
+For 0 < w < 1 complete the square to get an ellipse centred at
+(h/(1−w²),0) with semiaxes hw/(1−w²) and k/√(1−w²).
+Extrude the convex polygon clipped to its contact chords. Add each
+elliptic segment with x ≤ h via an aligned rectangle intersection.
+The segment stays inside the original tangent triangle, and contacts
+are less than halfway along each incident side, so interiors do not overlap.
+
+All three one/two-corner and three four/five-corner pilots passed live
+and standalone at 1e-7. They exhaust the elliptic subset. At w > 1
+the quadratic terms have opposite signs. The smallest, upper median
+and largest such ρ stopped at the guard. All 18 hyperbolic cases
+remain open. No expansion by approximation.
+
+## Partdown 2 round 75
+
+All nine pilots and four further affine cones passed live and standalone at 1e-7.
+
+[Original oblique control](../../../diagnostics/attached-cutter) · [Translator](../posed.py)
+
+For an affine image of a cone let u,v be the images of the original
+disk basis and w the image of the unit axis. Diagonalising the Gram
+matrix of u,v gives orthogonal ellipse axes with scale factors a,b.
+Choose the section normal n towards w and a right-handed local frame
+x,y,n. Put the second ellipse on XY at h(w·n) with centre
+(h(w·x),h(w·y)). Use the same axes at both ends. The linear interpolation
+of their radii and centres follows from applying the affine map to the
+original family of disks. The containing radius is bounded by
+h‖w‖ plus the larger end radius times the larger scale factor.
+Use the inverse attachment from round 73 to place the socket.
+
+For triangular and trapezoidal helices use the closed radial polygon
+as the cutting section. For the trimmed thread let H be that sweep,
+D the limiting cylinder and A the revolved core. Intersect the core's
+meridian with the rectangle [0,r] × [z,z+h] of the coaxial cylinder
+before revolution. The result A ∩ D lies inside the thread tool box.
+Removing the box with the thread void gives (A ∩ D) ∩ H. Placement
+commutes with these set operations. The original local stock restoration
+and subtraction identities from round 43 still apply.
 
 ## Partdown 2 round 74
 

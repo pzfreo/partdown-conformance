@@ -8,6 +8,13 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 76](observed/families/coverage/README.md#partdown-2-round-76)
+and [round 75](observed/families/coverage/README.md#partdown-2-round-75) added 19 strict passes on 0.2.0. Both triangular helices, all four thread runouts, all seven affine cones and all six elliptic conic fillets passed live and standalone. Three hyperbolic pilots were unsupported. All 18 hyperbolic shoulders remain open.
+Combined remains **3,011/5,217**. The **1,241 isolated wins** comprise
+1,194 unsupported, 14 refusals and 33 failures. Remaining gaps are
+535 unsupported, 0 uncredited refusals and 2 failures, plus 428 exclusions.
+Across records 4,252 distinct IDs have credit including 12 permitted refusals. Of 537 modelling gaps, 520 need language evidence, 14 need translations and three need measurement work. Next test symmetric quadratic spans with three-point paths. No general spline interpolation rule established.
+
 [Round 74](observed/families/coverage/README.md#partdown-2-round-74)
 and [round 73](observed/families/coverage/README.md#partdown-2-round-73) added 47 strict passes with the 0.2.0 wheel. All 28 circular or rectangular helices and 19 homothetic lofts passed live and on standalone replay. Keep each main file with its case-local Partdown tool. See [attachment controls](diagnostics/attached-cutter) for the placement proof.
 Combined remains **3,011/5,217**. The **1,222 isolated wins** comprise

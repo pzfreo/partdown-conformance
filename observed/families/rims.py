@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 75))
+ROUNDS = tuple(f"round{i}" for i in range(1, 77))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -66,10 +66,11 @@ BATCHES = {
     "extend72": ("round72", 1),
     "extend73": ("round73", 19),
     "extend74": ("round74", 10),
+    "extend75": ("round75", 4),
     "extend56": ("round56", 5),
 }
 EXPANSIONS = {k: v[0] for k, v in BATCHES.items()}
-SUBGROUPS = {"round74", "round73", "round72", "round66", "round65", "round64", "round60", "round59", "round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32", "round35", "round36", "round38", "round56", "round57", "round58", "round53", "round54"}
+SUBGROUPS = {"round75", "round74", "round73", "round72", "round66", "round65", "round64", "round60", "round59", "round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32", "round35", "round36", "round38", "round56", "round57", "round58", "round53", "round54"}
 
 
 def group26(i):
@@ -397,7 +398,25 @@ def group74(i):
     return "Stadium lofts" if n==4 else "Short mixed lofts" if n<10 else "Long mixed lofts"
 
 
+def group75(i):
+    if i.startswith(("stretches-", "transform-limits-")):
+        return "Oblique affine cones"
+    if i.startswith("helices-") or i.startswith("thread-runout-m8-on-the-shank-"):
+        return "Polygonal screws and shank"
+    return "Trimmed threads on taper"
+
+
+def group76(i):
+    with (HERE / "coverage/shoulders.csv").open() as f:
+        r = next(r for r in csv.DictReader(f) if r["id"]==i)
+    if float(r["rho"])>=0.5:
+        return "Hyperbolic shoulders"
+    return "One or two elliptic corners" if int(r["corners"])<=2 else "Four or five elliptic corners"
+
+
 GEOMETRY = {
+    "round76": group76,
+    "round75": group75,
     "round74": group74,
     "round73": group41,
     "round72": group72,
@@ -666,10 +685,10 @@ def trial(folder, ids, mode, pilot):
         UPPART=str(compiler),
     )
     pilot = EXPANSIONS.get(pilot, pilot)
-    if pilot in ("round19", "round20", "round21", "round28", "round30", "round38", "round47", "round51", "round58", "round62", "round63", "round64", "round65", "round66", "round67", "round68", "round69", "round70", "round71", "round72", "round73", "round74"):
+    if pilot in ("round19", "round20", "round21", "round28", "round30", "round38", "round47", "round51", "round58", "round62", "round63", "round64", "round65", "round66", "round67", "round68", "round69", "round70", "round71", "round72", "round73", "round74", "round76"):
         env["PARTDOWN_HEALING_TRIAL"] = "1"
         env["PARTDOWN_SECTIONS_TRIAL"] = "1"
-    if pilot == "round59":
+    if pilot in ("round59", "round75"):
         env["PARTDOWN_CONTACTS_TRIAL"] = "1"
     if pilot == "round10":
         pilot = "round3"  # same capability set, including fillet_radii

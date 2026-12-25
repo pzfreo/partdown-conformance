@@ -1,7 +1,6 @@
 generator,cases,combined_pass,unsupported,excluded,fail,refused,strict_from_unsupported,strict_from_refused,strict_from_fail,unresolved_modelling_cases
 spline-prisms,60,0,60,0,0,0,0,0,0,60
 slabs,40,0,40,0,0,0,0,0,0,40
-fillet-conic,24,0,24,0,0,0,0,0,0,24
 fillet-g2,24,0,24,0,0,0,0,0,0,24
 lofts-smooth,24,0,24,0,0,0,0,0,0,24
 sewing,24,0,24,0,0,0,0,0,0,24
@@ -9,7 +8,8 @@ sweeps-spline,24,0,24,0,0,0,0,0,0,24
 fillet-setbacks,20,0,20,0,0,0,0,0,0,20
 fillet-setbacks-g2,20,0,20,0,0,0,0,0,0,20
 fillet-uneven-corners,20,0,20,0,0,0,0,0,0,20
-stretches,30,0,30,0,0,0,11,0,0,19
+fillet-conic,24,0,24,0,0,0,6,0,0,18
+stretches,30,0,30,0,0,0,16,0,0,14
 conic-profiles,12,0,12,0,0,0,0,0,0,12
 chamfer-two-elliptic-drum,10,0,10,0,0,0,0,0,0,10
 chamfer-ends-on-a-curved-spline-face,8,0,8,0,0,0,0,0,0,8
@@ -43,7 +43,6 @@ fillet-cut-across-a-knot-then-blended,4,0,4,0,0,0,0,0,0,4
 fillet-loft-caps,4,0,4,0,0,0,0,0,0,4
 fillet-sloped-rim,12,0,12,0,0,0,8,0,0,4
 fillet-sweep-path-caps,4,0,4,0,0,0,0,0,0,4
-transform-limits,16,0,16,0,0,0,12,0,0,4
 chamfer-across-a-repeated-knot,3,0,3,0,0,0,0,0,0,3
 chamfer-analytic-pairs-ring-ring,4,0,4,0,0,0,1,0,0,3
 chamfer-pipe-tee-junction,6,0,6,0,0,0,3,0,0,3
@@ -52,7 +51,7 @@ fillet-spline-prism-rim,3,0,3,0,0,0,0,0,0,3
 fillet-square-hole-rim-in-a-ball,6,0,6,0,0,0,3,0,0,3
 spline-prisms-low-degree,9,0,9,0,0,0,6,0,0,3
 clear-inside-the-box,10,8,0,0,2,0,0,0,0,2
-helices,30,0,30,0,0,0,28,0,0,2
+transform-limits,16,0,16,0,0,0,14,0,0,2
 fixture-sew-ball,1,0,1,0,0,0,0,0,0,1
 fixture-sew-cone,1,0,1,0,0,0,0,0,0,1
 fixture-sew-lens,1,0,1,0,0,0,0,0,0,1
@@ -67,10 +66,6 @@ part-gears-meshing-pinion-and-wheel,1,0,1,0,0,0,0,0,0,1
 part-insert-m3,1,0,1,0,0,0,0,0,0,1
 part-insert-m5,1,0,1,0,0,0,0,0,0,1
 part-machined-plate-cam,1,0,1,0,0,0,0,0,0,1
-thread-runout-m12,1,0,1,0,0,0,0,0,0,1
-thread-runout-m12-on-the-cone,1,0,1,0,0,0,0,0,0,1
-thread-runout-m8,1,0,1,0,0,0,0,0,0,1
-thread-runout-m8-on-the-shank,1,0,1,0,0,0,0,0,0,1
 assemblies,30,30,0,0,0,0,0,0,0,0
 ball-beside-rod,10,10,0,0,0,0,0,0,0,0
 ball-in-ring-tube,8,8,0,0,0,0,0,0,0,0
@@ -288,6 +283,7 @@ frustum-shells-open-bottom,6,6,0,0,0,0,0,0,0,0
 frustum-shells-open-top,6,6,0,0,0,0,0,0,0,0
 full-rounds,20,0,20,0,0,0,20,0,0,0
 half-space-millionth,4,4,0,0,0,0,0,0,0,0
+helices,30,0,30,0,0,0,30,0,0,0
 hole-near-breaking,12,11,0,0,0,1,0,1,0,0
 hole-rims,30,30,0,0,0,0,0,0,0,0
 horn-tori,8,6,0,0,1,1,0,1,1,0
@@ -436,6 +432,10 @@ sweeps-within-a-bend,6,0,6,0,0,0,6,0,0,0
 thicken,24,0,24,0,0,0,24,0,0,0
 thicken-bores,12,0,12,0,0,0,12,0,0,0
 thin-solids,30,30,0,0,0,0,0,0,0,0
+thread-runout-m12,1,0,1,0,0,0,1,0,0,0
+thread-runout-m12-on-the-cone,1,0,1,0,0,0,1,0,0,0
+thread-runout-m8,1,0,1,0,0,0,1,0,0,0
+thread-runout-m8-on-the-shank,1,0,1,0,0,0,1,0,0,0
 tori,12,12,0,0,0,0,0,0,0,0
 torus-halfspace,20,20,0,0,0,0,0,0,0,0
 torus-parallel-cuts,12,12,0,0,0,0,0,0,0,0
