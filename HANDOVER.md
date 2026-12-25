@@ -8,6 +8,11 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+Filed [UpPart #14](https://github.com/pzfreo/uppart/issues/14).
+[Ellipse subtraction and intersection](diagnostics/ellipse-band/README.md)
+still need support on c310fa9. The washer and half-section fail while
+the circular washer and single ellipse controls build.
+
 The [c310fa9 wheel](diagnostics/c310/README.md) builds all nine original
 controls for UpPart #5–13. Each gave a single valid solid with volume
 within 1e-10 mm³ of the analytic calculation. The checksum was measured
