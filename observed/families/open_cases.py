@@ -98,6 +98,15 @@ def blocker(r, controls):
         return COMPILER, "Symmetric quadratic needs a half-window before revolution. See UpPart #55"
     if name.startswith(("part-gear-spur-", "part-gear-internal", "part-gears-meshing-")):
         return TRANSLATION, "Restore oblique ellipse segments over each tooth chord. See diagnostics/spun-cut"
+    if name.endswith("-cut-across-a-knot-then-blended"):
+        return EVIDENCE, "Two extruded cubic spans meeting at a double knot. See diagnostics/curve-inventory"
+    if name.endswith(("-ends-on-a-curved-spline-face","-across-a-repeated-knot")):
+        return EVIDENCE, "Bicubic height net curved in both directions. See diagnostics/curve-inventory"
+    if name == "sweeps-spline" or name.endswith("-sweep-path-caps"):
+        return EVIDENCE, "Nonplanar cubic path with prescribed section transport. See diagnostics/curve-inventory"
+    if family == "Spline boundaries":
+        degree = 5 if name=="fillet-surface-pair-matrix" else 3
+        return EVIDENCE, f"Periodic degree {degree} profile with uniform knots. See diagnostics/curve-inventory"
     if family == "Affine transforms":
         from rims import STRETCHED_CONES
         if i in STRETCHED_CONES or i in (

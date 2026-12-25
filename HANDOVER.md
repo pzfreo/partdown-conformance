@@ -8,6 +8,8 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+The [curve inventory](diagnostics/curve-inventory/README.md) checks 260 open IDs offline. It separates 138 periodic profiles, 35 nonplanar paths, 79 height nets curved in both parameters and eight extruded double-knot cubic ridges. No diagnostic credit. Round 80 is in progress with six gear IDs and three tips. The pinion passed live, awaiting replay.
+
 [Round 79](observed/families/coverage/README.md#partdown-2-round-79)
 added eight strict passes in both modes. Six transverse disks through 64 turns and both heat-set inserts passed. The 128-turn pilot and the helical gear have no credit.
 Combined remains **3,011/5,217**. The **1,273 isolated wins** comprise
