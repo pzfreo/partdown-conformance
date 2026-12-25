@@ -38,7 +38,7 @@ CONSTRUCTIONS = {
 SPECIAL = {
     "helices": (TRANSLATION, "Apply the inverse tool attachment to triangular sections. See round 73"),
     "lofts": (COMPILER, "Moved intersection requires a placed loft of parallel sections. See UpPart #20"),
-    "chamfer-two-elliptic-drum": (EVIDENCE, "Need unequal setbacks or the true inward parallel of an ellipse. See round 60"),
+    "chamfer-two-elliptic-drum": (EVIDENCE, "No two-distance command evidenced. Inward parallel and drafted ellipse refused on 0.2.2, UpPart #70"),
     "lofts-equal-curved-sections": (TRANSLATION, "Map equal sections to a 12 by 6 ellipse extrusion and verify the Boolean tools on c310fa9"),
     "conic-profiles": (EVIDENCE, "Exact hyperbolic arc with weight greater than one. See round 77"),
     "fillet-conic": (EVIDENCE, "Hyperbolic shoulder with weight greater than one. See round 76"),

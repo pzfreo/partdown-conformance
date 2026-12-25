@@ -1,0 +1,10 @@
+partdown 2
+part "Unequal drum" {
+  sketch tool on xz(0) {
+    outline = path([0,-0.15],line([3.8,-0.15]),line([5,0.75]),line([5,7]),line([0,7]))
+  }
+  body = revolve(tool,axis:y,at:0)
+  rim = chamfer(edges(near:[5,0,0.75]),1.25)
+  sketch stock on xz(0) { disk = rect(5,6,center:[2.5,3]) }
+  keep = cut(stock,axis:y,at:0,outside:true)
+}

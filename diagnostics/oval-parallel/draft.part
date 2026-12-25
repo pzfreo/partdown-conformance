@@ -1,0 +1,7 @@
+partdown 2
+part "Oval inset" {
+  sketch face on xy(0) {
+    oval = ellipse(12,8,center:[0,0])
+  }
+  body = extrude(face,1,draft:45 deg)
+}

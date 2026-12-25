@@ -102,3 +102,25 @@ is 69 mm³, measured 69.00000000000003 on 0.2.2.
 [Finite outside trim](https://github.com/starbucks005-alt/etl-lab/blob/0dfba3935868e6745859b5e3118919f703664e51/al-panel/3D_printer_files/scripts/copper_v4/face_plate.part.txt#L47)
 is documented on 25 December 2026 at 0dfba3935868e6745859b5e3118919f703664e51,
 no detected root licence. Reproduce with bevels022.
+
+## Turned bevels
+
+[Manifest](rotary022.csv) · [8/9 pilots](rotary022/pilot/outcomes.csv) ·
+[2/2 expansions](rotary022/expand/outcomes.csv) · [Construction](../bevels.py)
+
+In a radial section compute the two required contacts U,V as in
+the previous analytical translations. A point on the perpendicular
+bisector of UV is equally far from both contacts. Choose it outside
+the intended material. The two rays through U and V extend beyond
+the contacts into material removed by intersection with the original
+turn. On a bore the second ray must point away from the ball centre.
+Revolve the blank and apply a single symmetric chamfer at the apex
+ring before the intersection. This constructs the prescribed conical
+surface and leaves the curved stock to trim the two sides.
+
+The [drum control](../../../diagnostics/direct-operations/drum.part)
+has contacts (4,0) and (5,2), both 1.25 from (5,0.75).
+The cylinder and frustum have combined volume π(100 + 122/3) mm³.
+The measured result on 0.2.2 is 441.91736660496446 mm³.
+All bored balls and turned rims passed. Two of three spheroidal caps
+passed. The remaining one had no STEP mass. Reproduce with rotary022.

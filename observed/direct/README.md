@@ -23,7 +23,14 @@ is a cross-release selection, not a benchmark on a single release.
 All 1,386 cases missing calls in the five ordinary operation types now
 have a variant. Of these, 1,359 passed strictly, 24 failed and three
 returned permitted refusals. The [specialized operations](special/README.md)
-are counted separately. Rebuild the combined catalogue offline with
+account for a further 215 IDs. Of these 212 passed strictly, one failed
+and two were refused. The catalogue therefore contains 1,571 strict
+IDs, 25 failures, two refusals and three permitted refusals.
+
+For **chamfer_two**, use the construction notes before interpreting
+the result. The chamfer acts on a larger blank. A subsequent intersection
+retains the required pair of setbacks. The **chamfer_distances** tests
+apply the individual chamfers directly to the original box. Rebuild the combined catalogue offline with
 `python3 -B observed/direct/catalog.py` from the repository root.
 
 ## Results on UpPart 0.2.1

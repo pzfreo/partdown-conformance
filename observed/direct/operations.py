@@ -240,6 +240,9 @@ def shell(p,f):
 
 def render(req):
     op = req.get("op")
+    if os.getenv("PARTDOWN_DIRECT_BATCH")=="rotary022" and op=="direct":
+        from direct.bevels import rotary
+        return rotary(req)
     if os.getenv("PARTDOWN_DIRECT_BATCH")=="bevels022" and op=="direct":
         from direct.bevels import render as bevels
         return bevels(req)

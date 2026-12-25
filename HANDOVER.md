@@ -8,6 +8,8 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Turned bevels](observed/direct/special/README.md#turned-bevels) verified ten more direct variants. One cap lacked STEP mass. The [catalogue](observed/direct/catalog/variants.csv) now covers 1,601 IDs with 1,571 strict, 25 failed, two refused and three B18 permitted refusals. This includes reductions using a larger blank. The five ordinary operation names and all previously translated selected-face offsets and chamfers have been tried. [UpPart #70](https://github.com/pzfreo/uppart/issues/70) records both independently tested [ellipse limitations](diagnostics/oval-parallel/README.md) that prevent the drafted-wall route to the ten elliptic drums. The absence of a demonstrated two-distance command remains a separate evidence gap.
+
 [Planar bevels](observed/direct/special/README.md#planar-bevels) verified 53 direct variants across two modes on 0.2.2. Twenty are successive chamfers and 33 use a chamfered blank with a finite outside trim. The separate catalogue now has 1,561 strict IDs of 1,590.
 
 [Junctions](observed/direct/special/README.md#three-way-corners-and-post-feet) added 29 direct passes. Both refusals were multi-edge feet. Across all variants, 1,508 of 1,537 IDs pass strictly. [UpPart #69](https://github.com/pzfreo/uppart/issues/69) documents a separate six-edge refusal. The partial constructions retain the original geometry score.
