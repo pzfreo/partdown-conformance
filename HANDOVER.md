@@ -8,12 +8,17 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
-[Round 48](observed/families/coverage/README.md#partdown-2-round-48)
-verified one more offset spindle at 1e-7. The eight remaining pilots failed or refused.
-Combined remains **3,011/5,217**. The **914 isolated wins** comprise
-885 unsupported, 14 refusals and 15 failures. Remaining gaps are
-844 unsupported, 0 uncredited refusals and 20 failures, plus 428 exclusions.
-The open ledger has 864 modelling cases in 122 generators. Of these, 630 need language evidence, 144 still need translations, 61 have routes blocked by compiler defects and 29 need measurement investigation. The separate reader diagnostic now clears 23 distinct cases without credit.
+[Round 49](observed/families/coverage/README.md#partdown-2-round-49)
+verified all eight adjacent-edge cases, including both expansion cases. Both near-coincident box differences and the room retained their failures.
+Combined remains **3,011/5,217**. The **922 isolated wins** comprise
+893 unsupported, 14 refusals and 15 failures. Remaining gaps are
+836 unsupported, 0 uncredited refusals and 20 failures, plus 428 exclusions.
+The [remaining work by geometry](observed/families/coverage/README.md#remaining-partdown-2-work) accounts for all 856 modelling gaps across 121 generators. The 136 remaining translations are edge treatments. A new wheel or additional public evidence is the next dependency. Keep the 23 diagnostic-only reader recoveries outside the score.
+
+Across the two records 3,933 distinct IDs have a pass, including the
+12 allowed refusals. This is not a combined run. All 38 historical
+families have been surveyed. Keep this Partdown 2 archive separate
+from experimental selectors and Partdown 3.
 
 Filed [UpPart #13](https://github.com/pzfreo/uppart/issues/13) with
 [the original horn and controls](diagnostics/horn/issue.md). Both partial
@@ -45,6 +50,13 @@ are ready for independent sessions. On a new wheel first test the
 ellipse coupon and the pocket and feature-pair controls.
 
 ## Previous checkpoints
+
+[Round 48](observed/families/coverage/README.md#partdown-2-round-48)
+verified one more offset spindle at 1e-7. The eight remaining pilots failed or refused.
+Combined remains **3,011/5,217**. The **914 isolated wins** comprise
+885 unsupported, 14 refusals and 15 failures. Remaining gaps are
+844 unsupported, 0 uncredited refusals and 20 failures, plus 428 exclusions.
+The open ledger has 864 modelling cases in 122 generators. Of these, 630 need language evidence, 144 still need translations, 61 have routes blocked by compiler defects and 29 need measurement investigation. The separate reader diagnostic now clears 23 distinct cases without credit.
 
 [Round 47](observed/families/coverage/README.md#partdown-2-round-47)
 verified three adjoining sweeps at 1e-7, one per group. Six need reverse cuts through both bends.

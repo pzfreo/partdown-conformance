@@ -9,12 +9,12 @@ from translate import place
 from worker import rules, source
 
 
-def render(req):
+def render(req, base=source):
     fs = []
     while req.get("op")=="fillet":
         fs.insert(0,req["feature"])
         req = req["a"]
-    text = source(req)
+    text = base(req)
     if not fs:
         return text
     inside = req.get("op")=="difference"

@@ -107,6 +107,9 @@ def audit(index_only=False, generators=False):
     # Rounds grouped by geometry may cross the historical inventory.
     # Pin the exact old records for any such repeat, including failures.
     revisits = {
+        "round49": {
+            "fillet-down-the-crease-wider-479459c24ee00bac": ("round48", "fail"),
+        },
         "round48": {
             "clear-inside-the-box-d3971312fb012d5d": ("round27", "fail"),
             "clear-inside-the-box-eadc16d7a17acb02": ("round27", "fail"),

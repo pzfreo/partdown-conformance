@@ -104,7 +104,7 @@ def blocker(r, controls):
         if name == "offset-tori-past-the-hole":
             return INFRA, "B15 outer spindle ray includes an excluded sheet, see spindle diagnostic"
         if name == "fillet-down-the-crease-wider":
-            if r["isolated_batch"] in ("round40","round48"):
+            if r["isolated_batch"] in ("round40","round48","round49"):
                 return INFRA, "Q11 missing ray answers on the near-equal room"
             return INFRA, "Q10 ambiguous point on the wider room, cause unassigned"
         if name in ("lemons-and-apples", "clear-inside-the-box"):

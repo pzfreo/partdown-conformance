@@ -13,20 +13,65 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 914 isolated wins comprise the previous 343
-and 571 additional passes below. Of 1,729 combined unsupported IDs,
-885 now have a strict isolated win and 844 remain open. Another
+distinct strict wins outside the combined passes. The 922 isolated wins comprise the previous 343
+and 579 additional passes below. Of 1,729 combined unsupported IDs,
+893 now have a strict isolated win and 836 remain open. Another
 14 came from 14 refusals and 15 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 864 unresolved modelling cases.
-The historical family ledger contains 904 isolated wins because
+covers all 5,217 cases, leaving 856 unresolved modelling cases.
+The historical family ledger contains 912 isolated wins because
 10 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,084 IDs in the post-combined trials. A blank means no
+path for the 1,094 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
+
+## Remaining Partdown 2 work
+
+The [open ledger](open.csv) records the last attempt for each unresolved
+modelling ID. The counts below partition the 136 missing translations
+across 30 generators. All involve edge treatments. A failed selector
+control blocks a route to the operation. It does not establish that
+every input using that route would otherwise pass.
+
+| Geometry | IDs | Independent check needed before expansion |
+|---|---:|---|
+| Off-axis and ring pairs, surface matrix | 37 | Identify the intended intersection branch. For rounds, solve both signed offset equations. For chamfers, carry both setbacks separately on the original faces. |
+| Tee junctions | 16 | Distinguish the joint from both free rims, and the inner from the outer loop when bored. Check the feature-pair control first. |
+| Leaning feet, posts, sloping rims, deck and bore crossings, rounds riding a root or rim | 41 | Follow the same chain across the wall transition. An inclined plane cutting a circular cylinder generally gives an ellipse. A constant-height meridian changes the contact. |
+| Fillets ending at tangency | 12 | The crossed-cylinder centre moves as (A+a cos θ, a sin θ, −a sin θ). Its in-plane semiaxes are a and √2 a. Stop at the actual tangency. |
+| Convexity changes | 8 | Determine which side to keep along the branch. A single convexity filter can lose part of the edge. |
+| Askew eaves and vanes on a crown | 12 | Resolve the non-coaxial contact and its terminations against the neighboring faces. |
+| Drafted L | 6 | A circular round on the reentrant upright has axis parallel to (−tan β, −tan β, 1). Its horizontal slice is elliptical for nonzero draft. Keep that tilt through both cap loops. |
+| Crowned bar in two calls | 4 | The smaller second ball follows the earlier end ring. The equal or larger side-ball construction in round 34 does not describe this locus. |
+
+The 98 fillets and 38 chamfers need either a supported edge selection
+on the constructed stock or an independent exact construction of the
+contact surfaces. Test [near](../../../diagnostics/near/issue.md),
+[feature pairs](../../../diagnostics/feature-pair/issue.md),
+[side and wall sets](../../../diagnostics/side-wall/issue.md)
+and [whole features](../../../diagnostics/all-edges/issue.md) on a
+new executable before selecting new triples. Existing placed cap
+selectors cover entire rims of a single extrusion. They cannot by
+themselves identify a trimmed branch between two solids.
+
+For the other 720 open IDs the working classifications are as follows.
+
+* 630 need additional language evidence. The largest groups are 186
+  spline cases, 64 radius-law or continuity cases, 60 corner patches,
+  57 bicubic height fields and 54 weighted conic or unequal-axis
+  sections. A point-list spelling alone does not fix knots or weights.
+* 61 have a reproduced compiler blocker on the attempted route.
+  These comprise 55 ellipse inputs, four floor loops and two horn cuts.
+* 29 require measurement investigation. The outer-sheet diagnostic
+  clears 23. Two thin annuli, two nearly coincident box differences,
+  a near-equal crease and a full horn crossing remain unattributed.
+
+The 428 exclusions are separate. All 38 historical groups have been
+surveyed. No additional STEP exchange or rejection-policy credit is
+implied by the geometric constructions.
 
 ## Open cases and circular loft expansion
 
@@ -48,6 +93,28 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 49
+
+All six adjacent-edge [pilots](round49/outcomes.csv) and
+[both remaining cases](extend49/outcomes.csv) passed at 1e-7 live
+and on replay. Both box differences still lack B1 mass. The room
+still fails Q11. No score changed for those three.
+
+The [two-square construction](../touching.py) checks every input
+edge, including both visits to (s,s). Each square has area s².
+They meet along a single vertical line, which contributes no volume.
+The requested upright is at (0,0) on the first square. Removing a
+right triangle of legs d subtracts sd²/2. Rounding with a quarter
+circle centred at (d,d) subtracts sd²(1−π/4). The second extrusion
+retains the touching edge and the whole remote square. No gap or
+overlap is inserted.
+
+For three differences between congruent boxes, place the cutting
+sketch at the centre of the tool's top face. A depth h in the inward
+direction removes exactly its local interval [0,h]. Retain the
+original motion and all small dimensions, including the room's
+subsequent blends and sphere cut.
 
 ## Partdown 2 round 48
 

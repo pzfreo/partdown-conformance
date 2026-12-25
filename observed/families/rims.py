@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 49))
+ROUNDS = tuple(f"round{i}" for i in range(1, 50))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -47,6 +47,7 @@ BATCHES = {
     "extend44": ("round44", 6),
     "extend45": ("round45", 10),
     "extend46": ("round46", 1),
+    "extend49": ("round49", 2),
 }
 EXPANSIONS = {k: v[0] for k, v in BATCHES.items()}
 SUBGROUPS = {"round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32", "round35", "round36", "round38"}
@@ -237,7 +238,17 @@ def group48(i):
     return "Thin internal clearances"
 
 
+def group49(i):
+    if i.startswith("blend-beside-a-self-touching-edge-"):
+        with (ROOT/"results/combined/outcomes.csv").open() as f:
+            row, = (r for r in csv.DictReader(f) if r["id"]==i)
+        return "Adjacent "+row["category"]
+    assert i.startswith(("near-coincident-boxes-", "fillet-down-the-crease-wider-"))
+    return "Box difference from upper face"
+
+
 GEOMETRY = {
+    "round49": group49,
     "round48": group48,
     "round47": group47,
     "round46": group46,
@@ -303,7 +314,7 @@ def plan(pilot="rims"):
             # Two lone ledges already passed in contacts and extend5.
             previous.update({"fillet-rim-onto-a-lone-eave-0913d0c2098ad6d1",
                              "fillet-rim-onto-a-lone-eave-ba27f41126d2c100"})
-        if batch in ROUNDS[6:] and batch not in SUBGROUPS | {"round9", "round19", "round22", "round29", "round34", "round42"}:
+        if batch in ROUNDS[6:] and batch not in SUBGROUPS | {"round9", "round19", "round22", "round29", "round34", "round42", "round49"}:
             if batch in ("round7", "round8"):
                 previous.update(plan("sections")[0])
             if batch in ("round14", "round18"):
@@ -325,6 +336,9 @@ def plan(pilot="rims"):
             rows = [r for r in rows if (r["id"], r["family"]) in members]
             if batch in ("round28","round38"):
                 assert all(r["family"] == "Path sweeps" for r in rows)
+        if batch == "round49":
+            assert wins["Adjacent fillets"] == wins["Adjacent chamfers"] == 3
+            rows = [r for r in rows if r["id"].startswith("blend-beside-a-self-touching-edge-")]
         if batch == "round46":
             # The two near-equal box limits passed in round 24 and extend24.
             rows = [r for r in rows if r["id"].startswith("fillet-crossing-an-earlier-round-tight-")]
