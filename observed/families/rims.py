@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 43))
+ROUNDS = tuple(f"round{i}" for i in range(1, 44))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -181,7 +181,19 @@ def group42(i):
             "socket": "Socket screws"}[i.split("-")[1]]
 
 
+def group43(i):
+    name = i.rsplit("-",1)[0]
+    if name in ("part-hex-screw-m5x10","part-hex-screw-m6x16","part-hex-screw-m10x30"):
+        return "Hex head screws"
+    if name in ("thread-runout-m8", "thread-runout-m12", "thread-runout-m8-on-the-shank"):
+        return "Threads starting on full shanks"
+    if name in ("chamfered-threaded-rod", "part-molded-bottle-cap", "thread-runout-m12-on-the-cone"):
+        return "Ridges starting on reduced walls"
+    raise ValueError("other thread")
+
+
 GEOMETRY = {
+    "round43": group43,
     "round42": group42,
     "round41": group41,
     "round40": group40,

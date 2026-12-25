@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 865 isolated wins comprise the previous 343
-and 522 additional passes below. Of 1,729 combined unsupported IDs,
-853 now have a strict isolated win and 876 remain open. Seven wins came
+distinct strict wins outside the combined passes. The 870 isolated wins comprise the previous 343
+and 527 additional passes below. Of 1,729 combined unsupported IDs,
+858 now have a strict isolated win and 871 remain open. Seven wins came
 from 14 refusals and five from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 913 unresolved modelling cases.
-The historical family ledger contains 859 isolated wins because
+covers all 5,217 cases, leaving 908 unresolved modelling cases.
+The historical family ledger contains 864 isolated wins because
 six passes in rounds 27–28 lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,044 IDs in the post-combined trials. A blank means no
+path for the 1,052 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -48,6 +48,31 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 43
+
+The [threaded parts](../screws.py) reuse the positive pitch and
+trapezoidal gaps of round 42. The hex heads add a turned corner cut
+confined to the head, clear of the shank and ridge. For the rod,
+a top witness picks the core's outside rim. The ridge ends below
+the entire bevel. Revolve the triangle with both legs equal to
+the setback. The cap's threaded wall is rebuilt by joining its clipped
+ridge to the shell and knurl, then adding the seal, band and bridges.
+
+Three runouts start on the full shank or at the start of its taper.
+The fourth starts on the cone. For a ridge T bounded by a cylindrical
+slab S enclosing the core C radially, C ∖ (T ∩ S) is the union of
+C ∖ T with the parts of C above and below S. Restore those two
+meridians after the helical cut. The opposite subtraction cuts the
+core out of the bounded ridge. Both intersections use the same
+rotational trim. The rotation of the whole assembly still requires
+a helical cut with a tilted profile.
+
+[Five passes and four moved-intersection gaps](round43/outcomes.csv)
+repeated on replay. The rod, three hex heads and bottle cap pass
+strictly. The four runouts remain unsupported. This accounts for
+the remaining radial screw parts. Neither twisted gear uses that
+section transport.
 
 ## Partdown 2 round 42
 

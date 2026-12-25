@@ -8,6 +8,13 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 43](observed/families/coverage/README.md#partdown-2-round-43)
+added five strict replayed passes for all three hex heads, the chamfered rod and the threaded cap. Four runouts remain blocked by the moved intersection.
+Combined remains **3,011/5,217**. The **870 isolated wins** comprise
+858 unsupported, seven refusals and five failures. Remaining gaps are
+871 unsupported, seven refusals and 30 failures, plus 428 exclusions.
+Next test single and paired placed rim selectors for the thin plates and two rounded prism families.
+
 Filed [UpPart #8](https://github.com/pzfreo/uppart/issues/8) for the
 [feature-pair fillet parser](diagnostics/feature-pair/issue.md).
 [Compiler prompt](diagnostics/feature-pair/compiler-prompt.txt).

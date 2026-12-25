@@ -107,6 +107,7 @@ def audit(index_only=False, generators=False):
     # Rounds grouped by geometry may cross the historical inventory.
     # Pin the exact old records for any such repeat, including failures.
     revisits = {
+        "round43": {"chamfered-threaded-rod-e916d108e6b303bc": ("round4", "unsupported")},
         "round42": {"part-fasteners-compression-spring-634107188044b5c9": ("round4", "unsupported")},
         "round40": {
             "fillet-crowned-bar-on-a-hub-in-two-calls-2b9db86bf7fb1bc1": ("extend5", "unsupported"),
@@ -184,7 +185,7 @@ def audit(index_only=False, generators=False):
                         assert text.count("  sketch ") == 2
                         assert all(f"  sketch plan{n} on xy(" in text for n in range(2))
                         text = text[:-len(suffix)] + "}\n"
-                    if name in ("round41", "round42", "extend42"):
+                    if name in ("round41", "round42", "extend42", "round43"):
                         from families.screws import validate_screw
                         validate_screw(text)
                     else:

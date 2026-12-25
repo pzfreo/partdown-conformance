@@ -236,9 +236,9 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
-    if batch in ("round41", "round42"):
+    if batch in ("round41", "round42", "round43"):
         from families.screws import render as screws
-        return screws(req, batch == "round42")
+        return screws(req, batch != "round41")
     elif batch == "round40":
         from families.turns import render as turns
         text = turns(req)

@@ -98,7 +98,7 @@ def screw(p, other=None, op=None, reverse=False):
                       ",turns:"+num(length)+",about:"+axis+"))")
 
     if reverse and op=="difference":
-        return remove(source(other),positive,turns)
+        return remove(fastener(other) if other.get("kind")=="revolve" else source(other),positive,turns)
     top = hi+pitch*turns
     blank = dict(height=top-lo,frame=dict(AXES,origin=[0,0,lo]))
     text = sweep(blank,(rules.circle(v,0,0),"-",rules.circle(u,0,0)))
@@ -158,6 +158,42 @@ def stock_region(p):
     return region
 
 
+def rod_chamfer(stock,feature):
+    from families.envelopes import polygon
+    require(stock.get("op") == stock["a"].get("op") == "union")
+    core,base = stock["a"]["a"],stock["a"]["b"]
+    ridge = stock["b"]
+    require(core["kind"] == base["kind"] == "cylinder" and ridge["kind"]=="screw")
+    require(core["frame"] == base["frame"] == ridge["frame"] == dict(AXES,origin=[0,0,0]))
+    r,h,d = core["radius"],core["height"],feature["size"]
+    (x,y,z), = feature["points"]
+    require(abs(dist([x,y],[0,0])-r)<1e-8 and z==h and 0<d<r)
+    top = max(e["line"][0][1] for e in ridge["profile"][0])+ridge["rise"]*ridge["angle"]
+    require(max(top,base["height"])<h-d)
+    section = polygon([r-d,h],[r,h-d],[r,h])
+    return append(fastener(stock),"xz(0)",section,"cut({plan},axis:y,at:0)")
+
+
+def cut_ridge(core,ridge):
+    # A minus (thread intersect slab) restores A above and below the slab.
+    thread,slab = ridge["a"],ridge["b"]
+    require(thread["kind"]=="screw" and slab["kind"]=="cylinder")
+    lo = slab["frame"]["origin"][2]
+    hi = lo+slab["height"]
+    require(slab["frame"]==dict(AXES,origin=[0,0,lo]))
+    require(core["frame"]==dict(AXES,origin=[0,0,0]) and core["angle"]==tau)
+    outer, = core["profile"]
+    r = max(e["line"][0][0] for e in outer)
+    h = max(e["line"][0][1] for e in outer)
+    require(r < slab["radius"] and 0 < lo < hi < h)
+    text = screw(thread,core,"difference",True)
+    for z,w in ((0,lo),(hi,h-hi)):
+        clip_region = rules.rect(2*r+2,w,0,z+w/2)
+        region = (stock_region(core),"&",clip_region)
+        text = append(text,"xz(0)",region,"revolve({plan},axis:y,at:0)")
+    return text
+
+
 def fastener(req):
     kind = req.get("kind")
     op = req.get("op")
@@ -168,7 +204,16 @@ def fastener(req):
         return sweep(req,stock_region(req),kind=="revolve")
     if kind:
         return source(req)
+    if op == "chamfer":
+        return rod_chamfer(req["a"],req["feature"])
     left,right = req["a"],req["b"]
+    if op == "union" and right.get("kind") == "screw":
+        return add_stock(screw(right),left)
+    if left.get("kind") == "revolve" and right.get("op") == "intersection":
+        if op=="difference":
+            return cut_ridge(left,right)
+        if op=="intersection":
+            left,right = right,left
     if op == "intersection" and left.get("kind")=="screw":
         return screw(left,right,op)
     if op == "union" and right.get("op")=="intersection":
@@ -188,6 +233,12 @@ def add_stock(text,p,cut=False):
     from worker import place
     if p.get("op")=="union" and not cut:
         return add_stock(add_stock(text,p["a"]),p["b"])
+    if p.get("op")=="difference" and not cut:
+        # Hex head top chamfer is wholly below the added shank.
+        require(p["b"]["kind"]=="revolve")
+        return add_stock(add_stock(text,p["a"]),p["b"],True)
+    if p.get("kind") in ("box","cylinder"):
+        return add_tool(text,p,cut)
     f = p["frame"]
     if p["kind"]=="revolve":
         require(p["angle"]==tau and f==dict(AXES,origin=[0,0,0]))
