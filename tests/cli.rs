@@ -75,14 +75,26 @@ fn normal_cli_and_independent_reader() {
         fs::read_to_string(doc.join("output.step")).unwrap(),
         k.write_step(&s).unwrap()
     );
-    // A compiler can decline STEP import. It must still receive the exact
-    // bytes, with no attempt by the harness to read the stock as geometry.
+    // Older releases can decline imports. Pin the 0.2.5 regression check
+    // to this export, including its dimensions and position.
     let text = k.write_step(&s).unwrap();
     match k.read_step(&text) {
         Ok(loaded) => {
-            assert!((k.volume(&loaded).unwrap() - 12. * std::f64::consts::PI).abs() < 1e-7)
+            assert!((k.volume(&loaded).unwrap() - 12. * std::f64::consts::PI).abs() < 1e-7);
+            assert!((k.area(&loaded).unwrap() - 20. * std::f64::consts::PI).abs() < 1e-7);
+            let center = k.centroid(&loaded).unwrap().unwrap();
+            for (x, y) in center.into_iter().zip([0., 0., 1.5]) {
+                assert!((x - y).abs() < 1e-7);
+            }
+            assert!(k.check(&loaded).unwrap().is_empty());
         }
-        Err(e) => assert_eq!(e.kind, Kind::Unsupported),
+        Err(e) => {
+            assert!(
+                !k.version().starts_with("partup 0.2.5 /"),
+                "0.2.5 import failed: {e}"
+            );
+            assert_eq!(e.kind, Kind::Unsupported);
+        }
     }
     let imported = root.join("00000/0003");
     assert_eq!(

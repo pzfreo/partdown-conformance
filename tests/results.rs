@@ -53,7 +53,24 @@ fn reviewed_outcomes_match_original_reports() {
             assert_eq!(row.len(), 4);
             assert_eq!(row[0], id);
             if let Some(new) = latest.remove(id) {
-                assert_eq!(case["outcome"], "unsupported");
+                if dir.ends_with("round8") {
+                    assert_eq!(case["outcome"], "unsupported");
+                } else {
+                    let previous = fs::read_to_string(dir.join("outcomes-0.2.4.csv")).unwrap();
+                    let old = previous
+                        .lines()
+                        .find(|line| line.split(',').next() == Some(id))
+                        .unwrap();
+                    let fields: Vec<_> = old.split(',').collect();
+                    assert_eq!(case["outcome"], fields[1]);
+                    assert_eq!(fields[2], "PartUp issue");
+                    assert_eq!(case["family"], new["family"]);
+                    assert_eq!(case["a"], new["a"]);
+                    assert_eq!(case["feature"], new["feature"]);
+                    if row[2] == "Pass" {
+                        assert_eq!(row[3], "retest/record.json");
+                    }
+                }
                 assert_eq!(new["outcome"], row[1], "{id}");
             } else {
                 assert_eq!(case["outcome"], row[1], "{id}");
@@ -178,6 +195,12 @@ fn partial_turn_centroids_reverse_the_transverse_component() {
             let initial = case["ops"][0]["centroid"][1].as_f64().unwrap();
             assert!(initial > 0. && transverse < 0., "{id}");
             assert!((transverse + initial).abs() < 1e-7, "{id}");
+            let fixed: [f64; 3] = serde_json::from_slice(
+                &fs::read(base.join("retest/moved").join(id).with_extension("json")).unwrap(),
+            )
+            .unwrap();
+            let now: f64 = (0..3).map(|i| (origin[i] - fixed[i]) * normal[i]).sum();
+            assert!((now - initial).abs() < 1e-7, "{id}");
             count += 1;
         }
         assert_eq!(count, expected);
@@ -250,7 +273,13 @@ fn direct_step_rejections_keep_original_inputs() {
         let cases = report["cases"].as_array().unwrap();
         let hashes = fs::read_to_string(base.join("sources.csv")).unwrap();
         assert_eq!(cases.len() + 1, hashes.lines().count());
-        for (case, line) in cases.iter().zip(hashes.lines().skip(1)) {
+        let updated = fs::read_to_string(base.join("retest/sources.csv")).unwrap();
+        assert_eq!(updated.lines().count(), hashes.lines().count());
+        for ((case, line), repeat) in cases
+            .iter()
+            .zip(hashes.lines().skip(1))
+            .zip(updated.lines().skip(1))
+        {
             let cols: Vec<_> = line.split(',').collect();
             let [id, fixture, program] = cols[..] else {
                 panic!("bad input manifest")
@@ -264,6 +293,15 @@ fn direct_step_rejections_keep_original_inputs() {
             );
             let source = Path::new("suite/cases").join(id);
             let roundtrip = id.starts_with("chain-round-trip");
+            if roundtrip {
+                let parts: Vec<_> = repeat.split(',').collect();
+                assert_eq!(parts.len(), 3);
+                assert_eq!(parts[0], id);
+                assert_eq!(parts[2], program);
+                assert!(parts[1].len() == 64 && parts[1].bytes().all(|b| b.is_ascii_hexdigit()));
+            } else {
+                assert_eq!(line, repeat, "{id}");
+            }
             let name = if roundtrip {
                 "step-02.part"
             } else {
@@ -454,4 +492,62 @@ fn invalid_finish_retest_preserves_requests() {
         }
     }
     assert_eq!((required, allowed), (43, 3));
+}
+
+#[test]
+fn release_025_retests_cover_all_previous_compiler_issues() {
+    let mut ids = BTreeSet::new();
+    let mut passed = 0;
+    let mut nist = 0;
+    for batch in [
+        "pilot", "round1", "pilot4", "round4b", "pilot6", "round6", "pilot7", "round7", "round8",
+        "pilot18", "round18b",
+    ] {
+        let base = Path::new("results").join(batch);
+        let previous = if batch == "round8" {
+            "outcomes.csv"
+        } else {
+            "outcomes-0.2.4.csv"
+        };
+        let table = fs::read_to_string(base.join(previous)).unwrap();
+        let expected: Vec<_> = table
+            .lines()
+            .filter(|row| row.contains(",PartUp issue,"))
+            .map(|row| row.split(',').next().unwrap())
+            .collect();
+        let report: serde_json::Value =
+            serde_json::from_slice(&fs::read(base.join("retest/record.json")).unwrap()).unwrap();
+        assert_eq!(report["kernel"]["version"], "partup 0.2.5 / Quiddity 0.7.3");
+        let cases = report["cases"].as_array().unwrap();
+        assert_eq!(expected.len(), cases.len());
+        for (id, case) in expected.into_iter().zip(cases) {
+            assert_eq!(case["id"], id);
+            assert!(ids.insert(id.to_owned()));
+            match case["family"].as_str().unwrap() {
+                "random-chains" | "shelled-rounds" => {
+                    assert_eq!(case["outcome"], "refused");
+                    let reason = if batch == "round8" {
+                        "boolean removed all material"
+                    } else {
+                        "missing planar shell opening at witness"
+                    };
+                    assert!(case["why"].as_str().unwrap().ends_with(reason));
+                }
+                _ => {
+                    assert_eq!(case["outcome"], "pass");
+                    assert_eq!(case["result"], "1e-7");
+                    passed += 1;
+                }
+            }
+            if case["family"] == "step-nist" {
+                assert_eq!(case["ops"][0]["op"], "read_step");
+                assert_eq!(case["ops"][0]["outcome"], "done");
+                assert_eq!(case["checks"][0]["clause"], "Q1");
+                assert_eq!(case["checks"][1]["clause"], "Q2");
+                assert_eq!(case["checks"][1]["counts"][0]["got"], 0);
+                nist += 1;
+            }
+        }
+    }
+    assert_eq!((ids.len(), passed, nist), (245, 216, 33));
 }

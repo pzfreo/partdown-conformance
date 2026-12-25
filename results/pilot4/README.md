@@ -1,5 +1,7 @@
 # Fourth pilot and expansion
 
+All 23 partial turns passed the [0.2.5 retest](../partup-025.md), including the centroid checks. The following record documents 0.2.4.
+
 All 40 crossing-cylinder cases and 40 extrusion cases passed at 1e-7.
 The first, middle and last cases are in [the pilot](record.json).
 The [remaining 74](../round4/record.json) exclude those six. All 664

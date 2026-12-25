@@ -1,5 +1,7 @@
 # Nine compiler pilots
 
+The three lofts passed on [PartUp 0.2.5](../partup-025.md). The following record documents 0.2.4.
+
 [Selection](../../pilot.ids) · [Original judge record](record.json) ·
 [Standalone replay](replay.json) · [Run instructions](../../README.md#run-the-compiler-benchmark)
 
@@ -17,7 +19,7 @@ was disabled because this CLI rejects sibling STEP files.
 | fillet-rims | 3 strict passes | 3 strict passes |
 | lofts | 3 unsupported | 3 unsupported |
 
-[Case outcomes](outcomes.csv) distinguish the six passes from the three
+[Original case outcomes](outcomes-0.2.4.csv) distinguish the six passes from the three
 PartUp issues. Springcraft records the latter as unsupported. The compiler
 rejection below establishes the cause before Quiddity is involved.
 

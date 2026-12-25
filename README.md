@@ -16,14 +16,15 @@ different releases. None of those results carry over.
 These are source counts. The 16,406 files include separate operands, Boolean
 orders, changed placements and intermediate programs. A supplied program can
 still fail, be declined by PartUp, or need unavailable measurements.
-For example, the 33 NIST programs use direct STEP import, which PartUp 0.2.4
-declines ([#80](https://github.com/pzfreo/partup/issues/80)).
+All 163 [STEP import cases](results/partup-025.md) passed on PartUp 0.2.5,
+including 33 NIST files. The NIST checks cover import and solid validity.
 
 [Reviewed outcomes](results/README.md) follow the [three case outcomes](AGENTS.md#case-outcomes).
-Across 96 complete families, 1,910 cases passed review, 245 showed one of
-five PartUp issues and 339 lack an established Partdown expression. Three
-remain under investigation and 2,720 are untested. [Family counts](results/families.csv)
-keep all raw marks separate from reviewed outcomes.
+Across 99 complete families, 2,174 cases passed review, 29 reproduce two
+PartUp issues and 339 lack an established Partdown expression. Three
+remain under investigation and 2,672 are untested. [Family counts](results/families.csv)
+combine the latest evidence per ID across 0.2.4 and 0.2.5. Only the 245
+previous compiler issues have been retested on 0.2.5.
 
 ## What gets compiled
 
@@ -138,8 +139,7 @@ failures or unsupported cases. Inspect the case outcomes.
   compares every case outcome and result. It never uses a saved STEP
   result as the answer. Reproduce an individual operation by running
   PartUp on its saved input.part with the sibling input.step left in place.
-* PartUp 0.2.4 rejects STEP imports. Its default capability list omits
-  read_step. To exercise native import on a supporting release, pass
+* PartUp 0.2.5 supports direct STEP imports. To enable read_step, pass
   `--step-input` on both runs. This passes the supplied file unchanged
   to Partdown's import command. There is no fallback STEP translator.
 * Quiddity checks exported solids, volume, area, centroid, inertia, bounds,

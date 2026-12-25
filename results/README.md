@@ -2,33 +2,32 @@
 
 ## Current position
 
-**2,497 cases tested across 96 complete families.** All cases passed in
-70 families. The [family table](families.csv) accounts for every ID,
-including the 2,720 still untested. Rebuild with
+**2,545 cases tested across 99 complete families.** All cases passed in
+81 families. The [family table](families.csv) accounts for every ID,
+including the 2,672 still untested. Rebuild with
 `cargo run --locked --release --example status >results/families.csv`.
 These selections are deliberate and cannot predict the full-suite score.
 
 | Reviewed outcome | Cases | Evidence |
 |---|---:|---|
-| Pass | 1,910 | Original checks including required and permitted refusals |
-| PartUp issue | 245 | Five reproducible limitations |
+| Pass | 2,174 | Original checks including required and permitted refusals |
+| PartUp issue | 29 | Two reproducible limitations |
 | Partdown expressivity issue | 339 | 81 profiles, 90 solid edits and 168 blends with insufficient public evidence |
 | Under review | 3 | Two near-coincident boxes and one point-classification disagreement |
 
 | PartUp issue | Affected IDs |
 |---|---:|
-| [#80 Direct STEP input](https://github.com/pzfreo/partup/issues/80) | 163 |
-| [#20 Moved loft planes](https://github.com/pzfreo/partup/issues/20) | 30 |
-| [#95 Placed partial revolutions](https://github.com/pzfreo/partup/issues/95) | 23 |
 | [#97 Shell opening](https://github.com/pzfreo/partup/issues/97) | 24 |
 | [#96 Empty intermediate Booleans](https://github.com/pzfreo/partup/issues/96) | 5 |
 
-The current raw Springcraft marks are 1,912 passes, 24 failures, 532
-unsupported and 29 refused. The two additional raw passes are preserved
-in the ledger. Both have independently demonstrated reversed operands.
+The latest raw marks are 2,174 passes, three failures, 339 unsupported
+and 29 refused. [PartUp 0.2.5](partup-025.md) passed 216 of the 245
+previous compiler issue cases, including all STEP imports, parallel lofts
+and placed revolutions in those selections. The 2,300 other IDs retain
+their 0.2.4 assessments. This is a mixed-version ledger.
 
-These batches use [the pilot toolchain](pilot/README.md) and the original
-Springcraft 3.1.1 judge. The [run instructions](../README.md#run-the-compiler-benchmark)
+The original selections use [the pilot toolchain](pilot/README.md).
+Both releases use the original Springcraft 3.1.1 judge. The [run instructions](../README.md#run-the-compiler-benchmark)
 apply to each selection. Run from the repository root. For example,
 
 ~~~sh
@@ -39,8 +38,9 @@ cargo test --locked --release --test results -- --nocapture
 The second command checks the saved records offline. It verifies unique
 membership against the 5,217 IDs, selection order, raw verdicts, evidence
 paths and the geometry of the rejected loft planes. Each directory contains
-the original judge report in record.json and a per-ID assessment in
-outcomes.csv. A blank outcome means review is still in progress. This
+the first judge report in record.json and current assessments in
+outcomes.csv. Where present, retest/record.json supersedes the original
+raw marks for the IDs listed in retest/selection.ids. A blank outcome means review is still in progress. This
 preserves cases where Springcraft could not complete a check without
 presuming the cause. Timings are incidental and vary across machines.
 
@@ -82,6 +82,7 @@ presuming the cause. Timings are incidental and vary across machines.
 | [Pilot 30](pilot30/selection.ids) and [expansion](round30/selection.ids) | [Variable radius on straight, vanishing and curved edges](../evidence/blend-gaps.md#round-30) | 9 + 27 |
 | [Pilot 31](pilot31/selection.ids) and [expansion](round31/selection.ids) | [Invalid edits, invalid sizes and over-limit fillets](pilot31/README.md) | 9 + 37 |
 | [Pilot 32](pilot32/selection.ids) and [expansion](round32/selection.ids) | Fillets along outer, turned and inner rims | 9 + 27 |
+| [Pilot 33](pilot33/selection.ids) and [expansion](round33/selection.ids) | Post on ball, rod nodes and restarted extrusions | 9 + 39 |
 
 Rounds 19–32 add 794 cases. Of these, 580 passed at 1e-7, 43 passed
 by required refusal and three by permitted refusal. The 32 half-thickness
@@ -93,7 +94,7 @@ Each pilot takes sorted IDs at zero-based positions 0, floor(n/2) and n−1
 per family. The first pilot also has an independent replay. Expansions
 exclude their pilots.
 
-## Moved loft rejection
+## Moved loft rejection on 0.2.4
 
 All 30 loft requests failed at the moved operand before the intersection.
 See [the compiler diagnostic and public evidence](pilot/README.md#why-the-three-lofts-remain-open)
@@ -112,7 +113,7 @@ from zero were at most 8.89e-16. Parallel distinct section planes therefore
 satisfy the requirement cited in the rejection. This establishes a PartUp
 issue independently of STEP measurement.
 
-## Results for the first nine families
+## Original 0.2.4 results for the first nine families
 
 | Family | Pass at 1e-7 | PartUp issue | Under review |
 |---|---:|---:|---:|
@@ -168,7 +169,7 @@ diagonal, impossible for positive unit density. The helper refuses its
 moments. No mark has been upgraded. Combining one direction from each
 reader would conceal the disagreement.
 
-## Moved revolutions
+## Moved revolutions on 0.2.4
 
 The [centroid argument](pilot4/README.md) applies to all 23 partial
 revolutions. All 17 full turns passed. Quiddity's measured transverse
@@ -180,7 +181,7 @@ Springcraft missed two reversals because both intersections were empty.
 For revolutions-31f50c04e9e64412 the centroid component flips from
 +3.351625 to −3.351625 mm. For revolutions-afea45e01d7dabc0 it flips
 from +1.655728 to −1.655728 mm. Both retain their original raw pass.
-The [review](round4b/outcomes.csv) records the demonstrated compiler issue.
+The [review](round4b/outcomes-0.2.4.csv) records the demonstrated compiler issue.
 
 The [secondary report](round4b/occt.json) and [comparison](round4b/comparison.json)
 retain the 18 raw misses in this expansion. OCCT matched 16 marks. On
@@ -190,7 +191,7 @@ timeouts. The independent centroid evidence predates the intersection.
 All 237 paired measurements have matching STEP hashes. An interrupted
 call without a complete measurement pair is absent from the export list.
 
-## STEP input and round trips
+## STEP input and round trips on 0.2.4
 
 Use `--step-input` on both record and replay for rounds 6 and 7. Every
 one of the 163 calls returned `expected sibling .part file: input.step`.

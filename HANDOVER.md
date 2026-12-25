@@ -1,5 +1,25 @@
 # Handover
 
+## PartUp 0.2.5 verification, 25 December 2026 UTC
+
+Round 33 finished on 0.2.4 with 48 strict passes for post-on-a-ball,
+rod-nodes and restarted-extrusions. All 384 checked-in programs matched.
+
+Installed the verified [0.2.5 wheel](results/partup-025.md) separately.
+Use it with the ordinary build CLI and --step-input on STEP selections.
+All 245 former compiler issues were retested. All 163 STEP cases,
+30 moved lofts and 23 partial turns passed. Checked all 23 centroid signs
+independently, including the two empty intersection cases. All 24 shell
+openings and five empty intermediate chains still reproduce #97 and #96.
+Original reports and prior assessments remain available.
+
+Latest per-ID totals across releases are 2,174 passes, 29 PartUp issues,
+339 expressivity issues, three pending and 2,672 untested. No single
+release score. Both live reader controls passed, including a direct STEP
+round trip. The offline verification regenerated all 16,406 programs.
+No full benchmark, CI or push. Continue on 0.2.5 with the three
+fillet-onto-an-earlier-round families.
+
 ## Rounds 25–32, 25 December 2026 UTC
 
 [Ledger](results/README.md) now covers 2,497 IDs in 96 complete families.

@@ -8,7 +8,8 @@ was empty, a generic empty diagnostic cannot establish which operation
 stopped the next build. It receives no credit for a successful final Boolean.
 
 [The five repeated IDs](selection.ids) all changed from unsupported to refused
-in the [new original judge report](record.json). Use these five marks in
+in the [0.2.4 repeat](record-0.2.4.json). The [0.2.5 repeat](record.json)
+reproduced all five refusals. Use these five marks in
 place of the initial five, counting each ID once. For 1dddf8f5a6b24b86,
 b7d3ad01988b169c and ebe088a164e176b2 the refusal is during operand A.
 For c626e97b00f1178f and e390f2bd13889b1a it occurs on the union itself.
