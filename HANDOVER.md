@@ -8,7 +8,7 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
-The [public design refresh](evidence/discovery/dec25/README.md#search-update-at-1357-utc) verified a new version 3 bushing against its published STEP. Equal chamfer setbacks reproduce its volume. Keep the version 2 command inventory unchanged.
+The [public design refresh](evidence/discovery/dec25/README.md#search-update-at-1355-utc) verified a new version 3 bushing against its published STEP. Equal chamfer setbacks reproduce its volume. Keep the version 2 command inventory unchanged.
 
 [Additional direct trials](observed/direct/v022/README.md) on 0.2.2 verified 14 of 23 IDs. All seven opening cases and four disappearing roots passed. The nine B15 failures remain visible. Across releases 1,333 of 1,349 unique direct cases have strict passes, with 37 IDs still missing a trial. No additional geometry credit.
 

@@ -280,11 +280,11 @@ No matching STEP or STP found. Use these as syntax leads only.
 * Pressure angle on the vise gear and tube along a helix on the arm
   spring occur in version 3. Do not transfer those forms to version 2.
 
-### Search update at 13:57 UTC
+### Search update at 13:55 UTC
 
 Public GitHub repositories mentioning Partdown and pushed since
 11:52 UTC included [3dhend](https://github.com/Korvova/3dhend/tree/a36ad72538561dd8e18baebb1cbde884b3a95b4c)
-(13:25 UTC, no modified or added design or STEP blobs relative to
+(25 December 2026, 13:25 UTC, no licence detected, no modified or added design or STEP blobs relative to
 151a3f7) and [Ender 3 MMX hub](https://github.com/pagarca/ender3-mmx-hub/tree/775f5274287a4852f92d4d4456d7429ff3d7e6e5)
 (25 December 2026, 12:31 UTC, [CERN-OHL-S-2.0](https://github.com/pagarca/ender3-mmx-hub/blob/775f5274287a4852f92d4d4456d7429ff3d7e6e5/LICENSE)).
 Verified the latter's 29 sources and ten STEP files against their Git
