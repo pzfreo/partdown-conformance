@@ -2,17 +2,17 @@
 
 ## Current position
 
-**2,859 cases tested across 129 complete families.** All cases passed in
-106 families. The [family table](families.csv) accounts for every ID,
-including the 2,358 still untested. Rebuild with
+**3,431 cases assessed across 195 complete families.** All cases passed in
+108 families. The [family table](families.csv) accounts for every ID,
+including the 1,786 still untested. Rebuild with
 `cargo run --locked --release --example status >results/families.csv`.
 These selections are deliberate and cannot predict the full-suite score.
 
 | Reviewed outcome | Cases | Evidence |
 |---|---:|---|
-| Pass | 2,473 | Original checks including required and permitted refusals |
+| Pass | 2,493 | Original checks including required and permitted refusals |
 | PartUp issue | 29 | Two reproducible limitations |
-| Partdown expressivity issue | 339 | 81 profiles, 90 solid edits and 168 blends with insufficient public evidence |
+| Partdown expressivity issue | 891 | 339 earlier gaps, 24 smooth lofts and 528 profile, stock and editing requests |
 | Under review | 18 | Two near-coincident boxes and 16 classification disagreements |
 
 | PartUp issue | Affected IDs |
@@ -20,10 +20,14 @@ These selections are deliberate and cannot predict the full-suite score.
 | [#97 Shell opening](https://github.com/pzfreo/partup/issues/97) | 24 |
 | [#96 Empty intermediate Booleans](https://github.com/pzfreo/partup/issues/96) | 5 |
 
-The latest raw marks are 2,473 passes, 18 failures, 339 unsupported
+The latest raw marks are 2,517 passes, 18 failures, 867 unsupported
 and 29 refused. [PartUp 0.2.5](partup-025.md) passed 216 of the 245
 previous compiler issue cases, including all STEP imports, parallel lofts
-and placed revolutions in those selections. Rounds 34–43 add 314 cases on 0.2.5. The 2,300 earlier IDs outside the retest retain
+and placed revolutions in those selections. Rounds 34–65 add 886 cases on 0.2.5.
+Of the raw passes, 24 [smooth lofts](pilot44/README.md) have measurable
+creases at interior sections. Q11 was skipped. These cases remain in
+the expressivity count pending evidence for smooth interpolation.
+The 2,300 earlier IDs outside the retest retain
 their 0.2.4 assessments. This is a mixed-version ledger.
 
 The original selections use [the pilot toolchain](pilot/README.md).
@@ -93,6 +97,33 @@ presuming the cause. Timings are incidental and vary across machines.
 | [Pilot 41](pilot41/selection.ids) and [expansion](round41/selection.ids) | Turned rims, slight corners and two calls at a sharp corner | 9 + 15 |
 | [Pilot 42](pilot42/selection.ids) and [expansion](round42/selection.ids) | Pocket rim, drafted pocket floor and narrow chamfer | 9 + 15 |
 | [Pilot 43](pilot43/selection.ids) and [expansion](round43/selection.ids) | Lone eave, crease of earlier rounds and crowned bar | 9 + 15 |
+| [Pilot 44](pilot44/selection.ids) and [expansion](round44/selection.ids) | Equal, holed and varying loft sections | 9 + 35 |
+| [Pilot 45](pilot45/selection.ids) and [expansion](round45/selection.ids) | Bicubic slabs and height limits | 9 + 43 |
+| [Pilot 46](pilot46/selection.ids) and [expansion](round46/selection.ids) | Offsets past holes, on L prisms and after a cut | 9 + 51 |
+| [Pilot 47](pilot47/selection.ids) and [expansion](round47/selection.ids) | Face offsets at closure and shrinking chamfered boxes | 9 + 41 |
+| [Pilot 48](pilot48/selection.ids) and [expansion](round48/selection.ids) | Drafts, closing drafts and inside-limit drafts | 9 + 47 |
+| [Pilot 49](pilot49/selection.ids) and [expansion](round49/selection.ids) | Moving faces and both sides of the movement limit | 9 + 31 |
+| [Pilot 50](pilot50/selection.ids) and [expansion](round50/selection.ids) | Deleting faces, bosses and root rounds | 9 + 23 |
+| [Pilot 51](pilot51/selection.ids) and [expansion](round51/selection.ids) | Repeated offsets, polyhedra and cones at the apex | 9 + 26 |
+| [Pilot 52](pilot52/selection.ids) and [expansion](round52/selection.ids) | Beyond-limit drafts and moving faces near holes or curves | 9 + 13 |
+| [Pilot 53](pilot53/selection.ids) and [expansion](round53/selection.ids) | Torus offsets and round roots | 9 + 5 |
+| [Pilot 54](pilot54/selection.ids) and [expansion](round54/selection.ids) | Offsets past root rounds and at cone roots | 9 + 1 |
+| [Pilot 55](pilot55/selection.ids) and [expansion](round55/selection.ids) | Deleting inside rounds, rim rounds and rim bevels | 9 + 1 |
+| [Pilot 56](pilot56/selection.ids) | Deleting bore rounds, grooves and countersinks | 9 |
+| [Pilot 57](pilot57/selection.ids) | Deleting dome, hemisphere and foot rounds | 9 |
+| [Pilot 58](pilot58/selection.ids) and [expansion](round58/selection.ids) | Edge finishes ending on curved spline faces | 9 + 13 |
+| [Pilot 59](pilot59/selection.ids) and [expansion](round59/selection.ids) | Spline faces and edges of slab tops | 9 + 5 |
+| [Pilot 60](pilot60/selection.ids) and [expansion](round60/selection.ids) | Bosses and holes on slabs, repeated knots | 9 + 5 |
+| [Pilot 61](pilot61/selection.ids) and [expansion](round61/selection.ids) | Cuts across knots and repeated-knot chamfers | 9 + 2 |
+| [Pilot 62](pilot62/selection.ids) and [expansion](round62/selection.ids) | Flipping convexity and rounding spline prism rims | 9 + 2 |
+| [Pilot 63](pilot63/selection.ids) and [expansion](round63/selection.ids) | Turned spline rims and prism chamfers | 9 + 11 |
+| [Pilot 64](pilot64/selection.ids) and [expansion](round64/selection.ids) | Intersecting splines and sharp corners | 9 + 13 |
+| [Pilot 65](pilot65/selection.ids) and [expansion](round65/selection.ids) | Loft caps and sharp spline wall corners | 9 + 6 |
+
+Round 44 corrected a [loop-order translation error](pilot44/README.md).
+All eight holed sections passed after correction. Rounds 45–65 document
+[missing operations](../evidence/operation-gaps.md). For rounds 56 and 57
+the nine pilots already exhaust their three families.
 
 Rounds 19–32 add 794 cases. Of these, 580 passed at 1e-7, 43 passed
 by required refusal and three by permitted refusal. The 32 half-thickness

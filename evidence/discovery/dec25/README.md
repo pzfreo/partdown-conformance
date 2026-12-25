@@ -36,9 +36,9 @@ to individual files. No third-party file contents are redistributed.
   shows a grid of measured triples used with skin and thickness.
   The flat control (archive `842f41482:diagnostics/skin-grid/issue.md`) reproduces
   [PartUp #17](https://github.com/pzfreo/partup/issues/17).
-  The 40 slabs need a specified bicubic height field. The example leaves
+  The 40 plain slab cases need a specified bicubic height field. The example leaves
   open whether the grid represents samples or control points and how
-  thickness is applied. No slab has been scored on this evidence.
+  thickness is applied. See the [subsequent assessment](../../operation-gaps.md).
 * The new spline calls still lack a degree and knot vector. All 60
   spline-prism inputs have degree three and uniformly spaced knots.
   In an original black-box probe (archive `842f41482:diagnostics/spline-path/curve.part`)

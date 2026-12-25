@@ -79,7 +79,10 @@ fn reviewed_outcomes_match_original_reports() {
             match row[2] {
                 "Pass" => assert_eq!(row[1], "pass", "{id}"),
                 "PartUp issue" | "Partdown expressivity issue" => {
-                    if row[1] == "pass" {
+                    if row[1] == "pass" && case["family"] == "lofts-smooth" {
+                        assert_eq!(row[2], "Partdown expressivity issue");
+                        assert_eq!(row[3], format!("joins/{id}.json"));
+                    } else if row[1] == "pass" {
                         // Two empty intersections conceal the direction error confirmed below.
                         assert_eq!(row[2], "PartUp issue");
                         assert!(matches!(
@@ -663,4 +666,168 @@ fn sphere_and_rod_witnesses_match_original_b9_points() {
         }
     }
     assert_eq!(count, 10);
+}
+
+#[test]
+fn equal_loft_volumes_and_smooth_join_witnesses() {
+    use sha2::{Digest, Sha256};
+    let mut counts = [0; 4];
+    for batch in ["pilot44", "round44"] {
+        for case in recorded_cases(batch) {
+            let id = case["id"].as_str().unwrap();
+            assert_eq!(case["outcome"], "pass");
+            let part = fs::read_to_string(format!("suite/cases/{id}/loft.part")).unwrap();
+            let checks = case["checks"].as_array().unwrap();
+            if case["family"] == "lofts-smooth" {
+                assert!(
+                    checks
+                        .iter()
+                        .any(|c| c["clause"] == "Q11" && c["ran"] == false)
+                );
+                let file = fs::read(format!("results/{batch}/joins/{id}.json")).unwrap();
+                let result: serde_json::Value = serde_json::from_slice(&file).unwrap();
+                let hash: String = Sha256::digest(part.as_bytes())
+                    .iter()
+                    .map(|b| format!("{b:02x}"))
+                    .collect();
+                assert_eq!(result["part_sha256"], hash);
+                let joins = result["joins"].as_array().unwrap();
+                assert_eq!(joins.len() + 2, part.matches(" = circle(").count());
+                assert!(!joins.is_empty());
+                for witness in joins {
+                    let d: [f64; 2] = serde_json::from_value(witness["distance"].clone()).unwrap();
+                    assert!(d.iter().all(|v| *v >= 0. && *v <= 1e-7));
+                    let [a, b]: [[f64; 3]; 2] =
+                        serde_json::from_value(witness["normals"].clone()).unwrap();
+                    for n in [a, b] {
+                        assert!((n.iter().map(|x| x * x).sum::<f64>() - 1.).abs() < 1e-12);
+                    }
+                    let dot: f64 = (0..3).map(|i| a[i] * b[i]).sum();
+                    assert!(dot.abs() < 0.999, "{id}");
+                    counts[3] += 1;
+                }
+                counts[2] += 1;
+            } else {
+                assert_eq!(
+                    checks
+                        .iter()
+                        .filter(|c| c["clause"] == "B0" && c["ok"] == true)
+                        .count(),
+                    2
+                );
+                if case["family"] == "lofts-equal-holed-sections" {
+                    let profile = case["a"]["profile"].as_array().unwrap();
+                    let hole_area = match profile.len() {
+                        2 => 36.,
+                        3 => 18.,
+                        _ => panic!("unexpected section"),
+                    } * std::f64::consts::PI;
+                    let expected = (576. - hole_area) * case["a"]["height"].as_f64().unwrap();
+                    assert!((expected - case["ops"][0]["volume"].as_f64().unwrap()).abs() < 1e-7);
+                    counts[0] += 1;
+                } else {
+                    counts[1] += 1;
+                }
+            }
+        }
+    }
+    assert_eq!(counts, [8, 12, 24, 51]);
+}
+
+#[test]
+fn operation_gaps_match_real_inputs_and_complete_families() {
+    use serde_json::Value;
+    fn contains(value: &Value, test: fn(&Value) -> bool) -> bool {
+        test(value)
+            || match value {
+                Value::Object(o) => o.values().any(|v| contains(v, test)),
+                Value::Array(a) => a.iter().any(|v| contains(v, test)),
+                _ => false,
+            }
+    }
+    let inventory = fs::read_to_string("suite/inventory.csv").unwrap();
+    let mut counts = BTreeMap::new();
+    for n in 45..=65 {
+        let pilots = recorded_cases(&format!("pilot{n}"));
+        let families: BTreeSet<_> = pilots
+            .iter()
+            .map(|c| c["family"].as_str().unwrap())
+            .collect();
+        assert_eq!((pilots.len(), families.len()), (9, 3));
+        let mut expected = BTreeSet::new();
+        for f in families {
+            let ids: Vec<_> = inventory
+                .lines()
+                .filter(|line| line.split(',').nth(1) == Some(f))
+                .map(|line| line.split(',').next().unwrap())
+                .collect();
+            let chosen: Vec<_> = pilots
+                .iter()
+                .filter(|c| c["family"] == f)
+                .map(|c| c["id"].as_str().unwrap())
+                .collect();
+            assert_eq!(chosen, [ids[0], ids[ids.len() / 2], ids[ids.len() - 1]]);
+            expected.extend(ids);
+        }
+        let mut cases = pilots;
+        if expected.len() > 9 {
+            cases.extend(recorded_cases(&format!("round{n}")));
+        }
+        for case in cases {
+            let id = case["id"].as_str().unwrap();
+            assert!(expected.remove(id));
+            assert_eq!(case["outcome"], "unsupported");
+            assert_eq!(case["ops"].as_array().unwrap().len(), 0);
+            let index: Value =
+                serde_json::from_slice(&fs::read(format!("suite/cases/{id}/index.json")).unwrap())
+                    .unwrap();
+            let gap = index["unsupported"].as_str().unwrap();
+            match gap {
+                "no direct slab constructor" => assert!(contains(&case["a"], |v| v["kind"]
+                    == "slab"
+                    && v["knots_u"].is_array()
+                    && v["knots_v"].is_array()
+                    && v["heights"].is_array())),
+                "periodic control spline" => assert!(contains(&case["a"], |v| v["spline"]["ctrl"]
+                    .is_array()
+                    && v["spline"]["degree"].is_number()
+                    && v["spline"]["knots"].is_array())),
+                "no direct offset mapping" if case["feature"].is_null() => assert!(matches!(
+                    index["request"].as_str(),
+                    Some("offset" | "offset + offset")
+                )),
+                other => {
+                    let feature = &case["feature"];
+                    let act = feature["act"].as_str().unwrap();
+                    assert_eq!(other, format!("no direct {act} mapping"));
+                    if act != "offset" {
+                        assert!(!feature["points"].as_array().unwrap().is_empty());
+                    }
+                    if act == "move_faces" {
+                        assert_eq!(feature["matrix"].as_array().unwrap().len(), 3);
+                    }
+                    if act == "draft" {
+                        assert!(
+                            feature["pull"]["direction"].is_array()
+                                && feature["pull"]["origin"].is_array()
+                        );
+                    }
+                }
+            }
+            *counts.entry(gap.to_owned()).or_insert(0) += 1;
+        }
+        assert!(expected.is_empty());
+    }
+    assert_eq!(
+        counts,
+        BTreeMap::from([
+            ("no direct slab constructor".into(), 121),
+            ("periodic control spline".into(), 60),
+            ("no direct offset mapping".into(), 119),
+            ("no direct offset_faces mapping".into(), 48),
+            ("no direct draft mapping".into(), 64),
+            ("no direct move_faces mapping".into(), 56),
+            ("no direct delete_faces mapping".into(), 60),
+        ])
+    );
 }

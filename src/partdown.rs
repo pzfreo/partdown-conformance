@@ -134,6 +134,17 @@ impl Document {
             names.push(id);
         }
         if names.len() > 1 {
+            // Springcraft may list clockwise circular holes before the
+            // outer wire in loft sections. Move only the minuend in the
+            // expression, preserving every sketch and the order of holes.
+            let outer = profile
+                .loops
+                .iter()
+                .position(
+                    |wire| !matches!(wire.as_slice(), [Seg::Arc { sweep, .. }] if *sweep == -TAU),
+                )
+                .ok_or("no outer loop for circular holes")?;
+            names[..=outer].rotate_right(1);
             writeln!(
                 self.body,
                 "    region{}_{} = {}",
@@ -257,6 +268,36 @@ impl Document {
 mod tests {
     use super::*;
     use brep_conformance::profile::circle;
+    #[test]
+    fn loft_regions_preserve_hole_order_when_outer_wire_is_last() {
+        let mut p = Profile {
+            loops: vec![
+                circle([0., 0.], 10., true),
+                circle([-4., 0.], 1., false),
+                circle([4., 0.], 1., false),
+            ],
+        };
+        let mut d = Document::default();
+        let mut reversed = p.clone();
+        reversed.loops.reverse();
+        d.loft(&Frame::at([0.; 3]), &[(&p, 0.), (&reversed, 1.), (&p, 2.)])
+            .unwrap();
+        assert!(
+            d.body
+                .contains("region0_0 = loop0_0_0 - loop0_0_1 - loop0_0_2")
+        );
+        assert!(
+            d.body
+                .contains("region0_1 = loop0_1_2 - loop0_1_0 - loop0_1_1")
+        );
+        assert!(d.body.contains("loop0_1_0 = circle(r: 1, center: [4, 0])"));
+        p.loops.remove(0);
+        assert!(
+            Document::default()
+                .loft(&Frame::at([0.; 3]), &[(&p, 0.), (&p, 1.)])
+                .is_err()
+        );
+    }
     #[test]
     fn signed_turn_is_local_and_full_turn_stays_implicit() {
         for frame in [

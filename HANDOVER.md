@@ -1,5 +1,34 @@
 # Handover
 
+## Rounds 44–65, 25 December 2026 UTC
+
+Added 572 IDs across 66 families. The [latest ledger](results/README.md)
+covers 3,431 of 5,217 IDs. 2,493 passes, 891 expressivity gaps, 29 PartUp
+issues, 18 pending and 1,786 untested. These totals combine 0.2.4
+and 0.2.5. No full benchmark, CI or push.
+
+[Round 44](results/pilot44/README.md) corrected subtraction order in
+eight holed lofts. Retained the original pilot. All 20 equal lofts
+passed review. The 24 varying lofts passed the available raw checks,
+but Q11 did not run. Quiddity found distinct normals at all 51 interior
+joins. Public evidence does not establish smooth interpolation. The
+loft_joins example measures existing exports and cannot replace a
+general normal query.
+
+[Rounds 45–65](evidence/operation-gaps.md) record 528 unsupported
+requests with specific missing operations. Every pilot and expansion
+is accounted for, including rounds 56 and 57 where nine cases exhausted
+the families. Twelve successful initial operand sources for incomplete
+spline requests are archived separately. Verified selection positions,
+family membership, missing input features, loft volumes, normal witnesses
+and all 16,406 generated files. Both live controls passed.
+
+Next investigate the 40 normal queries as measurement work. Quiddity
+0.7.3 exposes surface parameters, face domains and oriented face normals.
+Account for trims, creases, poles and off-surface points. Enabling this
+capability also affects B31 and Q11, so preserve the previous toolchain
+settings with their scores. For the next pilots consider normals,
+long-chains and lemons-and-apples. No modelling outside Partdown.
 ## Rounds 34–43, 25 December 2026 UTC
 
 Added 314 cases in 30 families on PartUp 0.2.5. All 1,139 checked-in
