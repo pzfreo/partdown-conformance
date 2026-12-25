@@ -8,6 +8,9 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Direct variants](observed/direct/README.md) on 0.2.1 now have **1201/1230** strict passes in both modes. All 26 rolled eave, crease and valley-foot cases passed. Each records the complete sequence of requested finishes. No duplicate geometry credit.
+
+
 [Direct variants](observed/direct/README.md) on UpPart 0.2.1 have
 **1,175/1,204** distinct strict passes in both modes. The last 16 rounds
 added 381 variants and 371 strict passes, including 26 sharp corners.
