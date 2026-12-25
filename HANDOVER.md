@@ -8,6 +8,11 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Reader expansion](diagnostics/outer-sheet/expanded.csv) confirmed all
+five remaining apple and rounded polygon controls. The diagnostic build
+now clears 22 of 23 matched failures. All 22 stay open in the pinned
+ledger, which checks them by ID. No compiler change or benchmark credit.
+
 Filed [UpPart #5](https://github.com/pzfreo/uppart/issues/5) for a
 reproducible parser rejection of the public helical sweep form.
 [Evidence](evidence/discovery/helical-motion.md) and [compiler prompt](diagnostics/helical-sweep/compiler-prompt.txt)

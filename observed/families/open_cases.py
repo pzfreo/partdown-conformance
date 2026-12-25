@@ -50,11 +50,27 @@ SPECIAL = {
 }
 
 
-def blocker(r):
+def reader_controls():
+    """Diagnostic-only wins must still be open in the pinned ledger."""
+    result = set()
+    for file in ("round39.csv","matched.csv","expanded.csv"):
+        with (HERE.parents[2]/"diagnostics/outer-sheet"/file).open() as f:
+            for row in csv.DictReader(f):
+                if row["diagnostic_only"]=="pass":
+                    assert (row.get("diagnostic_result") or row.get("result"))=="1e-7"
+                    assert row.get("pinned","fail")=="fail" and row["id"] not in result
+                    result.add(row["id"])
+    return result
+
+
+def blocker(r, controls):
     i = r["id"]
     name = i.rsplit("-",1)[0]
     family = r["historical_family"]
     last = r["isolated"] or r["combined"]
+    if i in controls:
+        assert last=="fail"
+        return INFRA, "Cleared only by diagnostic outer-sheet filtering"
     if last == "fail":
         if name in ("fillet-crossing-an-earlier-round-tight","fillet-chains-tight","fillet-pocket-floor-loop-tight",
                     "fillet-top-loop-with-tight-corners","fillet-second-round-wider-than-the-first"):
@@ -69,8 +85,6 @@ def blocker(r):
             return INFRA, "Q10 ambiguous point on the wider room, cause unassigned"
         if name in ("lemons-and-apples", "clear-inside-the-box"):
             return INFRA, "B9 ambiguous STEP point, inspect sheet selection and trims"
-        if r["isolated_batch"] == "round39":
-            return INFRA, "B15 cleared only by diagnostic outer-sheet filtering"
         return INFRA, "B15 ambiguous STEP point, inspect sheet selection and trims"
     if name in SPECIAL:
         return SPECIAL[name]
@@ -92,10 +106,12 @@ def main():
     counts = Counter(r["id"].rsplit("-",1)[0] for r in outstanding)
     assert counts == {r["generator"]: int(r["unresolved_modelling_cases"])
                       for r in rows("generators.csv") if int(r["unresolved_modelling_cases"])}
+    controls = reader_controls()
+    assert controls <= {r["id"] for r in outstanding}
     writer = csv.writer(sys.stdout,lineterminator="\n")
     writer.writerow(["id","classification","investigation","last_record","outcome"])
     for r in outstanding:
-        writer.writerow([r["id"],*blocker(r),r["isolated_batch"] or "combined",
+        writer.writerow([r["id"],*blocker(r, controls),r["isolated_batch"] or "combined",
                          r["isolated"] or r["combined"]])
 
 

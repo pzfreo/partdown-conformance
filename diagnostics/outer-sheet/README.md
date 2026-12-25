@@ -74,3 +74,13 @@ account for 17 diagnostic passes and no change in credited cases.
 ```sh
 python3 -B diagnostics/outer-sheet/matched.py > target/matched.csv
 ```
+
+After three confirmed controls per family, the [remaining four apples
+and one polygon rim](expanded.csv) all failed with the pinned build and
+passed with the diagnostic reader. Across all three files 22 distinct
+cases passed in the diagnostic build only. The near-equal room is the
+sole unchanged failure. To reproduce the five additional controls run
+
+```sh
+python3 -B diagnostics/outer-sheet/matched.py --expand > target/matched-more.csv
+```

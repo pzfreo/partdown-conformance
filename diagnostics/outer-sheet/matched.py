@@ -1,5 +1,6 @@
 """Matched non-scoring trials of archived standalone programs with two readers."""
 from collections import Counter
+import argparse
 import csv
 import json
 import os
@@ -28,11 +29,31 @@ GROUPS = {
 }
 
 
+EXPANSION = {
+    "Apples": ["lemons-and-apples-"+i for i in
+               ("3fd3ed33d6682dbd", "d30e1c829f23e7f1", "d71cc1bdf50a7534", "e8979e4211212350")],
+    "Polygon rims": ["fillet-corner-radius-equals-round-cd6248faba746ad2"],
+}
+
+
 def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--expand",action="store_true")
+    expand = cli.parse_args().expand
     with (ROOT/"observed/families/coverage/cases.csv").open() as f:
         rows = {r["id"]: r for r in csv.DictReader(f)}
     groups = {i: name for name, ids in GROUPS.items() for i in ids}
     assert sorted(Counter(groups.values()).values()) == [3, 3, 3]
+    if expand:
+        for file, prefix in (("matched.csv","lemons-and-apples-"),
+                             ("round39.csv","fillet-corner-radius-equals-round-")):
+            with Path(__file__).with_name(file).open() as f:
+                passed = {r["id"] for r in csv.DictReader(f) if r["id"].startswith(prefix)
+                          and r["diagnostic_only"]=="pass"
+                          and (r.get("diagnostic_result") or r.get("result"))=="1e-7"}
+            assert len(passed)==3
+        groups = {i: name for name, ids in EXPANSION.items() for i in ids}
+        assert len(groups)==5
     for key in ("PARTDOWN_OCCT_POINTS", "UPPART_POINT_EDGES"):
         if os.getenv(key):
             raise ValueError("need native settings")
