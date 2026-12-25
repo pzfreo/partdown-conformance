@@ -14,6 +14,10 @@ This merge incorporates the public evidence record from f7662f76 and the owner's
 
 ## Resume here
 
+[All 14 turned spline rims](diagnostics/extended/README.md#standalone-results-on-024) now have strict passes in both modes. Round 105 was 9/9 plus 2/2 in expansion, joining the three lower fillets in round 104. Input-only regeneration and independent geometric checks covered all 20 records including the six tapered refusals. One tapered retry from round 90, no repeated wins. Raw records archived separately while the round 103 helical group runs. Do not add these to the through-102 count twice.
+
+An independent padded first-interval control now gives a parabolic pole without the window in PartUp #55. Full unplaced stock measured 804.2477193189902 mm³ (256π) and small standalone tips matched 4πh² at the three cut heights. Check real placed stock and Boolean paths in the next nine.
+
 [Drafted spline controls](diagnostics/placed-draft/README.md#spline-side-on-partup-024) identify a possible construction for unequal wall setbacks. [PartUp #89](https://github.com/pzfreo/partup/issues/89) records the collinear spline refusal, two equivalent line successes and the genuinely curved controls. No new Springcraft IDs were run or credited for this check.
 
 [PartUp #88](https://github.com/pzfreo/partup/issues/88) reproduces two edit failures on an original split parabolic wall. Both unedited volumes agree with the integral to within 3 × 10⁻¹¹ mm³. The matching single cutter admits both edits. See [checks](diagnostics/extended/README.md#splitting-a-parabolic-wall). In round 105 both ordered and equal chamfer groups now pass all four cases apiece live and standalone. The second witnesses were independently verified on the plate or halfway along the matching cubic. Raised fillets are three strict live with replay pending. Count these only after ledger integration.

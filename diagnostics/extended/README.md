@@ -127,3 +127,30 @@ Run `python3 -B diagnostics/extended/check_parabola.py` to check the
 four stations on each of the two retained spans at both section heights.
 The maximum residual was below 1.61 × 10⁻¹⁴ mm. This isolates a compiler
 limitation but does not establish the cause of every tapered refusal.
+
+## Standalone results on 0.2.4
+
+| Tests | Strict live | Strict replay | Additional IDs |
+|---|---:|---:|---:|
+| [Lower fillets](../../observed/families/coverage/round104/outcomes.csv) | 3/3 | 3/3 | 3 |
+| [Raised fillets](../../observed/families/coverage/round105/outcomes.csv) | 3/3 | 3/3 | 3 |
+| [Equal and ordered chamfer pilots](../../observed/families/coverage/round105/outcomes.csv) | 6/6 | 6/6 | 6 |
+| [Remaining two chamfers](../../observed/families/coverage/extend105/outcomes.csv) | 2/2 | 2/2 | 2 |
+| [Tapered cap pilots](../../observed/families/coverage/round104/outcomes.csv) | 0/6 | 0/6 | 0 |
+
+These are all fourteen turned rim IDs. The six tapered refusals
+include a retry of 041312f1c5f7773e from round 90. The other five
+tapered cap IDs were not expanded.
+
+To check all twenty records from the repository root with the
+original examples built, run the following.
+
+~~~sh
+for batch in round104 round105 extend105; do
+  cases="observed/families/coverage/$batch/cases"
+  ls -1 "$cases" >target/extended-ids
+  original/target/release/examples/curve_features <target/extended-ids >target/extended-features
+  original/target/release/examples/curve_inputs --first <target/extended-ids |
+    python3 -B diagnostics/extended/check.py "$cases" target/extended-features
+done
+~~~

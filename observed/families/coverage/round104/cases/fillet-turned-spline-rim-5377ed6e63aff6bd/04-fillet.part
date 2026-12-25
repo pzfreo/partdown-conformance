@@ -1,0 +1,15 @@
+partdown 2
+part "Periodic body" {
+  sketch blank on xz(0) { ring = rect(8,6,center:[8,4.5]) }
+  stock = revolve(blank,axis:y,at:0)
+  use trim0 = part("tool-73df2b8d3831d5d080734411cd00d5e4abbfc608439153ae74e882c940021fc5.part")
+  wall0 = cut(import: trim0, origin: place(origin:[0,0,0],z:[0,0,1],x:[1,0,0]))
+  use trim1 = part("tool-9f5fb3129c87dd59a10ba2401f6d1d3085953d2f317fa1515c33e45e8e47c502.part")
+  wall1 = cut(import: trim1, origin: place(origin:[0,0,0],z:[0,0,1],x:[1,0,0]))
+  use trim2 = part("tool-647d06f07e69c74fcda88df6b715e1ff33ff62707a48710c9220e4ea201389ec.part")
+  wall2 = cut(import: trim2, origin: place(origin:[0,0,0],z:[0,0,1],x:[1,0,0]))
+  use trim3 = part("tool-347e09da1ad5e64ba2086f6406a0d2c1eb57d47b26be94b569bd50968e902daa.part")
+  wall3 = cut(import: trim3, origin: place(origin:[0,0,0],z:[0,0,1],x:[1,0,0]))
+  sketch limit on xz(0) { boundary = path([5.421550129659128,3.3954028064247614],arc([5.822865297343776,4.1936411946081815],through:[5.376144358674169,3.9182306043187567]),line([11.093733636708665,4.1936411946081815]),line([14,3.4361443483873795]),line([14,9]),line([2,9]),line([2,1.2661352186076589])) }
+  finish = cut(limit,axis:y,at:0)
+}
