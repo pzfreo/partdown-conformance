@@ -87,3 +87,22 @@ reserves all rights. Commit and export timestamps establish evidence of use.
 No official Partdown 3 release date was located in the public search.
 
 [Helical motion follow-up](helical-motion.md) records the thread and spring evidence and the limits of the screw construction.
+
+## Follow-up on planar profiles
+
+The [ellipse diagnostic](../../diagnostics/ellipse/issue.md) records
+independent use of a centred extrusion and a dimensioned ring. The
+ring's specified axial clearance and band width support full width and
+height arguments. This still leaves weighted partial arcs open.
+
+A second scan read the 114 linked Partdown 2 texts marked `spline@` in
+[candidates.csv](candidates.csv) at their listed commits. Looking for
+identifier-plus-colon arguments inside balanced `spline(...)` calls
+found only `smooth:` (22 occurrences). There was no explicit knot
+vector, degree, weight or control-point keyword. This lexical check
+cannot determine what a positional point list means. The
+[original path test](../../diagnostics/spline-path/issue.md) isolates
+the parser failure without choosing a basis for curved segments.
+The two examples in each diagnostic link to the precise source lines
+and include snapshot dates and repository licence information. Neither
+diagnostic uses a locally compiled output to infer language rules.

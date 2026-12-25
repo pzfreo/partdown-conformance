@@ -8,6 +8,13 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+Filed [UpPart #7](https://github.com/pzfreo/uppart/issues/7) for a
+[reproduced spline point-list parser rejection](diagnostics/spline-path/issue.md).
+The [114-source scan](evidence/discovery/README.md#follow-up-on-planar-profiles)
+found no explicit knot or degree keyword. The 186 open spline cases
+still require a basis or an exact geometric reduction. See the
+[compiler prompt](diagnostics/spline-path/compiler-prompt.txt). No score change.
+
 Filed [UpPart #6](https://github.com/pzfreo/uppart/issues/6) for missing
 Partdown 2 ellipse support. The [independent example and public evidence](diagnostics/ellipse/issue.md)
 give full dimensions, centre and analytic mass. Both centred and default
