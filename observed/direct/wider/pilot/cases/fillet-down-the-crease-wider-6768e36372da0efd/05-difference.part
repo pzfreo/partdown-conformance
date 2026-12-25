@@ -1,0 +1,13 @@
+partdown 2
+part "Benchmark" {
+  sketch plan0 on place(origin:[0.0,0.0,0.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r0_0 = rect(20.0,20.0,center:[10.0,10.0])
+  }
+  body0 = extrude(plan0,10.0)
+  finish = fillet(edges(near: [9.851456437708544,0.0,10.0]) + edges(near: [0.0,9.851456437708544,10.0]),2.0)
+  second = fillet(edges(near: [0.0,0.0,6.566233262076875]),2.000002)
+  sketch plan1 on place(origin:[2.000002,2.000002,7.999998],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r1_0 = path([0,-4.828431953173315],arc([0,4.828431953173315],through:[4.828431953173315,0]))
+  }
+  body1 = cut(plan1,axis:y,at:0)
+}

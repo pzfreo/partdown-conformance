@@ -8,6 +8,16 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Groove classification control](diagnostics/groove-classify/README.md)
+reproduces a point outside the analytically verified torus and beyond
+the sole trimmed ray hit that Quiddity 0.7.3 classifies inside. The
+three groove B15 failures stay recorded. No new UpPart defect established.
+A tilted loft and a nested negative shell tool still hit UpPart #20
+and #61 respectively. The planar loft control built successfully.
+
+[Direct variants](observed/direct/README.md) on 0.2.1 now have **1257/1291** strict passes in both modes. All 11 wedge cases and five spheroid-cap fillets passed. Preserve four B15 failures on grooves and a shell, and one Q10 failure on a wider crease. No expansion of those three groups. No duplicate geometry credit.
+
+
 [Direct variants](observed/direct/README.md) on 0.2.1 now have **1229/1258** strict passes in both modes. Six spline-face pilots stopped before modelling because the direct adapter did not advertise slab support. Enabling it only for direct trials let the same nine pilots and seven expansion cases pass. All 12 cusp and leaning-wall variants also passed. No duplicate geometry credit.
 
 

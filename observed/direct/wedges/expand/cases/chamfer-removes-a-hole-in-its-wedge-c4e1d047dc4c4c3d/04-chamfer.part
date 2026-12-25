@@ -1,0 +1,12 @@
+partdown 2
+part "Benchmark" {
+  sketch plan0 on place(origin:[0.0,0.0,0.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r0_0 = rect(40.0,30.0,center:[20.0,15.0])
+  }
+  body0 = extrude(plan0,20.0)
+  sketch plan1 on place(origin:[19.798761058537767,0.6597948041611033,18.259794804161103],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r1_0 = rect(1.0,1.0,center:[0.5,0.5])
+  }
+  body1 = cut(plan1,from:-1.0,depth:1.0)
+  finish = chamfer(edges(near: [13.781602574758555,0.0,20.0]),4.0)
+}
