@@ -8,6 +8,14 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+Filed [UpPart #6](https://github.com/pzfreo/uppart/issues/6) for missing
+Partdown 2 ellipse support. The [independent example and public evidence](diagnostics/ellipse/issue.md)
+give full dimensions, centre and analytic mass. Both centred and default
+placements failed, while the rectangle control built. See the
+[compiler prompt](diagnostics/ellipse/compiler-prompt.txt). This diagnostic
+earns no passes. Elliptic prisms are a first target after a fix. Weighted
+arcs, arbitrary spline bases and curved blends need independent evidence.
+
 [Round 41](observed/families/coverage/README.md#partdown-2-round-41)
 recovered nine standalone screw volumes but all nine moved intersections remain unsupported.
 Combined remains **3,011/5,217**. The **855 isolated wins** comprise
