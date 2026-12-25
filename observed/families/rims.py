@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 81))
+ROUNDS = tuple(f"round{i}" for i in range(1, 82))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -69,10 +69,11 @@ BATCHES = {
     "extend75": ("round75", 4),
     "extend78": ("round78", 6),
     "extend79": ("round79", 1),
+    "extend81": ("round81", 15),
     "extend56": ("round56", 5),
 }
 EXPANSIONS = {k: v[0] for k, v in BATCHES.items()}
-SUBGROUPS = {"round79", "round78", "round75", "round74", "round73", "round72", "round66", "round65", "round64", "round60", "round59", "round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32", "round35", "round36", "round38", "round56", "round57", "round58", "round53", "round54"}
+SUBGROUPS = {"round81", "round79", "round78", "round75", "round74", "round73", "round72", "round66", "round65", "round64", "round60", "round59", "round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32", "round35", "round36", "round38", "round56", "round57", "round58", "round53", "round54"}
 
 
 def group26(i):
@@ -448,7 +449,40 @@ def group80(i):
     return "One-sided parabolas"
 
 
+STATIONS = {
+    "lofts-smooth-004bc7d5e961a7e4": 5,
+    "lofts-smooth-05bf3ae64ac5ee06": 3,
+    "lofts-smooth-0cd65dda721caee2": 5,
+    "lofts-smooth-18048a78a79c2814": 4,
+    "lofts-smooth-1c689f736189ec5e": 5,
+    "lofts-smooth-2827c0d93f3ab446": 5,
+    "lofts-smooth-32da8b5665a861d6": 4,
+    "lofts-smooth-3ce0d6f3f26e4427": 4,
+    "lofts-smooth-4777ee7929a413f9": 5,
+    "lofts-smooth-56e32bdb7b63e60a": 4,
+    "lofts-smooth-75488ff7092ca35e": 5,
+    "lofts-smooth-7592ff5c22a72263": 3,
+    "lofts-smooth-7d080fa605be67fe": 5,
+    "lofts-smooth-7d33b71d467006f8": 4,
+    "lofts-smooth-806462139f304c38": 3,
+    "lofts-smooth-8e662a3b4a616d69": 4,
+    "lofts-smooth-8e760196365ad1bc": 4,
+    "lofts-smooth-a6cefd27a64ed3b0": 4,
+    "lofts-smooth-b77f2367b333f64d": 4,
+    "lofts-smooth-bfb22734171bccca": 4,
+    "lofts-smooth-cbeb17545e70f288": 4,
+    "lofts-smooth-d37e21bd2202d601": 3,
+    "lofts-smooth-ee5b680b31559233": 5,
+    "lofts-smooth-f6be9e0065ebd187": 3,
+}
+
+
+def group81(i):
+    return f"{STATIONS[i]} circular stations"
+
+
 GEOMETRY = {
+    "round81": group81,
     "round80": group80,
     "round79": group79,
     "round78": lambda i: i.rsplit("-",1)[0],
@@ -723,7 +757,7 @@ def trial(folder, ids, mode, pilot):
         UPPART=str(compiler),
     )
     pilot = EXPANSIONS.get(pilot, pilot)
-    if pilot in ("round19", "round20", "round21", "round28", "round30", "round38", "round47", "round51", "round58", "round62", "round63", "round64", "round65", "round66", "round67", "round68", "round69", "round70", "round71", "round72", "round73", "round74", "round76", "round79", "round80"):
+    if pilot in ("round19", "round20", "round21", "round28", "round30", "round38", "round47", "round51", "round58", "round62", "round63", "round64", "round65", "round66", "round67", "round68", "round69", "round70", "round71", "round72", "round73", "round74", "round76", "round79", "round80", "round81"):
         env["PARTDOWN_HEALING_TRIAL"] = "1"
         env["PARTDOWN_SECTIONS_TRIAL"] = "1"
     if pilot in ("round59", "round75"):

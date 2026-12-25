@@ -111,6 +111,7 @@ def audit(index_only=False, generators=False):
     # Rounds grouped by geometry may cross the historical inventory.
     # Pin the exact old records for any such repeat, including failures.
     revisits = {
+        "extend81": {"lofts-smooth-004bc7d5e961a7e4": ("sections", "unsupported")},
         "round79": {"sweeps-twisted-15ca7d7c987644df": ("healing", "unsupported")},
         "round75": {
             "stretches-63121c17f5f879c9": ("round59", "refused"),
@@ -443,8 +444,10 @@ def audit(index_only=False, generators=False):
                     assert last["op"]=="difference"
                     assert (index.parent/last["file"]).read_text().count("axis:y,at:0")==2
             files = {s["file"] for s in record["steps"] if "file" in s}
-            if name in ("round79","extend79","round80"):
-                if name=="round80":
+            if name in ("round79","extend79","round80","round81","extend81"):
+                if name in ("round81","extend81"):
+                    from families.collars import check
+                elif name=="round80":
                     from families.elliptic_teeth import check
                 else:
                     from families.twisted import check

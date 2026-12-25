@@ -1,6 +1,6 @@
 # Pilot coverage of the 38 frozen families
 
-[Family ledger](families.csv) · [Pilot selections](selection.csv) · [Translator](../followup.py) · [Earlier compiler](../healing/compiler.json) · [Compiler from round 50](../../../diagnostics/c310/README.md) · [Compiler from round 62](../../../diagnostics/v020/README.md)
+[Family ledger](families.csv) · [Pilot selections](selection.csv) · [Translator](../followup.py) · [Earlier compiler](../healing/compiler.json) · [Compiler from round 50](../../../diagnostics/c310/README.md) · [Compiler from round 62](../../../diagnostics/v020/README.md) · [Compiler from round 81](../../../diagnostics/release021/README.md)
 
 The [initial survey](../reports/results.csv) sampled three IDs in each of
 38 families. All 30 modelling families now also have a follow-up or
@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,277 isolated wins comprise the previous 343
-and 934 additional passes below. Of 1,729 combined unsupported IDs,
-1,230 now have a strict isolated win and 499 remain open. Another
+distinct strict wins outside the combined passes. The 1,301 isolated wins comprise the previous 343
+and 958 additional passes below. Of 1,729 combined unsupported IDs,
+1,254 now have a strict isolated win and 475 remain open. Another
 14 came from 14 refusals and 33 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 501 unresolved modelling cases.
-The historical family ledger contains 1,250 isolated wins because
+covers all 5,217 cases, leaving 477 unresolved modelling cases.
+The historical family ledger contains 1,274 isolated wins because
 27 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,321 IDs in the post-combined trials. A blank means no
+path for the 1,344 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -46,7 +46,7 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 501 open modelling IDs after round 80, 486 need language evidence,
+Of 477 open modelling IDs after round 81, 462 need language evidence,
 eight have compiler blockers, two are translation candidates and five
 need infrastructure investigation. The [14 skew bevels](../../../diagnostics/skew-setbacks/README.md) require variable ruling lengths. The
 affine cones, helices, threads and lofts previously blocked on #18 and
@@ -124,6 +124,60 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 then remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 81
+
+[Programs and outcomes](round81/outcomes.csv) · [Construction](../collars.py) · [Circular input inventory](../../../original/examples/loft_stations.rs) · [Control](../../../diagnostics/loft/README.md#rounded-transitions-between-stations)
+
+The 24 circular lofts divide into five with three stations, eleven
+with four and eight with five. The public input fixes the profiles
+and heights. It does not prescribe an intermediate spline or a
+tangent field. Place every internal circle strictly inside one
+ruled span. For matching circles, a linear blend of corresponding
+points gives a circle with linearly varying centre c and radius r.
+Extend each such segment past its fixed circle, or insert a short
+linear bridge through a fixed circle. Verify all coordinates and
+radii by interpolation before emitting any geometry.
+
+At each added junction require |Δr′| > ‖Δc′‖ + 0.04, so that in
+every horizontal unit direction n the support F = n·c + r changes
+slope in the same sense. Round each inserted crease individually
+using its positive X extremity as witness. The rolling radius ρ is
+at most a third of the nearest station gap and a fifth of the
+smallest control radius. A straight span has supporting planes
+n·x = F(z). Offset by ρ changes the right side by ±ρ√(1+F′²).
+The difference of the two shifts across the joint is bounded by
+ρ|ΔF′| since the derivative of √(1+s²) has magnitude at most one.
+Beyond distance ρ from the joint one set of offset inequalities
+is strictly inside the other. Thus the ball centre where the two
+offsets meet lies within ρ of the joint. Its contacts are within
+2ρ, preserving the specified circles on their original spans.
+The ball blend supplies tangency between spans.
+
+Use a local rounded cavity to trim covering stock or the actual
+crossing box. For the reverse subtraction use the positive loft
+as cutter. Place both by the inverse attachment frame. All pilots
+use [UpPart 0.2.1](../../../diagnostics/release021/README.md).
+
+[Full expansion](extend81/outcomes.csv) · [Station checker](../check_stations.py)
+
+Recheck the actual Partdown files against the public input generator
+without calling any compiler or running any benchmark cases.
+
+```sh
+cargo run --locked --offline -q --release --manifest-path original/Cargo.toml \
+  --features observed --example loft_stations |
+  python3 -B observed/families/check_stations.py \
+    observed/families/coverage/round81 observed/families/coverage/extend81
+```
+
+All nine pilots and all fifteen additional IDs passed live and
+standalone at 1e-7. The checker reads 77 tools spanning the 24 IDs.
+The largest Euclidean error across the two centre coordinates and
+radius is below 9.16 × 10⁻¹⁶ mm. The smallest separation of a
+required station from the 2ρ blend bound exceeds 0.1984 mm.
+These are checks on the emitted instructions, independent of the
+judge's measurements. See the [expansion audit](expansions81.csv).
 
 ## Partdown 2 round 80
 

@@ -8,7 +8,15 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
-Round 81 is running on 0.2.1 for nine circular lofts. No credits pending live and standalone agreement. The [flat skin check](diagnostics/release021/README.md) now returns the predicted volume and area. A curved grid is explicitly refused. The spline window and 101-turn controls remain blocked.
+[Round 81](observed/families/coverage/README.md#partdown-2-round-81)
+closed all 24 smooth lofts on UpPart 0.2.1. The 9 pilots and 15 expansion cases passed at 1e-7 in both modes. All 77 cutter programs also passed the station audit.
+Combined remains **3,011/5,217**. The **1,301 isolated wins** comprise
+1,254 unsupported, 14 refusals and 33 failures. Remaining gaps are
+475 unsupported, 0 uncredited refusals and 2 failures, plus 428 exclusions.
+Across records **4,312 distinct IDs** have credit including 12 permitted refusals. Of 477 open modelling IDs, 462 need evidence, eight have compiler blockers, five need infrastructure work and two need translation. Prioritize the two helical gears with the placed crown and mirrored array controls. The 128-turn split exceeded 60 seconds on 0.2.0. The 101-turn diagnostic remains blocked on 0.2.1.
+
+
+The [flat skin check](diagnostics/release021/README.md) now returns the predicted volume and area. A curved grid is explicitly refused. The spline window and 101-turn controls remain blocked.
 
 [Round 80](observed/families/coverage/README.md#partdown-2-round-80)
 added four strict passes on 0.2.0. All three external spur gears and the internal gear passed. The two meshing unions timed out and three tips were refused in both modes.
