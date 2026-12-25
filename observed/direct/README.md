@@ -7,15 +7,15 @@ geometry coverage. A second successful version earns no additional ID.
 
 ## Results on UpPart 0.2.1
 
-**843 of 871 distinct cases passed at 1e-7** during live generation
-and standalone replay. The 23 rounds used 207 pilot IDs and 664
+**947 of 975 distinct cases passed at 1e-7** during live generation
+and standalone replay. The 25 rounds used 225 pilot IDs and 750
 expansion IDs. Sixty cases exercise two different commands, so the
 command rows overlap. The final column counts distinct operation
 files in strict cases, including transformed requests.
 
 | Command | Attempted IDs | Strict IDs | Strict edit files |
 | --- | ---: | ---: | ---: |
-| Fillet | 471 | 469 | 1131 |
+| Fillet | 575 | 573 | 1235 |
 | Chamfer | 168 | 168 | 496 |
 | Shell | 97 | 78 | 141 |
 | Sketch offset | 139 | 132 | 244 |
@@ -59,6 +59,8 @@ is a translation gap. Neither contributes to the strict totals.
 | [Junctions](junctions.csv) | [9/9](junctions/pilot/outcomes.csv) | [3/3](junctions/expand/outcomes.csv) | 4 chamfer, 8 fillet |
 | [Knives](knives.csv) | [9/9](knives/pilot/outcomes.csv) | [2/2](knives/expand/outcomes.csv) | 4 chamfer, 7 fillet |
 | [Slabs](slabs.csv) | [9/9](slabs/pilot/outcomes.csv) | [7/7](slabs/expand/outcomes.csv) | 8 chamfer, 8 fillet |
+| [Patterns](patterns.csv) | [9/9](patterns/pilot/outcomes.csv) | [59/59](patterns/expand/outcomes.csv) | 68 fillet |
+| [Riding](riding.csv) | [9/9](riding/pilot/outcomes.csv) | [27/27](riding/expand/outcomes.csv) | 36 fillet |
 
 More examples using [offset](parallels/pilot/cases/offset-cones-to-apex-3875dabc2acac1d0/02-offset.part) and [draft](drafts/pilot/cases/closing-drafts-64f793a18369079a/02-draft.part). The operations column counts attempts.
 A dash means no group qualified for expansion. The first circular
@@ -115,6 +117,10 @@ whether the parallel closes the central hole. Each has its own triple.
   files together. The version 3 standalone draft form is excluded.
 
 ## Standalone replay
+
+Run `python3 -B observed/direct/summary.py` for an offline check of all
+archived manifests, the operation inventory and distinct case totals.
+This reads saved programs and verdicts without invoking a compiler.
 
 From the repository root, audit the files offline with the first
 command. With the [adapter and a STEP driver](../../suite/README.md#replay)
