@@ -1,0 +1,8 @@
+partdown 2
+part "Shallow cup" {
+  sketch plan on xy(0) { pad = rect(24,20) }
+  slab = extrude(plan,6)
+  sketch recess on xy(6) { outline = circle(d:10) }
+  dish = cut(recess,depth:4)
+  root = fillet(edges(dish.floor,dish.walls),1)
+}

@@ -8,6 +8,13 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+Filed [UpPart #9](https://github.com/pzfreo/uppart/issues/9) for the
+[blind pocket floor and walls selector](diagnostics/pocket-rim/issue.md).
+The sharp pocket builds. The documented selector is rejected.
+See the [compiler prompt](diagnostics/pocket-rim/compiler-prompt.txt).
+No credit. Keep this case separate from the successful end-rim
+selector on a positive extrusion.
+
 [Round 44](observed/families/coverage/README.md#partdown-2-round-44)
 expanded to six remaining rim cases. Two more passed live and on replay, clearing the final prior refusal. Four B15 ambiguities remain.
 Combined remains **3,011/5,217**. The **881 isolated wins** comprise
