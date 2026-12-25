@@ -108,3 +108,36 @@ along v. The actual control net matters even where some input
 coordinates differ only in the last binary digits. This is an
 exact representation test and makes no assertion about approximate
 fits. It does not exclude freeform surfaces or general blends.
+
+## Interpolation grids
+
+The [published console](../../evidence/discovery/hoses/crown.md)
+establishes an interpolating surface in one Partdown 2 design.
+[Grid audit](grid.csv) compares the 79 doubly curved inputs with
+two candidate conversions. These are geometric checks on input data
+only. No Springcraft trials are involved.
+
+* A control height at a Greville pair need not be the surface
+  height there. Evaluate the original tensor basis at every such
+  pair using exact fractions. All 79 maximum errors exceed 0.798 mm.
+  Simply supplying the poles as interpolation sites changes every net.
+* Instead sample the actual surface at Greville pairs. For each row
+  and column compute normalized cumulative square-root chord lengths
+  as on the console. The last two columns report the maximum of the
+  spread at each station and absolute deviations from its Greville
+  parameter. The discrepancies exceed 0.0001 in both directions on
+  every input. Direct parameter agreement fails. This alone does not
+  exclude other sampling grids or reparameterizations.
+* For additive separability, inspect hᵢⱼ − hᵢ₀ − h₀ⱼ + h₀₀.
+  Only the six repeated-knot cases have maxima below 10⁻¹⁰ mm.
+  Four vanish exactly and two have residuals below 10⁻¹⁵ mm.
+  The console alone cannot tell us how nonseparable grids receive
+  common parameters. Its simple interior knots also provide no
+  evidence for prescribing a repeated knot.
+
+~~~sh
+tail -n +2 diagnostics/curve-inventory/grid.csv | cut -d, -f1 |
+  original/target/release/examples/curve_inputs --first |
+  python3 -B diagnostics/curve-inventory/grid.py |
+  diff - diagnostics/curve-inventory/grid.csv
+~~~

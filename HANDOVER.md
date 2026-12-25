@@ -14,6 +14,8 @@ This merge incorporates the public evidence record from f7662f76 and the owner's
 
 ## Resume here
 
+[PartUp #92](https://github.com/pzfreo/partup/issues/92) now has a published Partdown 2 bicubic cut with 75 interpolated samples, centripetal parameters and not-a-knot boundaries. [Grid comparison](diagnostics/curve-inventory/README.md#interpolation-grids) checks all 79 doubly curved inputs. No direct pole conversion matches. PartUp 0.2.4 rejects even a flat literal surface cut. These results support the language investigation without changing the score. The three reversed placements were refused live in round 106.
+
 [Public assembly register](evidence/discovery/hoses/README.md) records nine Partdown 3 machine snapshots and an updated Partdown 2 console. Three exported spline hoses and a helical spring support [PartUp #90](https://github.com/pzfreo/partup/issues/90) and [#91](https://github.com/pzfreo/partup/issues/91). Both checkers passed on publisher data. No Partdown 2 score change from these sources.
 
 [Pole expansion](observed/families/coverage/extend106/outcomes.csv) added all three remaining cuts in both modes. Together the six poles passed at 1e-7 with maximum placement error 5.11 × 10⁻¹⁵ mm. Preserve these separately until rounds 103 and 106 complete. The two long sweep replays started at 20:52 UTC. The latest fully reconciled total remains 4,808 through round 102.

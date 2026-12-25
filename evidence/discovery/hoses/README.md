@@ -40,3 +40,22 @@ longitudinal weight rows are unity. Interior longitudinal knots have
 multiplicity seven, so the corresponding degree-seven Bézier spans
 can be evaluated directly. The checks concern these particular STEP
 entities, not an arbitrary STEP parser.
+
+## Partdown 2 console crown
+
+[PartUp #92](https://github.com/pzfreo/partup/issues/92) records
+[the 75 grid sites, their parameters and endpoint conditions](crown.md).
+Save lid.part.txt and console-lid.step under the blob IDs in the same
+register. Run the checker on the published data. The three small
+original parser controls can be run separately.
+
+~~~sh
+python3 -B evidence/discovery/hoses/crown.py "$dir"
+for name in gridcut grid-flat grid-round; do
+  "$PARTUP" build "evidence/discovery/hoses/$name.part" -o "target/$name.step"
+done
+~~~
+
+On PartUp 0.2.4 gridcut stops in the inner plot. Using literal lists
+instead reaches the surface keyword, where both versions are rejected.
+See the [height net audit](../../../diagnostics/curve-inventory/README.md#interpolation-grids).

@@ -1,0 +1,7 @@
+partdown 2
+part "Arch" {
+  sketch base on xy(0) { square = rect(8,8) }
+  stock = extrude(base,10)
+  let cap = plot(v, from: -1, to: 1, count: 5, at: plot(u, from: -1, to: 1, count: 5, at: [6*u,6*v,5+u*u+v*v]))
+  finish = cut(surface: cap, toward: [0,0,1])
+}
