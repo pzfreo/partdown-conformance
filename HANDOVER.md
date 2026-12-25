@@ -21,6 +21,12 @@ The 22 reader-only recoveries remain uncredited. The classification
 describes the next obstacle, with no guarantee that a single fix
 will close an ID. Earlier milestones and next steps below are historical.
 
+Filed [UpPart #12](https://github.com/pzfreo/uppart/issues/12) for
+[extrusion sides meeting cut walls](diagnostics/side-wall/issue.md).
+The sharp slot builds, but selecting its two convex vertical lips
+fails before geometry. The public witness is a different part.
+No score change from this diagnostic.
+
 Filed [UpPart #11](https://github.com/pzfreo/uppart/issues/11) for
 [edges near a point](diagnostics/near/issue.md). The public Partdown 2
 spelling fails on the midpoint of a single straight edge. Retest the
@@ -34,7 +40,7 @@ would change the rolling path. No new case credit.
 Filed [UpPart #10](https://github.com/pzfreo/uppart/issues/10) for the
 [unary edge selector](diagnostics/all-edges/issue.md). The sharp block
 builds and the public form fails to parse. No score change.
-[Joint compiler prompt for issues 5–11](diagnostics/compiler-session.txt)
+[Joint compiler prompt for issues 5–12](diagnostics/compiler-session.txt)
 and [separate reader prompt](diagnostics/outer-sheet/reader-prompt.txt)
 are ready for independent sessions. On a new wheel first test the
 ellipse coupon and the pocket and feature-pair controls. With the

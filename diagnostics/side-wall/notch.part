@@ -1,0 +1,8 @@
+partdown 2
+part "Open slot" {
+  sketch plan on xy(0) { pad = rect(24,20) }
+  slab = extrude(plan,6)
+  sketch slot on xy(6) { opening = rect(8,10,center:[0,9]) }
+  trim = cut(slot,depth:6)
+  lips = fillet(edges(slab.sides, trim.walls, convex),1)
+}
