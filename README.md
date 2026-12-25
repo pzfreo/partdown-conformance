@@ -1,6 +1,6 @@
 # Partdown Conformance
 
-Use [PartUp](https://github.com/pzfreo/partup) through the `PARTUP` executable setting and `partup-driver`. See the [pinned wheel instructions](diagnostics/release022/README.md) for the 0.2.2 build.
+Use [PartUp](https://github.com/pzfreo/partup) through the `PARTUP` executable setting and `partup-driver`. See the [pinned wheel instructions](diagnostics/release023/README.md) for the 0.2.3 build.
 
 [Direct operation variants](observed/direct/README.md) exercise fillet, chamfer, shell, sketch offset and extrusion draft under the same Springcraft judge. See the [command inventory](observed/direct/catalog/variants.csv) for individual cases.
 

@@ -1,5 +1,7 @@
 # Direct Partdown 2 operation variants
 
+[PartUp 0.2.3 additions](../../diagnostics/release023/README.md#six-edge-fillets-and-disappearing-edges) exercise single-command setback fillets and full pentagon offsets for 26 existing IDs.
+
 These tests ask a compiler to perform an operation that an existing
 Springcraft program may express by constructing its result. Each case
 retains its original ID and judge. Keep these outcomes separate from

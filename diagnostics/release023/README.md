@@ -54,3 +54,39 @@ stopped at the elliptical drafts. For the six drums the earlier
 [request indexes](previous) contain the same first four requests.
 On 0.2.3 the judge issued additional requests after those succeeded.
 The three corner indexes matched throughout.
+
+## Six-edge fillets and disappearing edges
+
+[Samples](edges023.csv) use the minimum, upper median and maximum of
+each sorted group, breaking ties by ID. Split the 20 setback corners at
+setback/radius = 3 and sort by ratio. Sort the six insets by signed distance.
+All [nine pilots](edges023/pilot/outcomes.csv) and then all
+[17 additions](edges023/expand/outcomes.csv) passed live and standalone at
+1e-7. Each stage wrote its results only after checking agreement. These
+are stronger versions of existing direct cases and add zero distinct IDs.
+
+For a radius r and setback s clip the high corner at sum of coordinates
+equal to the original maximum sum minus k, with k = s + (2 − √3)r.
+Inset the four planes by r to find the ball centres. The maximum box
+sum drops by 3r and the clipping sum drops by √3 r, leaving a clip leg
+k + √3 r − 3r = s − r. Thus the three axial centre lines end at depth s.
+Select their original edges and the three new diagonals together in one
+fillet. This produces the same spherical and cylindrical joins as the
+[core construction](../../observed/families/setback.py).
+
+Each inset starts from the actual pentagon. At signed offset d the
+rectangle permits x+y up to 7+2d. The diagonal permits 6.4+√2 d.
+Only the two d = −1.1 cases lose the diagonal. Both orders of the
+Springcraft requests exercise the offset.
+
+Run from the repository root with the pinned PartUp command on PATH.
+
+~~~sh
+cargo build --locked --release --manifest-path original/Cargo.toml --features observed \
+  --bins --example operation_inputs
+original/target/release/examples/operation_inputs | python3 -B diagnostics/release023/check_edges.py
+work=$(mktemp -d)
+for phase in pilot expand; do
+  python3 -B observed/direct/exercise.py diagnostics/release023/edges023.csv "$work" "$phase"
+done
+~~~

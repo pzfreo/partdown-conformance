@@ -12,7 +12,7 @@ from translate import num, place
 from worker import rules
 
 
-def render(req):
+def render(req, *, full=False):
     p,points = req["a"],req["points"]
     d, = req["values"]
     e = p["profile"][0]
@@ -38,7 +38,7 @@ def render(req):
                 require(vs==[[0,0],[4,0],[4,2.4],[3.4,3],[0,3]])
                 # x+y <= 6.4 + sqrt(2)*d is redundant iff the inset
                 # rectangle's maximum sum 7 + 2*d is no larger.
-                shape = rect(0,0,4,3) if 7+2*d<=6.4+sqrt(2)*d else path(*vs)
+                shape = rect(0,0,4,3) if not full and 7+2*d<=6.4+sqrt(2)*d else path(*vs)
             else:
                 offset_selection(p,points,d)
                 xs,ys,r = round_rectangle(p)

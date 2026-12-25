@@ -254,6 +254,15 @@ def render(req):
     if os.getenv("PARTDOWN_DIRECT_BATCH")=="bevels022" and op=="direct":
         from direct.bevels import render as bevels
         return bevels(req)
+    if os.getenv("PARTDOWN_DIRECT_BATCH")=="edges023":
+        if req.get("action")=="offset_faces":
+            from direct.closures import render as closures
+            return closures(req,full=True)
+        if req.get("kind")=="extrude":
+            from families.extensions import compact
+            return compact(req)
+        from families.setback import render as junction
+        return junction(req,direct="six")
     if os.getenv("PARTDOWN_DIRECT_BATCH")=="junctions022" and op=="direct":
         p,points,radii = req["a"],req["points"],req["values"]
         if p.get("kind")=="box":

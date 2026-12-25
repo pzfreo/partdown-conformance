@@ -27,6 +27,22 @@ def body(p,r,s,direct=False):
     def support(o,z,x):
         return place(shifted(p,o)["frame"]["origin"],world(z),world(x))
 
+    if direct=="six":
+        # Insetting the diagonal by r increases its sum deficit by sqrt(3)*r.
+        # The inset box corner loses 3*r, so the core clip leg is s-r.
+        leg=s+(2-sqrt(3))*r
+        require(leg<min(w) and 2*r<min(w))
+        point=shifted(p,[x-leg/3 for x in w])["frame"]["origin"]
+        text=half(source(p),p,point,world([-1]*3))
+        picks=[]
+        for i in range(3):
+            axial=w.copy()
+            axial[i]=(w[i]-leg)/2
+            diagonal=[x if j==i else x-leg/2 for j,x in enumerate(w)]
+            for q in (axial,diagonal):
+                picks.append("edges(near: "+vec(shifted(p,q)["frame"]["origin"])+")")
+        return text[:-2]+"  rounds = fillet("+" + ".join(picks)+","+num(r)+")\n}\n"
+
     l=[x-r for x in w]
     d=s-r
     axes=[[int(i==j) for j in range(3)] for i in range(3)]
@@ -95,7 +111,7 @@ def render(req,direct=False):
     else:
         text = source(req)
     if direct and req.get("op") in ("direct","difference"):
-        validate_rounds(text)
+        validate_rounds(text,6 if direct=="six" else 3)
     else:
         validate(text)
     return text
@@ -109,12 +125,12 @@ def check(text,tool=None):
         assert text.count(" = extrude(")==11
         assert text.count(" = cut(") in (1,2)
 
-def validate_rounds(text):
-    """Validate the three-edge selector separately from the paired-rim grammar."""
+def validate_rounds(text,count=3):
+    """Validate the corner selector separately from the paired-rim grammar."""
     import re
     number = r"-?\d+(?:\.\d+)?(?:e[+-]?\d+)?"
     point = r"edges\(near: \[" + ",".join([number]*3) + r"\]\)"
-    pattern = r"  rounds = fillet\(" + r" \+ ".join([point]*3) + ",("+number+r")\)"
+    pattern = r"  rounds = fillet\(" + r" \+ ".join([point]*count) + ",("+number+r")\)"
     line, = [s for s in text.splitlines() if "fillet(" in s]
     match = re.fullmatch(pattern,line)
     assert match and float(match[1])>0
