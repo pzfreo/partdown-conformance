@@ -16,18 +16,19 @@ The table below retains the original release results.
 ## Find a standalone test
 
 The [catalogue](catalog/variants.csv) lists a directory relative to this
-folder for every ID and operation that needed an additional version.
+folder for each additional version selected for the catalogue.
 Use the index in that directory to find the edit and any sibling tools.
 The request column gives the Springcraft operation, the command column
 the Partdown operation. The version identifies the tested build. This
-is a cross-release selection, not a benchmark on a single release.
+selection spans multiple compiler releases.
 
 All 1,386 cases missing calls in the five ordinary operation types now
 have a variant. Of these, 1,359 passed strictly, 24 failed and three
 returned permitted refusals. The [specialized operations](special/README.md)
-account for a further 215 IDs. Of these 212 passed strictly, one failed
-and two were refused. The catalogue therefore contains 1,571 strict
-IDs, 25 failures, two refusals and three permitted refusals.
+account for a further 216 IDs. Of these 215 passed strictly and one
+failed. Another [26 specialized IDs](catalog/geometry-only.csv) have
+verified geometry without a justified direct version. See the
+[dimensions and audit](special/README.md#geometry-only-fillets).
 
 For **chamfer_two**, use the construction notes before interpreting
 the result. The chamfer acts on a larger blank. A subsequent intersection

@@ -124,3 +124,31 @@ The cylinder and frustum have combined volume π(100 + 122/3) mm³.
 The measured result on 0.2.2 is 441.91736660496446 mm³.
 All bored balls and turned rims passed. Two of three spheroidal caps
 passed. The remaining one had no STEP mass. Reproduce with rotary022.
+
+## Geometry-only fillets
+
+[Dimensions](../catalog/geometry-only.csv) · [Audit](audit.py)
+
+The catalogue covers 216 specialized IDs. Thirteen more already use
+fillet commands in their original unequal-corner translations. For the
+remaining 26 IDs with a geometry pass, the audit identifies 32 programs
+that need a different construction or new language evidence.
+
+* Twenty lofts have unequal end radii. Each arc spans a right angle, so
+  its radius equals the chord length divided by √2. The midpoint
+  supplies a second check using the half-angle chord. An ordinary
+  constant-radius fillet along this straight edge has equal radii at
+  both ends. The report gives each pair of radii in millimetres.
+* Six conic IDs have two programs each. The report lists both diameters
+  for every ellipse used in each program. At the principal vertices
+  of an ellipse with semiaxes a and b the curvatures are a/b² and b/a².
+  When the diameters differ, a circular fillet cannot coincide with
+  any open interval of the ellipse.
+
+These checks rule out the simple constant-radius substitution. The audit
+also checks that strict selected variants cover the same specialized
+request hashes as the original geometry programs.
+
+~~~sh
+python3 -B observed/direct/special/audit.py | diff - observed/direct/catalog/geometry-only.csv
+~~~

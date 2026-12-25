@@ -8,6 +8,10 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+The [specialized command audit](observed/direct/special/README.md#geometry-only-fillets) reconciles the request digests and identifies the 26 remaining geometry-only IDs. Twenty require changing radii and six use elliptical arcs. Thirteen other specialized IDs already contain ordinary fillets. The catalogue totals exclude both groups.
+
+Round 89 in progress. All three curved sewing requests passed B36 in both modes on 0.2.2. The rational nets, paired edges and quadratic lens traces are checked in [curved_sew.py](observed/families/curved_sew.py). Keep results under target/r89Curved separate until the other six timeout rechecks and the nine-case audit are finished.
+
 [Round 88](observed/families/coverage/README.md#partdown-2-round-88) verified all 24 planar sewing requests under B36 on 0.2.2. The translator fits the loose STEP loops to a common prism within the requested tolerance. No new command is claimed. Nine pilots and 15 additions passed live and standalone. Three curved sewing requests remain. **4,369 strict IDs across records** include 2,999 original solids, the 12 formed alternatives and 1,358 isolated wins (1,311 unsupported, 14 refusals and 33 failures). The combined run remains 3,011. Remaining modelling gaps total 420 (418 unsupported and two failures) plus 428 exclusions.
 
 [Formed alternatives](observed/formed/README.md) now give all 12 combined B18 refusals separate strict solids. The ten half-thickness plates passed live and replay on 0.2.2 after nine pilots and one expansion. Two earlier direct tests already passed on 0.2.1. The cross-record total is **4,345 strict IDs** with no change in published outcomes or remaining gaps.
