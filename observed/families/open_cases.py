@@ -101,7 +101,7 @@ def blocker(r, controls):
     if i == "chamfer-analytic-pairs-ring-ring-28972a50a0fcc67f":
         return COMPILER, "Reflected ring chamfer breaks a trim loop. See UpPart #27"
     if name == "horn-tori" and r["isolated_batch"]=="round66":
-        return INFRA, "B26 extra crossing on reflected full turn. Prior quarter arcs gave the same symptom"
+        return INFRA, "B26 extra hit inside a STEP face hole. See diagnostics/horn-ray"
     if name == "horn-tori" and r["isolated_batch"]=="round61":
         return TRANSLATION, "Full horn union refused with semicircles, quarter arcs had B26 extra crossing"
     if name == "horn-tori" and r["isolated_batch"]=="round48":

@@ -8,6 +8,8 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Horn-ray diagnosis](diagnostics/horn-ray/README.md) — B26 counts a torus exit 0.114109067 mm inside the cylinder. The inner STEP loop winds −1 at this hit, confirming the trim excludes it. Recheck trimmed_hits on a newer reader. No score change.
+
 [Round 66](observed/families/coverage/README.md#partdown-2-round-66)
 added eight strict passes on 0.2.0. Seven of nine pilots and the last cap chamfer passed live and on replay. All 24 spheroid Booleans and all 12 cap treatments now pass. The horn still has B26 and the ring chamfer reproduced [UpPart #27](https://github.com/pzfreo/uppart/issues/27).
 Combined remains **3,011/5,217**. The **1,120 isolated wins** comprise
