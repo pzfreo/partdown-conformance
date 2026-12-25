@@ -41,7 +41,13 @@ def stock(p):
                     blank = append(blank,plane(p),path(*loop),"extrude({plan},"+num(p["height"])+")")
                 return blank
             return append(blank,plane(p),path(*vertices),"extrude({plan},"+num(p["height"])+")")
-    return source(p)
+    try:
+        return source(p)
+    except Gap:
+        if p.get("kind") not in ("extrude","revolve"):
+            raise
+        from families.extensions import compact
+        return compact(p)
 
 
 def closed_round(p,t):
@@ -91,6 +97,16 @@ def turned_shell(p,f):
     """Retain both named end faces of the blank through the rotary cut."""
     h,a,b,t = p["height"],p["bottom"],p["top"],f["size"]
     require(h>2*t>0 and a>b>=0)
+    if not b and not f["points"]:
+        # Open the truncated cone from below, then restore the bottom slice.
+        smaller = shifted(p,[0,0,t])
+        radius = a*(h-t)/h
+        smaller.update(height=h-t,bottom=radius)
+        text = turned_shell(smaller,dict(size=t,points=[smaller["frame"]["origin"]]))
+        frame = p["frame"]
+        support = place(frame["origin"],[-v for v in frame["y"]],frame["x"])
+        base = path([0,0],[a,0],[radius,t],[0,t])
+        return append(text,support,base,"revolve({plan},axis:y,at:0)")
     height = h if f["points"] else h-t
     cap = "top"
     if f["points"]:

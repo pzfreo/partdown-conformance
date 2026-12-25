@@ -7,9 +7,9 @@ geometry coverage. A second successful version earns no additional ID.
 
 ## Results on UpPart 0.2.1
 
-**1,271 of 1,305 distinct cases passed at 1e-7** during live generation
-and standalone replay. The 42 rounds used 378 pilot IDs and 927
-expansion IDs. 67 cases exercise two different commands, so the
+**1,293 of 1,318 distinct cases passed at 1e-7** during live generation
+and standalone replay. The 44 rounds used 396 pilot runs and 931
+expansion runs. Nine pilots revisit earlier IDs. 67 cases exercise two different commands, so the
 command rows overlap. The final column counts distinct operation
 files in strict cases, including transformed requests.
 
@@ -17,17 +17,15 @@ files in strict cases, including transformed requests.
 | --- | ---: | ---: | ---: |
 | Fillet | 848 | 840 | 1650 |
 | Chamfer | 207 | 207 | 544 |
-| Shell | 114 | 94 | 171 |
+| Shell | 127 | 116 | 231 |
 | Sketch offset | 147 | 140 | 260 |
 | Extrusion draft | 56 | 56 | 112 |
 
 All these IDs had at least one corresponding edit file without the
-requested command. The original programs remain available. The 34 non-passes comprise
+requested command. The original programs remain available. The 25 non-passes comprise
 
 * 14 refusals involving nine [shell proximity selectors](../../diagnostics/shell-face/README.md),
   one tilted opening and four [disappearing arcs](../../diagnostics/arc-offset/README.md).
-* Nine B43 failures when the judge rotated the draft plane of tapered
-  shells ([UpPart #63](https://github.com/pzfreo/uppart/issues/63)).
 * Ten B15 failures on two spindles, a bore closed by an offset,
   a rounded corner, a nearly vanished end cap, a turned rim, three
   [groove lips](../../diagnostics/groove-classify/README.md) and a shell.
@@ -36,6 +34,13 @@ requested command. The original programs remain available. The 34 non-passes com
 For direct runs, a
 compiler declining a complete program is a refusal. Missing source
 is a translation gap. Neither contributes to the strict totals.
+
+The [drafted taper pilots](tapers/pilot/outcomes.csv) failed B43 on a
+rotated plane ([UpPart #63](https://github.com/pzfreo/uppart/issues/63)).
+The [turned pilots](turned/pilot/outcomes.csv) revisit those same nine
+IDs. The retry_of column links each replacement to its original manifest.
+Each must pass its own checks. Only a strict success can supersede an
+earlier non-pass in the inventory. Both runs remain available for replay.
 
 ## Recorded variants
 
@@ -85,6 +90,8 @@ is a translation gap. Neither contributes to the strict totals.
 | [Wider](wider.csv) | [8/9](wider/pilot/outcomes.csv) | [2/2](wider/expand/outcomes.csv) | 11 fillet |
 | [Ovals](ovals.csv) | [5/9](ovals/pilot/outcomes.csv) | [2/2](ovals/expand/outcomes.csv) | 8 fillet, 1 fillet+shell, 2 shell |
 | [Sealed](sealed.csv) | [9/9](sealed/pilot/outcomes.csv) | [5/5](sealed/expand/outcomes.csv) | 14 shell |
+| [Frustums](frustums.csv) | [9/9](frustums/pilot/outcomes.csv) | [3/3](frustums/expand/outcomes.csv) | 12 shell |
+| [Turned](turned.csv) | [9/9](turned/pilot/outcomes.csv) | [1/1](turned/expand/outcomes.csv) | 10 shell |
 
 More examples using [offset](parallels/pilot/cases/offset-cones-to-apex-3875dabc2acac1d0/02-offset.part) and [draft](drafts/pilot/cases/closing-drafts-64f793a18369079a/02-draft.part). The operations column counts attempts.
 A dash means no group qualified for expansion. The first circular
@@ -124,6 +131,11 @@ whether the parallel closes the central hole. Each has its own triple.
   centre, so the disk radius is the drum radius minus r. At t ≥ r
   the inner rounds vanish. Shell and seal the cylinder first, then
   round only its exterior. This preserves a sharp cylindrical cavity.
+  For a tapered shell, turn a straight side into a cylindrical blank
+  by a revolved cut. The surviving end disks retain the names of the
+  extrusion caps. A closed frustum gets its top slice back after shelling.
+  The [wall control](../../diagnostics/loft-wall/issue.md) checks normal
+  thickness on this construction and identifies a discrepancy on lofts.
 * **Offset.** Call the documented planar offset function. For solids
   of revolution, in a meridian the closest point on a ring is at the
   same azimuth. Distance therefore reduces to distance in the (r,z)

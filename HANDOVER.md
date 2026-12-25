@@ -8,6 +8,9 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Direct variants](observed/direct/README.md) on 0.2.1 now have **1293/1318** strict passes in both modes. All 22 turned shell runs passed. Nine replace earlier B43 failures in the distinct tally, with both manifests retained. The frustum, top and bottom opening and cone-base cases now have verified shell variants. No duplicate geometry credit.
+
+
 [Direct variants](observed/direct/README.md) on 0.2.1 now have **1271/1305** strict passes in both modes. All 14 ball and puck shells passed with real shell and fitted lids. Filed [UpPart #67](https://github.com/pzfreo/uppart/issues/67) for radial wall thickness on a circular loft. The [independent controls](diagnostics/loft-wall/issue.md) compare the same frustum made with a revolved cut. No duplicate geometry credit.
 
 

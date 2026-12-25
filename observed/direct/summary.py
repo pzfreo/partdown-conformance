@@ -4,7 +4,7 @@ from contextlib import redirect_stdout
 import csv
 from io import StringIO
 
-from check import archive
+from check import archive, read
 from inventory import HERE, OPS, main as inventory
 
 
@@ -16,14 +16,28 @@ def main():
         inventory()
     assert regenerated.getvalue() == (HERE/"coverage.csv").read_text(), "stale coverage.csv"
     attempted = {}
+    retries = []
     phases = Counter()
     groups = sorted(p.parent.parent.name for p in HERE.glob("*/pilot/outcomes.csv"))
     for name in groups:
+        manifest = {r["id"]:r for r in read(HERE/(name+".csv"))}
         for phase in ("pilot", "expand"):
             _, results, _ = archive(name, phase)
-            assert not attempted.keys() & results.keys(), f"duplicate case in {name}/{phase}"
-            attempted.update(results)
+            for i,result in results.items():
+                parent = manifest[i].get("retry_of")
+                if parent:
+                    retries.append((i,parent,result))
+                else:
+                    assert i not in attempted, f"duplicate case in {name}/{phase}"
+                    attempted[i] = (name,result)
             phases[phase] += len(results)
+    assert len({i for i,_,_ in retries})==len(retries)
+    for i,parent,result in retries:
+        name,previous = attempted[i]
+        assert parent==name and previous[1]!="1e-7"
+        if result==("pass","1e-7"):
+            attempted[i] = (name,result)
+    attempted = {i:v for i,(_,v) in attempted.items()}
     with (HERE/"coverage.csv").open(newline="") as f:
         entries = list(csv.DictReader(f))
     rows = [r for r in entries if r["variant_result"]]
@@ -33,7 +47,7 @@ def main():
     for r in rows:
         assert attempted[r["id"]][1] == r["variant_result"]
         assert int(r["original_calls"]) < int(r["original_edits"]), r["id"]
-    print(len(groups), "rounds,", phases["pilot"], "pilots,", phases["expand"], "expansions")
+    print(len(groups), "rounds,", phases["pilot"], "pilots,", phases["expand"], "expansions,", len(retries), "repeat IDs")
     print(len(attempted), "distinct cases,", Counter(tier for _,tier in attempted.values()))
     print(len({r["id"] for r in remaining}), "untried IDs with missing commands,",
           Counter(r["command"] for r in remaining))

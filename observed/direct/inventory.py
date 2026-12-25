@@ -38,7 +38,7 @@ def main():
                 if (folder/"outcomes.csv").is_file():
                     for op in row["command"].split("+"):
                         variants[folder].append(dict(row,command=op))
-    direct = {}
+    records = defaultdict(list)
     for folder,group in variants.items():
         with (folder/"outcomes.csv").open(newline="") as f:
             outcomes = {r["id"]:r for r in csv.DictReader(f)}
@@ -47,9 +47,21 @@ def main():
             if i not in outcomes:
                 continue
             m,n = count(folder/"cases"/i,op)
-            assert (i,op) not in direct
             assert m==n and (n>0 or outcomes[i]["outcome"]!="pass")
-            direct[i,op] = [m,n,outcomes[i]["result"],str((folder/"cases"/i).relative_to(HERE))]
+            values = [m,n,outcomes[i]["result"],str((folder/"cases"/i).relative_to(HERE))]
+            records[i,op].append((folder.parent.name,r.get("retry_of"),values))
+    direct = {}
+    for key, attempts in records.items():
+        # An explicitly linked second construction can supply the first strict
+        # result. A failed retry leaves the original outcome in the index.
+        (first,values), = [(name,v) for name,parent,v in attempts if not parent]
+        retries = [(parent,v) for _,parent,v in attempts if parent]
+        if retries:
+            (parent,retry), = retries
+            assert parent==first and values[2]!="1e-7"
+            if retry[2]=="1e-7":
+                values = retry
+        direct[key] = values
     w = csv.writer(sys.stdout,lineterminator="\n")
     w.writerow(["id","command","original_calls","original_edits","variant_calls","variant_edits","variant_result","variant_dir"])
     with (ROOT/"observed/families/coverage/cases.csv").open(newline="") as f:
