@@ -1,0 +1,9 @@
+partdown 2
+part "Two contacts" {
+  sketch block on xy(0) { core = rect(6 - 1,4,center:[(6 - 1) / 2,4 / 2]) }
+  main = extrude(block,3)
+  sketch foot on xy(0) { strip = rect(1,4 - 2,center:[6 - 1 / 2,(4 - 2) / 2]) }
+  flat = extrude(foot,3)
+  sketch slope on xy(0) { corner = polygon([[6 - 1,4 - 2],[6,4 - 2],[6 - 1,4]]) }
+  bevel = extrude(slope,3)
+}

@@ -1,0 +1,6 @@
+partdown 2
+part "Thread" {
+  frame spindle = place(origin:[0,0,0],z:[0,0,1],x:[1,0,0])
+  sketch thread on xz(0) { section = rect(1,2,center:[4.5,1.0]) }
+  body = sweep(thread,along:helix(pitch:3.0,turns:2.0,about:spindle))
+}

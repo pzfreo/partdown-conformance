@@ -202,3 +202,33 @@ vertical component. It cannot reach the top. Require the angle-specific
 diagnostic and a successful build of the original box.
 
 Run `python3 -B observed/rejections/check.py observed/rejections/planes audit planes`.
+
+## Short pitch and excessive contact distances
+
+[Selection](contacts/selection.csv) · [Pilot](contacts/pilot/outcomes.csv) · [Expansion](contacts/expand/outcomes.csv)
+
+PartUp 0.2.4 passed the first, upper middle and last sorted ID of
+each group, then all five additions, live and standalone. These
+[B18 probes](../../suite/contact_limits.py) have three different
+geometric reasons for rejection.
+
+* A screw rises by 2π times the specified rise per radian each turn.
+  With two turns and smaller pitch than axial profile height, adjacent
+  turns overlap. A [positive control](contacts/controls/thread.part)
+  of pitch 3, section 1 × 2 at mean radius 4.5, and two turns has
+  volume 2 × 4.5 × 4π = 36π mm³. PartUp reported 113.097 mm³.
+* A bevel of equal setback s on an upright corner needs at least s
+  of width on each adjacent face. Check the corresponding widths
+  for each of the three requested axes. The planar bevel cuts are
+  intersections of half-spaces. Put the largest first on the original
+  box and retain all three edge picks and distances. Require the
+  whole-face diagnostic.
+* For the unequal setback on x = w use distances a in Y and b in X.
+  Partition the remaining footprint into the full-depth core of width
+  w−b, the strip b × (d−a) and the triangle joining the contacts. Only
+  d−a is negative. Require the positive-length diagnostic. This tests
+  the signed geometry of the contacts. A [6 × 4 × 3 control](contacts/controls/unequal.part)
+  with a = 2 and b = 1 gave (24−1) × 3 = 69 mm³.
+
+Replay the archive audit with
+`python3 -B observed/rejections/check.py observed/rejections/contacts audit contacts`.

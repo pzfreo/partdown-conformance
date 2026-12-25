@@ -98,6 +98,24 @@ class TestDimensions(unittest.TestCase):
             with self.assertRaises(ValueError):
                 dimension(req)
 
+    def test_short_pitch_and_bevel_require_excess(self):
+        from math import tau
+        from rolling import WORLD
+        pts=[[4,0],[5,0],[5,2],[4,2],[4,0]]
+        thread=dict(kind="screw",frame=WORLD,profile=[[dict(line=pts[i:i+2]) for i in range(4)]],
+                    rise=1/tau,angle=2*tau)
+        self.assertEqual(dimension(thread)[0],"Short pitch")
+        box=dict(kind="box",frame=WORLD,size=[6,4,3])
+        two=dict(op="direct",a=box,action="chamfer_two",points=[[6,4,1.5],[6,2,1.5]],values=[5,1])
+        three=dict(op="direct",a=box,action="chamfer_distances",
+                   points=[[3,4,3],[6,2,3],[6,4,1.5]],values=[.5,.5,5])
+        self.assertEqual(dimension(two)[0],"Two contacts")
+        self.assertEqual(dimension(three)[0],"Three edges")
+        for req in (dict(thread,rise=3/tau),dict(thread,angle=tau),dict(two,values=[2,1]),
+                    dict(two,points=[[6,4,1.5],[3,4,1.5]]),dict(three,values=[.5,.5,2])):
+            with self.assertRaises(ValueError):
+                dimension(req)
+
     def test_unregistered_dimensions(self):
         for p in (dict(kind="cylinder",radius=0,height=0),
                   dict(kind="extrude",height=1)):
