@@ -12,7 +12,7 @@ fn main() {
         let mut fields = row.split(',');
         let (id, family) = (fields.next().unwrap(), fields.next().unwrap());
         assert!(by_id.insert(id, family).is_none());
-        families.entry(family).or_insert([0usize; 12])[0] += 1;
+        families.entry(family).or_insert([0usize; 13])[0] += 1;
     }
     assert_eq!(by_id.len(), 5217);
     let mut seen = BTreeSet::new();
@@ -34,6 +34,7 @@ fn main() {
                 "fail" => 2,
                 "unsupported" => 3,
                 "refused" => 9,
+                "timeout" => 12,
                 other => panic!("unknown judge outcome {other}"),
             }] += 1;
             counts[match review {
@@ -48,11 +49,11 @@ fn main() {
         }
     }
     println!(
-        "family,total,judge_pass,judge_fail,judge_unsupported,reviewed_pass,partup_issue,b_no_public_evidence,under_review,untested,judge_refused,a_documented_limit,c_translator_gap"
+        "family,total,judge_pass,judge_fail,judge_unsupported,reviewed_pass,partup_issue,b_no_public_evidence,under_review,untested,judge_refused,a_documented_limit,c_translator_gap,judge_timeout"
     );
-    let mut total = [0; 12];
+    let mut total = [0; 13];
     for (family, mut values) in families {
-        values[8] = values[0] - values[9] - values[1..4].iter().sum::<usize>();
+        values[8] = values[0] - values[12] - values[9] - values[1..4].iter().sum::<usize>();
         for (a, v) in total.iter_mut().zip(values) {
             *a += v;
         }
@@ -61,7 +62,7 @@ fn main() {
     print_row("TOTAL", total);
 }
 
-fn print_row(name: &str, values: [usize; 12]) {
+fn print_row(name: &str, values: [usize; 13]) {
     print!("{name}");
     for value in values {
         print!(",{value}");

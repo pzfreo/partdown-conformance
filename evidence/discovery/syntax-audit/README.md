@@ -21,11 +21,11 @@ request still requires a test, and an untested ID has no judge verdict.
 
 ## Edges first
 
-| Historical reason | Direct selector present | Verified passes through round 70 | Awaiting test |
-|---|---:|---:|---:|
-| Need aligned arms | 187 | 77 | 110 |
-| Edge selection on a composite | 142 | 64 | 78 |
-| Nonpolygonal edge selection | 124 | 86 | 38 |
+| Historical reason | Direct selector present | Verified passes through round 74 | Timeouts | Awaiting test |
+|---|---:|---:|---:|---:|
+| Need aligned arms | 187 | 102 | 1 | 84 |
+| Edge selection on a composite | 142 | 75 | 3 | 64 |
+| Nonpolygonal edge selection | 124 | 94 | 0 | 30 |
 
 Each of the 453 IDs has a file with `edges(near: …)`. The current body
 determines the selected edge. The point comes from Springcraft. No
@@ -33,7 +33,10 @@ aligned-box decomposition, polygonal approximation or construction
 history lookup is required. A sum of selections passes multiple witnesses
 to one finish. [Round 68](../../../results/pilot68/README.md) verified
 all 26 cases of three families. [Round 70](../../../results/pilot70/README.md)
-added 17 passes for a total of 227. The other 226 await testing. A selector alone cannot specify an
+added 17 passes for a total of 227. Rounds 73 and 74 bring the total to
+271 passes, four volume timeouts and 178 untested. The [argument audit](../../../tests/selectors.rs)
+checked all 1,000 points and 548 sizes exactly, including 179 multiple-edge
+edits. A selector alone cannot specify an
 independent second setback, a varying radius or the surface of a G2 blend.
 
 [Twenty public Partdown 2 files](near.csv) in four design repositories
@@ -112,7 +115,7 @@ The profile label is separate from the current whole-case review.
 
 ## Distinguishing evidence from coverage
 
-Through round 71 the original 891 and 30 oblique splits have label B.
+Through round 74 the original 891 and 30 oblique splits have label B.
 Of those 921, 897 have a raw unsupported verdict. Another 24 are
 smooth lofts with raw passes that did not test continuity. The 57
 earlier C cases and 42 later C profiles are distinct IDs. They supplied
@@ -123,3 +126,39 @@ The remaining 936 untested IDs with an incomplete or missing translation
 still need individual triage. These are outside the counts above. The
 source inventory reports 3,384 IDs with primary programs. This is a
 source availability figure, not a language expressivity percentage.
+
+## Argument review and version separation, 25 December 2026 UTC
+
+A second screen of distinct source contents in the [original snapshots](../snapshots.csv),
+[day 25 revisions](../dec25/files.csv) and [later survey](files.csv)
+found 5,826 version 2 and 873 version 3 sources with matching headers.
+The counts are lexical calls in those texts. Reading top-level arguments
+with nested lists preserved found the following.
+
+* Of 308 version 2 offsets, 288 two-argument calls were inside sketches.
+  Twelve outside used polygon or profile expressions. All eight edits of
+  faces provided bounding sketches, including six in the [bow](https://github.com/makesgamessteve-hash/fukuruma/blob/efa033feb4ac78a6abd2fe620bc20836355c043b/tools/models/jump_ship/bow.part.txt#L33-L41)
+  (23 December 2026, MIT) and two in the [face plate](../../solid-edit-gaps.md).
+  No direct mapping for 149 solid offsets or 78 whole-face edits followed.
+* Of 403 fillet and 207 chamfer calls, seven apparent list arguments
+  index a list by style to obtain a single value, as in the [housing](https://github.com/mwolf1989/gastrogarden/blob/0b6fcb41eaeca883e39bb74b3f93f7eaafd6bc2c/3d-druck/quelle_gn1_6/partdown/gehaeuse.part.txt#L56)
+  (23 December 2026, MIT). All three additional named arguments were
+  run_on. The 534 loft calls passed a single list. No continuity rule
+  can be inferred from the number of arguments.
+* Of 605 partially translated IDs in the earlier 891, 154 need an edge
+  plus a special treatment. These include 30 two-distance chamfers, 36
+  variable fillets, 24 G2, 24 conic and 40 setback blends. The other 451
+  comprise 149 whole-body offsets, 258 face edits and 44 face blends.
+  The [version 3 pilots](../../../pilots/v3/README.md) explore the two-distance
+  case separately. No version 2 verdict changes.
+* Seven further [PartCAD fixtures](https://github.com/partcad/partcad-3d-builds/tree/62791fb8f6d6bdc8419730d6885f72a7392fd8f9/tests)
+  (24 December 2026, Apache-2.0) declare version 2. None uses these finishes,
+  lofts or offsets. No paired STEP here.
+
+The [updated feature guide](https://github.com/pzfreo/partup/blob/1c9884b5c9ca3851a5b67282f9b3f691965f129f/docs/guide/partdown-2/reference/features.md#L41)
+(25 December 2026, Apache-2.0) describes draft during extrusion or a
+blind cut. Springcraft requests draft of existing faces. Only
+drafts-c92097cfdb286424 selects all four walls among 64 requests.
+Rebuilding even that stock as a tapered extrusion would bypass the
+[requested edit](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/run.rs#L1296-L1300).
+All links above were accessed on 25 December 2026 UTC.

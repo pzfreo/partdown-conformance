@@ -1,5 +1,46 @@
 # Handover
 
+## Partdown 3 fallback pilots, 25 December 2026 UTC
+
+Use Partdown 2 first under the revised [policy](AGENTS.md). Track version
+3 separately and count each ID once. [Nine standalone candidates](pilots/v3/README.md)
+cover unequal chamfers on polygon prisms, elliptic drums and half cylinders.
+All reached the chamfer call and stopped at the named argument on PartUp
+0.2.5. The named-face control also rejected the published form. Filed
+[PartUp #99](https://github.com/pzfreo/partup/issues/99). The 30 polygon
+cases are in the earlier 891. Three have version 3 pilot programs. No
+version 3 judge passes or reclassifications. Confirm distance order and
+selector composition before expansion. Verify with the plate control
+and the existing nine sources when support is available.
+
+A separate version 3 lead covers 37 additional closed-shell candidates
+across six families. The [public egg](https://github.com/qiaob/3d-resources/blob/dfeb3f64b5474cdd85e5fc1255598ecbba57eb80/print/articulated/dance-spider-robot/source/egg.part.txt#L7)
+(MIT, committed and accessed 25 December 2026 UTC) uses shell with
+wall alone. Confirm the version 2 evidence and wall direction first.
+The published assembly did not establish a matched egg surface.
+
+## Rounds 73 and 74, 25 December 2026 UTC
+
+[Positional edge requests](results/pilot74/README.md) added 44 passes
+and four unresolved volume timeouts. Both readers timed out. Primary
+worker restarts now preserve case indices. Replay rejects ambiguous or
+mixed recordings. All 453 historical edge IDs have direct selectors,
+271 passed, four timed out and 178 remain untested. The [argument review](evidence/discovery/syntax-audit/README.md)
+distinguishes the selector from the 154 special treatments among the 891.
+
+The mixed 0.2.4 and 0.2.5 ledger now has 3,743 assessed, 2,763 passes,
+29 PartUp issues, 921 B, 30 under review and 1,474 untested. No full run,
+CI or push. Next version 2 pilots can cover the chamfer and fillet
+across part of a hole mouth plus drafted box rims at the corner radius.
+Keep the new version 3 probes outside that ledger.
+
+## Round 72, 25 December 2026 UTC
+
+All 11 elliptical finish requests passed on PartUp 0.2.5. B18 verified
+three required refusals past the curvature limit. All eight foot and
+bore edits passed at 1e-7. All 22 primary programs matched. The next
+round covers the three historical positional edge groups.
+
 ## Round 71, 25 December 2026 UTC
 
 [Cardinal ellipses](results/pilot71/README.md) add 32 complete program sets

@@ -7,8 +7,12 @@ what Partdown can express and how accurately PartUp compiles it. Report
 these two questions separately. Keep failures and unsupported cases visible.
 
 Springcraft supplies the inputs, mathematical checks, tolerances and judge.
-Each modelling request must go through a readable standalone Partdown 2
-file that another compiler could run. Invoke the existing PartUp build CLI.
+Each modelling request must go through a readable standalone Partdown
+file that another compiler could run. Prefer Partdown 2. Use Partdown 3
+only for an operation without a faithful Partdown 2 expression after
+reviewing the public evidence. Record the missing semantics and evidence
+for each fallback. Track both versions separately and count each ID only
+once in combined coverage. Invoke the existing PartUp build CLI.
 Quiddity independently reads and measures only the exported STEP. Never
 bypass the language with a CAD session or call a kernel to create, repair
 or edit geometry in the harness. Keep STEP input fixtures opaque.

@@ -49,3 +49,12 @@ target/release/partdown-corpus run results/round70/selection.ids target/repeat-r
 All eight post-foot chamfers and nine polyhedron fillets passed at
 1e-7. All 34 standard sources matched the builds. All 30 split cases
 are unsupported on the standard path and carry label B.
+
+## Scope clarification, 25 December 2026 UTC
+
+[PartUp #98](https://github.com/pzfreo/partup/issues/98) is closed. The
+[updated reference](https://github.com/pzfreo/partup/blob/1c9884b5c9ca3851a5b67282f9b3f691965f129f/docs/guide/partdown-2/reference/features.md#L204)
+(25 December 2026, Apache-2.0, accessed the same day) now explicitly
+limits PartUp splits to principal planes with an optional signed offset.
+That resolves the implementation question. A general Partdown 2 language
+restriction remains unestablished, so retain B for these 30 requests.

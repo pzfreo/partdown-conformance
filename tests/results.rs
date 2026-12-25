@@ -229,7 +229,7 @@ fn paired_reports_retain_both_marks_and_hashes() {
             .as_array()
             .unwrap()
             .iter()
-            .filter(|c| c["outcome"] == "fail")
+            .filter(|c| c["outcome"] == "fail" || c["outcome"] == "timeout")
             .collect();
         if misses.is_empty() {
             continue;

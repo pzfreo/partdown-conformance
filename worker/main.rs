@@ -89,13 +89,50 @@ struct Compiler {
     positions: Option<Vec<usize>>,
     version: String,
     root: PathBuf,
-    replay: Option<PathBuf>,
+    replay: Option<Recording>,
     case: usize,
     call: usize,
     step_input: bool,
     normals: bool,
     closest: bool,
     screw: bool,
+}
+
+struct Recording {
+    metadata: String,
+    cases: std::collections::BTreeMap<usize, PathBuf>,
+}
+
+impl Recording {
+    fn open(session: &Path) -> std::io::Result<Self> {
+        let mut metadata = None;
+        let mut cases = std::collections::BTreeMap::new();
+        for worker in fs::read_dir(session)? {
+            let root = worker?.path();
+            let version = fs::read_to_string(root.join("version.txt"))?;
+            if metadata.get_or_insert_with(|| version.clone()) != &version {
+                return Err(std::io::Error::other("mixed recording configurations"));
+            }
+            for entry in fs::read_dir(root)? {
+                let entry = entry?;
+                if !entry.file_type()?.is_dir() {
+                    continue;
+                }
+                let index = entry
+                    .file_name()
+                    .to_string_lossy()
+                    .parse::<usize>()
+                    .map_err(|_| std::io::Error::other("unexpected case folder"))?;
+                if cases.insert(index, entry.path()).is_some() {
+                    return Err(std::io::Error::other("ambiguous recorded case index"));
+                }
+            }
+        }
+        Ok(Self {
+            metadata: metadata.ok_or_else(|| std::io::Error::other("empty recording"))?,
+            cases,
+        })
+    }
 }
 
 // The upstream Remote starts a replacement with a reset command. Resume at
@@ -138,16 +175,7 @@ impl Compiler {
                 parent = args.next().ok_or("missing archive directory")?.into();
             } else if arg == "--replay" {
                 let session = PathBuf::from(args.next().ok_or("missing replay directory")?);
-                let mut dirs = fs::read_dir(session).map_err(|e| e.to_string())?;
-                let source = dirs
-                    .next()
-                    .ok_or("empty replay directory")?
-                    .map_err(|e| e.to_string())?
-                    .path();
-                if dirs.next().is_some() || !source.join("version.txt").is_file() {
-                    return Err("expected one uninterrupted recorded session".into());
-                }
-                replay = Some(source);
+                replay = Some(Recording::open(&session).map_err(|e| e.to_string())?);
             } else if arg == "--occt-recording" {
                 let map = args.next().ok_or("missing index map")?;
                 positions = Some(
@@ -176,9 +204,7 @@ impl Compiler {
             }
         }
         let (version, reader_name) = if let Some(helper) = &secondary {
-            let path: &PathBuf = replay.as_ref().ok_or("OCCT requires a recording")?;
-            let metadata =
-                fs::read_to_string(path.join("version.txt")).map_err(|e| e.to_string())?;
+            let metadata = &replay.as_ref().ok_or("OCCT requires a recording")?.metadata;
             let mut lines = metadata.lines();
             let version = lines.next().ok_or("missing compiler version")?.to_owned();
             if lines.next() != Some("Quiddity 0.7.3") {
@@ -216,11 +242,7 @@ impl Compiler {
             }
             (version, "Quiddity 0.7.3".to_owned())
         };
-        let case = if secondary.is_some() {
-            last_recorded_case(&parent).map_err(|e| e.to_string())?
-        } else {
-            0
-        };
+        let case = last_recorded_case(&parent).map_err(|e| e.to_string())?;
         let root = parent.join(format!(
             "{}-{}",
             std::process::id(),
@@ -276,7 +298,7 @@ impl Compiler {
                 .positions
                 .as_ref()
                 .map_or(self.case, |map| map[self.case]);
-            base.join(format!("{index:05}/{:04}", self.call))
+            base.cases[&index].join(format!("{:04}", self.call))
         });
         fs::create_dir_all(&dir).expect("cannot create build directory");
         let mut doc = Document::default();
@@ -664,4 +686,32 @@ mod tests {
             assert_eq!(e.kind, Kind::Unsupported);
         }
     }
+}
+
+#[test]
+fn restarted_recordings_require_unique_indices_and_same_configuration() {
+    let parent = env::temp_dir().join(format!(
+        "partdown-recording-{}-{}",
+        std::process::id(),
+        SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_nanos()
+    ));
+    let first = parent.join("one");
+    let next = parent.join("two");
+    fs::create_dir_all(first.join("00000")).unwrap();
+    fs::create_dir_all(next.join("00001")).unwrap();
+    for root in [&first, &next] {
+        fs::write(root.join("version.txt"), "version").unwrap();
+    }
+    let recording = Recording::open(&parent).unwrap();
+    assert_eq!(recording.cases[&1], next.join("00001"));
+    assert_eq!(last_recorded_case(&parent).unwrap(), 1);
+    fs::write(next.join("version.txt"), "other").unwrap();
+    assert!(Recording::open(&parent).is_err());
+    fs::write(next.join("version.txt"), "version").unwrap();
+    fs::create_dir(next.join("00000")).unwrap();
+    assert!(Recording::open(&parent).is_err());
+    fs::remove_dir_all(parent).unwrap();
 }

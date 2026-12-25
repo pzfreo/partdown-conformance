@@ -1,0 +1,86 @@
+//! Separate source candidates for requests without an evidenced Partdown 2 edit.
+//! No scoring or construction of the expected shape.
+use brep_conformance::generate::{self, Act};
+use std::{env, fs, path::PathBuf};
+
+fn point(p: [f64; 3]) -> String {
+    format!("[{} mm, {} mm, {} mm]", p[0], p[1], p[2])
+}
+
+// These three stock profiles contain lengths only. Only annotate literal
+// dimensions inside the known profile expression, never names or indices.
+fn profile(expr: &str) -> String {
+    assert!(
+        ["path(", "ellipse("]
+            .iter()
+            .any(|prefix| expr.starts_with(prefix))
+    );
+    let mut out = String::new();
+    for word in expr.split_inclusive(|c: char| !c.is_ascii_digit() && c != '.' && c != '-') {
+        let (value, sep) = word.split_at(word.len() - 1);
+        out.push_str(value);
+        if !value.is_empty() {
+            value.parse::<f64>().unwrap();
+            out.push_str(" mm");
+        }
+        out.push_str(sep);
+    }
+    out
+}
+
+fn main() {
+    let out = PathBuf::from(env::args().nth(1).expect("output directory"));
+    fs::create_dir_all(&out).unwrap();
+    let mut cases = generate::cases(1);
+    cases.sort_by(|a, b| a.id.cmp(&b.id));
+    for family in [
+        "chamfer-uneven",
+        "chamfer-two-elliptic-drum",
+        "chamfer-half-cylinder-straight-distances",
+    ] {
+        let group = cases
+            .iter()
+            .filter(|c| {
+                c.family == family && c.feature.as_ref().is_some_and(|f| f.act == Act::ChamferTwo)
+            })
+            .collect::<Vec<_>>();
+        assert!(group.len() >= 3);
+        for i in [0, group.len() / 2, group.len() - 1] {
+            let c = group[i];
+            let f = c.feature.as_ref().unwrap();
+            let (&[edge, face], &[d2]) = (f.points.as_slice(), f.radii.as_slice()) else {
+                panic!("{}", c.id)
+            };
+            let source = fs::read_to_string(format!("suite/cases/{}/base.part", c.id)).unwrap();
+            let lines = source.lines().collect::<Vec<_>>();
+            let [
+                "partdown 2",
+                "part \"Springcraft\" {",
+                "  sketch plan0_0 on xy(0) {",
+                outline,
+                "  }",
+                extrusion,
+                "}",
+            ] = lines.as_slice()
+            else {
+                panic!("{}", c.id)
+            };
+            let shape = profile(outline.strip_prefix("    loop0_0_0 = ").unwrap());
+            let h = extrusion
+                .strip_prefix("  solid0 = extrude(plan0_0, ")
+                .unwrap()
+                .strip_suffix(')')
+                .unwrap()
+                .parse::<f64>()
+                .unwrap();
+            let text = format!(
+                "partdown 3\npart \"Springcraft\" {{\n  sketch plan on xy {{\n    outline = {shape}\n  }}\n  stock = extrude(plan, {h} mm)\n  bevel = chamfer(edges(near: {}), [{} mm, {d2} mm], along: stock.near({}))\n}}\n",
+                point(edge),
+                f.size,
+                point(face)
+            );
+            fs::write(out.join(format!("{}.part", c.id)), text).unwrap();
+            println!("{}", c.id);
+        }
+    }
+}

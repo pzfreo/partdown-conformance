@@ -1,4 +1,7 @@
-# Partdown 2 conformance
+# Partdown conformance
+
+The scored suite uses Partdown 2. [Partdown 3 fallback pilots](pilots/v3/README.md)
+are tracked separately where the Partdown 2 evidence leaves a gap.
 
 The [case inventory](suite/inventory.csv) covers all **5,217 Springcraft 3.1.1 IDs**.
 Each directory in [suite/cases](suite/cases) records the requested operation, any
@@ -20,11 +23,11 @@ All 163 [STEP import cases](results/partup-025.md) passed on PartUp 0.2.5,
 including 33 NIST files. The NIST checks cover import and solid validity.
 
 [Reviewed outcomes](results/README.md) follow the [case review rules](AGENTS.md#case-outcomes).
-Of 3,684 assessed cases, 2,708 passed review, 29 reproduce two
-PartUp issues and 921 have [insufficient evidence](evidence/discovery/syntax-audit/README.md). Twenty-six
-remain under investigation and 1,533 are untested. [Family counts](results/families.csv)
+Of 3,743 assessed cases, 2,763 passed review, 29 reproduce two
+PartUp issues and 921 have [insufficient evidence](evidence/discovery/syntax-audit/README.md). Thirty
+remain under investigation and 1,474 are untested. [Family counts](results/families.csv)
 combine the latest evidence per ID across 0.2.4 and 0.2.5. The [0.2.5 verification](results/partup-025.md)
-covers 245 previous compiler issues. Rounds 34–71 add 1,139 new cases
+covers 245 previous compiler issues. Rounds 34–74 add 1,198 new cases
 on that release. This includes 528 [unsupported requests](evidence/operation-gaps.md)
 and 24 [lofts with creased joins](results/pilot44/README.md) that the
 available judge checks did not detect.
@@ -135,8 +138,8 @@ failures or unsupported cases. Inspect the case outcomes.
   preserve input.part, any required input.step, output.step when produced,
   stdout and stderr. A missing translation gets unsupported.txt.
   The judge enforces a 60-second call limit. A worker restart can separate
-  a session into multiple directories. Replay requires an uninterrupted
-  recording.
+  a session into multiple directories. Replay checks that the worker configurations agree and that each
+  recorded case index identifies exactly one folder.
 * Replay checks the selection and each requested program against the
   archived bytes, recompiles the saved inputs in a new directory and
   compares every case outcome and result. It never uses a saved STEP
@@ -151,7 +154,7 @@ failures or unsupported cases. Inspect the case outcomes.
   flag also activates optional normal checks in other families. Earlier
   selections omit it. For round 67 use both `--normals` and `--closest`
   to measure nearest points. Round 68 uses the same two flags. Add
-  `--screw` for rounds 69–71. Replay checks
+  `--screw` for rounds 69–74. Replay checks
   that the capability flags match the original report.
 * Quiddity checks exported solids, volume, area, centroid, inertia, bounds,
   ray hits and point classification. The harness aggregates measurements
@@ -186,10 +189,10 @@ bash build-occt.sh
 target/release/partdown-corpus second-opinion target/recording target/second
 ~~~
 
-The command requires an uninterrupted Quiddity recording including
+The command requires a uniquely indexed Quiddity recording including
 calibration, case order, judge report, inputs, diagnostics and exports.
 A report alone cannot reproduce a measurement. It selects only raw
-`fail` verdicts, rechecks the standalone source and any STEP input against
+`fail` and `timeout` verdicts, rechecks the standalone source and any STEP input against
 the requested operation, and reuses each saved output without launching
 PartUp. It runs the pinned judge with its existing limits. The second
 reader never creates, edits or re-exports test geometry. STEP loading uses

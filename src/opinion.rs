@@ -30,10 +30,10 @@ pub fn compare(old: &Path, dir: &Path) -> ResultBox<()> {
     let misses: Vec<_> = original
         .iter()
         .enumerate()
-        .filter(|(_, r)| r["outcome"] == "fail")
+        .filter(|(_, r)| r["outcome"] == "fail" || r["outcome"] == "timeout")
         .collect();
     if misses.is_empty() {
-        return Err("no failed cases in this recording".into());
+        return Err("no failures or timeouts in this recording".into());
     }
     let worker = env::current_exe()?.with_file_name("partup-springcraft");
     if !worker.with_file_name("occt-measure").is_file() {
