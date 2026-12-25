@@ -8,6 +8,9 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Direct variants](observed/direct/README.md) on 0.2.1 now have **570/583** strict passes in both modes. All 60 sequential edit cases passed, including 40 testing both fillet and chamfer. Count those cases once per ID in summaries. No duplicate geometry credit.
+
+
 [Direct variants](observed/direct/README.md) on 0.2.1 now have **510/523** strict passes in both modes. All 20 L outlines and 19 drilled plate parallels passed. The residual B15 ambiguity affects e6f7afc6cf60f80f, already credited via round 69. No duplicate geometry credit.
 
 
