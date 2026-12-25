@@ -236,9 +236,9 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
-    if batch=="round92":
+    if batch in ("round92","round93"):
         from families.projected import render
-        return render(req)
+        return render(req,extend=batch=="round93")
     if batch=="round91":
         if req.get("kind")=="extrude" or req.get("action")=="chamfer_two":
             from families.drum import render

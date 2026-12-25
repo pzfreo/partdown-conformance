@@ -125,6 +125,10 @@ def blocker(r, controls):
     if name == "sweeps-spline" or name.endswith("-sweep-path-caps"):
         return EVIDENCE, "Nonplanar cubic path with prescribed section transport. See diagnostics/curve-inventory"
     if name=="spline-prisms":
+        if i=="spline-prisms-b7f34ce861a18637":
+            return INFRA, "Moved intersection exceeded 60 s live. Standalone passed. See round 93"
+        if i=="spline-prisms-e208828cf6a3dadf":
+            return TRANSLATION, "Near-aligned difference refused at the lower cap. Isolate the split before attributing a defect"
         if r["isolated_batch"]=="round92":
             return TRANSLATION, "Projected prisms exported. Near-aligned union fails on a face split. Try a different Boolean construction"
         return TRANSLATION, "Project tilted cubic lofts, continuing the polynomial before clipping to its sector. See diagnostics/projected"

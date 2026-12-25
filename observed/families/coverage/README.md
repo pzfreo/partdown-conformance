@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,388 isolated wins comprise the previous 343
-and 1,045 additional passes below. Of 1,729 combined unsupported IDs,
-1,341 now have a strict isolated win and 388 remain open. Another
+distinct strict wins outside the combined passes. The 1,395 isolated wins comprise the previous 343
+and 1,052 additional passes below. Of 1,729 combined unsupported IDs,
+1,348 now have a strict isolated win and 381 remain open. Another
 14 came from 14 refusals and 33 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 390 unresolved modelling cases.
-The historical family ledger contains 1,361 isolated wins because
+covers all 5,217 cases, leaving 383 unresolved modelling cases.
+The historical family ledger contains 1,368 isolated wins because
 27 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,437 IDs in the post-combined trials. A blank means no
+path for the 1,446 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -46,9 +46,9 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 390 open modelling IDs after round 92, 290 need language evidence,
-84 have translation work available through projected cubic profiles,
-six have compiler blockers and 10
+Of 383 open modelling IDs after round 93, 290 need language evidence,
+76 need translation work,
+six have compiler blockers and 11
 need infrastructure investigation. The [14 skew bevels](../../../diagnostics/skew-setbacks/README.md) require variable ruling lengths. The
 affine cones, helices, threads and lofts previously blocked on #18 and
 #20 have independent constructions in rounds 73–75. These tests do
@@ -148,6 +148,33 @@ PARTDOWN_SMALL_CORNER=small-unit python3 -B observed/families/rims.py target/sma
 original/target/release/examples/operation_inputs |
   python3 -B observed/families/check_uneven.py --small-unit observed/families/coverage/round87/small-unit
 python3 -B observed/families/expansion_audit.py --small-corner --middle-corner --small-unit
+~~~
+
+## Partdown 2 round 93
+
+[Live](round93/live.csv) · [Standalone](round93/replay.csv) · [Credited results](round93/outcomes.csv) · [Expansion audit](expansions93.csv)
+
+Group the [remaining prism pairs](../../../diagnostics/projected/screen.csv)
+by the number of spans continued past a knot and clipped to their
+original sectors. The 1–2 span group passed 3/3. Both the 3–4 and
+5–8 span groups passed 2/3 in both modes on PartUp 0.2.3.
+The former includes a refused difference at a relative rotation of
+0.000001 rad (e208828cf6a3dadf). In the latter, the moved intersection
+in b7f34ce861a18637 timed out live and passed on replay. Retain
+the timeout in the ledger. Only the first group qualifies for expansion.
+Independent evaluation of all 18 operands gave a maximum discrepancy
+below 3.31 × 10⁻¹¹ mm. Timing can vary. The runner reports any
+live versus replay disagreement.
+
+~~~sh
+python3 -B observed/families/rims.py target/pairs93 --pilot round93 --jobs 3
+for arg in 1 2; do
+  which=first
+  if [ "$arg" = 2 ]; then which=second; fi
+  grep '^round93,' observed/families/coverage/selection.csv | cut -d, -f3 |
+    original/target/release/examples/curve_inputs "--$which" |
+    python3 -B diagnostics/projected/check.py "$arg" observed/families/coverage/round93
+done
 ~~~
 
 ## Partdown 2 round 92

@@ -469,11 +469,18 @@ def audit(index_only=False, generators=False, through=len(ROUNDS)):
         outcomes = by_id(folder / "outcomes.csv")
         ids, extra = plan(name)
         assert outcomes.keys() == ids.keys()
-        if name=="round92":
+        if name in ("round92","round93"):
             live=by_id(folder/"live.csv")
-            assert live.keys()==ids.keys()
+            replay=by_id(folder/"replay.csv") if name=="round93" else outcomes
+            assert live.keys()==replay.keys()==ids.keys()
             for i,r in outcomes.items():
-                assert (r["outcome"],r["result"])==(live[i]["outcome"],live[i]["result"])
+                if name=="round93" and i=="spline-prisms-b7f34ce861a18637":
+                    # Keep the live timeout uncredited despite a successful replay.
+                    assert live[i]==r and r["outcome"]==r["result"]=="timeout"
+                    assert (replay[i]["outcome"],replay[i]["result"])==("pass","1e-7")
+                else:
+                    assert (r["outcome"],r["result"])==(live[i]["outcome"],live[i]["result"])
+                    assert r==replay[i]
         repeated = seen.keys() & ids.keys()
         prior, expected = retries.get(name, (None, 0))
         if name in revisits:
@@ -511,7 +518,7 @@ def audit(index_only=False, generators=False, through=len(ROUNDS)):
                 from families.uneven import audit
                 audit(record,index.parent)
                 continue
-            if name=="round92":
+            if name in ("round92","round93"):
                 from families.projected import audit
                 audit(record,index.parent)
                 continue
