@@ -21,6 +21,7 @@ def main():
     seen = {}
     for sub,category,kind in (("exchange","STEP fixture","1e-7"),
                               ("exchange/components","STEP fixture","1e-7"),
+                              ("exchange/recovery","STEP fixture","1e-7"),
                               ("exchange/chains","STEP fixture","1e-7"),
                               ("exchange/surfaces","STEP fixture","1e-7"),
                               ("rejections/limits","unverified rejection policy","refused-as-required"),
@@ -36,7 +37,7 @@ def main():
                               ("rejections","unverified rejection policy","refused-as-required"),
                               ("rejections/meridians","unverified rejection policy","refused-as-required")):
         selection = read(sub+"/selection.csv")
-        phases=("pilot",) if sub=="exchange/components" else ("pilot","expand")
+        phases=("pilot",) if sub in ("exchange/components","exchange/recovery") else ("pilot","expand")
         assert {r["phase"] for r in selection.values()}==set(phases)
         for phase in phases:
             base = Path(sub)/phase
@@ -53,7 +54,9 @@ def main():
                 group=selection[i]["family"]
                 blocked=(sub=="rejections/folds" and (group=="Retrace" or
                          group=="Dip" and not i.endswith("013117eb896de564")))
-                if (blocked or (sub=="rejections/planes" and group=="Crossed outline")
+                if (blocked or (sub=="exchange/recovery" and
+                                (group=="Crossed bores" or i.startswith("fixture-void-outside-")))
+                            or (sub=="rejections/planes" and group=="Crossed outline")
                             or (sub=="rejections/joints" and group=="Crossing arc")):
                     assert all((r[i]["outcome"],r[i]["result"])==("unsupported","unsupported")
                                for r in (live,replay))

@@ -14,6 +14,8 @@ This merge incorporates the public evidence record from f7662f76 and the owner's
 
 ## Resume here
 
+[STEP recovery](observed/exchange/README.md#held-geometry-collapsed-edges-and-machined-plates) on PartUp 0.2.4 added two strict fixtures and three separate NIST validity passes. All three plate boundary integrals matched standalone export measures. Retain the [STC09 metadata difference](diagnostics/nist/README.md#plate-check). The external void and three crossed-bore solids remain unsupported. Across builds, **4,608 strict, 186 required refusals and four NIST validity passes** give 4,798/5,217 (91.97%). Open counts are 325 modelling, 31 exchange and 63 rejection. No full benchmark, CI or push.
+
 [Shared-edge tests](observed/rejections/joints/selection.csv) added eight required refusals on 0.2.4. The three crossed arcs remain unsupported. [Position audit](observed/position.py) now counts 4,606 strict geometry passes, 186 required refusals and one NIST validity result across builds. Together 4,793/5,217 (91.87%). The 424 open IDs comprise 309 evidence gaps, 87 translation gaps, 21 infrastructure cases and seven blocked by compiler defects. No full benchmark, CI or push.
 
 Correction to the earlier supplement audit below. The [fixture definitions](upstream/suite/src/generate/files.rs) explicitly allow the held components of an incomplete assembly and require recovery of the box with a collapsed edge. Both are translation work. The external void still needs invalid-input handling. The exchange adapter tests remain distinct from native STEP support.

@@ -29,3 +29,33 @@ This is a possible mesh transport for a future validity pilot. Verify
 the exported triangulation before giving any credit. Native STEP input
 remains [PartUp #80](https://github.com/pzfreo/partup/issues/80).
 No compiler or benchmark was run for this inventory.
+
+## Plate check
+
+The three public NIST 09 inputs came from the same pinned archive.
+Run `python3 -B diagnostics/nist/plate_mass.py` after the upstream fetch.
+This calculation shares the STEP loop reader with the adapter. It
+integrates the boundaries independently of Partdown construction and
+does not read the judge's expected values.
+
+Each circular segment adds signed area r²(θ−sin θ)/2 to the chord
+polygon. Extruding the lower net area A with total perimeter P through
+height h gives volume Ah and area 2A+Ph. For each blind recess subtract
+its area times depth and add its perimeter times depth to the area.
+Opening a cylindrical bore of radius r to radius R at 45° removes an
+additional π(R−r)²(R+2r)/3. Replace its cylindrical strip and planar
+annulus with the frustum lateral area π(R+r)√2(R−r).
+
+| Source | Integral volume mm³ | Integral area mm² |
+| --- | ---: | ---: |
+| AP203 FTC09 | 136445.104825 | 96614.233801 |
+| AP242 FTC09 | 136445.105230 | 96614.234052 |
+| AP242 STC09 | 136445.104792 | 96614.233842 |
+
+All three standalone PartUp 0.2.4 exports measured within 2 × 10⁻⁹
+of the respective unrounded values using the original oval_mass
+example. The [STC09 metadata](../../upstream/nist/validation.json)
+reports 136465.160887 and 96625.815363. These differ from the boundary
+integrals by about 0.015% and 0.012%. The original judge reports agreement
+at 0.1% for information and scores only reading and geometric validity.
+No metadata or tolerances changed.

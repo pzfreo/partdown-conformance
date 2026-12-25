@@ -40,6 +40,8 @@ def main():
         if row["supplement_result"]:
             continue
         classification, investigation = OPEN[i.rsplit("-", 1)[0]]
+        if i in {"step-nist-33db9c42986be45a", "step-nist-142dd325c6ba7ca2", "step-nist-3fab46a21611ff6d"}:
+            investigation = "CTC03 has multiple drilling directions. Reconstruct intersecting cuts before the validity test"
         if i == "step-nist-521a271867ce2368":
             investigation = "Check mesh transport of 3368 oriented triangles. See diagnostics/nist"
         counts[classification] += 1

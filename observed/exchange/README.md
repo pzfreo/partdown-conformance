@@ -133,3 +133,40 @@ before a fresh pilot. The offline audit requires only the recordings.
   and area 5474.47868298 mm². PartUp info displayed 5129.386 mm³.
 
 Use `python3 -B observed/exchange/check.py observed/exchange/components audit components`.
+
+## Held geometry, collapsed edges and machined plates
+
+[Selection](recovery/selection.csv) · [Live](recovery/pilot/live.csv) · [Standalone](recovery/pilot/outcomes.csv) · [Plate reader](plate.py)
+
+The nine pilots use the three remaining incomplete or malformed inputs,
+all three public NIST 09 plates with parallel bores and the three CTC03
+files with crossed bores. No additional 09 file remains. On PartUp 0.2.4
+the first group passed twice at 1e-7, the second group passed all three
+Q1/Q2 tests, and the third group is unsupported. Keep the missing
+invalid-shell check separate from the successful repairs.
+
+The [input contracts](../../upstream/suite/src/generate/files.rs)
+accept the two held components of the incomplete assembly. Check every
+station including the occurrence with no product. A placement alone
+cannot supply a missing product. The held post adds 250π mm³ and
+150π mm² to the 6000 mm³ block with area 2200 mm². The second fixture
+requires a solid. Contract only a straight segment whose two distinct
+vertices coincide exactly and whose vector magnitude is zero. Verify
+both opposite uses and the original directed loops before simplifying
+the planar boundaries. No material is added or removed. The third
+fixture has a void clear of its enclosing shell. Dropping the void
+would violate the contract.
+
+For a plate, use the solid representation context to convert lengths to
+millimetres. Project each horizontal loop into (x,−z), preserving
+oriented curve sense. Check matched boundaries on both faces. Use a
+single circle for a closed rim even when one face splits it in two.
+Extrude the outside boundary to the upper plane. Subtract the 34
+through openings, including four revolved countersinks, then cut the
+two pockets to their actual floor planes. Validate opposite edge uses.
+The CTC03 solids have several cylinder axes, so the single direction
+construction does not apply.
+
+Run `python3 -B observed/exchange/check.py observed/exchange/recovery audit recovery`.
+The [independent integrals](../../diagnostics/nist/README.md#plate-check)
+check dimensions separately from the NIST validity score.

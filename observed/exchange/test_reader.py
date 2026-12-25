@@ -59,6 +59,46 @@ class ReaderTests(unittest.TestCase):
         with self.assertRaises(worker.Gap):
             program(text.replace("#226,#244","#226,#240"))
 
+    def test_held_occurrences(self):
+        text = self.fixture("assembly-naming-a-missing-part")
+        def program(data):
+            return render(dict(op="read",text=data))
+        self.assertEqual(program(text).count(" = extrude("),2)
+        self.assertEqual(program(text.replace("#9999","#230")).count(" = extrude("),3)
+        with self.assertRaises(worker.Gap):
+            program(text.replace("#226,#244","#226,#240"))
+        with self.assertRaises(worker.Gap):
+            program(text.replace("#9999","#252"))
+
+    def test_only_collapsed_edge_can_be_removed(self):
+        text = self.fixture("box-zero-length-edge")
+        self.assertIn("extrude(plan0,30.0)",render(dict(op="read",text=text)))
+        for broken in (text.replace("#70,0.);","#70,1.);"),
+                       text.replace("#73,.F.","#73,.T."),
+                       text.replace("#25=CARTESIAN_POINT('',(10.", "#25=CARTESIAN_POINT('',(11.")):
+            self.assertNotEqual(text,broken)
+            with self.assertRaises(worker.Gap):
+                render(dict(op="read",text=broken))
+
+    def test_plate_archive_when_installed(self):
+        import csv
+        folder = ROOT/"observed/exchange/recovery"
+        with (folder/"selection.csv").open() as f:
+            for item in csv.DictReader(f):
+                file = ROOT/"upstream"/item["source"]
+                if not file.is_file():
+                    self.skipTest("public NIST inputs absent")
+                text = file.read_text()
+                if item["family"]=="Crossed bores" or item["id"].startswith("fixture-void"):
+                    with self.assertRaises(worker.Gap):
+                        render(dict(op="read",text=text))
+                    continue
+                program = render(dict(op="read",text=text))
+                self.assertEqual(program,(folder/"pilot/cases"/item["id"]/"01-read.part").read_text())
+                if item["family"]=="Parallel bores":
+                    self.assertEqual(program.count(" = cut("),36)
+                    self.assertEqual(program.count("axis:y,at:0"),4)
+
     def test_parabola_endpoints_and_direction(self):
         text=self.fixture("parabola-prism")
         self.assertIn("spline(",render(dict(op="read",text=text)))

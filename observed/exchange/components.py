@@ -21,6 +21,7 @@ def assembly(model,roots):
     base,*stations,context=model.refs(top,"SHAPE_REPRESENTATION")
     require(len(set(stations))==len(stations))
     placements={}
+    unresolved=set()
     for record in model.data.values():
         if not record.startswith("CONTEXT_DEPENDENT_SHAPE_REPRESENTATION("):
             continue
@@ -31,14 +32,21 @@ def assembly(model,roots):
         relationship=model.data[relation]
         require("REPRESENTATION_RELATIONSHIP_WITH_TRANSFORMATION(" in relationship)
         part,root,transform=ids(relationship)
-        require(part==reps[child] and root==top)
+        require(root==top)
         local,station=model.refs(transform,"ITEM_DEFINED_TRANSFORMATION")
+        require(station in stations and station not in placements and station not in unresolved)
+        # A dangling product reference supplies no solid, even if the
+        # occurrence's transform mentions a representation used elsewhere.
+        if child not in model.data:
+            unresolved.add(station)
+            continue
+        require(part==reps[child])
         a,_,c=model.refs(part,"ADVANCED_BREP_SHAPE_REPRESENTATION")
         require(local==a and c==context and station not in placements)
         placements[station]=part,model.placement(local)
-    require(set(placements)==set(stations) and stations)
+    require(set(placements) | unresolved == set(stations) and placements)
     lines=['partdown 2','part "Placed components" {']
-    for j,key in enumerate(stations):
+    for j,key in enumerate(k for k in stations if k in placements):
         part,local=placements[key]
         world=model.placement(key)
         item=copy(model)

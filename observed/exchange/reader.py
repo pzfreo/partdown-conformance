@@ -111,7 +111,17 @@ class Reader(Model):
                 require(forward or self.data[oe].endswith(",.F.)"))
                 uses[e,forward] += 1
                 if self.data[curve].startswith("LINE("):
-                    self.trace(curve,[self.vertex(a),self.vertex(b)])
+                    start, end = self.vertex(a), self.vertex(b)
+                    if start == end:
+                        # Only an explicitly collapsed straight segment is
+                        # removable. Keep both oriented uses for the audit.
+                        anchor, vector = self.refs(curve,"LINE")
+                        direction, = self.refs(vector,"VECTOR")
+                        require(kinds == {"PLANE"} and a != b and self.point(anchor) == start)
+                        require(float(self.data[vector][:-1].rsplit(",",1)[1]) == 0)
+                        require(abs(hypot(*self.point(direction,"DIRECTION"))-1) < EPS)
+                    else:
+                        self.trace(curve,[start,end])
                 else:
                     require(a==b and self.data[curve].startswith("CIRCLE("))
                 chain.append((a,b,curve,forward) if forward else (b,a,curve,forward))
@@ -124,7 +134,7 @@ class Reader(Model):
         for surf,chain in faces:
             plane, = self.refs(surf,"PLANE")
             f = self.placement(plane)
-            ring = [self.vertex(a) for a,_,_,_ in chain]
+            ring = [self.vertex(a) for a,b,_,_ in chain if self.vertex(a) != self.vertex(b)]
             require(len(ring)>=3 and len(set(ring))==len(ring))
             require(all(abs(dot(f["z"],sub(q,f["origin"])))<EPS for q in ring))
             area = [sum(v) for v in zip(*(rules.cross(p,q) for p,q in zip(ring,ring[1:]+ring[:1])))]
@@ -195,6 +205,11 @@ def render(req):
         return stock[:-2]+f'  rim = {op}(edges(near: {vec(point)}),{num(f["size"])})\n}}\n'
     require(req.get("op")=="read" and "sew" not in req)
     try:
-        return Reader(req["text"]).render()
-    except (IndexError,KeyError,ValueError,ZeroDivisionError) as exc:
+        text = req["text"]
+        if ("CYLINDRICAL_SURFACE(" in text and "CONVERSION_BASED_UNIT(" in text
+                and "FACE_BOUND(" in text and "TOROIDAL_SURFACE(" not in text):
+            from exchange import plate
+            return plate.render(text)
+        return Reader(text).render()
+    except (IndexError,KeyError,ValueError,ZeroDivisionError,StopIteration) as exc:
         raise Gap("outside supported STEP subset") from exc
