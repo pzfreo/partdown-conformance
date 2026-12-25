@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,078 isolated wins comprise the previous 343
-and 735 additional passes below. Of 1,729 combined unsupported IDs,
-1,047 now have a strict isolated win and 682 remain open. Another
+distinct strict wins outside the combined passes. The 1,081 isolated wins comprise the previous 343
+and 738 additional passes below. Of 1,729 combined unsupported IDs,
+1,050 now have a strict isolated win and 679 remain open. Another
 14 came from 14 refusals and 17 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 700 unresolved modelling cases.
-The historical family ledger contains 1,066 isolated wins because
+covers all 5,217 cases, leaving 697 unresolved modelling cases.
+The historical family ledger contains 1,069 isolated wins because
 12 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,186 IDs in the post-combined trials. A blank means no
+path for the 1,195 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -46,8 +46,8 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 700 open modelling IDs after round 62, 570 need language evidence,
-25 need translations and 37 need measurement investigation. The 68
+Of 697 open modelling IDs after round 63, 552 need language evidence,
+35 need translations and 42 need measurement investigation. The 68
 compiler blockers comprise two partial
 horn cuts under [#15](../../../diagnostics/horn-placements/README.md),
 six three-edge post treatments under [#16](../../../diagnostics/edge-addition/issue.md),
@@ -125,6 +125,33 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 then remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 63
+
+[Outcomes](round63/outcomes.csv) · [Translator](../oval_edges.py) · [Audit](expansions63.csv)
+
+Nine IDs on [0.2.0](../../../diagnostics/v020/README.md), 72 standalone
+requests. The first construction had six missing mass results and
+three refusals for sketch subtraction. [UpPart #26](https://github.com/pzfreo/uppart/issues/26)
+has an [original rectangular control](../../../diagnostics/ellipse-notch/issue.md).
+Retesting the same nine with the following exact specialisations
+gave one strict pass per triple. All outcomes matched on replay.
+No triple qualified for expansion.
+
+For equatorial and polar radii a,c the rim is (√3 a/2,c/2).
+The arc from there to (0,c) spans 60° in the unit circle before
+scaling, so the rational control is the tangent intersection (a/√3,c)
+and its weight is cos(30°). Intersect the ellipse with a rectangle
+starting at (0,c/2). For a = c = 2 the circular arc passes through
+(1,√3). Both circular finishes passed. Unequal-axis fillets and
+chamfers lack mass at B1 or B16.
+
+The groove quadrants have weight √½ and control points (3,4.5)
+and (3,7.5). Removing the full elliptic turn of radii 3 and 1.5
+centred at (6,6) from a radius 6 drum leaves exactly the inner half
+of that ellipse. Apply the finish at the supplied lower-mouth witness.
+One passed, one gave an ambiguous point and one disagreed on seven
+classifications near the blend. Keep both B15 failures open.
 
 ## Partdown 2 round 62
 

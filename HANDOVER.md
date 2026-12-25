@@ -8,6 +8,13 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 63](observed/families/coverage/README.md#partdown-2-round-63)
+added three strict wins on 0.2.0 with a circular cap arc and a separate revolved groove cut. All 72 requests have standalone files. No triple qualified.
+Combined remains **3,011/5,217**. The **1,081 isolated wins** comprise
+1,050 unsupported, 14 refusals and 17 failures. Remaining gaps are
+679 unsupported, 0 uncredited refusals and 18 failures, plus 428 exclusions.
+Across records 4,092 distinct IDs pass including 12 permitted refusals. Of 697 modelling gaps, 552 need evidence, 35 translations, 42 measurement investigation and 68 have compiler blockers. Filed [UpPart #26](https://github.com/pzfreo/uppart/issues/26) with an independent ellipse subtraction control. Next investigate unequal cap finishes, sloped circular intersections and exact groove tangency.
+
 [Round 62](observed/families/coverage/README.md#partdown-2-round-62)
 added one strict coincident spheroid on the [0.2.0 wheel](diagnostics/v020/README.md). All nine standalone replays agreed. Eight B1 failures prevent expansion.
 Combined remains **3,011/5,217**. The **1,078 isolated wins** comprise

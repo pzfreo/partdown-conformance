@@ -1,0 +1,11 @@
+partdown 2
+part "Notched plate" {
+  sketch section on xy(0) {
+    blank = rect(20,16,center:[0,0])
+  }
+  plate = extrude(section,3)
+  sketch notch on xy(0) {
+    oval = ellipse(8,4,center:[10,0])
+  }
+  trim = cut(notch)
+}

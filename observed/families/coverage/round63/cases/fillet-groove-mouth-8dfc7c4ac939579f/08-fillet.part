@@ -1,0 +1,12 @@
+partdown 2
+part "Benchmark" {
+  sketch plan0 on place(origin:[0.0,0.0,0.0],z:[-0.4220547911388927,-0.906570324506988,-0.0],x:[0.906570324506988,-0.4220547911388927,0.0]) {
+    r0_0 = rect(6,12,center:[3,6])
+  }
+  body0 = revolve(plan0,axis:y,at:0)
+  sketch plan1 on place(origin:[0.0,0.0,0.0],z:[-0.4220547911388927,-0.906570324506988,-0.0],x:[0.906570324506988,-0.4220547911388927,0.0]) {
+    r1_0 = ellipse(6,3,center:[6,6])
+  }
+  body1 = cut(plan1,axis:y,at:0)
+  finish = fillet(edges(near: [5.438999816705216,-2.5332352819824333,4.5]),0.5)
+}
