@@ -14,6 +14,10 @@ This merge incorporates the public evidence record from f7662f76 and the owner's
 
 ## Resume here
 
+[Round 102](observed/families/coverage/README.md#partdown-2-round-102) added one strict common-interval intersection on 0.2.4. Retain the standalone timeout for b7f34ce861a18637 despite the live pass. The cumulative position is **4,808/5,217 (92.16%)**, with 4,615 strict passes, 187 required refusals and six NIST validity results. Open counts are 318 modelling, 29 exchange and 62 rejection. Published results remain unchanged.
+
+Round 103 is still running the two twisted sweep measurements. Round 104 finished with three strict turned fillets and six refused tapered edits in both modes. Round 105 has six strict chamfer pilots in both modes and a strict fourth equal-setback result. The final ordered setback and raised fillets are in progress. Keep these separate pending ledger reconciliation.
+
 [Turned rim controls](diagnostics/extended/README.md#raised-rings-and-chamfers) preserve three direct refusals and the exact contact alternative. [PartUp #87](https://github.com/pzfreo/partup/issues/87) has an independent reproduction. All three lower fillets and all three equal-setback pilots passed live and standalone at 1e-7 on 0.2.4. The three tapered fillets were refused in both modes. The remaining equal-setback case is in expansion. These are provisional results for rounds 104–105 pending the complete ledgers. The reconciled count remains 4,807 of 5,217.
 
 [Extended spline control](diagnostics/extended/README.md) verifies a construction for the ten-span curve shared by **25** previously unresolved loft and turned-rim IDs. The complete ring and tapered stock integrals agree with PartUp exports within 1e-8 mm³. The three direct turned fillets were refused in both modes. Keep their programs separate from the contact construction on the same IDs. The plate cam passed both modes and two common-interval spline pairs passed live. Until the complete batch audits land, keep these provisional and the ledger at 4,807. The [push workflow](https://github.com/pzfreo/partdown-conformance/actions/runs/51841058105) passed for e1acd5721. No further push.

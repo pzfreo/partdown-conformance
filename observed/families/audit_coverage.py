@@ -113,6 +113,15 @@ def audit(index_only=False, generators=False, through=len(ROUNDS)):
     # Rounds grouped by geometry may cross the historical inventory.
     # Pin the exact old records for any such repeat, including failures.
     revisits = {
+        "round102": {
+            "spline-prisms-5047af56fefb81d4": ("round97","refused"),
+            "spline-prisms-81015a3ee623fd46": ("round97","refused"),
+            "spline-prisms-e208828cf6a3dadf": ("round93","refused"),
+            "fillet-spline-prism-rim-326582ca117a231d": ("round94","timeout"),
+            "spline-prisms-54e4f9845b8be5c1": ("extend97","refused"),
+            "spline-prisms-b7f34ce861a18637": ("round93","timeout"),
+            "spline-prisms-dcbf2418f8ed5c2a": ("round97","timeout"),
+        },
         "extend96": {"spline-prisms-9bea73ba93803f25": ("round90","unsupported")},
         "round101": {
             "fillet-spline-against-spline-544ba30762aee066": ("round94","refused"),
@@ -511,14 +520,18 @@ def audit(index_only=False, generators=False, through=len(ROUNDS)):
         outcomes = by_id(folder / "outcomes.csv")
         ids, extra = plan(name)
         assert outcomes.keys() == ids.keys()
-        if name in ("round92","round93","extend97","extend96","extend93","round94","round95","round96","round97","round98","round99","extend99","round100","round101"):
+        if name in ("round92","round93","extend97","extend96","extend93","round94","round95","round96","round97","round98","round99","extend99","round100","round101","round102"):
             live=by_id(folder/"live.csv")
-            timeouts = {"round93":"spline-prisms-b7f34ce861a18637",
+            timeouts = {"round102":"spline-prisms-b7f34ce861a18637",
+                        "round93":"spline-prisms-b7f34ce861a18637",
                         "extend96":"spline-prisms-5655066fbe0e0416"}
             replay=by_id(folder/"replay.csv") if name in timeouts else outcomes
             assert live.keys()==replay.keys()==ids.keys()
             for i,r in outcomes.items():
-                if i==timeouts.get(name):
+                if name=="round102" and i==timeouts.get(name):
+                    assert replay[i]==r and r["outcome"]==r["result"]=="timeout"
+                    assert (live[i]["outcome"],live[i]["result"])==("pass","1e-7")
+                elif i==timeouts.get(name):
                     # Keep the live timeout uncredited despite a successful replay.
                     assert live[i]==r and r["outcome"]==r["result"]=="timeout"
                     assert (replay[i]["outcome"],replay[i]["result"])==("pass","1e-7")
@@ -562,7 +575,7 @@ def audit(index_only=False, generators=False, through=len(ROUNDS)):
                 from families.uneven import audit
                 audit(record,index.parent)
                 continue
-            if name in ("round92","round93","extend97","extend96","extend93","round94","round95","round96","round97","round98","round99","extend99","round100","round101"):
+            if name in ("round92","round93","extend97","extend96","extend93","round94","round95","round96","round97","round98","round99","extend99","round100","round101","round102"):
                 from families.projected import audit
                 audit(record,index.parent)
                 continue

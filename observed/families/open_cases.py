@@ -93,6 +93,18 @@ def blocker(r, controls):
     name = i.rsplit("-",1)[0]
     family = r["historical_family"]
     last = r["isolated"] or r["combined"]
+    if r["isolated_batch"]=="round102":
+        if i.endswith("61a18637"):
+            assert last=="timeout"
+            return INFRA, "Common interval passed live but its moved intersection timed out on replay. See round 102"
+        if last=="timeout":
+            return INFRA, "Moving the rounded periodic prism exceeded 60 seconds. See round 102"
+        assert last=="refused"
+        if i.endswith("5b8be5c1"):
+            return INFRA, "Distance after common-interval clipping failed in the judge on a plane face split. See round 102"
+        if name=="spline-prisms":
+            return TRANSLATION, "Isolate the rotated nested Boolean after the two prism operands. See diagnostics/placements"
+        return TRANSLATION, "Curved chamfer refused on the periodic prism. See diagnostics/placements"
     if i in ("sweeps-twisted-45d01cd83ce270d5","sweeps-twisted-b9dd1be5123dbfad"):
         return INFRA, "Both moved intersections exceeded 60 s independently. See round 89 supplements and PartUp #72"
     if i in ("fillet-surface-pair-matrix-27ef7435cbd0795b","fillet-surface-pair-matrix-77c4901027456ee0"):

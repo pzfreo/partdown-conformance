@@ -214,9 +214,14 @@ def audit(record,folder):
         text=(folder/name).read_text()
         assert text.startswith("partdown 2\n")
         imports=re.findall(r'use (\w+) = part\("([^"]+)"\)',text)
-        assert text.count("cut(import:")==len(imports)==text.count("part(")
+        repeated = "  copy1 = cut(import: copyTool," in text
+        if repeated:
+            assert record["case"].startswith("spline-prisms-")
+            assert len(imports)==1 and imports[0][0]=="copyTool"
+        assert text.count("cut(import:")==len(imports)+int(repeated)
+        assert len(imports)==text.count("part(")
         for label,tool in imports:
-            assert text.count("cut(import: "+label+", origin: place(")==1
+            assert text.count("cut(import: "+label+", origin: place(")==1+int(repeated)
             assert tool==filename((folder/tool).read_text())
             visit(tool)
         if 'part "Roof tool"' in text or 'part "Roof chain"' in text:

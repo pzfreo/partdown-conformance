@@ -236,6 +236,9 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
+    if batch=="round102":
+        from families.placements import render
+        return render(req)
     if batch=="round101":
         from families.mitres import render
         return render(req)

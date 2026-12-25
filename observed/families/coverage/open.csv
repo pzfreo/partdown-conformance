@@ -40,9 +40,9 @@ chamfer-pipe-tee-junction-1bd8ea80bdfbe5c9,Insufficient language evidence,Two in
 chamfer-pipe-tee-junction-8e68e2e5d8aa7615,Insufficient language evidence,Two independent setbacks with varying ruling length. See diagnostics/skew-setbacks,combined,unsupported
 chamfer-spline-prism-rim-1ff9cfc324a98ce0,Insufficient language evidence,Projected stock available. Need unequal setbacks on a curved wall. See diagnostics/projected/edits.csv,combined,unsupported
 chamfer-spline-prism-rim-236c8b08c516ab6b,Insufficient language evidence,Projected stock available. Need unequal setbacks on a curved wall. See diagnostics/projected/edits.csv,combined,unsupported
-chamfer-spline-prism-rim-25d8834d8eb06030,Missing translation coverage,Try an equal chamfer on projected stock. See diagnostics/projected/rim,combined,unsupported
+chamfer-spline-prism-rim-25d8834d8eb06030,Missing translation coverage,Curved chamfer refused on the periodic prism. See diagnostics/placements,round102,refused
 chamfer-spline-prism-rim-7819969a09fcab3e,Insufficient language evidence,Projected stock available. Need unequal setbacks on a curved wall. See diagnostics/projected/edits.csv,combined,unsupported
-chamfer-spline-prism-rim-f5c8e22be09d1ea8,Missing translation coverage,Try an equal chamfer on projected stock. See diagnostics/projected/rim,combined,unsupported
+chamfer-spline-prism-rim-f5c8e22be09d1ea8,Missing translation coverage,Curved chamfer refused on the periodic prism. See diagnostics/placements,round102,refused
 chamfer-spline-prism-rim-ff9c1f472a3a0af5,Insufficient language evidence,Projected stock available. Need unequal setbacks on a curved wall. See diagnostics/projected/edits.csv,combined,unsupported
 chamfer-spline-walls-at-a-sharp-corner-1d501084ad2fc2a3,Missing translation coverage,A single projected boss chamfer fails before the mitre. Compare #77 before attribution,round100,refused
 chamfer-spline-walls-at-a-sharp-corner-53dcdc85d10c1913,Missing translation coverage,A single projected boss chamfer fails before the mitre. Compare #77 before attribution,round100,refused
@@ -157,7 +157,7 @@ fillet-setbacks-g2-dbbd1a3785383c4e,Insufficient language evidence,Equal-area or
 fillet-setbacks-g2-eb328b1356e147e7,Insufficient language evidence,Equal-area order 2 section and G2 joining patch. See diagnostics/curve-inventory/sections.md,combined,unsupported
 fillet-setbacks-g2-f730f94d3e959baa,Insufficient language evidence,Equal-area order 2 section and G2 joining patch. See diagnostics/curve-inventory/sections.md,combined,unsupported
 fillet-setbacks-g2-f90950898f2009da,Insufficient language evidence,Equal-area order 2 section and G2 joining patch. See diagnostics/curve-inventory/sections.md,combined,unsupported
-fillet-spline-prism-rim-326582ca117a231d,Conformance infrastructure problem,Moved upper fillet exceeded 60 seconds. See round 94,round94,timeout
+fillet-spline-prism-rim-326582ca117a231d,Conformance infrastructure problem,Moving the rounded periodic prism exceeded 60 seconds. See round 102,round102,timeout
 fillet-spline-prism-rim-627de202b66d6be6,Conformance infrastructure problem,Moved upper fillet exceeded 60 seconds. See round 94,round94,timeout
 fillet-spline-walls-at-a-sharp-corner-02e28bf53e203248,Conformance infrastructure problem,Mitre of two separately rounded spline walls exceeded 60 seconds. See diagnostics/mitres,round101,timeout
 fillet-spline-walls-at-a-sharp-corner-19f5ce3efb5e0466,Conformance infrastructure problem,Mitre of two separately rounded spline walls exceeded 60 seconds. See diagnostics/mitres,round101,timeout
@@ -219,8 +219,8 @@ paraboloid-tips-ad3241900c1a1976,Independently reproducible compiler defect,Symm
 paraboloid-tips-cd97f0c69980c07d,Independently reproducible compiler defect,Symmetric quadratic needs a half-window before revolution. See PartUp #55,round80,refused
 part-gear-helical-left-30-150ec6914b8b5c6a,Conformance infrastructure problem,Helical patches and the repeated tooth-space tool exceed 60 s on 0.2.2. See round 89,round89,timeout
 part-gear-helical-right-15-f737dd03aff75558,Conformance infrastructure problem,Helical patches and the repeated tooth-space tool exceed 60 s on 0.2.2. See round 89,round89,timeout
-part-gears-meshing-equal-91c29246e1f6e7f7,Conformance infrastructure problem,"Both gears build but their union exceeds the 60 s budget. See rounds 80, 82 and 89",round89,timeout
-part-gears-meshing-pinion-and-wheel-8b7a1d2f01630c05,Conformance infrastructure problem,"Both gears build but their union exceeds the 60 s budget. See rounds 80, 82 and 89",round89,timeout
+part-gears-meshing-equal-91c29246e1f6e7f7,Conformance infrastructure problem,"Both gears build but their union exceeds the 60 s budget. See rounds 80, 82, 89 and 103",round89,timeout
+part-gears-meshing-pinion-and-wheel-8b7a1d2f01630c05,Conformance infrastructure problem,"Both gears build but their union exceeds the 60 s budget. See rounds 80, 82, 89 and 103",round89,timeout
 part-machined-plate-cam-315138f8918478c7,Missing translation coverage,Apply the requested edits to a projected spline prism. See diagnostics/projected,combined,unsupported
 slab-inside-its-limit-2038e68137fef0b7,Insufficient language evidence,Bicubic height field with its specified control net,healing,unsupported
 slab-inside-its-limit-3e26f86f7aa5f54f,Insufficient language evidence,Bicubic height field with its specified control net,combined,unsupported
@@ -268,14 +268,13 @@ slabs-e6eb9b8004bb52d8,Insufficient language evidence,Bicubic height field with 
 slabs-f1cbd6edc64aa5ac,Insufficient language evidence,Bicubic height field with its specified control net,combined,unsupported
 slabs-f9a4dc70afd45eca,Insufficient language evidence,Bicubic height field with its specified control net,combined,unsupported
 slabs-ff8e9507e91389d0,Insufficient language evidence,Bicubic height field with its specified control net,combined,unsupported
-spline-prisms-5047af56fefb81d4,Missing translation coverage,Isolate the refused nested Boolean. See round97,round97,refused
-spline-prisms-54e4f9845b8be5c1,Missing translation coverage,Isolate the refused nested Boolean. See extend97,extend97,refused
+spline-prisms-5047af56fefb81d4,Missing translation coverage,Isolate the rotated nested Boolean after the two prism operands. See diagnostics/placements,round102,refused
+spline-prisms-54e4f9845b8be5c1,Conformance infrastructure problem,Distance after common-interval clipping failed in the judge on a plane face split. See round 102,round102,refused
 spline-prisms-5655066fbe0e0416,Conformance infrastructure problem,Nested Boolean exceeded 60 s. See extend96,extend96,timeout
-spline-prisms-81015a3ee623fd46,Missing translation coverage,Isolate the refused nested Boolean. See round97,round97,refused
-spline-prisms-b7f34ce861a18637,Conformance infrastructure problem,Moved intersection exceeded 60 s live. Standalone passed. See round 93,round93,timeout
+spline-prisms-81015a3ee623fd46,Missing translation coverage,Isolate the rotated nested Boolean after the two prism operands. See diagnostics/placements,round102,refused
+spline-prisms-b7f34ce861a18637,Conformance infrastructure problem,Common interval passed live but its moved intersection timed out on replay. See round 102,round102,timeout
 spline-prisms-d05aa952b1148e2b,Conformance infrastructure problem,Nested Boolean exceeded 60 s. See round97,round97,timeout
-spline-prisms-dcbf2418f8ed5c2a,Conformance infrastructure problem,Nested Boolean exceeded 60 s. See round97,round97,timeout
-spline-prisms-e208828cf6a3dadf,Missing translation coverage,Near-aligned difference refused at the lower cap. Isolate the split before attributing a defect,round93,refused
+spline-prisms-e208828cf6a3dadf,Missing translation coverage,Isolate the rotated nested Boolean after the two prism operands. See diagnostics/placements,round102,refused
 stretches-08c66242e3215599,Insufficient language evidence,General affine image of a sphere or torus needs a non-axisymmetric quadric or quartic,extend5,unsupported
 stretches-0a88af4b3101bb06,Insufficient language evidence,General affine image of a sphere or torus needs a non-axisymmetric quadric or quartic,extend5,unsupported
 stretches-3a776aed90e0893e,Insufficient language evidence,General affine image of a sphere or torus needs a non-axisymmetric quadric or quartic,extend5,unsupported
