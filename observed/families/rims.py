@@ -19,6 +19,7 @@ ROUNDS = tuple(f"round{i}" for i in range(1, 102))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend97": ("round97", 6),
+    "extend96": ("round96", 7),
     "extend99": ("round99", 2),
     "extend93": ("round93", 20),
     "extend91": ("round91", 4),
