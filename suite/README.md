@@ -1,5 +1,7 @@
 # Standalone Springcraft cases
 
+[Direct operation variants](../observed/direct/README.md) exercise fillet, chamfer, shell, sketch offset and extrusion draft under the same Springcraft judge. See the [command inventory](../observed/direct/coverage.csv) for individual cases.
+
 Open [one box test](cases/box-box-e228192c31259d78/index.json). You can compile its [difference](cases/box-box-e228192c31259d78/06-difference.part) directly. It includes both operands and the entire construction. To get a verdict for the case, run the original judge. It also checks the reverse cut, intersection, union and further modelling requests.
 
 Across the 5,217 folders the recorder saw 48,562 requests, including 14,274 repeats. There are **32,899 files in 3,875 cases** containing 31,635 distinct programs. Another 1,389 distinct requests within cases have unsupported reasons. See the [combined report](../results/combined) for results and differences from the previous recording.

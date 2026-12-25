@@ -5,6 +5,14 @@ Springcraft program may express by constructing its result. Each case
 retains its original ID and judge. Keep these outcomes separate from
 geometry coverage. A second successful version earns no additional ID.
 
+## Recorded variants
+
+[Comparison by ID](coverage.csv) · [Fillet](prisms/pilot/cases/fillet-prisms-1036beee6e815242/02-fillet.part) · [Chamfer](prisms/pilot/cases/chamfer-prisms-022761d72e77f980/02-chamfer.part) · [Shell](prisms/pilot/cases/shells-18f67007fbc85121/02-shell.part)
+
+| Manifest | Strict pilots | Strict expansion | Operations |
+| --- | ---: | ---: | --- |
+| [Prisms](prisms.csv) | [9/9](prisms/pilot/outcomes.csv) | [75/75](prisms/expand/outcomes.csv) | 30 fillets, 30 chamfers, 24 shells |
+
 ## What each program exercises
 
 * **Fillet and chamfer.** Extrude the original straight-sided outline.
@@ -37,6 +45,19 @@ geometry coverage. A second successful version earns no additional ID.
   three walls remain outside the stock. Each cutting tool is a
   sibling Partdown file identified by its SHA-256 digest. Use both
   files together. The version 3 standalone draft form is excluded.
+
+## Standalone replay
+
+From the repository root, audit the files offline with the first
+command. With the [adapter and a STEP driver](../../suite/README.md#replay)
+installed, the second command runs only the archived nine pilots.
+Substitute another manifest name or use `expand` for the other phase.
+Choose a fresh output directory.
+
+```sh
+python3 -B observed/direct/check.py prisms pilot
+python3 -B observed/direct/check.py prisms pilot --driver my-driver --out target/replayed-prisms
+```
 
 ## Reproduction
 

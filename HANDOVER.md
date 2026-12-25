@@ -8,6 +8,12 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Prism and shell variants](observed/direct/README.md) passed 9 pilots
+and all 75 expansions live and standalone at 1e-7 on UpPart 0.2.1.
+The command inventory records 30 new fillet, 30 chamfer and 24 shell
+variants without adding geometry credit. Use check.py for independent
+driver replay.
+
 [UpPart #64](https://github.com/pzfreo/uppart/issues/64) tracks the
 [proximity shell control](diagnostics/shell-face/README.md). Named
 single and paired openings gave the independent volumes. The new
