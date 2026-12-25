@@ -47,3 +47,12 @@ the upper blend. The reader returns 578.353474123615 mm³. The
 original short version still has no mass. These volumes are not
 expected to match since the transition region changes. This control
 only tests whether the integral exists.
+
+## Scaled tangent setback
+
+The [scaled example](scaled.part) uses a [single shoulder](scaled-tool.part)
+with axial transition length √(1.9 × 0.6) centred at 7.2 mm and
+upper rolling radius 1.9/2. The reader on 0.2.2 measures
+578.3311220381933 mm³. As with the longer control this checks
+integrability only. The expected volume of the unrounded solid
+does not apply after filleting.

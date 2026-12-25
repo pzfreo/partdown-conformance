@@ -8,6 +8,13 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 87](observed/families/coverage/README.md#partdown-2-round-87)
+verified two more strict unequal corners. Both modes agreed on the remaining five missing mass failures, one refusal and one timeout. Thirteen of 20 unequal corners now pass.
+Combined remains **3,011/5,217**. The **1,334 isolated wins** comprise
+1,287 unsupported, 14 refusals and 33 failures. Remaining gaps are
+442 unsupported, 0 uncredited refusals and 2 failures, plus 428 exclusions.
+Across records **4,345 distinct IDs** have credit including 12 permitted refusals in the combined run. Of the 444 remaining modelling gaps, 422 lack language evidence, 16 have infrastructure problems and six have compiler blockers.
+
 [Turned bevels](observed/direct/special/README.md#turned-bevels) verified ten more direct variants. One cap lacked STEP mass. The [catalogue](observed/direct/catalog/variants.csv) now covers 1,601 IDs with 1,571 strict, 25 failed, two refused and three B18 permitted refusals. This includes reductions using a larger blank. The five ordinary operation names and all previously translated selected-face offsets and chamfers have been tried. [UpPart #70](https://github.com/pzfreo/uppart/issues/70) records both independently tested [ellipse limitations](diagnostics/oval-parallel/README.md) that prevent the drafted-wall route to the ten elliptic drums. The absence of a demonstrated two-distance command remains a separate evidence gap.
 
 [Planar bevels](observed/direct/special/README.md#planar-bevels) verified 53 direct variants across two modes on 0.2.2. Twenty are successive chamfers and 33 use a chamfered blank with a finite outside trim. The separate catalogue now has 1,561 strict IDs of 1,590.

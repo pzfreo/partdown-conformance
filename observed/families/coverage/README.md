@@ -13,12 +13,12 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,332 isolated wins comprise the previous 343
-and 989 additional passes below. Of 1,729 combined unsupported IDs,
-1,285 now have a strict isolated win and 444 remain open. Another
+distinct strict wins outside the combined passes. The 1,334 isolated wins comprise the previous 343
+and 991 additional passes below. Of 1,729 combined unsupported IDs,
+1,287 now have a strict isolated win and 442 remain open. Another
 14 came from 14 refusals and 33 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 446 unresolved modelling cases.
-The historical family ledger contains 1,305 isolated wins because
+covers all 5,217 cases, leaving 444 unresolved modelling cases.
+The historical family ledger contains 1,307 isolated wins because
 27 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
@@ -46,8 +46,8 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 446 open modelling IDs after round 86, 422 need language evidence,
-six have compiler blockers and 18
+Of 444 open modelling IDs after round 87, 422 need language evidence,
+six have compiler blockers and 16
 need infrastructure investigation. The [14 skew bevels](../../../diagnostics/skew-setbacks/README.md) require variable ruling lengths. The
 affine cones, helices, threads and lofts previously blocked on #18 and
 #20 have independent constructions in rounds 73–75. These tests do
@@ -124,6 +124,33 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 then remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 87
+
+[Outcomes](round87/outcomes.csv) · [Control](../../../diagnostics/loft-mass/README.md#scaled-tangent-setback) · [Audit](expansions87.csv)
+
+All nine remaining unequal corners have previous missing mass records.
+Partition by minimum/maximum radius ratios below 1/2, from 1/2 up to
+2/3 and at least 2/3. Each band contains three cases. On UpPart 0.2.2
+keep the spherical junction and the original three radii. Adjust the
+two smaller edge transitions to have rolling radii half the local
+circle radius, r/2 and R/2.
+
+Write q = √(1−r/R). Place the two shoulders at depths R(2 ± q/2)
+so the axial span is Rq and the slope is q. The section turn is at
+most atan((√2−1)q) by the round 86 calculation. The tangent setback
+at either end is at most (R/2) tan(atan((√2−1)q)/2), less than
+0.104 Rq. This keeps the two rolls apart even for nearly equal radii.
+Both ends are more than R/2 from the protected sections. Use
+`--scaled` with the round 84 input check to verify both local rolling
+radii, the placements and stations.
+
+The maximum station or placement discrepancy was below 2 × 10⁻¹⁵ mm.
+Both modes returned two strict passes, five missing mass failures,
+one unsupported shoulder roll and one 60-second timeout. No group
+qualified for expansion. Of the 20 original unequal corners, 13 now
+pass strictly. Keep the other seven earlier missing mass diagnostics
+available alongside their current outcomes.
 
 ## Partdown 2 round 86
 

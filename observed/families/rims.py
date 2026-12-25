@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 87))
+ROUNDS = tuple(f"round{i}" for i in range(1, 88))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -75,7 +75,7 @@ BATCHES = {
     "extend56": ("round56", 5),
 }
 EXPANSIONS = {k: v[0] for k, v in BATCHES.items()}
-SUBGROUPS = {"round86", "round85", "round84", "round83", "round81", "round79", "round78", "round75", "round74", "round73", "round72", "round66", "round65", "round64", "round60", "round59", "round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32", "round35", "round36", "round38", "round56", "round57", "round58", "round53", "round54"}
+SUBGROUPS = {"round87", "round86", "round85", "round84", "round83", "round81", "round79", "round78", "round75", "round74", "round73", "round72", "round66", "round65", "round64", "round60", "round59", "round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32", "round35", "round36", "round38", "round56", "round57", "round58", "round53", "round54"}
 
 
 def group26(i):
@@ -561,7 +561,21 @@ CONTRAST = {
 }
 
 
+SCALED = {
+    "fillet-uneven-corners-015adea5441a06c2": "Small radius contrast",
+    "fillet-uneven-corners-4aff8497372797ce": "Small radius contrast",
+    "fillet-uneven-corners-a17c4708ebe6f8f2": "Medium radius contrast",
+    "fillet-uneven-corners-ab64bd5e9bcc657a": "Large radius contrast",
+    "fillet-uneven-corners-b0bd544355f8321a": "Small radius contrast",
+    "fillet-uneven-corners-b76b9176989a7873": "Medium radius contrast",
+    "fillet-uneven-corners-d34e2e6c5f667247": "Large radius contrast",
+    "fillet-uneven-corners-e26ccf30be882c99": "Large radius contrast",
+    "fillet-uneven-corners-ea945919cb3c6b8c": "Medium radius contrast",
+}
+
+
 GEOMETRY = {
+    "round87": SCALED.__getitem__,
     "round86": CONTRAST.__getitem__,
     "round85": CONTRAST.__getitem__,
     "round84": UNEVEN.__getitem__,

@@ -1,0 +1,33 @@
+{
+  "case": "fillet-uneven-corners-015adea5441a06c2",
+  "steps": [
+    {
+      "request": "eaa32e9fbdaddc06bd4e13d1834975969f72d3ed6faf0610ecf1507f7b3c17a2",
+      "op": "box",
+      "file": "01-box.part"
+    },
+    {
+      "request": "616a35fd8a37aebc1f0b37d7be4cfe631f6a869aa783a2476a037a323e6c722b",
+      "op": "fillet_radii",
+      "file": "02-fillet_radii.part",
+      "tool": "tool-734b30d6ad720cf1892e89ffd21841860bf44d0e48c62d6e77b3512cf9b9fade.part",
+      "additional_tools": [
+        "tool-bca1ddce7865438712a6cd01c74e0f28edf054f6be922f55ca58f17d43c0e217.part"
+      ]
+    },
+    {
+      "request": "99b80f41935c52f2d411426016cbeca0e8169aa01b1262de0667f0f23b560454",
+      "op": "box",
+      "file": "03-box.part"
+    },
+    {
+      "request": "60c50c4a2e63c1783f2622ba9b231e229e760662ae0a591b367ad94dd8e246ff",
+      "op": "difference",
+      "file": "04-difference.part",
+      "tool": "tool-734b30d6ad720cf1892e89ffd21841860bf44d0e48c62d6e77b3512cf9b9fade.part",
+      "additional_tools": [
+        "tool-bca1ddce7865438712a6cd01c74e0f28edf054f6be922f55ca58f17d43c0e217.part"
+      ]
+    }
+  ]
+}

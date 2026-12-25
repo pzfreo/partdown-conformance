@@ -1,6 +1,6 @@
 """Check the high-corner radii and rigid attachments using only the public draw."""
 import json
-from math import dist
+from math import dist, sqrt
 from pathlib import Path
 import re
 import sys
@@ -53,6 +53,14 @@ def check(folder,row,mode):
         assert heights[0]<0 and heights[-1]>w[i]-R
         expected = ([w[i]-3*R+radii[i],w[i]-R-radii[i]] if mode=="--fixed" else
                     [w[i]-2.5*R,w[i]-1.5*R])
+        if mode=="--scaled":
+            ratio = sqrt(1-radii[i]/R)
+            expected = [w[i]-R*(2+ratio/2),w[i]-R*(2-ratio/2)]
+            assert w[i]-3*R<expected[0]<expected[1]<w[i]-R
+            rolls = re.findall(r"fillet\(edges\(near: .*?\),([^)]*)\)",tool)
+            assert list(map(float,rolls))==[radii[i]/2,R/2]
+            errors.append(dist(heights[1:3],expected))
+            continue
         if mode=="--long":
             assert radii[i]>=R/3
             expected = [w[i]-3*R+R/4,w[i]-R-R/4]
@@ -70,7 +78,7 @@ if __name__=="__main__":
         raise RuntimeError("enable assertions")
     inputs = {r["id"]:r for r in map(json.loads,sys.stdin) if r["family"]=="fillet-uneven-corners"}
     assert len(inputs)==20
-    mode = sys.argv[1] if sys.argv[1] in ("--fixed","--long") else None
+    mode = sys.argv[1] if sys.argv[1] in ("--fixed","--long","--scaled") else None
     folders = [p for arg in sys.argv[1:] if arg!=mode for p in (Path(arg)/"cases").iterdir()]
     assert len(set(p.name for p in folders))==len(folders)
     print(len(folders),"cases, maximum attachment or station error in mm",

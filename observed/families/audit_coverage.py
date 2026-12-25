@@ -111,6 +111,17 @@ def audit(index_only=False, generators=False):
     # Rounds grouped by geometry may cross the historical inventory.
     # Pin the exact old records for any such repeat, including failures.
     revisits = {
+        "round87": {
+            "fillet-uneven-corners-015adea5441a06c2": ("round86", "fail"),
+            "fillet-uneven-corners-4aff8497372797ce": ("round86", "fail"),
+            "fillet-uneven-corners-a17c4708ebe6f8f2": ("round86", "fail"),
+            "fillet-uneven-corners-ab64bd5e9bcc657a": ("extend86", "fail"),
+            "fillet-uneven-corners-b0bd544355f8321a": ("round85", "fail"),
+            "fillet-uneven-corners-b76b9176989a7873": ("round84", "fail"),
+            "fillet-uneven-corners-d34e2e6c5f667247": ("extend86", "fail"),
+            "fillet-uneven-corners-e26ccf30be882c99": ("extend86", "fail"),
+            "fillet-uneven-corners-ea945919cb3c6b8c": ("round86", "fail"),
+        },
         "extend86": {
             "fillet-uneven-corners-ab64bd5e9bcc657a": ("round85", "fail"),
             "fillet-uneven-corners-d34e2e6c5f667247": ("round85", "fail"),
@@ -469,7 +480,7 @@ def audit(index_only=False, generators=False):
                     assert last["op"]=="difference"
                     assert (index.parent/last["file"]).read_text().count("axis:y,at:0")==2
             files = {s["file"] for s in record["steps"] if "file" in s}
-            if name in ("round84","extend84","round85","extend85","round86","extend86"):
+            if name in ("round84","extend84","round85","extend85","round86","extend86","round87"):
                 from families.uneven import audit
                 audit(record,index.parent)
                 continue

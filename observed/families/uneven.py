@@ -1,5 +1,6 @@
 """Three unequal rounds with a common spherical corner and two tangent transitions."""
 import os
+from math import sqrt
 
 from families.followup import add_tool, require
 from families.contacts import append
@@ -20,6 +21,10 @@ def cutter(length,r,big):
     if long_join:
         require(big/3<=r<big)
         a,b = length-2.75*big,length-1.25*big
+    scaled = os.getenv("PARTDOWN_COVERAGE_TRIAL")=="round87"
+    if scaled:
+        span = sqrt(big*(big-r))
+        a,b = length-2*big-span/2,length-2*big+span/2
     lo,hi = -1.5*big,length-big/2
     lines = ['partdown 2','part "Transition cutter" {',
              '  sketch blank on xy('+num(-big)+') { base = '+rules.rect(5*big,5*big,big/2,big/2)+' }',
@@ -33,6 +38,8 @@ def cutter(length,r,big):
     if long_join:
         rho = big/4
     for j,(z,t) in enumerate(((a,r),(b,big))):
+        if scaled:
+            rho = t/2
         witness = vec([.4*t,.2*t,z])
         lines.append(f'  blend{j} = fillet(edges(near: {witness}),{num(rho)})')
     # Keep only the southwest quadrant of the cavity at each height.
