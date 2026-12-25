@@ -56,11 +56,20 @@ original Springcraft verdicts. Do not restore the legacy translation paths.
 
 ## Case outcomes
 
-Give each Springcraft ID exactly one final outcome for the release under test.
+Report the original judge verdict and a separate review for each ID.
+Use the following labels when an operation lacks a faithful mapping.
 
-* **Partdown expressivity issue** means no clear, faithful standalone program
-  is supported by public Partdown 2 evidence. Name the missing operation and
-  distinguish missing evidence from a documented language limit.
+* **A - Documented language limit** requires affirmative public evidence
+  that Partdown 2 excludes the operation. Cite the rule and its scope.
+* **B - No public evidence either way** means the reviewed material
+  establishes neither a faithful expression nor a prohibition. Name the
+  missing semantics. Reopen when evidence changes.
+* **C - Translator gap** means public syntax exists and our translator
+  does not yet handle it. Cite the form and prioritise implementation.
+  Keep this open until a faithful translation is available.
+* Never present B or C as a language limitation. An unsupported judge
+  verdict, a missing manual entry or one compiler rejection proves no
+  such limit. Keep unreviewed inputs separate from all three labels.
 * **PartUp issue** means a faithful program is rejected or produces an
   independently verified incorrect result. Save a reproducer, the expected
   behaviour and compiler version. Link the issue where available.

@@ -81,10 +81,12 @@ fn run_cli(ids: &str, dir: &Path, opts: &[String]) -> ResultBox<()> {
     let mut step = false;
     let mut normals = false;
     let mut closest = false;
+    let mut screw = false;
     let mut replay = None;
     let mut args = opts.iter();
     while let Some(arg) = args.next() {
         match arg.as_str() {
+            "--screw" => screw = true,
             "--closest" => closest = true,
             "--normals" => normals = true,
             "--step-input" => step = true,
@@ -115,6 +117,7 @@ fn run_cli(ids: &str, dir: &Path, opts: &[String]) -> ResultBox<()> {
             .as_array()
             .ok_or("missing capability list")?;
         for (op, enabled, flag) in [
+            ("screw", screw, "--screw"),
             ("closest", closest, "--closest"),
             ("normal", normals, "--normals"),
             ("read_step", step, "--step-input"),
@@ -141,6 +144,9 @@ fn run_cli(ids: &str, dir: &Path, opts: &[String]) -> ResultBox<()> {
             "--archive".into(),
             dir.join(&label).display().to_string(),
         ];
+        if screw {
+            cmd.push("--screw".into());
+        }
         if closest {
             cmd.push("--closest".into());
         }
@@ -180,7 +186,7 @@ fn run_request(args: &[String]) -> ResultBox<()> {
         }
         [mode, ids, dir, opts @ ..] if mode == "run" => run_cli(ids, Path::new(dir), opts),
         _ => Err(concat!(
-            "expected run IDS NEW_DIR [--replay DIR] [--step-input] [--normals] [--closest] ",
+            "expected run IDS NEW_DIR [--replay DIR] [--step-input] [--normals] [--closest] [--screw] ",
             "or second-opinion RECORDED_DIR NEW_DIR"
         )
         .into()),

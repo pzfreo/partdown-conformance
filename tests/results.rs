@@ -78,9 +78,12 @@ fn reviewed_outcomes_match_original_reports() {
             assert!(dir.join(row[3]).is_file(), "{id}");
             match row[2] {
                 "Pass" => assert_eq!(row[1], "pass", "{id}"),
-                "PartUp issue" | "Partdown expressivity issue" => {
+                "PartUp issue"
+                | "A - Documented language limit"
+                | "B - No public evidence either way"
+                | "C - Translator gap" => {
                     if row[1] == "pass" && case["family"] == "lofts-smooth" {
-                        assert_eq!(row[2], "Partdown expressivity issue");
+                        assert_eq!(row[2], "B - No public evidence either way");
                         assert_eq!(row[3], format!("joins/{id}.json"));
                     } else if row[1] == "pass" {
                         // Two empty intersections conceal the direction error confirmed below.
@@ -877,4 +880,80 @@ fn query_passes_include_required_measurements() {
         }
         assert_eq!(count, total);
     }
+}
+
+#[test]
+fn historical_translation_groups_have_direct_programs() {
+    let root = Path::new("evidence/discovery/syntax-audit");
+    let mut counts = BTreeMap::new();
+    let mut seen = BTreeSet::new();
+    let programs = |id: &str| {
+        fs::read_dir(Path::new("suite/cases").join(id))
+            .unwrap()
+            .map(|e| e.unwrap().path())
+            .filter(|p| p.extension().is_some_and(|x| x == "part"))
+            .map(|p| fs::read_to_string(p).unwrap())
+            .collect::<Vec<_>>()
+            .join("\n")
+    };
+    let csv = fs::read_to_string(root.join("translations.csv")).unwrap();
+    for line in csv.lines().skip(1) {
+        let row = line.split(',').collect::<Vec<_>>();
+        let [id, group, syntax, _, state] = row[..] else {
+            panic!("{line}")
+        };
+        assert!(seen.insert(id));
+        let source = programs(id);
+        assert_eq!(source.contains(syntax), state == "mapped", "{id}");
+        if state == "mapped" {
+            *counts.entry(group).or_insert(0) += 1;
+        }
+    }
+    assert_eq!(counts["aligned arms"], 187);
+    assert_eq!(counts["edge selection on a composite"], 142);
+    assert_eq!(counts["nonpolygonal edge selection"], 124);
+    assert_eq!(counts["Partial revolution"], 26);
+    assert_eq!(counts["loft"], 82);
+    assert_eq!(counts["constructions/helical-sweep"], 30);
+    let csv = fs::read_to_string(root.join("resolved.csv")).unwrap();
+    let mut ids = BTreeSet::new();
+    for line in csv.lines().skip(1) {
+        let row = line.split(',').collect::<Vec<_>>();
+        let [id, _, _, label, form] = row[..] else {
+            panic!("{line}")
+        };
+        assert!(ids.insert(id));
+        assert_eq!(label, "C - Translator gap");
+        let source = programs(id);
+        match form {
+            "sweep with helix" => assert!(source.contains("along: helix("), "{id}"),
+            "complete ellipse" => assert!(
+                source.contains("ellipse(12, 6)") && source.contains("loft(["),
+                "{id}"
+            ),
+            _ => panic!("{form}"),
+        }
+    }
+    assert_eq!(ids.len(), 57);
+}
+
+#[test]
+fn oblique_split_probes_stay_out_of_standard_programs() {
+    let mut count = 0;
+    for row in fs::read_to_string("suite/inventory.csv").unwrap().lines() {
+        let mut fields = row.split(',');
+        let id = fields.next().unwrap();
+        if fields.next() != Some("splits") {
+            continue;
+        }
+        let path = Path::new("suite/cases").join(id);
+        let index: serde_json::Value =
+            serde_json::from_slice(&fs::read(path.join("index.json")).unwrap()).unwrap();
+        let n: [f64; 3] =
+            serde_json::from_value(index["requested_plane"]["normal"].clone()).unwrap();
+        assert!(n.iter().filter(|&&x| x != 0.).count() > 1);
+        assert_eq!(fs::read_dir(path).unwrap().count(), 1);
+        count += 1;
+    }
+    assert_eq!(count, 30);
 }

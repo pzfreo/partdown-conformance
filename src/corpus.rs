@@ -283,8 +283,11 @@ impl Entry {
         let mut e = Self::default();
         let error = e.render(c).err();
         assert!(!e.request.is_empty());
-        let info = json!({"id":c.id,"family":c.family,"test":c.test,"request":e.request,"round_trip":e.round_trip,
+        let mut info = json!({"id":c.id,"family":c.family,"test":c.test,"request":e.request,"round_trip":e.round_trip,
             "unsupported":error,"programs_and_springcraft_alternatives":e.programs,"external_input":e.source});
+        if let Some((origin, normal)) = c.exact.split {
+            info["requested_plane"] = json!({"origin":origin,"normal":normal});
+        }
         e.files.insert(
             "index.json".into(),
             serde_json::to_string_pretty(&info).unwrap() + "\n",

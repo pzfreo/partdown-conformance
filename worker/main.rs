@@ -95,6 +95,7 @@ struct Compiler {
     step_input: bool,
     normals: bool,
     closest: bool,
+    screw: bool,
 }
 
 // The upstream Remote starts a replacement with a reset command. Resume at
@@ -127,6 +128,7 @@ impl Compiler {
         let mut step_input = false;
         let mut normals = false;
         let mut closest = false;
+        let mut screw = false;
         let mut replay = None;
         let mut secondary = None;
         let mut positions = None;
@@ -158,6 +160,8 @@ impl Compiler {
                 secondary = Some(Rc::new(std::cell::RefCell::new(
                     occt::Reader::start().map_err(|e| format!("OCCT helper: {e}"))?,
                 )));
+            } else if arg == "--screw" {
+                screw = true;
             } else if arg == "--closest" {
                 closest = true;
             } else if arg == "--normals" {
@@ -166,7 +170,7 @@ impl Compiler {
                 step_input = true;
             } else {
                 return Err(
-                    "usage: partup-springcraft [--archive DIR] [--replay DIR] [--step-input] [--normals] [--closest]"
+                    "usage: partup-springcraft [--archive DIR] [--replay DIR] [--step-input] [--normals] [--closest] [--screw]"
                         .into(),
                 );
             }
@@ -187,9 +191,11 @@ impl Compiler {
             };
             normals = false;
             closest = false;
+            screw = false;
             for flag in lines {
                 match flag {
                     "Normals enabled: true" => normals = true,
+                    "Screw enabled: true" => screw = true,
                     "Closest enabled: true" => closest = true,
                     _ => return Err("unknown recording configuration".into()),
                 }
@@ -229,7 +235,8 @@ impl Compiler {
         fs::write(
             root.join("version.txt"),
             format!(
-                "{version}\n{reader_name}\nSTEP input enabled: {step_input}\n{}{}",
+                "{version}\n{reader_name}\nSTEP input enabled: {step_input}\n{}{}{}",
+                if screw { "Screw enabled: true\n" } else { "" },
                 if closest {
                     "Closest enabled: true\n"
                 } else {
@@ -256,6 +263,7 @@ impl Compiler {
             step_input,
             normals,
             closest,
+            screw,
         })
     }
 
@@ -464,6 +472,9 @@ impl Kernel for Compiler {
     }
     fn supports(&self) -> Vec<String> {
         let mut ops:Vec<String>="extrude revolve loft loft_through union intersection difference fillet chamfer shell volume area check classify centroid inertia bounding_box raycast write_step".split_whitespace().map(str::to_owned).collect();
+        if self.screw {
+            ops.push("screw".into());
+        }
         if self.closest {
             ops.push("closest".into());
         }

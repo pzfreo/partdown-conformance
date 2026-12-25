@@ -8,23 +8,23 @@ different releases. None of those results carry over.
 
 | Case status | IDs |
 |---|---:|
-| Primary Partdown programs supplied | 3,295 |
-| Only the stock or an earlier step can be expressed | 893 |
-| No supported program | 1,029 |
+| Primary Partdown programs supplied | 3,352 |
+| Only stock or an earlier step supplied | 877 |
+| No program supplied | 988 |
 | Total | 5,217 |
 
-These are source counts. The 16,512 files include separate operands, Boolean
+These are source counts. The 16,829 files include separate operands, Boolean
 orders, changed placements and intermediate programs. A supplied program can
 still fail, be declined by PartUp, or need unavailable measurements.
 All 163 [STEP import cases](results/partup-025.md) passed on PartUp 0.2.5,
 including 33 NIST files. The NIST checks cover import and solid validity.
 
-[Reviewed outcomes](results/README.md) follow the [three case outcomes](AGENTS.md#case-outcomes).
-Across 201 complete families, 2,608 cases passed review, 29 reproduce two
-PartUp issues and 891 lack an established Partdown expression. Twenty-five
-remain under investigation and 1,664 are untested. [Family counts](results/families.csv)
+[Reviewed outcomes](results/README.md) follow the [case review rules](AGENTS.md#case-outcomes).
+Of 3,667 assessed cases, 2,692 passed review, 29 reproduce two
+PartUp issues and 921 have [insufficient evidence](evidence/discovery/syntax-audit/README.md). Twenty-five
+remain under investigation and 1,550 are untested. [Family counts](results/families.csv)
 combine the latest evidence per ID across 0.2.4 and 0.2.5. The [0.2.5 verification](results/partup-025.md)
-covers 245 previous compiler issues. Rounds 34–67 add 1,008 new cases
+covers 245 previous compiler issues. Rounds 34–70 add 1,122 new cases
 on that release. This includes 528 [unsupported requests](evidence/operation-gaps.md)
 and 24 [lofts with creased joins](results/pilot44/README.md) that the
 available judge checks did not detect.
@@ -150,7 +150,9 @@ failures or unsupported cases. Inspect the case outcomes.
   A crease or an off-boundary point has no unique outward normal. The
   flag also activates optional normal checks in other families. Earlier
   selections omit it. For round 67 use both `--normals` and `--closest`
-  to measure nearest points. Replay checks the capability flags.
+  to measure nearest points. Round 68 uses the same two flags. Add
+  `--screw` for rounds 69 and 70. Replay checks
+  that the capability flags match the original report.
 * Quiddity checks exported solids, volume, area, centroid, inertia, bounds,
   ray hits and point classification. The harness aggregates measurements
   across solids. Only an explicit empty Boolean diagnostic can represent

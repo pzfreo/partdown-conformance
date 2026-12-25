@@ -1,5 +1,9 @@
 # Partdown evidence
 
+The [latest syntax audit](discovery/syntax-audit/README.md) separates documented
+limits, missing public evidence and translator gaps. It includes the
+updated PartUp language guide and a per-ID historical crosswalk.
+
 The [public evidence policy](../CLEAN_ROOM.md) applies to all sources.
 The [discovery archive](discovery/README.md) and [Partdown 3 review](partdown3/README.md)
 are research records. Some historical links refer to the pre-rewrite tree at

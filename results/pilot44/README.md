@@ -54,6 +54,5 @@ cargo run --release --locked --example loft_joins -- "$src" "$work/output.step"
 ~~~
 
 The diagnostic measures the available expression's output. It cannot
-establish a language guarantee. These cases are Partdown expressivity
-issues under the present evidence. Revisit if public evidence establishes
+establish a language guarantee. These cases have label B, no public evidence either way. Revisit if public evidence establishes
 a smooth interpolation mode or specifies smoothness for ordinary lofts.

@@ -13,9 +13,57 @@ fn vector<const N: usize>(v: [f64; N]) -> String {
     format!("[{}]", v.map(|x| x.to_string()).join(", "))
 }
 
+// Recognise the complete analytic ellipse encoding used by Springcraft.
+// Check all four rational quarters bit for bit with the protocol's own
+// portable functions, including cyclic choices of the first quadrant.
+// No fit, tolerance or substitution for an individual conic segment.
+fn ellipse_axes(segs: &[Seg]) -> Option<[f64; 2]> {
+    use brep_protocol::portable::Portable;
+    use std::f64::consts::FRAC_PI_2;
+    if segs.len() != 4 {
+        return None;
+    }
+    let mut axes = [0.0_f64; 2];
+    for seg in segs {
+        let Seg::Conic { a, .. } = seg else {
+            return None;
+        };
+        for i in 0..2 {
+            axes[i] = axes[i].max(a[i].abs());
+        }
+    }
+    if axes.iter().any(|v| !v.is_finite() || *v <= 0.) {
+        return None;
+    }
+    let point = |t: f64| {
+        let (s, c) = t.psin_cos();
+        [axes[0] * c, axes[1] * s]
+    };
+    (0..4)
+        .any(|k| {
+            let first = FRAC_PI_2 * k as f64;
+            segs.iter().enumerate().all(|(i, seg)| {
+                let Seg::Conic { a, b, apex, w } = seg else {
+                    return false;
+                };
+                let t = first + FRAC_PI_2 * i as f64;
+                let end = t + FRAC_PI_2;
+                let weight = (0.5 * (end - t)).pcos();
+                *a == point(t)
+                    && *b == point(end)
+                    && *w == weight
+                    && *apex == point(0.5 * (t + end)).map(|x| x / weight)
+            })
+        })
+        .then_some(axes)
+}
+
 // A path's closing straight line is implicit. Arc witnesses come from
 // Springcraft's own parameterization, never from a fitted curve.
 fn wire(segs: &[Seg]) -> Result<String> {
+    if let Some([a, b]) = ellipse_axes(segs) {
+        return Ok(format!("ellipse({}, {})", 2. * a, 2. * b));
+    }
     if let [
         Seg::Arc {
             center,
@@ -181,6 +229,30 @@ impl Document {
             } => {
                 let plan = self.sketch(profile, frame, false, 0., 0)?;
                 Ok(self.feature(format!("extrude({plan}, {height})")))
+            }
+            Primitive::Screw {
+                frame,
+                profile,
+                rise,
+                angle,
+            } if *rise > 0. && *angle > 0. => {
+                // A screw carries its axial section by a rotation and a
+                // translation. Pitch is travel per turn, rise is per radian.
+                let axis = format!("spindle{}", self.count);
+                writeln!(
+                    self.body,
+                    "  frame {axis} = place(origin: {}, z: {}, x: {})",
+                    vector(frame.origin),
+                    vector(frame.z),
+                    vector(frame.x)
+                )
+                .unwrap();
+                let plan = self.sketch(profile, frame, true, 0., 0)?;
+                Ok(self.feature(format!(
+                    "sweep({plan}, along: helix(pitch: {}, turns: {}, about: {axis}))",
+                    rise * TAU,
+                    angle / TAU
+                )))
             }
             Primitive::Revolve {
                 frame,
@@ -413,6 +485,26 @@ mod tests {
         }
     }
 
+    #[test]
+    fn screw_uses_pitch_per_turn_and_original_spindle() {
+        let mut d = Document::default();
+        d.direct(&Primitive::Screw {
+            frame: Frame::at([2., 3., 4.]),
+            profile: Profile {
+                loops: vec![circle([4., 0.], 0.5, true)],
+            },
+            rise: 3. / TAU,
+            angle: 1.5 * TAU,
+        })
+        .unwrap();
+        let text = d.finish();
+        assert!(
+            text.contains("frame spindle0 = place(origin: [2, 3, 4], z: [0, 0, 1], x: [1, 0, 0])")
+        );
+        assert!(
+            text.contains("sweep(plan0_0, along: helix(pitch: 3, turns: 1.5, about: spindle0))")
+        );
+    }
     #[test]
     fn step_is_opaque() {
         let mut d = Document::default();

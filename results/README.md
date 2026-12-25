@@ -2,17 +2,19 @@
 
 ## Current position
 
-**3,553 cases assessed across 201 complete families.** All cases passed in
-113 families. The [family table](families.csv) accounts for every ID,
-including the 1,664 still untested. Rebuild with
+**3,667 assessed cases, including 209 complete families and three tangent-to-axis cases.** All cases passed in
+120 families. The [family table](families.csv) accounts for every ID,
+including the 1,550 still untested. Rebuild with
 `cargo run --locked --release --example status >results/families.csv`.
 These selections are deliberate and cannot predict the full-suite score.
 
 | Reviewed outcome | Cases | Evidence |
 |---|---:|---|
-| Pass | 2,608 | Original checks including required and permitted refusals |
+| Pass | 2,692 | Original checks including required and permitted refusals |
 | PartUp issue | 29 | Two reproducible limitations |
-| Partdown expressivity issue | 891 | 339 earlier gaps, 24 smooth lofts and 528 profile, stock and editing requests |
+| A - Documented language limit | 0 | Requires affirmative evidence excluding the operation |
+| B - No public evidence either way | 921 | [Case groups and missing semantics](../evidence/discovery/syntax-audit/README.md) |
+| C - Translator gap | 0 | [57 mappings added outside the earlier 891](../evidence/discovery/syntax-audit/resolved.csv). Tests are tracked separately. |
 | Under review | 25 | Two near-coincident boxes, 16 classification disagreements and seven unresolved revolutions |
 
 | PartUp issue | Affected IDs |
@@ -20,13 +22,18 @@ These selections are deliberate and cannot predict the full-suite score.
 | [#97 Shell opening](https://github.com/pzfreo/partup/issues/97) | 24 |
 | [#96 Empty intermediate Booleans](https://github.com/pzfreo/partup/issues/96) | 5 |
 
-The latest raw marks are 2,632 passes, 25 failures, 867 unsupported
+A, B and C describe reviewed requests. The inventory's `unsupported`
+column records the first serializer obstacle. Some requests there are
+still untested. A missing program alone assigns no label. Raw Springcraft
+verdicts remain unchanged, including the 24 raw loft passes reviewed as B.
+
+The latest raw marks are 2,716 passes, 25 failures, 897 unsupported
 and 29 refused. [PartUp 0.2.5](partup-025.md) passed 216 of the 245
 previous compiler issue cases, including all STEP imports, parallel lofts
-and placed revolutions in those selections. Rounds 34–67 add 1,008 cases on 0.2.5.
+and placed revolutions in those selections. Rounds 34–70 add 1,122 cases on 0.2.5.
 Of the raw passes, 24 [smooth lofts](pilot44/README.md) have measurable
 creases at interior sections. Q11 was skipped. These cases remain in
-the expressivity count pending evidence for smooth interpolation.
+group B pending evidence for smooth interpolation.
 The 2,300 earlier IDs outside the retest retain
 their 0.2.4 assessments. This is a mixed-version ledger.
 
@@ -121,6 +128,9 @@ presuming the cause. Timings are incidental and vary across machines.
 | [Pilot 65](pilot65/selection.ids) and [expansion](round65/selection.ids) | Loft caps and sharp spline wall corners | 9 + 6 |
 | [Pilot 66](pilot66/README.md) and [expansion](round66/selection.ids) | Surface normals, long chains and revolved arcs | 9 + 67 |
 | [Pilot 67](pilot67/README.md) and [expansion](round67/selection.ids) | Nearest points on placed solids, in holes and beyond cone tips | 9 + 37 |
+| [Pilot 68](pilot68/README.md) and [expansion](round68/selection.ids) | Positional edges on posts, notches and lenses | 9 + 17 |
+| [Pilot 69](pilot69/README.md) and [expansion](round69/selection.ids) | Helical sweeps, curved lofts and partial turns | 9 + 32 |
+| [Pilot 70](pilot70/README.md) and [expansion](round70/selection.ids) | Post chamfers, polyhedron edges and oblique splits | 9 + 38 |
 
 Round 44 corrected a [loop-order translation error](pilot44/README.md).
 All eight holed sections passed after correction. Rounds 45–65 document

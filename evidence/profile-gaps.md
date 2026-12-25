@@ -5,8 +5,7 @@ Reviewed 25 December 2026 UTC against Springcraft 3.1.1 at
 The [pilot](../results/pilot14/record.json) and
 [expansion](../results/round14/record.json) retain the actual requested
 control data in operand A of every case. Each original verdict is
-unsupported. These are **Partdown expressivity issues under current public
-evidence**. They are open to revision when new examples establish the
+unsupported. These are **B - No public evidence either way**. They are open to revision when new examples establish the
 missing forms. No compiler rejection is implied.
 
 ## Periodic splines

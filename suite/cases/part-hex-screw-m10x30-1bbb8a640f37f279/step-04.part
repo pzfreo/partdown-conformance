@@ -1,0 +1,38 @@
+partdown 2
+part "Springcraft" {
+  sketch plan0_0 on place(origin: [0, 0, -6.4], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop0_0_0 = path([9.237604307034013, 0], line([4.618802153517008, 8]), line([-4.618802153517005, 8.000000000000002]), line([-9.237604307034013, 0.0000000000000011312802546399008]), line([-4.618802153517011, -8]), line([4.6188021535170005, -8.000000000000005]))
+  }
+  solid0 = extrude(plan0_0, 5.800000000000001)
+  sketch plan1_0 on place(origin: [0, 0, 0], z: [-0, -1, -0], x: [1, 0, 0]) {
+    loop1_0_0 = path([6.853589838486225, -6.6000000000000005], line([10.237604307034013, -6.6000000000000005]), line([10.237604307034013, -4.646238335642346]))
+  }
+  solid1 = revolve(plan1_0, axis: y, at: 0)
+  solid2 = difference(solid0, solid1)
+  sketch plan3_0 on place(origin: [0, 0, -0.6], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop3_0_0 = circle(r: 7.3, center: [0, 0])
+  }
+  solid3 = extrude(plan3_0, 0.6)
+  solid4 = union(solid2, solid3)
+  sketch plan5_0 on place(origin: [0, 0, 0], z: [-0, -1, -0], x: [1, 0, 0]) {
+    loop5_0_0 = path([0, 0], line([6, 0]), arc([5, 1], through: [5.292893218813452, 0.2928932188134524]), line([5, 0.75]), line([4.188101183952089, 4.5]), line([4.188101183952089, 29.7]), line([3.888101183952089, 30]), line([0, 30]))
+  }
+  solid5 = revolve(plan5_0, axis: y, at: 0)
+  solid6 = union(solid4, solid5)
+  frame spindle7 = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  sketch plan7_0 on place(origin: [0, 0, 0], z: [-0, -1, -0], x: [1, 0, 0]) {
+    loop7_0_0 = path([4.038101183952088, -1.3991025403784443], line([5, -0.84375]), line([5, -0.65625]), line([4.038101183952088, -0.10089745962155583]))
+  }
+  solid7 = sweep(plan7_0, along: helix(pitch: 1.5, turns: 21.5, about: spindle7))
+  sketch plan8_0 on place(origin: [0, 0, 0.75], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop8_0_0 = circle(r: 6, center: [0, 0])
+  }
+  solid8 = extrude(plan8_0, 29.25)
+  solid9 = intersection(solid7, solid8)
+  sketch plan10_0 on place(origin: [0, 0, 0], z: [-0, -1, -0], x: [1, 0, 0]) {
+    loop10_0_0 = path([0, -0.25], line([6, -0.25]), line([6, 27.888101183952088]), line([3.888101183952089, 30]), line([0, 30]))
+  }
+  solid10 = revolve(plan10_0, axis: y, at: 0)
+  solid11 = intersection(solid9, solid10)
+  solid12 = union(solid6, solid11)
+}

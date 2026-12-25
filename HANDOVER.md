@@ -1,5 +1,26 @@
 # Handover
 
+## Rounds 68–70 and syntax audit, 25 December 2026 UTC
+
+[Evidence and ID crosswalk](evidence/discovery/syntax-audit/README.md).
+The original 891 are B, with no affirmative language exclusion. Review
+labels A, B and C are now distinct. We supplied 57 previously missing
+program sets, 53 screw requests and four complete elliptical lofts.
+The other 23 screw cases beyond the 30 helices remain untested.
+
+All 453 historical positional edge IDs have direct source. 227 passed
+and 226 await testing. All 30 helices, eight equal curved lofts and
+26 historical partial turns passed. The three round 69 tangent circles
+leave nine cases of that family to review, including three complete
+translated ellipses with a different exact control encoding.
+Round 70 separates oblique plane probes from the standard suite.
+[PartUp #98](https://github.com/pzfreo/partup/issues/98) asks about the plane argument.
+All 30 oblique splits are B. No compiler defect assigned.
+
+3,667 assessed, 2,692 passes, 29 PartUp issues, 921 B, 25 unresolved and
+1,550 untested. Counts mix 0.2.4 and 0.2.5. Offline verification matched
+all 16,829 files. No full benchmark, CI or push.
+
 ## Rounds 66 and 67, 25 December 2026 UTC
 
 [Normals](results/pilot66/README.md) and [nearest points](results/pilot67/README.md)
