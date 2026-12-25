@@ -8,6 +8,9 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Direct variants](observed/direct/README.md) on 0.2.1 now have **804/823** strict passes in both modes. All 13 inner-corner and half-cylinder treatments passed. Of 30 additional fillet trials, 29 passed and a2592faf1b3bca98 failed B15. No duplicate geometry credit.
+
+
 [Round 84](observed/families/coverage/README.md#partdown-2-round-84)
 verified four unequal-radius corners across two independently replayed nine-case trials. Both complete outcome files remain archived. Neither construction qualified for expansion.
 Combined remains **3,011/5,217**. The **1,325 isolated wins** comprise
@@ -32,9 +35,9 @@ Combined remains **3,011/5,217**. The **1,321 isolated wins** comprise
 Across records **4,332 distinct IDs** have credit including 12 permitted refusals. There are 457 remaining modelling gaps.
 
 [Direct variants](observed/direct/README.md) on UpPart 0.2.1 cover
-**780 distinct IDs**. All 17 nine-case rounds and their qualified
-expansions are archived with **762 strict passes**, 14 refusals
-and four B15 failures. The [command inventory](observed/direct/coverage.csv)
+**823 distinct IDs**. All 19 nine-case rounds and their qualified
+expansions are archived with **804 strict passes**, 14 refusals
+and five B15 failures. The [command inventory](observed/direct/coverage.csv)
 counts 60 IDs under two commands. No duplicate geometry credit.
 All 56 drafts and all 20 successive offsets passed. The first
 root-offset run disagreed over refusal labels. The direct recorder
@@ -50,7 +53,7 @@ translation. The same nine IDs then agreed in both modes. All
   refusal on a tilted box needs evidence about the right selector.
 * [UpPart #65](https://github.com/pzfreo/uppart/issues/65) covers
   four [disappearing arcs](diagnostics/arc-offset/README.md).
-  Two spindle offsets, one closed bore and a nearly vanished cap fail B15.
+  Two spindle offsets, one closed bore, a rounded corner and a nearly vanished cap fail B15.
 * Next recheck affected triples on a new binary. Keep standard
   [controls](diagnostics/direct-operations/README.md) separate from
   Springcraft. Use check.py for offline audits and standalone replay.
