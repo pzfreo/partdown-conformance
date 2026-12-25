@@ -36,7 +36,9 @@ def main():
     if not __debug__:
         raise RuntimeError("enable assertions")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("name",choices=sorted(p.stem for p in HERE.glob("*.csv") if p.stem!="coverage"))
+    names = [p.stem for p in HERE.glob("*.csv") if p.stem!="coverage"]
+    names.extend("v022/"+p.stem for p in (HERE/"v022").glob("*.csv") if p.stem!="coverage")
+    parser.add_argument("name",choices=sorted(names))
     parser.add_argument("phase",choices=("pilot","expand"))
     parser.add_argument("--driver",help="command accepting a Partdown input and a STEP destination")
     parser.add_argument("--out",type=Path)

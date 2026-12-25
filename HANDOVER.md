@@ -8,6 +8,8 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Additional direct trials](observed/direct/v022/README.md) on 0.2.2 verified 14 of 23 IDs. All seven opening cases and four disappearing roots passed. The nine B15 failures remain visible. Across releases 1,333 of 1,349 unique direct cases have strict passes, with 37 IDs still missing a trial. No additional geometry credit.
+
 Use [UpPart 0.2.2](diagnostics/release022/README.md), supplied build
 7d12454cb62d1c1c8df58aae1028d05ea97ebbe1. In this workspace run
 `source /workspace/scratch/activate-022`. The pinned wheel SHA-256 matched.

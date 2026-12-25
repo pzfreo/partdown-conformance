@@ -1,4 +1,6 @@
 """Operation tests. Never replace a requested finish by its resulting profile."""
+import os
+
 from families.contacts import append
 from families.followup import add_tool, require
 from families.pivot import path
@@ -13,6 +15,16 @@ def plane(p):
 
 
 def stock(p):
+    if os.getenv("PARTDOWN_DIRECT_BATCH")=="boundaries":
+        if p["kind"]=="cylinder":
+            frame = p["frame"]
+            support = place(frame["origin"],[-v for v in frame["y"]],frame["x"])
+            r,h = p["radius"],p["height"]
+            return append('partdown 2\npart "Drum" {\n}\n',support,
+                          rules.rect(r,h,r/2,h/2),"revolve({plan},axis:y,at:0)")
+        if p["kind"]=="extrude" and len(p["profile"])==1:
+            from families.extensions import compact
+            return compact(p)
     if p.get("kind")=="revolve" and any("conic" in e for e in p["profile"][0]):
         from families import cap_turns, oval_edges
         if len(p["profile"][0])==3:
@@ -155,7 +167,6 @@ def shelf(p,f):
 
 
 def shell(p,f):
-    import os
     if p["kind"]=="cone" and os.getenv("PARTDOWN_DIRECT_TAPER")=="turned":
         return turned_shell(p,f)
     if not f["points"] and p["kind"] in ("sphere","revolve"):
@@ -184,6 +195,15 @@ def shell(p,f):
         names = {(2,0):"bottom",(2,1):"top",(0,1):"right"}
         faces = box_faces(p,f["points"])
         require(len(faces)==2 and faces<=names.keys())
+        if faces=={(0,1),(2,1)} and os.getenv("PARTDOWN_DIRECT_BATCH")=="boundaries":
+            # Extend by two walls so the final right plane crosses the cavity.
+            w,b,h = p["size"]
+            text = stock(dict(p,size=[w+2*t,b,h]))[:-2]
+            text += f"  cup = shell(open:body0.top,wall:{num(t)})\n}}\n"
+            frame = shifted(p,[w,0,0])["frame"]
+            support = place(frame["origin"],[-v for v in frame["x"]],frame["z"])
+            return append(text,support,rules.rect(3*h,3*b,h/2,b/2),
+                          "cut({plan},depth:"+num(3*t)+")")
         cap = " + body0.".join(names[i] for i in sorted(faces))
         base = stock(p)
     elif f["points"]:
@@ -335,12 +355,13 @@ def offset(p,d):
         trim = []
     else:
         support = place(f["origin"],[-y for y in f["y"]],f["x"])
+        side = -1 if k=="torus" and os.getenv("PARTDOWN_DIRECT_BATCH")=="meridians" else 1
         if k=="sphere":
             span = p["radius"]
             region = rules.circle(span,0,0)
         elif k=="torus":
             span = p["major"]+p["minor"]
-            region = rules.circle(p["minor"],p["major"],0)
+            region = rules.circle(p["minor"],side*p["major"],0)
         elif k=="revolve":
             from math import hypot, tau
             from translate import loop
@@ -352,7 +373,6 @@ def offset(p,d):
             span = max(hypot(*v) if "line" in e else
                        hypot(*e["arc"]["center"])+e["arc"]["radius"]
                        for e in edges for v in e.get("line",[None]))
-            import os
             if (os.getenv("PARTDOWN_DIRECT_ROOTS")=="sharp" and len(edges)==7
                     and "arc" in edges[3] and d>=edges[3]["arc"]["radius"]):
                 region = sharp_root(edges,d)
@@ -370,7 +390,7 @@ def offset(p,d):
             high = [[b,h],[-b,h]] if b else [[0,h]]
             region = path(*low,*high)
         extent = span+d+1
-        trim = ["    window = "+rules.rect(extent,2*extent,extent/2,0),
+        trim = ["    window = "+rules.rect(extent,2*extent,side*extent/2,0),
                 "    meridian = parallel & window"]
         end = ["  result = revolve(plan,axis:y,at:0)"]
     return "\n".join(['partdown 2','part "Parallel body" {',
