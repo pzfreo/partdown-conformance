@@ -39,7 +39,7 @@ validity, area, volume and point classification on the resulting export.
 
 This subset targets the generated files only. It does not claim general
 STEP validation, malformed-input rejection, NIST coverage or round trips.
-The 69 other exchange cases remain separate. The combined benchmark
+Later supplements appear below. The combined benchmark
 and its original exclusion flags are unchanged.
 
 ~~~sh
@@ -64,4 +64,32 @@ for that read. Run `python3 -B observed/exchange/check.py observed/exchange/chai
 
 [Published Partdown 2 designs](../../evidence/discovery/edits/README.md)
 establish direct STEP import. [PartUp 0.2.3 rejects that form](https://github.com/pzfreo/partup/issues/80).
-All 130 exchange passes here involve the adapter.
+All 140 exchange passes here involve the adapter.
+
+## Spherical faces and planar spline roofs
+
+[Selection](surfaces/selection.csv) · [Nine pilots](surfaces/pilot/outcomes.csv) · [Expansion](surfaces/expand/outcomes.csv)
+
+Ten handwritten inputs passed at 1e-7 live and standalone on PartUp
+0.2.4. The [reader](analytic.py) follows the representation and closed
+shell, without using filenames, case IDs or the STEP description.
+
+* The two vertex loops of the full sphere must be at opposite poles.
+  For a hemisphere, check the shared great circle and combine the
+  oriented edge sense with the bound sense. Turn the quarter disk
+  towards the interior, opposite the cap's outward normal.
+* On the seven slabs, each tensor-product grid has ordered independent
+  x and y coordinates and all controls in the same plane. The basis
+  sums to one and is nonnegative. Hence the patch is planar. Monotone
+  coordinates spanning the rectangular domain also handle a repeated
+  first row. Check the exact corners, five planar faces, oriented edge
+  pairings and closed loops before cutting a box to the plane.
+* For redundant line geometry, check the distance of each exact vertex
+  to its STEP line against the file's declared uncertainty. The largest
+  discrepancy in the loose file is below 7.25 × 10⁻⁶ mm, inside the
+  file's 10⁻⁵ mm uncertainty. No vertices are adjusted. The original
+  judge still checks the output at 1e-7. Two cases also apply direct
+  chamfer and fillet commands to the front upper edge. Their replay
+  keys include the original stock's STEP digest.
+
+Run `python3 -B observed/exchange/check.py observed/exchange/surfaces audit surfaces`.

@@ -37,7 +37,14 @@ def check(folder, ids, chains):
                 before,after = [(case/r["file"]).read_text() for r in entries]
                 assert after.startswith(before[:-2]+"  corners = fillet(edges(near: ")
             continue
-        entry, = entries
+        if len(entries)==2:
+            stock,edit = entries
+            assert stock["op"]=="read" and edit["op"] in ("fillet","chamfer")
+            if reports[0][i]==PASS:
+                assert (case/edit["file"]).read_text().startswith(
+                    (case/stock["file"]).read_text()[:-2]+"  rim = "+edit["op"]+"(")
+        entry = entries[0]
+        assert len(entries) in (1,2)
         assert entry["op"]=="read"
         if reports[0][i]==PASS:
             assert (case/entry["file"]).read_text().startswith("partdown 2\n")
@@ -45,13 +52,17 @@ def check(folder, ids, chains):
     return Counter(ids[i] for i,v in reports[0].items() if v==PASS)
 
 
-def run(out, phase, chains):
+def run(out, phase, series):
+    chains = series=="chains"
     items = inventory(ROOT/"suite")
-    selected = rows(HERE/("chains" if chains else "")/"selection.csv")
-    assert len(selected)==len({r["id"] for r in selected})==(20 if chains else 110)
+    selected = rows(HERE/series/"selection.csv")
+    assert len(selected)==len({r["id"] for r in selected})=={"chains":20,"surfaces":10,"":110}[series]
     assert all(items[r["id"]]["excluded"]=="STEP fixture" for r in selected)
     pilot = {r["id"]:r["family"] for r in selected if r["phase"]=="pilot"}
-    assert Counter(pilot.values())==dict.fromkeys(["Four","Five or six","Seven or eight"] if chains else ["Mesh","Planar","Turned"],3)
+    groups = {"chains":["Four","Five or six","Seven or eight"],
+              "surfaces":["Implicit knots","Explicit knots","Spherical"],
+              "":["Mesh","Planar","Turned"]}
+    assert Counter(pilot.values())==dict.fromkeys(groups[series],3)
     if phase=="pilot":
         ids = pilot
     else:
@@ -73,6 +84,6 @@ def run(out, phase, chains):
 
 if __name__=="__main__":
     if not __debug__ or len(sys.argv) not in (3,4) or sys.argv[2] not in ("pilot","expand","audit"):
-        raise SystemExit("usage: check.py output-folder pilot|expand|audit [chains]")
-    assert sys.argv[3:] in ([],["chains"])
-    run(Path(sys.argv[1]).resolve(),sys.argv[2],len(sys.argv)==4)
+        raise SystemExit("usage: check.py output-folder pilot|expand|audit [chains|surfaces]")
+    assert sys.argv[3:] in ([],["chains"],["surfaces"])
+    run(Path(sys.argv[1]).resolve(),sys.argv[2],sys.argv[3] if len(sys.argv)==4 else "")

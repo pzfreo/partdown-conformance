@@ -45,6 +45,38 @@ class ReaderTests(unittest.TestCase):
         with self.assertRaises(worker.Gap):
             render(box(2,True))
 
+    def fixture(self, name):
+        return (ROOT/"upstream/suite/fixtures/step"/(name+".stp")).read_text()
+
+    def test_off_plane_control_point(self):
+        data = self.fixture("slab-top-bezier")
+        changed = data.replace("(10.,10.,6.5)", "(10.,10.,6.501)")
+        self.assertNotEqual(data,changed)
+        with self.assertRaises(worker.Gap):
+            render(dict(op="read",text=changed))
+
+    def test_file_uncertainty_does_not_move_the_vertices(self):
+        data = self.fixture("slab-with-spline-top")
+        self.assertEqual(render(dict(op="read",text=data)),
+                         render(dict(op="read",text=self.fixture("slab-top-uniform"))))
+        with self.assertRaises(worker.Gap):
+            render(dict(op="read",text=data.replace("LENGTH_MEASURE(1.E-5)",
+                                                    "LENGTH_MEASURE(1.E-7)")))
+
+    def test_bound_sense(self):
+        regular = self.fixture("half-ball-rim-through-the-poles")
+        reversed_both = self.fixture("half-ball-bounds-flagged-false")
+        self.assertEqual(render(dict(op="read",text=regular)),
+                         render(dict(op="read",text=reversed_both)))
+        changed = reversed_both.replace("#28,.F.", "#28,.T.")
+        with self.assertRaises(worker.Gap):
+            render(dict(op="read",text=changed))
+
+    def test_nested_digest(self):
+        with patch.dict(os.environ,PARTDOWN_EXCHANGE="read"):
+            for op in ("chamfer","fillet"):
+                self.assertNotEqual(digest(dict(op=op,a=box(2))),digest(dict(op=op,a=box(4))))
+
     def test_digest(self):
         with patch.dict(os.environ,PARTDOWN_EXCHANGE="read"):
             self.assertNotEqual(digest(box(2)),digest(box(4)))

@@ -21,6 +21,7 @@ def main():
     seen = {}
     for sub,category,kind in (("exchange","STEP fixture","1e-7"),
                               ("exchange/chains","STEP fixture","1e-7"),
+                              ("exchange/surfaces","STEP fixture","1e-7"),
                               ("rejections/limits","unverified rejection policy","refused-as-required"),
                               ("rejections/fillets","unverified rejection policy","refused-as-required"),
                               ("rejections/profiles","unverified rejection policy","refused-as-required"),

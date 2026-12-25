@@ -27,6 +27,8 @@ def redacted(value):
 
 
 def digest(request):
+    if os.getenv("PARTDOWN_EXCHANGE")=="read" and request.get("op") in ("fillet","chamfer"):
+        request = dict(request, stock_digest=digest(request["a"]))
     if os.getenv("PARTDOWN_EXCHANGE")=="read" and request.get("op")=="read":
         # Replay must bind the program to the actual STEP payload, even
         # though the source text itself stays out of the request log.

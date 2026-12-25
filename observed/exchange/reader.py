@@ -84,9 +84,17 @@ class Reader(Model):
     def solid(self):
         _,solid,_ = self.refs(self.rep,"ADVANCED_BREP_SHAPE_REPRESENTATION")
         shell, = self.refs(solid,"MANIFOLD_SOLID_BREP")
+        face_keys = self.refs(shell,"CLOSED_SHELL")
+        kinds = {self.data[self.refs(k,"ADVANCED_FACE")[-1]].split("(")[0] for k in face_keys}
+        if "SPHERICAL_SURFACE" in kinds:
+            from exchange.analytic import sphere
+            return sphere(self,face_keys)
+        if len(face_keys)==6 and "PLANE" in kinds and len(kinds)==2:
+            from exchange.analytic import slab
+            return slab(self,face_keys)
         uses = Counter()
         faces = []
-        for face in self.refs(shell,"CLOSED_SHELL"):
+        for face in face_keys:
             bound,surf = self.refs(face,"ADVANCED_FACE")
             loop, = self.refs(bound,"FACE_OUTER_BOUND")
             require(all(self.data[k].endswith(",.T.)") for k in (face,bound)))
@@ -165,6 +173,15 @@ class Reader(Model):
 
 
 def render(req):
+    if req.get("op") in ("fillet","chamfer"):
+        from translate import vec
+        from worker import num
+        op = req["op"]
+        f = req["feature"]
+        require(req["a"].get("op")=="read" and f["act"]==op and f["size"]>0)
+        point, = f["points"]
+        stock = render(req["a"])
+        return stock[:-2]+f'  rim = {op}(edges(near: {vec(point)}),{num(f["size"])})\n}}\n'
     require(req.get("op")=="read" and "sew" not in req)
     try:
         return Reader(req["text"]).render()
