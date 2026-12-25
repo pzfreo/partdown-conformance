@@ -9,6 +9,31 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 ## Resume here
 
 [Round 46](observed/families/coverage/README.md#partdown-2-round-46)
+expanded to the final crossing. All ten turns passed, including the two sequential box constructions.
+Combined remains **3,011/5,217**. The **910 isolated wins** comprise
+881 unsupported, 14 refusals and 15 failures. Remaining gaps are
+848 unsupported, 0 uncredited refusals and 20 failures, plus 428 exclusions.
+The [open ledger](observed/families/coverage/open.csv) reconciles
+868 unresolved modelling IDs in 122 generators. The primary blockers
+are 633 language evidence gaps, 149 translations, 59 routes blocked
+by reproduced compiler defects and 27 infrastructure investigations.
+The 22 reader-only recoveries remain uncredited. The classification
+describes the next obstacle, with no guarantee that a single fix
+will close an ID. Earlier milestones and next steps below are historical.
+
+Filed [UpPart #10](https://github.com/pzfreo/uppart/issues/10) for the
+[unary edge selector](diagnostics/all-edges/issue.md). The sharp block
+builds and the public form fails to parse. No score change.
+[Joint compiler prompt for issues 5–10](diagnostics/compiler-session.txt)
+and [separate reader prompt](diagnostics/outer-sheet/reader-prompt.txt)
+are ready for independent sessions. On a new wheel first test the
+ellipse coupon and the pocket and feature-pair controls. With the
+current binary investigate the drafted L and remaining partial joins
+before assuming further gains need a different kernel.
+
+## Previous checkpoints
+
+[Round 46](observed/families/coverage/README.md#partdown-2-round-46)
 confirmed nine strict passes for two tangent runs crossing an earlier round. Both sequential box cases pass.
 Combined remains **3,011/5,217**. The **909 isolated wins** comprise
 880 unsupported, 14 refusals and 15 failures. Remaining gaps are

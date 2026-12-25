@@ -46,6 +46,7 @@ BATCHES = {
     "extend42": ("round42", 1),
     "extend44": ("round44", 6),
     "extend45": ("round45", 10),
+    "extend46": ("round46", 1),
 }
 EXPANSIONS = {k: v[0] for k, v in BATCHES.items()}
 SUBGROUPS = {"round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32", "round35", "round36", "round38"}
@@ -293,7 +294,7 @@ def plan(pilot="rims"):
             prefixes = {i.rsplit("-", 1)[0] for i in samples}
             # Mixed sharp chains span three groups. The recessed form
             # reuses the sharp mouth proved in round 11.
-            count = {"round12": 2, "round15": 2, "round18": 4, "round33": 2, "round45": 1}.get(batch, 3)
+            count = {"round12": 2, "round15": 2, "round18": 4, "round33": 2, "round45": 1, "round46": 2}.get(batch, 3)
             if len(prefixes) != count or sorted(wins.values()) != [3, 3, 3]:
                 raise ValueError("need three strict triples")
             rows = [r for r in rows if r["id"].rsplit("-", 1)[0] in prefixes]
@@ -304,6 +305,9 @@ def plan(pilot="rims"):
             rows = [r for r in rows if (r["id"], r["family"]) in members]
             if batch in ("round28","round38"):
                 assert all(r["family"] == "Path sweeps" for r in rows)
+        if batch == "round46":
+            # The two near-equal box limits passed in round 24 and extend24.
+            rows = [r for r in rows if r["id"].startswith("fillet-crossing-an-earlier-round-tight-")]
         if batch == "round42":
             rows = [r for r in rows if r["id"].startswith("part-nut-")]
         if batch == "round34":

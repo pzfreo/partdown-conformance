@@ -207,7 +207,7 @@ def audit(index_only=False, generators=False):
                         assert text.count("  sketch ") == 2
                         assert all(f"  sketch plan{n} on xy(" in text for n in range(2))
                         text = text[:-len(suffix)] + "}\n"
-                    if name in ("round44","extend44","round45","extend45","round46"):
+                    if name in ("round44","extend44","round45","extend45","round46","extend46"):
                         from families.placed_rims import validate_finish
                         validate_finish(text)
                     elif name in ("round41", "round42", "extend42", "round43"):

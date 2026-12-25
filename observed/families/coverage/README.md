@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 909 isolated wins comprise the previous 343
-and 566 additional passes below. Of 1,729 combined unsupported IDs,
-880 now have a strict isolated win and 849 remain open. Another
+distinct strict wins outside the combined passes. The 910 isolated wins comprise the previous 343
+and 567 additional passes below. Of 1,729 combined unsupported IDs,
+881 now have a strict isolated win and 848 remain open. Another
 14 came from 14 refusals and 15 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 869 unresolved modelling cases.
-The historical family ledger contains 899 isolated wins because
+covers all 5,217 cases, leaving 868 unresolved modelling cases.
+The historical family ledger contains 900 isolated wins because
 10 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,079 IDs in the post-combined trials. A blank means no
+path for the 1,080 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -50,6 +50,10 @@ affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
 
 ## Partdown 2 round 46
+
+The [remaining upright](extend46/outcomes.csv) passed at 1e-7 on both
+recording and replay. This closes all eight direct crossings and both
+previously open sequential boxes.
 
 [Two-run corners](../end_trims.py) use the same through-arc outline
 and end-rim selector as round 44. The [input register](crossings.csv)

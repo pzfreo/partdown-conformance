@@ -74,6 +74,10 @@ def blocker(r, controls):
     if i in controls:
         assert last=="fail"
         return INFRA, "Cleared only by diagnostic outer-sheet filtering"
+    if name == "fillet-pocket-floor-loop-tight":
+        return COMPILER, "UpPart #9 rejects the floor and walls selector. The earlier geometric pivot leaves a crease"
+    if name == "lofts-smooth":
+        return EVIDENCE, "Need a smooth arbitrary-pose loft through circular stations. The waist control has a crease"
     if last == "fail":
         if name in ("fillet-crossing-an-earlier-round-tight","fillet-chains-tight","fillet-pocket-floor-loop-tight",
                     "fillet-top-loop-with-tight-corners","fillet-second-round-wider-than-the-first"):
@@ -97,6 +101,8 @@ def blocker(r, controls):
         if name.startswith("thread-runout-"):
             return EVIDENCE, "A moved thread intersection needs a tilted helical tool as in round 41"
         return TRANSLATION, "Adapt the round 42 trapezoidal thread to this stock and its finishing operations"
+    if name == "fillet-pipe-tee-junction":
+        return TRANSLATION, "Resolve the pipe contact loop. UpPart #8 blocks the feature-pair selector on joined tees"
     if name in SPECIAL:
         return SPECIAL[name]
     if family in EVIDENCE_GAPS:
