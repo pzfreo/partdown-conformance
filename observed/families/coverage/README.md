@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,250 isolated wins comprise the previous 343
-and 907 additional passes below. Of 1,729 combined unsupported IDs,
-1,203 now have a strict isolated win and 526 remain open. Another
+distinct strict wins outside the combined passes. The 1,265 isolated wins comprise the previous 343
+and 922 additional passes below. Of 1,729 combined unsupported IDs,
+1,218 now have a strict isolated win and 511 remain open. Another
 14 came from 14 refusals and 33 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 528 unresolved modelling cases.
-The historical family ledger contains 1,223 isolated wins because
+covers all 5,217 cases, leaving 513 unresolved modelling cases.
+The historical family ledger contains 1,238 isolated wins because
 27 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,288 IDs in the post-combined trials. A blank means no
+path for the 1,303 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -46,7 +46,7 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 528 open modelling IDs after round 77, 511 need language evidence,
+Of 513 open modelling IDs after round 78, 496 need language evidence,
 14 need translations and three need measurement investigation. The
 affine cones, helices, threads and lofts previously blocked on #18 and
 #20 have independent constructions in rounds 73–75. These tests do
@@ -123,6 +123,32 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 then remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 78
+
+[Translator](../bowed.py) · [Expansion audit](expansions78.csv)
+
+Both triples on parabolic walls and all six further cases passed live
+and standalone. For the bowed wall, use the quadratic midpoint
+(10.45,5) between (10,0) and (10,10), then carry the transverse rod
+through it. Cutting the room and rod successively out of the tub
+removes their union. The given floor witness selects the single edge
+in each pose. Each triple covers the straight, tilted and oblique rod.
+
+All three partial parabolic turns also passed live and standalone.
+Cutting quadrants out of the full turn failed twice with different
+seams. See [UpPart #56](../../../diagnostics/axis-parabola/issue.md).
+The public [angle evidence](../../../evidence/discovery/dec25/README.md#partial-revolution-direction)
+establishes the syntax but exposes a sign issue under #36. A single
+placed sweep passed all three on this wheel. It is excluded from
+the ledger because its sign convention could reverse the sector.
+
+Instead take the radial bisector of the requested angular interval.
+From that radius turn by half the angle about each of the two opposite
+axial directions. The meridian is symmetric in height. Reversing both
+sweep signs exchanges the pieces without changing their union or any
+subsequent boolean. For reversed differences use that whole sector as
+a sibling Partdown cutter with the inverse placement from round 73.
 
 ## Partdown 2 round 77
 

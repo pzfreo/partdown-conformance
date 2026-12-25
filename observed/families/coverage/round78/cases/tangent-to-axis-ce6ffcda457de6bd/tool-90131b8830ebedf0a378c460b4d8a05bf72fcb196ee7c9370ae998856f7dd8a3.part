@@ -1,0 +1,11 @@
+partdown 2
+part "Benchmark" {
+  sketch plan0 on place(origin:[0,0,0],z:[0.7071067811865476,0.7071067811865475,0.0],x:[-0.7071067811865475,0.7071067811865476,0.0]) {
+    r0_0 = path([5.0,4.0],spline([[0.0,0.0],[5.0,-4.0]]))
+  }
+  body0 = revolve(plan0,axis:y,angle:135 deg)
+  sketch plan1 on place(origin:[0,0,0],z:[-0.7071067811865476,-0.7071067811865475,-0.0],x:[-0.7071067811865475,0.7071067811865476,0.0]) {
+    r1_0 = path([5.0,4.0],spline([[0.0,0.0],[5.0,-4.0]]))
+  }
+  body1 = revolve(plan1,axis:y,angle:135 deg)
+}

@@ -188,3 +188,40 @@ for its inverse frame convention and [round 73](../../../observed/families/cover
 for applications to placed helices and lofts. The six leaning-wall cases
 above also have an independent construction in round 71. The grouped
 selection parser issue can still be tested in isolation.
+
+### Follow-up at 10:32 UTC
+
+The later search for Claude 3D and 3D Builds surfaced one additional
+[public design folder](https://github.com/hardikk-gupta/Be-Someone-s-Santa/tree/18e438da4488e3b200bfc676061e786beb2cb5dc/imported/3d-builds-design)
+at 18e438da4488e3b200bfc676061e786beb2cb5dc, 25 December 2026 at
+09:56 UTC, no root licence detected. Checked 105 file headers against
+the Git blobs at that revision. All 104 part files and one assembly
+declare version 3. No STEP or STP path at that revision. This is
+outside the original 49-repository sample.
+
+#### Partial revolution direction
+
+[Outside corner](https://github.com/Eric-Ness/fingerboard-pool-bowl/blob/a6f334b390e0fb6f7af46fa6918b45239ee2be49/source/hip.part#L68-L72),
+[quarter parameters](https://github.com/Eric-Ness/fingerboard-pool-bowl/blob/a6f334b390e0fb6f7af46fa6918b45239ee2be49/source/quarter.part#L11-L15)
+and the published [outside-corner STEP](https://github.com/Eric-Ness/fingerboard-pool-bowl/blob/a6f334b390e0fb6f7af46fa6918b45239ee2be49/step/outside-corner.step)
+are all at a6f334b390e0fb6f7af46fa6918b45239ee2be49, 23 December 2026
+at 14:36 UTC, CC0-1.0. STEP SHA-256
+`ad6115dd19489c1ace9a90094aade4cb4a4970b0c6b5afff314aec9c392d0e73`.
+
+The public design's coping is a circle of radius 4 on XZ at
+(54 − 2.83, 80 + 1.2 − 4), followed by a positive 90° turn about
+local y. STEP #2025 is the torus with radii 51.17 and 4 at z=77.2.
+The two ends have centres (51.17,0,77.2) and (0,−51.17,77.2)
+at #2776 and #4447, consistent with the floor in the fourth quadrant.
+This ties the file to the operation and establishes the sign in this
+example. The independent [sector probe](../../../diagnostics/axis-parabola/quarter-turn.part)
+on UpPart 0.2.0 turns towards positive Y (end radius 6 at #139).
+This is already tracked in [UpPart #36](https://github.com/pzfreo/uppart/issues/36).
+Keep placed-frame sign assumptions separate from this XZ observation.
+
+The [symmetric control](../../../diagnostics/axis-parabola/symmetric.part)
+places two opposite 45° sectors about their common bisector. The
+meridian is unchanged by reflection in z, so reversing both sweep
+directions exchanges the two sectors. The total is one quarter of
+the [full parabolic volume](../../../diagnostics/axis-parabola/issue.md),
+36π/5 mm³. The pinned reader measured 22.619467105846507 mm³.

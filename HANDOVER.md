@@ -8,6 +8,13 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 78](observed/families/coverage/README.md#partdown-2-round-78)
+added 15 strict live and standalone passes on 0.2.0. All 12 bowed wall inputs passed, and both directions from the bisector avoid the [angle ambiguity](evidence/discovery/dec25/README.md#partial-revolution-direction) for three parabolic turns. Single-direction results are excluded. The original clipping route exposed [UpPart #56](https://github.com/pzfreo/uppart/issues/56).
+Combined remains **3,011/5,217**. The **1,265 isolated wins** comprise
+1,218 unsupported, 14 refusals and 33 failures. Remaining gaps are
+511 unsupported, 0 uncredited refusals and 2 failures, plus 428 exclusions.
+Across records 4,276 distinct IDs have credit including 12 permitted refusals. Of 513 modelling gaps, 496 need language evidence, 14 need translations and three need measurement work. Investigate transverse twist with helical tools next.
+
 [Round 77](observed/families/coverage/README.md#partdown-2-round-77)
 added nine strict passes live and standalone on 0.2.0 with [symmetric quadratic spans](diagnostics/quadratic-path). This uses the three-point interpolation property measured in the original controls. Six hyperbolic profiles remain open. [UpPart #55](https://github.com/pzfreo/uppart/issues/55) records the independent spline window failure.
 Combined remains **3,011/5,217**. The **1,250 isolated wins** comprise

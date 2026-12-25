@@ -1,0 +1,11 @@
+partdown 2
+part "Spout" {
+  sketch meridian on xz(0) {
+    profile = path([3,2],spline([[0,0],[3,-2]]))
+  }
+  body = revolve(meridian,axis:y,at:0)
+  sketch mask on xy(0) {
+    side = rect(16,8,center:[0,-4])
+  }
+  trim = cut(mask,from:-8,depth:16)
+}

@@ -1,0 +1,7 @@
+partdown 2
+part "Spout" {
+  sketch meridian on xz(0) {
+    profile = path([3,2],spline([[0,0],[3,-2]]))
+  }
+  body = revolve(meridian,axis:y,at:0)
+}
