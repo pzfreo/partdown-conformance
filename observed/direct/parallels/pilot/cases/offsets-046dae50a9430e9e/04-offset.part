@@ -1,0 +1,10 @@
+partdown 2
+part "Parallel body" {
+  sketch plan on place(origin:[38.07748282380075,21.753281410890352,-35.22755976585707],z:[-0.2898248583445974,-0.9559135445785443,-0.047231840709604955],x:[-0.100778209739121,0.07955628887606485,-0.9917230204760025]) {
+    outline = circle(r:1.7218819819376143,center:[0,0])
+    parallel = offset(outline,0.9030936958413203)
+    window = rect(3.6249756777789344,7.249951355557869,center:[1.8124878388894672,0])
+    meridian = parallel & window
+  }
+  result = revolve(plan,axis:y,at:0)
+}

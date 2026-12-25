@@ -11,7 +11,15 @@ geometry coverage. A second successful version earns no additional ID.
 
 | Manifest | Strict pilots | Strict expansion | Operations |
 | --- | ---: | ---: | --- |
-| [Prisms](prisms.csv) | [9/9](prisms/pilot/outcomes.csv) | [75/75](prisms/expand/outcomes.csv) | 30 fillets, 30 chamfers, 24 shells |
+| [Prisms](prisms.csv) | [9/9](prisms/pilot/outcomes.csv) | [75/75](prisms/expand/outcomes.csv) | 30 chamfer, 30 fillet, 24 shell |
+| [Parallels](parallels.csv) | [8/9](parallels/pilot/outcomes.csv) | [29/29](parallels/expand/outcomes.csv) | 38 offset |
+
+More examples using [offset](parallels/pilot/cases/offset-cones-to-apex-3875dabc2acac1d0/02-offset.part). The operations column counts attempts.
+A dash means no group qualified for expansion. The first circular
+meridian triple includes a spindle with three B15 disagreements
+in 4,096 samples, above the allowed one. Keep that failure. The
+circular manifest partitions the 17 untested IDs by shape and
+whether the parallel closes the central hole. Each needs a new triple.
 
 ## What each program exercises
 

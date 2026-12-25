@@ -8,6 +8,9 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Direct variants](observed/direct/README.md) on 0.2.1 now have **121/122** strict passes in both modes. All 29 offset expansions passed. One spindle pilot failed B15, so the remaining circular profiles require separate triples. No duplicate geometry credit.
+
+
 [Prism and shell variants](observed/direct/README.md) passed 9 pilots
 and all 75 expansions live and standalone at 1e-7 on UpPart 0.2.1.
 The command inventory records 30 new fillet, 30 chamfer and 24 shell
