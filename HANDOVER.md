@@ -14,6 +14,8 @@ This merge incorporates the public evidence record from f7662f76 and the owner's
 
 ## Resume here
 
+[Open supplement audit](observed/open_supplements.csv) covers all 107 uncredited exclusions. Of these, 73 need translation work and 31 need stronger evidence. The other three need native STEP input (PartUp #80) before malformed data can reach the compiler. Regenerate with `python3 -B observed/open_supplements.py` after updating supplements.csv. All 11 rejection and four exchange series passed offline audit. No additional benchmark IDs were run.
+
 [Component pilots](observed/exchange/components/selection.csv) added two strict adapter results and one NIST Q1/Q2 result in both modes. Preserve the original result field in the archive and keep that NIST pass separate in the supplement ledger. No change to native STEP status. Ten reader tests passed, including deliberately moved and broken occurrences. The hyperbolic prism needs an exact nonpolynomial representation.
 
 [Contact limits](observed/rejections/contacts/selection.csv) added 14 B18 passes. All four short pitches, five three-edge bevels and five two-contact bevels passed live and standalone. Independent positive controls measured 36π and 69 mm³ to displayed precision. All three upright fillets in round 101 passed both modes. Keep them outside the totals until the complete round audit.
