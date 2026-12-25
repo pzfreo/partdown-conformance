@@ -1,0 +1,6 @@
+partdown 2
+part "Bushing" {
+  sketch base on xy { rim = circle(r:8) - circle(r:3) }
+  tube = extrude(base,12)
+  bevel = chamfer(edges(tube.top + tube.bottom, circular),1)
+}

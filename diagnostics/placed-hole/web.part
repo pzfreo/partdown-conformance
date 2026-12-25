@@ -1,0 +1,7 @@
+partdown 2
+part "Bored web" {
+  sketch blank on xy { profile = rect(16,12,center:[0,0]) }
+  stock = extrude(blank,15)
+  frame datum = place(origin:[0,0,6],z:[0,0,1],x:[1,0,0])
+  drilling = hole(datum, at: [0,0], d: 4, depth: 3)
+}

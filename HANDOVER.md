@@ -14,6 +14,8 @@ This merge incorporates the public evidence record from f7662f76 and the owner's
 
 ## Resume here
 
+[Public robot-arm evidence](evidence/discovery/dec25/README.md#public-robot-designs) verified thread-only bore geometry and circular selection. Filed PartUp #73 for recessed drilling, #74 for circular selection and #75 for rounding. Added evidence to #44 and #32. Indexed side orientation remains uncertain. These checks do not change Springcraft credit.
+
 [Small-radius unit slopes](observed/families/coverage/README.md#round-87-with-a-small-sphere-and-unit-slopes) verified one existing strict case in nine on 0.2.3. Five lacked STEP mass and three were refused in both modes. No expansion or new credit.
 
 [Single-command fillets and unabridged offsets](diagnostics/release023/README.md#six-edge-fillets-and-disappearing-edges) passed all nine pilots and 17 additions on PartUp 0.2.3 at 1e-7 live and standalone. These 26 stronger tests reuse strict IDs. The offline check covers all six selectors, inset planes and both pentagon offsets per case.

@@ -338,3 +338,33 @@ The six Labrax STEP headers all name body.step. The names alone
 cannot establish the source-to-export mapping. The scale's hub and
 arm still use single-size edge treatments. No Partdown 2 rule or
 geometry credit follows from this search.
+
+### Public robot designs
+
+Checked 2026-12-25 UTC. The [inventory](robot-designs.csv) records
+each link, commit, date and licence search. No licence was found
+for either project. No designs or third-party STEP data are included.
+These are additional sources outside the earlier search totals.
+
+[Robot arm](https://github.com/giovo90/ramie-robotyczne/tree/d5a87fb2e9820a6a2c9b1975ad90bbbb026ec8b2/cad)
+has 69 Partdown 2 parts, one version 2 assembly and 44 STEP exports
+including the assembly. Individual observations and original controls
+are linked below. The geometry checks concern the specified features
+only. The public snapshot alone cannot prove every export was generated
+from the adjacent text at the same time.
+
+| Public feature | Independent check | PartUp |
+|---|---|---|
+| [M4 and M5 holes](../../../diagnostics/thread-hole/README.md) | Five designs, 32 bore cylinders, end circles and thread labels | [#44](https://github.com/pzfreo/partup/issues/44#issuecomment-8071163880) |
+| [Recessed frame](../../../diagnostics/placed-hole/README.md) | Entry through both walls of a channel | [#73](https://github.com/pzfreo/partup/issues/73) |
+| [Circular edge filter](../../../diagnostics/circular-rims/README.md) | All four rims on each of three shaft variants | [#74](https://github.com/pzfreo/partup/issues/74) |
+| [Unary rounding](../../../diagnostics/arm-syntax/README.md) | Syntax only, no tie convention | [#75](https://github.com/pzfreo/partup/issues/75) |
+| [Indexed side](../../../diagnostics/arm-syntax/README.md) | Syntax only, side numbering remains unresolved | [#32](https://github.com/pzfreo/partup/issues/32#issuecomment-8071235229) |
+
+The [illustrative gear](https://github.com/giovo90/ramie-robotyczne/blob/d5a87fb2e9820a6a2c9b1975ad90bbbb026ec8b2/cad/model/wydruk.part.txt#L6)
+uses a tooth count and module. It gives no profile equivalence to
+Springcraft's explicit tooth curves. The [six gripper designs](https://github.com/moifort/loop/tree/2e300518d14785bd04f4c84252debf3bee964ad2/robot/3d-builds/pince/source/fiches)
+import meshes without adjacent STL files. No mesh paths or geometric
+semantics were inferred. Neither project supplies new control-net,
+non-planar path, variable-radius or unequal bevel syntax. No
+Partdown 3 header substitutions were used for conformance.

@@ -1,0 +1,6 @@
+partdown 2
+part "Anchor" {
+  sketch plan on xy { plate = rect(24,16,center:[0,0]) }
+  stock = extrude(plan,8)
+  tap = hole(stock.top, at: [0,0], thread: "M5")
+}
