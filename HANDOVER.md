@@ -6,6 +6,12 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 [Feedback procedure](CLEAN_ROOM.md#what-may-cross-back) — For private tester feedback accept only the approved general question. Establish the rule independently before designing a test. Send only independently reproduced defects and their basis to PartUp.
 
+## Public evidence policy update
+
+Public Partdown files and the matching STEP files published with them may inform compiler and conformance work. Record links, commit, access date and licence under the [public evidence policy](CLEAN_ROOM.md#public-evidence). Keep private test results and our own ShapeKit runs out of language evidence. PartUp outputs are allowed for implementation checks against independently derived expectations.
+
+This merge incorporates the public evidence record from f7662f76 and the owner's clarification about locally run ShapeKit. The snapshot includes round 88 and the PartUp rename. Round 89 remains separate until its full nine-ID reconciliation.
+
 ## Resume here
 
 PartUp is now the project name throughout the maintained suite. Use `PARTUP`, `PARTUP_POINT_EDGES`, `partup` and `partup-driver`. The [wheel setup](diagnostics/release022/README.md) exposes the new command for the old 0.2.2 package. Preserve literal package and pinned tool names and raw historical run metadata. The renamed baselines retain the same bytes. Only the compiler column heading changed in results/comparison.csv. Frozen archives remain unchanged.

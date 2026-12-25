@@ -1,5 +1,7 @@
 # Partdown evidence and STEP transfer
 
+Public Partdown files and the matching STEP files published with them may inform compiler and conformance work. Record links, commit, access date and licence under the [public evidence policy](../CLEAN_ROOM.md#public-evidence). Keep private test results and our own ShapeKit runs out of language evidence. PartUp outputs are allowed for implementation checks against independently derived expectations. Historical findings below retain their original evidence basis.
+
 [Partdown 3 comparison and Springcraft gap analysis](partdown3/README.md)
 
 [Public search and published STEP observations](discovery/README.md) · [Provenance](discovery/pairs.csv)

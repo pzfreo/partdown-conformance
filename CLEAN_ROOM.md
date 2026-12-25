@@ -11,23 +11,21 @@ This is a working procedure for independent development. It gives no legal certi
 | Mathematical testing in `partdown-conformance` | Publicly evidenced constructs, original designs, independent calculations and pinned benchmark contracts | Reproducible tests, readers, judge reports and independently derived diagnostics |
 | Black-box testing in `partdown-compatibility` | Frozen executables, pinned public source files and permitted published exports | Isolated comparison reports and screening records |
 
-## Public language evidence
+## Public evidence
 
-Publicly available Partdown designs and the STEP files published with them
-may inform language behaviour in both conformance and compiler work.
-Record a source link, immutable commit, date and licence for each artifact.
-Mark unknown or unclear rights explicitly. Cite in place unless redistribution
-is permitted. Check that the file and revision actually correspond to the
-design. Distinguish a filename match from a confirmed pair, and an observation
-about one design from a general rule.
+Compiler and conformance contributors may directly inspect publicly available Partdown designs and the matching STEP files published with them. Use these sources to interpret language behaviour, improve the compiler and design conformance tests. Public evidence can be discussed directly in either project without a separate research session or private feedback review.
 
-Private test results and outputs from ShapeKit runs we perform ourselves
-are excluded from language evidence. This restriction does not apply to
-PartUp outputs. Use PartUp for black-box testing, diagnostics and implementation
-checks. Establish expected behaviour independently of the compiler under test. Never derive benchmark answers,
-tolerances or expected failures from a public export. Keep private comparisons
-in the testing environment. The feedback procedure below applies to private
-tester feedback.
+Record one source entry per design in PartUp’s PROVENANCE.md or the conformance evidence notes. Cite the entry when reusing it.
+
+`Partdown link | published STEP link (if used) | commit(s) | access date (YYYY-MM-DD) | licence(s) | observation and limits`
+
+Link directly to the publisher’s files. Verify that the STEP export matches the design revision and parameters. If the pairing is uncertain, use the source text alone. Record missing commit or licence information explicitly and pin a release or file hash where possible. Respect redistribution rights. Explain what the pair distinguishes and leave ambiguous behaviour inferred.
+
+## Excluded evidence
+
+Private test results and our own ShapeKit outputs are excluded from language evidence, even if later published. This includes comparisons and measurements derived from those outputs. PartUp outputs may be used for black-box testing, diagnostics and implementation checks. Establish expected behaviour independently. Never derive benchmark answers, tolerances or expected failures from a public export. Preserve existing answers, checks and tolerances.
+
+Do not use other Partdown compiler implementations, proprietary runtimes, extracted bundles or private references. Do not upload designs to modelling services. Keep private compatibility reports, logs, prompts and scratch files in an isolated testing workspace. Keep that workspace and its credentials separate from development and conformance. Exclude private materials from shared caches, search indexes, prompts, CI and delegated work. Obtain public evidence directly from its publisher.
 
 ## Before starting a session
 
@@ -37,13 +35,15 @@ tester feedback.
 
 ## What may cross back
 
+This procedure applies only to feedback originating in private testing. It does not restrict public evidence.
+
 **One question, one reviewer, one private log entry.** No ticket, new agent or automated transfer is required.
 
 1. **Tester.** Privately propose a broad question about an independently documented feature. Use the form “How can we test [feature] from first principles?” Keep all findings private. Never contact compiler development directly.
 2. **Reviewer.** Someone other than the tester, such as the project owner, checks only the proposed wording without opening the report. Could the same question have been asked without seeing a comparison? Remove design identities, links, examples, results, failure details, dimensions, coordinates, measurements, screenshots, geometry, suggested behaviour, code and fixes. If the topic itself hints at the answer or identifies the case, send nothing. Anyone who sees restricted details stays out of the affected technical work.
 3. **Handoff.** The tester records the reviewer’s approval on one line in the private compatibility HANDOVER.md using `date | reviewer | conformance | exact approved question`. The reviewer manually copies only the question into a fresh conformance session. Never forward the log, conversation or attachments, link issues across the boundary or automate delivery.
 4. **Conformance.** Treat the question as a topic only. Independently establish and record the rule from permitted language evidence and mathematics before writing an original test. If evidence is insufficient, record the uncertainty and stop. For a reproducible defect, give PartUp only the independent test, derivation and reproduction steps. An ordinary compiler issue is optional.
-5. **Compiler and retest.** Verify that independent basis before making a change. Compatibility testers may rerun their private checks when the next frozen build is available. Keep retest results private. Never use reference observations to set expectations, change tolerances, design fixtures, choose fixes or alter scores.
+5. **Compiler and retest.** Verify that independent basis before making a change. Compatibility testers may rerun their private checks when the next frozen build is available. Keep retest results private. Never use private observations or our own compiler outputs to set expectations, change tolerances, design fixtures, choose fixes or alter scores.
 
 ## Exposure and review
 
