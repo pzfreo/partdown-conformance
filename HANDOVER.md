@@ -8,6 +8,12 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+The [matched follow-up](diagnostics/outer-sheet/matched.csv) reproduced
+nine pinned failures and cleared eight in the isolated reader build.
+The near-equal room retained 304 unanswered Q11 samples. Total diagnostic
+passes are 17, all outside the pinned score. Next check helical cuts as
+a way of constructing positive-rise screw solids.
+
 [Round 40](observed/families/coverage/README.md#partdown-2-round-40)
 added two strict wins on crowned bars, live and replayed.
 Combined remains **3,011/5,217**. The **855 isolated wins** comprise

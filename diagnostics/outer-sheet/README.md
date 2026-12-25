@@ -61,3 +61,16 @@ all three cylinder ends and all three shells. All nine failed B15 in
 the [pinned run](../../observed/families/coverage/round39/outcomes.csv).
 The corrected hit is 3.8377803025749198 mm. These nine do not count
 towards either the published result or the pinned isolated total.
+
+## Matched follow-up
+
+[Three offsets, three apples and three turned blends](matched.csv)
+were each replayed with both readers, using the same saved programs
+and the same pinned driver. The pinned reader repeated nine failures.
+The diagnostic reader passed eight. On the near-equal room, both
+reported 304 missing Q11 ray answers. The two groups of nine now
+account for 17 diagnostic passes and no change in credited cases.
+
+```sh
+python3 -B diagnostics/outer-sheet/matched.py > target/matched.csv
+```
