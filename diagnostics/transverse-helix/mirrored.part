@@ -1,0 +1,13 @@
+partdown 2
+part "Twisted guide" {
+  frame spindle = place(origin:[0,0,0],z:[0,0,1],x:[1,0,0])
+  sketch disk on xy(-10) {
+    region = circle(r:0.5,center:[1.5,0])
+  }
+  guide = sweep(disk,along:helix(pitch:4,turns:2,about:spindle))
+  reverse = mirror(guide, across: xy)
+  sketch mask on xy(0) {
+    plane = rect(20,20,center:[0,0])
+  }
+  trim = cut(mask,depth:12)
+}

@@ -52,6 +52,18 @@ class SuiteTests(unittest.TestCase):
             {"unsupported": "cannot translate"},
         )
 
+    def test_live_timeout(self):
+        from record import worker
+        from subprocess import TimeoutExpired
+        from unittest.mock import patch
+
+        program = (Path(__file__).resolve().parents[1] /
+                   "diagnostics/transverse-helix/spiralXY.part").read_text()
+        with patch("live_build.subprocess.run", side_effect=TimeoutExpired([], 60)):
+            result = worker.run({"kind":"sweep_path"}, "dummy", self.root, 0,
+                                render=lambda request: program)
+        self.assertEqual(result, {"timeout":"compiler timeout"})
+
     def test_cutter(self):
         from record import Recorder, worker
 

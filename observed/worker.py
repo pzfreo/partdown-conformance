@@ -454,7 +454,7 @@ def run(request, cli, root, index, convert=None, record=None, render=None):
                 return {"empty": True}
         return None
 
-    answer = build(request, cli, root, source=text, diagnostic=diagnostic)
+    answer = build(request, cli, root, source=text, diagnostic=diagnostic, report_timeout=True)
     if "path" in answer:
         dest = root / f"{index}.step"
         Path(answer["path"]).rename(dest)

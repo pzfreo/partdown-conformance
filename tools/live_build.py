@@ -166,7 +166,7 @@ def program(shape, point_edges=False):
         raise
 
 
-def build(shape, compiler, root, source=None, diagnostic=None):
+def build(shape, compiler, root, source=None, diagnostic=None, *, report_timeout=False):
     try:
         if source is None:
             source = program(shape, os.environ.get("UPPART_POINT_EDGES") == "1")
@@ -184,7 +184,7 @@ def build(shape, compiler, root, source=None, diagnostic=None):
             check=False,
         )
     except subprocess.TimeoutExpired:
-        return {"failed": "compiler timeout"}
+        return {"timeout" if report_timeout else "failed": "compiler timeout"}
     if proc.returncode != 0:
         error = proc.stderr.decode(errors="replace").replace(str(root) + "/", "")[:400]
         msg = error.partition("input.part:")[2].strip()

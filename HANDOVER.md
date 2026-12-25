@@ -8,6 +8,10 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+A split 128-turn pilot reached the existing 60 s compiler timeout in both modes. The live adapter classified this as refused while replay reported timeout. The observed worker now sends the established timeout status. No thresholds changed. The split operand took 132.8 s outside the judge. No credit.
+
+Round 79 provisional. Three 4–16 turn transverse disks passed live and on replay. Expand to the fourth. Dense disks and heat-set insert checks are pending. See [turn-count control](diagnostics/transverse-helix/issue.md) and [UpPart #57](https://github.com/pzfreo/uppart/issues/57).
+
 [Round 78](observed/families/coverage/README.md#partdown-2-round-78)
 added 15 strict live and standalone passes on 0.2.0. All 12 bowed wall inputs passed, and both directions from the bisector avoid the [angle ambiguity](evidence/discovery/dec25/README.md#partial-revolution-direction) for three parabolic turns. Single-direction results are excluded. The original clipping route exposed [UpPart #56](https://github.com/pzfreo/uppart/issues/56).
 Combined remains **3,011/5,217**. The **1,265 isolated wins** comprise
