@@ -13,6 +13,7 @@ Public Partdown files and the matching STEP files published with them may inform
 This merge incorporates the public evidence record from f7662f76 and the owner's clarification about locally run ShapeKit. The snapshot includes round 88 and the PartUp rename. Round 89 was completed separately after the push.
 
 ## Resume here
+[Evening evidence check](evidence/discovery/dec25/README.md#evening-check-2026-12-25-utc) added no public Partdown 2 examples. All 78 fountain design headers were version 3. [PartUp #76](diagnostics/rotated-rims/README.md) reproduced on the latest tagged 0.2.4 binary. The issue is closed and needs verification on a later build. The three rotated copies in round 102 failed live. No new credit.
 
 [STEP recovery](observed/exchange/README.md#held-geometry-collapsed-edges-and-machined-plates) on PartUp 0.2.4 added two strict fixtures and three separate NIST validity passes. All three plate boundary integrals matched standalone export measures. Retain the [STC09 metadata difference](diagnostics/nist/README.md#plate-check). The external void and three crossed-bore solids remain unsupported. Across builds, **4,608 strict, 186 required refusals and four NIST validity passes** give 4,798/5,217 (91.97%). Open counts are 325 modelling, 31 exchange and 63 rejection. No full benchmark, CI or push.
 

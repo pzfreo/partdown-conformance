@@ -14,7 +14,7 @@ part "Recess" {
 }
 ~~~
 
-The ellipse centred at the origin has semiaxes 4 and 3 mm. The tool rotates the same ellipse by θ radians and cuts down to z = 1. All four planar crossings are transverse at nonzero θ in this range. Each of the four remaining lobes above z = 1 joins the intact base over positive area. This is a connected solid.
+The ellipse centred at the origin has semiaxes 4 and 3 mm. The tool rotates the same ellipse by θ radians and cuts down to z = 1. All four planar crossings are transverse at nonzero θ in this range. Each of the two remaining lobes above z = 1 joins the intact base over positive area. This is a connected solid.
 
 | θ | X direction in the second sketch | Expected volume mm³ | Result |
 |---|---|---:|---|
@@ -29,4 +29,14 @@ Write D = diag(4,3) and R for rotation by θ. Scaling by D⁻¹ turns the origin
 
 In principal axes the ellipse crosses the disk at angle atan(1/s) in the first quadrant. Integrating half the difference of squared radial distances between that angle and π/2 gives area atan(s) − π/4 inside the disk but outside the ellipse in one quadrant. Multiply by four, restore the area factor 12, and multiply by the 2 mm height of the cut region. Add the intact bottom 12π. Total volume is 12π + 48 atan(7 sin(θ)/24) mm³.
 
-Please keep the four lobes and the original plane heights. A nominally coincident cut gives only 12π and misses positive volume.
+Please keep both lobes and the original plane heights. A nominally coincident cut gives only 12π and misses positive volume.
+
+## Release check on 2026-12-25
+
+PartUp 0.2.4 at [the pinned wheel](../release024/README.md) still
+reported the three-face failure at 0.000001 and a classification
+failure at 0.00001. The [issue correction](https://github.com/pzfreo/partup/issues/76#issuecomment-8075000140)
+distinguishes the four intersections from the two retained lobes.
+Each retained lobe contributes two quadrant pieces. The formula is
+unchanged. The issue closed after this binary was produced. Check
+again when a subsequent release is available.

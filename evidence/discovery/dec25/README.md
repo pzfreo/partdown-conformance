@@ -368,3 +368,17 @@ import meshes without adjacent STL files. No mesh paths or geometric
 semantics were inferred. Neither project supplies new control-net,
 non-planar path, variable-radius or unequal bevel syntax. No
 Partdown 3 header substitutions were used for conformance.
+
+## Evening check, 2026-12-25 UTC
+
+An additional public Partdown commit search found a [fountain
+design](https://github.com/ookgezellig/arnhemsche-eau-de-cologne-fontein/tree/c795a14b1e5a0c063048bac72938d12b285205a0/ontwerp/partdown)
+committed at 11:36:17 UTC. No root licence was found. All [78 headers](evening.csv)
+read `partdown 3` and there was no STEP file in the recursive tree.
+Excluded from Partdown 2 evidence. At the following three indexed
+commits, all candidate design, STEP and root licence files matched
+previously inventoried blobs. No additional language evidence was used.
+
+* [Fission-180](https://github.com/Luca0422git/Fission-180/tree/eeba0709fd8ae4a20341f3f1c5a7f07f40ef556d)
+* [T3LabLite](https://github.com/thanhtranarch/T3LabLite/tree/4cedd6bbf5b7fef405bda52efaf30f576c577dcf)
+* [MJX Hypercar](https://github.com/captrambo/mjx-hypercar-printable-rc-car/tree/9785c97e8ed6e83224a22a7b94c3c7cc26b2616f)
