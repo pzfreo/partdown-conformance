@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 85))
+ROUNDS = tuple(f"round{i}" for i in range(1, 86))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -74,7 +74,7 @@ BATCHES = {
     "extend56": ("round56", 5),
 }
 EXPANSIONS = {k: v[0] for k, v in BATCHES.items()}
-SUBGROUPS = {"round84", "round83", "round81", "round79", "round78", "round75", "round74", "round73", "round72", "round66", "round65", "round64", "round60", "round59", "round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32", "round35", "round36", "round38", "round56", "round57", "round58", "round53", "round54"}
+SUBGROUPS = {"round85", "round84", "round83", "round81", "round79", "round78", "round75", "round74", "round73", "round72", "round66", "round65", "round64", "round60", "round59", "round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32", "round35", "round36", "round38", "round56", "round57", "round58", "round53", "round54"}
 
 
 def group26(i):
@@ -540,7 +540,28 @@ UNEVEN = {
 }
 
 
+CONTRAST = {
+    "fillet-uneven-corners-015adea5441a06c2": "Small radius contrast",
+    "fillet-uneven-corners-0e986c8cb4b07df2": "Medium radius contrast",
+    "fillet-uneven-corners-44e3a1470b5f6d6b": "Medium radius contrast",
+    "fillet-uneven-corners-499a24e2a8864c4b": "Medium radius contrast",
+    "fillet-uneven-corners-4aff8497372797ce": "Small radius contrast",
+    "fillet-uneven-corners-9b5c422fd10ba651": "Small radius contrast",
+    "fillet-uneven-corners-9de26d3ebbca165b": "Large radius contrast",
+    "fillet-uneven-corners-a17c4708ebe6f8f2": "Medium radius contrast",
+    "fillet-uneven-corners-ab64bd5e9bcc657a": "Large radius contrast",
+    "fillet-uneven-corners-b0bd544355f8321a": "Small radius contrast",
+    "fillet-uneven-corners-b76b9176989a7873": "Medium radius contrast",
+    "fillet-uneven-corners-cd224ee68d0f61b0": "Large radius contrast",
+    "fillet-uneven-corners-d34e2e6c5f667247": "Large radius contrast",
+    "fillet-uneven-corners-e26ccf30be882c99": "Large radius contrast",
+    "fillet-uneven-corners-ea945919cb3c6b8c": "Small radius contrast",
+    "fillet-uneven-corners-f32f5debac5f009a": "Large radius contrast",
+}
+
+
 GEOMETRY = {
+    "round85": CONTRAST.__getitem__,
     "round84": UNEVEN.__getitem__,
     "round83": SETBACKS.__getitem__,
     "round82": group82,

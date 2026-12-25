@@ -236,7 +236,7 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
-    if batch == "round84":
+    if batch in ("round84","round85"):
         from families.uneven import render as uneven
         return uneven(req)
     if batch == "round83":

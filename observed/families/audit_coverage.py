@@ -455,7 +455,7 @@ def audit(index_only=False, generators=False):
                     assert last["op"]=="difference"
                     assert (index.parent/last["file"]).read_text().count("axis:y,at:0")==2
             files = {s["file"] for s in record["steps"] if "file" in s}
-            if name in ("round84","extend84"):
+            if name in ("round84","extend84","round85","extend85"):
                 from families.uneven import audit
                 audit(record,index.parent)
                 continue

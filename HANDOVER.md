@@ -8,6 +8,13 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 85](observed/families/coverage/README.md#partdown-2-round-85)
+verified two more unequal corners. The [single shoulder diagnostic](diagnostics/loft-mass/README.md) isolates missing face mass similar to Quiddity #790. Six of 20 unequal corners now pass. Twelve need further reader investigation and two remain untried.
+Combined remains **3,011/5,217**. The **1,327 isolated wins** comprise
+1,280 unsupported, 14 refusals and 33 failures. Remaining gaps are
+449 unsupported, 0 uncredited refusals and 2 failures, plus 428 exclusions.
+Across records **4,338 distinct IDs** have credit including 12 permitted refusals. 451 modelling gaps remain.
+
 [Direct variants](observed/direct/README.md) on 0.2.1 now have **804/823** strict passes in both modes. All 13 inner-corner and half-cylinder treatments passed. Of 30 additional fillet trials, 29 passed and a2592faf1b3bca98 failed B15. No duplicate geometry credit.
 
 

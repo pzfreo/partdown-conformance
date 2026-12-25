@@ -60,3 +60,14 @@ from this baseline after blending is not used as an expected value.
 
 The [unrounded control](unrounded.part) gives 981.7925836660321 mm³
 against the independent prediction 981.7925836660319 mm³.
+
+## Fixed slope
+
+The [second cube](fixed.part) extends each transition symmetrically
+about depth 2R for a length 2(R − r). This keeps dr/dz at 1/2 in
+both lofts. The two limiting sections are each r away from the
+ends of the interval [R,3R]. Use a blend radius of min(r,2(R−r))/4,
+at most a quarter of either clearance or transition length.
+The 0.2.1 reader measured 981.7836595072916 mm³ and
+576.0709487066863 mm². This changes the free interior geometry.
+The three radii and the spherical corner stay the same.

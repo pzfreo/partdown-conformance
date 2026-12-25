@@ -49,6 +49,15 @@ def main():
             assert not additional or strict == 3
             writer.writerow([stage, group, strict, f"extend{n}" if additional else "",
                              len(additional), sum(additional.values()), " ".join(sorted(ids))])
+        if n==84 and args.through>=85:
+            # The alternative joins are a complete second trial. Keep
+            # triples separate even when they use exactly the same IDs.
+            alt = read("round84/wide/outcomes.csv")
+            assert len(alt)==9 and {r["id"] for r in alt}==set(plan(stage)[0])
+            wide = {r["id"] for r in alt if (r["outcome"],r["result"])==("pass","1e-7")}
+            for group, ids in sorted(samples.items()):
+                writer.writerow(["round84/wide",group,len(wide.intersection(ids)),
+                                 "",0,0," ".join(sorted(ids))])
     assert len(outcomes("extend19circles")) == 1
 
 

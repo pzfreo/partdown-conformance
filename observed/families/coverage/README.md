@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,325 isolated wins comprise the previous 343
-and 982 additional passes below. Of 1,729 combined unsupported IDs,
-1,278 now have a strict isolated win and 451 remain open. Another
+distinct strict wins outside the combined passes. The 1,327 isolated wins comprise the previous 343
+and 984 additional passes below. Of 1,729 combined unsupported IDs,
+1,280 now have a strict isolated win and 449 remain open. Another
 14 came from 14 refusals and 33 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 453 unresolved modelling cases.
-The historical family ledger contains 1,298 isolated wins because
+covers all 5,217 cases, leaving 451 unresolved modelling cases.
+The historical family ledger contains 1,300 isolated wins because
 27 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,374 IDs in the post-combined trials. A blank means no
+path for the 1,383 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -46,8 +46,8 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 453 open modelling IDs after round 84, 422 need language evidence,
-11 await translation, six have compiler blockers and 14
+Of 451 open modelling IDs after round 85, 422 need language evidence,
+two await translation, six have compiler blockers and 21
 need infrastructure investigation. The [14 skew bevels](../../../diagnostics/skew-setbacks/README.md) require variable ruling lengths. The
 affine cones, helices, threads and lofts previously blocked on #18 and
 #20 have independent constructions in rounds 73–75. These tests do
@@ -124,6 +124,31 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 then remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 85
+
+[Recorded trials](round85/outcomes.csv) · [Fixed slope control](../../../diagnostics/unequal-rounds/README.md#fixed-slope) · [Mass diagnostic](../../../diagnostics/loft-mass/README.md)
+
+Partition the remaining 16 ordinary unequal-radius corners by
+minimum/maximum radius ratio. Large contrast is below 0.5, medium is
+[0.5,0.65), small is at least 0.65. Take the lowest, middle and highest
+ratios among the as-yet untried members of each group. Preserve the
+two smaller edge radii until their transitions to the common corner.
+The [translator](../uneven.py) now sets each transition's length to
+twice the radius change. This holds the slope at 1/2. Neither
+transition reaches the boundary of the corner zone.
+
+The [independent input check](../check_uneven.py) uses the round 84
+command with `--fixed` and the round85 folder. The [expansion audit](expansions85.csv)
+now shows the earlier wider joins separately. Groups never pool
+successes across alternate constructions. No group qualified here.
+
+Two IDs passed both modes at 1e-7 and seven returned no STEP
+mass. The measured maximum station and placement error was zero.
+Across rounds 84 and 85, six of the 20 unequal corners have
+strict passes, 12 have reader problems on the attempted geometry
+and two have yet to be sampled. The small unscored reader example
+isolates the missing mass on one shoulder with no other fillets.
 
 ## Partdown 2 round 84
 

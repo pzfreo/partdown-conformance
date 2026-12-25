@@ -13,6 +13,9 @@ from worker import Program, rules, source
 def cutter(length,r,big):
     # Inward radial coordinates, longitudinal coordinate measured from the far end.
     a,b = length-2.5*big,length-1.5*big
+    fixed_slope = os.getenv("PARTDOWN_COVERAGE_TRIAL")=="round85"
+    if fixed_slope:
+        a,b = length-3*big+r,length-big-r
     lo,hi = -1.5*big,length-big/2
     lines = ['partdown 2','part "Transition cutter" {',
              '  sketch blank on xy('+num(-big)+') { base = '+rules.rect(5*big,5*big,big/2,big/2)+' }',
@@ -21,6 +24,8 @@ def cutter(length,r,big):
         lines.append('  sketch ring'+str(j)+' on xy('+num(z)+') { disk'+str(j)+' = '+rules.circle(t,t,t)+' }')
     lines.append('  bore = cut(loft: [ring0,ring1,ring2,ring3])')
     rho = min(big/2,3*r/4) if os.getenv("PARTDOWN_WIDE_JOIN")=="1" else big/8
+    if fixed_slope:
+        rho = min(r,2*(big-r))/4
     for j,(z,t) in enumerate(((a,r),(b,big))):
         witness = vec([.4*t,.2*t,z])
         lines.append(f'  blend{j} = fillet(edges(near: {witness}),{num(rho)})')
