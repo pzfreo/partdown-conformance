@@ -40,6 +40,8 @@ def main():
         if row["supplement_result"]:
             continue
         classification, investigation = OPEN[i.rsplit("-", 1)[0]]
+        if i == "step-nist-521a271867ce2368":
+            investigation = "Check mesh transport of 3368 oriented triangles. See diagnostics/nist"
         counts[classification] += 1
         writer.writerow([i, row["published_exclusion"], classification, investigation])
     print(counts, file=sys.stderr)

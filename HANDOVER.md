@@ -13,6 +13,7 @@ Public Partdown files and the matching STEP files published with them may inform
 This merge incorporates the public evidence record from f7662f76 and the owner's clarification about locally run ShapeKit. The snapshot includes round 88 and the PartUp rename. Round 89 was completed separately after the push.
 
 ## Resume here
+[FTC08 inventory](diagnostics/nist/README.md) recovers one closed triangle mesh. Binary STL preserves the six printed decimal places but moves the vertices slightly. No conformance credit from the input analysis.
 
 [Open supplement audit](observed/open_supplements.csv) covers all 107 uncredited exclusions. Of these, 73 need translation work and 31 need stronger evidence. The other three need native STEP input (PartUp #80) before malformed data can reach the compiler. Regenerate with `python3 -B observed/open_supplements.py` after updating supplements.csv. All 11 rejection and four exchange series passed offline audit. No additional benchmark IDs were run.
 
