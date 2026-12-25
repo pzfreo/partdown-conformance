@@ -37,7 +37,18 @@ def audit(folder, rows, results):
             seen.add(step["file"])
             text = (root/step["file"]).read_text()
             assert text.startswith("partdown 2\n")
-            if "tool" in step:
+            if "tool" in step and r.get("request")=="fillet_radii":
+                tools = [step["tool"],*step.get("additional_tools",[])]
+                assert len(tools) in (2,4) and len(set(tools))==len(tools)
+                for j,name in enumerate(tools):
+                    tool = (root/name).read_text()
+                    assert name=="tool-"+sha256(tool.encode()).hexdigest()+".part"
+                    assert f'use side{j} = part("{name}")' in text
+                    assert f"cut(import: side{j}," in text
+                    assert tool.startswith("partdown 2\n") and tool.count(" = fillet(")==1
+                    text += tool
+                    seen.add(name)
+            elif "tool" in step:
                 tool = (root/step["tool"]).read_text()
                 assert step["tool"]=="tool-"+sha256(tool.encode()).hexdigest()+".part"
                 assert f'part("{step["tool"]}")' in text and "cut(import: wedge," in text
@@ -56,7 +67,10 @@ def audit(folder, rows, results):
                     assert re.search(r"= extrude\(plan\d+,[-.0-9]+,draft:[.0-9]+ deg\)",text)
                 else:
                     names = re.findall(r"^ +(\w+) = (?:fillet|chamfer)\(",text,re.M)
-                    assert len(names)==len(set(names)), (r["id"],step["file"],names)
+                    if "additional_tools" in step:
+                        assert operation=="fillet" and names==["rim"]*len(tools)
+                    else:
+                        assert len(names)==len(set(names)), (r["id"],step["file"],names)
                     calls = re.findall(r"^ +\w+ = (fillet|chamfer|shell|offset)\(",text,re.M)
                     assert operation in calls
                     if r["family"].startswith("chain-") or set(command.split("+"))=={"fillet","chamfer"}:

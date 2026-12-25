@@ -267,7 +267,7 @@ impl Kernel for Bridge {
                 Ok("direct") if env::var("PARTDOWN_DIRECT_BATCH").as_deref() == Ok("bevels022") => {
                     " slab chamfer_distances"
                 }
-                Ok("direct") if env::var("PARTDOWN_DIRECT_BATCH").as_deref() == Ok("junctions022") => {
+                Ok("direct") if env::var("PARTDOWN_DIRECT_BATCH").as_deref().is_ok_and(|name| matches!(name, "junctions022" | "complements")) => {
                     " slab fillet_radii fillet_setback"
                 }
                 Ok("direct") if env::var("PARTDOWN_DIRECT_BATCH").as_deref() == Ok("reductions") => {

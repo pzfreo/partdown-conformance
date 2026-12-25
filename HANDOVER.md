@@ -8,6 +8,8 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Complementary tools](observed/direct/followup/README.md) verified all three remaining multi-edge post feet with real fillets. The spindle and inside-corner retries still fail B15. The direct catalogue has 1,574 strict IDs of 1,602, 25 failures and three allowed refusals. Geometry coverage is unchanged.
+
 [Round 87](observed/families/coverage/README.md#partdown-2-round-87)
 verified two more strict unequal corners. Both modes agreed on the remaining five missing mass failures, one refusal and one timeout. Thirteen of 20 unequal corners now pass.
 Combined remains **3,011/5,217**. The **1,334 isolated wins** comprise

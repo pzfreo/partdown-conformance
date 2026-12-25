@@ -1,0 +1,23 @@
+partdown 2
+part "Benchmark" {
+  sketch plan0 on place(origin:[0.08258462343142105,-2.2816546408038656,2.220643600684261],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r0_0 = rect(1.6553589971841656,5.616249358369419,center:[0.8276794985920828,2.8081246791847096])
+  }
+  body0 = extrude(plan0,7.707560312219531)
+  use side0 = part("tool-7e0a6a741c35c7b82ff6443b2ae11dc793922c00666f27512f3bc32108c2bd40.part")
+  trim0 = cut(import: side0, origin: place(origin:[0,0,0],z:[0,0,1],x:[1,0,0]))
+  use side1 = part("tool-2f8e9890ae405f7277655a01b599e0614300bdc02ae47058b63444f86614f19e.part")
+  trim1 = cut(import: side1, origin: place(origin:[0,0,0],z:[0,0,1],x:[1,0,0]))
+  use side2 = part("tool-90d4dd1b45108c3d1d2539e530daaa195ef6a81f87c9c20136ad06ff356e6c68.part")
+  trim2 = cut(import: side2, origin: place(origin:[0,0,0],z:[0,0,1],x:[1,0,0]))
+  use side3 = part("tool-d45eceecf7a2596e6842b9fcbf7b10288212c75b9cf0717f66205f1db7b368c0.part")
+  trim3 = cut(import: side3, origin: place(origin:[0,0,0],z:[0,0,1],x:[1,0,0]))
+  sketch plan1 on place(origin:[0.0,0.0,0.0],z:[0.0,1.0,0.0],x:[0.0,0.0,1.0]) {
+    r1_0 = path([0,-7.402145335614204],arc([0,7.402145335614204],through:[7.402145335614204,0]))
+  }
+  body1 = revolve(plan1,axis:y,at:0)
+  sketch plan2 on place(origin:[-0.3827910002079805,-2.716719919999022,2.220643600684261],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r2_0 = rect(0.5623239940380607,0.5623239940380604,center:[0.28116199701903033,0.2811619970190302])
+  }
+  body2 = cut(plan2,from:-5.7438257289680035,depth:5.7438257289680035)
+}

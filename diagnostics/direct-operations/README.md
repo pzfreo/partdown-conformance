@@ -82,3 +82,21 @@ the brick above. The integral again gives 272.1710873550433 mm³.
 [UpPart #68](https://github.com/pzfreo/uppart/issues/68) records the
 [derivation and reproduction](shrink.md) on 0.2.2. Compare
 [shrink.part](shrink.part) with [remains.part](remains.part).
+
+## Complementary post fillet
+
+Use [negative-foot.part](negative-foot.part) on 0.2.2. Treat the post
+foot from the other side of the solid. Its concave round becomes a
+convex fillet on the complete rim of a spherical recess. This allows
+one constant rolling radius for each wall without chaining adjacent
+edges. In the control the block spans −16 ≤ x ≤ −1. The sphere
+has radius 8 at the origin. A ball of radius 1/2 tangent to the
+outer face and the spherical cavity has centre at x = −1.5 and
+cylindrical radius c = √(8.5² − 1.5²) = √70. Scaling both centre
+coordinates by 8/8.5 gives the sphere contact at t = −24/17.
+
+Subtract two cavity integrals from the box volume. For −8 ≤ x ≤ t
+the squared radial bound is 64 − x². For t ≤ x ≤ −1 it is
+(c − √(1/4 − (x + 1.5)²))². Subtract π times the sum of these
+integrals from 15 × 32² for 14485.8450321607 mm³. The measured
+volume is 14485.845032160703 mm³.

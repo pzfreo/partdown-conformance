@@ -1,0 +1,15 @@
+partdown 2
+part "Benchmark" {
+  sketch plan0 on place(origin:[-1.5003797701537458,-0.7734319682000961,1.7587361721211907],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r0_0 = rect(1.8381513489699135,1.891428501779183,center:[0.9190756744849568,0.9457142508895915])
+  }
+  body0 = extrude(plan0,5.8831540543822305)
+  use side0 = part("tool-1a3112d89ea10b393e82bc2de632740e09ec5bd74259fd0c6b97299303112a12.part")
+  trim0 = cut(import: side0, origin: place(origin:[0,0,0],z:[0,0,1],x:[1,0,0]))
+  use side1 = part("tool-026dd22d0d5cdc20503601c52748d8f88831c43c7707e56828a7a7931a4fbe7b.part")
+  trim1 = cut(import: side1, origin: place(origin:[0,0,0],z:[0,0,1],x:[1,0,0]))
+  sketch plan1 on place(origin:[0.0,0.0,0.0],z:[0.0,1.0,0.0],x:[0.0,0.0,1.0]) {
+    r1_0 = path([0,-5.862453907070636],arc([0,5.862453907070636],through:[5.862453907070636,0]))
+  }
+  body1 = revolve(plan1,axis:y,at:0)
+}

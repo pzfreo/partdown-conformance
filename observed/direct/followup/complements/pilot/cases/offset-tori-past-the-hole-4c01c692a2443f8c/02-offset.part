@@ -1,0 +1,17 @@
+partdown 2
+part "Two spindle halves" {
+  sketch plan0 on place(origin:[0.0,0.0,0.0],z:[-0.0,-1.0,-0.0],x:[1.0,0.0,0.0]) {
+    disk0 = circle(r:1.5283099464469498,center:[6.844172160054274,0])
+    grown0 = offset(disk0,13.273950187861653)
+    window0 = rect(22.646432294362874,22.646432294362874,center:[11.323216147181437,-11.323216147181437])
+    half0 = grown0 & window0
+  }
+  turn0 = revolve(plan0,axis:y,at:0)
+  sketch plan1 on place(origin:[0.0,0.0,0.0],z:[-0.0,-1.0,-0.0],x:[1.0,0.0,0.0]) {
+    disk1 = circle(r:1.5283099464469498,center:[6.844172160054274,0])
+    grown1 = offset(disk1,13.273950187861653)
+    window1 = rect(22.646432294362874,22.646432294362874,center:[11.323216147181437,11.323216147181437])
+    half1 = grown1 & window1
+  }
+  turn1 = revolve(plan1,axis:y,at:0)
+}

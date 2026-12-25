@@ -240,6 +240,14 @@ def shell(p,f):
 
 def render(req):
     op = req.get("op")
+    if os.getenv("PARTDOWN_DIRECT_BATCH")=="complements":
+        from direct.complements import cup, feet, spindle
+        if req.get("action")=="fillet_radii" or (op=="difference" and req["a"].get("action")=="fillet_radii"):
+            return feet(req)
+        if req.get("action")=="offset":
+            return spindle(req["a"],req["values"][0])
+        if op=="shell":
+            return cup(req,stock)
     if os.getenv("PARTDOWN_DIRECT_BATCH")=="rotary022" and op=="direct":
         from direct.bevels import rotary
         return rotary(req)

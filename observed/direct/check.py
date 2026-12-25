@@ -39,6 +39,7 @@ def main():
     names = [p.stem for p in HERE.glob("*.csv") if p.stem!="coverage"]
     names.extend("v022/"+p.stem for p in (HERE/"v022").glob("*.csv") if p.stem!="coverage")
     names.extend("special/"+p.stem for p in (HERE/"special").glob("*.csv") if p.stem!="coverage")
+    names.extend("followup/"+p.stem for p in (HERE/"followup").glob("*.csv"))
     parser.add_argument("name",choices=sorted(names))
     parser.add_argument("phase",choices=("pilot","expand"))
     parser.add_argument("--driver",help="command accepting a Partdown input and a STEP destination")

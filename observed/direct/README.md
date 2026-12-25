@@ -5,6 +5,8 @@ Springcraft program may express by constructing its result. Each case
 retains its original ID and judge. Keep these outcomes separate from
 geometry coverage. A second successful version earns no additional ID.
 
+Including [second constructions](followup/README.md) and [specialized requests](special/README.md), 1,574 of 1,602 distinct catalogue IDs pass strictly across releases. Another 25 fail and three have permitted refusals.
+
 [Additional 0.2.2 direct variants](v022/README.md) include the cross-release tally.
 
 [UpPart 0.2.2 follow-up](../../diagnostics/release022/README.md) verifies all
