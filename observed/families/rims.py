@@ -15,9 +15,10 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 99))
+ROUNDS = tuple(f"round{i}" for i in range(1, 100))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
+    "extend99": ("round99", 2),
     "extend93": ("round93", 20),
     "extend91": ("round91", 4),
     "extend88": ("round88", 15),
@@ -579,6 +580,8 @@ SCALED = {
 
 
 GEOMETRY = {
+    "round99": {r["id"]:r["family"] for r in csv.DictReader(
+        (ROOT/"diagnostics/ridge/local.csv").read_text().splitlines())}.__getitem__,
     "round98": {r["id"]:r["family"] for r in csv.DictReader(
         (ROOT/"diagnostics/ridge/selection.csv").read_text().splitlines())}.__getitem__,
     "round97": {
@@ -809,14 +812,19 @@ def plan(pilot="rims"):
             wins = Counter(samples[r["id"]] for r in csv.DictReader(f)
                            if (r["outcome"], r["result"]) == ("pass", "1e-7"))
         previous = set(samples)
-        if batch=="round93":
+        if batch in ("round93","round99"):
             with (folder/"live.csv").open() as f:
                 live = {r["id"] for r in csv.DictReader(f)
                         if (r["outcome"],r["result"])==("pass","1e-7")}
             groups = {g for g,n in wins.items() if n==3
                       and all(i in live for i,h in samples.items() if h==g)}
-            assert groups=={"Few continuations"}
-            with (ROOT/"diagnostics/projected/screen.csv").open() as f:
+            if batch=="round99":
+                assert groups=={"Named roof chain","Sloped rim"}
+                screen="ridge/local.csv"
+            else:
+                assert groups=={"Few continuations"}
+                screen="projected/screen.csv"
+            with (ROOT/"diagnostics"/screen).open() as f:
                 ids = {r["id"]:r["family"] for r in csv.DictReader(f)
                        if r["phase"]=="expand" and r["family"] in groups}
             assert len(ids)==BATCHES[pilot][1] and previous.isdisjoint(ids)
@@ -994,7 +1002,7 @@ def trial(folder, ids, mode, pilot, jobs=1):
         PARTUP=str(compiler),
     )
     pilot = EXPANSIONS.get(pilot, pilot)
-    if pilot in ("round19", "round20", "round21", "round28", "round30", "round38", "round47", "round51", "round58", "round62", "round63", "round64", "round65", "round66", "round67", "round68", "round69", "round70", "round71", "round72", "round73", "round74", "round76", "round79", "round80", "round81", "round82", "round83", "round89", "round90", "round98"):
+    if pilot in ("round19", "round20", "round21", "round28", "round30", "round38", "round47", "round51", "round58", "round62", "round63", "round64", "round65", "round66", "round67", "round68", "round69", "round70", "round71", "round72", "round73", "round74", "round76", "round79", "round80", "round81", "round82", "round83", "round89", "round90", "round98", "round99"):
         env["PARTDOWN_HEALING_TRIAL"] = "1"
         env["PARTDOWN_SECTIONS_TRIAL"] = "1"
     if pilot in ("round59", "round75"):
