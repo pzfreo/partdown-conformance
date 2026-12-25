@@ -144,6 +144,18 @@ def offset(p,d):
         elif k=="torus":
             span = p["major"]+p["minor"]
             region = rules.circle(p["minor"],p["major"],0)
+        elif k=="revolve":
+            from math import hypot, tau
+            from translate import loop
+            require(p["angle"]==tau and len(p["profile"])==1)
+            edges = p["profile"][0]
+            # In the retained half-plane the original radial section
+            # always has a nearest point at least as close as its mirror.
+            require(edges[-1]["line"][0][0]==edges[-1]["line"][1][0]==0)
+            span = max(hypot(*v) if "line" in e else
+                       hypot(*e["arc"]["center"])+e["arc"]["radius"]
+                       for e in edges for v in e.get("line",[None]))
+            region = loop(edges)
         elif k=="cylinder":
             h,r = p["height"],p["radius"]
             span = h+r

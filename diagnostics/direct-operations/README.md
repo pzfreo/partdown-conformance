@@ -71,3 +71,8 @@ cuts restore the empty regions. The bore profile changes topology.
 | --- | ---: | ---: |
 | [1](hole1.part) | 1454.8343852212624 | 1454.834385221263 |
 | [3](hole3.part) | 1414.3644414141006 | 1414.364441414101 |
+
+[Successive offsets](repeated.part) apply 0.4 then 0.6 to the same
+rectangle. The Minkowski sum of concentric disks is a disk of the
+summed radius. Using that radius for the end rolls gives exactly
+the brick above. The integral again gives 272.1710873550433 mm³.

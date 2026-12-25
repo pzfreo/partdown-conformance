@@ -8,6 +8,9 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Direct variants](observed/direct/README.md) on 0.2.1 now have **457/459** strict passes in both modes. All 24 turned rim and rounded top loop variants passed. A repeated offset control checks the nested form. No duplicate geometry credit.
+
+
 [Round 82](observed/families/coverage/README.md#partdown-2-round-82)
 returned no passes. The 128-turn split 45d01cd83ce270d5 timed out live and lacked a moved request on replay. Both reports are preserved as provisional.
 Combined remains **3,011/5,217**. The **1,301 isolated wins** comprise

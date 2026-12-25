@@ -18,6 +18,7 @@ geometry coverage. A second successful version earns no additional ID.
 | [Corners](corners.csv) | [9/9](corners/pilot/outcomes.csv) | [59/59](corners/expand/outcomes.csv) | 68 fillet |
 | [Openings](openings.csv) | [8/9](openings/pilot/outcomes.csv) | [26/26](openings/expand/outcomes.csv) | 35 shell |
 | [Angles](angles.csv) | [9/9](angles/pilot/outcomes.csv) | [55/55](angles/expand/outcomes.csv) | 64 fillet |
+| [Turns](turns.csv) | [9/9](turns/pilot/outcomes.csv) | [15/15](turns/expand/outcomes.csv) | 16 chamfer, 8 fillet |
 
 More examples using [offset](parallels/pilot/cases/offset-cones-to-apex-3875dabc2acac1d0/02-offset.part) and [draft](drafts/pilot/cases/closing-drafts-64f793a18369079a/02-draft.part). The operations column counts attempts.
 A dash means no group qualified for expansion. The first circular
