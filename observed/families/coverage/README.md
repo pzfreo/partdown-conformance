@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,165 isolated wins comprise the previous 343
-and 822 additional passes below. Of 1,729 combined unsupported IDs,
-1,118 now have a strict isolated win and 611 remain open. Another
+distinct strict wins outside the combined passes. The 1,175 isolated wins comprise the previous 343
+and 832 additional passes below. Of 1,729 combined unsupported IDs,
+1,128 now have a strict isolated win and 601 remain open. Another
 14 came from 14 refusals and 33 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 613 unresolved modelling cases.
-The historical family ledger contains 1,138 isolated wins because
+covers all 5,217 cases, leaving 603 unresolved modelling cases.
+The historical family ledger contains 1,148 isolated wins because
 27 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,228 IDs in the post-combined trials. A blank means no
+path for the 1,232 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -46,7 +46,7 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 613 open modelling IDs after round 71, 536 need language evidence,
+Of 603 open modelling IDs after round 72, 526 need language evidence,
 14 need translations and three need measurement investigation. The 60
 compiler blockers comprise
 34 helical constructions under [#18](../../../diagnostics/placed-helix/issue.md)
@@ -123,6 +123,30 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 then remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 72
+
+All [nine pilots](round72/outcomes.csv) and the
+[last leaning room](extend72/outcomes.csv) passed live and on replay.
+The [72-round audit](expansions72.csv) accounts for all ten.
+
+Reuse the two exact cylindrical cuts or fills in round 37. The upright
+is tangent to their intersection, so a single edge witness follows
+the chain. With R = 2, upright radius r and initial cylinder axis
+height h, the centre in an orthogonal corner obeys x = y and
+(x − R)² + (z − h)² = (R − r)² from both tangency conditions.
+This includes r = 1.999998 with no rounding of the input.
+
+In a leaning room write x = z tan λ. The stock clips the rotated
+box to x ≥ z tan λ, 0 ≤ z ≤ 14, 0 ≤ y ≤ 24 and x ≤ 24.
+Here the 14 and 24 limits come from the second cutting box, before
+the tool meets the stock. With s = sin λ, c = cos λ, use centre
+(d,R) where d = R(1+s)/c. Its signed distance cd − Rs from the
+wall is R. The arc touches the floor at (d,0) and the wall at
+(sd,cd). Add the side fill and let the sharp intersection trim
+both, then use the original upright witness for the second fillet.
+The first draft used a straight-only path outside the local grammar.
+The recorded construction uses the established polygon reducer.
 
 ## Partdown 2 round 71
 

@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 72))
+ROUNDS = tuple(f"round{i}" for i in range(1, 73))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -63,10 +63,11 @@ BATCHES = {
     "extend66": ("round66", 1),
     "extend67": ("round67", 4),
     "extend68": ("round68", 1),
+    "extend72": ("round72", 1),
     "extend56": ("round56", 5),
 }
 EXPANSIONS = {k: v[0] for k, v in BATCHES.items()}
-SUBGROUPS = {"round66", "round65", "round64", "round60", "round59", "round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32", "round35", "round36", "round38", "round56", "round57", "round58", "round53", "round54"}
+SUBGROUPS = {"round72", "round66", "round65", "round64", "round60", "round59", "round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32", "round35", "round36", "round38", "round56", "round57", "round58", "round53", "round54"}
 
 
 def group26(i):
@@ -378,7 +379,18 @@ def group71(i):
     raise ValueError(i)
 
 
+def group72(i):
+    if i.startswith("fillet-down-the-crease-by-a-leaning-wall-"):
+        return "Slanted uprights"
+    if i.startswith("fillet-down-the-crease-of-two-earlier-rounds-"):
+        if i.endswith(("b3c04e4e8c4cf973","e167dba96f7dfff8","5c7e9fb3698516db")):
+            return "Near equal uprights"
+        return "Half radius uprights"
+    raise ValueError(i)
+
+
 GEOMETRY = {
+    "round72": group72,
     "round71": group71,
     "round70": group70,
     "round69": group69,
@@ -644,7 +656,7 @@ def trial(folder, ids, mode, pilot):
         UPPART=str(compiler),
     )
     pilot = EXPANSIONS.get(pilot, pilot)
-    if pilot in ("round19", "round20", "round21", "round28", "round30", "round38", "round47", "round51", "round58", "round62", "round63", "round64", "round65", "round66", "round67", "round68", "round69", "round70", "round71"):
+    if pilot in ("round19", "round20", "round21", "round28", "round30", "round38", "round47", "round51", "round58", "round62", "round63", "round64", "round65", "round66", "round67", "round68", "round69", "round70", "round71", "round72"):
         env["PARTDOWN_HEALING_TRIAL"] = "1"
         env["PARTDOWN_SECTIONS_TRIAL"] = "1"
     if pilot == "round59":

@@ -1,0 +1,9 @@
+partdown 2
+part "Segment" {
+  sketch blank on xy(0) {
+    oval = ellipse(10,6,center:[0,0])
+    window = rect(6,8,center:[3,0])
+    cap = oval & window
+  }
+  block = extrude(blank,4)
+}

@@ -8,6 +8,13 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 72](observed/families/coverage/README.md#partdown-2-round-72)
+added ten strict passes with the 0.2.0 wheel. All nine pilots and the last leaning room passed live and standalone.
+Combined remains **3,011/5,217**. The **1,175 isolated wins** comprise
+1,128 unsupported, 14 refusals and 33 failures. Remaining gaps are
+601 unsupported, 0 uncredited refusals and 2 failures, plus 428 exclusions.
+Across records 4,186 distinct IDs have credit including 12 permitted refusals. [UpPart #30](https://github.com/pzfreo/uppart/issues/30) records the independent [ellipse and polygon reproduction](diagnostics/ellipse-window/issue.md). No score from that control. Review placement evidence for lofts and helical cuts next.
+
 [Round 71](observed/families/coverage/README.md#partdown-2-round-71)
 added nine strict passes on 0.2.0, live and on replay. The elliptical closure and two post junction triples exhaust their groups.
 Combined remains **3,011/5,217**. The **1,165 isolated wins** comprise
