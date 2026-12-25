@@ -14,6 +14,8 @@ This merge incorporates the public evidence record from f7662f76 and the owner's
 
 ## Resume here
 
+[Height-field audit](diagnostics/curve-inventory/README.md#oblique-rulings-and-rotary-sweeps) rules out any open ruled or constant screw-motion patch on all 333 cells of 79 doubly curved inputs. The remaining eight ridges have one translation direction. This is an offline constructor audit with no credit.
+
 [Round 90](observed/families/coverage/README.md#partdown-2-round-90) on the 0.2.2 wheel completed all three remaining spline revolutions in both modes. The [four-point construction and exact span tests](diagnostics/cubic-spans/README.md) cover all 136 periodic cubic IDs. The other 133 each have a certified obstruction to this particular interpolation method. Independent segments bypass single-command closure on the regular octagons. PartUp #71 remains separate. No compiler update or new CI run.
 
 **4,375 distinct strict passes across records** comprise 2,999 original solids, the 12 formed alternatives and 1,364 isolated passes. The published combined result is 3,011/5,217. Of 414 modelling gaps, 392 need language evidence, 16 have measurement or runtime blockers and six have compiler defects. The 428 exclusions remain separate. Recheck [PartUp #70](https://github.com/pzfreo/partup/issues/70) with a supplied build later than 0.2.2 before retrying inward ellipse parallels.
