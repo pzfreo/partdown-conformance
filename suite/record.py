@@ -39,7 +39,7 @@ class Recorder:
     render = None
 
     def build(self, request, root, i):
-        return worker.run(
+        answer = worker.run(
             request,
             sys.argv[1],
             root,
@@ -48,6 +48,14 @@ class Recorder:
             record=self.record,
             render=self.render,
         )
+
+        # Direct trials distinguish missing source from a compiler declining
+        # a complete program. The standalone driver reports the latter as
+        # a refusal, including CLI diagnostics beginning with "unsupported:".
+        if (os.getenv("PARTDOWN_COVERAGE_TRIAL") == "direct"
+                and "unsupported" in answer and "file" in self.steps[-1]):
+            return {"failed": answer["unsupported"]}
+        return answer
 
     def finish(self):
         save(

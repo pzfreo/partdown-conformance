@@ -52,6 +52,25 @@ class SuiteTests(unittest.TestCase):
             {"unsupported": "cannot translate"},
         )
 
+    def test_direct_decline(self):
+        from record import Recorder
+        from unittest.mock import patch
+
+        for mode, source, key in [
+            ("direct", "partdown 2\n", "failed"),
+            ("direct", None, "unsupported"),
+            ("", "partdown 2\n", "unsupported"),
+        ]:
+            def decline(request, *args, record, **kwargs):
+                record(request, source, "gap")
+                return {"unsupported": "gap"}
+
+            with patch.dict("os.environ", {"PARTDOWN_COVERAGE_TRIAL": mode}), \
+                    patch("record.worker.run", side_effect=decline), \
+                    patch.object(sys, "argv", ["record.py", "dummy"]):
+                result = Recorder(self.root).build({"kind": "box"}, self.root, 0)
+                self.assertEqual(result, {key: "gap"})
+
     def test_live_timeout(self):
         from record import worker
         from subprocess import TimeoutExpired

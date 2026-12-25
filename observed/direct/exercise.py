@@ -91,7 +91,9 @@ def run(manifest, root, phase):
     driver = json.dumps([str(ADAPTER.with_name("uppart-driver"))])
     replay = batch(ids,dict(env,PARTDOWN_SUITE_MODE="replay"),driver,"3.1.1",folder)
     audit(folder,chosen,replay)
-    assert all(live[i][:2]==replay[i][:2] for i in ids)
+    for i in ids:
+        if live[i][:2]!=replay[i][:2]:
+            raise AssertionError((i,live[i],replay[i]))
     write(folder,items,replay)
     groups = defaultdict(Counter)
     for r in chosen:

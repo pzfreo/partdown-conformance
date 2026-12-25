@@ -8,6 +8,9 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Direct variants](observed/direct/README.md) on 0.2.1 now have **692/709** strict passes in both modes. All 20 successive offsets passed. Four arc refusals reproduce UpPart #65. Direct recording now distinguishes a compiler refusal of a complete source from missing translation. All 11 suite transport tests pass. No duplicate geometry credit.
+
+
 [Direct variants](observed/direct/README.md) on 0.2.1 now have **670/683** strict passes in both modes. All 40 post-drilling operations passed, including the 20 chained offsets. No duplicate geometry credit.
 
 

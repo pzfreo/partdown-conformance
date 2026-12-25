@@ -1,0 +1,8 @@
+partdown 2
+part "Grown angle" {
+  sketch plan on xy(0) {
+    disk = path([0,0],line([6,0]),line([6,3]),line([4,3]),arc([3,4],through:[3.2928932188134525,3.2928932188134525]),line([3,6]),line([0,6]))
+    outside = offset(disk,2)
+  }
+  base = extrude(plan,1)
+}

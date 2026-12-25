@@ -1,0 +1,10 @@
+partdown 2
+part "Parallel body" {
+  sketch plan on place(origin:[0.0,0.0,-0.7791732665191009],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    outline = rect(2.4022111673943436,2.264953122781288,center:[1.2011055836971718,1.132476561390644])
+    parallel = offset(outline,0.7791732665191009)
+  }
+  block = extrude(plan,6.780405036354061)
+  upper = fillet(edges(block.top,block.sides),0.7791732665191009)
+  lower = fillet(edges(block.bottom,block.sides),0.7791732665191009)
+}
