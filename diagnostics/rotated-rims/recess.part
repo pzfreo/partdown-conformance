@@ -1,0 +1,9 @@
+partdown 2
+part "Recess" {
+  sketch base on xy(0) { profile = ellipse(8,6,center:[0,0]) }
+  body = extrude(base,3)
+  sketch upper on place(origin:[0,0,4],z:[0,0,1],x:[0.9999999999995,0.0000009999999999998333,0]) {
+    inset = ellipse(8,6,center:[0,0])
+  }
+  lip = cut(upper,depth:3)
+}
