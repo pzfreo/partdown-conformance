@@ -8,52 +8,27 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
-[Direct variants](observed/direct/README.md) on 0.2.1 now have **1319/1335** strict passes in both modes. All ten component cases and 16 transverse shelves passed. All nine earlier proximity refusals now have verified named-opening versions. Both approaches are archived. These two batches used 0.2.1. No duplicate geometry credit.
+Use [UpPart 0.2.2](diagnostics/release022/README.md), supplied build
+7d12454cb62d1c1c8df58aae1028d05ea97ebbe1. In this workspace run
+`source /workspace/scratch/activate-022`. The pinned wheel SHA-256 matched.
+Nested cutters (#61) and placed drafts (#63) now pass the original
+controls. All 16 drafted taper cases passed both modes. Keep the 0.2.2
+results separate from the baseline. Placed loft, proximity shell,
+arc loss, reflected shoulder, missing mass and the groove classification
+control still reproduce. [UpPart #67](https://github.com/pzfreo/uppart/issues/67)
+reports an incorrect normal thickness on a circular loft, independently
+reproduced on both releases.
 
-
-[Direct variants](observed/direct/README.md) on 0.2.1 now have **1293/1318** strict passes in both modes. All 22 turned shell runs passed. Nine replace earlier B43 failures in the distinct tally, with both manifests retained. The frustum, top and bottom opening and cone-base cases now have verified shell variants. No duplicate geometry credit.
-
-
-[Direct variants](observed/direct/README.md) on 0.2.1 now have **1271/1305** strict passes in both modes. All 14 ball and puck shells passed with real shell and fitted lids. Filed [UpPart #67](https://github.com/pzfreo/uppart/issues/67) for radial wall thickness on a circular loft. The [independent controls](diagnostics/loft-wall/issue.md) compare the same frustum made with a revolved cut. No duplicate geometry credit.
-
-
-[Groove classification control](diagnostics/groove-classify/README.md)
-reproduces a point outside the analytically verified torus and beyond
-the sole trimmed ray hit that Quiddity 0.7.3 classifies inside. The
-three groove B15 failures stay recorded. No new UpPart defect established.
-A tilted loft and a nested negative shell tool still hit UpPart #20
-and #61 respectively. The planar loft control built successfully.
-
-[Direct variants](observed/direct/README.md) on 0.2.1 now have **1257/1291** strict passes in both modes. All 11 wedge cases and five spheroid-cap fillets passed. Preserve four B15 failures on grooves and a shell, and one Q10 failure on a wider crease. No expansion of those three groups. No duplicate geometry credit.
-
-
-[Direct variants](observed/direct/README.md) on 0.2.1 now have **1229/1258** strict passes in both modes. Six spline-face pilots stopped before modelling because the direct adapter did not advertise slab support. Enabling it only for direct trials let the same nine pilots and seven expansion cases pass. All 12 cusp and leaning-wall variants also passed. No duplicate geometry credit.
-
-
-[Direct variants](observed/direct/README.md) on 0.2.1 now have **1201/1230** strict passes in both modes. All 26 rolled eave, crease and valley-foot cases passed. Each records the complete sequence of requested finishes. No duplicate geometry credit.
-
-
-[Direct variants](observed/direct/README.md) on UpPart 0.2.1 have
-**1,175/1,204** distinct strict passes in both modes. The last 16 rounds
-added 381 variants and 371 strict passes, including 26 sharp corners.
-All six mixed chamfer/fillet chains preserve the requested order.
-These variants add no duplicate geometry credit.
-
-* Run `python3 -B observed/direct/summary.py` to check the saved programs,
-  expansion gates and inventory offline. Among inventoried operation
-  requests, 182 IDs still lack a trial for at least one missing command.
-  Prioritize rolled eaves, two-round creases and valley feet between walls.
-  Check the full operation history in each isolated index before grouping.
-* Nine tapered shells failed B43 on a rotated draft plane
-  ([UpPart #63](https://github.com/pzfreo/uppart/issues/63)). Turned
-  rim 321cdf91dcaa3d74 failed B15 on an ambiguous STEP point.
-  Neither group qualified for expansion.
-* All eight new sketch offsets passed. Three use the intersection of
-  tangents when a root vanishes. Preserve the four original arc refusals
-  in the roots archive. Any alternate construction needs its own record.
-* The strict gate caught duplicate feature names in two three-fillet
-  chains. The generator and offline audit now enforce distinct names.
-  Both corrected cases passed the entire expansion check.
+[Direct variants](observed/direct/README.md) on 0.2.1 reached
+**1,319/1,335** strict passes across 46 rounds. The 18 retries all passed
+using transverse shelf openings or turned frustums. Original draft
+and proximity outcomes remain archived. No duplicate geometry credit.
+Run `python3 -B observed/direct/summary.py` for the offline inventory.
+51 IDs still have at least one untried operation. Next look at adjacent
+box openings, closed-limit fillets and the two remaining spindle offsets.
+Use a separate record for further 0.2.2 pilots. The
+[groove control](diagnostics/groove-classify/README.md) isolates the
+reader disagreement at radius 7.27 and z = 6.03.
 
 [Round 85](observed/families/coverage/README.md#partdown-2-round-85)
 verified two more unequal corners. The [single shoulder diagnostic](diagnostics/loft-mass/README.md) isolates missing face mass similar to Quiddity #790. Six of 20 unequal corners now pass. Twelve need further reader investigation and two remain untried.

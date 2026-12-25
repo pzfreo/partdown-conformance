@@ -5,6 +5,10 @@ Springcraft program may express by constructing its result. Each case
 retains its original ID and judge. Keep these outcomes separate from
 geometry coverage. A second successful version earns no additional ID.
 
+[UpPart 0.2.2 follow-up](../../diagnostics/release022/README.md) verifies all
+16 drafted tapered shells, including the nine earlier B43 failures.
+The table below retains the original release results.
+
 ## Results on UpPart 0.2.1
 
 **1,319 of 1,335 distinct cases passed at 1e-7** during live generation
