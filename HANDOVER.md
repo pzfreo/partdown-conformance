@@ -8,6 +8,9 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Direct variants](observed/direct/README.md) on 0.2.1 now have **1229/1258** strict passes in both modes. Six spline-face pilots stopped before modelling because the direct adapter did not advertise slab support. Enabling it only for direct trials let the same nine pilots and seven expansion cases pass. All 12 cusp and leaning-wall variants also passed. No duplicate geometry credit.
+
+
 [Direct variants](observed/direct/README.md) on 0.2.1 now have **1201/1230** strict passes in both modes. All 26 rolled eave, crease and valley-foot cases passed. Each records the complete sequence of requested finishes. No duplicate geometry credit.
 
 

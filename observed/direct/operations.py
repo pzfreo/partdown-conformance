@@ -13,11 +13,19 @@ def plane(p):
 
 
 def stock(p):
+    if p.get("kind")=="revolve" and any("conic" in e for e in p["profile"][0]):
+        from families import cap_turns, oval_edges
+        if len(p["profile"][0])==3:
+            return cap_turns.cap(p,None)
+        return oval_edges.render(p)
     if p.get("kind")=="slab":
         from families.planar import base
         return base(p)[0]
     if p.get("kind")=="extrude":
         loops = p["profile"]
+        if len(loops)==1 and sum("arc" in e for e in loops[0])==6 and len(loops[0])==12:
+            from families.extensions import compact
+            return compact(p)
         if len(loops)==1 and all("line" in edge for edge in loops[0]):
             vertices = [e["line"][0] for e in loops[0]]
             require([e["line"][1] for e in loops[0]]==vertices[1:]+vertices[:1])
@@ -103,6 +111,16 @@ def render(req):
     if op=="union" and req["a"].get("kind")=="box" and req["b"].get("op")=="transform":
         require(req["b"]["a"].get("kind")=="box")
         return source(req)
+    if op=="difference" and req["b"].get("op")=="intersection":
+        from families.uprights import leaning
+        return leaning(req)
+    if op=="difference" and req["b"].get("kind")=="sphere":
+        # A semicircle with its diameter on the rotation axis sweeps the ball.
+        ball = req["b"]
+        r = ball["radius"]
+        require(r>0)
+        return append(render(req["a"]),plane(ball),path([0,-r],[0,r,r,0]),
+                      "cut({plan},axis:y,at:0)")
     if op in ("union","difference"):
         return add_tool(render(req["a"]),req["b"],op=="difference")
     if req.get("action")=="draft":
@@ -129,9 +147,10 @@ def render(req):
         if op=="shell":
             p = req["a"]
             if p.get("op")=="fillet":
-                require(p["a"]["kind"]=="box" and len(f["points"])==1)
+                require(p["a"]["kind"] in ("box","extrude") and len(f["points"])==1)
                 cap = local(p["a"],f["points"][0])[2]
-                require(abs(cap-p["a"]["size"][2])<1e-8)
+                h = p["a"]["height"] if p["a"]["kind"]=="extrude" else p["a"]["size"][2]
+                require(abs(cap-h)<1e-8)
                 return render(p)[:-2]+f"  cup = shell(open:body0.top,wall:{num(f['size'])})\n}}\n"
             return shell(p,f)
         require(f["points"])
