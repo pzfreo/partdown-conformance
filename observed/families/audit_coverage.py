@@ -107,6 +107,11 @@ def audit(index_only=False, generators=False):
     # Rounds grouped by geometry may cross the historical inventory.
     # Pin the exact old records for any such repeat, including failures.
     revisits = {
+        "round55": {
+            "fillet-foot-across-a-flat-onto-a-deck-c1aa3a0ae91dd642": ("extend5", "unsupported"),
+            "fillet-foot-across-a-flat-onto-a-deck-d99604950cf7a6c7": ("extend5", "unsupported"),
+            "fillet-foot-across-a-flat-onto-a-deck-deaadf4c072c4bd5": ("extend5", "unsupported"),
+        },
         "extend54": {
             "fillet-analytic-pairs-off-axis-95ce7d25e11ebedd": ("extend5", "unsupported"),
         },
@@ -264,7 +269,7 @@ def audit(index_only=False, generators=False):
             trials[i] = (name, r["outcome"], r["result"], index.relative_to(ROOT))
             record = json.loads(index.read_text())
             assert record["case"] == i
-            if name in ("round51", "extend51", "round52", "extend52", "round53", "extend53", "round54", "extend54"):
+            if name in ("round51", "extend51", "round52", "extend52", "round53", "extend53", "round54", "extend54", "round55", "extend55"):
                 assert all("file" in step for step in record["steps"])
                 if i.startswith("fillet-pocket-floor-loop-tight-"):
                     last = record["steps"][-1]
@@ -282,7 +287,7 @@ def audit(index_only=False, generators=False):
                         assert text.count("  sketch ") == 2
                         assert all(f"  sketch plan{n} on xy(" in text for n in range(2))
                         text = text[:-len(suffix)] + "}\n"
-                    if name in ("round53", "extend53", "round54", "extend54"):
+                    if name in ("round53", "extend53", "round54", "extend54", "round55", "extend55"):
                         from families.analytic_edges import check
                         check(text)
                         op, = {s["op"] for s in record["steps"] if s["file"] == file}

@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 998 isolated wins comprise the previous 343
-and 655 additional passes below. Of 1,729 combined unsupported IDs,
-969 now have a strict isolated win and 760 remain open. Another
+distinct strict wins outside the combined passes. The 1,017 isolated wins comprise the previous 343
+and 674 additional passes below. Of 1,729 combined unsupported IDs,
+988 now have a strict isolated win and 741 remain open. Another
 14 came from 14 refusals and 15 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 780 unresolved modelling cases.
-The historical family ledger contains 988 isolated wins because
+covers all 5,217 cases, leaving 761 unresolved modelling cases.
+The historical family ledger contains 1,007 isolated wins because
 10 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,140 IDs in the post-combined trials. A blank means no
+path for the 1,156 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -36,13 +36,13 @@ using the current controls while retaining each latest scored result.
 
 The [audit of the first 52 rounds](expansions52.md) reconciles the
 pilot triples, expansions and remaining cases sharing their generators.
-Of 780 open modelling IDs after round 54, 630 need language evidence,
-92 need translations and 31 need measurement investigation. The 27
+Of 761 open modelling IDs after round 55, 596 need language evidence,
+73 need translations and 31 need measurement investigation. The 61
 compiler blockers comprise 19 half-ellipse constructions under
 [#14](../../../diagnostics/ellipse-band/README.md) and two partial
 horn cuts under [#15](../../../diagnostics/horn-placements/README.md),
-plus six three-edge post treatments blocked on
-[#16](../../../diagnostics/edge-addition/issue.md).
+six three-edge post treatments under [#16](../../../diagnostics/edge-addition/issue.md)
+and 34 helical constructions under [#18](../../../diagnostics/placed-helix/issue.md).
 In round 50 the 42 cases moved from old compiler blockers to translation work
 include 36 ellipse cases, four tight pockets and two partial horns.
 No credit was awarded for passing an issue control. The
@@ -115,6 +115,38 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 55
+
+[All nine pilots](round55/outcomes.csv) and [ten additional cases](extend55/outcomes.csv)
+passed live and on standalone replay at 1e-7 on c310fa9. All 148 requests
+have standalone programs. This completes the three deck feet, four bore
+rims crossing a tangent edge and twelve rounds ending at tangency.
+
+The [translator](../tangent_edges.py) retains the original point and
+radius with the [single near selector](../../../diagnostics/near/issue.md).
+For a deck or bore, project into the extrusion frame. Require exactly
+one line segment or circular arc containing the point in its interior,
+and axial coordinates inside both the extrusion and cylinder. The
+cylindrical radial distance must equal the tool radius. Tangent changes
+elsewhere along this edge do not change the witnessed branch.
+
+For the nested cases, the two cylinder equations in the common frame
+are (x−5)²+y² = 25 and (x−5)²+z² = 25. Thus z = ±y. The boxes continuing
+each cylinder leave the y < 0, z > 0 branch exposed. The translator
+checks both cylindrical walls, excludes both continuation boxes and
+requires the point inside the outer clipping box. It keeps the original
+difference or intersection. The end of the round where the faces
+become tangent is determined by the geometry. No substitute stopping
+plane or adjusted radius is used.
+
+A separate [placed helical cut control](../../../diagnostics/placed-helix/issue.md)
+reproduces [UpPart #18](https://github.com/pzfreo/uppart/issues/18).
+The pinned reader measured one valid solid of volume 1091.494937688037
+mm³ for standard.part. Both straight.part and tilt.part were rejected.
+This blocks the current moved-intersection construction in rounds 41
+and 43, covering 30 helices and four runouts. A fix needs new testing
+of the full construction before any case can receive credit.
 
 ## Partdown 2 round 54
 

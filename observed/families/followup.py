@@ -236,6 +236,9 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
+    if batch == "round55":
+        from families.tangent_edges import render as tangent_edges
+        return tangent_edges(req)
     if batch in ("round53", "round54"):
         from families.analytic_edges import render as analytic_edges
         return analytic_edges(req)

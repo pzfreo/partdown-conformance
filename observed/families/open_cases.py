@@ -36,7 +36,7 @@ CONSTRUCTIONS = {
     "Meeting rounds": "Preserve the short flat and moved joins, see UpPart issues 3 and 4",
 }
 SPECIAL = {
-    "helices": (EVIDENCE, "Moved intersection requires a tilted helical tool. See round 41 and UpPart issue 5 for the additive alternative"),
+    "helices": (COMPILER, "UpPart #18 rejects placed helical cuts for moved intersections. See round 41"),
     "lofts": (EVIDENCE, "Homothetic off-axis arcs need oblique conical faces"),
     "lofts-equal-curved-sections": (TRANSLATION, "Map equal sections to a 12 by 6 ellipse extrusion and verify the Boolean tools on c310fa9"),
     "spheroids": (COMPILER, "UpPart #14 blocks clipping the ellipse to its axial half before revolution"),
@@ -116,7 +116,7 @@ def blocker(r, controls):
         if name.startswith("part-gear-helical-"):
             return EVIDENCE, "Axially twisted gear profile with weighted flanks, beyond the round 42 screw construction"
         if name.startswith("thread-runout-"):
-            return EVIDENCE, "A moved thread intersection needs a tilted helical tool as in round 41"
+            return COMPILER, "UpPart #18 blocks the placed helical cut for the moved thread. See round 43"
         return TRANSLATION, "Adapt the round 42 trapezoidal thread to this stock and its finishing operations"
     if name in ("fillet-post-hole-in-a-leaning-wall", "fillet-post-sunk-into-a-leaning-wall"):
         return COMPILER, "Combining three edge witnesses fails to parse on c310fa9. See UpPart #16"
