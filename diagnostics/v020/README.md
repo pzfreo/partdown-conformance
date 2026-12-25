@@ -81,3 +81,15 @@ small control area. Neither face reports a net or integration refusal.
 This establishes translation sensitivity in the reader independently
 of how UpPart rounds coordinates. Individual pilot failures may have
 other causes. Keep the scored files and pinned reader unchanged.
+
+## Reflecting the meridian
+
+Build [reflected.part](reflected.part) with the 0.2.0 wheel and
+measure as above. Its sketch changes the clipping rectangle centre
+from (4,0) to (−4,0) relative to oval-turn.part. This rotates the
+meridian by π around the axis and preserves the complete revolution.
+At the same XZ origin, this representation yields volume
+603.1857894892405 mm³ and area 356.0029494877655 mm². The right half
+still lacks face mass. As in the integer translation pair, no scored
+STEP is edited. Round 65 uses the left half consistently across
+all unequal-axis inputs, including every moved operation.

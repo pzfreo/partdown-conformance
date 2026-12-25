@@ -10,12 +10,12 @@ from solids import local
 from translate import num, place, vec
 
 
-def cap(a, c):
+def cap(a, c, left=False):
     if a == c == 2:
         return path([0, 1], [sqrt(3), 1], [0, 2, 1, sqrt(3)])
-    # The clipping rectangle starts at (0,c/2) and clears the upper pole.
+    # The clipping rectangle has a corner at (0,c/2) and clears the upper pole.
     return (f"ellipse({2*a},{2*c},center:[0,0])", "&",
-            f"rect({2*a},{c},center:[{a},{c}])")
+            f"rect({2*a},{c},center:[{-a if left else a},{c}])")
 
 
 GROOVE = "rect(6,12,center:[3,6])"
@@ -52,7 +52,7 @@ def geometry(stock):
     return GROOVE, [(6, 4.5), (6, 7.5)]
 
 
-def check(text):
+def check(text, left=False):
     if "ellipse(" not in text:
         check_finish(text)
         return
@@ -62,7 +62,7 @@ def check(text):
         assert block + "  }\n  body1 = cut(plan1,axis:y,at:0)" in text
         check_finish(text.replace(block, ""))
         return
-    for first, op, second in (cap(a, c) for a, c in AXES if a != c):
+    for first, op, second in (cap(a, c, left) for a, c in AXES if a != c):
         block = (f"    r0_0 = {first}\n    r0_1 = {second}\n"
                  f"    r0_2 = r0_0 {op} r0_1\n")
         if block in text:

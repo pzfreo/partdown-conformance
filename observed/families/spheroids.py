@@ -1,4 +1,4 @@
-"""Revolve the right half of an ellipse in the supplied meridian frame."""
+"""Revolve a specified half of an ellipse in the supplied meridian frame."""
 from math import sqrt, tau
 import re
 
@@ -10,7 +10,7 @@ from translate import num, place
 from worker import source, validate
 
 
-def half_oval(p):
+def half_oval(p, left=False):
     require(p["kind"]=="revolve" and p["angle"]==tau)
     (bottom,top,chord), = p["profile"]
     b,t = bottom["conic"],top["conic"]
@@ -20,10 +20,10 @@ def half_oval(p):
     require(t["a"]==[a,0] and t["apex"]==[a,c] and t["b"]==[0,c])
     require(chord["line"]==[[0,c],[0,-c]])
     return (f"ellipse({num(2*a)},{num(2*c)},center:[0,0])", "&",
-            f"rect({num(2*a)},{num(4*c)},center:[{num(a)},0])")
+            f"rect({num(2*a)},{num(4*c)},center:[{num(-a if left else a)},0])")
 
 
-def check(text):
+def check(text, left=False):
     n = NUMBER
     for i in (0,1):
         expr = (rf"    r{i}_0 = ellipse\(({n}),({n}),center:\[0,0\]\)\n"
@@ -32,25 +32,25 @@ def check(text):
         m = re.search(expr,text)
         if m:
             w,h,u,v,x = map(float,m.groups())
-            assert w==u==2*x and 2*h==v and min(w,h)>0
+            assert w==u==2*(-x if left else x) and 2*h==v and min(w,h)>0
             assert re.match(rf"  }}\n  body{i} = (?:cut|revolve)\(plan{i},axis:y,at:0",text[m.end():])
             text = text[:m.start()]+text[m.end():]
     assert "&" not in text
     validate(text)
 
 
-def render(req):
+def render(req, left=False):
     op = req.get("op")
     if op is None:
         if req["kind"]=="box":
             return source(req)
-        text = sweep(req,half_oval(req),True)
+        text = sweep(req,half_oval(req, left),True)
     else:
         require(op in ("union","intersection","difference"))
         a,b = req["a"],req["b"]
         if b["kind"]=="box" and op=="intersection":
             a,b = b,a
-        text = render(a)
+        text = render(a, left)
         if b["kind"]=="box":
             text = add_tool(text,b,op=="difference")
         else:
@@ -59,6 +59,6 @@ def render(req):
             command = {"union":"revolve({plan},axis:y,at:0)",
                        "intersection":"cut({plan},axis:y,at:0,outside:true)",
                        "difference":"cut({plan},axis:y,at:0)"}[op]
-            text = append(text,support,half_oval(b),command)
-    check(text)
+            text = append(text,support,half_oval(b, left),command)
+    check(text, left)
     return text

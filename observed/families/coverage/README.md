@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,091 isolated wins comprise the previous 343
-and 748 additional passes below. Of 1,729 combined unsupported IDs,
-1,060 now have a strict isolated win and 669 remain open. Another
+distinct strict wins outside the combined passes. The 1,112 isolated wins comprise the previous 343
+and 769 additional passes below. Of 1,729 combined unsupported IDs,
+1,081 now have a strict isolated win and 648 remain open. Another
 14 came from 14 refusals and 17 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 687 unresolved modelling cases.
-The historical family ledger contains 1,079 isolated wins because
+covers all 5,217 cases, leaving 666 unresolved modelling cases.
+The historical family ledger contains 1,100 isolated wins because
 12 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,205 IDs in the post-combined trials. A blank means no
+path for the 1,216 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -46,8 +46,8 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 687 open modelling IDs after round 64, 548 need language evidence,
-28 need translations and 43 need measurement investigation. The 68
+Of 666 open modelling IDs after round 65, 548 need language evidence,
+15 need translations and 35 need measurement investigation. The 68
 compiler blockers comprise two partial
 horn cuts under [#15](../../../diagnostics/horn-placements/README.md),
 six three-edge post treatments under [#16](../../../diagnostics/edge-addition/issue.md),
@@ -125,6 +125,33 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 then remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 65
+
+[Outcomes](round65/outcomes.csv) · [Translator](../cap_turns.py) · [Audit](expansions65.csv)
+
+The [reflected control](../../../diagnostics/v020/README.md#reflecting-the-meridian)
+uses a left half instead of a right half. At any height the swept
+circle of radius |x| is unchanged. Use this same convention on each
+elliptical turn in all placements and on both operands. Circular
+sections retain their exact arc.
+
+For a cap fillet of radius r on the ellipse (a cos t,c sin t), let
+(u,v) be the unit vector along (c cos t,a sin t). The rolling centre
+is the contact minus r(u,v) and its height is c/2 + r. Since r is
+below both extreme curvature radii, the inward parallel height increases
+along this arc. The starting height is below the target, and c − r is
+above it because r < c/4. Bisect for the unique contact. The normalised
+sum of the radial directions (0,−1) and (u,v) gives a midpoint on
+the fillet. Revolve a subtractive profile along that arc and close
+the tool outside the retained cap.
+
+All nine pilots and all [twelve expansion cases](extend65/outcomes.csv)
+passed at 1e-7 on UpPart 0.2.0, including six previous round 62
+failures and two previous round 63 failures. The 84 pilot and 116
+expansion requests all have standalone files. Replay matched the
+live outcomes. This covers every touching pair, spheroid and box,
+and cap fillet. Coincident pairs and cap chamfers remain separate.
 
 ## Partdown 2 round 64
 

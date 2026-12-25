@@ -108,14 +108,10 @@ def blocker(r, controls):
         return EVIDENCE, "Need a smooth arbitrary-pose loft through circular stations. The waist control has a crease"
     if name == "chamfer-spheroid-cap-rim" and r["isolated_batch"] == "round64":
         return INFRA, "B1 or B43 missing mass on an unequal-axis cap after a two-setback cut. See round 64"
-    if name in ("fillet-spheroid-cap-rim", "chamfer-spheroid-cap-rim"):
-        if last == "fail":
-            return INFRA, "B1 or B16 missing mass on an unequal-axis cap. See round 63"
-        return TRANSLATION, "Use a circular arc for equal axes and solve two setbacks by meridian chords for unequal chamfers"
+    if name == "chamfer-spheroid-cap-rim":
+        return INFRA, "B1 or B16 missing mass on an unequal-axis cap. See round 63"
     if name == "spheroids":
-        if r["isolated_batch"] == "round62":
-            return INFRA, "B1 mass unavailable on 0.2.0. See diagnostics/v020 for an independent frame control"
-        return TRANSLATION, "Half-ellipse clipping builds on 0.2.0. Neither touching nor box pilots qualified for expansion"
+        return INFRA, "B1 mass unavailable on coincident spheroids. See diagnostics/v020 for a reflected control"
     if last == "fail":
         if name in ("fillet-crossing-an-earlier-round-tight","fillet-chains-tight","fillet-pocket-floor-loop-tight",
                     "fillet-top-loop-with-tight-corners","fillet-second-round-wider-than-the-first"):
