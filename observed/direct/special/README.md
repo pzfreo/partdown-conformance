@@ -65,3 +65,17 @@ the shifted tip lies below the shifted top. For the stepped shaft
 with a disappearing concave root, the two shifted walls meet beyond
 the old arc when the offset reaches its radius. Intersect the shifted
 spherical disk with the cap plane or cylindrical wall as applicable.
+
+## Three-way corners and post feet
+
+[Junction manifest](junctions022.csv) · [7/9 pilots](junctions022/pilot/outcomes.csv) ·
+[22/22 expansions](junctions022/expand/outcomes.csv)
+
+All 20 [setback corners](../../../diagnostics/setback/README.md#actual-edge-rounds-on-022)
+use the requested radius on three real edges. The added sectors and balls
+form the tangent transition. All eight single post feet pass with one
+fillet. A single selected edge has no three-way junction to set back.
+Of three multi-edge feet, one passed and two were refused at the
+end face. Those refusals receive no credit. One untried member remains
+outside the qualified groups. Substitute junctions022 for reductions
+in the reproduction commands above.

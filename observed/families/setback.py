@@ -6,7 +6,7 @@ from math import sqrt,dist,acos,cos,sin,pi
 from families.contacts import append
 from families.pivot import path
 from families.envelopes import polygon
-from translate import num,place
+from translate import num,place,vec
 from worker import rules,source,half
 
 def add(u,v,k=1):
@@ -16,7 +16,7 @@ def unit(v):
     s=sqrt(sum(x*x for x in v))
     return [x/s for x in v]
 
-def body(p,r,s):
+def body(p,r,s,direct=False):
     w = p["size"]
     require(0<r<s<min(w))
     f = p["frame"]
@@ -46,11 +46,26 @@ def body(p,r,s):
     a,b,c=tri
     side=dist(a,b)
     pad(a,n,unit(add(b,a,-1)),polygon([0,0],[side,0],[side/2,side*sqrt(3)/2]),r)
-    # Circular sectors along original edges and the three new edges.
+    # Each square overlaps the existing strips. Its exposed quadrant
+    # extends only up to the specified setback plane.
+    if direct:
+        require(2*r<min(w))
+        picks=[]
+        for i,z in enumerate(axes):
+            origin=add(tri[i],z,-(w[i]-s))
+            pad(origin,z,axes[(i+1)%3],rules.rect(2*r,2*r,0,0),w[i]-s)
+            q=w.copy()
+            q[i]=(w[i]-s)/2
+            picks.append(shifted(p,q)["frame"]["origin"])
+        edges=" + ".join("edges(near: "+vec(pt)+")" for pt in picks)
+        text=text[:-2]+f"  rounds = fillet({edges},{num(r)})\n}}\n"
+    # The three new edges still require circular sectors.
     for i,z in enumerate(axes):
         j,k=(i+1)%3,(i+2)%3
-        for a,b,x,angle in [(add(tri[i],z,-(w[i]-s)),tri[i],axes[j],pi/2),
-                            (tri[j],tri[k],z,acos(1/sqrt(3)))]:
+        sectors=[(tri[j],tri[k],z,acos(1/sqrt(3)))]
+        if not direct:
+            sectors.insert(0,(add(tri[i],z,-(w[i]-s)),tri[i],axes[j],pi/2))
+        for a,b,x,angle in sectors:
             t=unit(add(b,a,-1))
             if min(rules.cross(t,x))<0:
                 a,b=b,a
@@ -62,10 +77,10 @@ def body(p,r,s):
     return text
 
 
-def render(req):
+def render(req,direct=False):
     if req.get("op")=="difference":
         require(req["a"].get("action")=="fillet_setback" and req["b"]["kind"]=="box")
-        text = add_tool(render(req["a"]),req["b"],True)
+        text = add_tool(render(req["a"],direct),req["b"],True)
     elif req.get("action")=="fillet_setback":
         p = req["a"]
         require(p["kind"]=="box" and len(req["points"])==3)
@@ -76,10 +91,13 @@ def render(req):
             require(0<q[i]<p["size"][i])
             edges.add(i)
         require(len(edges)==3)
-        text = body(p,*req["values"])
+        text = body(p,*req["values"],direct=direct)
     else:
         text = source(req)
-    validate(text)
+    if direct and req.get("op") in ("direct","difference"):
+        validate_rounds(text)
+    else:
+        validate(text)
     return text
 
 
@@ -90,3 +108,14 @@ def check(text,tool=None):
         assert text.count(" = revolve(")==3
         assert text.count(" = extrude(")==11
         assert text.count(" = cut(") in (1,2)
+
+def validate_rounds(text):
+    """Validate the three-edge selector separately from the paired-rim grammar."""
+    import re
+    number = r"-?\d+(?:\.\d+)?(?:e[+-]?\d+)?"
+    point = r"edges\(near: \[" + ",".join([number]*3) + r"\]\)"
+    pattern = r"  rounds = fillet\(" + r" \+ ".join([point]*3) + ",("+number+r")\)"
+    line, = [s for s in text.splitlines() if "fillet(" in s]
+    match = re.fullmatch(pattern,line)
+    assert match and float(match[1])>0
+    validate(text.replace(line+"\n",""))

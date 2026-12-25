@@ -240,6 +240,20 @@ def shell(p,f):
 
 def render(req):
     op = req.get("op")
+    if os.getenv("PARTDOWN_DIRECT_BATCH")=="junctions022" and op=="direct":
+        p,points,radii = req["a"],req["points"],req["values"]
+        if p.get("kind")=="box":
+            from families.setback import render as junction
+            return junction(req,direct=True)
+        from families.feet import multiple
+        multiple(req)  # Check post placement, single-edge setback and contacts.
+        if req["action"]=="fillet_setback":
+            require(len(points)==1)
+            radii = radii[:1]
+        text = render(p)[:-2]
+        for j,(pt,r) in enumerate(zip(points,radii,strict=True)):
+            text += f"  edge{j} = fillet(edges(near: {vec(pt)}),{num(r)})\n"
+        return text+"}\n"
     if os.getenv("PARTDOWN_DIRECT_BATCH")=="closures":
         if req.get("action")=="offset_faces":
             from direct.closures import render as closures

@@ -8,6 +8,8 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Junctions](observed/direct/special/README.md#three-way-corners-and-post-feet) added 29 direct passes. Both refusals were multi-edge feet. Across all variants, 1,508 of 1,537 IDs pass strictly. [UpPart #69](https://github.com/pzfreo/uppart/issues/69) documents a separate six-edge refusal. The partial constructions retain the original geometry score.
+
 [Selected face offsets](observed/direct/special/README.md#selected-face-offsets) passed 78 of 78 in both modes, including all 60 expansion cases. With the specialized fillet cases the catalogue now has 1,479 strict IDs of 1,506. No new geometry credit.
 
 [Standalone variants](observed/direct/catalog/variants.csv) now cover every missing command in the five ordinary operation types. Across releases there are 1,359 strict IDs, 24 failures and three B18 permitted refusals. [Specialized fillet reductions](observed/direct/special/README.md) added 42 strict direct versions in both modes. No duplicate geometry credit. Rebuild the inventory with `python3 -B observed/direct/catalog.py`. [UpPart #68](https://github.com/pzfreo/uppart/issues/68) records a disappearing diagonal in a negative offset. Next investigate specialized face offsets using the independently verified support planes.

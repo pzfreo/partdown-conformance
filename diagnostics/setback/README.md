@@ -40,3 +40,18 @@ original/target/release/examples/oval_mass target/setback.step
 Measured 1715.9131826222695 mm³ and 843.9087235618598 mm².
 This is a construction control. It earns no benchmark or direct
 fillet credit. The ordinary direct-command trials are separate.
+
+## Actual edge rounds on 0.2.2
+
+[rounds.part](rounds.part) replaces the three axial sectors by square
+extensions followed by a fillet on the three exposed axial edges.
+Each square overlaps the core and its two face strips. The corner
+remaining outside them after the edit is exactly the quarter disk.
+The volume and area on 0.2.2 are 1715.9131826222695 and 843.9087235618598
+in mm³ and mm², in agreement with the independent calculation above.
+
+A different cut plane with sum 33 and all six edges selected gives
+the [minimal refusal](six.part) reported as [UpPart #69](https://github.com/pzfreo/uppart/issues/69).
+The [reproduction and calculation](six.md) use d = √3. The sector
+construction with r = 1 and s = 1 + √3 independently yielded
+1717.1027977915653 mm³ on this build.

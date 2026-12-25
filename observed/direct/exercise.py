@@ -46,7 +46,7 @@ def audit(folder, rows, results):
                 seen.add(step["tool"])
             operation = step["op"]
             if r.get("request")==operation:
-                assert operation in ("fillet_faces","fillet_radii","fillet_variable","offset_faces")
+                assert operation in ("fillet_faces","fillet_radii","fillet_variable","fillet_setback","offset_faces")
                 assert command==operation.split("_")[0]
                 operation = command
             if operation in command.split("+"):

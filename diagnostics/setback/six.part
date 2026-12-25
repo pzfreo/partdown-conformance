@@ -1,0 +1,10 @@
+partdown 2
+part "Clipped cube" {
+  sketch base on xy(0) { square = rect(12,12,center:[6,6]) }
+  block = extrude(base,12)
+  sketch bevel on place(origin:[11,11,11],z:[-1,-1,-1],x:[0,-1,1]) {
+    plane = rect(50,50,center:[0,0])
+  }
+  clip = cut(bevel,depth:10)
+  patch = fillet(edges(near: [4,12,12]) + edges(near: [12,4,12]) + edges(near: [12,12,4]) + edges(near: [12,10.5,10.5]) + edges(near: [10.5,12,10.5]) + edges(near: [10.5,10.5,12]),1)
+}
