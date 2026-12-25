@@ -495,6 +495,18 @@ def audit(index_only=False, generators=False):
                 from families.uneven import audit
                 audit(record,index.parent)
                 continue
+            if name == "round90":
+                from families.cubic import verify
+                from families.imported import audit
+                if i.startswith("tangent-to-axis-"):
+                    assert record["steps"] and r["outcome"]=="pass"
+                    audit(record, index.parent, verify)
+                else:
+                    assert record["steps"] and r["outcome"]=="unsupported"
+                    assert all("unsupported" in s and not {"file","tool"} & s.keys()
+                               for s in record["steps"])
+                    assert not files and not list(index.parent.glob("*.part"))
+                continue
             if name == "round89" and i.startswith("fixture-sew-"):
                 from families.quadratic import check
                 assert files == {"01-read.part"} == {p.name for p in index.parent.glob("*.part")}

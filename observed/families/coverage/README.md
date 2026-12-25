@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,361 isolated wins comprise the previous 343
-and 1,018 additional passes below. Of 1,729 combined unsupported IDs,
-1,314 now have a strict isolated win and 415 remain open. Another
+distinct strict wins outside the combined passes. The 1,364 isolated wins comprise the previous 343
+and 1,021 additional passes below. Of 1,729 combined unsupported IDs,
+1,317 now have a strict isolated win and 412 remain open. Another
 14 came from 14 refusals and 33 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 417 unresolved modelling cases.
-The historical family ledger contains 1,334 isolated wins because
+covers all 5,217 cases, leaving 414 unresolved modelling cases.
+The historical family ledger contains 1,337 isolated wins because
 27 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,409 IDs in the post-combined trials. A blank means no
+path for the 1,418 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -46,7 +46,7 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 417 open modelling IDs after round 89, 395 need language evidence,
+Of 414 open modelling IDs after round 90, 392 need language evidence,
 six have compiler blockers and 16
 need infrastructure investigation. The [14 skew bevels](../../../diagnostics/skew-setbacks/README.md) require variable ruling lengths. The
 affine cones, helices, threads and lofts previously blocked on #18 and
@@ -124,6 +124,28 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 then remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 90
+
+[Live outcomes](round90/live.csv) · [Standalone outcomes](round90/outcomes.csv) · [Expansion audit](expansions90.csv) · [Independent calculation](../../../diagnostics/cubic-spans/README.md)
+
+The remaining three periodic rotations passed at 1e-7 in both modes
+on PartUp 0.2.2. Each regular octagonal control polygon yields eight
+cubic segments. Pick two interior points of each so that the ratios
+of chord length to parameter interval agree. Each command then has
+four samples including its start. Apply the [two opposite turns](../bowed.py)
+from the sector bisector for the quarter, half and three-quarter
+revolutions. The original periodic spline determines the radius at
+every angle. A circular substitute would change the boundary.
+
+For irregular eight-span prisms and chamfered loft caps, take the
+first, median and last untried ID in sorted order for each generator.
+The initial loft trial lacked the loft capability. Repeat just those
+three IDs with section support enabled and retain the resulting base
+requests. All six stay unsupported. The [integer certificate](../../../diagnostics/cubic-spans/results.csv)
+excludes four chord-parameter samples per whole span on at least one
+span in every remaining periodic cubic ID. No additional ID shares
+the successful regular construction.
 
 ## Partdown 2 round 89
 

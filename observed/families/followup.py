@@ -236,6 +236,9 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
+    if batch=="round90":
+        from families.cubic import render
+        return render(req)
     if batch=="round89" and os.getenv("PARTDOWN_SPACE_CUTTER")=="1":
         from families.space_cutter import render
         return render(req)

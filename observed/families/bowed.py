@@ -42,8 +42,13 @@ def turn(p,other=None,op=None,reverse=False):
     c = q["conic"]
     require(c["w"]==1 and line["line"]==[c["b"],c["a"]])
     section = quadratic.path([(c["a"],c["apex"],c["b"])])
-    f = p["frame"]
     require(c["a"]==[c["b"][0],-c["b"][1]] and c["apex"][1]==0)
+    bound = sum(map(abs,c["a"]+c["b"]+c["apex"]))
+    return sector(p,section,bound,other,op,reverse)
+
+
+def sector(p,section,bound,other=None,op=None,reverse=False):
+    f = p["frame"]
     t = p["angle"]/2
     angle = {pi/4:45,pi/2:90,3*pi/4:135}[t]
 
@@ -63,7 +68,6 @@ def turn(p,other=None,op=None,reverse=False):
         return Program(imported.attach(source(other),p,tool),tool)
     text = partial(f)
     if op=="intersection":
-        bound = sum(map(abs,c["a"]+c["b"]+c["apex"]))
         return clip(text,other,4*(bound+sum(other["size"])+dist(f["origin"],other["frame"]["origin"])))
     return add_tool(text,other,op=="difference") if op else text
 

@@ -42,8 +42,8 @@ SPECIAL = {
     "lofts-equal-curved-sections": (TRANSLATION, "Map equal sections to a 12 by 6 ellipse extrusion and verify the Boolean tools on c310fa9"),
     "conic-profiles": (EVIDENCE, "Exact hyperbolic arc with weight greater than one. See round 77"),
     "fillet-conic": (EVIDENCE, "Hyperbolic shoulder with weight greater than one. See round 76"),
-    "chamfer-loft-caps": (EVIDENCE, "Periodic cubic B-spline control polygon and knot law on both caps"),
-    "fillet-loft-caps": (EVIDENCE, "Periodic cubic B-spline control polygon and knot law on both caps"),
+    "chamfer-loft-caps": (EVIDENCE, "Periodic cubic on both caps. Four samples per span excluded by diagnostics/cubic-spans"),
+    "fillet-loft-caps": (EVIDENCE, "Periodic cubic on both caps. Four samples per span excluded by diagnostics/cubic-spans"),
     "sweeps": (EVIDENCE, "Reverse subtraction needs placed partial turns or a cut along both adjoining radii"),
     "blend-post-foot-on-a-ball-by-kind": (EVIDENCE, "G2 wall-to-sphere transition"),
     "fillet-square-hole-rim-in-a-ball": (EVIDENCE, "Conic blend at the sphere and pocket wall"),
@@ -120,6 +120,8 @@ def blocker(r, controls):
         return EVIDENCE, "Nonplanar cubic path with prescribed section transport. See diagnostics/curve-inventory"
     if family == "Spline boundaries":
         degree = 5 if name=="fillet-surface-pair-matrix" else 3
+        if degree==3:
+            return EVIDENCE, "Periodic cubic. Four samples per span excluded by diagnostics/cubic-spans"
         return EVIDENCE, f"Periodic degree {degree} profile with uniform knots. See diagnostics/curve-inventory"
     if family == "Affine transforms":
         from rims import STRETCHED_CONES
