@@ -1,5 +1,6 @@
 """Replay indexed documents. This process has no translation fallback."""
 
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -69,6 +70,13 @@ def lookup(folder):
                 or (folder / name).is_symlink()
             ):
                 raise ValueError("invalid case path")
+            if "tool" in row:
+                tool = row["tool"]
+                path = folder / tool
+                if (Path(tool).name != tool or path.is_symlink() or not path.is_file()
+                        or tool != "tool-" + sha256(path.read_bytes()).hexdigest() + ".part"
+                        or (folder / name).read_text().count('part("' + tool + '")') != 1):
+                    raise ValueError("invalid case cutter")
     return records
 
 

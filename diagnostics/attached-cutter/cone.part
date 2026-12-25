@@ -1,0 +1,9 @@
+partdown 2
+part "Plug" {
+  sketch plan on place(origin:[1,2,3],z:[0.6,0,0.8],x:[0.8,0,-0.6]) {
+    foot = circle(r:7,center:[0,0])
+  }
+  peg = extrude(plan,10)
+  use cutter = part("oblique.part")
+  keep = cut(import: cutter, origin: place(origin:[1, -2, -3], z:[-0.6,0,0.8], x:[0.8,0,0.6]))
+}

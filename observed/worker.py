@@ -396,6 +396,24 @@ def translate_history(request):
     return result
 
 
+class Program(str):
+    """A standard entry program and one original, case-local Partdown cutter."""
+
+    def __new__(cls, text, tool):
+        entry = super().__new__(cls, text)
+        entry.tool = tool
+        entry.filename = "tool-" + hashlib.sha256(tool.encode()).hexdigest() + ".part"
+        assert text.count('part("' + entry.filename + '")') == 1
+        return entry
+
+    def write_tool(self, folder):
+        path = folder / self.filename
+        if path.is_symlink() or (path.exists() and path.read_text() != self.tool):
+            raise ValueError("conflicting Partdown cutter")
+        if not path.exists():
+            path.write_text(self.tool)
+
+
 def run(request, cli, root, index, convert=None, record=None, render=None):
     if request.get("reset"):
         for path in root.glob("*.step"):
@@ -414,6 +432,8 @@ def run(request, cli, root, index, convert=None, record=None, render=None):
         if record:
             record(request, None, str(exc))
         return {"unsupported": str(exc)}
+    if isinstance(text, Program):
+        text.write_tool(root)
     if record:
         record(request, text, None)
     archive = os.environ.get("PARTDOWN_OBSERVED_SOURCES")

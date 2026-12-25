@@ -49,6 +49,15 @@ Use `--compiler-version 'name and revision'` to identify a compiler explicitly. 
 
 The recorder logs each modelling request before compilation and writes the ordered index on the case reset. Repeated identical requests reuse one file within that case. The key is lowercase SHA-256 over UTF-8 JSON with sorted object keys and compact separators. STEP text becomes `"<step>"` before hashing. The operation name is the primitive kind, edit action or operation. An untranslated request has an unsupported reason. A request absent from the index returns `unsupported: no program recorded`. There is no translation fallback. The separate calibration session contributes no files or verdicts. Calibration timings are unavailable for this replay.
 
+In the isolated follow-up trials a step may also name a `tool`.
+Keep that sibling Partdown 2 source beside the entry in `file`.
+Compile the entry directly. It loads the cutter with `use` and
+`cut(import: …)`. Each case folder is self-contained. Replay checks
+the tool filename against the SHA-256 of its contents and rejects
+missing files and symlinks. The [placement controls](../diagnostics/attached-cutter/)
+give independent constructions. The published recording has no such
+dependencies.
+
 Springcraft runs its original seed-1 checks at 1e-7. The CSV has one row per ID with category, outcome, original result and reason. A pass can be a strict geometry pass or a refusal permitted by Springcraft at a limit. Compare by ID with `compare.py`. Rows of the table are the first run and columns the second. It lists every changed or missing ID and exits nonzero if outcomes differ. The [historical reports](../observed/reports) remain available.
 
 ## Record again

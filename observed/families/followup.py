@@ -236,6 +236,12 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
+    if batch == "round74":
+        from families.loft_tools import render as loft_tools
+        return loft_tools(req)
+    if batch == "round73":
+        from families.imported import render as imported
+        return imported(req)
     if batch == "round72":
         from families.uprights import render as uprights
         return uprights(req)

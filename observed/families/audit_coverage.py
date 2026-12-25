@@ -110,6 +110,19 @@ def audit(index_only=False, generators=False):
     # Rounds grouped by geometry may cross the historical inventory.
     # Pin the exact old records for any such repeat, including failures.
     revisits = {
+        "round74": {"lofts-00ec5de2ad180fe1": ("sections", "unsupported")},
+        "extend73": {"helices-13edd53819cf39bd": ("round4", "unsupported")},
+        "round73": {
+            "helices-1ead403ebcbe241b": ("round41", "unsupported"),
+            "helices-2adaaaeefaaf2a97": ("round41", "unsupported"),
+            "helices-311cc6bd1ef7b5fb": ("round41", "unsupported"),
+            "helices-61b598d8b884690c": ("round41", "unsupported"),
+            "helices-7b00028e03107e26": ("round41", "unsupported"),
+            "helices-8a9c70e095674172": ("round41", "unsupported"),
+            "helices-9c93a3bd73ac6825": ("round41", "unsupported"),
+            "helices-cc1a4c4c06208453": ("round41", "unsupported"),
+            "helices-f05deed2a8404851": ("round41", "unsupported"),
+        },
         "round72": {
             "fillet-down-the-crease-of-two-earlier-rounds-c144c2de2d47bc33": ("round37", "unsupported"),
             "fillet-down-the-crease-of-two-earlier-rounds-b3c04e4e8c4cf973": ("round40", "unsupported"),
@@ -412,13 +425,22 @@ def audit(index_only=False, generators=False):
             trials[i] = (name, r["outcome"], r["result"], index.relative_to(ROOT))
             record = json.loads(index.read_text())
             assert record["case"] == i
-            if name in ("round51", "extend51", "round52", "extend52", "round53", "extend53", "round54", "extend54", "round55", "extend55", "round56", "extend56", "round57", "extend57", "round58", "extend58", "round59", "extend59", "round60", "extend60", "round61", "round62", "round63", "round64", "extend64", "round65", "extend65", "round66", "extend66", "round67", "extend67", "round68", "extend68", "round69", "round70", "round71", "round72", "extend72"):
+            if name in ("round51", "extend51", "round52", "extend52", "round53", "extend53", "round54", "extend54", "round55", "extend55", "round56", "extend56", "round57", "extend57", "round58", "extend58", "round59", "extend59", "round60", "extend60", "round61", "round62", "round63", "round64", "extend64", "round65", "extend65", "round66", "extend66", "round67", "extend67", "round68", "extend68", "round69", "round70", "round71", "round72", "extend72", "round73", "extend73", "round74", "extend74"):
                 assert all("file" in step for step in record["steps"])
                 if i.startswith("fillet-pocket-floor-loop-tight-"):
                     last = record["steps"][-1]
                     assert last["op"]=="difference"
                     assert (index.parent/last["file"]).read_text().count("axis:y,at:0")==2
             files = {s["file"] for s in record["steps"] if "file" in s}
+            if name in ("round74", "extend74"):
+                from families.loft_tools import check
+                from families.imported import audit
+                audit(record, index.parent, check)
+                continue
+            if name in ("round73", "extend73"):
+                from families.imported import audit
+                audit(record, index.parent)
+                continue
             assert files == {p.name for p in index.parent.glob("*.part")}
             if name in coverage:
                 for file in files:

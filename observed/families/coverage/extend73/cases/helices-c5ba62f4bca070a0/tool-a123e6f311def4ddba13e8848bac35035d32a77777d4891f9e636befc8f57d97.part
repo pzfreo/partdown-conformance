@@ -1,0 +1,12 @@
+partdown 2
+part "Benchmark" {
+  sketch plan0 on place(origin:[-73.86636192816235,-73.86636192816235,-73.86636192816235],z:[0,0,1],x:[1,0,0]) {
+    r0_0 = rect(147.7327238563247,147.7327238563247,center:[73.86636192816235,73.86636192816235])
+  }
+  body0 = extrude(plan0,147.7327238563247)
+  frame spindle = place(origin:[0,0,0],z:[0,0,1],x:[1,0,0])
+  sketch plan1 on xz(0) {
+    r1_0 = circle(r:0.7446700692526067,center:[6.176815153061323,0.9715134997820294])
+  }
+  body1 = cut(plan1,along:helix(pitch:2.839354495720873,turns:1.3690144572777116,about:spindle))
+}

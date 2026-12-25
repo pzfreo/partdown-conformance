@@ -8,6 +8,13 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 74](observed/families/coverage/README.md#partdown-2-round-74)
+and [round 73](observed/families/coverage/README.md#partdown-2-round-73) added 47 strict passes with the 0.2.0 wheel. All 28 circular or rectangular helices and 19 homothetic lofts passed live and on standalone replay. Keep each main file with its case-local Partdown tool. See [attachment controls](diagnostics/attached-cutter) for the placement proof.
+Combined remains **3,011/5,217**. The **1,222 isolated wins** comprise
+1,175 unsupported, 14 refusals and 33 failures. Remaining gaps are
+554 unsupported, 0 uncredited refusals and 2 failures, plus 428 exclusions.
+Across records 4,233 distinct IDs have credit including 12 permitted refusals. Of 556 modelling gaps, 526 need language evidence, 20 need translations, seven have compiler blockers and three have measurement issues. Try the remaining polygonal screws, trimmed threads and affine cones next.
+
 [Round 72](observed/families/coverage/README.md#partdown-2-round-72)
 added ten strict passes with the 0.2.0 wheel. All nine pilots and the last leaning room passed live and standalone.
 Combined remains **3,011/5,217**. The **1,175 isolated wins** comprise

@@ -52,6 +52,31 @@ class SuiteTests(unittest.TestCase):
             {"unsupported": "cannot translate"},
         )
 
+    def test_cutter(self):
+        from record import Recorder, worker
+
+        example = Path(__file__).resolve().parents[1] / "diagnostics/attached-cutter"
+        tool = (example / "cavity.part").read_text()
+        name = "tool-" + hashlib.sha256(tool.encode()).hexdigest() + ".part"
+        text = (example / "keep.part").read_text().replace("cavity.part", name)
+        recorder = Recorder(self.root)
+        for _ in range(2):
+            recorder.record({"kind": "screw"}, worker.Program(text, tool), None)
+        recorder.finish()
+        entry, = lookup(self.root).values()
+        self.assertEqual(entry["tool"], name)
+        path = self.root / name
+        self.assertEqual(path.read_text(), tool)
+        path.write_text(tool + " ")
+        with self.assertRaisesRegex(ValueError, "invalid case cutter"):
+            lookup(self.root)
+        path.unlink()
+        with self.assertRaisesRegex(ValueError, "invalid case cutter"):
+            lookup(self.root)
+        path.symlink_to(example / "cavity.part")
+        with self.assertRaisesRegex(ValueError, "invalid case cutter"):
+            lookup(self.root)
+
     def test_missing(self):
         self.assertEqual(
             Replay(self.root).build({}, self.root, 0),

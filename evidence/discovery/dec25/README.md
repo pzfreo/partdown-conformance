@@ -175,3 +175,16 @@ or CAD project fixtures with no independent provenance established
 in this screen. No implementation or comparison data was used and
 no new language behaviour inferred. These leads are outside the
 49-repository sample.
+
+### Follow-up at 10:15 UTC
+
+No further public commit hits for Partdown or "part.txt" since 09:42 UTC
+in the searches so far. Re-examining existing public designs proved useful.
+The [valve body](https://github.com/TurkisiEngineering/turkisi-cad-hub/blob/a292d275be81e9630649d639d7385da89f8040e5/yayinlar/2026-12-22-p26-igne-valf/kaynak/valve_body.part.txt#L67-L71)
+at a292d275be81e9630649d639d7385da89f8040e5, 24 December 2026 19:29 UTC,
+no detected root licence, uses a Partdown tool with an origin on the
+imported cut. See [five independent mathematical controls](../../../diagnostics/attached-cutter)
+for its inverse frame convention and [round 73](../../../observed/families/coverage/README.md#partdown-2-round-73)
+for applications to placed helices and lofts. The six leaning-wall cases
+above also have an independent construction in round 71. The grouped
+selection parser issue can still be tested in isolation.

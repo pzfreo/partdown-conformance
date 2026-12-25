@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,175 isolated wins comprise the previous 343
-and 832 additional passes below. Of 1,729 combined unsupported IDs,
-1,128 now have a strict isolated win and 601 remain open. Another
+distinct strict wins outside the combined passes. The 1,222 isolated wins comprise the previous 343
+and 879 additional passes below. Of 1,729 combined unsupported IDs,
+1,175 now have a strict isolated win and 554 remain open. Another
 14 came from 14 refusals and 33 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 603 unresolved modelling cases.
-The historical family ledger contains 1,148 isolated wins because
+covers all 5,217 cases, leaving 556 unresolved modelling cases.
+The historical family ledger contains 1,195 isolated wins because
 27 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,232 IDs in the post-combined trials. A blank means no
+path for the 1,268 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -46,11 +46,11 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 603 open modelling IDs after round 72, 526 need language evidence,
-14 need translations and three need measurement investigation. The 60
-compiler blockers comprise
-34 helical constructions under [#18](../../../diagnostics/placed-helix/issue.md)
-and seven affine cones plus 19 moved lofts under [#20](../../../diagnostics/placed-loft/issue.md).
+Of 556 open modelling IDs after round 74, 526 need language evidence,
+20 need translations and three need measurement investigation. The
+seven remaining compiler blockers are affine cones under
+[#20](../../../diagnostics/placed-loft/issue.md). Try a local oblique
+socket with the same inverse attachment as round 74.
 In round 50 the 42 cases moved from old compiler blockers to translation work
 include 36 ellipse cases, four tight pockets and two partial horns.
 No credit was awarded for passing an issue control. The
@@ -123,6 +123,61 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 then remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 74
+
+All nine pilots and ten further lofts passed live and standalone at 1e-7.
+
+Use the same inverse attachment with a socket cut between two XY
+sections. Both outlines start immediately after the same straight
+edge, so the implicit closing segment is straight on each. Preserve
+the supplied endpoints, arc midpoints and correspondence. A disk
+centred at the origin with radius at least each arc centre distance
+plus radius and each line endpoint distance covers both sections.
+It covers all intermediate homothetic sections by convexity.
+Keep the whole loft in the retaining box, then use ordinary booleans
+or clip by the other operand. A reversed subtraction can cut the
+loft directly. See the original [stadium control](../../../diagnostics/attached-cutter).
+
+The [profile inventory](loft_profiles.csv) separates four-edge
+capsules, five to nine edges and ten to eleven edges. For each,
+use the lowest, median and highest scale as the three pilots.
+
+## Partdown 2 round 73
+
+All nine pilots and 19 further rectangular and circular helices passed live and standalone at 1e-7.
+
+A [public valve body and three original controls](../../../diagnostics/attached-cutter)
+establish the attachment convention for an imported cut. For placement
+Rx + b give the tool the inverse frame (Rᵀ, −Rᵀb). In local coordinates
+cut the whole helix H from a box C. Cutting that tool from any stock
+inside the moved box leaves exactly the stock intersected with RH + b.
+For a complete helix the retaining box extends past the largest section
+radius and the sum of axial section extent and total rise. For an
+intersection enlarge the tool box past the distance to the other origin
+plus its full primitive dimensions. Ordinary union and difference then
+work on the retained solid. The reversed difference cuts directly.
+
+If both cylinder endpoints have radial distance less than the inner
+helix radius minus cylinder radius, convexity bounds the entire cylinder
+inside the central opening. In this disjoint case clip the positive helix
+with the actual cylinder via an outside cut. This preserves the existing
+empty-result diagnostic. The first imported intersection for
+`helices-1ead403ebcbe241b` had an unrecognised empty boolean diagnostic.
+
+Every imported source travels with its entry file in the same case
+directory. The index binds it by SHA-256 and replay checks the import
+before invoking the compiler. The tool is ordinary Partdown 2 source.
+No intermediate geometry is read back into the translation.
+
+For a round section the helix centreline has constant speed
+√(radius² + rise²) per radian. On 4,096 equal angular intervals,
+inflate the section radius by this speed times half the interval width.
+If every midpoint lies farther from the cylinder axis than this bound
+plus the cylinder radius, even the enlarged balls miss the cylinder.
+This also proves separation for `helices-fa184c2d6e740974`. The bound
+selects the construction only. Both solids and their actual intersections
+are built without sampling, for both placements.
 
 ## Partdown 2 round 72
 
