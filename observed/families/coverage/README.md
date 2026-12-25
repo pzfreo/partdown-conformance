@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,265 isolated wins comprise the previous 343
-and 922 additional passes below. Of 1,729 combined unsupported IDs,
-1,218 now have a strict isolated win and 511 remain open. Another
+distinct strict wins outside the combined passes. The 1,273 isolated wins comprise the previous 343
+and 930 additional passes below. Of 1,729 combined unsupported IDs,
+1,226 now have a strict isolated win and 503 remain open. Another
 14 came from 14 refusals and 33 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 513 unresolved modelling cases.
-The historical family ledger contains 1,238 isolated wins because
+covers all 5,217 cases, leaving 505 unresolved modelling cases.
+The historical family ledger contains 1,246 isolated wins because
 27 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,303 IDs in the post-combined trials. A blank means no
+path for the 1,312 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -46,8 +46,9 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 513 open modelling IDs after round 78, 510 need language evidence
-and three need measurement investigation. The [14 skew bevels](../../../diagnostics/skew-setbacks/README.md) require variable ruling lengths. The
+Of 505 open modelling IDs after round 79, 488 need language evidence,
+eight have compiler blockers, six are translation candidates and three
+need measurement investigation. The [14 skew bevels](../../../diagnostics/skew-setbacks/README.md) require variable ruling lengths. The
 affine cones, helices, threads and lofts previously blocked on #18 and
 #20 have independent constructions in rounds 73–75. These tests do
 not exercise the original placement defects.
@@ -123,6 +124,36 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 then remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 79
+
+[Pilots](round79/outcomes.csv) · [Expansion](extend79/outcomes.csv) · [Sweep controls](../../../diagnostics/transverse-helix/README.md)
+
+All four moderate twists (4 and 16 turns) and both inserts passed
+live and standalone. The third toothed profile, a helical gear, needs
+weighted tooth flanks. Neither the dense group nor the toothed group
+qualified for expansion.
+
+* The straight cubic path has controls at heights 0, h/3, 2h/3 and h,
+  so its height at parameter t is ht. A transverse section with total
+  rotation T has screw pitch 2πh/T. Each disk is moved by the same
+  inverse frame construction as in round 73. See [twisted.py](../twisted.py).
+* The insert has opposite-handed bands. For T < 0 start the positive
+  sweep at −z₀−h with the profile rotated by T. After reflection across
+  XY, relative height s corresponds to h−s in the original sweep.
+  Its angle is T + |T|(h−s)/h = Ts/h. Clear the construction on the
+  negative side. The threaded core and both bands are above z = 0.
+  See [knurls.py](../knurls.py).
+* The 128-turn pilot was refused both ways. [UpPart #57](https://github.com/pzfreo/uppart/issues/57)
+  records independent 100 and 101 turn controls. Two 64-turn sections
+  would meet at the same phase. This separate diagnostic reached the
+  unchanged 60 s timeout both ways. Its first operand took 132.8 s
+  outside the judge. The other 128-turn ID remains untested here.
+
+Both 64-turn disks passed live and on replay. Seven of nine pilots
+and the fourth moderate disk therefore add eight distinct strict
+passes. See the [round audit](expansions79.csv). The [affine check](../../../diagnostics/affine-axes)
+and [skew joints](../../../diagnostics/skew-setbacks) are offline diagnostics.
 
 ## Partdown 2 round 78
 

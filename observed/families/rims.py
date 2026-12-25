@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 79))
+ROUNDS = tuple(f"round{i}" for i in range(1, 80))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -68,10 +68,11 @@ BATCHES = {
     "extend74": ("round74", 10),
     "extend75": ("round75", 4),
     "extend78": ("round78", 6),
+    "extend79": ("round79", 1),
     "extend56": ("round56", 5),
 }
 EXPANSIONS = {k: v[0] for k, v in BATCHES.items()}
-SUBGROUPS = {"round78", "round75", "round74", "round73", "round72", "round66", "round65", "round64", "round60", "round59", "round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32", "round35", "round36", "round38", "round56", "round57", "round58", "round53", "round54"}
+SUBGROUPS = {"round79", "round78", "round75", "round74", "round73", "round72", "round66", "round65", "round64", "round60", "round59", "round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32", "round35", "round36", "round38", "round56", "round57", "round58", "round53", "round54"}
 
 
 def group26(i):
@@ -429,7 +430,17 @@ QUADRATICS = {'conic-profiles-0c8878b6f2bdd764': 'Parabolic turns',
                                               'prisms'}
 
 
+def group79(i):
+    if i.startswith("part-"):
+        return "Toothed bands"
+    return ("Dense disc twist" if i in {
+        "sweeps-twisted-15ca7d7c987644df", "sweeps-twisted-45d01cd83ce270d5",
+        "sweeps-twisted-a158abdd2ac83a75", "sweeps-twisted-b9dd1be5123dbfad",
+    } else "Moderate disc twist")
+
+
 GEOMETRY = {
+    "round79": group79,
     "round78": lambda i: i.rsplit("-",1)[0],
     "round77": QUADRATICS.__getitem__,
     "round76": group76,
@@ -702,7 +713,7 @@ def trial(folder, ids, mode, pilot):
         UPPART=str(compiler),
     )
     pilot = EXPANSIONS.get(pilot, pilot)
-    if pilot in ("round19", "round20", "round21", "round28", "round30", "round38", "round47", "round51", "round58", "round62", "round63", "round64", "round65", "round66", "round67", "round68", "round69", "round70", "round71", "round72", "round73", "round74", "round76"):
+    if pilot in ("round19", "round20", "round21", "round28", "round30", "round38", "round47", "round51", "round58", "round62", "round63", "round64", "round65", "round66", "round67", "round68", "round69", "round70", "round71", "round72", "round73", "round74", "round76", "round79"):
         env["PARTDOWN_HEALING_TRIAL"] = "1"
         env["PARTDOWN_SECTIONS_TRIAL"] = "1"
     if pilot in ("round59", "round75"):

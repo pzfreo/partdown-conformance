@@ -236,6 +236,9 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
+    if batch == "round79":
+        from families.twisted import render as twisted
+        return twisted(req)
     if batch == "round78":
         from families.bowed import render as bowed
         return bowed(req)

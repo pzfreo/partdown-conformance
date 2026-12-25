@@ -87,6 +87,17 @@ def blocker(r, controls):
     name = i.rsplit("-",1)[0]
     family = r["historical_family"]
     last = r["isolated"] or r["combined"]
+    if i in ("sweeps-twisted-45d01cd83ce270d5","sweeps-twisted-b9dd1be5123dbfad"):
+        return COMPILER, "128 turns exceed the reproduced UpPart #57 bound. Only the first pilot attempted a split"
+    if i in ("fillet-surface-pair-matrix-27ef7435cbd0795b","fillet-surface-pair-matrix-77c4901027456ee0"):
+        order = 3 if i.endswith("795b") else 2
+        return EVIDENCE, f"Generalized order {order} profile with negative shape parameter"
+    if i in ("fillet-surface-pair-matrix-ed67d6856de13359","fillet-surface-pair-matrix-bc42242bc197e2e8"):
+        return EVIDENCE, "Hyperbolic face with conic weight above one before the rolling fillet"
+    if name == "paraboloid-tips":
+        return COMPILER, "Symmetric quadratic needs a half-window before revolution. See UpPart #55"
+    if name.startswith(("part-gear-spur-", "part-gear-internal", "part-gears-meshing-")):
+        return TRANSLATION, "Restore oblique ellipse segments over each tooth chord. See diagnostics/spun-cut"
     if family == "Affine transforms":
         from rims import STRETCHED_CONES
         if i in STRETCHED_CONES or i in (
@@ -136,7 +147,7 @@ def blocker(r, controls):
         return TRANSLATION, "Use the #6 ellipse profile and verify edge selection and finishing on c310fa9"
     if family == "Helices and threads" and name != "helices":
         if name.startswith("part-gear-helical-"):
-            return EVIDENCE, "Axially twisted gear profile with weighted flanks, beyond the round 42 screw construction"
+            return EVIDENCE, "Twist is available. Need the full elliptic tooth profile in one transverse section"
         if name.startswith("thread-runout-"):
             return TRANSLATION, "Apply the round 73 inverse attachment to the axial thread interval and core"
         return TRANSLATION, "Adapt the round 42 trapezoidal thread to this stock and its finishing operations"

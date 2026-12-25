@@ -8,6 +8,13 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 79](observed/families/coverage/README.md#partdown-2-round-79)
+added eight strict passes in both modes. Six transverse disks through 64 turns and both heat-set inserts passed. The 128-turn pilot and the helical gear have no credit.
+Combined remains **3,011/5,217**. The **1,273 isolated wins** comprise
+1,226 unsupported, 14 refusals and 33 failures. Remaining gaps are
+503 unsupported, 0 uncredited refusals and 2 failures, plus 428 exclusions.
+Across records **4,284 distinct IDs** have credit including 12 permitted refusals. Next investigate spur gears, mating and internal teeth and three different paraboloid tip heights.
+
 [11:00 UTC public recheck](evidence/discovery/dec25/README.md#recheck-at-1100-utc) found no new or changed design or STEP paths in 53 accessible repositories. One earlier workshop returned 404. Kelva permits Apache-2.0 or MIT. The pinned #59 report now links to the dual licence.
 
 The [affine symmetry diagnostic](diagnostics/affine-axes/README.md) checked every remaining affine ID. None of the eight spheres or eight tori can be represented by a single revolution. This is an offline geometric result only.
@@ -17,8 +24,6 @@ The [affine symmetry diagnostic](diagnostics/affine-axes/README.md) checked ever
 [All 14 unequal curved joints](diagnostics/skew-setbacks/README.md) require varying ruling lengths. No independent setbacks were found in 205 public chamfer calls. Reclassified as insufficient language evidence without changing outcomes. The fourth moderate twist passed both ways. Dense checks continue.
 
 A split 128-turn pilot reached the existing 60 s compiler timeout in both modes. The live adapter classified this as refused while replay reported timeout. The observed worker now sends the established timeout status. No thresholds changed. The split operand took 132.8 s outside the judge. No credit.
-
-Round 79 provisional. Three 4–16 turn transverse disks and both M3 and M5 heat-set inserts passed live and standalone. Dense disks are pending. See [turn-count control](diagnostics/transverse-helix/issue.md) and [UpPart #57](https://github.com/pzfreo/uppart/issues/57). The optional source archive now includes the same digest-checked sibling cutter as standalone records. All ten suite unit tests pass.
 
 [Round 78](observed/families/coverage/README.md#partdown-2-round-78)
 added 15 strict live and standalone passes on 0.2.0. All 12 bowed wall inputs passed, and both directions from the bisector avoid the [angle ambiguity](evidence/discovery/dec25/README.md#partial-revolution-direction) for three parabolic turns. Single-direction results are excluded. The original clipping route exposed [UpPart #56](https://github.com/pzfreo/uppart/issues/56).
