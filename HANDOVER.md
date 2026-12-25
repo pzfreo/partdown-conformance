@@ -14,6 +14,8 @@ This merge incorporates the public evidence record from f7662f76 and the owner's
 
 ## Resume here
 
+[Three public Partdown 3 pairs](evidence/discovery/version3-pairs.csv) now have a reproducible dimensional check. [PartUp #85](https://github.com/pzfreo/partup/issues/85) covers the flange, grid, stroke and slot findings. [#84 follow-up](https://github.com/pzfreo/partup/issues/84#issuecomment-8075248631) checks the phase of the flute set. The Partdown 2 position is unchanged.
+
 [Engraved annulus](observed/exchange/README.md#engraved-annulus-on-024) adds one NIST Q1/Q2 result on 0.2.4. Eight other pilots remain unsupported. Across builds **4,805/5,217 (92.10%)** includes 4,614 strict geometry, 186 required refusals and five validity results. Open are 319 modelling, 30 exchange and 63 rejection IDs. Rounds 102 and 103 are provisional. Keep reporting new public language findings for either version to PartUp with pinned links, dates, licences and limits. [Partdown 2 evidence #83](https://github.com/pzfreo/partup/issues/83) and [Partdown 3 evidence #84](https://github.com/pzfreo/partup/issues/84) are separate. No full run, CI or push.
 
 [Tilted expansion](observed/families/coverage/extend96/outcomes.csv) verified six more strict passes on PartUp 0.2.3. All seven passed on replay. Preserve the live union timeout for 5655066fbe0e0416. The cumulative position across builds is **4,614 strict geometry, 186 required rejections and four NIST validity results**. This leaves 319 modelling, 31 exchange and 63 rejection cases. The published score remains 3,011/5,217.

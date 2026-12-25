@@ -136,3 +136,26 @@ rounds](dec25/README.md#additional-public-designs-and-two-matching-exports).
 [Issue 84](https://github.com/pzfreo/partup/issues/84) records the knob
 separately for Partdown 3. [Issue 80](https://github.com/pzfreo/partup/issues/80)
 already includes the published [STEP import pair](edits/README.md).
+
+### Partdown 3 dimensions checked on 25 December 2026 UTC
+
+[Six immutable links and file digests](version3-pairs.csv) ·
+[Spin positions](https://github.com/pzfreo/partup/issues/84#issuecomment-8075248631) ·
+[Tray and key evidence](https://github.com/pzfreo/partup/issues/85)
+
+Place the six published files in one folder under their original names.
+Run `python3 -B evidence/discovery/check_version3.py FOLDER`.
+The checker verifies all hashes before inspecting published STEP entities.
+The hardware licence reserves all rights. No files are redistributed.
+
+* The knob flute axes match all 30 positions at 12° intervals from +X,
+  radius 18.4 mm. Symmetry leaves enumeration direction open.
+* Flush 116 and 25 mm flange heights measure from the underside. A 14 mm
+  inset shortens each end by 14 mm. The two grids straddle their centres
+  by half a step. One sheet thickness cannot establish a bend law.
+* Both three-point power key arcs have offsets of ±0.6 mm. The second
+  arc preserves a centre displacement of about 0.000214286 mm in each
+  coordinate implied by the rounded endpoint. The slot's end centres
+  coincide with the given endpoints.
+
+These observations are specific to Partdown 3 and add no Springcraft credit.
