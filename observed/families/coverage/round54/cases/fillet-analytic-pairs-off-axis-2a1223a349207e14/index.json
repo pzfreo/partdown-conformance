@@ -1,0 +1,25 @@
+{
+  "case": "fillet-analytic-pairs-off-axis-2a1223a349207e14",
+  "steps": [
+    {
+      "request": "ef21f91edaf714262d46a9cd8e2d3e0f750e33b9fef31b5bcaa6b5890c3eaa46",
+      "op": "torus",
+      "file": "01-torus.part"
+    },
+    {
+      "request": "ee66357494ed76c84d73f300626fab9e6cac91aac061efc09876ba9b8d9cbc0f",
+      "op": "cylinder",
+      "file": "02-cylinder.part"
+    },
+    {
+      "request": "ba375afc5d7ff8c1eb431acb76a9d87f10843bfe37811b1e214f245c9a574a8b",
+      "op": "difference",
+      "file": "03-difference.part"
+    },
+    {
+      "request": "5bd7d588dda837396aac88c0ff49795487444dff8ded3ac30f74cc4b2f6d66be",
+      "op": "fillet",
+      "file": "04-fillet.part"
+    }
+  ]
+}

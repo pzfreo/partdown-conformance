@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 987 isolated wins comprise the previous 343
-and 644 additional passes below. Of 1,729 combined unsupported IDs,
-958 now have a strict isolated win and 771 remain open. Another
+distinct strict wins outside the combined passes. The 998 isolated wins comprise the previous 343
+and 655 additional passes below. Of 1,729 combined unsupported IDs,
+969 now have a strict isolated win and 760 remain open. Another
 14 came from 14 refusals and 15 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 791 unresolved modelling cases.
-The historical family ledger contains 977 isolated wins because
+covers all 5,217 cases, leaving 780 unresolved modelling cases.
+The historical family ledger contains 988 isolated wins because
 10 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,135 IDs in the post-combined trials. A blank means no
+path for the 1,140 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -36,11 +36,13 @@ using the current controls while retaining each latest scored result.
 
 The [audit of the first 52 rounds](expansions52.md) reconciles the
 pilot triples, expansions and remaining cases sharing their generators.
-Of 791 open modelling IDs after round 53, 630 need language evidence,
-109 need translations and 31 need measurement investigation. The 21
+Of 780 open modelling IDs after round 54, 630 need language evidence,
+92 need translations and 31 need measurement investigation. The 27
 compiler blockers comprise 19 half-ellipse constructions under
 [#14](../../../diagnostics/ellipse-band/README.md) and two partial
-horn cuts under [#15](../../../diagnostics/horn-placements/README.md).
+horn cuts under [#15](../../../diagnostics/horn-placements/README.md),
+plus six three-edge post treatments blocked on
+[#16](../../../diagnostics/edge-addition/issue.md).
 In round 50 the 42 cases moved from old compiler blockers to translation work
 include 36 ellipse cases, four tight pockets and two partial horns.
 No credit was awarded for passing an issue control. The
@@ -113,6 +115,23 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 54
+
+[All nine pilots](round54/outcomes.csv) and [both remaining cases](extend54/outcomes.csv)
+passed at 1e-7 live and on standalone replay using c310fa9.
+All 44 requests have programs. These 11 wins cover the eight off-axis
+fillets and the remaining three analytic surface matrix fillets. The
+six matrix cases with spline or weighted conic stock remain open.
+
+The [round 53 face equations](#partdown-2-round-53) apply unchanged.
+For the off-axis unions and differences the triples cover cylinder/cone,
+cone/cone and torus/cylinder. Expand each to sphere/cylinder only after
+all three pass. The matrix triple covers cylinder/sphere, cone/sphere
+and torus/cylinder. In every case the point supplied to the single
+near selector is on both faces. The Boolean determines which side of
+the second face remains material. The perpendicular ring pair has a
+different contact geometry and remains outside these groups.
 
 ## Partdown 2 round 53
 

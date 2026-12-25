@@ -118,6 +118,8 @@ def blocker(r, controls):
         if name.startswith("thread-runout-"):
             return EVIDENCE, "A moved thread intersection needs a tilted helical tool as in round 41"
         return TRANSLATION, "Adapt the round 42 trapezoidal thread to this stock and its finishing operations"
+    if name in ("fillet-post-hole-in-a-leaning-wall", "fillet-post-sunk-into-a-leaning-wall"):
+        return COMPILER, "Combining three edge witnesses fails to parse on c310fa9. See UpPart #16"
     if name == "fillet-pipe-tee-junction":
         return TRANSLATION, "Verify selection of the pipe contact loop on joined and bored tees"
     if name in SPECIAL:

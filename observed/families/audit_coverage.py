@@ -107,6 +107,16 @@ def audit(index_only=False, generators=False):
     # Rounds grouped by geometry may cross the historical inventory.
     # Pin the exact old records for any such repeat, including failures.
     revisits = {
+        "extend54": {
+            "fillet-analytic-pairs-off-axis-95ce7d25e11ebedd": ("extend5", "unsupported"),
+        },
+        "round54": {
+            "fillet-analytic-pairs-off-axis-161d322fc4dded59": ("extend5", "unsupported"),
+            "fillet-analytic-pairs-off-axis-afdd905f7177d94d": ("extend5", "unsupported"),
+            "fillet-analytic-pairs-off-axis-e3fd65f377c7e353": ("extend5", "unsupported"),
+            "fillet-surface-pair-matrix-773678e9a004fbc3": ("extend5", "unsupported"),
+            "fillet-surface-pair-matrix-b5261671ce7ba691": ("extend5", "unsupported"),
+        },
         "extend53": {
             "chamfer-analytic-pairs-off-axis-2e982dc69869ad18": ("extend5", "unsupported"),
             "chamfer-analytic-pairs-off-axis-92a73dfa5da173f0": ("extend5", "unsupported"),
@@ -254,7 +264,7 @@ def audit(index_only=False, generators=False):
             trials[i] = (name, r["outcome"], r["result"], index.relative_to(ROOT))
             record = json.loads(index.read_text())
             assert record["case"] == i
-            if name in ("round51", "extend51", "round52", "extend52", "round53", "extend53"):
+            if name in ("round51", "extend51", "round52", "extend52", "round53", "extend53", "round54", "extend54"):
                 assert all("file" in step for step in record["steps"])
                 if i.startswith("fillet-pocket-floor-loop-tight-"):
                     last = record["steps"][-1]
@@ -272,7 +282,7 @@ def audit(index_only=False, generators=False):
                         assert text.count("  sketch ") == 2
                         assert all(f"  sketch plan{n} on xy(" in text for n in range(2))
                         text = text[:-len(suffix)] + "}\n"
-                    if name in ("round53", "extend53"):
+                    if name in ("round53", "extend53", "round54", "extend54"):
                         from families.analytic_edges import check
                         check(text)
                         op, = {s["op"] for s in record["steps"] if s["file"] == file}

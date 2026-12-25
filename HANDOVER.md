@@ -8,6 +8,19 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 54](observed/families/coverage/README.md#partdown-2-round-54)
+added 11 strict passes on c310fa9. All nine pilots and both expansion cases passed live and on replay at 1e-7. All 44 requests have files.
+Combined remains **3,011/5,217**. The **998 isolated wins** comprise
+969 unsupported, 14 refusals and 15 failures. Remaining gaps are
+760 unsupported, 0 uncredited refusals and 20 failures, plus 428 exclusions.
+The combined and isolated records now cover 4,009 distinct passing cases including 12 permitted refusals. The 780 unresolved modelling IDs in 111 generators comprise 630 evidence gaps, 92 missing translations, 31 measurement investigations and 27 compiler blockers.
+
+The [25 December public evidence survey](evidence/discovery/dec25/README.md) covers 49 repositories. Filed [UpPart #16](https://github.com/pzfreo/uppart/issues/16) for adding edge selections and [#17](https://github.com/pzfreo/uppart/issues/17) for 3D grids in skin. The first blocks the direct route for six three-witness fillets. The second leaves curved interpolation unresolved. No STEP file was attributed to those forms. Keep version 3 examples separate.
+
+Continue across rounds autonomously. Prioritize independent public evidence for spline or surface construction and test the remaining single-witness nested edges. Keep the two ring union B15 failures open. Recheck the three-edge controls on a newer supplied wheel before scoring leaning-wall treatments.
+
+## Previous wheel milestones
+
 [Round 53](observed/families/coverage/README.md#partdown-2-round-53)
 added 15 strict passes on c310fa9. Eight of nine pilots and seven of eight expansion cases passed live and on standalone replay. Both failures were B15 ambiguities on a union of two perpendicular rings. All 68 requests have standalone programs.
 Combined remains **3,011/5,217**. The **987 isolated wins** comprise
@@ -16,10 +29,6 @@ Combined remains **3,011/5,217**. The **987 isolated wins** comprise
 Across records, 3,998 distinct IDs pass including 12 permitted refusals. The 791 open modelling IDs in 112 generators comprise 630 evidence gaps, 109 missing translations, 31 measurement investigations and 21 compiler blockers. The 23 diagnostic reader recoveries remain uncredited.
 
 [Expansion audit](observed/families/coverage/expansions52.md) covered 156 triples through round 52. Of 110 successful triples, 91 had direct additions. All 112 then-open cases sharing a generator with a successful triple were reviewed. The three [horn retries](diagnostics/horn-placements/README.md) reproduced the previous outcomes. Filed [UpPart #15](https://github.com/pzfreo/uppart/issues/15) for the partial cuts. The full horn B26 discrepancy remains unassigned.
-
-Next investigate the ring union classifications. The failed fillet triple leaves 12 single-radius analytic candidates. Separate the off-axis primitive pairs from ring pairs in future pilots. The three remaining pipe tee chamfers use unequal distances. The two leaning-wall post groups each require three witnesses per operation, outside the single-point proof.
-
-## Previous wheel milestones
 
 [Round 52](observed/families/coverage/README.md#partdown-2-round-52)
 closed all 16 cases across elliptical rim chamfers and elliptical foot and hole fillets and chamfers. All nine pilots and seven expansion cases passed live and on standalone replay at 1e-7 with c310fa9. All 88 requests have programs. No new UpPart defect was observed.

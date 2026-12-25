@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 54))
+ROUNDS = tuple(f"round{i}" for i in range(1, 55))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -52,9 +52,10 @@ BATCHES = {
     "extend51": ("round51", 5),
     "extend52": ("round52", 7),
     "extend53": ("round53", 8),
+    "extend54": ("round54", 2),
 }
 EXPANSIONS = {k: v[0] for k, v in BATCHES.items()}
-SUBGROUPS = {"round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32", "round35", "round36", "round38", "round53"}
+SUBGROUPS = {"round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32", "round35", "round36", "round38", "round53", "round54"}
 
 
 def group26(i):
@@ -259,7 +260,18 @@ def group53(i):
     return "Analytic " + act + "s"
 
 
+def group54(i):
+    if i.startswith("fillet-surface-pair-matrix-"):
+        return "Matrix"
+    assert i.startswith("fillet-analytic-pairs-off-axis-")
+    with (HERE / "inventory.csv").open() as f:
+        family, = [r["family"] for r in csv.DictReader(f) if r["id"] == i]
+    return {"Joined solid edges": "Off-axis union",
+            "Cut or nested solid edges": "Off-axis difference"}[family]
+
+
 GEOMETRY = {
+    "round54": group54,
     "round53": group53,
     "round52": lambda i: i.rsplit("-",1)[0],
     "round51": lambda i: i.rsplit("-",1)[0],

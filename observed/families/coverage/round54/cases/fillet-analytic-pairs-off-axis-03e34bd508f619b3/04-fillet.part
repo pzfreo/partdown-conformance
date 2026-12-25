@@ -1,0 +1,16 @@
+partdown 2
+part "Benchmark" {
+  sketch plan0 on xz(-0.0) {
+    r0_0 = rect(5.0,10.0,center:[2.5,5.0])
+    r0_1 = path([20.0,-30.0],arc([-10.0,30.0],through:[-25.0,-15.0]))
+    r0_2 = r0_0 & r0_1
+  }
+  body0 = revolve(plan0,axis:y,at:0.0)
+  sketch plan1 on place(origin:[8.660254037844386,0.0,8.0],z:[-0.0,1.0,-0.0],x:[0.5000000000000002,0.0,-0.8660254037844386]) {
+    r1_0 = rect(5.0,10.0,center:[2.5,5.0])
+    r1_1 = path([20.0,-30.0],arc([-10.0,30.0],through:[-25.0,-15.0]))
+    r1_2 = r1_0 & r1_1
+  }
+  body1 = cut(plan1,axis:y,at:0)
+  finish = fillet(edges(near: [3.3857178838294764,-0.20704270585926673,3.215915014998071]),1.0)
+}

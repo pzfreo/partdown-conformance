@@ -1,5 +1,7 @@
 # Public design search, 24 December 2026 UTC
 
+[25 December follow-up](dec25/README.md)
+
 [Repository snapshots](snapshots.csv) · [Added paths](additions.csv) ·
 [Partdown 2 leads](candidates.csv) · [Three published pairs](pairs.csv)
 
