@@ -17,6 +17,8 @@ Across records 4,089 distinct IDs pass including 12 permitted refusals. Of 700 m
 
 The [exact translation pair](diagnostics/v020/README.md#exact-translation-pair-for-quiddity-073) isolates reader sensitivity with identical topology and integer coordinates. Related open [Quiddity #790](https://github.com/pzfreo/quiddity/issues/790) covers the missing pole mass symptom. Recheck this pair with a new reader alongside #915. No score change.
 
+[README search](evidence/discovery/dec25/README.md#readme-search-and-verified-through-cut-chamfers) added 173 Partdown 2 paths and 34 STEP paths to the survey. The tray supports [UpPart #25](https://github.com/pzfreo/uppart/issues/25), reproduced with an original bore and a working feature-pair control. Three wire covers confirm combined edge selections for #16. No change to scores.
+
 ## Previous wheel milestones
 
 [Round 61](observed/families/coverage/README.md#partdown-2-round-61)

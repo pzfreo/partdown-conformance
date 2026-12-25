@@ -1,0 +1,8 @@
+partdown 2
+part "Bore mouths" {
+  sketch plan on xy(0) { footprint = rect(28,22,center:[0,0]) }
+  deck = extrude(plan,8)
+  sketch drill on xy(0) { disk = circle(d:10) }
+  bore = cut(drill)
+  bevel = chamfer(edges(bore.walls, deck),1)
+}

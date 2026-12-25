@@ -116,3 +116,49 @@ returned no chamfer or loft hits and one spline lead. The complete
 at ba7131be6a034bd158aff6aefd490283eaeef136 (22 December 2026 UTC,
 MIT and Apache licence files at root) has only samples/rust-export.step
 and no matching Partdown design. No language inference follows.
+
+## README search and verified through-cut chamfers
+
+A public README search for Partdown or Claude 3D Builds on 25 December
+2026 UTC led to ten additional hardware trees. The [retained register](readme-search.csv)
+contains 173 Partdown 2 paths (including 11 assemblies), 206 Partdown 3
+paths and 34 STEP paths from four repositories. Each row links to the
+commit and records its UTC date, root licence observation and verified
+Git blob ID. The counts describe newly surveyed paths, without asserting
+that each file was created overnight or originated independently.
+Two unrelated .part files were discarded. The [Rasad snapshot](https://github.com/R1th1shwork/rasad/tree/73d8c74938e9ada2c4b395db59a74647a5d89f83)
+(25 December 2026 UTC, all rights reserved) is excluded from this register
+and all inferences because its licence restricts reuse.
+
+The following designs and ShapeKit STEP files are from
+[open-robot-designs](https://github.com/drishyabashyal/open-robot-designs/tree/2bd940d352dc0a442acb827d54329cc4afcdb821),
+2bd940d352dc0a442acb827d54329cc4afcdb821, 25 December 2026 UTC, MIT.
+
+* [Tray](https://github.com/drishyabashyal/open-robot-designs/blob/2bd940d352dc0a442acb827d54329cc4afcdb821/battery-tray-6in-hull/source/tray.part#L122-L135)
+  selects through-cut walls and the floor extrusion together. For eight
+  rounded rectangular slots, four corner arcs each and two mouths predict
+  64 conical supports. The [export](https://github.com/drishyabashyal/open-robot-designs/blob/2bd940d352dc0a442acb827d54329cc4afcdb821/battery-tray-6in-hull/step/tray.step)
+  contains 32 opening down at z = −43.2 and 28 opening up at −39.8
+  with reference radius 2. Four opening up use the equivalent radius
+  2.8 at −39. All half angles are π/4. The floor spans −44 to −39.
+  Thus the bevel removes 0.8 at both ends. [UpPart #25](https://github.com/pzfreo/uppart/issues/25)
+  has an [independent circular control](../../../diagnostics/bore-mouths/issue.md).
+* [Wire cover](https://github.com/drishyabashyal/open-robot-designs/blob/2bd940d352dc0a442acb827d54329cc4afcdb821/rail-wire-clip/source/cover.part#L10-L33)
+  adds two near-edge selections. At wire diameter 6.1, centre spacing
+  is 7.6 and the roof height is 6.95. The inside radius 0.5 places its
+  axes at z = 6.45 and |y| = max(5,4.7 + 3.8(n−1)) − 0.4.
+  For [one](https://github.com/drishyabashyal/open-robot-designs/blob/2bd940d352dc0a442acb827d54329cc4afcdb821/rail-wire-clip/step/cover_one.step#L134-L139),
+  [two](https://github.com/drishyabashyal/open-robot-designs/blob/2bd940d352dc0a442acb827d54329cc4afcdb821/rail-wire-clip/step/cover_two.step#L134-L139)
+  and [three](https://github.com/drishyabashyal/open-robot-designs/blob/2bd940d352dc0a442acb827d54329cc4afcdb821/rail-wire-clip/step/cover_three.step#L134-L139)
+  wires, cylinders #130 and #133 match ±4.6, ±8.1 and ±11.9 respectively.
+  This strengthens the geometry evidence for UpPart #16.
+* [Battery](https://github.com/drishyabashyal/open-robot-designs/blob/2bd940d352dc0a442acb827d54329cc4afcdb821/battery-tray-6in-hull/source/battery.part#L7-L9)
+  adds cap faces inside one selection. The [original control](../../../diagnostics/bore-mouths/ends.part)
+  on 0.2.0 exports two tori with major radius 8 − 2 = 6 and minor
+  radius 2. This tests a different operation from adding edge groups.
+
+[Snowdrift](https://github.com/jonjin/christmas-tree-2026-h2d/blob/81a266cecc50bf2cb956a06935ede7cf98df114b/relief-tree/design/snowdrift.part.txt)
+at 81a266cecc50bf2cb956a06935ede7cf98df114b, 25 December 2026 UTC,
+no root licence found, uses a spline point list. There is no matching
+STEP or definition of the knot vector, degree or endpoint conditions.
+The retained Partdown 2 texts provide no new exact spline or skin law.
