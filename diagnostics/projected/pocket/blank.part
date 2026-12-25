@@ -1,0 +1,9 @@
+partdown 2
+part "Lens pocket" {
+  sketch stock on xy(0) { plate = rect(20,16,center:[0,0]) }
+  body = extrude(stock,6)
+  sketch pocket on xy(6) {
+    lens = path([-4,0],spline([[-1.5,-2],[1.5,-2],[4,0]]),spline([[1.5,2],[-1.5,2],[-4,0]]))
+  }
+  hole = cut(pocket,depth:4)
+}

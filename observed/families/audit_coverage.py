@@ -469,7 +469,7 @@ def audit(index_only=False, generators=False, through=len(ROUNDS)):
         outcomes = by_id(folder / "outcomes.csv")
         ids, extra = plan(name)
         assert outcomes.keys() == ids.keys()
-        if name in ("round92","round93","round94"):
+        if name in ("round92","round93","round94","round95"):
             live=by_id(folder/"live.csv")
             replay=by_id(folder/"replay.csv") if name=="round93" else outcomes
             assert live.keys()==replay.keys()==ids.keys()
@@ -518,7 +518,7 @@ def audit(index_only=False, generators=False, through=len(ROUNDS)):
                 from families.uneven import audit
                 audit(record,index.parent)
                 continue
-            if name in ("round92","round93","round94"):
+            if name in ("round92","round93","round94","round95"):
                 from families.projected import audit
                 audit(record,index.parent)
                 continue

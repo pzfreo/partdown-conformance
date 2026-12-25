@@ -1,0 +1,8 @@
+partdown 2
+part "Enclosure" {
+  sketch plan on xy(-70.0996688705415) { box = rect(140.199337741083,140.199337741083,center:[0,0]) }
+  body = extrude(plan,140.199337741083)
+  use trimTool0 = part("tool-711f324a24ae1779e3ae11cf80001271024197917aaf3ba655293826525f18c8.part")
+  difference0 = cut(import: trimTool0, origin: place(origin:[0,0,0],z:[0,0,1],x:[1,0,0]))
+  treatment = chamfer(edges(near: [13.105000164739602,4.019749371129738,4.0]) + edges(near: [-1.428898163135902,-5.654547399138262,4.0]),1.0)
+}

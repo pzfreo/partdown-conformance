@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 95))
+ROUNDS = tuple(f"round{i}" for i in range(1, 96))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend91": ("round91", 4),
@@ -578,6 +578,20 @@ SCALED = {
 
 
 GEOMETRY = {
+    "round95": {
+        "chamfer-spline-walls-at-a-sharp-corner-1d501084ad2fc2a3":"Boss chamfer",
+        "chamfer-spline-walls-at-a-sharp-corner-53dcdc85d10c1913":"Boss chamfer",
+        "chamfer-spline-walls-at-a-sharp-corner-96fa6f4ed865d1d1":"Boss chamfer",
+        "chamfer-spline-walls-at-a-sharp-corner-9f22b43562e0b944":"Boss chamfer",
+        "fillet-spline-walls-at-a-sharp-corner-02e28bf53e203248":"Pocket fillet",
+        "fillet-spline-walls-at-a-sharp-corner-19f5ce3efb5e0466":"Boss fillet",
+        "fillet-spline-walls-at-a-sharp-corner-25ebe5f585549574":"Pocket fillet",
+        "fillet-spline-walls-at-a-sharp-corner-56a2203ef7e486ee":"Boss fillet",
+        "fillet-spline-walls-at-a-sharp-corner-5a64f35ace3b1903":"Boss fillet",
+        "fillet-spline-walls-at-a-sharp-corner-6ff731905075bad2":"Pocket fillet",
+        "fillet-spline-walls-at-a-sharp-corner-826ce930303bd4eb":"Pocket fillet",
+        "fillet-spline-walls-at-a-sharp-corner-c90d902da16b1246":"Boss fillet",
+    }.__getitem__,
     "round94": {
         "fillet-spline-against-spline-22ba08dcf80f7e11":"Reentrant seam",
         "fillet-spline-against-spline-544ba30762aee066":"Convex seam",

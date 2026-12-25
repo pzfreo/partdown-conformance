@@ -124,6 +124,13 @@ def blocker(r, controls):
         return EVIDENCE, "Bicubic height net curved in both directions. See diagnostics/curve-inventory"
     if name == "sweeps-spline" or name.endswith("-sweep-path-caps"):
         return EVIDENCE, "Nonplanar cubic path with prescribed section transport. See diagnostics/curve-inventory"
+    if r["isolated_batch"]=="round95":
+        if last=="timeout":
+            return INFRA, "Boss fillet exceeded 60 seconds in both modes. See round 95"
+        assert last=="refused"
+        if name.startswith("chamfer"):
+            return TRANSLATION, "Isolate the curved end-face refusal on the raised spline lens. See round 95"
+        return COMPILER, "Pocket fillet needs tangent patches at sharp ends. See PartUp #79 and diagnostics/projected/pocket"
     if r["isolated_batch"]=="round94":
         if last=="timeout":
             return INFRA, "Moved upper fillet exceeded 60 seconds. See round 94"

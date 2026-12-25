@@ -224,6 +224,13 @@ def audit(record,folder):
             assert text.count(" = loft([base,cap])")==1
             assert text.count(" = cut(limit,depth:") in (0,1)
         else:
+            if 'part "Benchmark"' in text:
+                from worker import validate
+                if not imports:
+                    validate(text)
+                else:
+                    assert text.count(" = cut(import: trimTool")==1
+                return
             assert text.count(" = extrude(")==1 and imports
             if 'part "Cubic prism"' in text:
                 assert text.count(" = cut(import: side")>=8

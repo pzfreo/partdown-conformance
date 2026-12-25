@@ -24,7 +24,7 @@ The historical family ledger contains 1,372 isolated wins because
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,455 IDs in the post-combined trials. A blank means no
+path for the 1,464 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -46,9 +46,9 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 379 open modelling IDs after round 94, 290 need language evidence,
-67 need translation work,
-nine have compiler blockers and 13
+Of 379 open modelling IDs after round 95, 290 need language evidence,
+61 need translation work,
+12 have compiler blockers and 16
 need infrastructure investigation. The [14 skew bevels](../../../diagnostics/skew-setbacks/README.md) require variable ruling lengths. The
 affine cones, helices, threads and lofts previously blocked on #18 and
 #20 have independent constructions in rounds 73–75. These tests do
@@ -149,6 +149,23 @@ original/target/release/examples/operation_inputs |
   python3 -B observed/families/check_uneven.py --small-unit observed/families/coverage/round87/small-unit
 python3 -B observed/families/expansion_audit.py --small-corner --middle-corner --small-unit
 ~~~
+
+## Partdown 2 round 95
+
+[Live](round95/live.csv) · [Standalone](round95/outcomes.csv) · [Expansion audit](expansions95.csv)
+
+The intersection of two projected prisms forms the boss or pocket.
+Apply the original two edge witnesses in a single operation on the
+assembled solid. The 18 constituent prisms matched their request
+digests with projection errors below 1.32 × 10⁻¹² mm. On PartUp
+0.2.3 the three boss fillets timed out and the three boss chamfers
+were refused at a curved end face. Smaller adjacent cubic controls
+showed the previously reported loop break in #77. The cause of the
+end-face diagnostic remains open. The three pocket fillets need
+a tangent corner patch, independently reproduced in
+[PartUp #79](../../../diagnostics/projected/pocket/README.md).
+Both modes agreed. No strict wins or eligible expansions.
+Reproduce with `python3 -B observed/families/rims.py target/corners95 --pilot round95`.
 
 ## Partdown 2 round 94
 

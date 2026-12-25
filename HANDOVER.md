@@ -13,11 +13,13 @@ Public Partdown files and the matching STEP files published with them may inform
 This merge incorporates the public evidence record from f7662f76 and the owner's clarification about locally run ShapeKit. The snapshot includes round 88 and the PartUp rename. Round 89 was completed separately after the push.
 
 ## Resume here
+
+[Round 95](observed/families/coverage/README.md#partdown-2-round-95) has three boss fillet timeouts and six refusals in both modes. The three pocket fillets share the [PartUp #79](diagnostics/projected/pocket/README.md) corner failure. The boss chamfer diagnostic needs a smaller control. No new credit or expansions. The 379 open cases now include 290 evidence gaps, 61 translations, 16 infrastructure cases and 12 compiler blockers. The round 93 expansion is still in progress.
 [Contained sweep supplement](diagnostics/release023/contained/README.md) complete. Seven pilot passes plus one expansion pass duplicate earlier wins. Both 128-turn cases timed out live and standalone. The partial records and all successful controls passed the offline audit.
 
 [Round 94](observed/families/coverage/README.md#partdown-2-round-94) added four strict direct fillet passes. Three convex seams hit the contact diagnostic and two moved rims timed out. Live and standalone agreed for all nine. Across records **4,410 distinct strict IDs** comprise 2,999 full-run passes, 12 solid alternatives and 1,399 isolated wins. Published score unchanged at 3,011/5,217. The 379 open modelling cases include 290 evidence gaps, 67 translations, 13 infrastructure cases and nine compiler blockers. There are 428 separate exclusions.
 
-Excluded pending reconciliation. Eight of 20 cases in the round 93 expansion in target/x93 have passed both ways. Round 95 in target/r95 covers chamfers and fillets on the raised spline intersection and fillets on the corresponding pocket. No full benchmark, CI or push.
+Excluded pending reconciliation. Eight of 20 cases in the round 93 expansion in target/x93 have passed both ways. No full benchmark, CI or push.
 [PartUp #78](diagnostics/projected/seam/README.md) independently reproduces a vertical fillet contact crossing a smooth cubic join. The original small radius and unfilleted controls build. The 0.25 mm radius fails with the same diagnostic as three convex seam pilots. No conformance credit from the controls.
 
 [Round 93](observed/families/coverage/README.md#partdown-2-round-93) added seven strict wins. The moved intersection b7f34ce861a18637 passed only on replay. Retain the live timeout. Difference e208828cf6a3dadf was refused in both modes. Across runs 4,406 distinct IDs now have strict passes, including 1,395 isolated wins. The published score remains 3,011/5,217. The 383 open modelling cases comprise 290 evidence gaps, 76 translations, 11 infrastructure cases and six compiler blockers.
