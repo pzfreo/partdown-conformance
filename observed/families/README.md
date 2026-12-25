@@ -1,7 +1,7 @@
 # Three trials per family
 
 [Coverage across all 38 families](coverage/README.md) · [Case counts](coverage/families.csv).
-Rounds 6–42 and their expansions added 521 strict passes. All 864 distinct
+Rounds 6–42 and their expansions added 522 strict passes. All 865 distinct
 isolated wins since combined are separate from the first 117 wins described below.
 
 The [full combined run](../../results/combined) includes all 180 distinct wins from the first three pilots. The [nine new section and corner tests](sections) remain separate. The [healing trial](healing) added three isolated strict passes across nine IDs. The [other 75 face deletions](deletions) yielded 69 strict passes and the [contact and affine pilots](contacts) passed all nine. These results remain separate from combined. The inventory below is the historical selection used to fix the samples.

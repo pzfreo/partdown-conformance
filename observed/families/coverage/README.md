@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 864 isolated wins comprise the previous 343
-and 521 additional passes below. Of 1,729 combined unsupported IDs,
-852 now have a strict isolated win and 877 remain open. Seven wins came
+distinct strict wins outside the combined passes. The 865 isolated wins comprise the previous 343
+and 522 additional passes below. Of 1,729 combined unsupported IDs,
+853 now have a strict isolated win and 876 remain open. Seven wins came
 from 14 refusals and five from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 914 unresolved modelling cases.
-The historical family ledger contains 858 isolated wins because
+covers all 5,217 cases, leaving 913 unresolved modelling cases.
+The historical family ledger contains 859 isolated wins because
 six passes in rounds 27–28 lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,043 IDs in the post-combined trials. A blank means no
+path for the 1,044 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -50,6 +50,11 @@ affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
 
 ## Partdown 2 round 42
+
+The [fine-pitch nut expansion](extend42/outcomes.csv) passed live and
+on replay. The same flank inequalities hold at pitch 1.25 mm. The 5 mm
+wall spans four turns and the two extra end turns bring the untrimmed
+ridge to six turns, exercising the integer end construction.
 
 [All nine cases](round42/outcomes.csv) passed at 1e-7 in the pinned
 judge on recording and standalone replay. The [translation](../screws.py)

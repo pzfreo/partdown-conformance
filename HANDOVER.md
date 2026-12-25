@@ -9,6 +9,13 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 ## Resume here
 
 [Round 42](observed/families/coverage/README.md#partdown-2-round-42)
+expanded to the [thin M10 fine-pitch nut](observed/families/coverage/extend42/outcomes.csv). It passed live and on replay. All four nuts now pass independently.
+Combined remains **3,011/5,217**. The **865 isolated wins** comprise
+853 unsupported, seven refusals and five failures. Remaining gaps are
+876 unsupported, seven refusals and 30 failures, plus 428 exclusions.
+Next check the three hex heads, three full-shank thread starts and three ridge starts on thinner walls.
+
+[Round 42](observed/families/coverage/README.md#partdown-2-round-42)
 added nine strict replayed wins from the two springs, split washer, three hex nuts and three socket screws.
 Combined remains **3,011/5,217**. The **864 isolated wins** comprise
 852 unsupported, seven refusals and five failures. Remaining gaps are

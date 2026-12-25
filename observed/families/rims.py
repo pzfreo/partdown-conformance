@@ -43,6 +43,7 @@ BATCHES = {
     "extend35": ("round35", 3),
     "extend36": ("round36", 8),
     "extend38": ("round38", 2),
+    "extend42": ("round42", 1),
 }
 EXPANSIONS = {k: v[0] for k, v in BATCHES.items()}
 SUBGROUPS = {"round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32", "round35", "round36", "round38"}
@@ -225,7 +226,7 @@ def plan(pilot="rims"):
             # Two lone ledges already passed in contacts and extend5.
             previous.update({"fillet-rim-onto-a-lone-eave-0913d0c2098ad6d1",
                              "fillet-rim-onto-a-lone-eave-ba27f41126d2c100"})
-        if batch in ROUNDS[6:] and batch not in SUBGROUPS | {"round9", "round19", "round22", "round29", "round34"}:
+        if batch in ROUNDS[6:] and batch not in SUBGROUPS | {"round9", "round19", "round22", "round29", "round34", "round42"}:
             if batch in ("round7", "round8"):
                 previous.update(plan("sections")[0])
             if batch in ("round14", "round18"):
@@ -247,6 +248,8 @@ def plan(pilot="rims"):
             rows = [r for r in rows if (r["id"], r["family"]) in members]
             if batch in ("round28","round38"):
                 assert all(r["family"] == "Path sweeps" for r in rows)
+        if batch == "round42":
+            rows = [r for r in rows if r["id"].startswith("part-nut-")]
         if batch == "round34":
             rows = [r for r in rows if r["id"].startswith((
                 "fillet-crowned-bar-on-a-hub-in-one-call-", "fillet-crowned-bar-side-rounds-wider-"))]

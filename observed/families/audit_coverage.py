@@ -184,7 +184,7 @@ def audit(index_only=False, generators=False):
                         assert text.count("  sketch ") == 2
                         assert all(f"  sketch plan{n} on xy(" in text for n in range(2))
                         text = text[:-len(suffix)] + "}\n"
-                    if name in ("round41", "round42"):
+                    if name in ("round41", "round42", "extend42"):
                         from families.screws import validate_screw
                         validate_screw(text)
                     else:
