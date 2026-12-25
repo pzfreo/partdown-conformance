@@ -180,7 +180,9 @@ impl Document {
                 let arg = if *angle == TAU {
                     String::new()
                 } else {
-                    format!(", angle: {} deg", angle.to_degrees())
+                    // Springcraft turns X toward Y. Positive Partdown XZ turns X
+                    // toward -Y. The local angle convention must travel with the sketch.
+                    format!(", angle: {} deg", -angle.to_degrees())
                 };
                 Ok(self.feature(format!("revolve({plan}, axis: y, at: 0{arg})")))
             }
@@ -255,6 +257,39 @@ impl Document {
 mod tests {
     use super::*;
     use brep_conformance::profile::circle;
+    #[test]
+    fn signed_turn_is_local_and_full_turn_stays_implicit() {
+        for frame in [
+            Frame::at([0.; 3]),
+            Frame {
+                origin: [1., 2., 3.],
+                x: [0., 1., 0.],
+                y: [-1., 0., 0.],
+                z: [0., 0., 1.],
+            },
+        ] {
+            for angle in [TAU / 4., -TAU / 4., TAU] {
+                let mut d = Document::default();
+                d.direct(&Primitive::Revolve {
+                    frame,
+                    angle,
+                    profile: Profile {
+                        loops: vec![circle([3., 1.], 1., true)],
+                    },
+                })
+                .unwrap();
+                if angle == TAU {
+                    assert!(!d.finish().contains("angle:"));
+                } else {
+                    assert!(d.finish().contains(if angle > 0. {
+                        "angle: -90 deg"
+                    } else {
+                        "angle: 90 deg"
+                    }));
+                }
+            }
+        }
+    }
 
     #[test]
     fn primitive_is_not_replaced_in_constructor_tests() {

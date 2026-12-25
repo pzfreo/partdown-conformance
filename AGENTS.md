@@ -32,6 +32,19 @@ Public Partdown files and the matching STEP files published with them may inform
 - Keep private comparison work in a dedicated compatibility session. If exposed, stop affected work and follow the exposure procedure in CLEAN_ROOM.md.
 - Record decisions, remaining problems and next steps here in HANDOVER.md at each significant milestone. Review staged files for unrelated work and restricted data.
 
+## Independent second opinions
+
+Quiddity remains the primary reader. Use Open CASCADE (OCCT) only for
+diagnosing misses on the same saved PartUp exports and for analytic reader
+controls. Neither reader may construct, repair or edit the test geometry.
+Keep both original judge marks, the reason for each and the exact STEP
+hashes. Report disagreement even when only the failure reasons differ.
+Never pick the more favourable mark. OCCT volume alone cannot settle a
+1e-7 result, particularly on curved boundaries. A measuring fault needs
+evidence such as an exact formula or paired readings on identical bytes
+that isolate the fault. Keep unresolved cases under review. A measuring
+fault is a diagnosis, never an automatic pass or a fourth final outcome.
+
 ## Springcraft operation boundary
 
 Use the requested Partdown 2 operation directly when supported. The only

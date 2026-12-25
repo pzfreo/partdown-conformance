@@ -27,3 +27,22 @@ that a particular compiler implements the form correctly.
 
 Read an archive citation with `git show 842f41482:path/to/file`.
 Archived code and measurements are outside the active suite.
+
+## Signed partial turns about local y
+
+Reviewed 2026-12-25 UTC. [Pool corner source](https://github.com/Eric-Ness/fingerboard-pool-bowl/blob/a6f334b390e0fb6f7af46fa6918b45239ee2be49/source/hip.part#L25-L33)
+and its [published outside corner](https://github.com/Eric-Ness/fingerboard-pool-bowl/blob/a6f334b390e0fb6f7af46fa6918b45239ee2be49/step/outside-corner.step)
+at a6f334b390e0fb6f7af46fa6918b45239ee2be49, CC0-1.0, are documented in
+[the public audit](https://github.com/pzfreo/partup/issues/36). The audit
+reports a positive XZ quarter turn from +X into −Y. See the
+[rotary notes](https://github.com/pzfreo/partup/blob/e6ebf4b71843872f512358eb67f0a4e665521980/docs/rotary.md)
+and [signed angles](https://github.com/pzfreo/partup/blob/e6ebf4b71843872f512358eb67f0a4e665521980/docs/guide/partdown-2/reference/features.md)
+at e6ebf4b71843872f512358eb67f0a4e665521980, Apache-2.0.
+
+Springcraft's [revolution](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/protocol/src/model.rs#L182-L187)
+turns from +X into +Y about +Z. For a sketch with local axes X and Z
+we therefore negate the signed angle. The extension to rigid placements
+is inferred from frame covariance. Applying a rigid rotation to the
+meridian and its local axis must rotate the result by that rotation.
+The choice is independent of the compiler's response. No other local
+axis convention is inferred. Full turns are unchanged.

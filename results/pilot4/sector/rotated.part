@@ -1,0 +1,7 @@
+partdown 2
+part "Sector" {
+  sketch profile on place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0]) {
+    outline = rect(3, 2, center: [1.5, 1])
+  }
+  body = revolve(profile, axis: y, at: 0, angle: -90 deg)
+}

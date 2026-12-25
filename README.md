@@ -20,8 +20,8 @@ For example, the 33 NIST programs use direct STEP import, which PartUp 0.2.4
 declines ([#80](https://github.com/pzfreo/partup/issues/80)).
 
 [Reviewed outcomes](results/README.md) follow the [three case outcomes](AGENTS.md#case-outcomes).
-Across nine families, 328 passed and 30 reproduced a PartUp issue. Two
-measurement failures need investigation. The remaining 4,857 cases have
+Across 443 tested IDs, 408 passed and 33 reproduced PartUp issues. Two
+measurement failures remain under review. The other 4,774 cases have
 not been assessed with this harness. Source counts alone do not establish
 language limits.
 
@@ -142,6 +142,50 @@ expects a kernel's own queries. Agree the publication category and measurement
 method with Springcraft before making any official comparison. The judge
 target is 1e-7 mm. The CLI uses default settings and does not declare its
 internal tolerance.
+
+## Second opinion on recorded misses
+
+Quiddity is the primary reader. A separate, optional Open CASCADE
+[measurement helper](worker/occt.cpp) reads the same exported STEP bytes.
+It provides diagnostic evidence only. OCCT volume alone cannot decide
+a 1e-7 result. Curved surfaces and very thin solids require particular
+care. Keep both marks and establish an independent basis for attributing
+a measuring fault. See the [review policy](AGENTS.md#independent-second-opinions).
+
+On Linux install a C++17 compiler and the OCCT development headers and
+libraries (Debian `libocct-data-exchange-dev` and its dependencies).
+Tested with OCCT 7.8.1. Build the Rust binaries as above. For a recording
+with failures, for example the [second expansion](results/round2/selection.ids),
+use the original local archive and a fresh output directory.
+
+~~~sh
+bash build-occt.sh
+target/release/partdown-corpus second-opinion target/recording target/second
+~~~
+
+The command requires an uninterrupted Quiddity recording including
+calibration, case order, judge report, inputs, diagnostics and exports.
+A report alone cannot reproduce a measurement. It selects only raw
+`fail` verdicts, rechecks the standalone source and any STEP input against
+the requested operation, and reuses each saved output without launching
+PartUp. It runs the pinned judge with its existing limits. The second
+reader never creates, edits or re-exports test geometry. STEP loading uses
+the standard OCCT reader defaults. No separate repair pass is requested.
+
+* `report.json` contains the secondary judge report. The primary report
+  remains in the original archive.
+* `comparison.json` records both outcomes, result tiers, reasons, separate
+  disagreement flags and measurements keyed by call. Each export includes
+  its SHA-256 and both readers' [volume in mm³, area in mm²] pairs. Null
+  means unavailable. These hashes identify the measured bytes within this
+  recording. New exports may include different timestamps.
+* OCCT uses adaptive Gauss–Kronrod volume integration, adaptive surface
+  integration, a relative integration target of 1e-10 and the original
+  Springcraft distance tolerance for classifications and ray queries.
+  Negative diagonal inertia is rejected. Internal numerical settings
+  provide no guarantee of 1e-7 measurement accuracy.
+* Run `cargo test --release --locked --test cli -- --ignored` with PartUp
+  and the OCCT helper available for analytic cylinder controls.
 
 See [language evidence](evidence/README.md), [clean-room rules](CLEAN_ROOM.md)
 and [handover](HANDOVER.md).

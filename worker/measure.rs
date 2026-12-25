@@ -10,6 +10,10 @@ use std::cell::OnceCell;
 
 pub enum Export {
     Empty,
+    Occt {
+        text: String,
+        file: Box<super::occt::File>,
+    },
     Step {
         text: String,
         part: Box<Part>,
@@ -33,12 +37,14 @@ impl Export {
     pub fn mass(&self) -> R<(f64, f64)> {
         match self {
             Self::Empty => Ok((0., 0.)),
+            Self::Occt { file, .. } => file.mass(),
             Self::Step { part, values, .. } => values.get_or_init(|| mass(part)).clone(),
         }
     }
     pub fn moments(&self) -> R<(Option<Point>, Matrix)> {
         match self {
             Self::Empty => Ok((None, [[0.; 3]; 3])),
+            Self::Occt { file, .. } => file.moments(),
             Self::Step {
                 part,
                 moments: cache,
@@ -50,6 +56,11 @@ impl Export {
         }
     }
     pub fn issues(&self) -> Vec<String> {
+        if let Self::Occt { file, .. } = self {
+            return file
+                .query("check")
+                .unwrap_or_else(|_| vec!["OCCT check unavailable".into()]);
+        }
         let Self::Step { part, .. } = self else {
             return vec![];
         };
@@ -65,6 +76,9 @@ impl Export {
         issues
     }
     pub fn classify(&self, points: &[Point]) -> R<Vec<Side>> {
+        if let Self::Occt { file, .. } = self {
+            return file.classify(points);
+        }
         let Self::Step { part, .. } = self else {
             return Ok(vec![Side::Out; points.len()]);
         };
@@ -80,6 +94,9 @@ impl Export {
             .collect()
     }
     pub fn hits(&self, rays: &[(Point, Point)]) -> R<Vec<Vec<f64>>> {
+        if let Self::Occt { file, .. } = self {
+            return file.hits(rays);
+        }
         let Self::Step { part, .. } = self else {
             return Ok(vec![vec![]; rays.len()]);
         };
@@ -95,6 +112,9 @@ impl Export {
             .collect()
     }
     pub fn bounds(&self) -> R<[Point; 2]> {
+        if let Self::Occt { file, .. } = self {
+            return file.query("bounds");
+        }
         let Self::Step { part, .. } = self else {
             return Err(Refusal::failed("empty solid has no bounds"));
         };

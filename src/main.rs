@@ -1,4 +1,5 @@
 mod corpus;
+mod opinion;
 use partdown_corpus::partdown;
 
 use brep_conformance::{
@@ -147,10 +148,11 @@ fn run_cli(ids: &str, dir: &Path, opts: &[String]) -> ResultBox<()> {
 fn main() -> ResultBox<()> {
     let args = env::args().skip(1).collect::<Vec<_>>();
     match args.as_slice(){
+        [mode,old,dir] if mode=="second-opinion"=>opinion::compare(Path::new(old),Path::new(dir))?,
         [mode,path] if mode=="export"=>corpus::export(&cases()?,Path::new(path))?,
         [mode,ids,dir,opts @ ..] if mode=="run"=>run_cli(ids,Path::new(dir),opts)?,
         [mode,ids,out,command @ ..] if mode=="judge" && !command.is_empty()=>judge(&selected_cases(ids)?,Path::new(out),|_|command.to_vec())?,
-        _=>return Err("usage: partdown-corpus export NEW_FOLDER | run IDS NEW_DIR [--replay DIR] [--step-input] | judge IDS NEW_REPORT WORKER [ARGS...]".into()),
+        _=>return Err("usage: partdown-corpus second-opinion RECORDED_DIR NEW_DIR | export NEW_FOLDER | run IDS NEW_DIR [--replay DIR] [--step-input] | judge IDS NEW_REPORT WORKER [ARGS...]".into()),
     }
     Ok(())
 }

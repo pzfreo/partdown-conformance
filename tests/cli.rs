@@ -97,3 +97,92 @@ fn normal_cli_and_independent_reader() {
     k.reset();
     assert!(k.volume(&s).is_err());
 }
+
+#[test]
+#[ignore = "requires PartUp and the optional OCCT helper"]
+fn independent_occt_measurements_of_same_cylinder() {
+    let dir = std::path::PathBuf::from("target").join(format!(
+        "occt-control-{}",
+        SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_nanos()
+    ));
+    fs::create_dir(&dir).unwrap();
+    let original = dir.join("original");
+    let map = dir.join("positions");
+    fs::write(&map, "0\n").unwrap();
+    let shape = Primitive::Extrude {
+        frame: Frame::at([0.; 3]),
+        profile: Profile {
+            loops: vec![circle([0., 0.], 2., true)],
+        },
+        height: 3.,
+    };
+    let mut primary = Remote::new(
+        vec![
+            env!("CARGO_BIN_EXE_partup-springcraft").into(),
+            "--archive".into(),
+            original.display().to_string(),
+        ],
+        Duration::from_secs(60),
+    )
+    .unwrap();
+    let s = primary.make(&shape).unwrap();
+    let step = primary.write_step(&s).unwrap();
+    let mut other = Remote::new(
+        vec![
+            env!("CARGO_BIN_EXE_partup-springcraft").into(),
+            "--archive".into(),
+            dir.join("secondary").display().to_string(),
+            "--replay".into(),
+            original.display().to_string(),
+            "--occt-recording".into(),
+            map.display().to_string(),
+        ],
+        Duration::from_secs(60),
+    )
+    .unwrap();
+    assert!(other.name().contains("OCCT"));
+    let t = other.make(&shape).unwrap();
+    assert_eq!(other.write_step(&t).unwrap(), step);
+    assert!(other.check(&t).unwrap().is_empty());
+    let pi = std::f64::consts::PI;
+    let close = |a: f64, b: f64| assert!((a - b).abs() < 1e-7, "{a} vs {b}");
+    close(other.volume(&t).unwrap(), 12. * pi);
+    close(other.area(&t).unwrap(), 20. * pi);
+    for (a, b) in other
+        .centroid(&t)
+        .unwrap()
+        .unwrap()
+        .into_iter()
+        .zip([0., 0., 1.5])
+    {
+        close(a, b)
+    }
+    for (i, row) in other.inertia(&t).unwrap().iter().enumerate() {
+        for (j, &x) in row.iter().enumerate() {
+            close(x, if i == j { [21., 21., 24.][i] * pi } else { 0. });
+        }
+    }
+    for (a, b) in other
+        .bounding_box(&t)
+        .unwrap()
+        .into_iter()
+        .flatten()
+        .zip([-2., -2., 0., 2., 2., 3.])
+    {
+        close(a, b)
+    }
+    assert_eq!(
+        other
+            .classify(&t, &[[0., 0., 1.], [2., 0., 1.], [3., 0., 1.]])
+            .unwrap(),
+        [Side::In, Side::On, Side::Out]
+    );
+    let mut hits = other.raycast(&t, [0., -4., 1.], [0., 1., 0.]).unwrap();
+    hits.sort_by(f64::total_cmp);
+    assert_eq!(hits.len(), 2);
+    close(hits[0], 2.);
+    close(hits[1], 6.);
+}

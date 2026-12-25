@@ -108,3 +108,83 @@ fn rejected_lofts_have_parallel_distinct_planes() {
     }
     assert_eq!(count, 30);
 }
+
+#[test]
+fn partial_turn_centroids_reverse_the_transverse_component() {
+    let base = Path::new("results/pilot4");
+    let report: serde_json::Value =
+        serde_json::from_slice(&fs::read(base.join("record.json")).unwrap()).unwrap();
+    let mut count = 0;
+    for case in report["cases"].as_array().unwrap() {
+        let id = case["id"].as_str().unwrap();
+        if !id.starts_with("revolutions-") {
+            continue;
+        }
+        let path = base.join("moved").join(id);
+        let centroid: [f64; 3] =
+            serde_json::from_slice(&fs::read(path.with_extension("json")).unwrap()).unwrap();
+        let source = fs::read_to_string(path.with_extension("part")).unwrap();
+        let coords = |label: &str| -> [f64; 3] {
+            let field = source
+                .split_once(label)
+                .unwrap()
+                .1
+                .split_once(']')
+                .unwrap()
+                .0;
+            serde_json::from_str(&format!("{field}]")).unwrap()
+        };
+        let origin = coords("origin: ");
+        let normal = coords("z: ");
+        // In the XZ meridian the positive transverse axis is -normal.
+        let transverse: f64 = (0..3).map(|i| (origin[i] - centroid[i]) * normal[i]).sum();
+        let initial = case["ops"][0]["centroid"][1].as_f64().unwrap();
+        assert!(initial > 0. && transverse < 0., "{id}");
+        assert!((transverse + initial).abs() < 1e-7, "{id}");
+        count += 1;
+    }
+    assert_eq!(count, 3);
+}
+
+#[test]
+fn paired_reports_retain_both_marks_and_hashes() {
+    for batch in ["round2", "pilot4", "pilot4/before-correction"] {
+        let read = |name: &str| -> serde_json::Value {
+            serde_json::from_slice(&fs::read(format!("results/{batch}/{name}.json")).unwrap())
+                .unwrap()
+        };
+        let primary = read("record");
+        let second = read("occt");
+        let comparison = read("comparison");
+        let misses: Vec<_> = primary["cases"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|c| c["outcome"] == "fail")
+            .collect();
+        assert_eq!(misses.len(), second["cases"].as_array().unwrap().len());
+        assert_eq!(misses.len(), comparison["cases"].as_array().unwrap().len());
+        for (i, a) in misses.iter().enumerate() {
+            let b = &second["cases"][i];
+            let row = &comparison["cases"][i];
+            assert_eq!(a["id"], b["id"]);
+            assert_eq!(a["id"], row["id"]);
+            for key in ["outcome", "result", "why"] {
+                assert_eq!(a[key], row["quiddity"][key]);
+                assert_eq!(b[key], row["occt"][key]);
+            }
+            assert_eq!(
+                row["marks_differ"],
+                a["outcome"] != b["outcome"] || a["result"] != b["result"]
+            );
+            assert_eq!(row["reasons_differ"], a["why"] != b["why"]);
+            let exports = row["exports"].as_object().unwrap();
+            assert!(!exports.is_empty());
+            for file in exports.values() {
+                let hash = file["sha256"].as_str().unwrap();
+                assert!(hash.len() == 64 && hash.bytes().all(|c| c.is_ascii_hexdigit()));
+                assert!(file.get("quiddity").is_some() && file.get("occt").is_some());
+            }
+        }
+    }
+}

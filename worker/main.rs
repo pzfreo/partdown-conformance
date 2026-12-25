@@ -1,6 +1,7 @@
 //! Springcraft calls become complete Partdown documents. The only geometry
-//! builder is the normal PartUp CLI. The only reader is Quiddity.
+//! builder is the normal PartUp CLI. Quiddity scores builds. OCCT can remeasure saved misses.
 mod measure;
+mod occt;
 use brep_conformance::{
     generate::{Act, Feature},
     run::TOLERANCE,
@@ -80,6 +81,9 @@ struct Solid {
 
 struct Compiler {
     cli: OsString,
+    secondary: Option<Rc<std::cell::RefCell<occt::Reader>>>,
+    reader_name: String,
+    positions: Option<Vec<usize>>,
     version: String,
     root: PathBuf,
     replay: Option<PathBuf>,
@@ -94,6 +98,8 @@ impl Compiler {
         let mut parent = PathBuf::from("target/partdown-runs");
         let mut step_input = false;
         let mut replay = None;
+        let mut secondary = None;
+        let mut positions = None;
         let mut args = env::args_os().skip(1);
         while let Some(arg) = args.next() {
             if arg == "--archive" {
@@ -110,6 +116,18 @@ impl Compiler {
                     return Err("expected one uninterrupted recorded session".into());
                 }
                 replay = Some(source);
+            } else if arg == "--occt-recording" {
+                let map = args.next().ok_or("missing index map")?;
+                positions = Some(
+                    fs::read_to_string(map)
+                        .map_err(|e| e.to_string())?
+                        .lines()
+                        .map(|n| n.parse().unwrap())
+                        .collect(),
+                );
+                secondary = Some(Rc::new(std::cell::RefCell::new(
+                    occt::Reader::start().map_err(|e| format!("OCCT helper: {e}"))?,
+                )));
             } else if arg == "--step-input" {
                 step_input = true;
             } else {
@@ -119,15 +137,36 @@ impl Compiler {
                 );
             }
         }
-        let v = Command::new(&cli)
-            .arg("--version")
-            .stdin(Stdio::null())
-            .output()
-            .map_err(|e| format!("cannot run {cli:?}: {e}"))?;
-        let version = String::from_utf8_lossy(&v.stdout).trim().to_string();
-        if !v.status.success() || version.is_empty() {
-            return Err("PartUp --version failed".into());
-        }
+        let (version, reader_name) = if let Some(helper) = &secondary {
+            let path: &PathBuf = replay.as_ref().ok_or("OCCT requires a recording")?;
+            let metadata =
+                fs::read_to_string(path.join("version.txt")).map_err(|e| e.to_string())?;
+            let mut lines = metadata.lines();
+            let version = lines.next().ok_or("missing compiler version")?.to_owned();
+            if lines.next() != Some("Quiddity 0.7.3") {
+                return Err("expected a Quiddity recording".into());
+            }
+            step_input = match lines.next() {
+                Some("STEP input enabled: true") => true,
+                Some("STEP input enabled: false") => false,
+                _ => return Err("unknown recording configuration".into()),
+            };
+            (
+                version,
+                format!("{} (Gauss-Kronrod)", helper.borrow().version),
+            )
+        } else {
+            let v = Command::new(&cli)
+                .arg("--version")
+                .stdin(Stdio::null())
+                .output()
+                .map_err(|e| format!("cannot run {cli:?}: {e}"))?;
+            let version = String::from_utf8_lossy(&v.stdout).trim().to_string();
+            if !v.status.success() || version.is_empty() {
+                return Err("PartUp --version failed".into());
+            }
+            (version, "Quiddity 0.7.3".to_owned())
+        };
         let root = parent.join(format!(
             "{}-{}",
             std::process::id(),
@@ -141,11 +180,14 @@ impl Compiler {
             .map_err(|e| e.to_string())?;
         fs::write(
             root.join("version.txt"),
-            format!("{version}\nQuiddity 0.7.3\nSTEP input enabled: {step_input}\n"),
+            format!("{version}\n{reader_name}\nSTEP input enabled: {step_input}\n"),
         )
         .map_err(|e| e.to_string())?;
         Ok(Self {
             cli,
+            secondary,
+            reader_name,
+            positions,
             version,
             root,
             replay,
@@ -159,12 +201,18 @@ impl Compiler {
         self.call += 1;
         let relative = format!("{:05}/{:04}", self.case, self.call);
         let dir = self.root.join(&relative);
-        let prior = self.replay.as_ref().map(|base| base.join(&relative));
+        let prior = self.replay.as_ref().map(|base| {
+            let index = self
+                .positions
+                .as_ref()
+                .map_or(self.case, |map| map[self.case]);
+            base.join(format!("{index:05}/{:04}", self.call))
+        });
         fs::create_dir_all(&dir).expect("cannot create build directory");
         let mut doc = Document::default();
         let mut input = None;
         if let Err(reason) = recipe.write(&mut doc, &mut input) {
-            if let Some(record) = prior {
+            if let Some(record) = &prior {
                 assert_eq!(
                     fs::read_to_string(record.join("unsupported.txt")).unwrap(),
                     reason
@@ -174,7 +222,7 @@ impl Compiler {
             return Err(Refusal::unsupported(reason));
         }
         let file = dir.join("input.part");
-        if let Some(record) = prior {
+        if let Some(record) = &prior {
             // Recompile the archived bytes only if the live request is identical.
             // A missing or mismatched file is a harness fault, never a refusal.
             let saved = fs::read(record.join("input.part")).unwrap();
@@ -194,26 +242,74 @@ impl Compiler {
             }
         }
         let output = dir.join("output.step");
-        let result = Command::new(&self.cli)
-            .arg("build")
-            .arg(&file)
-            .arg("-o")
-            .arg(&output)
-            .stdin(Stdio::null())
-            .output()
-            .expect("cannot launch PartUp");
-        fs::write(dir.join("stderr.txt"), &result.stderr).unwrap();
-        fs::write(dir.join("stdout.txt"), &result.stdout).unwrap();
-        let export = if result.status.success() {
-            Export::parse(fs::read(output).expect("compiler returned no STEP"))
+        let export = if let Some(reader) = &self.secondary {
+            let record = prior.unwrap();
+            let old = record.join("output.step");
+            if old.is_file() {
+                let bytes = fs::read(&old).unwrap();
+                fs::write(&output, &bytes).unwrap();
+                let file = occt::File {
+                    path: output,
+                    reader: reader.clone(),
+                    props: Default::default(),
+                };
+                // Bind both readings to this exact export, including old runs
+                // whose protocol log did not retain a failed scalar query.
+                use sha2::{Digest, Sha256};
+                let digest = Sha256::digest(&bytes)
+                    .iter()
+                    .map(|b| format!("{b:02x}"))
+                    .collect::<String>();
+                let primary = Export::parse(bytes.clone());
+                let comparison = serde_json::json!({
+                    "occt_moments_available":file.moments().is_ok(),
+                    "sha256":digest,
+                    "quiddity":primary.mass().ok(),
+                    "occt":file.mass().ok(),
+                    "quiddity_issues":primary.issues(),
+                    "occt_issues":file.query::<Vec<String>>("check").ok()
+                });
+                fs::write(
+                    dir.join("measurements.json"),
+                    serde_json::to_vec(&comparison).unwrap(),
+                )
+                .unwrap();
+                Export::Occt {
+                    text: String::from_utf8(bytes).unwrap(),
+                    file: Box::new(file),
+                }
+            } else {
+                let msg = fs::read_to_string(record.join("stderr.txt"))
+                    .expect("missing recorded diagnostic");
+                assert!(
+                    msg.starts_with("error:"),
+                    "missing export without a compiler diagnostic"
+                );
+                fs::write(dir.join("stderr.txt"), &msg).unwrap();
+                refusal(&recipe, &record.join("input.part"), &msg)?
+            }
         } else {
-            let error = String::from_utf8_lossy(&result.stderr);
-            assert!(
-                result.status.code() == Some(1) && !output.exists(),
-                "PartUp {}: {error}",
-                result.status
-            );
-            refusal(&recipe, &file, &error)?
+            let result = Command::new(&self.cli)
+                .arg("build")
+                .arg(&file)
+                .arg("-o")
+                .arg(&output)
+                .stdin(Stdio::null())
+                .output()
+                .expect("cannot launch PartUp");
+            fs::write(dir.join("stderr.txt"), &result.stderr).unwrap();
+            fs::write(dir.join("stdout.txt"), &result.stdout).unwrap();
+            if result.status.success() {
+                Export::parse(fs::read(output).expect("compiler returned no STEP"))
+            } else {
+                let error = String::from_utf8_lossy(&result.stderr);
+                assert!(
+                    result.status.code() == Some(1) && !output.exists(),
+                    "PartUp {}: {error}",
+                    result.status
+                );
+                refusal(&recipe, &file, &error)?
+            }
         };
         Ok(Solid {
             source: Rc::new(recipe),
@@ -274,10 +370,17 @@ fn refusal(source: &Source, file: &Path, error: &str) -> R<Export> {
 impl Kernel for Compiler {
     type Solid = Solid;
     fn name(&self) -> String {
-        "Partdown 2 / PartUp CLI / Quiddity".into()
+        format!(
+            "Partdown 2 / PartUp CLI / {}",
+            if self.secondary.is_some() {
+                "OCCT second opinion"
+            } else {
+                "Quiddity"
+            }
+        )
     }
     fn version(&self) -> String {
-        format!("{} / Quiddity 0.7.3", self.version)
+        format!("{} / {}", self.version, self.reader_name)
     }
     fn tolerance(&self) -> f64 {
         TOLERANCE
@@ -325,7 +428,7 @@ impl Kernel for Compiler {
     fn write_step(&mut self, s: &Solid) -> R<String> {
         match &s.export {
             Export::Empty => Err(Refusal::unsupported("no STEP for empty set")),
-            Export::Step { text, .. } => Ok(text.clone()),
+            Export::Step { text, .. } | Export::Occt { text, .. } => Ok(text.clone()),
         }
     }
     fn read_step(&mut self, text: &str) -> R<Solid> {

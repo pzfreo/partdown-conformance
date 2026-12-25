@@ -1,0 +1,136 @@
+// Optional read-only OCCT measurement process. Receives only exported STEP
+// filenames and measurement queries. No source, expected values or case IDs.
+#include <BRepBndLib.hxx>
+#include <BRepCheck_Analyzer.hxx>
+#include <BRepClass3d_SolidClassifier.hxx>
+#include <BRepGProp.hxx>
+#include <Bnd_Box.hxx>
+#include <GProp_GProps.hxx>
+#include <IntCurvesFace_ShapeIntersector.hxx>
+#include <STEPControl_Reader.hxx>
+#include <Standard_Version.hxx>
+#include <TopExp_Explorer.hxx>
+#include <gp_Lin.hxx>
+#include <iostream>
+#include <iomanip>
+#include <memory>
+#include <sstream>
+#include <string>
+#include <vector>
+
+static constexpr double integration = 1e-10;
+
+static void require(bool ok) {
+    if (!ok) throw std::runtime_error("OCCT measurement unavailable");
+}
+
+static TopoDS_Shape read_export(const std::string& path) {
+    STEPControl_Reader reader;
+    require(reader.ReadFile(path.c_str()) == IFSelect_RetDone);
+    const auto roots = reader.NbRootsForTransfer();
+    require(roots > 0 && reader.TransferRoots() == roots);
+    auto shape = reader.OneShape();
+    require(!shape.IsNull() && TopExp_Explorer(shape, TopAbs_SOLID).More());
+    return shape;
+}
+
+static gp_Pnt point(std::istream& in) {
+    double x,y,z;
+    require(bool(in >> x >> y >> z));
+    return gp_Pnt(x,y,z);
+}
+
+static void measure(const TopoDS_Shape& s, std::istream& in, std::ostream& out) {
+    std::string op;
+    in >> op;
+    if (op == "check") {
+        out << (BRepCheck_Analyzer(s, true).IsValid() ? "[]" : "[\"OCCT invalid B-rep\"]");
+    } else if (op == "mass") {
+        GProp_GProps volume, area;
+        require(BRepGProp::VolumePropertiesGK(s, volume, integration, true, true, true, true) >= 0);
+        BRepGProp::SurfaceProperties(s, area, integration);
+        require(volume.Mass() > 0 && area.Mass() > 0);
+        auto c = volume.CentreOfMass();
+        auto m = volume.MatrixOfInertia();
+        out << '[' << volume.Mass() << ',' << area.Mass() << ",[" << c.X() << ',' << c.Y() << ',' << c.Z() << "],[";
+        for (int i=1; i<=3; ++i) {
+            if (i>1) out << ',';
+            out << '[' << m(i,1) << ',' << m(i,2) << ',' << m(i,3) << ']';
+        }
+        out << "]]";
+    } else if (op == "bounds") {
+        Bnd_Box b;
+        BRepBndLib::AddOptimal(s,b,false,false);
+        double x,y,z,X,Y,Z;
+        b.Get(x,y,z,X,Y,Z);
+        out << "[[" << x << ',' << y << ',' << z << "],[" << X << ',' << Y << ',' << Z << "]]";
+    } else {
+        double tolerance;
+        size_t n;
+        require(bool(in >> tolerance >> n) && tolerance > 0);
+        out << '[';
+        if (op == "classify") {
+            std::vector<std::unique_ptr<BRepClass3d_SolidClassifier>> tests;
+            for (TopExp_Explorer ex(s, TopAbs_SOLID); ex.More(); ex.Next())
+                tests.emplace_back(std::make_unique<BRepClass3d_SolidClassifier>(ex.Current()));
+            for (size_t i=0; i<n; ++i) {
+                const auto p = point(in);
+                auto state = TopAbs_OUT;
+                for (auto& test : tests) {
+                    test->Perform(p,tolerance);
+                    require(test->State() != TopAbs_UNKNOWN);
+                    if (test->State() == TopAbs_IN) { state = TopAbs_IN; break; }
+                    if (test->State() == TopAbs_ON) state = TopAbs_ON;
+                }
+                if (i) out << ',';
+                out << (state == TopAbs_IN ? 1 : state == TopAbs_ON ? 0 : -1);
+            }
+        } else {
+            require(op == "hits");
+            IntCurvesFace_ShapeIntersector query;
+            query.Load(s,tolerance);
+            for (size_t i=0; i<n; ++i) {
+                const auto p = point(in);
+                const gp_Dir d(point(in).XYZ());
+                query.Perform(gp_Lin(p,d),0,RealLast());
+                require(query.IsDone());
+                if (i) out << ',';
+                out << '[';
+                for (int j=1; j<=query.NbPnt(); ++j) {
+                    if (j>1) out << ',';
+                    out << query.WParameter(j);
+                }
+                out << ']';
+            }
+        }
+        out << ']';
+    }
+}
+
+int main() {
+    // Keep reader diagnostics off the response channel.
+    std::ostream reply(std::cout.rdbuf());
+    std::cout.rdbuf(std::cerr.rdbuf());
+    reply << "OCCT " OCC_VERSION_COMPLETE << std::endl;
+    std::string path, query, previous;
+    TopoDS_Shape shape;
+    while (std::getline(std::cin,path) && std::getline(std::cin,query)) {
+        try {
+            if (previous != path) {
+                shape = read_export(path);
+                previous = path;
+            }
+            std::istringstream in(query);
+            std::ostringstream out;
+            out << std::setprecision(17);
+            measure(shape,in,out);
+            reply << out.str() << std::endl;
+        } catch (const Standard_Failure& e) {
+            std::cerr << e.GetMessageString() << '\n';
+            reply << "null" << std::endl;
+        } catch (const std::exception& e) {
+            std::cerr << e.what() << '\n';
+            reply << "null" << std::endl;
+        }
+    }
+}

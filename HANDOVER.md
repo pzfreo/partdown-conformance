@@ -1,5 +1,32 @@
 # Handover
 
+## Secondary reader and fourth pilots, 25 December 2026 UTC
+
+Quiddity remains primary. Use the [second opinion policy](AGENTS.md#independent-second-opinions)
+and the [reproduction instructions](README.md#second-opinion-on-recorded-misses).
+Both 40-case families of crossing cylinders and extrusions passed at 1e-7.
+The [fourth pilot](results/pilot4/README.md) corrects the partial turn sign in
+182 programs. Springcraft takes a right-handed angle. Public XZ evidence gives the
+opposite sense about local y. [PartUp #95](https://github.com/pzfreo/partup/issues/95)
+separately demonstrates loss of rotational covariance with original sectors.
+Do not compensate for compiler behaviour by choosing signs per placement.
+
+Quiddity reported no mass for faces #380 and #671 of the first disputed
+box export and #670 of the second. The read-only inspect_export example
+prints Quiddity diagnostics. Both solids in each file passed its geometric
+validity check. The two original B1 issues are missing volume and area.
+OCCT can also struggle on such thin pieces. Keep both original marks.
+The two readers failed opposite Boolean directions on the same exports.
+See [the measurements](results/README.md#second-opinion-on-the-same-box-exports).
+All 70 exports in the five current comparisons matched their original
+recording byte for byte and matched the SHA-256 in each comparison. Both
+CLI controls and offline regeneration passed.
+All three corrected revolutions failed identically in both readers. The
+independent centroid check confirmed #95. Cumulative totals are 408 passes,
+33 PartUp issues, two unresolved and 4,774 untested. Next expand the
+validated sign mapping across the remaining 37 revolutions. Keep each
+individual failure subject to review. No full benchmark, CI or push.
+
 ## Family expansions, 25 December 2026 UTC
 
 The [review ledger](results/README.md) records individual case outcomes,
