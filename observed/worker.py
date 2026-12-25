@@ -396,6 +396,29 @@ def translate_history(request):
     return result
 
 
+class MeshProgram(str):
+    """Standalone Partdown stock with one content-addressed STL sibling."""
+
+    def __new__(cls, encoded):
+        stem = "mesh-"+hashlib.sha256(encoded).hexdigest()+".stl"
+        text = f'partdown 2\npart "Strip mesh" {{\n  stock = import("{stem}")\n}}\n'
+        entry = super().__new__(cls,text)
+        entry.filename = stem+".txt"
+        entry.payload = encoded
+        return entry
+
+    def write_tool(self,folder):
+        path = folder/self.filename
+        binary = path.with_suffix("")
+        if binary.exists() or binary.is_symlink() or path.is_symlink():
+            raise ValueError("ambiguous STL sibling")
+        if path.exists():
+            if path.read_bytes()!=self.payload:
+                raise ValueError("conflicting STL sibling")
+        else:
+            path.write_bytes(self.payload)
+
+
 class Program(str):
     """A standard entry program and original case-local Partdown cutters."""
 
@@ -441,13 +464,13 @@ def run(request, cli, root, index, convert=None, record=None, render=None):
         if record:
             record(request, None, str(exc))
         return {"unsupported": str(exc)}
-    if isinstance(text, Program):
+    if isinstance(text, (Program,MeshProgram)):
         text.write_tool(root)
     if record:
         record(request, text, None)
     archive = os.environ.get("PARTDOWN_OBSERVED_SOURCES")
     if archive:
-        if isinstance(text, Program):
+        if isinstance(text, (Program,MeshProgram)):
             text.write_tool(Path(archive))
         data = text.encode()
         dest = Path(archive) / (hashlib.sha256(data).hexdigest() + ".part")

@@ -86,6 +86,19 @@ def lookup(folder):
                 or (folder / name).is_symlink()
             ):
                 raise ValueError("invalid case path")
+            if row.get("op")=="read" and 'import("mesh-' in (folder/name).read_text() and "mesh" not in row:
+                raise ValueError("missing STL sibling record")
+            if "mesh" in row:
+                mesh = row["mesh"]
+                if not re.fullmatch(r"mesh-[a-f0-9]{64}\.stl\.txt",mesh):
+                    raise ValueError("invalid STL sibling name")
+                asset = folder/mesh
+                binary = asset.with_suffix("")
+                if (asset.is_symlink() or not asset.is_file() or binary.exists()
+                        or binary.is_symlink() or "tool" in row or row["op"]!="read"
+                        or mesh!="mesh-"+sha256(asset.read_bytes()).hexdigest()+".stl.txt"
+                        or (folder/name).read_text().count(f'import("{binary.name}")')!=1):
+                    raise ValueError("invalid STL sibling")
             extra = row.get("additional_tools", [])
             if not isinstance(extra,list) or (extra and "tool" not in row):
                 raise ValueError("invalid additional cutters")

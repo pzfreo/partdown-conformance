@@ -1,6 +1,7 @@
 """Regenerate the open B18/B22 ledger without executing any test."""
 import csv
 import sys
+from pathlib import Path
 from collections import Counter
 
 from supplements import read
@@ -29,6 +30,19 @@ OPEN = {
 }
 
 
+def nist_task(item):
+    code = item["source"].split("nist_")[1][:6].upper()
+    summary = (f'{code} has {item["faces"]} faces and {item["cylinder_directions"]} '
+               'cylinder directions. ')
+    if int(item["splines"]):
+        return summary+f'Recover {item["splines"]} trimmed spline faces and their adjoining supports'
+    if int(item["tori"]):
+        return summary+f'Trace {item["tori"]} toroidal and {item["spheres"]} spherical faces through the blends'
+    if int(item["cones"]):
+        return summary+"Reconstruct bore contacts and conical openings"
+    return summary+"Reconstruct intersecting bores and their planar exits"
+
+
 def main():
     rows = read("supplements.csv")
     if len(rows) != 428 or rows.keys() != read("families/exclusions.csv").keys():
@@ -36,14 +50,15 @@ def main():
     writer = csv.writer(sys.stdout, lineterminator="\n")
     writer.writerow(["id", "published_exclusion", "classification", "investigation"])
     counts = Counter()
+    with (Path(__file__).resolve().parents[1]/"diagnostics/nist/surfaces.csv").open() as f:
+        surfaces = {item["id"]:item for item in csv.DictReader(f)}
+    assert len(surfaces)==27 and surfaces.keys()<=rows.keys()
     for i, row in sorted(rows.items()):
         if row["supplement_result"]:
             continue
         classification, investigation = OPEN[i.rsplit("-", 1)[0]]
-        if i in {"step-nist-33db9c42986be45a", "step-nist-142dd325c6ba7ca2", "step-nist-3fab46a21611ff6d"}:
-            investigation = "CTC03 has multiple drilling directions. Reconstruct intersecting cuts before the validity test"
-        if i == "step-nist-521a271867ce2368":
-            investigation = "Check mesh transport of 3368 oriented triangles. See diagnostics/nist"
+        if i.startswith("step-nist-"):
+            investigation = nist_task(surfaces[i])
         counts[classification] += 1
         writer.writerow([i, row["published_exclusion"], classification, investigation])
     print(counts, file=sys.stderr)

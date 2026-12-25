@@ -2,44 +2,15 @@
 from collections import Counter
 from math import dist, fsum, hypot
 from pathlib import Path
-import re
 from struct import pack, unpack
+import sys
 
 root = Path(__file__).resolve().parents[2]
 source = root/"upstream/nist/ap242/nist_ftc_08_asme1_ap242-e1-tg.stp"
 
 
-def numbers(row):
-    return [int(v) for v in re.findall(r"\d+", row)]
-
-
-def mesh(text):
-    entities = dict(re.findall(r"#(\d+)\s*=\s*([^;]+);", text.replace("\n","")))
-    solid, = [v for v in entities.values() if v.startswith("TESSELLATED_SOLID(")]
-    faces = re.findall(r"#(\d+)", solid)
-    triangles = []
-    table = None
-    for key in faces:
-        match = re.fullmatch(r"COMPLEX_TRIANGULATED_FACE\('',#(\d+),(\d+),\(.*?\),#\d+,"
-                             r"\(([\d,]+)\),\((.*?)\),\(\)\)", entities[key])
-        assert match, key
-        ref, count, indices, strips = match.groups()
-        if table is None:
-            table = ref
-        assert ref == table
-        vertices = numbers(indices)
-        assert len(vertices) == int(count)
-        for row in re.findall(r"\(([\d,]+)\)", strips):
-            ids = numbers(row)
-            assert min(ids) >= 1 and max(ids) <= len(vertices) and len(ids) >= 3
-            for j in range(len(ids)-2):
-                a, b, c = [vertices[k-1] for k in ids[j:j+3]]
-                triangles.append((b,a,c) if j%2 else (a,b,c))
-    coords = entities[table]
-    assert coords.startswith("COORDINATES_LIST(")
-    points = [tuple(map(float, row.split(","))) for row in re.findall(r"\(([-.\dE+,]+)\)", coords)]
-    assert int(coords.split(",")[1]) == len(points)
-    return len(faces), points, triangles
+sys.path[:0] = [str(root/"observed")]
+from exchange.mesh import mesh
 
 
 def properties(points, triangles):

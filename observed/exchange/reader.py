@@ -206,6 +206,9 @@ def render(req):
     require(req.get("op")=="read" and "sew" not in req)
     try:
         text = req["text"]
+        if "TESSELLATED_SOLID(" in text and "COMPLEX_TRIANGULATED_FACE(" in text:
+            from exchange import mesh
+            return mesh.render(text)
         if (text.count("TOROIDAL_SURFACE(")==4 and "ADVANCED_BREP_SHAPE_REPRESENTATION(" in text
                 and "FACE_BOUND(" in text and "B_SPLINE_CURVE_WITH_KNOTS(" in text):
             from exchange import ring

@@ -197,3 +197,14 @@ unsupported in both modes. No group qualified for expansion.
 
 Run `python3 -B observed/exchange/check.py observed/exchange/markings audit markings`
 to check the receipts.
+
+## AP242 strip mesh
+
+[Selection](strips/selection.csv) · [Live](strips/pilot/live.csv) ·
+[Replay](strips/pilot/outcomes.csv) · [Transport audit and NIST attribution](../../diagnostics/nist/README.md#verified-strip-transport-on-partup-024)
+
+The single tessellated FTC08 solid passed Q1/Q2 in both modes on
+0.2.4. Keep its Base64 STL sibling next to the standalone program.
+The eight analytic inputs remain unsupported. The STEP reader recognises
+only this audited strip representation. It never tessellates curved
+analytic inputs to obtain a validity pass.

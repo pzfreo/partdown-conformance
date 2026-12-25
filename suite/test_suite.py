@@ -133,6 +133,29 @@ class SuiteTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"invalid case cutter"):
             lookup(self.root)
 
+    def test_mesh_sibling(self):
+        from record import Recorder, worker
+        program = worker.MeshProgram(b"ZmFjZXRz")
+        recorder = Recorder(self.root)
+        request = {"op":"read","text":"mesh"}
+        recorder.record(request,program,None)
+        recorder.finish()
+        entry, = lookup(self.root).values()
+        self.assertEqual(entry["mesh"],program.filename)
+        asset = self.root/program.filename
+        binary = asset.with_suffix("")
+        binary.write_bytes(b"shadow")
+        with self.assertRaisesRegex(ValueError,"invalid STL sibling"):
+            lookup(self.root)
+        with self.assertRaisesRegex(ValueError,"ambiguous STL sibling"):
+            program.write_tool(self.root)
+        binary.unlink()
+        asset.write_bytes(b"changed")
+        with self.assertRaisesRegex(ValueError,"invalid STL sibling"):
+            lookup(self.root)
+        with self.assertRaisesRegex(ValueError,"conflicting STL sibling"):
+            program.write_tool(self.root)
+
     def test_nested_cutters(self):
         from record import Recorder, worker
         examples = Path(__file__).resolve().parents[1]/"diagnostics/nested-cutter"
