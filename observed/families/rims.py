@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 67))
+ROUNDS = tuple(f"round{i}" for i in range(1, 68))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -61,6 +61,7 @@ BATCHES = {
     "extend64": ("round64", 3),
     "extend65": ("round65", 12),
     "extend66": ("round66", 1),
+    "extend67": ("round67", 4),
     "extend56": ("round56", 5),
 }
 EXPANSIONS = {k: v[0] for k, v in BATCHES.items()}
@@ -339,6 +340,7 @@ def group66(i):
 
 
 GEOMETRY = {
+    "round67": lambda i: i.rsplit("-", 1)[0],
     "round66": group66,
     "round65": lambda i: "Cap fillets" if i.startswith("fillet-") else SPHEROIDS[i],
     "round64": lambda i: i.rsplit("-", 1)[0],
@@ -380,6 +382,21 @@ GEOMETRY = {
 def plan(pilot="rims"):
     with (HERE / "inventory.csv").open() as f:
         rows = list(csv.DictReader(f))
+    if pilot == "extend67":
+        # Apple failures outside the historical unsupported inventory.
+        with (HERE/"coverage/round67/outcomes.csv").open() as f:
+            sample = {r["id"] for r in csv.DictReader(f)
+                      if r["id"].startswith("lemons-and-apples-") and r["result"] == "1e-7"}
+        assert len(sample) == 3 and sample <= plan("round67")[0].keys()
+        with (HERE/"coverage/round27/outcomes.csv").open() as f:
+            sample.update(r["id"] for r in csv.DictReader(f) if r["result"] == "1e-7"
+                          and r["id"].startswith("lemons-and-apples-"))
+        with (ROOT/"results/combined/outcomes.csv").open() as f:
+            ids = {r["id"]: "lemons-and-apples" for r in csv.DictReader(f)
+                   if r["id"].startswith("lemons-and-apples-") and r["outcome"] == "fail"
+                   and r["id"] not in sample}
+        assert len(ids) == 4
+        return ids, {}
     if pilot == "extend44":
         chosen,_ = plan("round44")
         with (HERE/"coverage/round44/outcomes.csv").open() as f:
@@ -572,7 +589,7 @@ def trial(folder, ids, mode, pilot):
         UPPART=str(compiler),
     )
     pilot = EXPANSIONS.get(pilot, pilot)
-    if pilot in ("round19", "round20", "round21", "round28", "round30", "round38", "round47", "round51", "round58", "round62", "round63", "round64", "round65", "round66"):
+    if pilot in ("round19", "round20", "round21", "round28", "round30", "round38", "round47", "round51", "round58", "round62", "round63", "round64", "round65", "round66", "round67"):
         env["PARTDOWN_HEALING_TRIAL"] = "1"
         env["PARTDOWN_SECTIONS_TRIAL"] = "1"
     if pilot == "round59":

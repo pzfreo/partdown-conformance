@@ -94,3 +94,11 @@ Spindles 2e50 and 4c01 pass only under the diagnostic reader. The former
 already appeared in matched.csv, giving 23 distinct diagnostic-only
 recoveries overall. Spindle 6246 passes both ways. The three thin
 clearances, the full horn and both partial horns are unchanged.
+
+## Later independent constructions
+
+[Round 67](../../observed/families/coverage/README.md#partdown-2-round-67)
+cleared 13 of the 23 IDs with new programs and the unmodified 0.7.3
+reader. Those new passes are counted once. The numbers above describe
+the original diagnostic and its unchanged input files. No patched
+reader output is counted as a pass.

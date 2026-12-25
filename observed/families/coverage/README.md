@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,120 isolated wins comprise the previous 343
-and 777 additional passes below. Of 1,729 combined unsupported IDs,
-1,089 now have a strict isolated win and 640 remain open. Another
-14 came from 14 refusals and 17 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 658 unresolved modelling cases.
-The historical family ledger contains 1,108 isolated wins because
-12 passes lie outside its inventory.
+distinct strict wins outside the combined passes. The 1,133 isolated wins comprise the previous 343
+and 790 additional passes below. Of 1,729 combined unsupported IDs,
+1,092 now have a strict isolated win and 637 remain open. Another
+14 came from 14 refusals and 27 from 35 failures. The [generator ledger](generators.csv)
+covers all 5,217 cases, leaving 645 unresolved modelling cases.
+The historical family ledger contains 1,111 isolated wins because
+22 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,216 IDs in the post-combined trials. A blank means no
+path for the 1,221 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -46,8 +46,8 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 658 open modelling IDs after round 66, 548 need language evidence,
-14 need translations and 27 need measurement investigation. The 69
+Of 645 open modelling IDs after round 67, 548 need language evidence,
+14 need translations and 14 need measurement investigation. The 69
 compiler blockers comprise one [ring chamfer](../../../diagnostics/ring-chamfer/issue.md), two partial
 horn cuts under [#15](../../../diagnostics/horn-placements/README.md),
 six three-edge post treatments under [#16](../../../diagnostics/edge-addition/issue.md),
@@ -125,6 +125,41 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 then remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 67
+
+[Pilots](round67/outcomes.csv) · [Expansion](extend67/outcomes.csv) · [Translator](../clipped_circles.py) · [Audit](expansions67.csv)
+
+The [two original controls](../../../diagnostics/clipped-disk/README.md)
+establish volumes and ray behaviour for equal-diameter ellipses
+intersected with rectangles. All scored cases use the unchanged
+Quiddity 0.7.3 reader. None of the results below uses outer-sheet
+filtering from the earlier diagnostic.
+
+For an offset of a torus with major radius M, grow its tube radius
+to r by adding the displacement. Once r exceeds M, the filled
+meridian at radius ρ ≥ 0 satisfies (ρ−M)² + z² ≤ r². Intersect
+a disk centred at −M with the left half-plane before turning.
+This also reproduces the apple profiles whose two endpoints lie
+on the axis. For those Booleans the box base contains the spin axis
+and its normal is the profile frame's X direction. The first three
+apple tests gave B9 ambiguity or classification disagreements.
+Use the perpendicular radial basis Y,−X consistently so the seam
+lies in the box base. All three passed live and on standalone replay.
+
+For the end-rim fillets of radius r on a cylinder of height h and
+radius R, retain the full cylinder to h−r and a core of radius R−r
+above it. Fill the balance with a revolved upper quarter disk, with
+centre (−(R−r),h−r) and radius r, tangent to both wall and flat.
+This keeps the small top disk at its authored size.
+
+All nine pilots and four remaining apple cases passed at 1e-7 live
+and on standalone replay. The offsets and three nearly full-radius
+rims have no remaining members in these subgroups. The four apple
+expansions were previous combined failures outside the unsupported
+inventory. Exclude the apple that already passed in round 27.
+These 13 wins supersede diagnostic-only recoveries for the same IDs.
+The original recordings, reader version and judge remain intact.
 
 ## Partdown 2 round 66
 

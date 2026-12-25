@@ -1,0 +1,9 @@
+partdown 2
+part "Apple" {
+  sketch profile on xz(0) {
+    circle_profile = ellipse(10,10,center:[-3,0])
+    left = rect(18,12,center:[-9,0])
+    section = circle_profile & left
+  }
+  apple = revolve(profile,axis:y,at:0)
+}

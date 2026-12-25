@@ -23,7 +23,7 @@ def dome(p,f):
     return sweep(p,path([0,0],[R,0],[R,h-R],[0,h,k,h-R+k]),True)
 
 
-def spindle(p,block=None,op=None,reverse=False):
+def spindle(p,block=None,op=None,reverse=False,region=None):
     (curve,chord), = p["profile"]
     a = curve["arc"]
     c,r = a["center"],a["radius"]
@@ -35,6 +35,8 @@ def spindle(p,block=None,op=None,reverse=False):
     # Split at maximum radius and express the axis contacts exactly.
     t = a["sweep"]/4
     shape = path([0,-h],[c[0]+r,0,*at(c,r,-t)],[0,h,*at(c,r,t)])
+    if region is not None:
+        shape = region(c[0], r)
     f = p["frame"]
     if reverse and op=="difference":
         support = place(f["origin"],[-x for x in f["y"]],f["x"])

@@ -8,6 +8,13 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 67](observed/families/coverage/README.md#partdown-2-round-67)
+added 13 strict passes on 0.2.0. All nine pilots and four apple expansions passed live and on replay with the original reader. Ten of the 23 earlier diagnostic recoveries still need independent solutions.
+Combined remains **3,011/5,217**. The **1,133 isolated wins** comprise
+1,092 unsupported, 14 refusals and 27 failures. Remaining gaps are
+637 unsupported, 0 uncredited refusals and 8 failures, plus 428 exclusions.
+Across records 4,144 distinct IDs pass including 12 permitted refusals. Of 645 modelling gaps in 85 generators, 548 need evidence, 14 translations, 14 measurement investigation and 69 have compiler blockers. Next apply the clipped disk construction to rounded polygon corners and inside-corner shells, then test equal ellipse diameters on thin annuli and the horn.
+
 [Horn-ray diagnosis](diagnostics/horn-ray/README.md) — B26 counts a torus exit 0.114109067 mm inside the cylinder. The inner STEP loop winds −1 at this hit, confirming the trim excludes it. Recheck trimmed_hits on a newer reader. No score change.
 
 [Round 66](observed/families/coverage/README.md#partdown-2-round-66)

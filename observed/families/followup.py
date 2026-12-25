@@ -236,6 +236,9 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
+    if batch == "round67":
+        from families.clipped_circles import render as clipped_circles
+        return clipped_circles(req)
     if batch == "round66":
         from families.reflected import render as reflected
         return reflected(req)

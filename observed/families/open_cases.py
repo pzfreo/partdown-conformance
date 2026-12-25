@@ -54,7 +54,7 @@ SPECIAL = {
 
 
 def reader_controls():
-    """Diagnostic-only wins must still be open in the pinned ledger."""
+    """Track the original diagnostic set even after independent translations pass."""
     result = set()
     for file in ("round39.csv","matched.csv","expanded.csv"):
         with (HERE.parents[2]/"diagnostics/outer-sheet"/file).open() as f:
@@ -158,7 +158,12 @@ def main():
     assert counts == {r["generator"]: int(r["unresolved_modelling_cases"])
                       for r in rows("generators.csv") if int(r["unresolved_modelling_cases"])}
     controls = reader_controls()
-    assert controls <= {r["id"] for r in outstanding}
+    assert len(controls) == 23
+    # The diagnostic build never earns credit. Retire a blocker only
+    # when a new standalone translation passes the pinned reader.
+    resolved = {r["id"] for r in cases if r["isolated_batch"] in ("round67", "extend67")
+                and r["isolated"] == "pass" and r["isolated_result"] == "1e-7"}
+    assert controls - resolved <= {r["id"] for r in outstanding}
     writer = csv.writer(sys.stdout,lineterminator="\n")
     writer.writerow(["id","classification","investigation","last_record","outcome"])
     for r in outstanding:

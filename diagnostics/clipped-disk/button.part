@@ -1,0 +1,17 @@
+partdown 2
+part "Button" {
+  sketch base on xz(0) {
+    stem = rect(5,7,center:[-2.5,3.5])
+  }
+  stock = revolve(base,axis:y,at:0)
+  sketch pin on xz(0) {
+    core = rect(0.001,4.999,center:[-0.0005,9.4995])
+  }
+  boss = revolve(pin,axis:y,at:0)
+  sketch around on xz(0) {
+    oval = ellipse(9.998,9.998,center:[-0.001,7])
+    side = rect(10,10,center:[-5.001,12])
+    quarter = oval & side
+  }
+  cap = revolve(around,axis:y,at:0)
+}
