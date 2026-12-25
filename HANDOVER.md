@@ -8,6 +8,9 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Direct variants](observed/direct/README.md) on 0.2.1 now have **1149/1178** strict passes in both modes. All 43 plane and valley cases passed. This includes both corrected three-fillet chains and all nine convex polyhedra. No duplicate geometry credit.
+
+
 [Direct variants](observed/direct/README.md) on 0.2.1 now have **1106/1135** strict passes in both modes. All 11 shoulder and full-rim variants passed. Three vanishing roots use the tangent intersection before sketch offset. The four literal arc refusals in roots remain recorded. A name collision in two third fillets was caught before credit. The generator now uses distinct names and the offline check enforces this. No duplicate geometry credit.
 
 

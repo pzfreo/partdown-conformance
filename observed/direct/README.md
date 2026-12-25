@@ -7,15 +7,15 @@ geometry coverage. A second successful version earns no additional ID.
 
 ## Results on UpPart 0.2.1
 
-**1106 of 1135 distinct cases passed at 1e-7** during live generation
-and standalone replay. The 32 rounds used 288 pilot IDs and 847
-expansion IDs. Sixty cases exercise two different commands, so the
+**1,149 of 1,178 distinct cases passed at 1e-7** during live generation
+and standalone replay. The 34 rounds used 306 pilot IDs and 872
+expansion IDs. 60 cases exercise two different commands, so the
 command rows overlap. The final column counts distinct operation
 files in strict cases, including transformed requests.
 
 | Command | Attempted IDs | Strict IDs | Strict edit files |
 | --- | ---: | ---: | ---: |
-| Fillet | 704 | 701 | 1415 |
+| Fillet | 747 | 744 | 1486 |
 | Chamfer | 191 | 191 | 528 |
 | Shell | 97 | 78 | 141 |
 | Sketch offset | 147 | 140 | 260 |
@@ -67,6 +67,8 @@ is a translation gap. Neither contributes to the strict totals.
 | [Tops](tops.csv) | [9/9](tops/pilot/outcomes.csv) | [13/13](tops/expand/outcomes.csv) | 22 fillet |
 | [Notches](notches.csv) | [9/9](notches/pilot/outcomes.csv) | [9/9](notches/expand/outcomes.csv) | 18 fillet |
 | [Mouths](mouths.csv) | [9/9](mouths/pilot/outcomes.csv) | [9/9](mouths/expand/outcomes.csv) | 12 chamfer, 6 fillet |
+| [Valleys](valleys.csv) | [9/9](valleys/pilot/outcomes.csv) | [15/15](valleys/expand/outcomes.csv) | 24 fillet |
+| [Planes](planes.csv) | [9/9](planes/pilot/outcomes.csv) | [10/10](planes/expand/outcomes.csv) | 19 fillet |
 | [Shoulders](shoulders.csv) | [9/9](shoulders/pilot/outcomes.csv) | [2/2](shoulders/expand/outcomes.csv) | 3 chamfer, 8 offset |
 
 More examples using [offset](parallels/pilot/cases/offset-cones-to-apex-3875dabc2acac1d0/02-offset.part) and [draft](drafts/pilot/cases/closing-drafts-64f793a18369079a/02-draft.part). The operations column counts attempts.
