@@ -13,6 +13,7 @@ Public Partdown files and the matching STEP files published with them may inform
 This merge incorporates the public evidence record from f7662f76 and the owner's clarification about locally run ShapeKit. The snapshot includes round 88 and the PartUp rename. Round 89 was completed separately after the push.
 
 ## Resume here
+[PartUp #78](diagnostics/projected/seam/README.md) independently reproduces a vertical fillet contact crossing a smooth cubic join. The original small radius and unfilleted controls build. The 0.25 mm radius fails with the same diagnostic as three convex seam pilots. No conformance credit from the controls.
 
 [Round 93](observed/families/coverage/README.md#partdown-2-round-93) added seven strict wins. The moved intersection b7f34ce861a18637 passed only on replay. Retain the live timeout. Difference e208828cf6a3dadf was refused in both modes. Across runs 4,406 distinct IDs now have strict passes, including 1,395 isolated wins. The published score remains 3,011/5,217. The 383 open modelling cases comprise 290 evidence gaps, 76 translations, 11 infrastructure cases and six compiler blockers.
 
