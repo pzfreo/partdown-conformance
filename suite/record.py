@@ -93,4 +93,8 @@ if __name__ == "__main__":
         from families.followup import render
 
         Recorder.render = staticmethod(render)
+    if os.getenv("PARTDOWN_EXCHANGE")=="read":
+        from exchange.reader import render
+
+        Recorder.render = staticmethod(render)
     serve(Recorder)

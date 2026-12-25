@@ -27,6 +27,10 @@ def redacted(value):
 
 
 def digest(request):
+    if os.getenv("PARTDOWN_EXCHANGE")=="read" and request.get("op")=="read":
+        # Replay must bind the program to the actual STEP payload, even
+        # though the source text itself stays out of the request log.
+        request = dict(request, step_sha256=sha256(request["text"].encode()).hexdigest())
     return sha256(
         json.dumps(redacted(request), sort_keys=True, separators=(",", ":")).encode()
     ).hexdigest()

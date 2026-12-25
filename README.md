@@ -20,9 +20,11 @@ Start with [examples/](examples), the 387 shared programs rewritten using only r
 
 The [original Springcraft judge](results/combined) passed **3,011 of 5,217 cases (57.72%)** with native PartUp and syntax observed in public designs. That includes 2,999 strict geometry passes and 12 permitted refusals. A full case can require several builds, measurements and transformations. The separate program scores below measure individual files.
 
-Across separate runs, **4,410 distinct IDs** have strict geometry passes. These comprise 2,999 from the full run, 1,399 [additional cases](observed/families/coverage/README.md) and [solid alternatives for all 12 permitted refusals](observed/formed/README.md). The runs used different compiler builds.
+Across separate runs, **4,410 distinct modelling IDs** have strict geometry passes. These comprise 2,999 from the full run, 1,399 [additional cases](observed/families/coverage/README.md) and [solid alternatives for all 12 permitted refusals](observed/formed/README.md). The runs used different compiler builds.
 
-The full run retained all 2,793 prior passes and added 218, including all 180 wins from the first three [family trials](observed/families). The [case lookup](observed/families/coverage/cases.csv) lists all 5,217 published outcomes alongside the latest isolated recordings. [Follow-up tests](observed/families/coverage) have passed 1,388 additional cases at 1e-7 in isolation, including 1,352 previously unsupported cases, 14 refusals and 33 failures. The published full-run score is unchanged.
+The full run retained all 2,793 prior passes and added 218, including all 180 wins from the first three [family trials](observed/families). The [case lookup](observed/families/coverage/cases.csv) lists all 5,217 published outcomes alongside the latest isolated recordings. [Follow-up tests](observed/families/coverage) have passed 1,399 additional cases at 1e-7 in isolation, including 1,352 previously unsupported cases, 14 refusals and 33 failures. The published full-run score is unchanged.
+
+[Supplemental tests](observed/supplements.csv) cover 125 of the 428 published exclusions. The [STEP reader in the adapter](observed/exchange/README.md) translated 110 inputs to standard Partdown and passed the original geometry checks at 1e-7. That brings the cumulative strict total to **4,520 of 5,217 (86.64%)** including translated STEP inputs. Separately, [15 invalid dimensions](observed/rejections/README.md) earned required-rejection passes. The remaining 303 exclusions comprise 69 exchange and 234 rejection cases.
 
 ## Individual program results
 

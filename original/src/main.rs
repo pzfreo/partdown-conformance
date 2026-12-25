@@ -252,6 +252,9 @@ impl Kernel for Bridge {
                 " split chamfer_two offset offset_faces move_faces draft closest normal curvature project display section distance interference",
             );
         }
+        if cfg!(feature = "observed") && env::var("PARTDOWN_EXCHANGE").as_deref() == Ok("read") {
+            capabilities.push_str(" read_step");
+        }
         // Scope new request types to the separately recorded family trial.
         if cfg!(feature = "observed") && env::var("PARTDOWN_SECTIONS_TRIAL").as_deref() == Ok("1") {
             capabilities.push_str(" loft loft_through fillet_variable chamfer_distances fillet_conic fillet_g2 fillet_setback fillet_setback_g2");
@@ -319,8 +322,11 @@ impl Kernel for Bridge {
         self.compile(json!({"op":"transform","a":s.recipe,"matrix":m}))
     }
 
-    #[cfg(feature = "supplement")]
+    #[cfg(any(feature = "supplement", feature = "observed"))]
     fn read_step(&mut self, text: &str) -> R<Solid> {
+        if cfg!(feature = "observed") && env::var("PARTDOWN_EXCHANGE").as_deref() != Ok("read") {
+            return Err(Refusal::unsupported("STEP input requires the exchange adapter"));
+        }
         self.compile(json!({"op":"read","text":text}))
     }
     #[cfg(any(feature = "supplement", feature = "observed"))]
