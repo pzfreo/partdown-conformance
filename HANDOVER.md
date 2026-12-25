@@ -8,6 +8,16 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+Filed [UpPart #8](https://github.com/pzfreo/uppart/issues/8) for the
+[feature-pair fillet parser](diagnostics/feature-pair/issue.md).
+[Compiler prompt](diagnostics/feature-pair/compiler-prompt.txt).
+A fix would allow testing unique joined seams such as the union tee.
+Multiple contact curves still require disambiguation. The separate
+[loft diagnostic](diagnostics/loft/README.md) shows a crease at the
+middle circle. The 24 smooth lofts need smoothness and arbitrary
+placement, with no particular interpolation law required. Neither
+diagnostic changes the ledger.
+
 [Round 42](observed/families/coverage/README.md#partdown-2-round-42)
 expanded to the [thin M10 fine-pitch nut](observed/families/coverage/extend42/outcomes.csv). It passed live and on replay. All four nuts now pass independently.
 Combined remains **3,011/5,217**. The **865 isolated wins** comprise

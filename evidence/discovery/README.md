@@ -106,3 +106,20 @@ the parser failure without choosing a basis for curved segments.
 The two examples in each diagnostic link to the precise source lines
 and include snapshot dates and repository licence information. Neither
 diagnostic uses a locally compiled output to infer language rules.
+
+## Loft, sweep and edge selection follow-up
+
+The same lexical scan over the pinned candidates found 463 list-form
+loft calls in 85 files, 437 with two sections and 26 with more. No
+named interpolation argument was present. In 27 files, 50 sweep
+calls included a bend argument and four included a helix. None
+specified twist. A single bend radius does not establish a way to
+control two different radii on adjoining turns. See the independent
+[waist control](../../diagnostics/loft/README.md) for the separate
+question of smoothness through circular sections.
+
+A review of the 176 fillet candidates located explicit feature pairs
+with a concavity filter in mounting hardware and an unfiltered pair
+of port cuts in a cylinder head. The [pedestal reproduction](../../diagnostics/feature-pair/issue.md)
+contains the three links and their provenance. These designs select
+edges by feature identity. No coordinate selector is inferred.

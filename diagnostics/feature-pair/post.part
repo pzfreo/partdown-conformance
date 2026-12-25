@@ -1,0 +1,8 @@
+partdown 2
+part "Pedestal" {
+  sketch plinth on xy(0) { pad = rect(24,20) }
+  slab = extrude(plinth,4)
+  sketch peg on xy(4) { disc = circle(d:8) }
+  boss = extrude(peg,8)
+  root = fillet(edges(slab, boss, concave),1)
+}
