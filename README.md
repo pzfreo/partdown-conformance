@@ -1,6 +1,6 @@
 # Partdown Conformance
 
-[Direct operation variants](observed/direct/README.md) exercise fillet, chamfer, shell, sketch offset and extrusion draft under the same Springcraft judge. See the [command inventory](observed/direct/coverage.csv) for individual cases.
+[Direct operation variants](observed/direct/README.md) exercise fillet, chamfer, shell, sketch offset and extrusion draft under the same Springcraft judge. See the [command inventory](observed/direct/catalog/variants.csv) for individual cases.
 
 A shared set of Partdown 2 files for testing CAD compilers. Run any implementation against the same designs and check its STEP exports against independently calculated answers. No reference compiler is required.
 

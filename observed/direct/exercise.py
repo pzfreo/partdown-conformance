@@ -44,8 +44,12 @@ def audit(folder, rows, results):
                 assert tool.startswith("partdown 2\n")
                 text += tool
                 seen.add(step["tool"])
-            if step["op"] in command.split("+"):
-                operation = step["op"]
+            operation = step["op"]
+            if r.get("request")==operation:
+                assert operation in ("fillet_faces","fillet_radii","fillet_variable")
+                assert command=="fillet"
+                operation = command
+            if operation in command.split("+"):
                 edits.add(operation)
                 if operation=="draft":
                     assert re.search(r"= extrude\(plan\d+,[-.0-9]+,draft:[.0-9]+ deg\)",text)
@@ -59,7 +63,14 @@ def audit(folder, rows, results):
                         assert calls[:len(chain)]==chain
         assert seen=={p.name for p in root.glob("*.part")}
         if results[r["id"]][0]=="pass":
-            assert edits==set(command.split("+")) and results[r["id"]][1]=="1e-7"
+            assert edits==set(command.split("+"))
+            tier = results[r["id"]][1]
+            if tier=="refused-as-allowed":
+                # B18 only. Never promote a refusal to strict geometry or expand on it.
+                assert r["family"]=="invalid-blend-sizes" and len(seen)==2
+                assert re.search(r" = (fillet|chamfer)\(edges\(near: .*\),0\.0\)",text)
+            else:
+                assert tier=="1e-7", (r["id"],tier)
 
 
 def run(manifest, root, phase):

@@ -76,3 +76,9 @@ cuts restore the empty regions. The bore profile changes topology.
 rectangle. The Minkowski sum of concentric disks is a disk of the
 summed radius. Using that radius for the end rolls gives exactly
 the brick above. The integral again gives 272.1710873550433 mm³.
+
+## Inward offset losing a straight edge
+
+[UpPart #68](https://github.com/pzfreo/uppart/issues/68) records the
+[derivation and reproduction](shrink.md) on 0.2.2. Compare
+[shrink.part](shrink.part) with [remains.part](remains.part).

@@ -264,6 +264,10 @@ impl Kernel for Bridge {
         }
         if cfg!(feature = "observed") {
             capabilities.push_str(match env::var("PARTDOWN_COVERAGE_TRIAL").as_deref() {
+                Ok("direct") if env::var("PARTDOWN_DIRECT_BATCH").as_deref() == Ok("reductions") => {
+                    " slab fillet_faces fillet_variable fillet_radii"
+                }
+                Ok("direct") if env::var("PARTDOWN_DIRECT_BATCH").as_deref() == Ok("components022") => " slab screw",
                 Ok("direct") => " slab",
                 Ok("round1") => " fillet_faces full_round",
                 Ok("round2") => " thicken",

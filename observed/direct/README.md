@@ -11,6 +11,21 @@ geometry coverage. A second successful version earns no additional ID.
 16 drafted tapered shells, including the nine earlier B43 failures.
 The table below retains the original release results.
 
+## Find a standalone test
+
+The [catalogue](catalog/variants.csv) lists a directory relative to this
+folder for every ID and operation that needed an additional version.
+Use the index in that directory to find the edit and any sibling tools.
+The request column gives the Springcraft operation, the command column
+the Partdown operation. The version identifies the tested build. This
+is a cross-release selection, not a benchmark on a single release.
+
+All 1,386 cases missing calls in the five ordinary operation types now
+have a variant. Of these, 1,359 passed strictly, 24 failed and three
+returned permitted refusals. The [specialized operations](special/README.md)
+are counted separately. Rebuild the combined catalogue offline with
+`python3 -B observed/direct/catalog.py` from the repository root.
+
 ## Results on UpPart 0.2.1
 
 **1,319 of 1,335 distinct cases passed at 1e-7** during live generation

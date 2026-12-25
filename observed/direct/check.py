@@ -38,6 +38,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     names = [p.stem for p in HERE.glob("*.csv") if p.stem!="coverage"]
     names.extend("v022/"+p.stem for p in (HERE/"v022").glob("*.csv") if p.stem!="coverage")
+    names.extend("special/"+p.stem for p in (HERE/"special").glob("*.csv") if p.stem!="coverage")
     parser.add_argument("name",choices=sorted(names))
     parser.add_argument("phase",choices=("pilot","expand"))
     parser.add_argument("--driver",help="command accepting a Partdown input and a STEP destination")
@@ -52,7 +53,8 @@ def main():
     out = args.out.resolve()
     out.mkdir(parents=True)
     env = dict(os.environ,PARTDOWN_SUITE_MODE="replay",PARTDOWN_CASES=str(folder/"cases"),
-               PARTDOWN_TIMEOUT="60",PARTDOWN_COVERAGE_TRIAL="direct",PARTDOWN_CWD=os.getcwd())
+               PARTDOWN_TIMEOUT="60",PARTDOWN_COVERAGE_TRIAL="direct",
+               PARTDOWN_DIRECT_BATCH=Path(args.name).name,PARTDOWN_CWD=os.getcwd())
     for key in ("PARTDOWN_OCCT_POINTS","UPPART_POINT_EDGES","PARTDOWN_FAMILY_PILOT",
                 "PARTDOWN_SECTIONS_TRIAL","PARTDOWN_HEALING_TRIAL","PARTDOWN_CONTACTS_TRIAL"):
         env.pop(key,None)

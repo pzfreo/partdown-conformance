@@ -26,7 +26,11 @@ def main():
             for i,(outcome,tier) in sorted(verdict.items()):
                 row = manifest[i]
                 assert i not in results and i not in wins
-                assert (outcome=="pass") == (tier=="1e-7")
+                if tier=="refused-as-allowed":
+                    assert group=="v022/relief" and row["family"]=="invalid-blend-sizes"
+                    assert outcome=="pass"
+                else:
+                    assert (outcome=="pass") == (tier=="1e-7")
                 results[i] = tier
                 case = folder/"cases"/i
                 for op in row["command"].split("+"):

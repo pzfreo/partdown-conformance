@@ -29,6 +29,10 @@ def stock(p):
         from families import cap_turns, oval_edges
         if len(p["profile"][0])==3:
             return cap_turns.cap(p,None)
+        if os.getenv("PARTDOWN_DIRECT_BATCH")=="relief":
+            # Shift the seam by a quarter turn about the unchanged axis.
+            frame = p["frame"]
+            p = dict(p,frame=dict(frame,x=frame["y"],y=[-x for x in frame["x"]]))
         return oval_edges.render(p)
     if p.get("kind")=="slab":
         from families.planar import base
@@ -236,6 +240,18 @@ def shell(p,f):
 
 def render(req):
     op = req.get("op")
+    if os.getenv("PARTDOWN_DIRECT_BATCH")=="reductions" and op=="direct":
+        from direct.reductions import render as reduced
+        return reduced(req,stock)
+    if os.getenv("PARTDOWN_DIRECT_BATCH")=="components022":
+        if req.get("kind")=="screw" or (op=="union" and req["b"].get("kind")=="screw"):
+            from families.screws import render as threaded
+            return threaded(req,hardware=True)
+    relief = os.getenv("PARTDOWN_DIRECT_BATCH")=="relief"
+    if relief and (op=="union" or (op=="difference" and req["b"].get("op")=="union")):
+        # Use the drafted strips and conical corners only for the stock.
+        from families.limits import cavity
+        return cavity(req) if op=="union" else cavity(req["b"],source(req["a"]))
     if op=="intersection":
         item = req
         while item.get("op")=="intersection":
@@ -280,7 +296,12 @@ def render(req):
         return stock(req)
     if op in ("fillet","chamfer","shell"):
         f = req["feature"]
-        require(op==f["act"] and f["size"]>0)
+        if relief and op in ("fillet","chamfer") and f["size"]==0:
+            from families.stars import render as zero_stock
+            zero_stock(req)  # Check the box edge and the zero-size preconditions.
+            require(op==f["act"])
+        else:
+            require(op==f["act"] and f["size"]>0)
         if op=="shell":
             p = req["a"]
             if p.get("op")=="fillet":
