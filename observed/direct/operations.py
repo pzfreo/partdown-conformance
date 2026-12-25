@@ -91,6 +91,13 @@ def shell(p,f):
 
 def render(req):
     op = req.get("op")
+    if op=="intersection":
+        item = req
+        while item.get("op")=="intersection":
+            require(item["b"].get("kind")=="box")
+            item = item["a"]
+        require(item.get("kind")=="box")
+        return source(req)
     if op=="transform" and req["a"].get("kind")=="box":
         return source(req)
     if op=="union" and req["a"].get("kind")=="box" and req["b"].get("op")=="transform":
@@ -131,8 +138,31 @@ def render(req):
         edges = " + ".join("edges(near: "+vec(pt)+")" for pt in f["points"])
         text = render(req["a"])
         name = "second" if "  finish = " in text else "finish"
+        if "  second = " in text:
+            count = text.count(" = fillet(")+text.count(" = chamfer(")
+            name = f"finish{count+1}"
         return text[:-2]+f"  {name} = {op}({edges},{num(f['size'])})\n}}\n"
     raise Gap("no direct command for this request")
+
+
+def sharp_root(edges,d):
+    """Recover the sharp meridian only when the whole root arc disappears."""
+    from math import cos, dist, pi, sin
+    require(len(edges)==7 and all("line" in edges[i] for i in (0,1,2,4,5,6)))
+    arc = edges[3]["arc"]
+    cx,cz = arc["center"]
+    r = arc["radius"]
+    a,b = edges[2]["line"]
+    c,e = edges[4]["line"]
+    theta = arc["start"]+arc["sweep"]
+    require(d>=r>0 and abs(arc["start"]+pi/2)<1e-10 and -pi/2<=arc["sweep"]<0)
+    require(dist(b,[cx,cz-r])<1e-9 and a[0]>b[0] and a[1]==b[1])
+    require(dist(c,[cx+r*cos(theta),cz+r*sin(theta)])<1e-9)
+    dx,dz = e[0]-c[0],e[1]-c[1]
+    require(dz>0 and abs(dx*cos(theta)+dz*sin(theta))<1e-9)
+    corner = [c[0]+dx*(a[1]-c[1])/dz,a[1]]
+    require(0<corner[0]<b[0] and e[0]>0)
+    return path(edges[0]["line"][0],edges[1]["line"][0],a,corner,e,edges[5]["line"][1])
 
 
 def offset(p,d):
@@ -186,7 +216,12 @@ def offset(p,d):
             span = max(hypot(*v) if "line" in e else
                        hypot(*e["arc"]["center"])+e["arc"]["radius"]
                        for e in edges for v in e.get("line",[None]))
-            region = loop(edges)
+            import os
+            if (os.getenv("PARTDOWN_DIRECT_ROOTS")=="sharp" and len(edges)==7
+                    and "arc" in edges[3] and d>=edges[3]["arc"]["radius"]):
+                region = sharp_root(edges,d)
+            else:
+                region = loop(edges)
         elif k=="cylinder":
             h,r = p["height"],p["radius"]
             span = h+r

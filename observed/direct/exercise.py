@@ -50,6 +50,8 @@ def audit(folder, rows, results):
                 if operation=="draft":
                     assert re.search(r"= extrude\(plan\d+,[-.0-9]+,draft:[.0-9]+ deg\)",text)
                 else:
+                    names = re.findall(r"^ +(\w+) = (?:fillet|chamfer)\(",text,re.M)
+                    assert len(names)==len(set(names)), (r["id"],step["file"],names)
                     calls = re.findall(r"^ +\w+ = (fillet|chamfer|shell|offset)\(",text,re.M)
                     assert operation in calls
                     if r["family"].startswith("chain-"):
@@ -81,7 +83,8 @@ def run(manifest, root, phase):
     folder.mkdir(parents=True)
     ids = sorted(r["id"] for r in chosen)
     env = dict(os.environ,PARTDOWN_CASES=str(folder/"cases"),PARTDOWN_TIMEOUT="60",
-               PARTDOWN_COVERAGE_TRIAL="direct")
+               PARTDOWN_COVERAGE_TRIAL="direct",
+               PARTDOWN_DIRECT_ROOTS="sharp" if manifest.stem=="shoulders" else "original")
     assert not any(env.get(k) for k in ("PARTDOWN_OCCT_POINTS","UPPART_POINT_EDGES",
                    "PARTDOWN_FAMILY_PILOT","PARTDOWN_SECTIONS_TRIAL","PARTDOWN_HEALING_TRIAL",
                    "PARTDOWN_CONTACTS_TRIAL"))

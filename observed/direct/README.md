@@ -7,8 +7,8 @@ geometry coverage. A second successful version earns no additional ID.
 
 ## Results on UpPart 0.2.1
 
-**1095 of 1124 distinct cases passed at 1e-7** during live generation
-and standalone replay. The 31 rounds used 279 pilot IDs and 845
+**1106 of 1135 distinct cases passed at 1e-7** during live generation
+and standalone replay. The 32 rounds used 288 pilot IDs and 847
 expansion IDs. Sixty cases exercise two different commands, so the
 command rows overlap. The final column counts distinct operation
 files in strict cases, including transformed requests.
@@ -16,9 +16,9 @@ files in strict cases, including transformed requests.
 | Command | Attempted IDs | Strict IDs | Strict edit files |
 | --- | ---: | ---: | ---: |
 | Fillet | 704 | 701 | 1415 |
-| Chamfer | 188 | 188 | 516 |
+| Chamfer | 191 | 191 | 528 |
 | Shell | 97 | 78 | 141 |
-| Sketch offset | 139 | 132 | 244 |
+| Sketch offset | 147 | 140 | 260 |
 | Extrusion draft | 56 | 56 | 112 |
 
 All these IDs had at least one corresponding edit file without the
@@ -67,6 +67,7 @@ is a translation gap. Neither contributes to the strict totals.
 | [Tops](tops.csv) | [9/9](tops/pilot/outcomes.csv) | [13/13](tops/expand/outcomes.csv) | 22 fillet |
 | [Notches](notches.csv) | [9/9](notches/pilot/outcomes.csv) | [9/9](notches/expand/outcomes.csv) | 18 fillet |
 | [Mouths](mouths.csv) | [9/9](mouths/pilot/outcomes.csv) | [9/9](mouths/expand/outcomes.csv) | 12 chamfer, 6 fillet |
+| [Shoulders](shoulders.csv) | [9/9](shoulders/pilot/outcomes.csv) | [2/2](shoulders/expand/outcomes.csv) | 3 chamfer, 8 offset |
 
 More examples using [offset](parallels/pilot/cases/offset-cones-to-apex-3875dabc2acac1d0/02-offset.part) and [draft](drafts/pilot/cases/closing-drafts-64f793a18369079a/02-draft.part). The operations column counts attempts.
 A dash means no group qualified for expansion. The first circular
@@ -103,6 +104,17 @@ whether the parallel closes the central hole. Each has its own triple.
   plane. Offset the full symmetric axial profile and intersect it with
   r ≥ 0. A torus needs only the positive-radius generating disk, since
   the negative copy cannot be nearer. Revolve the retained region.
+  In the shoulders manifest, retain the root arc when d < R. When
+  d ≥ R, extend its two tangents to a sharp corner before offsetting.
+  For these concave circular joins the sweep is at most 90°. The added
+  fillet material lies in the triangle of the two contact points and
+  the sharp corner, within R of that corner. Outside the rounded stock,
+  any nearest point interior to the arc lies on a radius toward the
+  centre, at distance at most R (beyond the centre it is a maximum).
+  This radial segment is within R of the closer contact point, since
+  the angle there is at most 45° and both ends are within R.
+  Thus the extra material cannot extend the d-parallel. The earlier
+  [roots](roots/pilot/outcomes.csv) trials still test literal arc loss.
   For a convex prism extend the offset footprint by the distance d at
   both ends and round both rims by d. At height u past either end this
   leaves the footprint grown by √(d²−u²), the parallel solid's section.
