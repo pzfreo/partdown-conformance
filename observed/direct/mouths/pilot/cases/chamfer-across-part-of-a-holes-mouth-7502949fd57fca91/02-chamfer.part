@@ -1,0 +1,10 @@
+partdown 2
+part "Benchmark" {
+  sketch plan0 on place(origin:[0.0,0.0,0.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r0_0 = rect(40.0,30.0,center:[20.0,15.0])
+    r0_1 = circle(r:4.2515008916163755,center:[17.269632760875986,6.249863676962205])
+    r0_2 = r0_0 - r0_1
+  }
+  body0 = extrude(plan0,20.0)
+  finish = chamfer(edges(near: [14.235055834025165,0.0,20.0]),6.586152056831537)
+}

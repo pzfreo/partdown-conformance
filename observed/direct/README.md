@@ -7,26 +7,26 @@ geometry coverage. A second successful version earns no additional ID.
 
 ## Results on UpPart 0.2.1
 
-**1029 of 1057 distinct cases passed at 1e-7** during live generation
-and standalone replay. The 28 rounds used 252 pilot IDs and 805
+**1095 of 1124 distinct cases passed at 1e-7** during live generation
+and standalone replay. The 31 rounds used 279 pilot IDs and 845
 expansion IDs. Sixty cases exercise two different commands, so the
 command rows overlap. The final column counts distinct operation
 files in strict cases, including transformed requests.
 
 | Command | Attempted IDs | Strict IDs | Strict edit files |
 | --- | ---: | ---: | ---: |
-| Fillet | 649 | 647 | 1323 |
-| Chamfer | 176 | 176 | 504 |
+| Fillet | 704 | 701 | 1415 |
+| Chamfer | 188 | 188 | 516 |
 | Shell | 97 | 78 | 141 |
 | Sketch offset | 139 | 132 | 244 |
 | Extrusion draft | 56 | 56 | 112 |
 
 All these IDs had at least one corresponding edit file without the
-requested command. The original programs remain available. Of 28
+requested command. The original programs remain available. Of 29
 non-passes, nine concern [shell by proximity](../../diagnostics/shell-face/README.md),
 one concerns a tilted named opening, four concern [arcs that
-disappear](../../diagnostics/arc-offset/README.md), and nine tapered shells failed B43 when the judge rotated the draft plane ([#63](https://github.com/pzfreo/uppart/issues/63)). Five failed B15
-on two spindles, a bore closed by an offset, a rounded corner and a nearly vanished end cap. For direct runs, a
+disappear](../../diagnostics/arc-offset/README.md), and nine tapered shells failed B43 when the judge rotated the draft plane ([#63](https://github.com/pzfreo/uppart/issues/63)). Six failed B15
+on two spindles, a bore closed by an offset, a rounded corner, a nearly vanished end cap and a turned rim with an ambiguous STEP point. For direct runs, a
 compiler declining a complete program is a refusal. Missing source
 is a translation gap. Neither contributes to the strict totals.
 
@@ -62,8 +62,11 @@ is a translation gap. Neither contributes to the strict totals.
 | [Patterns](patterns.csv) | [9/9](patterns/pilot/outcomes.csv) | [59/59](patterns/expand/outcomes.csv) | 68 fillet |
 | [Riding](riding.csv) | [9/9](riding/pilot/outcomes.csv) | [27/27](riding/expand/outcomes.csv) | 36 fillet |
 | [Posts](posts.csv) | [9/9](posts/pilot/outcomes.csv) | [19/19](posts/expand/outcomes.csv) | 8 chamfer, 20 fillet |
+| [Early](early.csv) | [8/9](early/pilot/outcomes.csv) | [18/18](early/expand/outcomes.csv) | 27 fillet |
 | [Joins](joins.csv) | [9/9](joins/pilot/outcomes.csv) | [27/27](joins/expand/outcomes.csv) | 36 fillet |
+| [Tops](tops.csv) | [9/9](tops/pilot/outcomes.csv) | [13/13](tops/expand/outcomes.csv) | 22 fillet |
 | [Notches](notches.csv) | [9/9](notches/pilot/outcomes.csv) | [9/9](notches/expand/outcomes.csv) | 18 fillet |
+| [Mouths](mouths.csv) | [9/9](mouths/pilot/outcomes.csv) | [9/9](mouths/expand/outcomes.csv) | 12 chamfer, 6 fillet |
 
 More examples using [offset](parallels/pilot/cases/offset-cones-to-apex-3875dabc2acac1d0/02-offset.part) and [draft](drafts/pilot/cases/closing-drafts-64f793a18369079a/02-draft.part). The operations column counts attempts.
 A dash means no group qualified for expansion. The first circular

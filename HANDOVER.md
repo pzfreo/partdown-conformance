@@ -8,6 +8,9 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Direct variants](observed/direct/README.md) on 0.2.1 now have **1095/1124** strict passes in both modes. 66 of 67 mouth, top-loop and successive fillet cases passed. B15 found an ambiguous STEP point on turned rim 321cdf91dcaa3d74. Nine further turned rim variants remain gated. No duplicate geometry credit.
+
+
 [Direct variants](observed/direct/README.md) on 0.2.1 now have **1029/1057** strict passes in both modes. All 46 post and notch cases passed, including sphere junctions, plane-to-bore edges and sequential rim fillets. No duplicate geometry credit.
 
 
