@@ -8,6 +8,8 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+The 08:31 UTC [GitHub refresh](evidence/discovery/dec25/README.md#0831-utc-refresh) found no further matching files across 49 tracked repositories and four new leads.
+
 [Round 57](observed/families/coverage/README.md#partdown-2-round-57)
 and round 56 added 30 strict passes on c310fa9 across 18 pilots and 12 expansion cases. All 198 programs replayed at 1e-7.
 Combined remains **3,011/5,217**. The **1,047 isolated wins** comprise

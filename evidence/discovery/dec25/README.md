@@ -59,3 +59,16 @@ the [fascia export](https://github.com/simonfelding/workshop/blob/c008972f236cc6
 names a Madpakkemaskine assembly rather than a standalone fascia.
 The two personal-manufacturing STEP paths belong to other examples.
 No STEP geometry was attributed to either new parser form.
+
+## 08:31 UTC refresh
+
+Rechecked all 49 default branches by commit and tree. Three advanced
+([kelva-bms](https://github.com/jscott3201/kelva-bms/commit/b6cf6e6cf720ee6a7a229fa59b0dde67495eb49a),
+[newship](https://github.com/pronoiaque/newship/commit/e70384224c571ffa59c7619d71e3a85d0c266427),
+[gothenburg-3d](https://github.com/vadi2/gothenburg-3d/commit/4c1af55cb99d195ff338bd909361a34a31df7400ab1026faf68b705b2f9842e6)).
+No added or modified matching design or STEP files. A 25 December
+commit search for Partdown, versioned spellings, Claude 3D Builds,
+part.txt with STEP, asm.txt with CAD and 3D Builds with STEP also found
+four other leads. The default trees of christoyaz/cousj, ZZJ1617/ai-tools-nav,
+dvsmir/ai-map and virtuoseweb/waimia-web contained no matching paths.
+No further material entered the evidence register.
