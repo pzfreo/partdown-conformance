@@ -1,0 +1,8 @@
+partdown 2
+part "Reducer bore" {
+  sketch plan on xy(0) { body = rect(24,24,center:[0,0]) }
+  stock = extrude(plan,8)
+  sketch lower on place(origin:[0,0,-1],z:[0,0,1],x:[1,0,0]) { inlet = circle(d:12) }
+  sketch upper on place(origin:[0,0,9],z:[0,0,1],x:[1,0,0]) { outlet = circle(d:6) }
+  bore = cut(loft: [lower,upper])
+}

@@ -8,6 +8,8 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+Round 60 provisional — all six angle and crown pilots passed live. Await the last replay before expansion. [UpPart #21](https://github.com/pzfreo/uppart/issues/21) reproduces the run_on parser rejection for chamfers and fillets. Added a subtractive loft control to [#20](https://github.com/pzfreo/uppart/issues/20).
+
 [Round 59](observed/families/coverage/README.md#partdown-2-round-59)
 added 10 strict passes with c310fa9. Two cylinder triples and four expansion cases passed live and on replay. Three stretched cone pilots were refused in both modes.
 Combined remains **3,011/5,217**. The **1,068 isolated wins** comprise

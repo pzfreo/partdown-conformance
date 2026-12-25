@@ -1,0 +1,6 @@
+partdown 2
+part "Trim upright" {
+  sketch plan on xy(0) { outline = rect(18,14,center:[0,0]) }
+  stock = extrude(plan,6)
+  edge = fillet(edges(near: [9,7,3]),2,run_on: false)
+}
