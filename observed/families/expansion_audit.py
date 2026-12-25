@@ -27,6 +27,8 @@ def main():
                         help="include the later round 87 small-corner alternative")
     parser.add_argument("--middle-corner",action="store_true",
                         help="include the round 87 intermediate corner alternative")
+    parser.add_argument("--small-unit",action="store_true",
+                        help="include small corner with unit slope ramps")
     args = parser.parse_args()
     writer = csv.writer(sys.stdout, lineterminator="\n")
     writer.writerow(["round", "pilot_group", "strict_of_three", "expansion",
@@ -60,6 +62,8 @@ def main():
             alternatives.append("round87/small")
         if n==87 and args.middle_corner:
             alternatives.append("round87/middle")
+        if n==87 and args.small_unit:
+            alternatives.append("round87/small-unit")
         for variant in alternatives:
             # The alternative joins are a complete second trial. Keep
             # triples separate even when they use exactly the same IDs.

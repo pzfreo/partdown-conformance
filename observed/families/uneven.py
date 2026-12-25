@@ -35,6 +35,11 @@ def cutter(length,r,big,limit=None):
         # the growth region so the whole joining sphere fits.
         require(0<r<big<=limit and length>3*limit)
         a,b = r+1.25*limit,2.75*limit
+        if os.getenv("PARTDOWN_SMALL_CORNER")=="small-unit":
+            unit=True
+            centre=r+1.5*limit
+            a,b=centre-(big-r)/2,centre+(big-r)/2
+            require(2*r<a<b<3*limit)
         lo,hi = 0,length+1.5*limit
         start,depth = r,length+limit-r
     lines = ['partdown 2','part "Transition cutter" {',
@@ -53,7 +58,7 @@ def cutter(length,r,big,limit=None):
             rho = t/2
         if unit:
             rho = min(r,big-r)/2
-        if limit is not None:
+        elif limit is not None:
             rho = min(t/2,limit/4)
         witness = vec([.4*t,.2*t,z])
         lines.append(f'  blend{j} = fillet(edges(near: {witness}),{num(rho)})')
@@ -82,8 +87,8 @@ def render(req):
         radii[i],points[i] = r,pt
     require(len(radii)==3 and len(set(radii.values()))==3)
     mode = os.getenv("PARTDOWN_SMALL_CORNER","0")
-    require(mode in ("0","1","middle"))
-    k = sorted(radii,key=radii.get)[{"0":2,"1":0,"middle":1}[mode]]
+    require(mode in ("0","1","middle","small-unit"))
+    k = sorted(radii,key=radii.get)[{"0":2,"1":0,"middle":1,"small-unit":0}[mode]]
     joint = radii[k]
     require(3*max(radii.values())<min(w))
     text = source(p)[:-2]+f'  mainRound = fillet(edges(near: {vec(points[k])}),{num(joint)})\n}}\n'

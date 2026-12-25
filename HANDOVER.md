@@ -14,6 +14,8 @@ This merge incorporates the public evidence record from f7662f76 and the owner's
 
 ## Resume here
 
+[Small-radius unit slopes](observed/families/coverage/README.md#round-87-with-a-small-sphere-and-unit-slopes) verified one existing strict case in nine on 0.2.3. Five lacked STEP mass and three were refused in both modes. No expansion or new credit.
+
 [Single-command fillets and unabridged offsets](diagnostics/release023/README.md#six-edge-fillets-and-disappearing-edges) passed all nine pilots and 17 additions on PartUp 0.2.3 at 1e-7 live and standalone. These 26 stronger tests reuse strict IDs. The offline check covers all six selectors, inset planes and both pentagon offsets per case.
 
 [PartUp 0.2.3](diagnostics/release023/README.md) installed from the official tagged wheel. Its digest matches the pinned binary branch. Independent controls for #68, #69 and #70 match the derived volumes. #55 and #71 remain open. [Round 91](observed/families/coverage/README.md#partdown-2-round-91) verified all ten elliptic drums with drafted caps and two more unequal corners at 1e-7 live and standalone. Only 4aff8497372797ce remains in the latter family. The [public update](evidence/discovery/dec25/README.md#public-github-update-at-1611-utc) found only version 3 sources.

@@ -125,6 +125,30 @@ a perpendicular circular frustum construction. The 33 then remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
 
+## Round 87 with a small sphere and unit slopes
+
+[Live](round87/small-unit/live.csv) · [Replay](round87/small-unit/outcomes.csv) · [Audit](expansions91-small.csv)
+
+Use the [small junction](../../../diagnostics/small-corner/README.md)
+at radius r and let R be the largest radius. For each larger edge t,
+grow from r to t over the axial span Δ = t−r centred at r + 1.5R.
+The first station lies at least R/2 beyond 2r and the second
+at least R/2 before 3R. Shoulder radii min(r,Δ)/2 give the same
+π/8 bound as round 91 and consume less than 0.1Δ at either end.
+This avoids the short transition between the two largest radii.
+
+On PartUp 0.2.3 one medium-contrast case passed, five STEP exports
+lacked mass and all three high-contrast cases were refused. Both
+modes agreed. The pass already had credit. The remaining corner
+4aff8497372797ce still lacks mass. No group qualified for expansion.
+
+~~~sh
+PARTDOWN_SMALL_CORNER=small-unit python3 -B observed/families/rims.py target/small-unit --pilot round87
+original/target/release/examples/operation_inputs |
+  python3 -B observed/families/check_uneven.py --small-unit observed/families/coverage/round87/small-unit
+python3 -B observed/families/expansion_audit.py --small-corner --middle-corner --small-unit
+~~~
+
 ## Partdown 2 round 91
 
 [Live](round91/live.csv) · [Replay](round91/outcomes.csv) · [Expansion](extend91/outcomes.csv) · [Audit](expansions91.csv) · [0.2.3 wheel and independent controls](../../../diagnostics/release023/README.md)

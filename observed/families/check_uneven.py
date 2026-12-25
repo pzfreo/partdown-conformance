@@ -15,7 +15,7 @@ def check(folder,row,mode):
     assert row["stock"]["frame"] == dict(origin=[0]*3,x=[1,0,0],y=[0,1,0],z=[0,0,1])
     radii = row["radii"]
     R = max(radii)
-    joint = sorted(radii)[{"--small":0,"--middle":1}.get(mode,2)]
+    joint = sorted(radii)[{"--small":0,"--small-unit":0,"--middle":1}.get(mode,2)]
     k = radii.index(joint)
     assert min(w)>3*R
     index = json.loads((folder/"index.json").read_text())
@@ -53,6 +53,12 @@ def check(folder,row,mode):
                 assert nums(circle)==[r,r,r]
             heights = [float(h) for h,_ in stations]
             expected = [joint+5*R/4,11*R/4]
+            expected_rolls = [min(r/2,R/4) for r in (joint,radii[i])]
+            if mode=="--small-unit":
+                delta = radii[i]-joint
+                expected = [(3*joint+3*R-radii[i])/2,(joint+3*R+radii[i])/2]
+                expected_rolls = [min(joint,delta)/2]*2
+                assert abs(heights[2]-heights[1]-delta)<1e-12
             errors.append(dist(heights[1:3],expected))
             assert heights[0]<joint and heights[3]>w[i]+R
             assert heights[1]>2*joint and heights[2]<3*R
@@ -60,7 +66,7 @@ def check(folder,row,mode):
             depth, = re.findall(r"extrude\(blank,([^)]+)\)",tool)
             assert float(blank)==joint and float(depth)+joint>w[i]
             rolls = re.findall(r"fillet\(edges\(near: .*?\),([^)]*)\)",tool)
-            assert list(map(float,rolls))==[min(r/2,R/4) for r in (joint,radii[i])]
+            assert list(map(float,rolls))==expected_rolls
             continue
         for (_,circle),r in zip(stations,[radii[i]]*2+[joint]*2):
             assert nums(circle)==[r,r,r]
@@ -99,7 +105,7 @@ if __name__=="__main__":
         raise RuntimeError("enable assertions")
     inputs = {r["id"]:r for r in map(json.loads,sys.stdin) if r["family"]=="fillet-uneven-corners"}
     assert len(inputs)==20
-    mode = sys.argv[1] if sys.argv[1] in ("--fixed","--long","--scaled","--small","--middle","--unit") else None
+    mode = sys.argv[1] if sys.argv[1] in ("--fixed","--long","--scaled","--small","--middle","--unit","--small-unit") else None
     folders = [p for arg in sys.argv[1:] if arg!=mode for p in (Path(arg)/"cases").iterdir()
                if mode!="--unit" or p.name.startswith("fillet-uneven-corners-")]
     assert len(set(p.name for p in folders))==len(folders)

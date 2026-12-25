@@ -696,7 +696,7 @@ def audit(index_only=False, generators=False):
     # Complete alternative triples keep their own outcomes. A new strict
     # win can fill a gap but never replaces a previous strict recording.
     from families.uneven import audit
-    for parent,variant in (("round84","wide"),("round87","small"),("round87","middle")):
+    for parent,variant in (("round84","wide"),("round87","small"),("round87","middle"),("round87","small-unit")):
         stage = parent+"/"+variant
         alternate = HERE/"coverage"/stage
         results = by_id(alternate/"outcomes.csv")
