@@ -12,6 +12,7 @@ COMPILER = "Independently reproducible compiler defect"
 
 # A capability needed for a general solution, not an impossibility claim.
 EVIDENCE_GAPS = {
+    "Asymmetric bevels": "Two independent setbacks with varying ruling length. See diagnostics/skew-setbacks",
     "Spline boundaries": "Exact spline degree, control data, knots and endpoint behaviour",
     "Conic profiles": "Weighted conic or exact unequal-axis section",
     "Height fields": "Bicubic height field with its specified control net",
@@ -29,7 +30,6 @@ CONSTRUCTIONS = {
     "Curved prism edges": "Construct a smooth corner where a rolling centre turns or a boundary pinches",
     "Partial or successive edge sets": "Continue a rolling centre across earlier rounds",
     "Changing edge continuity": "Resolve varying contact or convexity along a single selected edge",
-    "Asymmetric bevels": "Map both setbacks along the curved intersection",
     "Turned rim edits": "Trace the wall contact along the turned surface",
     "Other solid offsets": "Validate the outer spindle sheet before expanding",
     "Revolutions and axis contact": "Clip the partial revolution while preserving the axis contact",

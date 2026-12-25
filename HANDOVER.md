@@ -8,6 +8,8 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[All 14 unequal curved joints](diagnostics/skew-setbacks/README.md) require varying ruling lengths. No independent setbacks were found in 205 public chamfer calls. Reclassified as insufficient language evidence without changing outcomes. The fourth moderate twist passed both ways. Dense checks continue.
+
 A split 128-turn pilot reached the existing 60 s compiler timeout in both modes. The live adapter classified this as refused while replay reported timeout. The observed worker now sends the established timeout status. No thresholds changed. The split operand took 132.8 s outside the judge. No credit.
 
 Round 79 provisional. Three 4–16 turn transverse disks and both M3 and M5 heat-set inserts passed live and standalone. Dense disks are pending. See [turn-count control](diagnostics/transverse-helix/issue.md) and [UpPart #57](https://github.com/pzfreo/uppart/issues/57). The optional source archive now includes the same digest-checked sibling cutter as standalone records. All ten suite unit tests pass.

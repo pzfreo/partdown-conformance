@@ -46,8 +46,8 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 513 open modelling IDs after round 78, 496 need language evidence,
-14 need translations and three need measurement investigation. The
+Of 513 open modelling IDs after round 78, 510 need language evidence
+and three need measurement investigation. The [14 skew bevels](../../../diagnostics/skew-setbacks/README.md) require variable ruling lengths. The
 affine cones, helices, threads and lofts previously blocked on #18 and
 #20 have independent constructions in rounds 73–75. These tests do
 not exercise the original placement defects.
