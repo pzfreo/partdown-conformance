@@ -208,3 +208,21 @@ The single tessellated FTC08 solid passed Q1/Q2 in both modes on
 The eight analytic inputs remain unsupported. The STEP reader recognises
 only this audited strip representation. It never tessellates curved
 analytic inputs to obtain a validity pass.
+
+## NIST coverage across pilots
+
+[All 33 inputs](../../diagnostics/nist/runs.csv) · [Final selection](analytic_nist/selection.csv) ·
+[Live](analytic_nist/pilot/live.csv) · [Replay](analytic_nist/pilot/outcomes.csv)
+
+The final nine on 0.2.4 cover the three CTC04 and three CTC05 variants
+plus the AP242 analytic FTC06, FTC08 and STC08 inputs. FTC08 repeats
+the earlier analytic control. Its tessellated sibling is a distinct file.
+All nine stopped in the reader before compilation, in both modes.
+
+Across the five NIST pilot sets, all 33 unique files have live and
+standalone records. Six translated and passed Q1/Q2. For 27 the
+repository reader returned unsupported and replay reproduced that
+response. These give no evidence about native PartUp STEP import.
+Regenerate the table with `python3 -B diagnostics/nist/runs.py`.
+It checks source identities, both reports, recorded read requests and
+supplement credit, counting each input once.

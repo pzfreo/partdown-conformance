@@ -14,6 +14,13 @@ This merge incorporates the public evidence record from f7662f76 and the owner's
 
 ## Resume here
 
+[All 33 NIST files](diagnostics/nist/runs.csv) now have live and replay
+records. The [last nine](observed/exchange/analytic_nist/selection.csv)
+include eight previously untested files and the analytic FTC08 control.
+All nine stopped in the conformance reader. Across the 33 there are six
+Q1/Q2 passes and 27 unsupported translations. No native STEP import was
+tested in these pilots. No change to the score.
+
 [PartUp #94](https://github.com/pzfreo/partup/issues/94) records the
 [independent sketch union controls](diagnostics/ellipse-union/README.md).
 On 0.2.4 a circle joined to a rectangle gives the derived 90 + 6π volume.

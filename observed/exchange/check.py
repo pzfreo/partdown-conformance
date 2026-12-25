@@ -56,10 +56,11 @@ def run(out, phase, series):
     chains = series=="chains"
     items = inventory(ROOT/"suite")
     selected = rows(HERE/series/"selection.csv")
-    assert len(selected)==len({r["id"] for r in selected})=={"chains":20,"surfaces":10,"":110,"components":9,"recovery":9,"markings":9,"strips":9}[series]
+    assert len(selected)==len({r["id"] for r in selected})=={"chains":20,"surfaces":10,"":110,"components":9,"recovery":9,"markings":9,"strips":9,"analytic_nist":9}[series]
     assert all(items[r["id"]]["excluded"]=="STEP fixture" for r in selected)
     pilot = {r["id"]:r["family"] for r in selected if r["phase"]=="pilot"}
     groups = {"chains":["Four","Five or six","Seven or eight"],
+              "analytic_nist":["CTC04","CTC05","AP242 analytic"],
               "strips":["Spline joins","Blended slots","FTC08"],
               "markings":["Engravings","Intersecting axes","Repeated blends"],
               "recovery":["Incomplete inputs","Parallel bores","Crossed bores"],
@@ -72,7 +73,7 @@ def run(out, phase, series):
     else:
         wins = check(out/"pilot",pilot,chains)
         ids = {r["id"]:r["family"] for r in selected if r["phase"]=="expand" and wins[r["family"]]==3}
-        if series in ("components","recovery","markings","strips"):
+        if series in ("components","recovery","markings","strips","analytic_nist"):
             assert not ids and phase=="audit"
             return wins
         if phase=="audit":
@@ -91,6 +92,6 @@ def run(out, phase, series):
 
 if __name__=="__main__":
     if not __debug__ or len(sys.argv) not in (3,4) or sys.argv[2] not in ("pilot","expand","audit"):
-        raise SystemExit("usage: check.py output-folder pilot|expand|audit [chains|surfaces|components|recovery|markings|strips]")
-    assert sys.argv[3:] in ([],["chains"],["surfaces"],["components"],["recovery"],["markings"],["strips"])
+        raise SystemExit("usage: check.py output-folder pilot|expand|audit [chains|surfaces|components|recovery|markings|strips|analytic_nist]")
+    assert sys.argv[3:] in ([],["chains"],["surfaces"],["components"],["recovery"],["markings"],["strips"],["analytic_nist"])
     run(Path(sys.argv[1]).resolve(),sys.argv[2],sys.argv[3] if len(sys.argv)==4 else "")
