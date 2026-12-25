@@ -1,0 +1,7 @@
+partdown 2
+part "Spool" {
+  sketch blank on xy(-1) { cap = rect(12,12,center:[0,0]) }
+  stock = extrude(blank,12)
+  use tool = part("turned.part")
+  keep = cut(import: tool, origin: place(origin:[0,0,0],z:[0,0,1],x:[1,0,0]))
+}
