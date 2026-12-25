@@ -1,0 +1,7 @@
+partdown 2
+part "Fold" {
+  sketch profile on xz(0) {
+    base = path([0,1.9982165868760062],arc([0,-1.9982165868760062],through:[-1.081722728941782,0]),line([4.432136862771508,-1.9982165868760062]),line([4.432136862771508,1.9982165868760062]))
+  }
+  solid = revolve(profile,axis:y,at:0)
+}

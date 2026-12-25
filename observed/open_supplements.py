@@ -53,12 +53,19 @@ def main():
     with (Path(__file__).resolve().parents[1]/"diagnostics/nist/surfaces.csv").open() as f:
         surfaces = {item["id"]:item for item in csv.DictReader(f)}
     assert len(surfaces)==27 and surfaces.keys()<=rows.keys()
+    with (Path(__file__).parent/"rejections/winding/selection.csv").open() as f:
+        winding = {item["id"]:item["family"] for item in csv.DictReader(f)}
     for i, row in sorted(rows.items()):
         if row["supplement_result"]:
             continue
         classification, investigation = OPEN[i.rsplit("-", 1)[0]]
         if i.startswith("step-nist-"):
             investigation = nist_task(surfaces[i])
+        if i in winding:
+            if winding[i]=="Meridian":
+                investigation = "Ellipse union refused before the axis check. See rejections/winding"
+            else:
+                investigation = "Crossing located but reported as unsupported. See PartUp #86 and rejections/winding"
         counts[classification] += 1
         writer.writerow([i, row["published_exclusion"], classification, investigation])
     print(counts, file=sys.stderr)

@@ -6,6 +6,7 @@ from math import tau
 import displacement
 import rolling
 import folds
+import winding
 import plane_limits
 import contact_limits
 import joint_limits
@@ -116,6 +117,8 @@ def edit(p):
 
 
 def dimension(p):
+    if os.getenv("PARTDOWN_B18_WINDING")=="1":
+        return winding.diagnostic(p)
     if joint_limits.applies(p):
         return joint_limits.diagnostic(p)
     if contact_limits.applies(p):
@@ -179,6 +182,8 @@ def dimension(p):
 
 
 def render(p):
+    if os.getenv("PARTDOWN_B18_WINDING")=="1":
+        return winding.render(p)
     from worker import num, place
     dimension(p)
     if joint_limits.applies(p):

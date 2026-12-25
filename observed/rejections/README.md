@@ -257,3 +257,29 @@ For the third triple, normalize the semicircle to unit radius and centre
 at parameters 12/25 and 4/17 respectively, both strictly inside.
 The two extrusions and one revolution returned unsupported and remain
 uncredited. Run `python3 -B observed/rejections/check.py observed/rejections/joints audit joints`.
+
+## Winding and meridian checks on PartUp 0.2.4
+
+[Selection](winding/selection.csv) · [Live](winding/pilot/live.csv) ·
+[Standalone](winding/pilot/outcomes.csv) · [PartUp #86](https://github.com/pzfreo/partup/issues/86)
+
+* For the remaining circular dip the centre x is 1.3047453798620612 and
+  the radius is 2.386468108803843. The arc includes angle π, giving a
+  negative minimum radius and positive points on the opposite wall.
+  Both builds diagnosed the axis crossing. The two elliptical caps
+  used a left half-window joined to the rectangular base. The compiler
+  rejected the ellipse combination before the revolution.
+* Three 450° arcs are split into three 150° arcs with midpoint
+  witnesses. The first 90° of the circle is traversed twice.
+  The final straight chord is implicit. The repeated start point is
+  at (centre x + radius, 0).
+* For three bow ties the two diagonal lines meet at (h/2,h/2).
+  Explicit paths preserve the traversal and implicit closing diagonal.
+
+The six path diagnostics locate a crossing but explicitly report
+unsupported. Keep them uncredited. See the [independent rectangle
+control](../../diagnostics/crossing-kind/README.md). The original judge,
+diagnostic matching rules and tolerance are unchanged. No triple
+qualified for expansion.
+
+Run `python3 -B observed/rejections/check.py observed/rejections/winding audit winding`.

@@ -33,13 +33,14 @@ def main():
                               ("rejections/planes","unverified rejection policy","refused-as-required"),
                               ("rejections/contacts","unverified rejection policy","refused-as-required"),
                               ("rejections/joints","unverified rejection policy","refused-as-required"),
+                              ("rejections/winding","unverified rejection policy","refused-as-required"),
                               ("rejections/folds","unverified rejection policy","refused-as-required"),
                               ("rejections/rolling","unverified rejection policy","refused-as-required"),
                               ("rejections/selectors","unverified rejection policy","refused-as-required"),
                               ("rejections","unverified rejection policy","refused-as-required"),
                               ("rejections/meridians","unverified rejection policy","refused-as-required")):
         selection = read(sub+"/selection.csv")
-        phases=("pilot",) if sub in ("exchange/components","exchange/recovery","exchange/markings","exchange/strips") else ("pilot","expand")
+        phases=("pilot",) if sub in ("exchange/components","exchange/recovery","exchange/markings","exchange/strips","rejections/winding") else ("pilot","expand")
         assert {r["phase"] for r in selection.values()}==set(phases)
         for phase in phases:
             base = Path(sub)/phase
@@ -58,6 +59,7 @@ def main():
                          group=="Dip" and not i.endswith("013117eb896de564")))
                 blocked |= sub=="exchange/markings" and i!="step-nist-929023a20ca7bd13"
                 blocked |= sub=="exchange/strips" and i!="step-nist-521a271867ce2368"
+                blocked |= sub=="rejections/winding" and i!="dips-past-axis-992917923c06e656"
                 if (blocked or (sub=="exchange/recovery" and
                                 (group=="Crossed bores" or i.startswith("fixture-void-outside-")))
                             or (sub=="rejections/planes" and group=="Crossed outline")

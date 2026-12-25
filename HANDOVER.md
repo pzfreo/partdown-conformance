@@ -14,6 +14,8 @@ This merge incorporates the public evidence record from f7662f76 and the owner's
 
 ## Resume here
 
+[Winding checks](observed/rejections/README.md#winding-and-meridian-checks-on-partup-024) added one required rejection on 0.2.4. Two ellipse combinations and six explicit crossing diagnostics remain unsupported. [PartUp #86](https://github.com/pzfreo/partup/issues/86) requests a precise invalid-input category. Across builds **4,807/5,217 (92.14%)** includes 4,614 strict, 187 required refusals and six NIST validity passes. Remaining are 319 modelling, 29 exchange and 62 rejection IDs. The plate cam passed live only so far. Keep rounds 102 and 103 provisional.
+
 Pushed 52 commits to origin/main and verified e1acd5721 on 25 December 2026 UTC. Subsequent work is local. [FTC08 strips](diagnostics/nist/README.md#verified-strip-transport-on-partup-024) passed live and standalone on 0.2.4 with all 3,368 oriented triangles preserved in binary32. Eight analytic inputs remain unsupported. [27 NIST blockers](diagnostics/nist/surfaces.csv) now have individual face inventories. Across builds **4,806/5,217 (92.12%)** includes 4,614 strict, 186 required refusals and six validity results. Remaining are 319 modelling, 29 exchange and 63 rejection IDs. Rounds 102–103 are separate pending runs.
 
 [Three public Partdown 3 pairs](evidence/discovery/version3-pairs.csv) now have a reproducible dimensional check. [PartUp #85](https://github.com/pzfreo/partup/issues/85) covers the flange, grid, stroke and slot findings. [#84 follow-up](https://github.com/pzfreo/partup/issues/84#issuecomment-8075248631) checks the phase of the flute set. The Partdown 2 position is unchanged.

@@ -65,7 +65,7 @@ def verify(folder, ids):
     return results[0]
 
 
-EXPANSION = {".":[2,2,2],"meridians":[1,1,2],"limits":[3,4,10],"selectors":[2,3,6],"fillets":[5,13],"profiles":[2,2],"displacement":[2,2,5],"rolling":[1,1],"folds":[1],"planes":[5,5],"contacts":[1,2,2],"joints":[1,1]}
+EXPANSION = {".":[2,2,2],"meridians":[1,1,2],"limits":[3,4,10],"selectors":[2,3,6],"fillets":[5,13],"profiles":[2,2],"displacement":[2,2,5],"rolling":[1,1],"folds":[1],"planes":[5,5],"contacts":[1,2,2],"joints":[1,1],"winding":[]}
 
 
 def main(out, audit, series):
@@ -86,6 +86,8 @@ def main(out, audit, series):
             for mode in ("record", "replay"):
                 env = dict(os.environ, PARTDOWN_B18="dimensions", PARTDOWN_SUITE_MODE=mode,
                            PARTDOWN_TIMEOUT="60", PARTDOWN_CASES=str(folder/"cases"))
+                if series=="winding":
+                    env["PARTDOWN_B18_WINDING"]="1"
                 if series=="contacts":
                     env["PARTDOWN_SECTIONS_TRIAL"]="1"
                     env["PARTDOWN_COVERAGE_TRIAL"]="round4"
@@ -106,7 +108,7 @@ def main(out, audit, series):
 
 if __name__ == "__main__":
     if not __debug__ or len(sys.argv) not in (3,4) or sys.argv[2] not in ("run","audit"):
-        raise SystemExit("usage: check.py output-folder run|audit [meridians|limits|selectors|fillets|profiles|displacement|rolling|folds|planes|contacts|joints]")
+        raise SystemExit("usage: check.py output-folder run|audit [meridians|limits|selectors|fillets|profiles|displacement|rolling|folds|planes|contacts|joints|winding]")
     series = sys.argv[3] if len(sys.argv)==4 else "."
     assert series in EXPANSION
     main(Path(sys.argv[1]).resolve(), sys.argv[2]=="audit",series)

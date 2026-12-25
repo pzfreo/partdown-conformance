@@ -1,0 +1,7 @@
+partdown 2
+part "Diagonal crossing" {
+  sketch plan on xy(0) {
+    border = path([0,0],line([8,0]),line([0,3]),line([8,3]))
+  }
+  block = extrude(plan,2)
+}
