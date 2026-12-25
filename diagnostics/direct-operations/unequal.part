@@ -1,0 +1,12 @@
+partdown 2
+part "Benchmark" {
+  sketch plan0 on place(origin:[0,0,0],z:[0,0,1],x:[1,0,0]) {
+    r0_0 = path([13.94427190999916,-17.38854381999832],line([-39.721359549995796,0.5]),line([-21.832815729997474,54.16563145999495]),line([31.832815729997478,36.27708763999664]))
+  }
+  body0 = extrude(plan0,3)
+  bevel = chamfer(edges(near: [13.94427190999916,-17.38854381999832,1.5]),28.284271247461902)
+  sketch plan1 on place(origin:[0,0,0],z:[0,0,1],x:[1,0,0]) {
+    r1_0 = rect(6,4,center:[3,2])
+  }
+  body1 = cut(plan1,both:true,depth:9,outside:true)
+}

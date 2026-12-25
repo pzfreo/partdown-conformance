@@ -83,7 +83,7 @@ def rims(stock, features):
     return sweep(stock, rules.convex(points, radii if any(radii) else None), True)
 
 
-def bevel(stock, points, distances):
+def bevel_points(stock, points, distances):
     # The first witness locates the upright edge, the second disambiguates
     # the side on which Springcraft specifies its first setback.
     if stock.get("kind") != "extrude" or len(stock["profile"]) != 1:
@@ -118,5 +118,10 @@ def bevel(stock, points, distances):
         pair.append([p[0] + dx * d, p[1] + dy * d])
     if selected != 1:
         raise Gap("need one incident face")
+    return vertices,i,pair
+
+
+def bevel(stock, points, distances):
+    vertices,i,pair = bevel_points(stock,points,distances)
     vertices[i : i + 1] = pair
     return sweep(stock, rules.outline([tuple(D(str(t)) for t in v) for v in vertices]))

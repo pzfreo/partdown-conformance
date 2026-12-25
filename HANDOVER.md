@@ -8,6 +8,8 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Planar bevels](observed/direct/special/README.md#planar-bevels) verified 53 direct variants across two modes on 0.2.2. Twenty are successive chamfers and 33 use a chamfered blank with a finite outside trim. The separate catalogue now has 1,561 strict IDs of 1,590.
+
 [Junctions](observed/direct/special/README.md#three-way-corners-and-post-feet) added 29 direct passes. Both refusals were multi-edge feet. Across all variants, 1,508 of 1,537 IDs pass strictly. [UpPart #69](https://github.com/pzfreo/uppart/issues/69) documents a separate six-edge refusal. The partial constructions retain the original geometry score.
 
 [Selected face offsets](observed/direct/special/README.md#selected-face-offsets) passed 78 of 78 in both modes, including all 60 expansion cases. With the specialized fillet cases the catalogue now has 1,479 strict IDs of 1,506. No new geometry credit.

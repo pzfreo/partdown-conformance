@@ -240,6 +240,9 @@ def shell(p,f):
 
 def render(req):
     op = req.get("op")
+    if os.getenv("PARTDOWN_DIRECT_BATCH")=="bevels022" and op=="direct":
+        from direct.bevels import render as bevels
+        return bevels(req)
     if os.getenv("PARTDOWN_DIRECT_BATCH")=="junctions022" and op=="direct":
         p,points,radii = req["a"],req["points"],req["values"]
         if p.get("kind")=="box":

@@ -79,3 +79,26 @@ Of three multi-edge feet, one passed and two were refused at the
 end face. Those refusals receive no credit. One untried member remains
 outside the qualified groups. Substitute junctions022 for reductions
 in the reproduction commands above.
+
+## Planar bevels
+
+[Manifest](bevels022.csv) · [9/9 pilots](bevels022/pilot/outcomes.csv) ·
+[44/44 expansions](bevels022/expand/outcomes.csv) · [Construction](../bevels.py)
+
+The 20 chamfer_distances cases apply a different symmetric chamfer at
+each of the three requested box edges. The 33 chamfer_two cases instead
+create the desired bevel plane on an oversized blank and clip it to the
+stock. This exercises a symmetric chamfer and a trim. It does not imply
+a two-distance operator. Let U,V be the required contacts, M their
+midpoint and n the inward unit normal to UV. Place a square corner at
+M − Ln and set both distances to √2 L. The bevel lies on UV.
+The working radius is less than L/2, so no remote side survives
+the trim. The prism contacts come from the two prescribed setbacks.
+For a circular side a chord c subtends 2 asin(c/(2R)).
+
+[Control](../../../diagnostics/direct-operations/unequal.part) uses a
+6 × 4 footprint of height 3 with legs 2 and 1 removed. Expected volume
+is 69 mm³, measured 69.00000000000003 on 0.2.2.
+[Finite outside trim](https://github.com/starbucks005-alt/etl-lab/blob/0dfba3935868e6745859b5e3118919f703664e51/al-panel/3D_printer_files/scripts/copper_v4/face_plate.part.txt#L47)
+is documented on 25 December 2026 at 0dfba3935868e6745859b5e3118919f703664e51,
+no detected root licence. Reproduce with bevels022.
