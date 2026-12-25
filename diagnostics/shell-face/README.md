@@ -27,3 +27,18 @@ Public Partdown 2 language evidence, both with no detected root licence
 
 * [Shell by proximity](https://github.com/socraticstatic/analog-teardowns/blob/a29a621f4312fe811a10ee62d654877bd1e1c343/spinner/models/parts/e_shroud.part.txt#L11), 24 December 2026 UTC.
 * [Two openings](https://github.com/louzhang15/Turret/blob/d1bf3b94b84645d7ae13fcfdd3b920af57571f76/Bubble-machine/source/duct_cover.part#L15), 22 December 2026 UTC.
+
+## Directional names on a tilted block
+
+The [right selector](https://github.com/julydeath/esl-shelf-labels/blob/20fbd28285e36e9f233a22f045ce07efb6f9a664/hardware/label-case-3d/source/control_box.part.txt)
+appears on a sketch support in Partdown 2, 23 December 2026 UTC,
+no detected root licence. Together with the two-opening source above
+this motivates testing adjacent named faces.
+
+[Horizontal](right-xy.part) gives 80 mm³, as for the left and bottom
+control. [Inclined](right-tilt.part) reports a missing shell opening.
+Keeping the sketch X axis parallel to world X and tilting about X
+with normal (0,0.6,0.8) gives 80.00000000000006 mm³. The evidence
+does not settle whether right is a world or local direction.
+Classify this as insufficient language evidence. A point selector
+would remove the ambiguity once #64 is resolved.

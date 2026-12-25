@@ -1,0 +1,8 @@
+partdown 2
+part "Benchmark" {
+  sketch plan0 on place(origin:[0.0,0.0,0.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r0_0 = rect(12.055346616467004,17.557700580315128,center:[6.027673308233502,8.778850290157564])
+  }
+  body0 = extrude(plan0,6.915632779589463)
+  cup = shell(open:body0.top,wall:6.012958904607134)
+}
