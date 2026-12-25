@@ -8,7 +8,18 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 58](observed/families/coverage/README.md#partdown-2-round-58)
+added 11 strict passes with 94 standalone programs on c310fa9. All nine pilots and both expansion cases passed live and on replay at 1e-7.
+Combined remains **3,011/5,217**. The **1,058 isolated wins** comprise
+1,029 unsupported, 14 refusals and 15 failures. Remaining gaps are
+700 unsupported, 0 uncredited refusals and 20 failures, plus 428 exclusions.
+Across records 4,069 distinct IDs pass including 12 permitted refusals. Of 720 modelling gaps in 96 generators, 596 need evidence, 32 translations, 31 measurement work and 61 compiler fixes.
+
+The 40 other slabs fail the linearity screen in both directions. [UpPart #19](https://github.com/pzfreo/uppart/issues/19#issuecomment-8061146709) has a narrower midpoint control. Keep two-call drafted angles separate. Investigate affine maps of cylinders and cones, multi-edge selections and unequal setbacks next.
+
 The 08:31 UTC [GitHub refresh](evidence/discovery/dec25/README.md#0831-utc-refresh) found no further matching files across 49 tracked repositories and four new leads.
+
+## Previous wheel milestones
 
 [Round 57](observed/families/coverage/README.md#partdown-2-round-57)
 and round 56 added 30 strict passes on c310fa9 across 18 pilots and 12 expansion cases. All 198 programs replayed at 1e-7.
@@ -18,8 +29,6 @@ Combined remains **3,011/5,217**. The **1,047 isolated wins** comprise
 Across records 4,058 distinct IDs pass including 12 permitted refusals. Of 731 modelling gaps in 98 generators, 596 need evidence, 43 translations, 31 measurement work and 61 compiler fixes.
 
 Filed [UpPart #19](https://github.com/pzfreo/uppart/issues/19) with an [original control](diagnostics/saddle/issue.md) for a straight chamfer crossing a change of convexity. No scoring credit. Next check bilinear slabs and drafted angles.
-
-## Previous wheel milestones
 
 [Round 55](observed/families/coverage/README.md#partdown-2-round-55)
 added 19 strict passes on c310fa9. All nine pilots and ten expansion cases passed live and on replay. The three tangent transition groups are complete.

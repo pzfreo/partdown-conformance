@@ -107,6 +107,9 @@ def audit(index_only=False, generators=False):
     # Rounds grouped by geometry may cross the historical inventory.
     # Pin the exact old records for any such repeat, including failures.
     revisits = {
+        "round58": {
+            "chamfer-convexity-flips-along-an-edge-00a29a5e5ca089d4": ("round3", "unsupported"),
+        },
         "extend57": {
             "chamfer-eave-askew-over-a-rounded-rim-77e349bb0af7aca6": ("extend5", "unsupported"),
             "chamfer-eave-askew-over-a-rounded-rim-b88e03325882fd92": ("extend5", "unsupported"),
@@ -300,7 +303,7 @@ def audit(index_only=False, generators=False):
             trials[i] = (name, r["outcome"], r["result"], index.relative_to(ROOT))
             record = json.loads(index.read_text())
             assert record["case"] == i
-            if name in ("round51", "extend51", "round52", "extend52", "round53", "extend53", "round54", "extend54", "round55", "extend55", "round56", "extend56", "round57", "extend57"):
+            if name in ("round51", "extend51", "round52", "extend52", "round53", "extend53", "round54", "extend54", "round55", "extend55", "round56", "extend56", "round57", "extend57", "round58", "extend58"):
                 assert all("file" in step for step in record["steps"])
                 if i.startswith("fillet-pocket-floor-loop-tight-"):
                     last = record["steps"][-1]
@@ -311,6 +314,16 @@ def audit(index_only=False, generators=False):
             if name in coverage:
                 for file in files:
                     text = (index.parent / file).read_text()
+                    if name in ("round58", "extend58"):
+                        from families.ruled_edges import check
+                        check(text)
+                        op, = {s["op"] for s in record["steps"] if s.get("file") == file}
+                        if op in ("chamfer", "fillet"):
+                            assert i.startswith(op+"-")
+                            assert f"  finish = {op}(edges(" in text
+                        else:
+                            assert "  finish = " not in text
+                        continue
                     # R085a. Validate the two sketches exactly as sections.loft does.
                     suffix = "  body0 = loft([plan0,plan1])\n}\n"
                     if name in ("round7", "extend7") and text.endswith(suffix):

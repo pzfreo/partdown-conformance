@@ -1,0 +1,9 @@
+partdown 2
+part "Ruled sections" {
+  sketch low on yz(0.0) { a = polygon([[-12.0,0],[8.0,0],[8.0,10.0],[-12.0,10.0]]) }
+  sketch high on yz(10.0) { b = polygon([[-12.0,0],[8.0,0],[8.0,14.0],[-12.0,4.0]]) }
+  wedge = loft([low,high])
+  sketch far on yz(-10.0) { profile = rect(20.0,10.0,center:[-2.0,5.0]) }
+  base = extrude(far,10.0)
+  finish = chamfer(edges(near: [0.0,3.8735829209450845,10.0]),1.5)
+}

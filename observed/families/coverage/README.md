@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,047 isolated wins comprise the previous 343
-and 704 additional passes below. Of 1,729 combined unsupported IDs,
-1,018 now have a strict isolated win and 711 remain open. Another
+distinct strict wins outside the combined passes. The 1,058 isolated wins comprise the previous 343
+and 715 additional passes below. Of 1,729 combined unsupported IDs,
+1,029 now have a strict isolated win and 700 remain open. Another
 14 came from 14 refusals and 15 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 731 unresolved modelling cases.
-The historical family ledger contains 1,037 isolated wins because
+covers all 5,217 cases, leaving 720 unresolved modelling cases.
+The historical family ledger contains 1,048 isolated wins because
 10 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,163 IDs in the post-combined trials. A blank means no
+path for the 1,173 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -36,8 +36,8 @@ using the current controls while retaining each latest scored result.
 
 The [audit of the first 52 rounds](expansions52.md) reconciles the
 pilot triples, expansions and remaining cases sharing their generators.
-Of 731 open modelling IDs after round 57, 596 need language evidence,
-43 need translations and 31 need measurement investigation. The 61
+Of 720 open modelling IDs after round 58, 596 need language evidence,
+32 need translations and 31 need measurement investigation. The 61
 compiler blockers comprise 19 half-ellipse constructions under
 [#14](../../../diagnostics/ellipse-band/README.md) and two partial
 horn cuts under [#15](../../../diagnostics/horn-placements/README.md),
@@ -115,6 +115,40 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 58
+
+All three fillets and three chamfers across a change of convexity and
+three single-call drafted angles passed live and on replay at 1e-7.
+Both remaining convexity cases passed in the same two modes.
+
+For the four-by-four height net both clamped cubic knot vectors have
+one span. Every control height equals the bilinear function at (i/3,j/3).
+The cubic Bernstein basis sums to one and reproduces its linear parameter,
+so the tensor surface equals that function exactly. Loft the two end
+polygons on parallel yz planes. The flat box shares the entire first
+section and leaves the selected straight top edge. Preserve each supplied
+witness and scalar. The [midpoint control](../../../diagnostics/saddle/issue.md)
+is a separate compiler failure. It gives no reason to reject every edge
+with a change in convexity.
+
+For each drafted arm, intersect the plane triples and check the eight
+vertices, twelve edges, six faces and rectangular caps. Convexity gives
+the hull of the cap rectangles. Their matching sides vary linearly with
+height. The two arms have common lower bounds and the same strict ordering
+of opposite sides at both ends, so their union has the interpolated L
+section everywhere. Use the [two-section loft](round7/outcomes.csv).
+Verify a bijection between the supplied points and the twelve cap and
+six upright edge midpoints before [rounding the whole feature](../../../diagnostics/all-edges/issue.md).
+The three two-call variants have different radii and remain separate.
+
+The 40 standalone slab inputs fail the same linearity screen. For each
+row and then each column compare control j to endpoint interpolation at
+the cubic Greville abscissa (k[j+1]+k[j+2]+k[j+3])/3. Take the maximum
+absolute residual per direction, then the smaller of the two. The minimum
+over the 40 nets exceeds 1.64 mm. Uniqueness of B-spline coefficients
+rules out linear interpolation in either given direction. This screen
+uses only input data and gives no scoring credit.
 
 ## Partdown 2 round 57
 
