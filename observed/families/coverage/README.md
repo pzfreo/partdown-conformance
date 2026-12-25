@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 956 isolated wins comprise the previous 343
-and 613 additional passes below. Of 1,729 combined unsupported IDs,
-927 now have a strict isolated win and 802 remain open. Another
+distinct strict wins outside the combined passes. The 972 isolated wins comprise the previous 343
+and 629 additional passes below. Of 1,729 combined unsupported IDs,
+943 now have a strict isolated win and 786 remain open. Another
 14 came from 14 refusals and 15 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 822 unresolved modelling cases.
-The historical family ledger contains 946 isolated wins because
+covers all 5,217 cases, leaving 806 unresolved modelling cases.
+The historical family ledger contains 962 isolated wins because
 10 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,113 IDs in the post-combined trials. A blank means no
+path for the 1,129 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -34,13 +34,14 @@ See [round 50](#partdown-2-round-50) for the first results with the
 new wheel. The [live ledger](open.csv) classifies the next obstacle
 using the current controls while retaining each latest scored result.
 
-Of 822 open modelling IDs after round 51, 630 need language evidence,
-144 need translations, 29 need measurement investigation and 19 need
+Of 806 open modelling IDs after round 52, 630 need language evidence,
+128 need translations, 29 need measurement investigation and 19 need
 the half-ellipse construction blocked by [#14](../../../diagnostics/ellipse-band/README.md).
 In round 50 the 42 cases moved from old compiler blockers to translation work
 include 36 ellipse cases, four tight pockets and two partial horns.
 No credit was awarded for passing an issue control. The
-[round 51 recordings](#partdown-2-round-51) resolved 14 of those 42.
+[round 51](#partdown-2-round-51) and [round 52](#partdown-2-round-52)
+recordings resolved 30 of those 42.
 
 ### Historical breakdown after round 49
 
@@ -108,6 +109,51 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 52
+
+The [nine pilots](round52/outcomes.csv) passed live and on standalone
+replay at 1e-7 with [c310fa9](../../../diagnostics/c310/README.md).
+For semiaxes a ≥ b, sort by treatment size d divided by the minimum
+curvature radius b²/a. Take the lowest, upper middle and highest in
+each generator. Both plate samples include a boss and a through hole.
+The tightest rim chamfer reaches 99.9999% of that radius.
+
+The [translator](../oval_treatments.py) uses the exact quarter conics
+from [round 51](#partdown-2-round-51). It checks the witness against
+the ellipse in local coordinates. A free rim lies at extrusion height.
+For a boss the witness lies at the start of the extrusion on the plate
+top. For a hole the cutter crosses that plane strictly between its ends.
+The witness must be interior to the plate footprint in both cases.
+
+For perimeter L the area swept out to normal distance u is Lu + πu²
+outside and Lu − πu² inside, by integrating the offset length L ± 2πu.
+The inward offset stays below the minimum curvature radius. Integrating
+the band in height z from 0 to d gives the volume change in magnitude.
+An equal chamfer has u = d − z, giving Ld²/2 ± πd³/3. For a quarter
+round u = d − √(d² − (d − z)²), giving Ld²(1 − π/4) + πd³(5/3 − π/2)
+for the exterior band. A boss gains the exterior band, a bore loses
+it and a free rim loses the interior band. These geometric checks
+justify the construction independently of the unchanged judge.
+
+Public Partdown 2 selector evidence, with commits pinned in the links
+
+- [cell_door.part.txt, lines 14–21](https://github.com/YiannisBourkelis/autoptis/blob/4d02ad98e0f0fb1afeb032112c97254fdfded792/hardware/case/source/cell_door.part.txt#L14-L21)
+  uses `chamfer(edges(near: ...), ...)` on a bore (2026-12-23 UTC, MIT).
+- [n_post.part.txt, lines 7–9](https://github.com/jeffersonpikejr/deadfall/blob/74f2a2eda0c92a7e082ec7461ec5680c570da6f3/art/models/nature/n_post.part.txt#L7-L9)
+  uses `chamfer(edges(post.end, post.sides), 3.4)` (2026-12-22 UTC, MIT).
+- See the earlier [near fillet](../../../diagnostics/near/issue.md) and
+  [ellipse dimensions](../../../diagnostics/ellipse/issue.md) evidence.
+
+[All seven remaining cases](extend52/outcomes.csv) also passed live
+and on replay at 1e-7. The 64 standalone files cover all 88 requests
+including repeated calls. All 16 IDs were previously unsupported.
+
+| Generator | Pilot passes | Expansion passes | Total |
+|---|---:|---:|---:|
+| Elliptical prism rim chamfers | 3 | 5 | 8/8 |
+| Elliptical foot and hole chamfers | 3 | 1 | 4/4 |
+| Elliptical foot and hole fillets | 3 | 1 | 4/4 |
 
 ## Partdown 2 round 51
 

@@ -236,6 +236,9 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
+    if batch == "round52":
+        from families.oval_treatments import render as treatments
+        return treatments(req)
     if batch == "round51":
         from families.oval_loops import render as oval_loops
         return oval_loops(req)

@@ -8,6 +8,17 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 52](observed/families/coverage/README.md#partdown-2-round-52)
+closed all 16 cases across elliptical rim chamfers and elliptical foot and hole fillets and chamfers. All nine pilots and seven expansion cases passed live and on standalone replay at 1e-7 with c310fa9. All 88 requests have programs. No new UpPart defect was observed.
+Combined remains **3,011/5,217**. The **972 isolated wins** comprise
+943 unsupported, 14 refusals and 15 failures. Remaining gaps are
+786 unsupported, 0 uncredited refusals and 20 failures, plus 428 exclusions.
+Across the combined and isolated records, 3,983 distinct IDs pass, including 12 permitted refusals. The 806 open modelling cases span 112 generators. Of these, 630 need language evidence, 128 need translations, 29 need measurement work and 19 remain blocked on the half-ellipse route in UpPart #14. The 23 diagnostic reader recoveries remain uncredited.
+
+Next sample three cases each from pipe tee chamfers, post holes in leaning walls and posts sunk into leaning walls. Reuse the point selector only after identifying the contact branch. Check both tee setbacks independently and keep unequal elliptical drum setbacks separate.
+
+## Previous wheel milestones
+
 [Round 51](observed/families/coverage/README.md#partdown-2-round-51)
 closed all three families. Nine pilots and five expansion cases passed at 1e-7 live and on standalone replay with c310fa9.
 Combined remains **3,011/5,217**. The **956 isolated wins** comprise
@@ -19,14 +30,6 @@ The archived pocket tests include both sphere subtractions for Q4.
 The initial pilot skipped the second cut and was superseded by a
 complete live recording and replay. All 114 requests have files.
 No new compiler defect was established in round 51.
-
-Next investigate elliptical rim chamfers, elliptical foot and hole
-fillets, and elliptical foot and hole chamfers. Check public selector
-evidence for the chamfers before sampling. Keep unequal setbacks on
-elliptical drums separate. UpPart #14 remains relevant to clipping
-a half-ellipse for spheroids.
-
-## Previous wheel milestones
 
 [Round 50](observed/families/coverage/README.md#partdown-2-round-50)
 closed all 20 pipe tee, leaning cylinder foot and slant-cut rim cases on c310fa9. All passed live and on standalone replay at 1e-7.

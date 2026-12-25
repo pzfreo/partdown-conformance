@@ -239,7 +239,7 @@ def audit(index_only=False, generators=False):
             trials[i] = (name, r["outcome"], r["result"], index.relative_to(ROOT))
             record = json.loads(index.read_text())
             assert record["case"] == i
-            if name in ("round51", "extend51"):
+            if name in ("round51", "extend51", "round52", "extend52"):
                 assert all("file" in step for step in record["steps"])
                 if i.startswith("fillet-pocket-floor-loop-tight-"):
                     last = record["steps"][-1]
@@ -257,6 +257,18 @@ def audit(index_only=False, generators=False):
                         assert text.count("  sketch ") == 2
                         assert all(f"  sketch plan{n} on xy(" in text for n in range(2))
                         text = text[:-len(suffix)] + "}\n"
+                    if name in ("round52", "extend52"):
+                        from families.oval_treatments import check
+                        check(text)
+                        ops = {s["op"] for s in record["steps"] if s["file"] == file}
+                        op, = ops
+                        if op in ("chamfer", "fillet"):
+                            assert i.startswith(op + "-")
+                            selector = "near:" if "-foot-and-hole-" in i else "body0.end,"
+                            assert f"  finish = {op}(edges({selector}" in text
+                        else:
+                            assert "  finish = " not in text
+                        continue
                     if name in ("round51","extend51"):
                         from families.oval_loops import check
                         check(text)
