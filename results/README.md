@@ -2,17 +2,17 @@
 
 ## Current position
 
-**1,703 cases reviewed across 54 complete families.** All cases passed in
-37 families. The [family table](families.csv) accounts for every ID,
-including the 3,514 still untested. Rebuild with
+**2,497 cases tested across 96 complete families.** All cases passed in
+70 families. The [family table](families.csv) accounts for every ID,
+including the 2,720 still untested. Rebuild with
 `cargo run --locked --release --example status >results/families.csv`.
 These selections are deliberate and cannot predict the full-suite score.
 
 | Reviewed outcome | Cases | Evidence |
 |---|---:|---|
-| Pass | 1,284 | Original judge checks at 1e-7, subject to the review below |
+| Pass | 1,910 | Original checks including required and permitted refusals |
 | PartUp issue | 245 | Five reproducible limitations |
-| Partdown expressivity issue | 171 | 81 profiles and 90 solid edits with insufficient public evidence |
+| Partdown expressivity issue | 339 | 81 profiles, 90 solid edits and 168 blends with insufficient public evidence |
 | Under review | 3 | Two near-coincident boxes and one point-classification disagreement |
 
 | PartUp issue | Affected IDs |
@@ -23,7 +23,7 @@ These selections are deliberate and cannot predict the full-suite score.
 | [#97 Shell opening](https://github.com/pzfreo/partup/issues/97) | 24 |
 | [#96 Empty intermediate Booleans](https://github.com/pzfreo/partup/issues/96) | 5 |
 
-The current raw Springcraft marks are 1,286 passes, 24 failures, 364
+The current raw Springcraft marks are 1,912 passes, 24 failures, 532
 unsupported and 29 refused. The two additional raw passes are preserved
 in the ledger. Both have independently demonstrated reversed operands.
 
@@ -68,6 +68,26 @@ presuming the cause. Timings are incidental and vary across machines.
 | [Pilot 16](pilot16/selection.ids) and [expansion](round16/selection.ids) | Boundary classification, bounding boxes and stacked boxes | 9 + 71 |
 | [Pilot 17](pilot17/selection.ids) and [expansion](round17/selection.ids) | Solid and face offsets, unequal chamfers | 9 + 81 |
 | [Pilot 18](pilot18/selection.ids), [fillets](round18/selection.ids) and [shells](round18b/selection.ids) | Rounded prisms, fillet chains and opening a rounded extrusion | 9 + 42 + 21 |
+| [Pilot 19](pilot19/selection.ids) and [expansion](round19/selection.ids) | Half-thickness plates, slight kinks and extreme angles | 9 + 75 |
+| [Pilot 20](pilot20/selection.ids) and [expansion](round20/selection.ids) | Torus half-space, cone apex and touching spheres | 9 + 51 |
+| [Pilot 21](pilot21/selection.ids) and [expansion](round21/selection.ids) | Drilled plates, flush bores and islands | 9 + 51 |
+| [Pilot 22](pilot22/selection.ids) and [expansion](round22/selection.ids) | Combined calls, top loops after corners and chamfer edges | 9 + 51 |
+| [Pilot 23](pilot23/selection.ids) and [expansion](round23/selection.ids) | Cuts through fillets, adjacent chamfers and L-shaped unions | 9 + 51 |
+| [Pilot 24](pilot24/selection.ids) and [expansion](round24/selection.ids) | Mixed corners, tight fillet chains and rounded boxes | 9 + 51 |
+| [Pilot 25](pilot25/selection.ids) and [expansion](round25/selection.ids) | Steinmetz intersections, near intersections and sphere clusters | 9 + 55 |
+| [Pilot 26](pilot26/selection.ids) and [expansion](round26/selection.ids) | Opened L prisms, pattern rims and limiting fillet radii | 9 + 51 |
+| [Pilot 27](pilot27/selection.ids) and [expansion](round27/selection.ids) | [Conic, face and G2 blends](../evidence/blend-gaps.md#round-27) | 9 + 63 |
+| [Pilot 28](pilot28/selection.ids) and [expansion](round28/selection.ids) | Touching curved profiles, keys in pockets and clearances | 9 + 27 |
+| [Pilot 29](pilot29/selection.ids) and [expansion](round29/selection.ids) | [Setbacks, G2 setbacks and full rounds](../evidence/blend-gaps.md#round-29) | 9 + 51 |
+| [Pilot 30](pilot30/selection.ids) and [expansion](round30/selection.ids) | [Variable radius on straight, vanishing and curved edges](../evidence/blend-gaps.md#round-30) | 9 + 27 |
+| [Pilot 31](pilot31/selection.ids) and [expansion](round31/selection.ids) | [Invalid edits, invalid sizes and over-limit fillets](pilot31/README.md) | 9 + 37 |
+| [Pilot 32](pilot32/selection.ids) and [expansion](round32/selection.ids) | Fillets along outer, turned and inner rims | 9 + 27 |
+
+Rounds 19–32 add 794 cases. Of these, 580 passed at 1e-7, 43 passed
+by required refusal and three by permitted refusal. The 32 half-thickness
+plate cases all produced measurable fillets. The other 168 requests
+need additional blend controls. The [original round 31 pilot](pilot31/before-correction/record.json)
+is retained separately from its corrected repeat and counted only once.
 
 Each pilot takes sorted IDs at zero-based positions 0, floor(n/2) and n−1
 per family. The first pilot also has an independent replay. Expansions

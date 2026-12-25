@@ -392,3 +392,66 @@ fn shell_witness_is_in_the_planar_cap() {
     }
     assert_eq!(count, 24);
 }
+
+#[test]
+fn blend_evidence_matches_requested_controls() {
+    let mut counts = BTreeMap::new();
+    for round in [27, 29, 30] {
+        for prefix in ["pilot", "round"] {
+            for case in recorded_cases(&format!("{prefix}{round}")) {
+                assert_eq!(case["outcome"], "unsupported");
+                let edit = &case["feature"];
+                let points = edit["points"].as_array().unwrap().len();
+                let size = edit["size"].as_f64().unwrap();
+                let extra = edit["radii"][0].as_f64();
+                let act = edit["act"].as_str().unwrap();
+                match act {
+                    "fillet_conic" => {
+                        assert!(points > 0 && size > 0. && (0.0..1.0).contains(&extra.unwrap()))
+                    }
+                    "fillet_g2" => assert!(points > 0 && size > 0. && extra.unwrap() > 0.),
+                    "fillet_faces" => assert!(points == 2 && size > 0.),
+                    "fillet_setback" | "fillet_setback_g2" => {
+                        assert!(points == 3 && extra.unwrap() > size)
+                    }
+                    "full_round" => assert!(points == 3 && size == 0.),
+                    "fillet_variable" => assert!(points == 2 && size != extra.unwrap()),
+                    _ => panic!("unreviewed edit {act}"),
+                }
+                *counts.entry(round).or_insert(0) += 1;
+            }
+        }
+    }
+    assert_eq!(counts, BTreeMap::from([(27, 72), (29, 60), (30, 36)]));
+}
+
+#[test]
+fn invalid_finish_retest_preserves_requests() {
+    let old = recorded_cases("pilot31/before-correction");
+    let new = recorded_cases("pilot31");
+    assert_eq!((old.len(), new.len()), (9, 9));
+    let mut changed = 0;
+    for (before, after) in old.iter().zip(&new) {
+        for field in ["id", "a", "feature"] {
+            assert_eq!(before[field], after[field]);
+        }
+        if before["outcome"] != after["outcome"] {
+            assert_eq!(before["outcome"], "unsupported");
+            assert_eq!(before["feature"]["act"], "chamfer");
+            assert!(before["feature"]["size"].as_f64().unwrap() <= 0.);
+            changed += 1;
+        }
+    }
+    assert_eq!(changed, 3);
+    let mut required = 0;
+    let mut allowed = 0;
+    for case in new.into_iter().chain(recorded_cases("round31")) {
+        assert_eq!(case["outcome"], "pass");
+        match case["result"].as_str().unwrap() {
+            "refused-as-required" => required += 1,
+            "refused-as-allowed" => allowed += 1,
+            other => panic!("unexpected result {other}"),
+        }
+    }
+    assert_eq!((required, allowed), (43, 3));
+}

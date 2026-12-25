@@ -1,5 +1,38 @@
 # Handover
 
+## Rounds 25–32, 25 December 2026 UTC
+
+[Ledger](results/README.md) now covers 2,497 IDs in 96 complete families.
+1,910 passed review, 245 reproduce five PartUp issues, 339 lack an
+established expression and three remain under review. 2,720 untested.
+Rounds 25–32 add 196 passes at 1e-7, 46 passes for refusals and 168
+[blend evidence gaps](evidence/blend-gaps.md). Springcraft reports no
+new failures requiring a second reading in rounds 19–32.
+
+[Round 31](results/pilot31/README.md) isolated a harness error for
+nonpositive finish sizes. The original pilot remains available. Three
+positive controls compiled. The corrected worker recognises only an
+exact diagnostic for the named nonpositive finish. The unchanged judge
+accepted 43 required and three permitted refusals across these families.
+
+Offline verification reproduced the family ledger and 16,406 programs.
+Both live reader controls passed. No full benchmark, CI or push.
+Next try post-on-a-ball, rod-nodes and restarted-extrusions, then the
+three fillet-onto-an-earlier-round families. Use the series command
+described in README.md to avoid regenerating inputs between selections.
+
+## Rounds 19–24, 25 December 2026 UTC
+
+All 384 cases passed at 1e-7, including the 32 plates at half thickness.
+The limit rule allows a refusal in some cases. The reports show completed
+fillets on these plates in both placements. Other families cover Boolean
+contact, repeated drilling, chained edits and mixed corners. Each expansion
+excludes its nine pilots. Compared every checked-in primary program in
+these selections with its compiled input by SHA-256.
+
+The new series command reuses the immutable Springcraft input list.
+Each request has its own judge, calibration, worker and archive.
+
 ## Rounds 12–18, 25 December 2026 UTC
 
 [Current ledger](results/README.md) covers 1,703 IDs across 54 complete

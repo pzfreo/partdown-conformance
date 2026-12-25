@@ -31,8 +31,15 @@ type ResultBox<T> = Result<T, Box<dyn std::error::Error>>;
 
 fn selected_cases(ids: &str) -> ResultBox<Vec<Case>> {
     let selected = selection(ids)?;
-    let mut all = cases()?;
-    all.retain(|c| selected.contains(&c.id));
+    // Reuse only the immutable upstream input catalogue. Every selection
+    // gets fresh owned cases, calibration, worker, judge and output tree.
+    static INPUTS: std::sync::OnceLock<Result<Vec<Case>, String>> = std::sync::OnceLock::new();
+    let inputs = INPUTS.get_or_init(cases).as_ref().map_err(Clone::clone)?;
+    let all: Vec<_> = inputs
+        .iter()
+        .filter(|c| selected.contains(&c.id))
+        .cloned()
+        .collect();
     if selected.len() != all.len() {
         return Err("unknown case ID".into());
     }
@@ -145,14 +152,37 @@ fn run_cli(ids: &str, dir: &Path, opts: &[String]) -> ResultBox<()> {
     Ok(())
 }
 
+fn run_request(args: &[String]) -> ResultBox<()> {
+    match args {
+        [mode, old, dir] if mode == "second-opinion" => {
+            opinion::compare(Path::new(old), Path::new(dir))
+        }
+        [mode, ids, dir, opts @ ..] if mode == "run" => run_cli(ids, Path::new(dir), opts),
+        _ => Err(concat!(
+            "expected run IDS NEW_DIR [--replay DIR] [--step-input] ",
+            "or second-opinion RECORDED_DIR NEW_DIR"
+        )
+        .into()),
+    }
+}
+
 fn main() -> ResultBox<()> {
     let args = env::args().skip(1).collect::<Vec<_>>();
-    match args.as_slice(){
-        [mode,old,dir] if mode=="second-opinion"=>opinion::compare(Path::new(old),Path::new(dir))?,
-        [mode,path] if mode=="export"=>corpus::export(&cases()?,Path::new(path))?,
-        [mode,ids,dir,opts @ ..] if mode=="run"=>run_cli(ids,Path::new(dir),opts)?,
-        [mode,ids,out,command @ ..] if mode=="judge" && !command.is_empty()=>judge(&selected_cases(ids)?,Path::new(out),|_|command.to_vec())?,
-        _=>return Err("usage: partdown-corpus second-opinion RECORDED_DIR NEW_DIR | export NEW_FOLDER | run IDS NEW_DIR [--replay DIR] [--step-input] | judge IDS NEW_REPORT WORKER [ARGS...]".into()),
+    match args.as_slice() {
+        [mode] if mode == "series" => {
+            use std::io::{Write, stdin, stdout};
+            for line in stdin().lines() {
+                let request: Vec<String> = serde_json::from_str(&line?)?;
+                run_request(&request)?;
+                println!("Selection complete.");
+                stdout().flush()?;
+            }
+            Ok(())
+        }
+        [mode, path] if mode == "export" => Ok(corpus::export(&cases()?, Path::new(path))?),
+        [mode, ids, out, command @ ..] if mode == "judge" && !command.is_empty() => {
+            judge(&selected_cases(ids)?, Path::new(out), |_| command.to_vec())
+        }
+        _ => run_request(&args),
     }
-    Ok(())
 }

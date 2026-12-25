@@ -383,6 +383,16 @@ fn refusal(source: &Source, file: &Path, error: &str) -> R<Export> {
             return Ok(Export::Empty);
         }
     }
+    // PartUp validates finish dimensions before calling the kernel.
+    // Match only the exact diagnostic naming the rejected final edit.
+    if let Source::Edit(_, edit) = source
+        && matches!(edit.act, Act::Chamfer | Act::Fillet)
+        && edit.size <= 0.
+        && let Ok(name) = source.write(&mut Document::default(), &mut None)
+        && msg == format!("invalid edge finish {name}")
+    {
+        return Err(Refusal::invalid(msg));
+    }
     if msg.starts_with("kernel: invalid input:")
         || msg.starts_with("expected positive length")
         || msg.starts_with("expected positive sweep depth")
@@ -520,6 +530,52 @@ mod tests {
         assert_eq!(input, Some("opaque"));
         assert_eq!(d.finish().matches("import(").count(), 1);
         assert!(d.finish().contains("difference(solid0, solid0)"));
+    }
+
+    #[test]
+    fn invalid_finish_requires_matching_size_edit_and_diagnostic() {
+        for (size, act, diagnostic, expected) in [
+            (
+                -1.,
+                Act::Chamfer,
+                "invalid edge finish solid1",
+                Kind::Invalid,
+            ),
+            (0., Act::Fillet, "invalid edge finish solid1", Kind::Invalid),
+            (
+                1.,
+                Act::Fillet,
+                "invalid edge finish solid1",
+                Kind::Unsupported,
+            ),
+            (
+                0.,
+                Act::Shell,
+                "invalid edge finish solid1",
+                Kind::Unsupported,
+            ),
+            (
+                0.,
+                Act::Chamfer,
+                "invalid edge finish solid0",
+                Kind::Unsupported,
+            ),
+            (0., Act::Chamfer, "parse error", Kind::Unsupported),
+        ] {
+            let edit = Feature {
+                act,
+                size,
+                points: vec![[1., 0., 0.]],
+                pull: None,
+                radii: vec![],
+                matrix: None,
+            };
+            let source = Source::Edit(Rc::new(Source::Import("stock".into())), edit);
+            let error = refusal(&source, Path::new("input.part"), diagnostic)
+                .err()
+                .unwrap();
+            assert_eq!(error.kind, expected);
+        }
     }
 
     #[test]

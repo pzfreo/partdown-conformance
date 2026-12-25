@@ -20,11 +20,10 @@ For example, the 33 NIST programs use direct STEP import, which PartUp 0.2.4
 declines ([#80](https://github.com/pzfreo/partup/issues/80)).
 
 [Reviewed outcomes](results/README.md) follow the [three case outcomes](AGENTS.md#case-outcomes).
-Across 54 complete families, 1,284 cases passed review, 245 showed one of
-five PartUp issues and 171 lack an established Partdown expression. Three
-remain under investigation and 3,514 are untested. [Family counts](results/families.csv)
+Across 96 complete families, 1,910 cases passed review, 245 showed one of
+five PartUp issues and 339 lack an established Partdown expression. Three
+remain under investigation and 2,720 are untested. [Family counts](results/families.csv)
 keep all raw marks separate from reviewed outcomes.
-language limits.
 
 ## What gets compiled
 
@@ -101,6 +100,18 @@ cargo build --release --locked --bins
 cargo test --release --locked --test cli normal_cli_and_independent_reader -- --ignored
 target/release/partdown-corpus run pilot.ids target/record
 target/release/partdown-corpus run pilot.ids target/replay --replay target/record
+~~~
+
+To run multiple selections in one process, send one JSON argument array
+per line. Only the input catalogue is reused. Each selection gets its own
+calibration, worker and report. Wait for `Selection complete.` and inspect
+the pilot report before sending an expansion. The command stops on an
+invalid request. This example runs two previously reviewed pilot sets.
+
+~~~sh
+printf '%s\n' '["run","pilot.ids","target/first"]' \
+  '["run","results/pilot2/selection.ids","target/second"]' |
+  target/release/partdown-corpus series
 ~~~
 
 The [nine pilots](results/pilot/README.md) include three box pairs, three
