@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 45))
+ROUNDS = tuple(f"round{i}" for i in range(1, 46))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -199,7 +199,16 @@ def group44(i):
             "fillet-top-loop-with-tight-corners": "Tight top loops"}[i.rsplit("-",1)[0]]
 
 
+def group45(i):
+    with (HERE/"coverage/chains.csv").open() as f:
+        row, = (r for r in csv.DictReader(f) if r["id"]==i)
+    n = int(row["turns"])
+    assert i.startswith("fillet-chains-tight-") and 4 <= n <= 8
+    return "Four turns" if n==4 else "Five or six turns" if n<=6 else "Seven or eight turns"
+
+
 GEOMETRY = {
+    "round45": group45,
     "round44": group44,
     "round43": group43,
     "round42": group42,

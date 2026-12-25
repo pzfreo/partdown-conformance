@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 881 isolated wins comprise the previous 343
-and 538 additional passes below. Of 1,729 combined unsupported IDs,
-862 now have a strict isolated win and 867 remain open. Another
-14 came from 14 refusals and 5 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 897 unresolved modelling cases.
-The historical family ledger contains 871 isolated wins because
+distinct strict wins outside the combined passes. The 890 isolated wins comprise the previous 343
+and 547 additional passes below. Of 1,729 combined unsupported IDs,
+868 now have a strict isolated win and 861 remain open. Another
+14 came from 14 refusals and 8 from 35 failures. The [generator ledger](generators.csv)
+covers all 5,217 cases, leaving 888 unresolved modelling cases.
+The historical family ledger contains 880 isolated wins because
 10 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,056 IDs in the post-combined trials. A blank means no
+path for the 1,065 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -48,6 +48,22 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 45
+
+All [nine tight chains](round45/outcomes.csv) passed live and on
+standalone replay, including the spherical subtractions for the
+outside-zone volume. Group the [input outlines](chains.csv) by
+four, five to six, and seven to eight turns. In each group take
+the shortest, middle and tallest outstanding prisms by extrusion
+height. The one previously passing four-turn case stays untouched.
+
+Every profile has one closed tangent chain on its top. Use the
+[placed end and side selector](../placed_rims.py) from round 44,
+retaining each supplied arc and the requested radius even where
+the new round is wider than the upright. Springcraft allows the
+local transition to vary inside its prescribed balls. Its checks
+on the volume outside, contacts and smoothness stay intact.
 
 ## Partdown 2 round 44
 

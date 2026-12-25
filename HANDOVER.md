@@ -8,6 +8,13 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 45](observed/families/coverage/README.md#partdown-2-round-45)
+added nine strict passes across three sizes of tight chains. All nine repeated with the outside volume check.
+Combined remains **3,011/5,217**. The **890 isolated wins** comprise
+868 unsupported, 14 refusals and 8 failures. Remaining gaps are
+861 unsupported, 0 uncredited refusals and 27 failures, plus 428 exclusions.
+Expand to all ten remaining tight chains.
+
 Filed [UpPart #9](https://github.com/pzfreo/uppart/issues/9) for the
 [blind pocket floor and walls selector](diagnostics/pocket-rim/issue.md).
 The sharp pocket builds. The documented selector is rejected.
