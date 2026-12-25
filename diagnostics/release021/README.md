@@ -47,3 +47,14 @@ Reflection preserves volume and area. The reader gives respectively
 166.2187245302813 and 166.21872453028132 mm³, and areas
 195.77968022040278 and 195.7796802204027 mm². For a prescribed
 start profile rotate the source back through the full twist first.
+
+The [flat grid](../skin-grid/skin.part) from #17 now builds. At
+12 × 9 × 2 mm the expected volume is 216 mm³ and area is
+2(108 + 24 + 18) = 300 mm². The reader gives 216.00000000000003
+and 300.00000000000006 respectively. Raising only the two inner
+columns by 1 mm in [Ridge](../skin-grid/ridge.part) gives
+`skin requires a uniform planar rectangular grid`. This rules out
+direct use of the new grid support for curved slabs in this build.
+The [spline window](../spline-window/window.part) still needs a
+standalone outline (#55). The [101-turn sweep](../transverse-helix/long.part)
+still gives `invalid helix pitch or turn count` (#57).

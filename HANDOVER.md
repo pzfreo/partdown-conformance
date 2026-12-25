@@ -8,6 +8,8 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+Round 81 is running on 0.2.1 for nine circular lofts. No credits pending live and standalone agreement. The [flat skin check](diagnostics/release021/README.md) now returns the predicted volume and area. A curved grid is explicitly refused. The spline window and 101-turn controls remain blocked.
+
 [Round 80](observed/families/coverage/README.md#partdown-2-round-80)
 added four strict passes on 0.2.0. All three external spur gears and the internal gear passed. The two meshing unions timed out and three tips were refused in both modes.
 Combined remains **3,011/5,217**. The **1,277 isolated wins** comprise
