@@ -1,6 +1,6 @@
 """Operation tests. Never replace a requested finish by its resulting profile."""
 from families.contacts import append
-from families.followup import require
+from families.followup import add_tool, require
 from families.pivot import path
 from solids import local, shifted
 from translate import num, place, vec
@@ -65,21 +65,42 @@ def shell(p,f):
 
 def render(req):
     op = req.get("op")
+    if op in ("union","difference"):
+        return add_tool(render(req["a"]),req["b"],op=="difference")
     if req.get("action")=="draft":
         return draft(req["a"],req["points"],req["values"])
     if req.get("action")=="offset":
         d, = req["values"]
-        return offset(req["a"],d)
+        p = req["a"]
+        if p.get("action")=="offset":
+            # Minkowski addition is associative. Keep both actual sketch calls.
+            first, = p["values"]
+            require(first>0 and d>0 and p["a"]["kind"] in ("sphere","box"))
+            base = offset(p["a"],first+d)
+            return base.replace("parallel = offset(outline,"+num(first+d)+")",
+                                "initial = offset(outline,"+num(first)+")\n"
+                                "    parallel = offset(initial,"+num(d)+")")
+        if p.get("op")=="difference":
+            p = bore_profile(p["a"],p["b"])
+        return offset(p,d)
     if not op:
         return stock(req)
     if op in ("fillet","chamfer","shell"):
         f = req["feature"]
         require(op==f["act"] and f["size"]>0)
         if op=="shell":
-            return shell(req["a"],f)
+            p = req["a"]
+            if p.get("op")=="fillet":
+                require(p["a"]["kind"]=="box" and len(f["points"])==1)
+                cap = local(p["a"],f["points"][0])[2]
+                require(abs(cap-p["a"]["size"][2])<1e-8)
+                return render(p)[:-2]+f"  cup = shell(open:body0.top,wall:{num(f['size'])})\n}}\n"
+            return shell(p,f)
         require(f["points"])
         edges = " + ".join("edges(near: "+vec(pt)+")" for pt in f["points"])
-        return stock(req["a"])[:-2]+f"  finish = {op}({edges},{num(f['size'])})\n}}\n"
+        text = render(req["a"])
+        name = "second" if "  finish = " in text else "finish"
+        return text[:-2]+f"  {name} = {op}({edges},{num(f['size'])})\n}}\n"
     raise Gap("no direct command for this request")
 
 
@@ -221,3 +242,15 @@ def drilled(p,d):
         cup = path([0,far],[r,far],[r,z+sign*d],[0,z+sign*limit,u,z+sign*v])
         base = append(base,support,cup,op)
     return base
+
+def bore_profile(plate,pin):
+    from math import tau
+    require(plate["kind"]=="box" and pin["kind"]=="cylinder")
+    require(pin["frame"]["z"]==plate["frame"]["z"])
+    w,b,h = plate["size"]
+    x,y,z = local(plate,pin["frame"]["origin"])
+    require(z<0 and z+pin["height"]>h)
+    vertices = [[0,0],[w,0],[w,b],[0,b]]
+    outer = [dict(line=[a,c]) for a,c in zip(vertices,vertices[1:]+vertices[:1])]
+    bore = dict(arc=dict(center=[x,y],radius=pin["radius"],start=0,sweep=-tau))
+    return dict(kind="extrude",profile=[outer,[bore]],height=h,frame=plate["frame"])

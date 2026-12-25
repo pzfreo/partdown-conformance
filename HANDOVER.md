@@ -8,6 +8,9 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Direct variants](observed/direct/README.md) on 0.2.1 now have **335/336** strict passes in both modes. All 68 corner cases passed. Three more manifests cover sequences of feature edits, Boolean stock and follow-up operations. No duplicate geometry credit.
+
+
 [Direct variants](observed/direct/README.md) on 0.2.1 now have **267/268** strict passes in both modes. All 90 rim treatments passed. Three analytical controls qualify the next drilled and L-shaped offset pilots. No duplicate geometry credit.
 
 

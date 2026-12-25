@@ -36,7 +36,8 @@ def main():
             for row in csv.DictReader(f):
                 folder = HERE/manifest.stem/row["phase"]
                 if (folder/"outcomes.csv").is_file():
-                    variants[folder].append(row)
+                    for op in row["command"].split("+"):
+                        variants[folder].append(dict(row,command=op))
     direct = {}
     for folder,group in variants.items():
         with (folder/"outcomes.csv").open(newline="") as f:

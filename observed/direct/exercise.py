@@ -28,7 +28,7 @@ def audit(folder, rows, results):
         assert index["case"]==r["id"]
         command = r["command"]
         seen = set()
-        edits = 0
+        edits = set()
         for step in index["steps"]:
             if "file" not in step:
                 assert "unsupported" in step and results[r["id"]][0]!="pass"
@@ -43,15 +43,16 @@ def audit(folder, rows, results):
                 assert tool.startswith("partdown 2\n")
                 text += tool
                 seen.add(step["tool"])
-            if step["op"]==command:
-                edits += 1
-                if command=="draft":
+            if step["op"] in command.split("+"):
+                operation = step["op"]
+                edits.add(operation)
+                if operation=="draft":
                     assert re.search(r"= extrude\(plan\d+,[-.0-9]+,draft:[.0-9]+ deg\)",text)
                 else:
-                    assert re.search(r"^ +\w+ = "+command+r"\(",text,re.M)
+                    assert re.search(r"^ +\w+ = "+operation+r"\(",text,re.M)
         assert seen=={p.name for p in root.glob("*.part")}
         if results[r["id"]][0]=="pass":
-            assert edits and results[r["id"]][1]=="1e-7"
+            assert edits==set(command.split("+")) and results[r["id"]][1]=="1e-7"
 
 
 def run(manifest, root, phase):
