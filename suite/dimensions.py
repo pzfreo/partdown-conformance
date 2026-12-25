@@ -6,6 +6,7 @@ from math import tau
 import displacement
 import rolling
 import folds
+import plane_limits
 from protocol import serve
 from replay import Replay
 
@@ -113,6 +114,8 @@ def edit(p):
 
 
 def dimension(p):
+    if plane_limits.applies(p):
+        return plane_limits.diagnostic(p)
     if folds.family(p):
         return folds.diagnostic(p)
     if rolling.applies(p):
@@ -172,6 +175,8 @@ def dimension(p):
 def render(p):
     from worker import num, place
     dimension(p)
+    if plane_limits.applies(p):
+        return plane_limits.render(p)
     if folds.family(p):
         return folds.render(p)
     if rolling.applies(p):

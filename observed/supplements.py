@@ -26,6 +26,7 @@ def main():
                               ("rejections/fillets","unverified rejection policy","refused-as-required"),
                               ("rejections/profiles","unverified rejection policy","refused-as-required"),
                               ("rejections/displacement","unverified rejection policy","refused-as-required"),
+                              ("rejections/planes","unverified rejection policy","refused-as-required"),
                               ("rejections/folds","unverified rejection policy","refused-as-required"),
                               ("rejections/rolling","unverified rejection policy","refused-as-required"),
                               ("rejections/selectors","unverified rejection policy","refused-as-required"),
@@ -38,8 +39,10 @@ def main():
             assert live.keys()==replay.keys()=={i for i,r in selection.items() if r["phase"]==phase}
             for i in live:
                 assert i not in seen and exclusions[i]["exclusion"]==category
-                if sub=="rejections/folds" and (selection[i]["family"]=="Retrace" or
-                        selection[i]["family"]=="Dip" and not i.endswith("013117eb896de564")):
+                group=selection[i]["family"]
+                blocked=(sub=="rejections/folds" and (group=="Retrace" or
+                         group=="Dip" and not i.endswith("013117eb896de564")))
+                if blocked or (sub=="rejections/planes" and group=="Crossed outline"):
                     assert all((r[i]["outcome"],r[i]["result"])==("unsupported","unsupported")
                                for r in (live,replay))
                     continue

@@ -84,6 +84,20 @@ class TestDimensions(unittest.TestCase):
                 dimension(tube(r))
         self.assertNotIn("invalid",classify({"invalid":"unsupported: the region crosses itself"},None,True))
 
+    def test_plane_checks(self):
+        from math import pi
+        from rolling import WORLD
+        profile=[[dict(arc=dict(radius=2,center=[0,0],sweep=2*pi,start=0))]]
+        loft=dict(kind="through",frame=WORLD,profiles=[profile]*3,heights=[0,3,2])
+        self.assertEqual(dimension(loft)[0],"Loft order")
+        stock=dict(kind="box",frame=WORLD,size=[5,6,8])
+        draft=dict(op="direct",action="draft",points=[[0,3,4]],a=stock,values=[0,0,0,0,0,1,1.6])
+        self.assertEqual(dimension(draft)[0],"Side draft")
+        for req in (dict(loft,heights=[0,1,2]),dict(loft,frame=dict(WORLD,x=[-1,0,0])),
+                    dict(draft,points=[[1,3,4]]),dict(draft,values=[0,0,0,0,0,1,1.5])):
+            with self.assertRaises(ValueError):
+                dimension(req)
+
     def test_unregistered_dimensions(self):
         for p in (dict(kind="cylinder",radius=0,height=0),
                   dict(kind="extrude",height=1)):

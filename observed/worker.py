@@ -455,6 +455,10 @@ def run(request, cli, root, index, convert=None, record=None, render=None):
             dest.write_bytes(data)
 
     def diagnostic(message):
+        if os.getenv("PARTDOWN_B18")=="dimensions":
+            if (request.get("kind")=="through" and message=="loft sections must advance monotonically"
+                    or request.get("action")=="draft" and message=="draft needs one linear pull below 90 degrees"):
+                return {"invalid":message}
         if (os.getenv("PARTDOWN_B18")=="dimensions" and request.get("kind")=="sweep"
                 and message=="invalid tube solid"):
             return {"invalid":message}

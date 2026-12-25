@@ -177,3 +177,28 @@ IDs among four circular or elliptic dips, four bends and three retraces.
 Only the bends qualified for expansion.
 
 Run `python3 -B observed/rejections/check.py observed/rejections/folds audit folds`.
+
+## Plane order, draft and crossed outlines
+
+[Selection](planes/selection.csv) · [Pilot](planes/pilot/outcomes.csv) · [Expansion](planes/expand/outcomes.csv)
+
+PartUp 0.2.4 passed six pilots and ten additions live and standalone.
+Choose first, upper middle and last by ID for each group. The three
+crossed quadrilaterals produced unsupported diagnostics. Leave the
+fourth out of the expansion and award none of those IDs.
+
+The [loft generator](../../upstream/suite/src/generate.rs) deliberately
+lowers one section. Check the common frame is orthonormal and right-handed,
+then express each disk in that local frame with the original signed
+height. Never sort the list. The first world placement test stopped
+at an unsupported plane configuration and earned no credit. In the
+local frame the compiler explicitly diagnosed the reversal of direction.
+
+The [draft requests](../../upstream/suite/src/generate/limits.rs) pick
+the centre of the low-X wall, with the pull in +Z from z = 0. Extend
+the other three sides and clip to their original planes after draft.
+Beyond a quarter turn the rotated upward generator has negative
+vertical component. It cannot reach the top. Require the angle-specific
+diagnostic and a successful build of the original box.
+
+Run `python3 -B observed/rejections/check.py observed/rejections/planes audit planes`.

@@ -1,0 +1,8 @@
+partdown 2
+part "Plane limit" {
+  sketch layer0 on xy(0.0) { disk0 = circle(r:3.4745705973012107,center:[0.10545556955547453,-0.1034801011834996]) }
+  sketch layer1 on xy(3.495875402831669) { disk1 = circle(r:1.8140259618941763,center:[-0.029942606972175767,0.1077070914119741]) }
+  sketch layer2 on xy(6.730136796900059) { disk2 = circle(r:3.154729843831622,center:[-0.1372484417281301,-0.4308046316916846]) }
+  sketch layer3 on xy(6.052837746264183) { disk3 = circle(r:2.1786506959419785,center:[0.495123785779096,0.03248581063395384]) }
+  body = loft([layer0,layer1,layer2,layer3])
+}

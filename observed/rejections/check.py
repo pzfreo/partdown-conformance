@@ -37,11 +37,15 @@ def verify(folder, ids):
         assert len(entries) in (1,2)
         for entry in entries:
             assert "file" in entry and entry["op"] in (
-                "extrude", "cylinder", "box", "difference", "torus", "sweep", "move_faces","offset_faces","revolve","sphere","cone","fillet","shell","chamfer")
+                "extrude", "cylinder", "box", "difference", "torus", "sweep", "through", "draft", "move_faces","offset_faces","revolve","sphere","cone","fillet","shell","chamfer")
             assert (case/entry["file"]).read_text().startswith("partdown 2\n")
         if len(entries)==2:
             stock,edit = entries
             assert stock["op"] in ("box","extrude","cylinder","difference")
+            if edit["op"]=="draft":
+                after=(case/edit["file"]).read_text()
+                assert stock["op"]=="box" and "draft:" in after and "outside:true" in after
+                continue
             if edit["op"] in ("move_faces","offset_faces"):
                 after = (case/edit["file"]).read_text()
                 assert " - " in after and "extrude(" in after
@@ -52,7 +56,7 @@ def verify(folder, ids):
     return results[0]
 
 
-EXPANSION = {".":[2,2,2],"meridians":[1,1,2],"limits":[3,4,10],"selectors":[2,3,6],"fillets":[5,13],"profiles":[2,2],"displacement":[2,2,5],"rolling":[1,1],"folds":[1]}
+EXPANSION = {".":[2,2,2],"meridians":[1,1,2],"limits":[3,4,10],"selectors":[2,3,6],"fillets":[5,13],"profiles":[2,2],"displacement":[2,2,5],"rolling":[1,1],"folds":[1],"planes":[5,5]}
 
 
 def main(out, audit, series):
@@ -73,6 +77,8 @@ def main(out, audit, series):
             for mode in ("record", "replay"):
                 env = dict(os.environ, PARTDOWN_B18="dimensions", PARTDOWN_SUITE_MODE=mode,
                            PARTDOWN_TIMEOUT="60", PARTDOWN_CASES=str(folder/"cases"))
+                if series=="planes":
+                    env["PARTDOWN_SECTIONS_TRIAL"]="1"
                 if series=="folds":
                     env["PARTDOWN_HEALING_TRIAL"]="1"
                 arg = os.environ["PARTUP"] if mode=="record" else json.dumps(
@@ -88,7 +94,7 @@ def main(out, audit, series):
 
 if __name__ == "__main__":
     if not __debug__ or len(sys.argv) not in (3,4) or sys.argv[2] not in ("run","audit"):
-        raise SystemExit("usage: check.py output-folder run|audit [meridians|limits|selectors|fillets|profiles|displacement|rolling|folds]")
+        raise SystemExit("usage: check.py output-folder run|audit [meridians|limits|selectors|fillets|profiles|displacement|rolling|folds|planes]")
     series = sys.argv[3] if len(sys.argv)==4 else "."
     assert series in EXPANSION
     main(Path(sys.argv[1]).resolve(), sys.argv[2]=="audit",series)
