@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 855 isolated wins comprise the previous 343
-and 512 additional passes below. Of 1,729 combined unsupported IDs,
-843 now have a strict isolated win and 886 remain open. Seven wins came
+distinct strict wins outside the combined passes. The 864 isolated wins comprise the previous 343
+and 521 additional passes below. Of 1,729 combined unsupported IDs,
+852 now have a strict isolated win and 877 remain open. Seven wins came
 from 14 refusals and five from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 923 unresolved modelling cases.
-The historical family ledger contains 849 isolated wins because
+covers all 5,217 cases, leaving 914 unresolved modelling cases.
+The historical family ledger contains 858 isolated wins because
 six passes in rounds 27–28 lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,035 IDs in the post-combined trials. A blank means no
+path for the 1,043 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -48,6 +48,38 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 42
+
+[All nine cases](round42/outcomes.csv) passed at 1e-7 in the pinned
+judge on recording and standalone replay. The [translation](../screws.py)
+uses the same helical subtraction as round 41. The two compression
+springs use the split circular gap. The split washer turns through
+more than π but less than 2π. Clip the blank to the union of the
+two inward half planes at its ends and trim above and below the
+rectangular section for exactly that turn. There is no inter-turn gap.
+
+For three hex nuts and three socket screws the thread section is a
+trapezoid. At each radius the two flank heights L and H are affine.
+Check 0 < H−L < P at both radial limits. It holds throughout by
+linearity, so the gap from H to L+P is a simple trapezoid and adjacent
+turns do not overlap. For integer turns split the upper end into
+two half turns, as for the lower end. Trim the ridge to the cylinder
+and, where specified, the tip cone before adding the original stock.
+This union order preserves the overlap at the root and runout. Apply
+the subsequent countersinks, corner cuts or socket cuts in input
+order. The judge checks the resulting parts without an arbitrary
+rotation. The earlier unsupported spring recording remains in round 4.
+
+The updated [open ledger](open.csv) distinguishes a tested compiler
+blocker from a missing language rule. [UpPart #6](../../../diagnostics/ellipse/issue.md)
+blocks the ellipse profile for 55 proposed reductions. Four equal
+section lofts can use a 12 × 6 ellipse, 19 spheroids can use a half
+ellipse closed on its axis, and 32 rim or foot cases start with an
+elliptic prism. These are candidate uses. A parser fix alone does
+not prove they will pass. The general conic profiles use parabolic
+and hyperbolic arcs. The two helical gears twist a toothed planar
+section along the axis and therefore do not use this radial sweep.
 
 ## Partdown 2 round 41
 

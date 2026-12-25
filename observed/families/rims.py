@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 42))
+ROUNDS = tuple(f"round{i}" for i in range(1, 43))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -175,7 +175,13 @@ def group41(i):
     return "Long circular screws" if float(row["turns"]) > 2 else "Short circular screws"
 
 
+def group42(i):
+    return {"fasteners": "Spring hardware", "nut": "Internal threads",
+            "socket": "Socket screws"}[i.split("-")[1]]
+
+
 GEOMETRY = {
+    "round42": group42,
     "round41": group41,
     "round40": group40,
     "round39": lambda i: i.rsplit("-", 1)[0],

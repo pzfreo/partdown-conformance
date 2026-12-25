@@ -8,6 +8,13 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 42](observed/families/coverage/README.md#partdown-2-round-42)
+added nine strict replayed wins from the two springs, split washer, three hex nuts and three socket screws.
+Combined remains **3,011/5,217**. The **864 isolated wins** comprise
+852 unsupported, seven refusals and five failures. Remaining gaps are
+877 unsupported, seven refusals and 30 failures, plus 428 exclusions.
+Expand the internal threads to the fine-pitch nut. Then check the hex heads and remaining thread starts.
+
 Filed [UpPart #7](https://github.com/pzfreo/uppart/issues/7) for a
 [reproduced spline point-list parser rejection](diagnostics/spline-path/issue.md).
 The [114-source scan](evidence/discovery/README.md#follow-up-on-planar-profiles)

@@ -8,13 +8,13 @@ HERE = Path(__file__).resolve().parent/"coverage"
 EVIDENCE = "Insufficient language evidence"
 TRANSLATION = "Missing translation coverage"
 INFRA = "Conformance infrastructure problem"
+COMPILER = "Independently reproducible compiler defect"
 
 # A capability needed for a general solution, not an impossibility claim.
 EVIDENCE_GAPS = {
     "Spline boundaries": "Exact spline degree, control data, knots and endpoint behaviour",
     "Conic profiles": "Weighted conic or exact unequal-axis section",
     "Height fields": "Bicubic height field with its specified control net",
-    "Helices and threads": "Axial advance during rotation, pitch and end conditions",
     "Lofts": "Smooth section interpolation and correspondence",
     "Path sweeps": "Moving section frame, path and twist",
     "Variable or noncircular blends": "Radius law or specified conic or curvature-continuous section",
@@ -38,7 +38,9 @@ CONSTRUCTIONS = {
 SPECIAL = {
     "helices": (EVIDENCE, "Moved intersection requires a tilted helical tool. See round 41 and UpPart issue 5 for the additive alternative"),
     "lofts": (EVIDENCE, "Homothetic off-axis arcs need oblique conical faces"),
-    "lofts-equal-curved-sections": (EVIDENCE, "Exact 6 by 3 ellipse through shifted profile starts"),
+    "lofts-equal-curved-sections": (COMPILER, "UpPart #6 blocks the 12 by 6 ellipse extrusion for equal sections"),
+    "spheroids": (COMPILER, "UpPart #6 blocks a half ellipse revolved on its straight edge"),
+    "conic-profiles": (EVIDENCE, "Exact parabolic and hyperbolic arcs, beyond the ellipse profile"),
     "sweeps": (EVIDENCE, "Placed partial turns or a local trim that preserves the adjoining bend"),
     "blend-post-foot-on-a-ball-by-kind": (EVIDENCE, "G2 wall-to-sphere transition"),
     "fillet-square-hole-rim-in-a-ball": (EVIDENCE, "Conic blend at the sphere and pocket wall"),
@@ -87,6 +89,14 @@ def blocker(r, controls):
         if name in ("lemons-and-apples", "clear-inside-the-box"):
             return INFRA, "B9 ambiguous STEP point, inspect sheet selection and trims"
         return INFRA, "B15 ambiguous STEP point, inspect sheet selection and trims"
+    if name.startswith(("fillet-elliptic-", "chamfer-elliptic-", "chamfer-two-elliptic-")):
+        return COMPILER, "UpPart #6 blocks the initial ellipse. Subsequent edge treatments still need testing"
+    if family == "Helices and threads" and name != "helices":
+        if name.startswith("part-gear-helical-"):
+            return EVIDENCE, "Axially twisted gear profile with weighted flanks, beyond the round 42 screw construction"
+        if name.startswith("thread-runout-"):
+            return EVIDENCE, "A moved thread intersection needs a tilted helical tool as in round 41"
+        return TRANSLATION, "Adapt the round 42 trapezoidal thread to this stock and its finishing operations"
     if name in SPECIAL:
         return SPECIAL[name]
     if family in EVIDENCE_GAPS:
