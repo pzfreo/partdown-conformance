@@ -87,6 +87,24 @@ impl File {
         }
         Ok((Some(center), m))
     }
+    pub fn closest(&self, points: &[Point]) -> R<Vec<Point>> {
+        let mut line = format!("closest {TOLERANCE} {}", points.len());
+        for [x, y, z] in points {
+            write!(line, " {x} {y} {z}").unwrap();
+        }
+        let values: Vec<Point> = self.query(&line)?;
+        assert_eq!(values.len(), points.len());
+        Ok(values)
+    }
+    pub fn normal(&self, points: &[Point]) -> R<Vec<Option<Point>>> {
+        let mut line = format!("normal {TOLERANCE} {}", points.len());
+        for [x, y, z] in points {
+            write!(line, " {x} {y} {z}").unwrap();
+        }
+        let values: Vec<Option<Point>> = self.query(&line)?;
+        assert_eq!(values.len(), points.len());
+        Ok(values)
+    }
     pub fn classify(&self, points: &[Point]) -> R<Vec<Side>> {
         let mut line = format!("classify {TOLERANCE} {}", points.len());
         for [x, y, z] in points {

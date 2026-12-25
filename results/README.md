@@ -2,28 +2,28 @@
 
 ## Current position
 
-**3,431 cases assessed across 195 complete families.** All cases passed in
-108 families. The [family table](families.csv) accounts for every ID,
-including the 1,786 still untested. Rebuild with
+**3,553 cases assessed across 201 complete families.** All cases passed in
+113 families. The [family table](families.csv) accounts for every ID,
+including the 1,664 still untested. Rebuild with
 `cargo run --locked --release --example status >results/families.csv`.
 These selections are deliberate and cannot predict the full-suite score.
 
 | Reviewed outcome | Cases | Evidence |
 |---|---:|---|
-| Pass | 2,493 | Original checks including required and permitted refusals |
+| Pass | 2,608 | Original checks including required and permitted refusals |
 | PartUp issue | 29 | Two reproducible limitations |
 | Partdown expressivity issue | 891 | 339 earlier gaps, 24 smooth lofts and 528 profile, stock and editing requests |
-| Under review | 18 | Two near-coincident boxes and 16 classification disagreements |
+| Under review | 25 | Two near-coincident boxes, 16 classification disagreements and seven unresolved revolutions |
 
 | PartUp issue | Affected IDs |
 |---|---:|
 | [#97 Shell opening](https://github.com/pzfreo/partup/issues/97) | 24 |
 | [#96 Empty intermediate Booleans](https://github.com/pzfreo/partup/issues/96) | 5 |
 
-The latest raw marks are 2,517 passes, 18 failures, 867 unsupported
+The latest raw marks are 2,632 passes, 25 failures, 867 unsupported
 and 29 refused. [PartUp 0.2.5](partup-025.md) passed 216 of the 245
 previous compiler issue cases, including all STEP imports, parallel lofts
-and placed revolutions in those selections. Rounds 34–65 add 886 cases on 0.2.5.
+and placed revolutions in those selections. Rounds 34–67 add 1,008 cases on 0.2.5.
 Of the raw passes, 24 [smooth lofts](pilot44/README.md) have measurable
 creases at interior sections. Q11 was skipped. These cases remain in
 the expressivity count pending evidence for smooth interpolation.
@@ -119,6 +119,8 @@ presuming the cause. Timings are incidental and vary across machines.
 | [Pilot 63](pilot63/selection.ids) and [expansion](round63/selection.ids) | Turned spline rims and prism chamfers | 9 + 11 |
 | [Pilot 64](pilot64/selection.ids) and [expansion](round64/selection.ids) | Intersecting splines and sharp corners | 9 + 13 |
 | [Pilot 65](pilot65/selection.ids) and [expansion](round65/selection.ids) | Loft caps and sharp spline wall corners | 9 + 6 |
+| [Pilot 66](pilot66/README.md) and [expansion](round66/selection.ids) | Surface normals, long chains and revolved arcs | 9 + 67 |
+| [Pilot 67](pilot67/README.md) and [expansion](round67/selection.ids) | Nearest points on placed solids, in holes and beyond cone tips | 9 + 37 |
 
 Round 44 corrected a [loop-order translation error](pilot44/README.md).
 All eight holed sections passed after correction. Rounds 45–65 document

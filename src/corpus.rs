@@ -179,8 +179,10 @@ impl Entry {
         }
         // Springcraft builds operand A only, then queries the exported solid.
         // The point list and expected bounds stay exclusively in the judge.
-        if x.bbox.is_some() || !x.sides.is_empty() {
-            self.request = if x.bbox.is_some() {
+        if !x.closest.is_empty() || x.bbox.is_some() || !x.sides.is_empty() {
+            self.request = if !x.closest.is_empty() {
+                "closest"
+            } else if x.bbox.is_some() {
                 "bounding_box"
             } else {
                 "classify"
@@ -191,7 +193,6 @@ impl Entry {
             return Ok(());
         }
         for (active, op) in [
-            (!x.closest.is_empty(), "closest"),
             (x.split.is_some(), "split"),
             (x.section.is_some(), "section"),
             (x.curvature.is_some(), "curvature"),
@@ -226,8 +227,19 @@ impl Entry {
         if x.mirror.is_some() {
             return self.unsupported("mirror join");
         }
-        if x.normals.is_some() {
-            return self.unsupported("normal");
+        if let Some(n) = &x.normals {
+            self.request = "normal".into();
+            let a = d.shape(&c.a, true)?;
+            if let Some(op) = n.op {
+                self.add("a", d.clone());
+                let mut right = Document::default();
+                right.shape(&c.b, true)?;
+                self.add("b", right);
+                let b = d.shape(&c.b, true)?;
+                d.boolean(op, &a, &b);
+            }
+            self.add("solid", d);
+            return Ok(());
         }
         if let Some(l) = &x.loft {
             self.request = "loft_through".into();

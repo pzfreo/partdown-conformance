@@ -1,5 +1,19 @@
 # Handover
 
+## Rounds 66 and 67, 25 December 2026 UTC
+
+[Normals](results/pilot66/README.md) and [nearest points](results/pilot67/README.md)
+now use the exported STEP. Reproduce round 66 with `--normals` and 67 with
+`--normals --closest`. Earlier selections preserve their recorded flags.
+Both live cylinder controls passed. All 394 published input files matched.
+Of 122 cases, 115 passed at 1e-7. Seven apple intersections had ambiguous
+Quiddity classifications. OCCT timed out before classification on all seven.
+Keep all under review. No full benchmark, CI or push.
+
+The mixed-version ledger covers 3,553 cases in 201 complete families.
+2,608 passed, 29 reproduce PartUp issues, 25 await diagnosis, 891 need
+a fresh language evidence review and 1,664 remain untested.
+
 ## Rounds 44–65, 25 December 2026 UTC
 
 Added 572 IDs across 66 families. The [latest ledger](results/README.md)
@@ -23,12 +37,6 @@ spline requests are archived separately. Verified selection positions,
 family membership, missing input features, loft volumes, normal witnesses
 and all 16,406 generated files. Both live controls passed.
 
-Next investigate the 40 normal queries as measurement work. Quiddity
-0.7.3 exposes surface parameters, face domains and oriented face normals.
-Account for trims, creases, poles and off-surface points. Enabling this
-capability also affects B31 and Q11, so preserve the previous toolchain
-settings with their scores. For the next pilots consider normals,
-long-chains and lemons-and-apples. No modelling outside Partdown.
 ## Rounds 34–43, 25 December 2026 UTC
 
 Added 314 cases in 30 families on PartUp 0.2.5. All 1,139 checked-in

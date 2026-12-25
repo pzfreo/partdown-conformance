@@ -79,10 +79,14 @@ fn judge(all: &[Case], out: &Path, command: impl Fn(usize) -> Vec<String> + Sync
 
 fn run_cli(ids: &str, dir: &Path, opts: &[String]) -> ResultBox<()> {
     let mut step = false;
+    let mut normals = false;
+    let mut closest = false;
     let mut replay = None;
     let mut args = opts.iter();
     while let Some(arg) = args.next() {
         match arg.as_str() {
+            "--closest" => closest = true,
+            "--normals" => normals = true,
             "--step-input" => step = true,
             "--replay" => replay = Some(Path::new(args.next().ok_or("missing previous run")?)),
             _ => return Err(format!("unexpected argument {arg}").into()),
@@ -105,8 +109,19 @@ fn run_cli(ids: &str, dir: &Path, opts: &[String]) -> ResultBox<()> {
         if fs::read_to_string(old.join("order.ids"))? != order {
             return Err("replay selection differs".into());
         }
-        if !old.join("report.json").is_file() {
-            return Err("missing previous report".into());
+        let previous: serde_json::Value =
+            serde_json::from_slice(&fs::read(old.join("report.json"))?)?;
+        let missing = previous["unsupported"]
+            .as_array()
+            .ok_or("missing capability list")?;
+        for (op, enabled, flag) in [
+            ("closest", closest, "--closest"),
+            ("normal", normals, "--normals"),
+            ("read_step", step, "--step-input"),
+        ] {
+            if missing.iter().any(|item| item == op) == enabled {
+                return Err(format!("replay setting for {flag} differs from the recording").into());
+            }
         }
     }
     if let Some(parent) = dir.parent() {
@@ -126,6 +141,12 @@ fn run_cli(ids: &str, dir: &Path, opts: &[String]) -> ResultBox<()> {
             "--archive".into(),
             dir.join(&label).display().to_string(),
         ];
+        if closest {
+            cmd.push("--closest".into());
+        }
+        if normals {
+            cmd.push("--normals".into());
+        }
         if step {
             cmd.push("--step-input".into());
         }
@@ -159,7 +180,7 @@ fn run_request(args: &[String]) -> ResultBox<()> {
         }
         [mode, ids, dir, opts @ ..] if mode == "run" => run_cli(ids, Path::new(dir), opts),
         _ => Err(concat!(
-            "expected run IDS NEW_DIR [--replay DIR] [--step-input] ",
+            "expected run IDS NEW_DIR [--replay DIR] [--step-input] [--normals] [--closest] ",
             "or second-opinion RECORDED_DIR NEW_DIR"
         )
         .into()),

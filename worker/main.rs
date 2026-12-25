@@ -93,6 +93,8 @@ struct Compiler {
     case: usize,
     call: usize,
     step_input: bool,
+    normals: bool,
+    closest: bool,
 }
 
 // The upstream Remote starts a replacement with a reset command. Resume at
@@ -123,6 +125,8 @@ impl Compiler {
         let cli = env::var_os("PARTUP").unwrap_or_else(|| "partup".into());
         let mut parent = PathBuf::from("target/partdown-runs");
         let mut step_input = false;
+        let mut normals = false;
+        let mut closest = false;
         let mut replay = None;
         let mut secondary = None;
         let mut positions = None;
@@ -154,11 +158,15 @@ impl Compiler {
                 secondary = Some(Rc::new(std::cell::RefCell::new(
                     occt::Reader::start().map_err(|e| format!("OCCT helper: {e}"))?,
                 )));
+            } else if arg == "--closest" {
+                closest = true;
+            } else if arg == "--normals" {
+                normals = true;
             } else if arg == "--step-input" {
                 step_input = true;
             } else {
                 return Err(
-                    "usage: partup-springcraft [--archive DIR] [--replay DIR] [--step-input]"
+                    "usage: partup-springcraft [--archive DIR] [--replay DIR] [--step-input] [--normals] [--closest]"
                         .into(),
                 );
             }
@@ -177,6 +185,15 @@ impl Compiler {
                 Some("STEP input enabled: false") => false,
                 _ => return Err("unknown recording configuration".into()),
             };
+            normals = false;
+            closest = false;
+            for flag in lines {
+                match flag {
+                    "Normals enabled: true" => normals = true,
+                    "Closest enabled: true" => closest = true,
+                    _ => return Err("unknown recording configuration".into()),
+                }
+            }
             (
                 version,
                 format!("{} (Gauss-Kronrod)", helper.borrow().version),
@@ -211,7 +228,19 @@ impl Compiler {
             .map_err(|e| e.to_string())?;
         fs::write(
             root.join("version.txt"),
-            format!("{version}\n{reader_name}\nSTEP input enabled: {step_input}\n"),
+            format!(
+                "{version}\n{reader_name}\nSTEP input enabled: {step_input}\n{}{}",
+                if closest {
+                    "Closest enabled: true\n"
+                } else {
+                    ""
+                },
+                if normals {
+                    "Normals enabled: true\n"
+                } else {
+                    ""
+                }
+            ),
         )
         .map_err(|e| e.to_string())?;
         Ok(Self {
@@ -225,6 +254,8 @@ impl Compiler {
             case,
             call: 0,
             step_input,
+            normals,
+            closest,
         })
     }
 
@@ -433,6 +464,12 @@ impl Kernel for Compiler {
     }
     fn supports(&self) -> Vec<String> {
         let mut ops:Vec<String>="extrude revolve loft loft_through union intersection difference fillet chamfer shell volume area check classify centroid inertia bounding_box raycast write_step".split_whitespace().map(str::to_owned).collect();
+        if self.closest {
+            ops.push("closest".into());
+        }
+        if self.normals {
+            ops.push("normal".into());
+        }
         if self.step_input {
             ops.push("read_step".into());
         }
@@ -493,6 +530,18 @@ impl Kernel for Compiler {
     }
     fn inertia(&mut self, s: &Solid) -> R<Matrix> {
         Ok(s.export.moments()?.1)
+    }
+    fn closest(&mut self, s: &Solid, p: &[Point]) -> R<Vec<Point>> {
+        if !self.closest {
+            return Err(Refusal::unsupported("closest disabled"));
+        }
+        s.export.closest(p)
+    }
+    fn normal(&mut self, s: &Solid, p: &[Point]) -> R<Vec<Option<Point>>> {
+        if !self.normals {
+            return Err(Refusal::unsupported("normal disabled"));
+        }
+        s.export.normal(p)
     }
     fn classify(&mut self, s: &Solid, p: &[Point]) -> R<Vec<Side>> {
         s.export.classify(p)

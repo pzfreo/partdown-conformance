@@ -831,3 +831,50 @@ fn operation_gaps_match_real_inputs_and_complete_families() {
         ])
     );
 }
+
+// A pass on a query family must include the actual measurement. Checking
+// the solid alone would miss disabled optional worker capabilities.
+#[test]
+fn query_passes_include_required_measurements() {
+    for (round, families, op, clause, total) in [
+        (66, &["normals"][..], "normal", "B30", 40),
+        (
+            67,
+            &["nearest-points", "nearest-in-holes", "closest-past-apex"][..],
+            "closest",
+            "B40",
+            46,
+        ),
+    ] {
+        let mut count = 0;
+        for prefix in ["pilot", "round"] {
+            for case in recorded_cases(&format!("{prefix}{round}")) {
+                if !families.contains(&case["family"].as_str().unwrap()) {
+                    continue;
+                }
+                count += 1;
+                if case["outcome"] == "pass" {
+                    assert!(
+                        case["ops"]
+                            .as_array()
+                            .unwrap()
+                            .iter()
+                            .any(|o| o["op"] == op && o["outcome"] == "done"),
+                        "{}",
+                        case["id"]
+                    );
+                    assert!(
+                        case["checks"]
+                            .as_array()
+                            .unwrap()
+                            .iter()
+                            .any(|c| c["clause"] == clause && c["ok"] == true),
+                        "{}",
+                        case["id"]
+                    );
+                }
+            }
+        }
+        assert_eq!(count, total);
+    }
+}

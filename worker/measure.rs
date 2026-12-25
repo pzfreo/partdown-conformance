@@ -75,6 +75,107 @@ impl Export {
         }
         issues
     }
+    // A minimum on a closed trimmed face occurs in the interior, on a
+    // bounding curve or at a vertex. Ask Quiddity for each projection.
+    // No input dimensions or expected distances are available here.
+    pub fn closest(&self, points: &[Point]) -> R<Vec<Point>> {
+        use quiddity::kernel::geom::{Curve, Surface, dist};
+        if let Self::Occt { file, .. } = self {
+            return file.closest(points);
+        }
+        let Self::Step { part, .. } = self else {
+            return Err(Refusal::failed("empty solid"));
+        };
+        let sides = self.classify(points)?;
+        points
+            .iter()
+            .zip(sides)
+            .map(|(&p, side)| {
+                if !matches!(side, Side::Out) {
+                    return Ok(p);
+                }
+                let mut best = None;
+                let mut distance = f64::INFINITY;
+                let mut consider = |q| {
+                    let d = dist(q, p);
+                    if d < distance {
+                        distance = d;
+                        best = Some(q);
+                    }
+                };
+                for (i, face) in part.faces.iter().enumerate() {
+                    if matches!(
+                        face.surface,
+                        Surface::Freeform { .. } | Surface::Other { .. }
+                    ) {
+                        return Err(Refusal::failed("unverified nearest surface projection"));
+                    }
+                    let (u, v) = face
+                        .surface
+                        .parameters(p, None)
+                        .ok_or_else(|| Refusal::failed("surface projection"))?;
+                    if part.domain(i).is_some_and(|d| d.contains(u, v)) {
+                        consider(face.surface.value(u, v));
+                    }
+                }
+                for edge in &part.edges {
+                    consider(edge.start);
+                    consider(edge.end);
+                    let curve = &edge.curve;
+                    if matches!(curve, Curve::Nurbs(_)) {
+                        return Err(Refusal::failed("unverified nearest curve projection"));
+                    }
+                    if let Some(q) = edge_projection(edge, p) {
+                        consider(q);
+                    }
+                }
+                best.ok_or_else(|| Refusal::failed("no closest point"))
+            })
+            .collect()
+    }
+    pub fn normal(&self, points: &[Point]) -> R<Vec<Option<Point>>> {
+        use super::TOLERANCE;
+        use quiddity::kernel::geom::dist;
+        if let Self::Occt { file, .. } = self {
+            return file.normal(points);
+        }
+        let Self::Step { part, .. } = self else {
+            return Ok(vec![None; points.len()]);
+        };
+        Ok(points
+            .iter()
+            .map(|&p| {
+                let mut normal = None;
+                for (i, face) in part.faces.iter().enumerate() {
+                    let Some((u, v)) = face.surface.parameters(p, None) else {
+                        continue;
+                    };
+                    if dist(face.surface.value(u, v), p) > TOLERANCE {
+                        continue;
+                    }
+                    // Domain parity can exclude an exact boundary. Include every
+                    // incident face, testing trimmed edges, not their extensions.
+                    if !part.domain(i).is_some_and(|d| d.contains(u, v))
+                        && !part.face_edges(i).into_iter().any(|e| {
+                            let edge = &part.edges[e];
+                            if dist(edge.start, p) <= TOLERANCE || dist(edge.end, p) <= TOLERANCE {
+                                return true;
+                            }
+                            edge_projection(edge, p).is_some_and(|q| dist(q, p) <= TOLERANCE)
+                        })
+                    {
+                        continue;
+                    }
+                    let n = part.face_normal(i, u, v)?;
+                    if normal.is_some_and(|prev| dist(prev, n) > TOLERANCE) {
+                        return None;
+                    }
+                    normal = Some(n);
+                }
+                normal
+            })
+            .collect())
+    }
     pub fn classify(&self, points: &[Point]) -> R<Vec<Side>> {
         if let Self::Occt { file, .. } = self {
             return file.classify(points);
@@ -178,4 +279,24 @@ fn moments(s: &Part) -> R<(Point, Matrix)> {
         }
     }
     Ok((center, tensor))
+}
+
+// A periodic trim may cross parameter zero in either orientation.
+// Endpoints are considered separately by both callers.
+fn edge_projection(edge: &quiddity::kernel::brep::Edge, p: Point) -> Option<Point> {
+    use quiddity::kernel::sampling::edge_interval;
+    let curve = &edge.curve;
+    let (a, b) = edge_interval(
+        curve,
+        edge.start,
+        edge.end,
+        edge.same_sense,
+        edge.vertices.0 == edge.vertices.1,
+    );
+    let lo = a.min(b);
+    let t = curve.parameter(p);
+    let t = curve
+        .period()
+        .map_or(t, |period| lo + (t - lo).rem_euclid(period));
+    (lo..=a.max(b)).contains(&t).then(|| curve.value(t))
 }

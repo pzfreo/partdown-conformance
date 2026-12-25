@@ -1,6 +1,13 @@
 // Optional read-only OCCT measurement process. Receives only exported STEP
 // filenames and measurement queries. No source, expected values or case IDs.
 #include <BRepBndLib.hxx>
+#include <BRepClass_FaceClassifier.hxx>
+#include <BRep_Tool.hxx>
+#include <GeomAPI_ProjectPointOnSurf.hxx>
+#include <GeomAPI_ProjectPointOnCurve.hxx>
+#include <limits>
+#include <GeomLProp_SLProps.hxx>
+#include <TopoDS.hxx>
 #include <BRepCheck_Analyzer.hxx>
 #include <BRepClass3d_SolidClassifier.hxx>
 #include <BRepGProp.hxx>
@@ -73,7 +80,75 @@ static void measure(const TopoDS_Shape& s, std::istream& in, std::ostream& out) 
         size_t n;
         require(bool(in >> tolerance >> n) && tolerance > 0);
         out << '[';
-        if (op == "classify") {
+        if (op == "closest") {
+            for (size_t i=0; i<n; ++i) {
+                const auto p = point(in);
+                gp_Pnt best;
+                double distance = std::numeric_limits<double>::infinity();
+                auto consider = [&](const gp_Pnt& q) {
+                    const double d = p.Distance(q);
+                    if (d < distance) { best = q; distance = d; }
+                };
+                for (TopExp_Explorer ex(s, TopAbs_SOLID); ex.More(); ex.Next()) {
+                    BRepClass3d_SolidClassifier classifier(ex.Current(), p, tolerance);
+                    require(classifier.State() != TopAbs_UNKNOWN);
+                    if (classifier.State() != TopAbs_OUT) consider(p);
+                }
+                for (TopExp_Explorer ex(s, TopAbs_FACE); ex.More(); ex.Next()) {
+                    const auto face = TopoDS::Face(ex.Current());
+                    GeomAPI_ProjectPointOnSurf projection(p, BRep_Tool::Surface(face));
+                    for (int j=1; j<=projection.NbPoints(); ++j) {
+                        double u, v;
+                        projection.Parameters(j,u,v);
+                        BRepClass_FaceClassifier test(face, gp_Pnt2d(u,v), tolerance);
+                        if (test.State() == TopAbs_IN || test.State() == TopAbs_ON)
+                            consider(projection.Point(j));
+                    }
+                }
+                for (TopExp_Explorer ex(s, TopAbs_EDGE); ex.More(); ex.Next()) {
+                    double a,b;
+                    auto curve = BRep_Tool::Curve(TopoDS::Edge(ex.Current()),a,b);
+                    if (curve.IsNull()) continue;
+                    GeomAPI_ProjectPointOnCurve projection(p,curve,a,b);
+                    if (projection.NbPoints()) consider(projection.NearestPoint());
+                }
+                for (TopExp_Explorer ex(s, TopAbs_VERTEX); ex.More(); ex.Next())
+                    consider(BRep_Tool::Pnt(TopoDS::Vertex(ex.Current())));
+                require(std::isfinite(distance));
+                if (i) out << ',';
+                out << '[' << best.X() << ',' << best.Y() << ',' << best.Z() << ']';
+            }
+        } else if (op == "normal") {
+            for (size_t i=0; i<n; ++i) {
+                const auto p = point(in);
+                gp_Dir normal;
+                bool found = false, unique = true;
+                for (TopExp_Explorer ex(s, TopAbs_FACE); ex.More(); ex.Next()) {
+                    const auto face = TopoDS::Face(ex.Current());
+                    const auto surface = BRep_Tool::Surface(face);
+                    GeomAPI_ProjectPointOnSurf projection(p, surface);
+                    if (!projection.NbPoints() || projection.LowerDistance() > tolerance) continue;
+                    double u, v;
+                    projection.LowerDistanceParameters(u, v);
+                    BRepClass_FaceClassifier test(face, gp_Pnt2d(u,v), tolerance);
+                    if (test.State() != TopAbs_IN && test.State() != TopAbs_ON) continue;
+                    GeomLProp_SLProps props(surface, u, v, 1, Precision::Confusion());
+                    if (!props.IsNormalDefined()) { unique = false; break; }
+                    auto next = props.Normal();
+                    if (face.Orientation() == TopAbs_REVERSED) next.Reverse();
+                    if (found && (next.XYZ() - normal.XYZ()).Modulus() > tolerance) {
+                        unique = false;
+                        break;
+                    }
+                    normal = next;
+                    found = true;
+                }
+                if (i) out << ',';
+                if (found && unique)
+                    out << '[' << normal.X() << ',' << normal.Y() << ',' << normal.Z() << ']';
+                else out << "null";
+            }
+        } else if (op == "classify") {
             std::vector<std::unique_ptr<BRepClass3d_SolidClassifier>> tests;
             for (TopExp_Explorer ex(s, TopAbs_SOLID); ex.More(); ex.Next())
                 tests.emplace_back(std::make_unique<BRepClass3d_SolidClassifier>(ex.Current()));
