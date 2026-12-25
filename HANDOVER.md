@@ -8,6 +8,15 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+The [c310fa9 wheel](diagnostics/c310/README.md) builds all nine original
+controls for UpPart #5–13. Each gave a single valid solid with volume
+within 1e-10 mm³ of the analytic calculation. The checksum was measured
+locally. Controls carry no benchmark credit. Prior combined and isolated
+verdicts stay pinned to their original compiler. Round 50 starts a
+separate series with the published near selector.
+
+## Before the new wheel
+
 Filed [Quiddity #915](https://github.com/pzfreo/quiddity/issues/915) for the extra inner-sheet ray hit on imported outer spindle faces in 0.7.3. Revalidate the 23 [diagnostic-only recoveries](diagnostics/outer-sheet/README.md) when a versioned fix is available. No score change.
 
 [Round 49](observed/families/coverage/README.md#partdown-2-round-49)
