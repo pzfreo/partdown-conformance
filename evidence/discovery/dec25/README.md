@@ -246,3 +246,16 @@ specifies Apache-2.0 or MIT. This clarifies the abbreviated licence
 label in the earlier candidate register. An independent additive
 control gives the predicted volume for four oblique ellipse segments.
 The subtractive control reproduces [UpPart #59](https://github.com/pzfreo/uppart/issues/59).
+
+### Search update at 11:27 UTC
+
+The public repository search for Partdown in names, descriptions or
+READMEs pushed since 11:00 UTC found a [switch drive](https://github.com/gupbeheer/brick-switch-remote/tree/75aff246aeafe856fd75da82354c0b3c80e6ce64/switch-drive)
+by Gup Beheer B.V., revision 75aff246aeafe856fd75da82354c0b3c80e6ce64
+of 25 December 2026 at 11:20 UTC. The [subdirectory licence](https://github.com/gupbeheer/brick-switch-remote/blob/75aff246aeafe856fd75da82354c0b3c80e6ce64/switch-drive/LICENSE)
+is CC BY 4.0 for designs and exports. The base, slider and lid have
+left and right STEP files alongside two assembly exports. The inspected
+sources use Partdown 3. The lid combines selected sides for a chamfer
+and names a concave root for a fillet. The bought gear has a backlash
+argument and no separate STEP. None establishes these behaviours in
+Partdown 2 or reproduces the Springcraft gear flank definition.

@@ -1,0 +1,10 @@
+partdown 2
+part "Offset crown" {
+  frame spindle = place(origin:[0,0,0],z:[0,0,1],x:[1,0,0])
+  sketch side on place(origin:[2,0,0],z:[0,0,1],x:[0,1,0]) {
+    oval = ellipse(10,4,center:[0,0])
+    limit = rect(4,3,center:[-1,-1.5])
+    cap = oval & limit
+  }
+  cheek = sweep(side,along:helix(pitch:24,turns:0.125,about:spindle))
+}
