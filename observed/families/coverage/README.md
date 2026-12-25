@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,017 isolated wins comprise the previous 343
-and 674 additional passes below. Of 1,729 combined unsupported IDs,
-988 now have a strict isolated win and 741 remain open. Another
+distinct strict wins outside the combined passes. The 1,047 isolated wins comprise the previous 343
+and 704 additional passes below. Of 1,729 combined unsupported IDs,
+1,018 now have a strict isolated win and 711 remain open. Another
 14 came from 14 refusals and 15 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 761 unresolved modelling cases.
-The historical family ledger contains 1,007 isolated wins because
+covers all 5,217 cases, leaving 731 unresolved modelling cases.
+The historical family ledger contains 1,037 isolated wins because
 10 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,156 IDs in the post-combined trials. A blank means no
+path for the 1,163 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -36,8 +36,8 @@ using the current controls while retaining each latest scored result.
 
 The [audit of the first 52 rounds](expansions52.md) reconciles the
 pilot triples, expansions and remaining cases sharing their generators.
-Of 761 open modelling IDs after round 55, 596 need language evidence,
-73 need translations and 31 need measurement investigation. The 61
+Of 731 open modelling IDs after round 57, 596 need language evidence,
+43 need translations and 31 need measurement investigation. The 61
 compiler blockers comprise 19 half-ellipse constructions under
 [#14](../../../diagnostics/ellipse-band/README.md) and two partial
 horn cuts under [#15](../../../diagnostics/horn-placements/README.md),
@@ -115,6 +115,28 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 57
+
+The nine pilots and seven expansion cases passed live and on standalone
+replay at 1e-7 with 128 programs. These cover eight askew eaves, four
+vanes on crowns and four sloped rims. For an extrusion the witness lies
+inside its height on a finite profile segment or arc. For a full revolution
+the local radial distance and axial height identify the meridian segment.
+For intersected boxes the point satisfies every slab bound with exactly
+one tight plane. Keep the input Boolean operation and select the shared
+edge by its given point for a fillet or equal chamfer as in round 52.
+The eight other sloped rims need separate spline or conic analysis.
+
+## Partdown 2 round 56
+
+All nine pilots and five expansion cases passed live and on standalone
+replay at 1e-7 with 70 programs. Six straight, four leaning and four
+turned cases place a rod or bore at a wall. The witness lies on the
+wall's base edge outside the tool radius. For bores the ledge meets
+the wall bottom exactly. For rods the stock edge survives outside the
+rod. Preserve the stock and tool operations and use the point selector
+with one radius as in round 50.
 
 ## Partdown 2 round 55
 

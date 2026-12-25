@@ -8,6 +8,17 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 57](observed/families/coverage/README.md#partdown-2-round-57)
+and round 56 added 30 strict passes on c310fa9 across 18 pilots and 12 expansion cases. All 198 programs replayed at 1e-7.
+Combined remains **3,011/5,217**. The **1,047 isolated wins** comprise
+1,018 unsupported, 14 refusals and 15 failures. Remaining gaps are
+711 unsupported, 0 uncredited refusals and 20 failures, plus 428 exclusions.
+Across records 4,058 distinct IDs pass including 12 permitted refusals. Of 731 modelling gaps in 98 generators, 596 need evidence, 43 translations, 31 measurement work and 61 compiler fixes.
+
+Filed [UpPart #19](https://github.com/pzfreo/uppart/issues/19) with an [original control](diagnostics/saddle/issue.md) for a straight chamfer crossing a change of convexity. No scoring credit. Next check bilinear slabs and drafted angles.
+
+## Previous wheel milestones
+
 [Round 55](observed/families/coverage/README.md#partdown-2-round-55)
 added 19 strict passes on c310fa9. All nine pilots and ten expansion cases passed live and on replay. The three tangent transition groups are complete.
 Combined remains **3,011/5,217**. The **1,017 isolated wins** comprise
@@ -18,8 +29,6 @@ Across records 4,028 distinct IDs pass including 12 permitted refusals. Of 761 o
 [UpPart #18](https://github.com/pzfreo/uppart/issues/18) reproduces the rejection of placed helical cuts even when the section coincides with xz(0). This is a route blocker for 30 helices and four thread runouts. #14 closed upstream, but the supplied wheel still fails its controls. Keep the next wheel checks separate from scoring.
 
 Next investigate rounds riding a rod root or hole rim. The selection point lies on the original stock edge away from the tool. Keep the bowed-wall spline cases separate.
-
-## Previous wheel milestones
 
 [Round 54](observed/families/coverage/README.md#partdown-2-round-54)
 added 11 strict passes on c310fa9. All nine pilots and both expansion cases passed live and on replay at 1e-7. All 44 requests have files.

@@ -107,6 +107,37 @@ def audit(index_only=False, generators=False):
     # Rounds grouped by geometry may cross the historical inventory.
     # Pin the exact old records for any such repeat, including failures.
     revisits = {
+        "extend57": {
+            "chamfer-eave-askew-over-a-rounded-rim-77e349bb0af7aca6": ("extend5", "unsupported"),
+            "chamfer-eave-askew-over-a-rounded-rim-b88e03325882fd92": ("extend5", "unsupported"),
+            "chamfer-eave-askew-over-a-rounded-rim-fe6469f3b7625593": ("extend5", "unsupported"),
+            "chamfer-vane-on-a-crown-c6e863333b527da2": ("extend5", "unsupported"),
+            "fillet-eave-askew-over-a-rounded-rim-417525d68f910b5c": ("extend5", "unsupported"),
+            "fillet-eave-askew-over-a-rounded-rim-500872f351bbc2ed": ("extend5", "unsupported"),
+            "fillet-sloped-rim-c77320d21c01f138": ("extend5", "unsupported"),
+        },
+        "round57": {
+            "chamfer-eave-askew-over-a-rounded-rim-747c1f326ad9fd2f": ("extend5", "unsupported"),
+            "chamfer-vane-on-a-crown-7cb2ad2aa58d0189": ("extend5", "unsupported"),
+            "fillet-eave-askew-over-a-rounded-rim-17d7ca1f241e08db": ("extend5", "unsupported"),
+            "fillet-eave-askew-over-a-rounded-rim-d2c45f7073e0a43b": ("extend5", "unsupported"),
+            "fillet-sloped-rim-f27a00685ef134aa": ("extend5", "unsupported"),
+            "fillet-vane-on-a-crown-74159cdea5ec96dc": ("extend5", "unsupported"),
+            "fillet-vane-on-a-crown-cb6fca5921822a4d": ("extend5", "unsupported"),
+        },
+        "extend56": {
+            "fillet-rides-a-hole-rim-in-a-turned-wall-e0c82a4b31875b2e": ("extend1", "unsupported"),
+            "fillet-rides-a-rod-root-e9ac2d045bdd3448": ("extend5", "unsupported"),
+        },
+        "round56": {
+            "fillet-rides-a-hole-rim-in-a-turned-wall-1023903e5e782dd4": ("extend1", "unsupported"),
+            "fillet-rides-a-leaning-rod-root-62d69b0007100858": ("extend5", "unsupported"),
+            "fillet-rides-a-leaning-rod-root-f928150ceb56fae5": ("extend5", "unsupported"),
+            "fillet-rides-a-rod-root-7ab47f7f2d8f41ea": ("extend5", "unsupported"),
+            "fillet-rides-a-rod-root-ff64cf4252e59210": ("extend5", "unsupported"),
+            "fillet-rides-a-rod-root-in-a-turned-wall-4a53a2c539039261": ("extend1", "unsupported"),
+            "fillet-rides-a-rod-root-in-a-turned-wall-5e434703fe3f154d": ("extend1", "unsupported"),
+        },
         "round55": {
             "fillet-foot-across-a-flat-onto-a-deck-c1aa3a0ae91dd642": ("extend5", "unsupported"),
             "fillet-foot-across-a-flat-onto-a-deck-d99604950cf7a6c7": ("extend5", "unsupported"),
@@ -269,7 +300,7 @@ def audit(index_only=False, generators=False):
             trials[i] = (name, r["outcome"], r["result"], index.relative_to(ROOT))
             record = json.loads(index.read_text())
             assert record["case"] == i
-            if name in ("round51", "extend51", "round52", "extend52", "round53", "extend53", "round54", "extend54", "round55", "extend55"):
+            if name in ("round51", "extend51", "round52", "extend52", "round53", "extend53", "round54", "extend54", "round55", "extend55", "round56", "extend56", "round57", "extend57"):
                 assert all("file" in step for step in record["steps"])
                 if i.startswith("fillet-pocket-floor-loop-tight-"):
                     last = record["steps"][-1]
@@ -287,7 +318,7 @@ def audit(index_only=False, generators=False):
                         assert text.count("  sketch ") == 2
                         assert all(f"  sketch plan{n} on xy(" in text for n in range(2))
                         text = text[:-len(suffix)] + "}\n"
-                    if name in ("round53", "extend53", "round54", "extend54", "round55", "extend55"):
+                    if name in ("round53", "extend53", "round54", "extend54", "round55", "extend55", "round56", "extend56", "round57", "extend57"):
                         from families.analytic_edges import check
                         check(text)
                         op, = {s["op"] for s in record["steps"] if s["file"] == file}

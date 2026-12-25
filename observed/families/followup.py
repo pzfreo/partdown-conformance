@@ -236,6 +236,12 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
+    if batch == "round57":
+        from families.profile_edges import render as profile_edges
+        return profile_edges(req)
+    if batch == "round56":
+        from families.riding_edges import render as riding_edges
+        return riding_edges(req)
     if batch == "round55":
         from families.tangent_edges import render as tangent_edges
         return tangent_edges(req)
