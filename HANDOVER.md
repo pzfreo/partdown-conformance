@@ -8,6 +8,13 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 64](observed/families/coverage/README.md#partdown-2-round-64)
+added ten strict wins on 0.2.0. Seven of nine pilots and three of three qualified expansions passed live and standalone. All six grooves and four circular tools on sloped blocks now pass. Two unequal-axis caps lack mass.
+Combined remains **3,011/5,217**. The **1,091 isolated wins** comprise
+1,060 unsupported, 14 refusals and 17 failures. Remaining gaps are
+669 unsupported, 0 uncredited refusals and 18 failures, plus 428 exclusions.
+Across records 4,102 distinct IDs pass including 12 permitted refusals. Of 687 modelling gaps in 92 generators, 548 need evidence, 28 translations, 43 measurement investigation and 68 have compiler blockers. Next investigate the remaining three cap fillets and exact reflected half-ellipse constructions for touching and boxed spheroids.
+
 [Round 63](observed/families/coverage/README.md#partdown-2-round-63)
 added three strict wins on 0.2.0 with a circular cap arc and a separate revolved groove cut. All 72 requests have standalone files. No triple qualified.
 Combined remains **3,011/5,217**. The **1,081 isolated wins** comprise

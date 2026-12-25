@@ -1,6 +1,6 @@
 # Pilot coverage of the 38 frozen families
 
-[Family ledger](families.csv) · [Pilot selections](selection.csv) · [Translator](../followup.py) · [Earlier compiler](../healing/compiler.json) · [Compiler from round 50](../../../diagnostics/c310/README.md)
+[Family ledger](families.csv) · [Pilot selections](selection.csv) · [Translator](../followup.py) · [Earlier compiler](../healing/compiler.json) · [Compiler from round 50](../../../diagnostics/c310/README.md) · [Compiler from round 62](../../../diagnostics/v020/README.md)
 
 The [initial survey](../reports/results.csv) sampled three IDs in each of
 38 families. All 30 modelling families now also have a follow-up or
@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,081 isolated wins comprise the previous 343
-and 738 additional passes below. Of 1,729 combined unsupported IDs,
-1,050 now have a strict isolated win and 679 remain open. Another
+distinct strict wins outside the combined passes. The 1,091 isolated wins comprise the previous 343
+and 748 additional passes below. Of 1,729 combined unsupported IDs,
+1,060 now have a strict isolated win and 669 remain open. Another
 14 came from 14 refusals and 17 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 697 unresolved modelling cases.
-The historical family ledger contains 1,069 isolated wins because
+covers all 5,217 cases, leaving 687 unresolved modelling cases.
+The historical family ledger contains 1,079 isolated wins because
 12 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,195 IDs in the post-combined trials. A blank means no
+path for the 1,205 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -46,8 +46,8 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 697 open modelling IDs after round 63, 552 need language evidence,
-35 need translations and 42 need measurement investigation. The 68
+Of 687 open modelling IDs after round 64, 548 need language evidence,
+28 need translations and 43 need measurement investigation. The 68
 compiler blockers comprise two partial
 horn cuts under [#15](../../../diagnostics/horn-placements/README.md),
 six three-edge post treatments under [#16](../../../diagnostics/edge-addition/issue.md),
@@ -125,6 +125,49 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 then remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 64
+
+[Outcomes](round64/outcomes.csv) · [Translator](../meridian_cuts.py) · [Audit](expansions64.csv)
+
+For the unequal cap chamfer the second witness lies on the flat.
+Move inward by its setback and find the other contact on
+(a cos t,c sin t) by chord distance from the original rim. Between
+π/6 and π/2 the horizontal and vertical displacements both grow.
+Bisection therefore selects a unique contact. Extend the line through
+the two contacts and turn a polygonal cutter about the axis.
+
+For the lower groove write Q = (6 − 3 sin t,6 − 1.5 cos t).
+The outward ellipse normal points along (−sin t,−2 cos t).
+With (u,v) the positive unit components, the rolling centre is
+Q − r(u,v). Tangency to the drum fixes its radius at 6 − r,
+so solve 3 sin t + r u = r. Both terms increase on the first
+quadrant. The circular cutter starts at the cylindrical tangent,
+passes through the bisecting radius and ends at Q. Its two closing
+segments run outside the retained stock. This construction uses
+only the supplied radius and profile data.
+
+On the sloped block the four weight √½ quarter conics have control
+points (±3,±3) and intercepts ±3. They describe a circular tool of
+radius 3. Extrude the supplied quadrilateral, add or subtract the
+exact cylinder, then round the intersection at the supplied witness.
+
+The three earlier native groove fillets in round 63 also have the
+expected toroidal supports. For radii 0.4414776913019212, 0.5 and
+1.079639922043932 the independent solution places the centres
+at heights 4.073719017, 4.019339153 and 3.504444057 respectively.
+In each original-position export the z coordinate of STEP #39 agrees
+to nine decimals and torus #43 has major radius 6 − r. These support
+checks alone cannot distinguish trim and classification errors.
+
+On 0.2.0 the direct groove cut and sloped block groups both
+passed three of three. The circular two-setback treatment passed.
+Two unequal-axis caps still lack mass at B1 and B43. The
+[qualified expansion](extend64/outcomes.csv) includes both B15
+grooves from round 63 and the fourth sloped circular profile.
+All three passed at 1e-7. All 60 pilot and 20 expansion requests
+have standalone files. Four sloped tools defined by splines remain
+outside the circular construction.
 
 ## Partdown 2 round 63
 

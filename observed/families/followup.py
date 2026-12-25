@@ -236,6 +236,9 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
+    if batch == "round64":
+        from families.meridian_cuts import render as meridian_cuts
+        return meridian_cuts(req)
     if batch == "round63":
         from families.oval_edges import render as oval_edges
         return oval_edges(req)

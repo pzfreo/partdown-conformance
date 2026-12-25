@@ -110,6 +110,10 @@ def audit(index_only=False, generators=False):
     # Rounds grouped by geometry may cross the historical inventory.
     # Pin the exact old records for any such repeat, including failures.
     revisits = {
+        "extend64": {
+            "fillet-groove-mouth-28154eeb7b1a8a61": ("round63", "fail"),
+            "fillet-groove-mouth-8dfc7c4ac939579f": ("round63", "fail"),
+        },
         "round62": {
         },
         "round61": {
@@ -326,7 +330,7 @@ def audit(index_only=False, generators=False):
             trials[i] = (name, r["outcome"], r["result"], index.relative_to(ROOT))
             record = json.loads(index.read_text())
             assert record["case"] == i
-            if name in ("round51", "extend51", "round52", "extend52", "round53", "extend53", "round54", "extend54", "round55", "extend55", "round56", "extend56", "round57", "extend57", "round58", "extend58", "round59", "extend59", "round60", "extend60", "round61", "round62", "round63"):
+            if name in ("round51", "extend51", "round52", "extend52", "round53", "extend53", "round54", "extend54", "round55", "extend55", "round56", "extend56", "round57", "extend57", "round58", "extend58", "round59", "extend59", "round60", "extend60", "round61", "round62", "round63", "round64", "extend64"):
                 assert all("file" in step for step in record["steps"])
                 if i.startswith("fillet-pocket-floor-loop-tight-"):
                     last = record["steps"][-1]
@@ -337,7 +341,11 @@ def audit(index_only=False, generators=False):
             if name in coverage:
                 for file in files:
                     text = (index.parent / file).read_text()
-                    if name in ("round63", "extend63"):
+                    if name in ("round64", "extend64"):
+                        from families.meridian_cuts import check
+                        check(text)
+                        continue
+                    if name == "round63":
                         from families.oval_edges import check
                         check(text)
                         continue
