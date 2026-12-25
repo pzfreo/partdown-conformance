@@ -54,7 +54,7 @@ def audit(folder, rows, results):
                     assert len(names)==len(set(names)), (r["id"],step["file"],names)
                     calls = re.findall(r"^ +\w+ = (fillet|chamfer|shell|offset)\(",text,re.M)
                     assert operation in calls
-                    if r["family"].startswith("chain-"):
+                    if r["family"].startswith("chain-") or set(command.split("+"))=={"fillet","chamfer"}:
                         chain.append(operation)
                         assert calls[:len(chain)]==chain
         assert seen=={p.name for p in root.glob("*.part")}

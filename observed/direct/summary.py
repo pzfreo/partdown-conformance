@@ -25,13 +25,18 @@ def main():
             attempted.update(results)
             phases[phase] += len(results)
     with (HERE/"coverage.csv").open(newline="") as f:
-        rows = [r for r in csv.DictReader(f) if r["variant_result"]]
+        entries = list(csv.DictReader(f))
+    rows = [r for r in entries if r["variant_result"]]
+    remaining = [r for r in entries if not r["variant_result"]
+                 and r["original_calls"] != r["original_edits"]]
     assert {r["id"] for r in rows} == attempted.keys()
     for r in rows:
         assert attempted[r["id"]][1] == r["variant_result"]
         assert int(r["original_calls"]) < int(r["original_edits"]), r["id"]
     print(len(groups), "rounds,", phases["pilot"], "pilots,", phases["expand"], "expansions")
     print(len(attempted), "distinct cases,", Counter(tier for _,tier in attempted.values()))
+    print(len({r["id"] for r in remaining}), "untried IDs with missing commands,",
+          Counter(r["command"] for r in remaining))
     print("command,attempted,strict,strict_edit_files")
     for op in OPS:
         trials = [r for r in rows if r["command"] == op]

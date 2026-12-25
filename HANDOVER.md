@@ -8,29 +8,27 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
-[Direct variants](observed/direct/README.md) on 0.2.1 now have **1149/1178** strict passes in both modes. All 43 plane and valley cases passed. This includes both corrected three-fillet chains and all nine convex polyhedra. No duplicate geometry credit.
+[Direct variants](observed/direct/README.md) on UpPart 0.2.1 have
+**1,175/1,204** distinct strict passes in both modes. The last 16 rounds
+added 381 variants and 371 strict passes, including 26 sharp corners.
+All six mixed chamfer/fillet chains preserve the requested order.
+These variants add no duplicate geometry credit.
 
-
-[Direct variants](observed/direct/README.md) on 0.2.1 now have **1106/1135** strict passes in both modes. All 11 shoulder and full-rim variants passed. Three vanishing roots use the tangent intersection before sketch offset. The four literal arc refusals in roots remain recorded. A name collision in two third fillets was caught before credit. The generator now uses distinct names and the offline check enforces this. No duplicate geometry credit.
-
-
-[Direct variants](observed/direct/README.md) on 0.2.1 now have **1095/1124** strict passes in both modes. 66 of 67 mouth, top-loop and successive fillet cases passed. B15 found an ambiguous STEP point on turned rim 321cdf91dcaa3d74. Nine further turned rim variants remain gated. No duplicate geometry credit.
-
-
-[Direct variants](observed/direct/README.md) on 0.2.1 now have **1029/1057** strict passes in both modes. All 46 post and notch cases passed, including sphere junctions, plane-to-bore edges and sequential rim fillets. No duplicate geometry credit.
-
-
-[Direct variants](observed/direct/README.md) on 0.2.1 now have **983/1011** strict passes in both modes. All 36 mirror joins, convex-to-concave edges and lone eaves passed. The mirrored stock keeps both boxes before the fillet. No duplicate geometry credit.
-
-
-[Direct variants](observed/direct/README.md) on 0.2.1 now have **947/975** strict passes in both modes. All 104 new variants passed. The arc transitions, patterned rims, through cuts, riding fillets and sharp pocket floors have complete direct versions. No duplicate geometry credit.
-
-
-[Direct variants](observed/direct/README.md) on 0.2.1 now have **843/871** strict passes in both modes. All 39 junction, knife, slab and touching-edge variants passed, including the 12 expansion cases. No duplicate geometry credit.
-
-
-[Direct variants](observed/direct/README.md) on 0.2.1 now have **804/832** strict passes in both modes. Nine tapered shells reached the rotation check but failed on placed draft ([UpPart #63](https://github.com/pzfreo/uppart/issues/63)). No expansion. No duplicate geometry credit.
-
+* Run `python3 -B observed/direct/summary.py` to check the saved programs,
+  expansion gates and inventory offline. Among inventoried operation
+  requests, 182 IDs still lack a trial for at least one missing command.
+  Prioritize rolled eaves, two-round creases and valley feet between walls.
+  Check the full operation history in each isolated index before grouping.
+* Nine tapered shells failed B43 on a rotated draft plane
+  ([UpPart #63](https://github.com/pzfreo/uppart/issues/63)). Turned
+  rim 321cdf91dcaa3d74 failed B15 on an ambiguous STEP point.
+  Neither group qualified for expansion.
+* All eight new sketch offsets passed. Three use the intersection of
+  tangents when a root vanishes. Preserve the four original arc refusals
+  in the roots archive. Any alternate construction needs its own record.
+* The strict gate caught duplicate feature names in two three-fillet
+  chains. The generator and offline audit now enforce distinct names.
+  Both corrected cases passed the entire expansion check.
 
 [Round 85](observed/families/coverage/README.md#partdown-2-round-85)
 verified two more unequal corners. The [single shoulder diagnostic](diagnostics/loft-mass/README.md) isolates missing face mass similar to Quiddity #790. Six of 20 unequal corners now pass. Twelve need further reader investigation and two remain untried.

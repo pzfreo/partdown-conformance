@@ -1,0 +1,30 @@
+{
+  "case": "chamfer-beside-a-fillet-at-a-sharp-corner-fc5fbbe28a63766c",
+  "steps": [
+    {
+      "request": "aadc4fb19d81be21edf79085e15ad889a0499b1b9ae4899be69d5c570e34c4ae",
+      "op": "box",
+      "file": "01-box.part"
+    },
+    {
+      "request": "3beadb68941c735017248eab42c2bc9b3569cc6db987e1bb15a96eea73675822",
+      "op": "box",
+      "file": "02-box.part"
+    },
+    {
+      "request": "43ab1164fe9e949f924367963661639ede06e0cd704a346dee2765022d629608",
+      "op": "union",
+      "file": "03-union.part"
+    },
+    {
+      "request": "a1a11bf2da67118f4ae5ef1ce861e1e555bf63b98de3f08b9f310cee44e3bc4c",
+      "op": "chamfer",
+      "file": "04-chamfer.part"
+    },
+    {
+      "request": "e92b0d7042ecd0f1debafccdf7ea4edc13c00946e85b752738c77e8760dc4ef2",
+      "op": "fillet",
+      "file": "05-fillet.part"
+    }
+  ]
+}
