@@ -1,0 +1,7 @@
+partdown 2
+part "Panel" {
+  sketch plan on xy { blank = rect(20,12,center:[4,2]) }
+  body = extrude(plan,3)
+  use strip = part("shiftSpline.part")
+  opening = cut(import: strip, origin: place(origin:[4.8,0,6.4],z:[0.6,0,0.8],x:[0.8,0,-0.6]))
+}
