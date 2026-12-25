@@ -7,16 +7,16 @@ geometry coverage. A second successful version earns no additional ID.
 
 ## Results on UpPart 0.2.1
 
-**804 of 832 distinct cases passed at 1e-7** during live generation
-and standalone replay. The 20 rounds used 180 pilot IDs and 652
+**843 of 871 distinct cases passed at 1e-7** during live generation
+and standalone replay. The 23 rounds used 207 pilot IDs and 664
 expansion IDs. Sixty cases exercise two different commands, so the
 command rows overlap. The final column counts distinct operation
 files in strict cases, including transformed requests.
 
 | Command | Attempted IDs | Strict IDs | Strict edit files |
 | --- | ---: | ---: | ---: |
-| Fillet | 448 | 446 | 1077 |
-| Chamfer | 152 | 152 | 456 |
+| Fillet | 471 | 469 | 1131 |
+| Chamfer | 168 | 168 | 496 |
 | Shell | 97 | 78 | 141 |
 | Sketch offset | 139 | 132 | 244 |
 | Extrusion draft | 56 | 56 | 112 |
@@ -56,6 +56,9 @@ is a translation gap. Neither contributes to the strict totals.
 | [Pinches](pinches.csv) | [8/9](pinches/pilot/outcomes.csv) | [21/21](pinches/expand/outcomes.csv) | 30 fillet |
 | [Ends](ends.csv) | [9/9](ends/pilot/outcomes.csv) | [4/4](ends/expand/outcomes.csv) | 9 chamfer, 4 fillet |
 | [Tapers](tapers.csv) | [0/9](tapers/pilot/outcomes.csv) | — | 9 shell |
+| [Junctions](junctions.csv) | [9/9](junctions/pilot/outcomes.csv) | [3/3](junctions/expand/outcomes.csv) | 4 chamfer, 8 fillet |
+| [Knives](knives.csv) | [9/9](knives/pilot/outcomes.csv) | [2/2](knives/expand/outcomes.csv) | 4 chamfer, 7 fillet |
+| [Slabs](slabs.csv) | [9/9](slabs/pilot/outcomes.csv) | [7/7](slabs/expand/outcomes.csv) | 8 chamfer, 8 fillet |
 
 More examples using [offset](parallels/pilot/cases/offset-cones-to-apex-3875dabc2acac1d0/02-offset.part) and [draft](drafts/pilot/cases/closing-drafts-64f793a18369079a/02-draft.part). The operations column counts attempts.
 A dash means no group qualified for expansion. The first circular
@@ -74,6 +77,10 @@ whether the parallel closes the central hole. Each has its own triple.
   tests each subsequent document repeats all the earlier finish
   commands in order. A case with two command types has one row
   per operation in the comparison and one outcome in its manifest.
+  For slabs, the clamped cubic control grid samples an affine height
+  function at thirds, so a single plane cut gives the exact top.
+  For touching prisms the repeated vertex divides the outline into
+  two closed loops. Extrude both before finishing the exterior edge.
 * **Shell.** Open the specified cap with a positive wall thickness.
   For a sealed box or cylinder, shell an extrusion shorter by one wall
   thickness, then add that thickness back as a lid. This tests an open

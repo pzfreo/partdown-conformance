@@ -8,6 +8,9 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Direct variants](observed/direct/README.md) on 0.2.1 now have **843/871** strict passes in both modes. All 39 junction, knife, slab and touching-edge variants passed, including the 12 expansion cases. No duplicate geometry credit.
+
+
 [Direct variants](observed/direct/README.md) on 0.2.1 now have **804/832** strict passes in both modes. Nine tapered shells reached the rotation check but failed on placed draft ([UpPart #63](https://github.com/pzfreo/uppart/issues/63)). No expansion. No duplicate geometry credit.
 
 

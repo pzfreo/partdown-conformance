@@ -13,12 +13,25 @@ def plane(p):
 
 
 def stock(p):
+    if p.get("kind")=="slab":
+        from families.planar import base
+        return base(p)[0]
     if p.get("kind")=="extrude":
         loops = p["profile"]
         if len(loops)==1 and all("line" in edge for edge in loops[0]):
             vertices = [e["line"][0] for e in loops[0]]
             require([e["line"][1] for e in loops[0]]==vertices[1:]+vertices[:1])
             blank = 'partdown 2\npart "Prism" {\n}\n'
+            if len(vertices)!=len(set(map(tuple,vertices))):
+                # Split two touching loops at the common vertex. Retain
+                # both prisms before the requested exterior edge edit.
+                repeated = [i for i,v in enumerate(vertices) if vertices.count(v)>1]
+                require(len(repeated)==2)
+                i,j = repeated
+                for loop in (vertices[:i]+vertices[j:],vertices[i:j]):
+                    require(len(loop)>=3)
+                    blank = append(blank,plane(p),path(*loop),"extrude({plan},"+num(p["height"])+")")
+                return blank
             return append(blank,plane(p),path(*vertices),"extrude({plan},"+num(p["height"])+")")
     return source(p)
 
