@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 972 isolated wins comprise the previous 343
-and 629 additional passes below. Of 1,729 combined unsupported IDs,
-943 now have a strict isolated win and 786 remain open. Another
+distinct strict wins outside the combined passes. The 987 isolated wins comprise the previous 343
+and 644 additional passes below. Of 1,729 combined unsupported IDs,
+958 now have a strict isolated win and 771 remain open. Another
 14 came from 14 refusals and 15 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 806 unresolved modelling cases.
-The historical family ledger contains 962 isolated wins because
+covers all 5,217 cases, leaving 791 unresolved modelling cases.
+The historical family ledger contains 977 isolated wins because
 10 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,129 IDs in the post-combined trials. A blank means no
+path for the 1,135 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -34,9 +34,13 @@ See [round 50](#partdown-2-round-50) for the first results with the
 new wheel. The [live ledger](open.csv) classifies the next obstacle
 using the current controls while retaining each latest scored result.
 
-Of 806 open modelling IDs after round 52, 630 need language evidence,
-128 need translations, 29 need measurement investigation and 19 need
-the half-ellipse construction blocked by [#14](../../../diagnostics/ellipse-band/README.md).
+The [audit of the first 52 rounds](expansions52.md) reconciles the
+pilot triples, expansions and remaining cases sharing their generators.
+Of 791 open modelling IDs after round 53, 630 need language evidence,
+109 need translations and 31 need measurement investigation. The 21
+compiler blockers comprise 19 half-ellipse constructions under
+[#14](../../../diagnostics/ellipse-band/README.md) and two partial
+horn cuts under [#15](../../../diagnostics/horn-placements/README.md).
 In round 50 the 42 cases moved from old compiler blockers to translation work
 include 36 ellipse cases, four tight pockets and two partial horns.
 No credit was awarded for passing an issue control. The
@@ -109,6 +113,56 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 53
+
+The [expansion audit through round 52](expansions52.md) identified
+a single-witness construction across several generator names. The
+[nine pilots](round53/outcomes.csv) scored eight strict passes.
+All three equal-setback pipe tee chamfers passed, as did the three
+analytic chamfer pilots on cylinder/cone, ring/ring and sphere/cone.
+These cover both union and difference. The fillet pilots included
+a box/cylinder already supported by round 50 and a sphere/cone cut.
+Both passed. A union of two perpendicular rings failed B15. Keep the
+other 12 analytic fillets outside this expansion.
+
+The [translator](../analytic_edges.py) checks the witness in each
+operand's local coordinates. Let ρ = hypot(x,y). The existing
+[box and cylinder test](#partdown-2-round-50) covers a cap interior
+or a cylindrical wall between the caps. Require hypot(ρ,z) = R for a
+sphere, hypot(ρ−M,z) = r with M > r for a ring, and
+ρ = r₀ + (r₁−r₀)z/H with 0 < z < H for a cone. Thus the point lies
+on both supporting faces, specifying the local branch even if the
+intersection has multiple loops. The largest absolute equation
+residual among the 29 candidates was below 4e−14 mm for the new
+surfaces. Preserve the Boolean order, point and size. The public
+[near fillet](../../../diagnostics/near/issue.md) and
+[near chamfer](#partdown-2-round-52) use a single scalar. No
+two-distance treatment was replaced with an equal chamfer.
+
+The [eight remaining equal analytic chamfers](extend53/outcomes.csv)
+are enumerated in [subgroups.csv](subgroups.csv). Seven passed.
+All 17 outcomes repeated with the standalone programs and the
+[c310fa9 wheel](../../../diagnostics/c310/README.md), with every
+pass at 1e-7. The 68 requests have 68 standalone programs.
+
+The [fillet](round53/cases/fillet-analytic-pairs-ring-ring-eb0fd9aacf0a5a73/04-fillet.part)
+and [chamfer](extend53/cases/chamfer-analytic-pairs-ring-ring-28972a50a0fcc67f/04-chamfer.part)
+of the same two-ring union failed B15 with ambiguous STEP classification.
+The pinned reader reported one geometrically valid solid for each
+finished file. This alone cannot distinguish an export problem from a
+reader problem. Both cases remain uncredited.
+
+A replay with `PARTDOWN_TRACE_AMBIGUITY=1` for the fillet reported
+(6.529782119669989, 1.432497951523306, −1.2046325850054593)
+and (5.692865006134928, 3.7215584990731236, −1.3471910300058814).
+Calling the pinned classifier on the finished STEP independently
+returned unknown for both. The first point has signed tube distance
+hypot(hypot(x−16,z)−10,y)−3 ≈ −1.497439 mm from the second torus.
+It is interior before blending and must remain inside when adding
+a concave fillet. The second point is outside both original tubes.
+Its final status needs an independent check of the rolling surface.
+These are diagnostic observations only.
 
 ## Partdown 2 round 52
 

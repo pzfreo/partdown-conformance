@@ -1,0 +1,12 @@
+partdown 2
+part "Benchmark" {
+  sketch plan0 on xz(-0.0) {
+    r0_0 = circle(r:3.0,center:[10.0,0])
+  }
+  body0 = revolve(plan0,axis:y,at:0.0)
+  sketch plan1 on place(origin:[16.0,0.0,0.0],z:[-0.0,-0.0,1.0],x:[1.0,0.0,0.0]) {
+    r1_0 = circle(r:3.0,center:[10.0,0])
+  }
+  body1 = revolve(plan1,axis:y,at:0)
+  finish = chamfer(edges(near: [9.430941676105247,1.087062975367423,-2.956914214427875]),1.0)
+}

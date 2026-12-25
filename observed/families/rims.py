@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 53))
+ROUNDS = tuple(f"round{i}" for i in range(1, 54))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -51,9 +51,10 @@ BATCHES = {
     "extend50": ("round50", 11),
     "extend51": ("round51", 5),
     "extend52": ("round52", 7),
+    "extend53": ("round53", 8),
 }
 EXPANSIONS = {k: v[0] for k, v in BATCHES.items()}
-SUBGROUPS = {"round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32", "round35", "round36", "round38"}
+SUBGROUPS = {"round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32", "round35", "round36", "round38", "round53"}
 
 
 def group26(i):
@@ -250,7 +251,16 @@ def group49(i):
     return "Box difference from upper face"
 
 
+def group53(i):
+    if i.startswith("chamfer-pipe-tee-junction-"):
+        return "Tee chamfers"
+    act, name = i.split("-", 1)
+    assert act in ("fillet", "chamfer") and name.startswith(("surface-pair-matrix-", "analytic-pairs-"))
+    return "Analytic " + act + "s"
+
+
 GEOMETRY = {
+    "round53": group53,
     "round52": lambda i: i.rsplit("-",1)[0],
     "round51": lambda i: i.rsplit("-",1)[0],
     "round50": lambda i: i.rsplit("-",1)[0],

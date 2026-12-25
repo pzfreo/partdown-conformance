@@ -107,6 +107,21 @@ def audit(index_only=False, generators=False):
     # Rounds grouped by geometry may cross the historical inventory.
     # Pin the exact old records for any such repeat, including failures.
     revisits = {
+        "extend53": {
+            "chamfer-analytic-pairs-off-axis-2e982dc69869ad18": ("extend5", "unsupported"),
+            "chamfer-analytic-pairs-off-axis-92a73dfa5da173f0": ("extend5", "unsupported"),
+            "chamfer-analytic-pairs-ring-ring-28972a50a0fcc67f": ("extend5", "unsupported"),
+            "chamfer-surface-pair-matrix-5af75384da195414": ("extend5", "unsupported"),
+            "chamfer-surface-pair-matrix-5fa24d21c357d60a": ("extend5", "unsupported"),
+            "chamfer-surface-pair-matrix-9b025e59c1d45824": ("extend5", "unsupported"),
+        },
+        "round53": {
+            "chamfer-analytic-pairs-off-axis-713f4a04b9af7533": ("extend5", "unsupported"),
+            "chamfer-pipe-tee-junction-79059e0d842119e9": ("extend5", "unsupported"),
+            "chamfer-pipe-tee-junction-f80a05123a290a3c": ("extend5", "unsupported"),
+            "fillet-analytic-pairs-ring-ring-eb0fd9aacf0a5a73": ("extend5", "unsupported"),
+            "fillet-surface-pair-matrix-890ccfb516e8034d": ("extend5", "unsupported"),
+        },
         "extend51": {
             "lofts-equal-curved-sections-bad6c3df1fbc7570": ("round19","unsupported"),
         },
@@ -239,7 +254,7 @@ def audit(index_only=False, generators=False):
             trials[i] = (name, r["outcome"], r["result"], index.relative_to(ROOT))
             record = json.loads(index.read_text())
             assert record["case"] == i
-            if name in ("round51", "extend51", "round52", "extend52"):
+            if name in ("round51", "extend51", "round52", "extend52", "round53", "extend53"):
                 assert all("file" in step for step in record["steps"])
                 if i.startswith("fillet-pocket-floor-loop-tight-"):
                     last = record["steps"][-1]
@@ -257,6 +272,16 @@ def audit(index_only=False, generators=False):
                         assert text.count("  sketch ") == 2
                         assert all(f"  sketch plan{n} on xy(" in text for n in range(2))
                         text = text[:-len(suffix)] + "}\n"
+                    if name in ("round53", "extend53"):
+                        from families.analytic_edges import check
+                        check(text)
+                        op, = {s["op"] for s in record["steps"] if s["file"] == file}
+                        if op in ("fillet", "chamfer"):
+                            assert i.startswith(op + "-")
+                            assert f"  finish = {op}(edges(near: " in text
+                        else:
+                            assert "  finish = " not in text
+                        continue
                     if name in ("round52", "extend52"):
                         from families.oval_treatments import check
                         check(text)

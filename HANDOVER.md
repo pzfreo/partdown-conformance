@@ -8,16 +8,25 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 53](observed/families/coverage/README.md#partdown-2-round-53)
+added 15 strict passes on c310fa9. Eight of nine pilots and seven of eight expansion cases passed live and on standalone replay. Both failures were B15 ambiguities on a union of two perpendicular rings. All 68 requests have standalone programs.
+Combined remains **3,011/5,217**. The **987 isolated wins** comprise
+958 unsupported, 14 refusals and 15 failures. Remaining gaps are
+771 unsupported, 0 uncredited refusals and 20 failures, plus 428 exclusions.
+Across records, 3,998 distinct IDs pass including 12 permitted refusals. The 791 open modelling IDs in 112 generators comprise 630 evidence gaps, 109 missing translations, 31 measurement investigations and 21 compiler blockers. The 23 diagnostic reader recoveries remain uncredited.
+
+[Expansion audit](observed/families/coverage/expansions52.md) covered 156 triples through round 52. Of 110 successful triples, 91 had direct additions. All 112 then-open cases sharing a generator with a successful triple were reviewed. The three [horn retries](diagnostics/horn-placements/README.md) reproduced the previous outcomes. Filed [UpPart #15](https://github.com/pzfreo/uppart/issues/15) for the partial cuts. The full horn B26 discrepancy remains unassigned.
+
+Next investigate the ring union classifications. The failed fillet triple leaves 12 single-radius analytic candidates. Separate the off-axis primitive pairs from ring pairs in future pilots. The three remaining pipe tee chamfers use unequal distances. The two leaning-wall post groups each require three witnesses per operation, outside the single-point proof.
+
+## Previous wheel milestones
+
 [Round 52](observed/families/coverage/README.md#partdown-2-round-52)
 closed all 16 cases across elliptical rim chamfers and elliptical foot and hole fillets and chamfers. All nine pilots and seven expansion cases passed live and on standalone replay at 1e-7 with c310fa9. All 88 requests have programs. No new UpPart defect was observed.
 Combined remains **3,011/5,217**. The **972 isolated wins** comprise
 943 unsupported, 14 refusals and 15 failures. Remaining gaps are
 786 unsupported, 0 uncredited refusals and 20 failures, plus 428 exclusions.
 Across the combined and isolated records, 3,983 distinct IDs pass, including 12 permitted refusals. The 806 open modelling cases span 112 generators. Of these, 630 need language evidence, 128 need translations, 29 need measurement work and 19 remain blocked on the half-ellipse route in UpPart #14. The 23 diagnostic reader recoveries remain uncredited.
-
-Next sample three cases each from pipe tee chamfers, post holes in leaning walls and posts sunk into leaning walls. Reuse the point selector only after identifying the contact branch. Check both tee setbacks independently and keep unequal elliptical drum setbacks separate.
-
-## Previous wheel milestones
 
 [Round 51](observed/families/coverage/README.md#partdown-2-round-51)
 closed all three families. Nine pilots and five expansion cases passed at 1e-7 live and on standalone replay with c310fa9.

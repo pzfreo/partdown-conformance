@@ -1,0 +1,52 @@
+"""Reconcile the first 52 rounds with their frozen expansion plans, offline."""
+import csv
+from collections import defaultdict
+import sys
+
+from rims import EXPANSIONS, GEOMETRY, HERE, plan
+
+
+def read(name):
+    with (HERE/"coverage"/name).open(newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def outcomes(stage):
+    records = read(stage + "/outcomes.csv")
+    ids, extra = plan(stage)
+    assert not extra and set(ids) == {r["id"] for r in records}
+    assert len(ids) == len(records)
+    return {r["id"] for r in records if (r["outcome"], r["result"]) == ("pass", "1e-7")}
+
+
+def main():
+    writer = csv.writer(sys.stdout, lineterminator="\n")
+    writer.writerow(["round", "pilot_group", "strict_of_three", "expansion",
+                     "additional_attempts", "additional_strict", "pilot_ids"])
+    for n in range(1, 53):
+        stage = f"round{n}"
+        wins = outcomes(stage)
+        samples = defaultdict(list)
+        for i, group in plan(stage)[0].items():
+            samples[group].append(i)
+        assert sorted(map(len, samples.values())) == [3, 3, 3]
+        expanded = defaultdict(dict)
+        for batch, parent in EXPANSIONS.items():
+            if parent != stage or batch == "extend19circles":
+                continue  # Circles pool samples from two rounds. Count them separately.
+            passes = outcomes(batch)
+            for i, family in plan(batch)[0].items():
+                key = GEOMETRY[stage](i) if stage in GEOMETRY else family
+                assert key in samples and i not in samples[key]
+                expanded[key][i] = i in passes
+        for group, ids in sorted(samples.items()):
+            additional = expanded[group]
+            strict = len(wins.intersection(ids))
+            assert not additional or strict == 3
+            writer.writerow([stage, group, strict, f"extend{n}" if additional else "",
+                             len(additional), sum(additional.values()), " ".join(sorted(ids))])
+    assert len(outcomes("extend19circles")) == 1
+
+
+if __name__ == "__main__":
+    main()

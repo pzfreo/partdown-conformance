@@ -236,6 +236,9 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
+    if batch == "round53":
+        from families.analytic_edges import render as analytic_edges
+        return analytic_edges(req)
     if batch == "round52":
         from families.oval_treatments import render as treatments
         return treatments(req)

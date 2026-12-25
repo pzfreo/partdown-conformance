@@ -88,7 +88,7 @@ def blocker(r, controls):
         assert last=="fail"
         return INFRA, "Cleared only by diagnostic outer-sheet filtering"
     if name == "tangent-to-axis" and r["isolated_batch"]=="round48":
-        return TRANSLATION, "Replay the partial horn with c310fa9 after the #13 split control passed"
+        return COMPILER, "Partial horn trim still refused on c310fa9. See UpPart #15"
     if name == "horn-tori" and r["isolated_batch"]=="round48":
         return INFRA, "B26 extra crossing after splitting at quarter circles, cause unassigned"
     if name == "fillet-pocket-floor-loop-tight":
