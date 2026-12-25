@@ -1,5 +1,25 @@
 # Handover
 
+## Rounds 34–43, 25 December 2026 UTC
+
+Added 314 cases in 30 families on PartUp 0.2.5. All 1,139 checked-in
+primary files matched their compiled inputs. 299 strict passes and
+15 unresolved classification misses. [Paired results](results/README.md#point-classification-in-rounds-3443)
+preserve both marks and 159 export hashes. OCCT passes seven and fails
+eight with different reasons. No upgrades. See the standalone
+[rim control](results/pilot37/README.md) for errors from both readers.
+For [sphere and rod](results/pilot40/README.md) all ten original B9
+witnesses contradict Quiddity and agree with the exact operands and
+OCCT. These are local reader handovers. No new PartUp issue established.
+
+Latest ledger across 0.2.4 and 0.2.5 covers 2,859 IDs in 129 families.
+2,473 passes, 29 PartUp issues, 339 expressivity gaps and 18 pending.
+2,358 untested. Both live controls and offline verification passed.
+Next pilot lofts-smooth, lofts-equal-sections and lofts-equal-holed-sections.
+Check the multi-section smoothness requirement against the public
+language evidence before attributing a rejection. No benchmark-wide
+run, CI or push.
+
 ## PartUp 0.2.5 verification, 25 December 2026 UTC
 
 Round 33 finished on 0.2.4 with 48 strict passes for post-on-a-ball,

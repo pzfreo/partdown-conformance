@@ -1,0 +1,75 @@
+{
+  "cases": [
+    {
+      "exports": {
+        "0001": {
+          "occt": [
+            745.7566792242558,
+            442.5924080223592
+          ],
+          "occt_issues": [],
+          "occt_moments_available": true,
+          "quiddity": [
+            745.7566792242569,
+            442.59240802235877
+          ],
+          "quiddity_issues": [],
+          "sha256": "b868582e300f22e65f9770024f75fc7cac2fb716ab5401a6112f557eefe4afe0"
+        },
+        "0002": {
+          "occt": [
+            732.7646857689118,
+            421.500976978357
+          ],
+          "occt_issues": [],
+          "occt_moments_available": true,
+          "quiddity": [
+            732.7646857689128,
+            421.5009769783566
+          ],
+          "quiddity_issues": [],
+          "sha256": "052edbd649864557b9571ebb197c36daa8cf3aa4654590dc33ff38a420071d9e"
+        },
+        "0003": {
+          "occt": [
+            642.8210124797922,
+            376.51082114997325
+          ],
+          "occt_issues": [],
+          "occt_moments_available": true,
+          "quiddity": [
+            642.8210124797935,
+            376.51082114997337
+          ],
+          "quiddity_issues": [],
+          "sha256": "7678638ce7ed3f99d00c235d8491936921349fbf5dab507407999d3151a8e0c3"
+        }
+      },
+      "id": "fillet-onto-an-earlier-round-turned-321cdf91dcaa3d74",
+      "marks_differ": true,
+      "occt": {
+        "outcome": "pass",
+        "result": "1e-7",
+        "why": null
+      },
+      "quiddity": {
+        "outcome": "fail",
+        "result": "fail",
+        "why": "B15: classify gave no answer: failed: ambiguous STEP point"
+      },
+      "reasons_differ": true
+    }
+  ],
+  "primary": {
+    "configuration": "Compiler benchmark, independent STEP measurements. 1e-7 mm is the judge target. PartUp CLI defaults, internal tolerance unknown. STEP input enabled: false",
+    "name": "Partdown 2 / PartUp CLI / Quiddity",
+    "tolerance": 1e-7,
+    "version": "partup 0.2.5 / Quiddity 0.7.3"
+  },
+  "secondary": {
+    "configuration": "Compiler benchmark, independent STEP measurements. 1e-7 mm is the judge target. PartUp CLI defaults, internal tolerance unknown. STEP input enabled: false",
+    "name": "Partdown 2 / PartUp CLI / OCCT second opinion",
+    "tolerance": 1e-7,
+    "version": "partup 0.2.5 / OCCT 7.8.1 (Gauss-Kronrod)"
+  }
+}

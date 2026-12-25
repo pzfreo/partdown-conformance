@@ -209,26 +209,27 @@ fn partial_turn_centroids_reverse_the_transverse_component() {
 
 #[test]
 fn paired_reports_retain_both_marks_and_hashes() {
-    for batch in [
-        "round2",
-        "pilot4",
-        "pilot4/before-correction",
-        "round4b",
-        "round8",
-    ] {
+    let folders = fs::read_dir("results")
+        .unwrap()
+        .map(|entry| entry.unwrap().path())
+        .filter(|path| path.is_dir())
+        .chain([Path::new("results/pilot4/before-correction").to_owned()]);
+    for folder in folders {
         let read = |name: &str| -> serde_json::Value {
-            serde_json::from_slice(&fs::read(format!("results/{batch}/{name}.json")).unwrap())
-                .unwrap()
+            serde_json::from_slice(&fs::read(folder.join(format!("{name}.json"))).unwrap()).unwrap()
         };
         let primary = read("record");
-        let second = read("occt");
-        let comparison = read("comparison");
         let misses: Vec<_> = primary["cases"]
             .as_array()
             .unwrap()
             .iter()
             .filter(|c| c["outcome"] == "fail")
             .collect();
+        if misses.is_empty() {
+            continue;
+        }
+        let second = read("occt");
+        let comparison = read("comparison");
         assert_eq!(misses.len(), second["cases"].as_array().unwrap().len());
         assert_eq!(misses.len(), comparison["cases"].as_array().unwrap().len());
         for (i, a) in misses.iter().enumerate() {
@@ -550,4 +551,116 @@ fn release_025_retests_cover_all_previous_compiler_issues() {
         }
     }
     assert_eq!((ids.len(), passed, nist), (245, 216, 33));
+}
+
+#[test]
+fn rim_witnesses_match_the_measured_export_and_exact_section() {
+    let mut count = 0;
+    for batch in ["pilot37", "round37"] {
+        let base = Path::new("results").join(batch);
+        let comparison: serde_json::Value =
+            serde_json::from_slice(&fs::read(base.join("comparison.json")).unwrap()).unwrap();
+        for case in recorded_cases(batch) {
+            if case["family"] != "fillet-rim-takes-the-whole-end" || case["outcome"] != "fail" {
+                continue;
+            }
+            let id = case["id"].as_str().unwrap();
+            let probe: serde_json::Value =
+                serde_json::from_slice(&fs::read(base.join(format!("probes/{id}.json"))).unwrap())
+                    .unwrap();
+            let pair = comparison["cases"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .find(|pair| pair["id"] == id)
+                .unwrap();
+            assert_eq!(probe["id"], id);
+            assert_eq!(probe["sha256"], pair["exports"]["0002"]["sha256"]);
+            let r = case["a"]["radius"].as_f64().unwrap();
+            let h = case["a"]["height"].as_f64().unwrap();
+            let f = case["feature"]["size"].as_f64().unwrap();
+            for (key, reader) in [("first_quiddity", "quiddity"), ("first_occt", "occt")] {
+                let witness = &probe[key];
+                let [x, y, z]: [f64; 3] = serde_json::from_value(witness["point"].clone()).unwrap();
+                assert!(z > 0. && z < h);
+                // Solve for the horizontal cross-section radius at this height.
+                let radius = if z <= h - f {
+                    r
+                } else {
+                    r - f + (f * f - (z - h + f).powi(2)).sqrt()
+                };
+                let margin = radius - x.hypot(y);
+                assert!(margin.abs() > 0.01);
+                let side = if margin > 0. { "In" } else { "Out" };
+                assert_eq!(witness["expected"], side);
+                assert_ne!(witness[reader], side);
+            }
+            count += 1;
+        }
+    }
+    assert_eq!(count, 6);
+}
+
+#[test]
+fn sphere_and_rod_witnesses_match_original_b9_points() {
+    let vector = |v: &serde_json::Value| serde_json::from_value::<[f64; 3]>(v.clone()).unwrap();
+    let mut count = 0;
+    for batch in ["pilot40", "round40"] {
+        let base = Path::new("results").join(batch);
+        let paired: serde_json::Value =
+            serde_json::from_slice(&fs::read(base.join("comparison.json")).unwrap()).unwrap();
+        for case in recorded_cases(batch) {
+            if case["family"] != "ball-beside-rod" || case["outcome"] != "fail" {
+                continue;
+            }
+            let id = case["id"].as_str().unwrap();
+            let probe: serde_json::Value =
+                serde_json::from_slice(&fs::read(base.join(format!("probes/{id}.json"))).unwrap())
+                    .unwrap();
+            let pair = paired["cases"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .find(|pair| pair["id"] == id)
+                .unwrap();
+            for call in ["0004", "0014"] {
+                assert_eq!(probe["sha256"], pair["exports"][call]["sha256"]);
+            }
+            let a = &case["a"];
+            let b = &case["b"];
+            let centre = vector(&a["frame"]["origin"]);
+            let base = vector(&b["frame"]["origin"]);
+            let first = case["ops"].as_array().unwrap().last().unwrap()["first"]
+                .as_array()
+                .unwrap();
+            let samples = probe["judge_points"].as_array().unwrap();
+            assert_eq!((first.len(), samples.len()), (5, 5));
+            for (original, witness) in first.iter().zip(samples) {
+                assert_eq!(witness["point"], original["point"]);
+                let p = vector(&witness["point"]);
+                let norm_squared: f64 = (0..3).map(|i| (p[i] - centre[i]).powi(2)).sum();
+                // Project onto the two transverse axes rather than subtracting
+                // squared lengths as in the independent grid control.
+                let project = |axis: &str| {
+                    let u = vector(&b["frame"][axis]);
+                    (0..3).map(|i| (p[i] - base[i]) * u[i]).sum::<f64>()
+                };
+                let margins = [
+                    a["radius"].as_f64().unwrap() - norm_squared.sqrt(),
+                    b["radius"].as_f64().unwrap() - project("x").hypot(project("y")),
+                    project("z"),
+                    b["height"].as_f64().unwrap() - project("z"),
+                ];
+                assert!(margins.iter().all(|m| m.abs() > 1e-7));
+                let inside = margins.iter().all(|m| *m > 0.);
+                assert_eq!(original["inside"], inside);
+                let expected = if inside { "In" } else { "Out" };
+                assert_eq!(witness["expected"], expected);
+                assert_eq!(witness["occt"], expected);
+                assert_eq!(witness["quiddity"], if inside { "Out" } else { "In" });
+                count += 1;
+            }
+        }
+    }
+    assert_eq!(count, 10);
 }

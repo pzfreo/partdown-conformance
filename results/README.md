@@ -2,28 +2,28 @@
 
 ## Current position
 
-**2,545 cases tested across 99 complete families.** All cases passed in
-81 families. The [family table](families.csv) accounts for every ID,
-including the 2,672 still untested. Rebuild with
+**2,859 cases tested across 129 complete families.** All cases passed in
+106 families. The [family table](families.csv) accounts for every ID,
+including the 2,358 still untested. Rebuild with
 `cargo run --locked --release --example status >results/families.csv`.
 These selections are deliberate and cannot predict the full-suite score.
 
 | Reviewed outcome | Cases | Evidence |
 |---|---:|---|
-| Pass | 2,174 | Original checks including required and permitted refusals |
+| Pass | 2,473 | Original checks including required and permitted refusals |
 | PartUp issue | 29 | Two reproducible limitations |
 | Partdown expressivity issue | 339 | 81 profiles, 90 solid edits and 168 blends with insufficient public evidence |
-| Under review | 3 | Two near-coincident boxes and one point-classification disagreement |
+| Under review | 18 | Two near-coincident boxes and 16 classification disagreements |
 
 | PartUp issue | Affected IDs |
 |---|---:|
 | [#97 Shell opening](https://github.com/pzfreo/partup/issues/97) | 24 |
 | [#96 Empty intermediate Booleans](https://github.com/pzfreo/partup/issues/96) | 5 |
 
-The latest raw marks are 2,174 passes, three failures, 339 unsupported
+The latest raw marks are 2,473 passes, 18 failures, 339 unsupported
 and 29 refused. [PartUp 0.2.5](partup-025.md) passed 216 of the 245
 previous compiler issue cases, including all STEP imports, parallel lofts
-and placed revolutions in those selections. The 2,300 other IDs retain
+and placed revolutions in those selections. Rounds 34–43 add 314 cases on 0.2.5. The 2,300 earlier IDs outside the retest retain
 their 0.2.4 assessments. This is a mixed-version ledger.
 
 The original selections use [the pilot toolchain](pilot/README.md).
@@ -83,6 +83,16 @@ presuming the cause. Timings are incidental and vary across machines.
 | [Pilot 31](pilot31/selection.ids) and [expansion](round31/selection.ids) | [Invalid edits, invalid sizes and over-limit fillets](pilot31/README.md) | 9 + 37 |
 | [Pilot 32](pilot32/selection.ids) and [expansion](round32/selection.ids) | Fillets along outer, turned and inner rims | 9 + 27 |
 | [Pilot 33](pilot33/selection.ids) and [expansion](round33/selection.ids) | Post on ball, rod nodes and restarted extrusions | 9 + 39 |
+| [Pilot 34](pilot34/selection.ids) and [expansion](round34/selection.ids) | Earlier rounds on prism, short side and turned stock | 9 + 27 |
+| [Pilot 35](pilot35/selection.ids) and [expansion](round35/selection.ids) | Mixed sharp corners, pocket floor loop and rounded top chamfer | 9 + 27 |
+| [Pilot 36](pilot36/selection.ids) and [expansion](round36/selection.ids) | Fillet and chamfer on cut rims, turned inner rim | 9 + 23 |
+| [Pilot 37](pilot37/selection.ids) and [expansion](round37/selection.ids) | Swallowed face, equal corner radius and complete end rounding | 9 + 24 |
+| [Pilot 38](pilot38/selection.ids) and [expansion](round38/selection.ids) | Curved solid, vanishing fillet and rolled rim | 9 + 27 |
+| [Pilot 39](pilot39/selection.ids) and [expansion](round39/selection.ids) | Parallel torus cuts, near breakout and shared apex | 9 + 30 |
+| [Pilot 40](pilot40/selection.ids) and [expansion](round40/selection.ids) | Ball beside rod, box clearance and nearly touching rods | 9 + 21 |
+| [Pilot 41](pilot41/selection.ids) and [expansion](round41/selection.ids) | Turned rims, slight corners and two calls at a sharp corner | 9 + 15 |
+| [Pilot 42](pilot42/selection.ids) and [expansion](round42/selection.ids) | Pocket rim, drafted pocket floor and narrow chamfer | 9 + 15 |
+| [Pilot 43](pilot43/selection.ids) and [expansion](round43/selection.ids) | Lone eave, crease of earlier rounds and crowned bar | 9 + 15 |
 
 Rounds 19–32 add 794 cases. Of these, 580 passed at 1e-7, 43 passed
 by required refusal and three by permitted refusal. The 32 half-thickness
@@ -241,3 +251,25 @@ stock programs matched the compiled requests byte for byte.
 Rounds 12, 13, 15 and 16 passed in full. Round 18 passed all 48 fillet
 requests. All 24 [rounded shell openings](pilot18/README.md) were refused.
 There were no raw failures requiring a secondary reader in these rounds.
+
+
+## Point classification in rounds 34–43
+
+Of 314 cases, 299 passed at 1e-7. All 1,139 primary programs matched
+their compiled inputs. Quiddity failed 15 cases. OCCT repeated all 15
+on the same saved files, with 159 paired export hashes checked. It
+passed seven and failed eight with different reasons. All 15 remain
+under review. The raw counts above use only Quiddity.
+
+| Cases | Quiddity failures | OCCT passes among those failures | Paired reports |
+|---|---:|---:|---|
+| Fillet on earlier turned round | 1 | 1 | [Expansion 34](round34/comparison.json) |
+| Equal corner radius | 4 | 2 | [Pilot 37](pilot37/comparison.json) and [expansion](round37/comparison.json) |
+| Nearly complete end rounding | 6 | 0 | [Cylinder control](pilot37/README.md) |
+| Ball beside rod | 2 | 2 | [Intersection control](pilot40/README.md) |
+| Clear inside box | 2 | 2 | [Pilot 40](pilot40/comparison.json) and [expansion](round40/comparison.json) |
+
+The controls show why a secondary mark alone cannot establish a pass.
+For the cylinder ends each reader made errors on different points. For
+the two ball and rod intersections all ten original B9 witnesses support
+the secondary reading. No original result or tolerance was changed.
