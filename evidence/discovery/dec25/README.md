@@ -72,3 +72,40 @@ part.txt with STEP, asm.txt with CAD and 3D Builds with STEP also found
 four other leads. The default trees of christoyaz/cousj, ZZJ1617/ai-tools-nav,
 dvsmir/ai-map and virtuoseweb/waimia-web contained no matching paths.
 No further material entered the evidence register.
+
+## Additional public designs and two matching exports
+
+A wider metadata search for Partdown with STEP, CAD, 3D and fillet,
+plus the versioned spelling, found nine additional repositories.
+Four contained [28 Partdown 2 paths and two same-stem STEP files](additional.csv).
+The ledger links to immutable revisions and records UTC dates, root
+licences and SHA-256 hashes. The HeliosCAD and Aetheris pedestal
+texts are byte-identical. Only the Aetheris pairs are used below.
+The spline, chamfer and loft keyword follow-ups hit a search limit.
+The survey covers a sample of GitHub.
+
+At [Aetheris 561a8be](https://github.com/yuechen-li-dev/Aetheris/tree/561a8be893f2f2ab2d06df32d7c726bacc28d845)
+on 2026-12-25 UTC, GNU AGPL v3 at repository root, the two designs
+differ by one line, the 9 mm outer round. Both STEP headers identify
+ShapeKit. Both files were published with the texts.
+
+* [Pedestal source](https://github.com/yuechen-li-dev/Aetheris/blob/561a8be893f2f2ab2d06df32d7c726bacc28d845/fixtures/Canonical/DeclaredParts/parts/pedestal.part#L27-L28)
+  selects the top of the base and sides of the boss with a concavity
+  filter. [STEP #120](https://github.com/yuechen-li-dev/Aetheris/blob/561a8be893f2f2ab2d06df32d7c726bacc28d845/fixtures/Canonical/DeclaredParts/parts/pedestal.step#L124-L126)
+  gives a torus of radii 26 and 4 at z = 16. A 4 mm foot on the
+  radius 22 wall and the z = 12 deck gives exactly those dimensions.
+  The top chamfer has a 45° conical support #114 at z = 40, radius 21.
+* [Additional fillet](https://github.com/yuechen-li-dev/Aetheris/blob/561a8be893f2f2ab2d06df32d7c726bacc28d845/Aetheris.Partdown.Tests/data/pedestal-fillet9.part#L27-L29)
+  names the base top and sides. The [published STEP](https://github.com/yuechen-li-dev/Aetheris/blob/561a8be893f2f2ab2d06df32d7c726bacc28d845/Aetheris.Partdown.Tests/data/pedestal-fillet9.step)
+  retains the root torus #168 and adds radius 9 cylinders with
+  centre lines at z = 3 and x = ±41 or y = ±21. Their positions
+  agree with the 100 × 60 × 12 plate. At y = 21 the deck contact
+  reaches the foot at |x| = √(26² − 21²) ≈ 15.32971. This matches
+  the ends of the two degree (8,2) transition surfaces #269 and #330.
+  The exports establish a specific interacting round. Their trimmed
+  supports do not establish a general law for corner patches.
+
+[UpPart #24](https://github.com/pzfreo/uppart/issues/24) records the
+[original named-face control](../../../diagnostics/named-root/issue.md).
+The paired-feature spelling builds. No Springcraft win follows from
+these examples alone.

@@ -8,7 +8,18 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 61](observed/families/coverage/README.md#partdown-2-round-61)
+added two strict passes for nearly coincident boxes on c310fa9. All nine outcomes repeated on standalone replay. No triple qualified.
+Combined remains **3,011/5,217**. The **1,077 isolated wins** comprise
+1,046 unsupported, 14 refusals and 17 failures. Remaining gaps are
+683 unsupported, 0 uncredited refusals and 18 failures, plus 428 exclusions.
+Across records 4,088 distinct IDs pass including 12 permitted refusals. Of 701 modelling gaps in 93 generators, 570 need evidence, 15 translations, 29 measurement work and 87 had a blocked compiler route at this checkpoint.
+
+[Additional public designs](evidence/discovery/dec25/README.md#additional-public-designs-and-two-matching-exports) support [UpPart #24](https://github.com/pzfreo/uppart/issues/24). The [0.2.0 controls](diagnostics/v020/README.md) reopen the 19 spheroids under #14. Next test prolate and oblate stock against boxes and other spheroids. The frozen binary still fails #15–19 despite upstream closures.
+
 The [14 unequal chamfers](diagnostics/unequal/README.md) have a 2:1 ratio and skew contact lines. Parallel and homothetic rulings failed the numerical screen. No scores changed. Filed [UpPart #22](https://github.com/pzfreo/uppart/issues/22) with an [independent pair](diagnostics/ring-seam/issue.md) where a remote change of meridian switches a root fillet between refusal and success. Repeated with fresh output paths. Build success alone leaves geometry unverified.
+
+## Previous wheel milestones
 
 [Round 60](observed/families/coverage/README.md#partdown-2-round-60)
 added seven strict passes on c310fa9. Six pilot wins and the final crowned bar replayed at 1e-7. The three perpendicular ring cases remain uncredited. All 93 requests have standalone files.
@@ -20,8 +31,6 @@ Across records 4,086 distinct IDs pass including 12 permitted refusals. Of 703 m
 [UpPart #21](https://github.com/pzfreo/uppart/issues/21) reproduces the run_on parser rejection for chamfers and fillets. Added a subtractive loft control to [#20](https://github.com/pzfreo/uppart/issues/20). All 19 remaining two-section lofts need moved intersections. The direct route requires placed planes. Ten unequal elliptic drum chamfers lack an exact offset construction. Next investigate the other 14 unequal treatments, the ring refusal and reader ambiguities.
 
 The [expansion audit](observed/families/coverage/expansions60.csv) now covers 180 triples. The historical --through 52 report reproduces byte for byte.
-
-## Previous wheel milestones
 
 [Round 59](observed/families/coverage/README.md#partdown-2-round-59)
 added 10 strict passes with c310fa9. Two cylinder triples and four expansion cases passed live and on replay. Three stretched cone pilots were refused in both modes.

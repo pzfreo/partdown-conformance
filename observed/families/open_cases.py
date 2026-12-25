@@ -99,6 +99,8 @@ def blocker(r, controls):
         return INFRA, "Cleared only by diagnostic outer-sheet filtering"
     if name == "tangent-to-axis" and r["isolated_batch"]=="round48":
         return COMPILER, "Partial horn trim still refused on c310fa9. See UpPart #15"
+    if name == "horn-tori" and r["isolated_batch"]=="round61":
+        return TRANSLATION, "Full horn union refused with semicircles, quarter arcs had B26 extra crossing"
     if name == "horn-tori" and r["isolated_batch"]=="round48":
         return INFRA, "B26 extra crossing after splitting at quarter circles, cause unassigned"
     if name == "fillet-pocket-floor-loop-tight":
@@ -114,7 +116,7 @@ def blocker(r, controls):
         if name == "offset-tori-past-the-hole":
             return INFRA, "B15 outer spindle ray includes an excluded sheet, see spindle diagnostic"
         if name == "fillet-down-the-crease-wider":
-            if r["isolated_batch"] in ("round40","round48","round49"):
+            if r["isolated_batch"] in ("round40","round48","round49","round61"):
                 return INFRA, "Q11 missing ray answers on the near-equal room"
             return INFRA, "Q10 ambiguous point on the wider room, cause unassigned"
         if name in ("lemons-and-apples", "clear-inside-the-box"):

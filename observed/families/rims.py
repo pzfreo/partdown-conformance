@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 61))
+ROUNDS = tuple(f"round{i}" for i in range(1, 62))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -293,7 +293,17 @@ STRETCHED_CONES = {
 }
 
 
+def group61(i):
+    if "-ring-ring-" in i:
+        return "Perpendicular ring meridians"
+    if i.startswith(("near-coincident-boxes-", "fillet-down-the-crease-wider-")):
+        return "Lateral box cuts"
+    assert i.startswith(("horn-tori-", "clear-inside-the-box-"))
+    return "Two semicircles"
+
+
 GEOMETRY = {
+    "round61": group61,
     "round60": lambda i: "Perpendicular rings" if "-ring-ring-" in i else i.rsplit("-", 1)[0],
     "round59": lambda i: ("Near-similarity cylinders" if i.startswith("transform-limits-")
                           else "Stretched cones" if i in STRETCHED_CONES else "Stretched cylinders"),

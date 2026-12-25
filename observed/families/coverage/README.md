@@ -13,13 +13,13 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,075 isolated wins comprise the previous 343
-and 732 additional passes below. Of 1,729 combined unsupported IDs,
+distinct strict wins outside the combined passes. The 1,077 isolated wins comprise the previous 343
+and 734 additional passes below. Of 1,729 combined unsupported IDs,
 1,046 now have a strict isolated win and 683 remain open. Another
-14 came from 14 refusals and 15 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 703 unresolved modelling cases.
+14 came from 14 refusals and 17 from 35 failures. The [generator ledger](generators.csv)
+covers all 5,217 cases, leaving 701 unresolved modelling cases.
 The historical family ledger contains 1,065 isolated wins because
-10 passes lie outside its inventory.
+12 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
@@ -46,8 +46,8 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 703 open modelling IDs after round 60, 570 need language evidence,
-15 need translations and 31 need measurement investigation. The 87
+Of 701 open modelling IDs after round 61, 570 need language evidence,
+15 need translations and 29 need measurement investigation. The 87
 compiler blockers comprise 19 half-ellipse constructions under
 [#14](../../../diagnostics/ellipse-band/README.md) and two partial
 horn cuts under [#15](../../../diagnostics/horn-placements/README.md),
@@ -126,6 +126,27 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 then remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 61
+
+Nine cases replayed on c310fa9. Two earlier B1 failures passed at
+1e-7. Neither win changes the archived combined score. No triple
+qualified for expansion.
+
+For both nearly coincident differences, cyclically permute each
+box's local axes and dimensions from XYZ to YZX. Cut inward from
+the tool's positive X face by exactly its X extent. This preserves
+the complete rotated boxes and the tiny differences in placement.
+The near-equal room still lacks 304 Q11 answers. During recording
+the sphere cut was passed to the linear helper. Corrected this to
+the existing rotary helper and reran the same selection.
+
+For both thin annuli draw each circle as two semicircles. B9 still
+finds an ambiguous point. The two-arc horn with a rotated meridian
+refuses the union. For the three ring pairs choose a complete first
+turn with frame (−Y,−X,−Z), moving its meridian away from the
+contact. All three now build but fail B15 classification. See the
+[independent seam control](../../../diagnostics/ring-seam/issue.md).
 
 ## Partdown 2 round 60
 

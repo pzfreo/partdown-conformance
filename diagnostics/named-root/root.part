@@ -1,0 +1,8 @@
+partdown 2
+part "Raised pad" {
+  sketch plate on xy(0) { profile = rect(84,50) }
+  base = extrude(plate,10)
+  sketch round on base.top { disk = circle(d:36) }
+  boss = extrude(round,18)
+  toe = fillet(edges(base.top,boss.sides,concave),3)
+}

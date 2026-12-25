@@ -236,6 +236,12 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
+    if batch == "round61":
+        from families.alternate_frames import render as alternate
+        from families.analytic_edges import check
+        text = alternate(req)
+        check(text)
+        return text
     if batch == "round60":
         from families.remaining_edges import render as remaining_edges
         return remaining_edges(req)
