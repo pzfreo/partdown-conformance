@@ -33,6 +33,17 @@ class TestDimensions(unittest.TestCase):
                 dimension(dict(op="fillet",a=stock,
                                feature=dict(act="fillet",size=radius,points=[point])))
 
+    def test_top_translation_rejects_shear_and_wrong_point(self):
+        stock = dict(kind="box",size=[4,6,8],
+                     frame=dict(origin=[0,0,0],x=[1,0,0],y=[0,1,0],z=[0,0,1]))
+        m = [1,0,0,0,0,1,0,0,0,0,1,-9]
+        req = dict(op="direct",action="move_faces",a=stock,points=[[2,3,8]],values=m)
+        self.assertEqual(dimension(req),("Move top","expected positive sweep depth"))
+        for change in (dict(points=[[2,3,0]]),dict(values=m[:-1]+[-7]),
+                       dict(values=[1,1]+m[2:])):
+            with self.assertRaises(ValueError):
+                dimension(dict(req,**change))
+
     def test_unregistered_dimensions(self):
         for p in (dict(kind="cylinder",radius=0,height=0),
                   dict(kind="extrude",height=1)):

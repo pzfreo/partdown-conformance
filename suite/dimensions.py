@@ -3,6 +3,7 @@ import json
 import os
 from math import tau
 
+import displacement
 from protocol import serve
 from replay import Replay
 
@@ -110,6 +111,8 @@ def edit(p):
 
 
 def dimension(p):
+    if p.get("op")=="direct":
+        return displacement.reduction(p)[0], "expected positive sweep depth"
     if p.get("kind")=="sphere" and p["radius"]<=0:
         return "Sphere", "expected positive length"
     if p.get("kind")=="cone" and p["bottom"]==p["top"]==0 and p["height"]>0:
@@ -140,7 +143,11 @@ def dimension(p):
         if h == 0 < r:
             return "Cylinder height", "expected positive sweep depth"
     if p.get("kind") == "extrude" and p["height"] > 0:
-        if "conic" in p["profile"][0][0]:
+        if not p.get("profile") or not p["profile"][0]:
+            raise ValueError("missing positive profile")
+        if len(p["profile"][0])==6:
+            displacement.ledge(p)
+        elif "conic" in p["profile"][0][0]:
             ellipse(p)
         else:
             prism(p)
@@ -157,6 +164,10 @@ def dimension(p):
 def render(p):
     from worker import num, place
     dimension(p)
+    if p.get("op")=="direct":
+        return displacement.render(p["a"],displacement.reduction(p)[1])
+    if p.get("kind")=="extrude" and len(p["profile"][0])==6:
+        return displacement.render(p)
     if "op" in p:
         from translate import vec
         stock = render(p["a"])

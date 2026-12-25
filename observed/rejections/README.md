@@ -107,3 +107,24 @@ foldback diagnostic after the stock builds. For axes 8 and 4, a
 1 mm chamfer built and a 2.001 mm chamfer hit this limit.
 
 Run `python3 -B observed/rejections/check.py observed/rejections/profiles audit profiles`.
+
+## Face displacement through a neighbour
+
+[Selection](displacement/selection.csv) · [Nine pilots](displacement/pilot/outcomes.csv) · [Nine additions](displacement/expand/outcomes.csv)
+
+These are [directed height constructions](../../suite/displacement.py).
+On PartUp 0.2.4 all 18 passed live and standalone. For eight top
+translations and five normal offsets the new height is h + Δz. Require
+the actual face centre and verify the entire translation matrix when
+present. In five stepped prisms the low ledge rises by d, so the
+upper extrusion starts at low + d and has height high − (low + d).
+When that becomes negative the oriented riser has reversed. A positive
+control 8 × 4 with low 2, high 6, upper width 4 and rise 1 measured
+144 mm³, agreeing with 8 × 4 × 3 + 4 × 4 × 3. Rise 5 failed.
+
+The stock must build first. Leave the height calculation in Partdown
+and accept only the positive sweep depth diagnostic. These programs
+test the geometric consequences of displacement. They earn no direct
+face-edit command coverage.
+
+Run `python3 -B observed/rejections/check.py observed/rejections/displacement audit displacement`.
