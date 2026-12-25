@@ -12,6 +12,7 @@ fn main() {
             Act::Offset => "offset",
             Act::Draft => "draft",
             Act::FilletSetback => "fillet_setback",
+            Act::FilletRadii => "fillet_radii",
             _ => continue,
         };
         println!("{}", json!({"id":c.id, "family":c.family,"stock":c.a.to_json(),

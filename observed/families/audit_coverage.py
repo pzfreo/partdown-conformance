@@ -455,6 +455,10 @@ def audit(index_only=False, generators=False):
                     assert last["op"]=="difference"
                     assert (index.parent/last["file"]).read_text().count("axis:y,at:0")==2
             files = {s["file"] for s in record["steps"] if "file" in s}
+            if name in ("round84","extend84"):
+                from families.uneven import audit
+                audit(record,index.parent)
+                continue
             if name in ("round79","extend79","round80","round81","extend81","round82","round83","extend83"):
                 if name in ("round83","extend83"):
                     from families.setback import check
@@ -621,6 +625,20 @@ def audit(index_only=False, generators=False):
                         validate_screw(text)
                     else:
                         validate(text)
+    # A second, complete nine-case run uses wider join rolls. Keep both
+    # outcome files and preserve every earlier strict win in the ID ledger.
+    from families.uneven import audit
+    alternate = HERE/"coverage/round84/wide"
+    results = by_id(alternate/"outcomes.csv")
+    assert set(results)==set(plan("round84")[0])=={p.name for p in (alternate/"cases").iterdir()}
+    for i,row in results.items():
+        index = alternate/"cases"/i/"index.json"
+        audit(json.loads(index.read_text()),index.parent)
+        if row["outcome"]=="pass" and i not in wins:
+            assert row["result"]=="1e-7" and trials[i][0]=="round84"
+            wins.add(i)
+            trials[i] = ("round84/wide","pass","1e-7",index.relative_to(ROOT))
+            stages[families[i]].append("round84/wide")
     writer = csv.writer(sys.stdout, lineterminator="\n")
     if generators:
         return write_generators(writer, base, wins)

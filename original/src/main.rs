@@ -270,7 +270,7 @@ impl Kernel for Bridge {
                 Ok("round4") => " screw fillet_radii",
                 Ok("round41" | "round42" | "round43" | "round73" | "round75") => " screw",
                 Ok("round5") => " affine",
-                Ok("round32") => " fillet_radii fillet_setback",
+                Ok("round32" | "round84") => " fillet_radii fillet_setback",
                 _ => "",
             });
         }

@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,321 isolated wins comprise the previous 343
-and 978 additional passes below. Of 1,729 combined unsupported IDs,
-1,274 now have a strict isolated win and 455 remain open. Another
+distinct strict wins outside the combined passes. The 1,325 isolated wins comprise the previous 343
+and 982 additional passes below. Of 1,729 combined unsupported IDs,
+1,278 now have a strict isolated win and 451 remain open. Another
 14 came from 14 refusals and 33 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 457 unresolved modelling cases.
-The historical family ledger contains 1,294 isolated wins because
+covers all 5,217 cases, leaving 453 unresolved modelling cases.
+The historical family ledger contains 1,298 isolated wins because
 27 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,365 IDs in the post-combined trials. A blank means no
+path for the 1,374 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -46,8 +46,8 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 457 open modelling IDs after round 83, 442 need language evidence,
-six have compiler blockers and nine
+Of 453 open modelling IDs after round 84, 422 need language evidence,
+11 await translation, six have compiler blockers and 14
 need infrastructure investigation. The [14 skew bevels](../../../diagnostics/skew-setbacks/README.md) require variable ruling lengths. The
 affine cones, helices, threads and lofts previously blocked on #18 and
 #20 have independent constructions in rounds 73–75. These tests do
@@ -124,6 +124,50 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 then remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 84
+
+[First run](round84/outcomes.csv) · [Wider joins](round84/wide/outcomes.csv) · [Construction](../uneven.py) · [Independent controls](../../../diagnostics/unequal-rounds/README.md)
+
+Group by the largest edge radius, picking the first, middle and
+last cases ordered by largest/smallest radius ratio in each group.
+The first run used a join radius of R/8 and returned three strict
+passes and six missing mass failures. The second used min(R/2,3r/4)
+only on the intermediate joins of the loft. The original edge radii
+r and R and their witnesses never change. All nine IDs in each run
+agreed between live and standalone. Wider joins gave one different
+pass, three mass failures and five refusals. The two archives retain
+every outcome. The case ledger keeps the three original wins and
+the one additional strict win from the second run. No group earned
+a strict triple using either construction. The [expansion audit](expansions84.csv)
+uses the first run. The second has one X win and no Y or Z wins.
+
+Both loft tools start at the far end of the stock. Their sections
+meet the common corner ball of radius R at the three corresponding
+equators. The freely chosen transitions lie inside the zone of
+side 3R. In particular the maximum transverse slope in the active
+quadrant is (√2−1)(1−r/R). This leaves the constant circular
+sections intact at the zone boundary. For the missing mass in
+bee7dcf6994d4add, the narrow export had no mass on faces 10 and 11,
+both loft blends, without a net or integration refusal. The wider
+variant passed. The [reflection defect](../../../diagnostics/loft-reflection/issue.md)
+concerns a different orientation. No failure here has been attributed
+to that defect.
+
+With the observed adapter built, regenerate the inputs and check
+the two archived sets of placements independently.
+
+```sh
+cargo run --locked --offline -q --release --manifest-path original/Cargo.toml \
+  --features observed --example operation_inputs >target/uneven-inputs
+for folder in observed/families/coverage/round84{,/wide}; do
+    python3 -B observed/families/check_uneven.py "$folder" <target/uneven-inputs
+done
+```
+
+Both checks measured zero maximum station or attachment error in
+the emitted coordinates. To regenerate the second version set
+`PARTDOWN_WIDE_JOIN=1` with the same round84 pilot selection.
 
 ## Partdown 2 round 83
 

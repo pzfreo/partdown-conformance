@@ -8,13 +8,18 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 84](observed/families/coverage/README.md#partdown-2-round-84)
+verified four unequal-radius corners across two independently replayed nine-case trials. Both complete outcome files remain archived. Neither construction qualified for expansion.
+Combined remains **3,011/5,217**. The **1,325 isolated wins** comprise
+1,278 unsupported, 14 refusals and 33 failures. Remaining gaps are
+451 unsupported, 0 uncredited refusals and 2 failures, plus 428 exclusions.
+Across records **4,336 distinct IDs** have credit including 12 permitted refusals. 453 modelling gaps remain.
+
 [UpPart #66](https://github.com/pzfreo/uppart/issues/66) records a
 [reflected loft shoulder](diagnostics/loft-reflection/issue.md)
 whose parameter loop fails for one orientation. The recorder and
 replay now verify two case-local sibling cutters independently.
-All 12 transport tests passed. The first three unequal-radius pilots
-did not yield mass in the reader. Wait for both modes before
-classifying any group or expanding.
+All 12 transport tests passed. The [changing-radius control](diagnostics/unequal-rounds/README.md) gives the geometry and baseline volume.
 
 [Direct variants](observed/direct/README.md) on 0.2.1 now have **762/780** strict passes in both modes. All 36 curved-edge variants and 34 of 35 limit trials passed. A tiny remaining cap at b88486fc29762cee returned ambiguous B15. No duplicate geometry credit.
 

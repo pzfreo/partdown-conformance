@@ -1,0 +1,69 @@
+"""Check the high-corner radii and rigid attachments using only the public draw."""
+import json
+from math import dist
+from pathlib import Path
+import re
+import sys
+
+
+def nums(text):
+    return [float(v) for v in re.findall(r"[-+]?\d+(?:\.\d+)?(?:e[-+]?\d+)?",text)]
+
+
+def check(folder,row):
+    w = row["stock"]["size"]
+    assert row["stock"]["frame"] == dict(origin=[0]*3,x=[1,0,0],y=[0,1,0],z=[0,0,1])
+    radii = row["radii"]
+    R = max(radii)
+    k = radii.index(R)
+    assert min(w)>3*R
+    index = json.loads((folder/"index.json").read_text())
+    assert index["case"]==row["id"]
+    entry, = [s for s in index["steps"] if s["op"]=="fillet_radii"]
+    text = (folder/entry["file"]).read_text()
+    witness, = re.findall(r"mainRound = fillet\((.*)\)",text)
+    assert nums(witness)==row["points"][k]+[R]
+    errors = []
+    for i in set(range(3))-{k}:
+        child, = re.findall(rf'use side{i} = part\("([^"]+)"\)',text)
+        support, = re.findall(rf'cut\(import: side{i}, origin: place\((.*)\)\)',text)
+        values = nums(support)
+        o,z,x = values[:3],values[3:6],values[6:]
+        y = [z[j-2]*x[j-1]-z[j-1]*x[j-2] for j in range(3)]
+        assert sorted(map(abs,x+y+z))==[0]*6+[1]*3
+        def apply(v):
+            return [o[j]+sum(c*a[j] for c,a in zip(v,(x,y,z))) for j in range(3)]
+        # The selected edge runs through the origin of the tool's disks
+        # coordinate system, from local height zero to local height w[i].
+        for h in (0,w[i]):
+            q = w.copy()
+            q[i] = h
+            errors.append(dist(apply(q),[0,0,h]))
+        for j in set(range(3))-{i}:
+            q = w.copy()
+            q[j] -= 1
+            u,v,h = apply(q)
+            assert sorted((u,v))==[0,1] and h==w[i]
+        tool = (folder/child).read_text()
+        stations = re.findall(r"sketch ring\d on xy\(([^)]+)\).*circle\((.*)\)",tool)
+        assert len(stations)==4
+        for (_,circle),r in zip(stations,[radii[i]]*2+[R]*2):
+            assert nums(circle)==[r,r,r]
+        heights = [float(h) for h,_ in stations]
+        assert heights[0]<0 and heights[-1]>w[i]-R
+        errors.append(dist(heights[1:3],[w[i]-2.5*R,w[i]-1.5*R]))
+        assert all(0<float(t)<radii[i] and float(t)<=R/2 for t in
+                   re.findall(r"fillet\(edges\(near: .*?\),([^)]*)\)",tool))
+    assert max(errors)<1e-12
+    return max(errors)
+
+
+if __name__=="__main__":
+    if not __debug__:
+        raise RuntimeError("enable assertions")
+    inputs = {r["id"]:r for r in map(json.loads,sys.stdin) if r["family"]=="fillet-uneven-corners"}
+    assert len(inputs)==20
+    folders = [p for arg in sys.argv[1:] for p in (Path(arg)/"cases").iterdir()]
+    assert len(set(p.name for p in folders))==len(folders)
+    print(len(folders),"cases, maximum attachment or station error in mm",
+          max(check(p,inputs[p.name]) for p in folders))
