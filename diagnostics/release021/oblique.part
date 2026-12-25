@@ -1,0 +1,12 @@
+partdown 2
+part "Inclined post" {
+  frame spindle = place(origin:[1,2,3],z:[0.6,0,0.8],x:[0.8,0,-0.6])
+  sketch start on place(origin:[1,2,3],z:[0.6,0,0.8],x:[0.8,0,-0.6]) {
+    disk = circle(r:0.5,center:[1.5,0])
+  }
+  first = sweep(start,along:helix(pitch:2,turns:2,about:spindle))
+  sketch join on place(origin:[3.4,2,6.2],z:[0.6,0,0.8],x:[0.8,0,-0.6]) {
+    disk2 = circle(r:0.5,center:[1.5,0])
+  }
+  second = sweep(join,along:helix(pitch:2,turns:2,about:spindle))
+}

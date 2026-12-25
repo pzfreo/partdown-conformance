@@ -111,6 +111,15 @@ def audit(index_only=False, generators=False):
     # Rounds grouped by geometry may cross the historical inventory.
     # Pin the exact old records for any such repeat, including failures.
     revisits = {
+        "round82": {
+            "chamfer-analytic-pairs-ring-ring-28972a50a0fcc67f": ("round69", "fail"),
+            "clear-inside-the-box-d3971312fb012d5d": ("round69", "fail"),
+            "clear-inside-the-box-eadc16d7a17acb02": ("round69", "fail"),
+            "part-gear-helical-right-15-f737dd03aff75558": ("round79", "unsupported"),
+            "part-gears-meshing-equal-91c29246e1f6e7f7": ("round80", "timeout"),
+            "part-gears-meshing-pinion-and-wheel-8b7a1d2f01630c05": ("round80", "timeout"),
+            "sweeps-twisted-45d01cd83ce270d5": ("round79", "refused"),
+        },
         "extend81": {"lofts-smooth-004bc7d5e961a7e4": ("sections", "unsupported")},
         "round79": {"sweeps-twisted-15ca7d7c987644df": ("healing", "unsupported")},
         "round75": {
@@ -444,8 +453,10 @@ def audit(index_only=False, generators=False):
                     assert last["op"]=="difference"
                     assert (index.parent/last["file"]).read_text().count("axis:y,at:0")==2
             files = {s["file"] for s in record["steps"] if "file" in s}
-            if name in ("round79","extend79","round80","round81","extend81"):
-                if name in ("round81","extend81"):
+            if name in ("round79","extend79","round80","round81","extend81","round82"):
+                if name=="round82":
+                    from families.recheck import check
+                elif name in ("round81","extend81"):
                     from families.collars import check
                 elif name=="round80":
                     from families.elliptic_teeth import check

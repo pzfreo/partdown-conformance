@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 82))
+ROUNDS = tuple(f"round{i}" for i in range(1, 83))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -481,7 +481,17 @@ def group81(i):
     return f"{STATIONS[i]} circular stations"
 
 
+def group82(i):
+    if i.startswith(("part-gear-helical-right-","sweeps-twisted-")):
+        return "Positive transverse sweeps"
+    if i.startswith(("part-gear-helical-left-","part-gears-meshing-")):
+        return "Repeated teeth in displaced frames"
+    assert i.startswith(("clear-inside-the-box-","chamfer-analytic-pairs-ring-ring-"))
+    return "Ambiguous point classification"
+
+
 GEOMETRY = {
+    "round82": group82,
     "round81": group81,
     "round80": group80,
     "round79": group79,
@@ -757,7 +767,7 @@ def trial(folder, ids, mode, pilot):
         UPPART=str(compiler),
     )
     pilot = EXPANSIONS.get(pilot, pilot)
-    if pilot in ("round19", "round20", "round21", "round28", "round30", "round38", "round47", "round51", "round58", "round62", "round63", "round64", "round65", "round66", "round67", "round68", "round69", "round70", "round71", "round72", "round73", "round74", "round76", "round79", "round80", "round81"):
+    if pilot in ("round19", "round20", "round21", "round28", "round30", "round38", "round47", "round51", "round58", "round62", "round63", "round64", "round65", "round66", "round67", "round68", "round69", "round70", "round71", "round72", "round73", "round74", "round76", "round79", "round80", "round81", "round82"):
         env["PARTDOWN_HEALING_TRIAL"] = "1"
         env["PARTDOWN_SECTIONS_TRIAL"] = "1"
     if pilot in ("round59", "round75"):

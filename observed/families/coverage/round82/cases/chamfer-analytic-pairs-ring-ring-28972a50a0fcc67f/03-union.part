@@ -1,0 +1,11 @@
+partdown 2
+part "Benchmark" {
+  sketch plan0 on xz(-0.0) {
+    r0_0 = circle(r:3.0,center:[10.0,0])
+  }
+  body0 = revolve(plan0,axis:y,at:0.0)
+  sketch plan1 on place(origin:[16.0,0.0,0.0],z:[0.9999999999999999,-0.0,-0.0],x:[0.0,0.0,-0.9999999999999999]) {
+    r1_0 = circle(r:3.0,center:[10.0,0])
+  }
+  body1 = revolve(plan1,axis:y,at:0)
+}

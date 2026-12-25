@@ -62,7 +62,7 @@ def check_strip(strip,boundary,index):
             require(separated(strip,vertices),"elliptic segment extends beyond tooth")
 
 
-def cap(c,inside,boundary,index):
+def cap(c,inside,boundary,index,z=0):
     a,b = c["a"],c["b"]
     if inside:
         a,b = b,a
@@ -90,7 +90,7 @@ def cap(c,inside,boundary,index):
     bottom = -2*ry
     window = rules.rect(hi-lo,top-bottom,(lo+hi)/2,(bottom+top)/2)
     ellipse = f"ellipse({num(2*rx)},{num(2*ry)},center:[0,0])"
-    return place([*o,0],[0,0,1],[*x,0]),(ellipse,"&",window)
+    return place([*o,z],[0,0,1],[*x,0]),(ellipse,"&",window)
 
 
 def pattern(edges,inside):

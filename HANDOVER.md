@@ -8,6 +8,13 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 82](observed/families/coverage/README.md#partdown-2-round-82)
+returned no passes. The 128-turn split 45d01cd83ce270d5 timed out live and lacked a moved request on replay. Both reports are preserved as provisional.
+Combined remains **3,011/5,217**. The **1,301 isolated wins** comprise
+1,254 unsupported, 14 refusals and 33 failures. Remaining gaps are
+475 unsupported, 0 uncredited refusals and 2 failures, plus 428 exclusions.
+Across records **4,312 distinct IDs** have credit. No change to the combined result.
+
 [Direct variants](observed/direct/README.md) on 0.2.1 now have **433/435** strict passes in both modes. All 64 extreme-angle, opened L and mixed-corner cases passed. No duplicate geometry credit.
 
 
@@ -39,7 +46,7 @@ single and paired openings gave the independent volumes. The new
 add 303 candidates. Keep stepped openings as diagnostics until the
 point selector works. No credit for a parser rejection.
 
-[Direct operation trials](observed/direct/README.md) have three manifests covering 195 candidates. Each group needs a strict triple before expansion. The first seven completed round 82 IDs have no new passes. Both helical gears and both pair unions timed out. Two sleeves and a ring chamfer still give ambiguous point classifications. Both 128-turn IDs are running. No round 82 or direct-command credit yet.
+[Direct operation trials](observed/direct/README.md) have three manifests covering 195 candidates. Each group needs a strict triple before expansion. The first seven completed round 82 IDs have no new passes. Both helical gears and both pair unions timed out. Two sleeves and a ring chamfer still give ambiguous point classifications. Both 128-turn trials are now archived in round 82.
 
 [Draft evidence and controls](diagnostics/placed-draft/README.md) establish the Partdown 2 extrude draft argument. Filed [UpPart #63](https://github.com/pzfreo/uppart/issues/63) for the identity frame. Use XY for the direct draw and an inverted local tool for arbitrary placements. The standalone draft call is evidenced only in version 3.
 

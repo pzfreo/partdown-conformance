@@ -88,7 +88,7 @@ def blocker(r, controls):
     family = r["historical_family"]
     last = r["isolated"] or r["combined"]
     if i in ("sweeps-twisted-45d01cd83ce270d5","sweeps-twisted-b9dd1be5123dbfad"):
-        return COMPILER, "128 turns exceed the reproduced UpPart #57 bound. Only the first pilot attempted a split"
+        return INFRA, "Both splits timed out live. One replay lacked a moved request. See round 82 and #57"
     if i in ("fillet-surface-pair-matrix-27ef7435cbd0795b","fillet-surface-pair-matrix-77c4901027456ee0"):
         order = 3 if i.endswith("795b") else 2
         return EVIDENCE, f"Generalized order {order} profile with negative shape parameter"
@@ -97,7 +97,7 @@ def blocker(r, controls):
     if name == "paraboloid-tips":
         return COMPILER, "Symmetric quadratic needs a half-window before revolution. See UpPart #55"
     if name.startswith("part-gears-meshing-"):
-        return INFRA, "Both gears build but their union exceeds the 60 s budget. See round 80"
+        return INFRA, "Both gears build but their union exceeds the 60 s budget. See rounds 80 and 82"
     if name.startswith(("part-gear-spur-", "part-gear-internal")):
         return TRANSLATION, "Restore oblique ellipse segments over each tooth chord. See diagnostics/spun-cut"
     if name.endswith("-cut-across-a-knot-then-blended"):
@@ -118,10 +118,10 @@ def blocker(r, controls):
         return EVIDENCE, "General affine image of a sphere or torus needs a non-axisymmetric quadric or quartic"
     if name == "fillet-analytic-pairs-ring-ring" and last == "refused":
         return TRANSLATION, "Reversed seam rejected for rolling sections. Original seam had B15 ambiguity. See round 60"
-    if name == "clear-inside-the-box" and r["isolated_batch"] == "round69":
+    if name == "clear-inside-the-box" and r["isolated_batch"] in ("round69","round82"):
         return INFRA, "B9 unresolved through thin walls. See diagnostics/thin-tube"
-    if name == "chamfer-analytic-pairs-ring-ring" and r["isolated_batch"] == "round69":
-        return INFRA, "Diagonal seam builds but B15 classification remains ambiguous. Reflected seam separately fails #27"
+    if name == "chamfer-analytic-pairs-ring-ring" and r["isolated_batch"] in ("round69","round82"):
+        return INFRA, "Diagonal and quarter-turn seams leave B15 ambiguous. Reflected seam separately fails #27"
     if i in controls:
         assert last=="fail"
         return INFRA, "Cleared only by diagnostic outer-sheet filtering"
@@ -158,9 +158,7 @@ def blocker(r, controls):
         return TRANSLATION, "Use the #6 ellipse profile and verify edge selection and finishing on c310fa9"
     if family == "Helices and threads" and name != "helices":
         if name.startswith("part-gear-helical-"):
-            if name.startswith("part-gear-helical-left-"):
-                return TRANSLATION, "Mirror the transverse sweep and array separately. See diagnostics/release021"
-            return TRANSLATION, "Apply the round 80 elliptic patches as transverse sweeps. See diagnostics/release021"
+            return INFRA, "Repeated helical patches exceed the 60 s limit on 0.2.1. See round 82"
         if name.startswith("thread-runout-"):
             return TRANSLATION, "Apply the round 73 inverse attachment to the axial thread interval and core"
         return TRANSLATION, "Adapt the round 42 trapezoidal thread to this stock and its finishing operations"

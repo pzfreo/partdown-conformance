@@ -236,6 +236,9 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
+    if batch == "round82":
+        from families.recheck import render as recheck
+        return recheck(req)
     if batch == "round81":
         from families.collars import render as collars
         return collars(req)

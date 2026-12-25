@@ -24,7 +24,7 @@ The historical family ledger contains 1,274 isolated wins because
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,344 IDs in the post-combined trials. A blank means no
+path for the 1,346 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -46,8 +46,8 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 477 open modelling IDs after round 81, 462 need language evidence,
-eight have compiler blockers, two are translation candidates and five
+Of 477 open modelling IDs after round 82, 462 need language evidence,
+six have compiler blockers and nine
 need infrastructure investigation. The [14 skew bevels](../../../diagnostics/skew-setbacks/README.md) require variable ruling lengths. The
 affine cones, helices, threads and lofts previously blocked on #18 and
 #20 have independent constructions in rounds 73–75. These tests do
@@ -124,6 +124,36 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 then remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 82
+
+[Nine trials](round82/outcomes.csv) · [Dispatcher](../recheck.py) · [Compiler](../../../diagnostics/release021/README.md)
+
+* [Helical gears](../helical.py) use the swept tooth chords and
+  separate swept elliptic segments repeated at the tooth period.
+  For negative twist start at the rotated end, sweep positively
+  from −h to zero, then reflect across the base. Both base builds
+  exceeded 60 seconds. Two earlier meshing pairs still timed out at
+  union. A single spun cut would need [UpPart #62](../../../diagnostics/spun-cut/README.md).
+* [Placed sweeps](../placed_twist.py) split at 64 integral turns.
+  The second sketch therefore has the original orientation halfway
+  along the actual axis. Both 128-turn IDs timed out. The small
+  [inclined control](../../../diagnostics/release021/oblique.part)
+  establishes the join separately.
+* Intersect the two thin annular plates by constructing coaxial
+  sleeves directly. Rotate the ring chamfer meridian by two
+  successive 45° rotations. B9 on both sleeves and B15 on the
+  chamfer still returned ambiguous point classifications.
+
+No strict passes. None of these groups qualifies for expansion.
+
+**Provisional only.** [Live](round82/live.csv) had six timeouts and
+three failures. [Replay](round82/outcomes.csv) had five timeouts,
+three failures and one unsupported request. In 45d01cd83ce270d5
+the live run timed out on the moved intersection. Replay requested
+a construction absent from its recorded index. The agreement check
+failed. Preserve both reports, classify this as infrastructure and
+award no credit. Never substitute another intersection by name.
 
 ## Partdown 2 round 81
 

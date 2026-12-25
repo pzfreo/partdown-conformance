@@ -78,3 +78,12 @@ and 678 planes including the two ends. The profile uses planar
 flank segments. The observed syntax specifies neither a root
 fillet nor a conic interpolation law. This difference disqualifies
 the shortcut without establishing a compiler defect.
+
+## Joining inclined sweeps
+
+[Oblique control](oblique.part) uses an axis with unit direction
+(0.6, 0, 0.8). The second origin is displaced four units along that
+axis, exactly two pitches. One transverse disk of radius 0.5 per
+axial section over eight units gives 2π mm³. The integral measured
+6.283185307157734 mm³. This checks the construction at four turns.
+The 128-turn requests in round 82 have their own time limit.
