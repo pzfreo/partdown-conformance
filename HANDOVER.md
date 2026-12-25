@@ -14,6 +14,8 @@ This merge incorporates the public evidence record from f7662f76 and the owner's
 
 ## Resume here
 
+[PartUp #81](diagnostics/imported-faces/README.md) isolates a lost feature-pair selection after a sibling cut. Round 99 is provisional. A half-scale control in the loft frame matched the direct point selector within 2 × 10⁻¹¹ mm³. This second method validates the supplied witness and selects the unique shared chain by feature names. Check `target/r99.log` and keep pilot credit separate until both modes agree.
+
 [Face displacement](observed/rejections/displacement/selection.csv) passed 18/18 live and standalone on 0.2.4 via directed extrusion heights. Keep these separate from direct face command tests. Provisional round 98 uses a tilted loft to project two connected cubic spans onto the double-knot ridge, plus three equal chamfer tests on spline lenses. A half-scale ridge control measured 250.0000000000002 mm³. Check `target/r98.log` before further trials.
 
 The [handwritten STEP round](observed/exchange/surfaces/selection.csv) passed all nine pilots plus the remaining stationary-row roof live and standalone. All 140 exchange passes use the adapter. The original NIST downloader verified and unpacked 33 public inputs locally. Those cases use Q1/Q2, so keep them separate from strict geometry. The small AP203 FTC 11 file has two planar, two cylindrical and two toroidal faces. The similarly named AP242 input contains additional details. No NIST tests run.
