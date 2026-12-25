@@ -279,3 +279,29 @@ No matching STEP or STP found. Use these as syntax leads only.
   uses a fillet and a later pocket chamfer with named faces.
 * Pressure angle on the vise gear and tube along a helix on the arm
   spring occur in version 3. Do not transfer those forms to version 2.
+
+### Search update at 13:57 UTC
+
+Public GitHub repositories mentioning Partdown and pushed since
+11:52 UTC included [3dhend](https://github.com/Korvova/3dhend/tree/a36ad72538561dd8e18baebb1cbde884b3a95b4c)
+(13:25 UTC, no modified or added design or STEP blobs relative to
+151a3f7) and [Ender 3 MMX hub](https://github.com/pagarca/ender3-mmx-hub/tree/775f5274287a4852f92d4d4456d7429ff3d7e6e5)
+(25 December 2026, 12:31 UTC, [CERN-OHL-S-2.0](https://github.com/pagarca/ender3-mmx-hub/blob/775f5274287a4852f92d4d4456d7429ff3d7e6e5/LICENSE)).
+Verified the latter's 29 sources and ten STEP files against their Git
+blob IDs. All source headers declare version 3.
+
+The [guide bushing](https://github.com/pagarca/ender3-mmx-hub/blob/775f5274287a4852f92d4d4456d7429ff3d7e6e5/src/bushing.part.txt)
+and [published STEP](https://github.com/pagarca/ender3-mmx-hub/blob/775f5274287a4852f92d4d4456d7429ff3d7e6e5/step/04-guide-bushing.step)
+support equal axial and radial chamfer setbacks on an outside tip and
+an inside mouth. Let F(a,b) = (a² + ab + b²)/3. With default dimensions
+the volume divided by π is
+
+    6.8 × 3.05² + 0.1 × 2.3² + 0.4 F(2.3,1.9)
+    − 6.5 × 1.55² − 0.8 F(1.55,2.35).
+
+The predicted volume and the published file read with
+`original/examples/oval_mass.rs` agree at 147.19749118823515 mm³.
+SHA-256 digests in source and STEP order are
+`8e9ca775ce9475d2eb9087c61fb2793d609ce358f0e56b4483edd8d7f8d46645`
+and `5e2b79b41710f0995e5d258ca8f5a1c38c815b40d74a4a974daa7fd1c06050b0`.
+This adds no evidence for unequal setbacks or new Partdown 2 syntax.
