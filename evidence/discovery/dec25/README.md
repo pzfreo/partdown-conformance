@@ -109,3 +109,10 @@ ShapeKit. Both files were published with the texts.
 [original named-face control](../../../diagnostics/named-root/issue.md).
 The paired-feature spelling builds. No Springcraft win follows from
 these examples alone.
+
+Retrying the three rate-limited public commit searches on 25 December
+returned no chamfer or loft hits and one spline lead. The complete
+[NodeCraft tree](https://github.com/TeamNodeCraft/NodeCraft/tree/ba7131be6a034bd158aff6aefd490283eaeef136)
+at ba7131be6a034bd158aff6aefd490283eaeef136 (22 December 2026 UTC,
+MIT and Apache licence files at root) has only samples/rust-export.step
+and no matching Partdown design. No language inference follows.

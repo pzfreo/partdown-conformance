@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 62))
+ROUNDS = tuple(f"round{i}" for i in range(1, 63))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -302,7 +302,31 @@ def group61(i):
     return "Two semicircles"
 
 
+SPHEROIDS = {
+    "spheroids-7f3ba94be87361ea": "Coincident spheroids",
+    "spheroids-a1f2777e432df6d5": "Coincident spheroids",
+    "spheroids-bd46f6929f7eb475": "Coincident spheroids",
+    "spheroids-114a4a0af73bbe38": "Spheroid and box",
+    "spheroids-2046dd0e32e52398": "Spheroid and box",
+    "spheroids-4830992dd20b2515": "Spheroid and box",
+    "spheroids-723265c918c3d1ef": "Spheroid and box",
+    "spheroids-85628b412fc588c3": "Spheroid and box",
+    "spheroids-a02fa00c033cfef6": "Spheroid and box",
+    "spheroids-e9202b3a252471eb": "Spheroid and box",
+    "spheroids-f5fd4aea28711c41": "Spheroid and box",
+    "spheroids-20c82866f4b965c6": "Touching spheroids",
+    "spheroids-5a968cd4b12e9baf": "Touching spheroids",
+    "spheroids-5f0e40801915886f": "Touching spheroids",
+    "spheroids-891a77f58e391810": "Touching spheroids",
+    "spheroids-92099c67a7ecd567": "Touching spheroids",
+    "spheroids-9c9d7aa34680c7b6": "Touching spheroids",
+    "spheroids-c4edf3cdc7ea7b5d": "Touching spheroids",
+    "spheroids-d49c9042c77e550b": "Touching spheroids",
+}
+
+
 GEOMETRY = {
+    "round62": SPHEROIDS.__getitem__,
     "round61": group61,
     "round60": lambda i: "Perpendicular rings" if "-ring-ring-" in i else i.rsplit("-", 1)[0],
     "round59": lambda i: ("Near-similarity cylinders" if i.startswith("transform-limits-")
@@ -531,7 +555,7 @@ def trial(folder, ids, mode, pilot):
         UPPART=str(compiler),
     )
     pilot = EXPANSIONS.get(pilot, pilot)
-    if pilot in ("round19", "round20", "round21", "round28", "round30", "round38", "round47", "round51", "round58"):
+    if pilot in ("round19", "round20", "round21", "round28", "round30", "round38", "round47", "round51", "round58", "round62"):
         env["PARTDOWN_HEALING_TRIAL"] = "1"
         env["PARTDOWN_SECTIONS_TRIAL"] = "1"
     if pilot == "round59":

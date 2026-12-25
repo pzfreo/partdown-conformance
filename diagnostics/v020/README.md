@@ -23,3 +23,31 @@ tilted cut and #19 saddle chamfer still fail to build. The standard
 time of the check. Only this specific artifact was tested. The #20
 frustum, #21 chamfer, #22 positive and #24 named root still fail.
 No control contributes to the Springcraft ledger.
+
+## Five rigid placements of the same spheroid
+
+From the repository root with the pinned binary in UPPART, run
+
+```sh
+mkdir -p target/oval
+for f in diagnostics/ellipse-band/oval-turn.part diagnostics/v020/*.part; do
+    "$UPPART" build "$f" -o "target/oval/$(basename "$f" .part).step"
+done
+cargo run --quiet --release --offline --locked --manifest-path original/Cargo.toml \
+  --features observed --example oval_mass -- target/oval/*.step
+```
+
+Revolving the half ellipse gives equatorial radius a = 6 and polar
+radius c = 4 mm. Integrating discs gives V = 4πa²c/3 = 192π mm³.
+Integrating the surface of revolution gives
+A = 2πa²(1 + (1 − e²) atanh(e)/e) = 356.0029494877654 mm²
+where e² = 1 − c²/a². Symmetry gives half that area per quadrant
+swept through a full turn.
+
+All five imports have one geometrically valid solid and no unresolved
+faces. Only placed (shifted and tilted) returns both expected values.
+For oval-turn, same (explicit XZ), shift and tilt, face 1 has area
+178.0014747438827, face 0 has no mass and neither shell nor solid
+has mass. integration_refused is false on both faces and
+solid_volume_refused is false. This isolates a frame-sensitive
+measurement symptom. Export and reader causes remain to be distinguished.

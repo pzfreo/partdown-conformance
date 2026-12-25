@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,077 isolated wins comprise the previous 343
-and 734 additional passes below. Of 1,729 combined unsupported IDs,
-1,046 now have a strict isolated win and 683 remain open. Another
+distinct strict wins outside the combined passes. The 1,078 isolated wins comprise the previous 343
+and 735 additional passes below. Of 1,729 combined unsupported IDs,
+1,047 now have a strict isolated win and 682 remain open. Another
 14 came from 14 refusals and 17 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 701 unresolved modelling cases.
-The historical family ledger contains 1,065 isolated wins because
+covers all 5,217 cases, leaving 700 unresolved modelling cases.
+The historical family ledger contains 1,066 isolated wins because
 12 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,177 IDs in the post-combined trials. A blank means no
+path for the 1,186 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -46,10 +46,9 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 701 open modelling IDs after round 61, 570 need language evidence,
-15 need translations and 29 need measurement investigation. The 87
-compiler blockers comprise 19 half-ellipse constructions under
-[#14](../../../diagnostics/ellipse-band/README.md) and two partial
+Of 700 open modelling IDs after round 62, 570 need language evidence,
+25 need translations and 37 need measurement investigation. The 68
+compiler blockers comprise two partial
 horn cuts under [#15](../../../diagnostics/horn-placements/README.md),
 six three-edge post treatments under [#16](../../../diagnostics/edge-addition/issue.md),
 34 helical constructions under [#18](../../../diagnostics/placed-helix/issue.md),
@@ -126,6 +125,25 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 then remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 62
+
+[Programs and outcomes](round62/outcomes.csv) · [Translator](../spheroids.py) · [Audit](expansions62.csv)
+
+On [UpPart 0.2.0](../../../diagnostics/v020/README.md), all 90 requests
+had standalone files. The live and replay outcomes agreed. Two rational
+quadrants of weight √½ with tangent-intersection control points describe
+the right half of the ellipse. Clip to x ≥ 0 by intersecting with a
+rectangle extending beyond both poles and the equator. Revolve about
+the closing diameter using the supplied frame. Use the same profile
+for a second additive or subtractive turn, retaining the inside for an
+intersection.
+
+One of three coincident cases passed at 1e-7. Neither the touching
+nor the box triple had a pass. Seven failures lack mass for an operand
+and one for a difference (B1). The independent placement controls
+reproduce missing mass on an uncut spheroid. No group qualified for
+expansion. Ten further unequal-axis cases remain untested by this route.
 
 ## Partdown 2 round 61
 

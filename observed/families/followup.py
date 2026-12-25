@@ -236,6 +236,9 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
+    if batch == "round62":
+        from families.spheroids import render as spheroids
+        return spheroids(req)
     if batch == "round61":
         from families.alternate_frames import render as alternate
         from families.analytic_edges import check

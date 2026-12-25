@@ -40,7 +40,6 @@ SPECIAL = {
     "lofts": (COMPILER, "Moved intersection requires a placed loft of parallel sections. See UpPart #20"),
     "chamfer-two-elliptic-drum": (EVIDENCE, "Need unequal setbacks or the true inward parallel of an ellipse. See round 60"),
     "lofts-equal-curved-sections": (TRANSLATION, "Map equal sections to a 12 by 6 ellipse extrusion and verify the Boolean tools on c310fa9"),
-    "spheroids": (COMPILER, "UpPart #14 blocks clipping the ellipse to its axial half before revolution"),
     "conic-profiles": (EVIDENCE, "Exact parabolic and hyperbolic arcs, beyond the ellipse profile"),
     "sweeps": (EVIDENCE, "Reverse subtraction needs placed partial turns or a cut along both adjoining radii"),
     "blend-post-foot-on-a-ball-by-kind": (EVIDENCE, "G2 wall-to-sphere transition"),
@@ -107,6 +106,10 @@ def blocker(r, controls):
         return TRANSLATION, "Test the #9 floor and walls selector on the tight loop after its c310fa9 control passed"
     if name == "lofts-smooth":
         return EVIDENCE, "Need a smooth arbitrary-pose loft through circular stations. The waist control has a crease"
+    if name == "spheroids":
+        if r["isolated_batch"] == "round62":
+            return INFRA, "B1 mass unavailable on 0.2.0. See diagnostics/v020 for an independent frame control"
+        return TRANSLATION, "Half-ellipse clipping builds on 0.2.0. Neither touching nor box pilots qualified for expansion"
     if last == "fail":
         if name in ("fillet-crossing-an-earlier-round-tight","fillet-chains-tight","fillet-pocket-floor-loop-tight",
                     "fillet-top-loop-with-tight-corners","fillet-second-round-wider-than-the-first"):

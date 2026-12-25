@@ -8,6 +8,15 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 62](observed/families/coverage/README.md#partdown-2-round-62)
+added one strict coincident spheroid on the [0.2.0 wheel](diagnostics/v020/README.md). All nine standalone replays agreed. Eight B1 failures prevent expansion.
+Combined remains **3,011/5,217**. The **1,078 isolated wins** comprise
+1,047 unsupported, 14 refusals and 17 failures. Remaining gaps are
+682 unsupported, 0 uncredited refusals and 18 failures, plus 428 exclusions.
+Across records 4,089 distinct IDs pass including 12 permitted refusals. Of 700 modelling gaps in 93 generators, 570 need evidence, 25 translations, 37 measurement investigation and 68 have compiler blockers. The five independent oval controls reproduce missing face mass in four placements. Investigate the reader and check for a later binary covering #15–19.
+
+## Previous wheel milestones
+
 [Round 61](observed/families/coverage/README.md#partdown-2-round-61)
 added two strict passes for nearly coincident boxes on c310fa9. All nine outcomes repeated on standalone replay. No triple qualified.
 Combined remains **3,011/5,217**. The **1,077 isolated wins** comprise
@@ -18,8 +27,6 @@ Across records 4,088 distinct IDs pass including 12 permitted refusals. Of 701 m
 [Additional public designs](evidence/discovery/dec25/README.md#additional-public-designs-and-two-matching-exports) support [UpPart #24](https://github.com/pzfreo/uppart/issues/24). The [0.2.0 controls](diagnostics/v020/README.md) reopen the 19 spheroids under #14. Next test prolate and oblate stock against boxes and other spheroids. The frozen binary still fails #15–19 despite upstream closures.
 
 The [14 unequal chamfers](diagnostics/unequal/README.md) have a 2:1 ratio and skew contact lines. Parallel and homothetic rulings failed the numerical screen. No scores changed. Filed [UpPart #22](https://github.com/pzfreo/uppart/issues/22) with an [independent pair](diagnostics/ring-seam/issue.md) where a remote change of meridian switches a root fillet between refusal and success. Repeated with fresh output paths. Build success alone leaves geometry unverified.
-
-## Previous wheel milestones
 
 [Round 60](observed/families/coverage/README.md#partdown-2-round-60)
 added seven strict passes on c310fa9. Six pilot wins and the final crowned bar replayed at 1e-7. The three perpendicular ring cases remain uncredited. All 93 requests have standalone files.

@@ -1,0 +1,9 @@
+partdown 2
+part "Oval turn" {
+  sketch profile on place(origin:[2,3,1],z:[0,-1,0],x:[1,0,0]) {
+    oval = ellipse(12,8,center:[0,0])
+    right = rect(8,10,center:[4,0])
+    outline = oval & right
+  }
+  body = revolve(profile,axis:y,at:0)
+}
