@@ -13,11 +13,13 @@ Public Partdown files and the matching STEP files published with them may inform
 This merge incorporates the public evidence record from f7662f76 and the owner's clarification about locally run ShapeKit. The snapshot includes round 88 and the PartUp rename. Round 89 was completed separately after the push.
 
 ## Resume here
+
+[Round 94](observed/families/coverage/README.md#partdown-2-round-94) added four strict direct fillet passes. Three convex seams hit the contact diagnostic and two moved rims timed out. Live and standalone agreed for all nine. Across records **4,410 distinct strict IDs** comprise 2,999 full-run passes, 12 solid alternatives and 1,399 isolated wins. Published score unchanged at 3,011/5,217. The 379 open modelling cases include 290 evidence gaps, 67 translations, 13 infrastructure cases and nine compiler blockers. There are 428 separate exclusions.
+
+Excluded pending reconciliation. The 20-case round 93 expansion in target/x93 is running. Round 95 in target/r95 covers chamfers and fillets on the raised spline intersection and fillets on the corresponding pocket. The contained sweep pilot passed seven previously covered controls and timed out on both 128-turn sweeps live and standalone. One 16-turn alternative is running. No full benchmark, CI or push.
 [PartUp #78](diagnostics/projected/seam/README.md) independently reproduces a vertical fillet contact crossing a smooth cubic join. The original small radius and unfilleted controls build. The 0.25 mm radius fails with the same diagnostic as three convex seam pilots. No conformance credit from the controls.
 
 [Round 93](observed/families/coverage/README.md#partdown-2-round-93) added seven strict wins. The moved intersection b7f34ce861a18637 passed only on replay. Retain the live timeout. Difference e208828cf6a3dadf was refused in both modes. Across runs 4,406 distinct IDs now have strict passes, including 1,395 isolated wins. The published score remains 3,011/5,217. The 383 open modelling cases comprise 290 evidence gaps, 76 translations, 11 infrastructure cases and six compiler blockers.
-
-In progress, excluded from those totals. The one qualifying triple triggered the 20-case expansion in target/x93. The first four passed both ways. Round 94 in target/r94 has four live fillet passes, three convex seam refusals and two moved rim timeouts. Contained sweep controls in target/contained passed seven live with two 128-turn timeouts. Await replay for both pilots. No full benchmark, CI or push.
 
 [Round 92](observed/families/coverage/README.md#partdown-2-round-92) verified 8/9 projected prism pairs at 1e-7 on PartUp 0.2.3 live and standalone. The ten-span union 5047af56fefb81d4 remains open. The projection and polynomial continuation method supersedes the blanket cubic evidence gap for straight extrusions. Sixteen [edits](diagnostics/projected/edits.csv) still need two unequal distances.
 

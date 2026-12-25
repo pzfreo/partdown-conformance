@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 94))
+ROUNDS = tuple(f"round{i}" for i in range(1, 95))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend91": ("round91", 4),
@@ -578,6 +578,17 @@ SCALED = {
 
 
 GEOMETRY = {
+    "round94": {
+        "fillet-spline-against-spline-22ba08dcf80f7e11":"Reentrant seam",
+        "fillet-spline-against-spline-544ba30762aee066":"Convex seam",
+        "fillet-spline-against-spline-5e8497cb9be162af":"Reentrant seam",
+        "fillet-spline-against-spline-9eccb2877c1a8a42":"Convex seam",
+        "fillet-spline-against-spline-aebfefce405efa58":"Reentrant seam",
+        "fillet-spline-against-spline-fb89938152bf8bf7":"Convex seam",
+        "fillet-spline-prism-rim-326582ca117a231d":"Upper perimeter",
+        "fillet-spline-prism-rim-627de202b66d6be6":"Upper perimeter",
+        "fillet-spline-prism-rim-65dd14df47a944cf":"Upper perimeter",
+    }.__getitem__,
     "round93": {r["id"]:r["family"] for r in csv.DictReader(
         (ROOT/"diagnostics/projected/screen.csv").read_text().splitlines())}.__getitem__,
     "round92": {

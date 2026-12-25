@@ -124,6 +124,11 @@ def blocker(r, controls):
         return EVIDENCE, "Bicubic height net curved in both directions. See diagnostics/curve-inventory"
     if name == "sweeps-spline" or name.endswith("-sweep-path-caps"):
         return EVIDENCE, "Nonplanar cubic path with prescribed section transport. See diagnostics/curve-inventory"
+    if r["isolated_batch"]=="round94":
+        if last=="timeout":
+            return INFRA, "Moved upper fillet exceeded 60 seconds. See round 94"
+        assert last=="refused" and name=="fillet-spline-against-spline"
+        return COMPILER, "Convex seam contact crosses a tangent wall join. See PartUp #78 and diagnostics/projected/seam"
     if name=="spline-prisms":
         if i=="spline-prisms-b7f34ce861a18637":
             return INFRA, "Moved intersection exceeded 60 s live. Standalone passed. See round 93"

@@ -230,6 +230,15 @@ def audit(record,folder):
             else:
                 assert 'part "Enclosure"' in text
     for step in record["steps"]:
-        assert step["op"] in ("extrude","union","difference","intersection")
+        if step["op"]=="box":
+            from worker import validate
+            validate((folder/step["file"]).read_text())
+            visited.add(step["file"])
+            continue
+        if step["op"] in ("fillet","chamfer"):
+            text=(folder/step["file"]).read_text()
+            assert text.count("  treatment = "+step["op"]+"(edges(near: ")==1
+        else:
+            assert step["op"] in ("extrude","union","difference","intersection")
         visit(step["file"])
     assert visited=={p.name for p in folder.glob("*.part")}
