@@ -13,12 +13,12 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,334 isolated wins comprise the previous 343
-and 991 additional passes below. Of 1,729 combined unsupported IDs,
-1,287 now have a strict isolated win and 442 remain open. Another
+distinct strict wins outside the combined passes. The 1,358 isolated wins comprise the previous 343
+and 1,015 additional passes below. Of 1,729 combined unsupported IDs,
+1,311 now have a strict isolated win and 418 remain open. Another
 14 came from 14 refusals and 33 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 444 unresolved modelling cases.
-The historical family ledger contains 1,307 isolated wins because
+covers all 5,217 cases, leaving 420 unresolved modelling cases.
+The historical family ledger contains 1,331 isolated wins because
 27 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
@@ -46,7 +46,7 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 444 open modelling IDs after round 87, 422 need language evidence,
+Of 420 open modelling IDs after round 88, 398 need language evidence,
 six have compiler blockers and 16
 need infrastructure investigation. The [14 skew bevels](../../../diagnostics/skew-setbacks/README.md) require variable ruling lengths. The
 affine cones, helices, threads and lofts previously blocked on #18 and
@@ -124,6 +124,40 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 then remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 88
+
+[Pilots](round88/outcomes.csv) · [Expansion](extend88/outcomes.csv) · [Audit](expansions88.csv) · [Translator](../sewing.py)
+
+The [B36 contract](../../../upstream/suite/src/run.rs#L3742) supplies
+individual planar STEP faces and a sewing tolerance. The adapter now
+sews these into a right prism and emits one placed polygon extrusion.
+This is translation coverage. The compiler sees only the resulting
+Partdown 2 program. No native STEP or sewing syntax is assumed.
+
+The [writer](../../../upstream/suite/src/step.rs#L235) translates each
+face along its normal and may reverse its loop. For a candidate parallel
+cap pair, translation preserves every in-plane coordinate. A side normal
+is perpendicular to the prism axis, so the extrema of all side vertices
+along that axis give the two true end planes. Project a cap onto both.
+Require every side and both caps to match the reconstructed face loops,
+including cyclic shifts and reversal. Each wall must have exactly one
+mate, consumed once. Vertex displacement bounds the displacement of
+every line segment by convexity. The fit uses only the request text
+and its tolerance. No case ID, expected mass or original solid is
+available to it.
+
+Choose the first, middle and last ID after ordering by side count,
+height and ID within each group of three, four and five or more sides.
+The initial adapter lacked an observed build of the sew method. After
+enabling it, all nine passed using region intersections. The archived
+shorter line paths passed the same nine live and on replay. All 15 additional prisms then passed both ways at 1e-7 on 0.2.2.
+
+~~~sh
+PYTHONPATH=observed python3 -B observed/families/test_sewing.py
+python3 -B observed/families/rims.py target/new88 --pilot round88
+python3 -B observed/families/rims.py target/more88 --pilot extend88
+~~~
 
 ## Partdown 2 round 87
 

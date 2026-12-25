@@ -14,9 +14,10 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 88))
+ROUNDS = tuple(f"round{i}" for i in range(1, 89))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
+    "extend88": ("round88", 15),
     "extend1": ("round1", 111), "extend2": ("round2", 103),
     "extend4": ("round4", 5), "extend5": ("contacts", 250),
     "extend7": ("round7", 40), "extend8": ("round8", 9),
@@ -75,7 +76,7 @@ BATCHES = {
     "extend56": ("round56", 5),
 }
 EXPANSIONS = {k: v[0] for k, v in BATCHES.items()}
-SUBGROUPS = {"round87", "round86", "round85", "round84", "round83", "round81", "round79", "round78", "round75", "round74", "round73", "round72", "round66", "round65", "round64", "round60", "round59", "round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32", "round35", "round36", "round38", "round56", "round57", "round58", "round53", "round54"}
+SUBGROUPS = {"round88", "round87", "round86", "round85", "round84", "round83", "round81", "round79", "round78", "round75", "round74", "round73", "round72", "round66", "round65", "round64", "round60", "round59", "round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32", "round35", "round36", "round38", "round56", "round57", "round58", "round53", "round54"}
 
 
 def group26(i):
@@ -575,6 +576,32 @@ SCALED = {
 
 
 GEOMETRY = {
+    "round88": {
+        "sewing-e546658408185bad": "Many-sided caps",
+        "sewing-c5e6c75a7abe9137": "Many-sided caps",
+        "sewing-aef49c6cbc983ceb": "Many-sided caps",
+        "sewing-b994ba0750e41645": "Many-sided caps",
+        "sewing-2cdefd653e3fd581": "Many-sided caps",
+        "sewing-39358766063961ed": "Many-sided caps",
+        "sewing-f63321206648a06d": "Many-sided caps",
+        "sewing-75f32cb5b87f4715": "Many-sided caps",
+        "sewing-578a27dfb95bf9bb": "Many-sided caps",
+        "sewing-2b0af7b14be135ad": "Many-sided caps",
+        "sewing-1b4ed5ec2991eabf": "Many-sided caps",
+        "sewing-e46e627b1dea4e85": "Many-sided caps",
+        "sewing-57a231ab3b025a25": "Quadrilateral caps",
+        "sewing-0c740abaaaaa1c4d": "Quadrilateral caps",
+        "sewing-633e0a07e59dba1d": "Quadrilateral caps",
+        "sewing-939d48d1bb042a35": "Quadrilateral caps",
+        "sewing-e83deaa114ed88cd": "Quadrilateral caps",
+        "sewing-ac7e0d9f43235c69": "Quadrilateral caps",
+        "sewing-dd6bb31aaed9e687": "Quadrilateral caps",
+        "sewing-5e68ebbce711a20d": "Quadrilateral caps",
+        "sewing-2564fd6a51637219": "Triangular caps",
+        "sewing-4259b5ebd7a72283": "Triangular caps",
+        "sewing-d783bf4ceda7e8f5": "Triangular caps",
+        "sewing-a75146949b3f49c5": "Triangular caps",
+    }.__getitem__,
     "round87": SCALED.__getitem__,
     "round86": CONTRAST.__getitem__,
     "round85": CONTRAST.__getitem__,

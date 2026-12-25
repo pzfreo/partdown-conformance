@@ -111,6 +111,7 @@ def audit(index_only=False, generators=False):
     # Rounds grouped by geometry may cross the historical inventory.
     # Pin the exact old records for any such repeat, including failures.
     revisits = {
+        "extend88": {"sewing-0c740abaaaaa1c4d": ("round5", "unsupported")},
         "round87": {
             "fillet-uneven-corners-015adea5441a06c2": ("round86", "fail"),
             "fillet-uneven-corners-4aff8497372797ce": ("round86", "fail"),
@@ -525,6 +526,11 @@ def audit(index_only=False, generators=False):
             if name in coverage:
                 for file in files:
                     text = (index.parent / file).read_text()
+                    if name in ("round88", "extend88"):
+                        from families.sewing import check
+                        assert files == {"01-read.part"} and len(record["steps"]) == 1
+                        check(text)
+                        continue
                     if name == "round77":
                         from families.quadratic import check
                         check(text)

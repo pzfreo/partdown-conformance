@@ -275,6 +275,7 @@ impl Kernel for Bridge {
                 }
                 Ok("direct") if env::var("PARTDOWN_DIRECT_BATCH").as_deref() == Ok("components022") => " slab screw",
                 Ok("direct") => " slab",
+                Ok("round88") => " sew",
                 Ok("round1") => " fillet_faces full_round",
                 Ok("round2") => " thicken",
                 Ok("round3") => " slab fillet_g2 fillet_radii chamfer_distances",
@@ -322,7 +323,7 @@ impl Kernel for Bridge {
     fn read_step(&mut self, text: &str) -> R<Solid> {
         self.compile(json!({"op":"read","text":text}))
     }
-    #[cfg(feature = "supplement")]
+    #[cfg(any(feature = "supplement", feature = "observed"))]
     fn sew(&mut self, text: &str, t: f64) -> R<Solid> {
         self.compile(json!({"op":"read","text":text,"sew":t}))
     }
