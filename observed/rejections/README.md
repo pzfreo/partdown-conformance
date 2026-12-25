@@ -153,3 +153,27 @@ is a+r. Hence its reach in Y is at most √((R−r)²−(a+r)²). The original
 edge spans the opening. The ball cannot reach either end for the
 single-wall requests, or the low-Y corner for the paired requests.
 The adapter verifies picks on the original sphere and walls.
+
+## Tight bends and crossing profiles
+
+[Selection](folds/selection.csv) · [Pilot](folds/pilot/outcomes.csv) · [Expansion](folds/expand/outcomes.csv)
+
+PartUp 0.2.4 passed four of nine pilots and one expansion in both modes.
+The [documented tube](../../evidence/discovery/partup-reference.md) follows
+the original frame. Its two straight runs meet at 15 mm from each end.
+A 5 mm bend trims 5 mm off each, leaving the required 10 mm straights
+and quarter circle. The disk reaches past the bend axis. The local
+sweep scale 1−u/5 vanishes inside the disk and changes sign. The
+adapter requires the exact invalid tube diagnostic. With the same
+stations, diameters 8 and 9.99 built and 10.01 failed. See
+[generator](../../upstream/suite/src/generate/bends.rs) and
+[frame transport](../../upstream/protocol/src/model.rs).
+
+The meridian through a negative radial point crossed the axis.
+The two elliptical meridians were rejected as unsupported combinations.
+Three arcs retracing the same circle were also reported as unsupported.
+These five receive no credit. Choose first, upper middle and last sorted
+IDs among four circular or elliptic dips, four bends and three retraces.
+Only the bends qualified for expansion.
+
+Run `python3 -B observed/rejections/check.py observed/rejections/folds audit folds`.

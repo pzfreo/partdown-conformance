@@ -71,6 +71,19 @@ class TestDimensions(unittest.TestCase):
             with self.assertRaises(ValueError):
                 dimension(req)
 
+    def test_bend_limit_and_diagnostic(self):
+        from math import pi
+        p = dict(kind="sweep",path=[dict(line=10),dict(arc=dict(angle=pi/2,radius=5)),dict(line=10)])
+        def tube(r):
+            arc = dict(center=[0,0],radius=r,start=0,sweep=2*pi)
+            return dict(p,profile=[[dict(arc=arc)]])
+        _, diagnostic = dimension(tube(5.005))
+        self.assertEqual(diagnostic,"invalid tube solid")
+        for r in (4.995,5):
+            with self.assertRaises(ValueError):
+                dimension(tube(r))
+        self.assertNotIn("invalid",classify({"invalid":"unsupported: the region crosses itself"},None,True))
+
     def test_unregistered_dimensions(self):
         for p in (dict(kind="cylinder",radius=0,height=0),
                   dict(kind="extrude",height=1)):

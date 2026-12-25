@@ -37,7 +37,7 @@ def verify(folder, ids):
         assert len(entries) in (1,2)
         for entry in entries:
             assert "file" in entry and entry["op"] in (
-                "extrude", "cylinder", "box", "difference", "torus", "move_faces","offset_faces","revolve","sphere","cone","fillet","shell","chamfer")
+                "extrude", "cylinder", "box", "difference", "torus", "sweep", "move_faces","offset_faces","revolve","sphere","cone","fillet","shell","chamfer")
             assert (case/entry["file"]).read_text().startswith("partdown 2\n")
         if len(entries)==2:
             stock,edit = entries
@@ -52,7 +52,7 @@ def verify(folder, ids):
     return results[0]
 
 
-EXPANSION = {".":[2,2,2],"meridians":[1,1,2],"limits":[3,4,10],"selectors":[2,3,6],"fillets":[5,13],"profiles":[2,2],"displacement":[2,2,5],"rolling":[1,1]}
+EXPANSION = {".":[2,2,2],"meridians":[1,1,2],"limits":[3,4,10],"selectors":[2,3,6],"fillets":[5,13],"profiles":[2,2],"displacement":[2,2,5],"rolling":[1,1],"folds":[1]}
 
 
 def main(out, audit, series):
@@ -73,6 +73,8 @@ def main(out, audit, series):
             for mode in ("record", "replay"):
                 env = dict(os.environ, PARTDOWN_B18="dimensions", PARTDOWN_SUITE_MODE=mode,
                            PARTDOWN_TIMEOUT="60", PARTDOWN_CASES=str(folder/"cases"))
+                if series=="folds":
+                    env["PARTDOWN_HEALING_TRIAL"]="1"
                 arg = os.environ["PARTUP"] if mode=="record" else json.dumps(
                     [str(ADAPTER.with_name("partup-driver"))])
                 data = batch(sorted(group), env, arg, "3.1.1", folder)
@@ -86,7 +88,7 @@ def main(out, audit, series):
 
 if __name__ == "__main__":
     if not __debug__ or len(sys.argv) not in (3,4) or sys.argv[2] not in ("run","audit"):
-        raise SystemExit("usage: check.py output-folder run|audit [meridians|limits|selectors|fillets|profiles|displacement|rolling]")
+        raise SystemExit("usage: check.py output-folder run|audit [meridians|limits|selectors|fillets|profiles|displacement|rolling|folds]")
     series = sys.argv[3] if len(sys.argv)==4 else "."
     assert series in EXPANSION
     main(Path(sys.argv[1]).resolve(), sys.argv[2]=="audit",series)

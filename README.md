@@ -26,7 +26,7 @@ Across separate runs, **4,441 distinct modelling IDs** have strict geometry pass
 
 The full run retained all 2,793 prior passes and added 218, including all 180 wins from the first three [family trials](observed/families). The [case lookup](observed/families/coverage/cases.csv) lists all 5,217 published outcomes alongside the latest isolated recordings. [Follow-up tests](observed/families/coverage) have passed 1,430 additional cases at 1e-7 in isolation, including 1,383 previously unsupported cases, 14 refusals and 33 failures. The published full-run score is unchanged.
 
-[Supplemental tests](observed/supplements.csv) cover 283 of the 428 published exclusions. The [STEP adapter](observed/exchange/README.md) passed 110 generated inputs, 10 handwritten fixtures and 20 fillet chain round trips at 1e-7. That brings the cumulative strict total to **4,581 of 5,217 (87.81%)** including adapter tests. [Native STEP import](evidence/discovery/edits/README.md) remains open in PartUp. Separately, [143 invalid inputs](observed/rejections/README.md) earned required-rejection passes. The remaining 145 exclusions comprise 39 exchange and 106 rejection cases.
+[Supplemental tests](observed/supplements.csv) cover 288 of the 428 published exclusions. The [STEP adapter](observed/exchange/README.md) passed 110 generated inputs, 10 handwritten fixtures and 20 fillet chain round trips at 1e-7. That brings the cumulative strict total to **4,581 of 5,217 (87.81%)** including adapter tests. [Native STEP import](evidence/discovery/edits/README.md) remains open in PartUp. Separately, [148 invalid inputs](observed/rejections/README.md) earned required-rejection passes. The remaining 140 exclusions comprise 39 exchange and 101 rejection cases.
 
 ## Individual program results
 

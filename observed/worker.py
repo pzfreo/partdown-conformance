@@ -455,6 +455,9 @@ def run(request, cli, root, index, convert=None, record=None, render=None):
             dest.write_bytes(data)
 
     def diagnostic(message):
+        if (os.getenv("PARTDOWN_B18")=="dimensions" and request.get("kind")=="sweep"
+                and message=="invalid tube solid"):
+            return {"invalid":message}
         if os.getenv("PARTDOWN_B18")=="dimensions" and request.get("op") in ("chamfer","fillet"):
             # The CLI exited 1 and emitted no STEP. The opt-in worker
             # checks the exact operation, point and diagnostic again.

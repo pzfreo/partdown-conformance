@@ -1,0 +1,9 @@
+partdown 2
+part "Fold" {
+  sketch profile on xz(0) {
+    base = rect(2.7610181935927143,4.708354433921105,center:[1.3805090967963571,0])
+    disk = ellipse(2.6767821459096863,4.708354433921105,center:[0,0])
+    region = base + disk
+  }
+  solid = revolve(profile,axis:y,at:0)
+}

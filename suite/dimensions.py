@@ -5,6 +5,7 @@ from math import tau
 
 import displacement
 import rolling
+import folds
 from protocol import serve
 from replay import Replay
 
@@ -112,6 +113,8 @@ def edit(p):
 
 
 def dimension(p):
+    if folds.family(p):
+        return folds.diagnostic(p)
     if rolling.applies(p):
         return "Stock", None
     if p.get("op")=="fillet" and rolling.applies(p["a"]):
@@ -169,6 +172,8 @@ def dimension(p):
 def render(p):
     from worker import num, place
     dimension(p)
+    if folds.family(p):
+        return folds.render(p)
     if rolling.applies(p):
         from worker import source
         return source(p)
