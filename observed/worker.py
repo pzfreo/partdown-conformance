@@ -397,21 +397,28 @@ def translate_history(request):
 
 
 class Program(str):
-    """A standard entry program and one original, case-local Partdown cutter."""
+    """A standard entry program and original case-local Partdown cutters."""
 
-    def __new__(cls, text, tool):
+    def __new__(cls, text, tool, *extra):
         entry = super().__new__(cls, text)
         entry.tool = tool
         entry.filename = "tool-" + hashlib.sha256(tool.encode()).hexdigest() + ".part"
         assert text.count('part("' + entry.filename + '")') == 1
+        entry.additional = {}
+        for child in extra:
+            name = "tool-" + hashlib.sha256(child.encode()).hexdigest() + ".part"
+            assert name != entry.filename and name not in entry.additional
+            assert text.count('part("' + name + '")') == 1
+            entry.additional[name] = child
         return entry
 
     def write_tool(self, folder):
-        path = folder / self.filename
-        if path.is_symlink() or (path.exists() and path.read_text() != self.tool):
-            raise ValueError("conflicting Partdown cutter")
-        if not path.exists():
-            path.write_text(self.tool)
+        for name, text in {self.filename:self.tool, **self.additional}.items():
+            path = folder / name
+            if path.is_symlink() or (path.exists() and path.read_text() != text):
+                raise ValueError("conflicting Partdown cutter")
+            if not path.exists():
+                path.write_text(text)
 
 
 def run(request, cli, root, index, convert=None, record=None, render=None):

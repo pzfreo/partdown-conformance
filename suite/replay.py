@@ -70,8 +70,13 @@ def lookup(folder):
                 or (folder / name).is_symlink()
             ):
                 raise ValueError("invalid case path")
-            if "tool" in row:
-                tool = row["tool"]
+            extra = row.get("additional_tools", [])
+            if not isinstance(extra,list) or (extra and "tool" not in row):
+                raise ValueError("invalid additional cutters")
+            tools = [row["tool"], *extra] if "tool" in row else []
+            if len(set(tools))!=len(tools):
+                raise ValueError("duplicate cutter")
+            for tool in tools:
                 path = folder / tool
                 if (Path(tool).name != tool or path.is_symlink() or not path.is_file()
                         or tool != "tool-" + sha256(path.read_bytes()).hexdigest() + ".part"

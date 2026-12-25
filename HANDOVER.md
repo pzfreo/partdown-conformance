@@ -8,6 +8,14 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[UpPart #66](https://github.com/pzfreo/uppart/issues/66) records a
+[reflected loft shoulder](diagnostics/loft-reflection/issue.md)
+whose parameter loop fails for one orientation. The recorder and
+replay now verify two case-local sibling cutters independently.
+All 12 transport tests passed. The first three unequal-radius pilots
+did not yield mass in the reader. Wait for both modes before
+classifying any group or expanding.
+
 [Direct variants](observed/direct/README.md) on 0.2.1 now have **762/780** strict passes in both modes. All 36 curved-edge variants and 34 of 35 limit trials passed. A tiny remaining cap at b88486fc29762cee returned ambiguous B15. No duplicate geometry credit.
 
 

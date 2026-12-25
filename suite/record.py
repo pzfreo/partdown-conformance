@@ -33,6 +33,8 @@ class Recorder:
             if isinstance(text, worker.Program):
                 text.write_tool(self.folder)
                 step["tool"] = text.filename
+                if text.additional:
+                    step["additional_tools"] = list(text.additional)
         self.steps.append(step)
 
     convert = None

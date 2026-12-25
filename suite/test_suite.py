@@ -118,6 +118,21 @@ class SuiteTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "invalid case cutter"):
             lookup(self.root)
 
+    def test_multiple_cutters(self):
+        from record import Recorder, worker
+        children = [(Path(__file__).resolve().parents[1] / "diagnostics/loft-reflection"
+                     / name).read_text() for name in ("up.part","down.part")]
+        names = ["tool-"+hashlib.sha256(s.encode()).hexdigest()+".part" for s in children]
+        text = '\n'.join(f'  use side{i} = part("{name}")' for i,name in enumerate(names))
+        recorder = Recorder(self.root)
+        recorder.record({"op":"direct","action":"fillet_radii"}, worker.Program(text,*children), None)
+        recorder.finish()
+        entry, = lookup(self.root).values()
+        self.assertEqual([entry["tool"],*entry["additional_tools"]],names)
+        (self.root/names[1]).write_text(children[0])
+        with self.assertRaisesRegex(ValueError,"invalid case cutter"):
+            lookup(self.root)
+
     def test_missing(self):
         self.assertEqual(
             Replay(self.root).build({}, self.root, 0),

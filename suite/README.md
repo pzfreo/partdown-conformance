@@ -75,3 +75,13 @@ python3 suite/test_suite.py
 ```
 
 The bridge sends the judge's actual corpus order to the worker. At the end of each batch the runner checks the reset receipt against the ordered judge report. The audit checks every program against the historical archive or the exact paths and hashes in [additions.sha256](additions.sha256). CI checks the full list of changes from the historical run and requires identical verdicts and result tiers for the combined recording and replay. No source matching is needed to choose which document belongs to a request.
+
+### Multiple sibling cutters
+
+For an isolated operation with two distinct imported tools, the first
+file is listed under `tool` and the remainder in `additional_tools`.
+Keep each in the entry program's directory. Replay checks every
+filename against the SHA-256 digest of the corresponding file and
+requires a unique import in the entry program. Missing, altered,
+duplicate or symlinked cutters invalidate the archive. The original
+single-tool format remains unchanged.
