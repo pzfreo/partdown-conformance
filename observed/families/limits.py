@@ -13,12 +13,31 @@ from worker import source, rules
 
 def plate(p, f):
     """The allowed half-thickness limit is the dilation of a planar core."""
-    from edges import roll
     loop, = p["profile"]
     vs = [e["line"][0] for e in loop]
     h = p["height"]
     r = h/2
     require(h == 6 and len(vs) == 4 and abs(f["size"]-r) <= 1e-6)
+    return dilated_core(p,f,vs,h,r)
+
+
+def formed(req):
+    """Use only the plate offsets explicitly granting a second solid in tight.rs."""
+    if req.get("op")!="fillet":
+        return source(req)
+    p,f = req["a"],req["feature"]
+    require(p["kind"]=="extrude" and p["height"]==6)
+    loop, = p["profile"]
+    vs = [e["line"][0] for e in loop]
+    require(len(vs)==4 and len(f["points"])==12)
+    # Compare the generated floating-point values directly. Reversing
+    # the generator subtraction can round the last offset above 1e-6.
+    require(f["size"] in {3-under for under in (5e-8,2e-7,1e-6)})
+    return dilated_core(p,f,vs,6,3)
+
+
+def dilated_core(p,f,vs,h,r):
+    from edges import roll
     core = inset_edges(p, f, vs, h, r)
     if core[0] == core[3] and core[1] == core[2]:
         # A segment sweeps a capsule. A point sweeps a sphere.
