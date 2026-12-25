@@ -681,7 +681,13 @@ fn main() -> Result<(), String> {
         return Err("invalid selection".into());
     }
     let negative = cases[0].refuse;
-    if cfg!(feature = "observed") && negative {
+    // Opt-in B18 recordings have their own worker and never mix with geometry.
+    let rejection = cfg!(feature = "observed")
+        && env::var("PARTDOWN_B18").as_deref() == Ok("dimensions");
+    if rejection && (!negative || threads != 1) {
+        return Err("dimension probes require one thread and rejected inputs".into());
+    }
+    if cfg!(feature = "observed") && negative && !rejection {
         return Err("no observed rejection contract".into());
     }
     if cases.iter().any(|c| c.refuse != negative) {
@@ -690,10 +696,12 @@ fn main() -> Result<(), String> {
     // Springcraft starts a separate calibration kernel, then dispatches
     // cases in corpus order with exactly one reset after each case.
     let script = match env::var("PARTDOWN_SUITE_MODE").as_deref() {
-        Err(_) => None,
+        Err(_) if !rejection => None,
         Ok("record" | "replay") if !cfg!(feature = "observed") || threads != 1 => {
             return Err("suite requires --features observed and one thread".into());
         }
+        Ok("record" | "replay") if rejection => Some("suite/dimensions.py"),
+        Err(_) if rejection => return Err("missing B18 session mode".into()),
         Ok("record") => Some("suite/record.py"),
         Ok("replay") => Some("suite/replay.py"),
         _ => return Err("unknown suite mode".into()),

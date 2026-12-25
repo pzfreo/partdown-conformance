@@ -13,6 +13,7 @@ Public Partdown files and the matching STEP files published with them may inform
 This merge incorporates the public evidence record from f7662f76 and the owner's clarification about locally run ShapeKit. The snapshot includes round 88 and the PartUp rename. Round 89 was completed separately after the push.
 
 ## Resume here
+[Rejection supplement](observed/rejections/README.md) now covers 15 of 249 previously excluded invalid-input cases. Nine pilots and six additions passed B18 live and standalone. They are distinct from strict geometry. Default rejection guard remains enabled. [PartUp reference review](evidence/discovery/partup-reference.md) found sibling part and STL imports, no STEP signature. Investigate an explicit adapter path from the STEP input to Partdown geometry.
 
 [Exclusion audit](observed/families/exclusions.csv) reconciles 428 IDs against the full suite, combined results, family inventory and earlier adapter. Of 249 rejection cases, 59 had a previous mapping and 190 did not. None earn standard credit. The 179 STEP cases comprise 106 solid imports, 33 external NIST files, 20 meshes and 20 round trips. Preserve all in the denominator.
 
