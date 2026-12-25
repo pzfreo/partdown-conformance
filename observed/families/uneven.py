@@ -76,8 +76,9 @@ def render(req):
         require(0<q[i]<w[i] and r>0)
         radii[i],points[i] = r,pt
     require(len(radii)==3 and len(set(radii.values()))==3)
-    inward = os.getenv("PARTDOWN_SMALL_CORNER")=="1"
-    k = (min if inward else max)(radii,key=radii.get)
+    mode = os.getenv("PARTDOWN_SMALL_CORNER","0")
+    require(mode in ("0","1","middle"))
+    k = sorted(radii,key=radii.get)[{"0":2,"1":0,"middle":1}[mode]]
     joint = radii[k]
     require(3*max(radii.values())<min(w))
     text = source(p)[:-2]+f'  mainRound = fillet(edges(near: {vec(points[k])}),{num(joint)})\n}}\n'
@@ -87,6 +88,7 @@ def render(req):
                   rules.rect(2*joint,2*joint,joint,-joint),"cut({plan},depth:"+num(2*joint)+")")
     tools = []
     for i in sorted(set(radii)-{k}):
+        inward = radii[i]>joint
         if inward:
             tool = cutter(w[i],joint,radii[i],max(radii.values()))
         else:

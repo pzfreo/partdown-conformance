@@ -36,6 +36,10 @@ CONSTRUCTIONS = {
     "Meeting rounds": "Preserve the short flat and moved joins, see PartUp issues 3 and 4",
 }
 SPECIAL = {
+    "fillet-g2": (EVIDENCE, "Order 2 rational section between plane contacts. See diagnostics/curve-inventory/sections.md"),
+    "fillet-setbacks-g2": (EVIDENCE, "Equal-area order 2 section and G2 joining patch. See diagnostics/curve-inventory/sections.md"),
+    "fillet-variable-radius-along-an-arc": (EVIDENCE, "Spiral and helical contact curves. See diagnostics/curve-inventory/sections.md"),
+    "fillet-variable-dies-out-where-its-faces-touch": (EVIDENCE, "Radius varies with arc length on crossed cylinders. See diagnostics/curve-inventory/sections.md"),
     "helices": (TRANSLATION, "Apply the inverse tool attachment to triangular sections. See round 73"),
     "lofts": (COMPILER, "Moved intersection requires a placed loft of parallel sections. See PartUp #20"),
     "chamfer-two-elliptic-drum": (EVIDENCE, "No two-distance command evidenced. Inward parallel and drafted ellipse refused on 0.2.2, PartUp #70"),
@@ -111,7 +115,7 @@ def blocker(r, controls):
     if name.startswith(("part-gear-spur-", "part-gear-internal")):
         return TRANSLATION, "Restore oblique ellipse segments over each tooth chord. See diagnostics/spun-cut"
     if name.endswith("-cut-across-a-knot-then-blended"):
-        return EVIDENCE, "Two extruded cubic spans meeting at a double knot. See diagnostics/curve-inventory"
+        return EVIDENCE, "Two extruded cubic spans meeting at a double knot. See diagnostics/curve-inventory/sections.md"
     if name.endswith(("-ends-on-a-curved-spline-face","-across-a-repeated-knot")):
         return EVIDENCE, "Bicubic height net curved in both directions. See diagnostics/curve-inventory"
     if name == "sweeps-spline" or name.endswith("-sweep-path-caps"):

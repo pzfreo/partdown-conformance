@@ -15,8 +15,7 @@ def check(folder,row,mode):
     assert row["stock"]["frame"] == dict(origin=[0]*3,x=[1,0,0],y=[0,1,0],z=[0,0,1])
     radii = row["radii"]
     R = max(radii)
-    small = mode=="--small"
-    joint = min(radii) if small else R
+    joint = sorted(radii)[{"--small":0,"--middle":1}.get(mode,2)]
     k = radii.index(joint)
     assert min(w)>3*R
     index = json.loads((folder/"index.json").read_text())
@@ -27,6 +26,7 @@ def check(folder,row,mode):
     assert nums(witness)==row["points"][k]+[joint]
     errors = []
     for i in set(range(3))-{k}:
+        small = radii[i]>joint
         child, = re.findall(rf'use side{i} = part\("([^"]+)"\)',text)
         support, = re.findall(rf'cut\(import: side{i}, origin: place\((.*)\)\)',text)
         values = nums(support)
@@ -62,18 +62,18 @@ def check(folder,row,mode):
             rolls = re.findall(r"fillet\(edges\(near: .*?\),([^)]*)\)",tool)
             assert list(map(float,rolls))==[min(r/2,R/4) for r in (joint,radii[i])]
             continue
-        for (_,circle),r in zip(stations,[radii[i]]*2+[R]*2):
+        for (_,circle),r in zip(stations,[radii[i]]*2+[joint]*2):
             assert nums(circle)==[r,r,r]
         heights = [float(h) for h,_ in stations]
-        assert heights[0]<0 and heights[-1]>w[i]-R
+        assert heights[0]<0 and heights[-1]>w[i]-joint
         expected = ([w[i]-3*R+radii[i],w[i]-R-radii[i]] if mode=="--fixed" else
                     [w[i]-2.5*R,w[i]-1.5*R])
-        if mode=="--scaled":
-            ratio = sqrt(1-radii[i]/R)
-            expected = [w[i]-R*(2+ratio/2),w[i]-R*(2-ratio/2)]
-            assert w[i]-3*R<expected[0]<expected[1]<w[i]-R
+        if mode in ("--scaled","--middle"):
+            ratio = sqrt(1-radii[i]/joint)
+            expected = [w[i]-joint*(2+ratio/2),w[i]-joint*(2-ratio/2)]
+            assert w[i]-3*R<expected[0]<expected[1]<w[i]-joint
             rolls = re.findall(r"fillet\(edges\(near: .*?\),([^)]*)\)",tool)
-            assert list(map(float,rolls))==[radii[i]/2,R/2]
+            assert list(map(float,rolls))==[radii[i]/2,joint/2]
             errors.append(dist(heights[1:3],expected))
             continue
         if mode=="--long":
@@ -93,7 +93,7 @@ if __name__=="__main__":
         raise RuntimeError("enable assertions")
     inputs = {r["id"]:r for r in map(json.loads,sys.stdin) if r["family"]=="fillet-uneven-corners"}
     assert len(inputs)==20
-    mode = sys.argv[1] if sys.argv[1] in ("--fixed","--long","--scaled","--small") else None
+    mode = sys.argv[1] if sys.argv[1] in ("--fixed","--long","--scaled","--small","--middle") else None
     folders = [p for arg in sys.argv[1:] if arg!=mode for p in (Path(arg)/"cases").iterdir()]
     assert len(set(p.name for p in folders))==len(folders)
     print(len(folders),"cases, maximum attachment or station error in mm",

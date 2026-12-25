@@ -13,12 +13,12 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,367 isolated wins comprise the previous 343
-and 1,024 additional passes below. Of 1,729 combined unsupported IDs,
-1,320 now have a strict isolated win and 409 remain open. Another
+distinct strict wins outside the combined passes. The 1,368 isolated wins comprise the previous 343
+and 1,025 additional passes below. Of 1,729 combined unsupported IDs,
+1,321 now have a strict isolated win and 408 remain open. Another
 14 came from 14 refusals and 33 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 411 unresolved modelling cases.
-The historical family ledger contains 1,340 isolated wins because
+covers all 5,217 cases, leaving 410 unresolved modelling cases.
+The historical family ledger contains 1,341 isolated wins because
 27 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
@@ -46,8 +46,8 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 411 open modelling IDs after the smaller junction trial, 392 need language evidence,
-six have compiler blockers and 13
+Of 410 open modelling IDs after the intermediate junction trial, 392 need language evidence,
+six have compiler blockers and 12
 need infrastructure investigation. The [14 skew bevels](../../../diagnostics/skew-setbacks/README.md) require variable ruling lengths. The
 affine cones, helices, threads and lofts previously blocked on #18 and
 #20 have independent constructions in rounds 73–75. These tests do
@@ -124,6 +124,30 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 then remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Round 87 alternative with an intermediate junction
+
+[Live](round87/middle/live.csv) · [Replay](round87/middle/outcomes.csv)
+
+Use the middle radius m for the spherical junction. The smaller
+edge grows towards m as in the original scaled construction with m
+in place of R. Its two stations are inside depth 3m and therefore
+inside 3R. The larger edge grows away from m as in the small
+junction alternative below. It first grows beyond m deeper than
+both R and 2m. Thus its cut remains disjoint from the smaller
+spandrel and clear of the sphere. Both checks use the original radii.
+
+The same nine IDs returned three strict passes, five missing mass
+failures and one rolling fillet refusal in both modes. One pass was
+new, bringing unequal corners to 17/20. Maximum station or placement
+error was below 2 × 10⁻¹⁵ mm. No triple qualified for expansion.
+
+~~~sh
+PARTDOWN_SMALL_CORNER=middle python3 -B observed/families/rims.py target/middle --pilot round87
+original/target/release/examples/operation_inputs |
+  python3 -B observed/families/check_uneven.py --middle observed/families/coverage/round87/middle
+python3 -B observed/families/expansion_audit.py --small-corner --middle-corner
+~~~
 
 ## Round 87 alternative with a smaller junction
 

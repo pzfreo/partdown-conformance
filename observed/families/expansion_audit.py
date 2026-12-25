@@ -25,6 +25,8 @@ def main():
     parser.add_argument("--through", type=int, default=len(ROUNDS), choices=range(52,len(ROUNDS)+1))
     parser.add_argument("--small-corner",action="store_true",
                         help="include the later round 87 small-corner alternative")
+    parser.add_argument("--middle-corner",action="store_true",
+                        help="include the round 87 intermediate corner alternative")
     args = parser.parse_args()
     writer = csv.writer(sys.stdout, lineterminator="\n")
     writer.writerow(["round", "pilot_group", "strict_of_three", "expansion",
@@ -51,8 +53,14 @@ def main():
             assert not additional or strict == 3
             writer.writerow([stage, group, strict, f"extend{n}" if additional else "",
                              len(additional), sum(additional.values()), " ".join(sorted(ids))])
-        if (n==84 and args.through>=85) or (n==87 and args.small_corner):
-            variant = "round84/wide" if n==84 else "round87/small"
+        alternatives = []
+        if n==84 and args.through>=85:
+            alternatives.append("round84/wide")
+        if n==87 and args.small_corner:
+            alternatives.append("round87/small")
+        if n==87 and args.middle_corner:
+            alternatives.append("round87/middle")
+        for variant in alternatives:
             # The alternative joins are a complete second trial. Keep
             # triples separate even when they use exactly the same IDs.
             alt = read(variant+"/outcomes.csv")
