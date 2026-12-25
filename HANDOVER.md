@@ -14,6 +14,8 @@ This merge incorporates the public evidence record from f7662f76 and the owner's
 
 ## Resume here
 
+[Gripper gear checks](evidence/discovery/hoses/gears.md) account for 840 tooth vertices across three public Partdown 3 solids. [PartUp #93](https://github.com/pzfreo/partup/issues/93) records the measured internal angular difference. No changes to Partdown 2 eligibility. All 21 strict IDs from completed paired results after round 102 are disjoint from each other and from earlier wins (cam, 14 rims and six poles). Hold both long sweeps out of that subtotal awaiting replay.
+
 [PartUp #92](https://github.com/pzfreo/partup/issues/92) now has a published Partdown 2 bicubic cut with 75 interpolated samples, centripetal parameters and not-a-knot boundaries. [Grid comparison](diagnostics/curve-inventory/README.md#interpolation-grids) checks all 79 doubly curved inputs. No direct pole conversion matches. PartUp 0.2.4 rejects even a flat literal surface cut. These results support the language investigation without changing the score. The three reversed placements were refused live in round 106.
 
 [Public assembly register](evidence/discovery/hoses/README.md) records nine Partdown 3 machine snapshots and an updated Partdown 2 console. Three exported spline hoses and a helical spring support [PartUp #90](https://github.com/pzfreo/partup/issues/90) and [#91](https://github.com/pzfreo/partup/issues/91). Both checkers passed on publisher data. No Partdown 2 score change from these sources.

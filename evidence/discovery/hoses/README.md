@@ -59,3 +59,16 @@ done
 On PartUp 0.2.4 gridcut stops in the inner plot. Using literal lists
 instead reaches the surface keyword, where both versions are rejected.
 See the [height net audit](../../../diagnostics/curve-inventory/README.md#interpolation-grids).
+
+## Partdown 3 gear vertices
+
+[PartUp #93](https://github.com/pzfreo/partup/issues/93) records the
+[transverse station calculations](gears.md) on three gears from the
+same published robotic gripper. From the register, use sun.part.txt,
+planet.part.txt, ring_gear.part.txt and robotic-gripper.step. Run
+`python3 -B evidence/discovery/hoses/gears.py "$dir"` on those blobs.
+The 360 external vertices fit the proposed angular and radial law.
+The 480 internal vertices fit the radii but have a systematic angular
+difference. Vertex agreement alone does not verify the intervening
+edges or establish that this command can replace arbitrary tooth
+profiles in Springcraft.
