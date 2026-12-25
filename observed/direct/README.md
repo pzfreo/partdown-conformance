@@ -21,6 +21,7 @@ geometry coverage. A second successful version earns no additional ID.
 | [Turns](turns.csv) | [9/9](turns/pilot/outcomes.csv) | [15/15](turns/expand/outcomes.csv) | 16 chamfer, 8 fillet |
 | [Steps](steps.csv) | [0/9](steps/pilot/outcomes.csv) | — | 9 shell |
 | [Circular](circular.csv) | [8/9](circular/pilot/outcomes.csv) | [6/6](circular/expand/outcomes.csv) | 15 offset |
+| [Reliefs](reliefs.csv) | [9/9](reliefs/pilot/outcomes.csv) | [30/31](reliefs/expand/outcomes.csv) | 40 offset |
 
 More examples using [offset](parallels/pilot/cases/offset-cones-to-apex-3875dabc2acac1d0/02-offset.part) and [draft](drafts/pilot/cases/closing-drafts-64f793a18369079a/02-draft.part). The operations column counts attempts.
 A dash means no group qualified for expansion. The first circular
@@ -31,16 +32,22 @@ whether the parallel closes the central hole. Each has its own triple.
 
 ## What each program exercises
 
-* **Fillet and chamfer.** Extrude the original straight-sided outline.
+* **Fillet and chamfer.** Build the original stock, including prior holes and Boolean edits.
   Apply one finish to the precise Springcraft witnesses, including the
   full sum of edge selections for simultaneous edits. Witness positions
   and sizes are taken from the modelling request. No rounded vertices
-  or bevels are precomputed.
+  or bevels are precomputed for the requested edit. In the chain
+  tests each subsequent document repeats all the earlier finish
+  commands in order. A case with two command types has one row
+  per operation in the comparison and one outcome in its manifest.
 * **Shell.** Open the specified cap with a positive wall thickness.
   For a sealed box or cylinder, shell an extrusion shorter by one wall
   thickness, then add that thickness back as a lid. This tests an open
   shell followed by an additive feature. It does not establish a
-  closed-shell command. See the [checks and sources](../../diagnostics/direct-operations/README.md).
+  closed-shell command. Openings on two faces use a sum of face
+  selectors. The nine stepped trials exercise the proximity selector
+  rejected in [#64](../../diagnostics/shell-face/README.md). One
+  rotated box has an unresolved directional face name. See the [checks and sources](../../diagnostics/direct-operations/README.md).
 * **Offset.** Call the documented planar offset function. For solids
   of revolution, in a meridian the closest point on a ring is at the
   same azimuth. Distance therefore reduces to distance in the (r,z)
@@ -51,7 +58,11 @@ whether the parallel closes the central hole. Each has its own triple.
   both ends and round both rims by d. At height u past either end this
   leaves the footprint grown by √(d²−u²), the parallel solid's section.
   This tests sketch offset plus solid operations. No solid offset call
-  is inferred from the sketch syntax.
+  is inferred from the sketch syntax. The same construction applies
+  to an L when the parallel stays inside both arm ends. For drilled
+  blocks retain the exterior parallel and restore the residual bore
+  using the [derived radial section](../../diagnostics/direct-operations/README.md#offsetting-an-angle-and-a-drilled-plate).
+  Consecutive offsets apply the function twice in the same sketch.
 * **Draft.** Use the [Partdown 2 draft argument](../../diagnostics/placed-draft/README.md)
   on an extrusion. Each selected side advances z tan α. Pad unselected
   sides beyond the maximum run and trim to the original footprint.

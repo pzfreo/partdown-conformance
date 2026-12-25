@@ -29,6 +29,7 @@ def audit(folder, rows, results):
         command = r["command"]
         seen = set()
         edits = set()
+        chain = []
         for step in index["steps"]:
             if "file" not in step:
                 assert "unsupported" in step and results[r["id"]][0]!="pass"
@@ -49,7 +50,11 @@ def audit(folder, rows, results):
                 if operation=="draft":
                     assert re.search(r"= extrude\(plan\d+,[-.0-9]+,draft:[.0-9]+ deg\)",text)
                 else:
-                    assert re.search(r"^ +\w+ = "+operation+r"\(",text,re.M)
+                    calls = re.findall(r"^ +\w+ = (fillet|chamfer|shell|offset)\(",text,re.M)
+                    assert operation in calls
+                    if r["family"].startswith("chain-"):
+                        chain.append(operation)
+                        assert calls[:len(chain)]==chain
         assert seen=={p.name for p in root.glob("*.part")}
         if results[r["id"]][0]=="pass":
             assert edits==set(command.split("+")) and results[r["id"]][1]=="1e-7"
