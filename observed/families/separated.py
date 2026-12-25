@@ -107,13 +107,17 @@ def bends(p, other=None, op=None, reverse=False, banded=False):
     return add_tool(text,other,op=="difference")
 
 
-def horn(p, other=None, op=None, reverse=False, rotate=False):
+def horn(p, other=None, op=None, reverse=False, rotate=False, quarters=False):
     (edge,), = p["profile"]
     q = edge["arc"]
     r = q["radius"]
     require(q["center"]==[r,0] and q["sweep"]==tau)
     section = path([0,0],[2*r,0,r,-r],[0,0,r,r])
     f = p["frame"]
+    if quarters:
+        k = r/sqrt(2)
+        section = path([0,0],[r,-r,r-k,-k],[2*r,0,r+k,-k],
+                       [r,r,r+k,k],[0,0,r-k,k])
     # Only the full revolution is invariant to this rotation. Leave
     # the clipping planes in the original frame.
     g = f

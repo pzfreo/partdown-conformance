@@ -1,4 +1,4 @@
-"""Run the nine frozen round 39 files with the diagnostic reader only."""
+"""Run the nine frozen round 39 or 48 files with the diagnostic reader only."""
 import csv
 import json
 import os
@@ -7,17 +7,26 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = ROOT/"target/outer-sheet"
-PILOT = ROOT/"observed/families/coverage/round39"
+BASE = ROOT/"observed/families/coverage"
 sys.path.insert(0, str(ROOT/"suite"))
 import run
 
 
 def main():
-    with (PILOT/"outcomes.csv").open() as f:
+    import argparse
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--round", choices=["39","48"], default="39")
+    number = cli.parse_args().round
+    pilot = BASE/("round"+number)
+    with (pilot/"outcomes.csv").open() as f:
         rows = list(csv.DictReader(f))
-    assert len(rows) == 9 and all("ambiguous STEP point" in r["reason"] for r in rows)
+    assert len(rows) == 9
+    if number == "48":
+        assert sum(r["outcome"]=="fail" for r in rows)==6
+    else:
+        assert all("ambiguous STEP point" in r["reason"] for r in rows)
     ids = sorted(r["id"] for r in rows)
-    env = dict(os.environ, PARTDOWN_SUITE_MODE="replay", PARTDOWN_CASES=str(PILOT/"cases"),
+    env = dict(os.environ, PARTDOWN_SUITE_MODE="replay", PARTDOWN_CASES=str(pilot/"cases"),
                PARTDOWN_TIMEOUT="60")
     for key in ("PARTDOWN_OCCT_POINTS", "UPPART_POINT_EDGES"):
         if env.get(key):

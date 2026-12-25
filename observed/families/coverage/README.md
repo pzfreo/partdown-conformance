@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 913 isolated wins comprise the previous 343
-and 570 additional passes below. Of 1,729 combined unsupported IDs,
-884 now have a strict isolated win and 845 remain open. Another
+distinct strict wins outside the combined passes. The 914 isolated wins comprise the previous 343
+and 571 additional passes below. Of 1,729 combined unsupported IDs,
+885 now have a strict isolated win and 844 remain open. Another
 14 came from 14 refusals and 15 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 865 unresolved modelling cases.
-The historical family ledger contains 903 isolated wins because
+covers all 5,217 cases, leaving 864 unresolved modelling cases.
+The historical family ledger contains 904 isolated wins because
 10 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,082 IDs in the post-combined trials. A blank means no
+path for the 1,084 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -48,6 +48,29 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 48
+
+[One strict win in nine](round48/outcomes.csv), offset 6246, live
+and on replay. No group qualified for expansion. The
+[meridian construction](../axis_limits.py) uses major radius R and
+dilated tube radius r>R. The axis endpoints are at ±√(r²−R²).
+Put a break at maximum radius R+r and trace each arc through the
+point at half its central angle acos(−R/r). The two other spindles
+failed B15. The unchanged judge alone determines the ledger.
+
+Four quarter arcs through the horn's extrema let the full horn union
+build, followed by an extra B26 ray crossing. Both partial turns still
+refuse on splitting at the pinch. [UpPart #13](../../../diagnostics/horn/issue.md)
+reproduces that split on a separate radius 4 disk and includes controls.
+The full horn B26 discrepancy has no assigned cause.
+
+For two coaxial clearances the through pin extends past both ends of
+the bored plate. Revolving the rectangle between the bore and pin
+radii over the plate height gives their exact annular intersection.
+Both still fail B9. The near-equal internal blend now includes its
+sphere subtraction as an explicit revolved semicircle cut. Q11 still
+lacks answers at 304 of 408 points. Its 0.000002 mm flat is retained.
 
 ## Partdown 2 round 47
 

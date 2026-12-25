@@ -84,3 +84,13 @@ sole unchanged failure. To reproduce the five additional controls run
 ```sh
 python3 -B diagnostics/outer-sheet/matched.py --expand > target/matched-more.csv
 ```
+
+## Round 48
+
+Run `python3 -B diagnostics/outer-sheet/check.py --round 48` to
+reproduce [the nine reader diagnostics](round48.csv). Compare with
+[the pinned verdicts](../../observed/families/coverage/round48/outcomes.csv).
+Spindles 2e50 and 4c01 pass only under the diagnostic reader. The former
+already appeared in matched.csv, giving 23 distinct diagnostic-only
+recoveries overall. Spindle 6246 passes both ways. The three thin
+clearances, the full horn and both partial horns are unchanged.

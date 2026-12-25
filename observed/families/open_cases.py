@@ -63,7 +63,20 @@ def reader_controls():
                     assert (row.get("diagnostic_result") or row.get("result"))=="1e-7"
                     assert row.get("pinned","fail")=="fail" and row["id"] not in result
                     result.add(row["id"])
-    return result
+    # One new spindle and one repeat. A third passes with both readers.
+    with (HERE/"round48/outcomes.csv").open() as f:
+        pinned = {r["id"]:r["outcome"] for r in csv.DictReader(f)}
+    with (HERE.parents[2]/"diagnostics/outer-sheet/round48.csv").open() as f:
+        sample = list(csv.DictReader(f))
+    assert len(sample)==9 and {r["id"] for r in sample}==pinned.keys()
+    recovered = set()
+    for row in sample:
+        i = row["id"]
+        if row["diagnostic_only"] != pinned[i]:
+            assert pinned[i]=="fail" and row["diagnostic_only"]=="pass" and row["result"]=="1e-7"
+            recovered.add(i)
+    assert len(recovered)==2 and len(result & recovered)==1
+    return result | recovered
 
 
 def blocker(r, controls):
@@ -74,6 +87,10 @@ def blocker(r, controls):
     if i in controls:
         assert last=="fail"
         return INFRA, "Cleared only by diagnostic outer-sheet filtering"
+    if name == "tangent-to-axis" and r["isolated_batch"]=="round48":
+        return COMPILER, "UpPart #13 fails to split a horn torus at the pinch"
+    if name == "horn-tori" and r["isolated_batch"]=="round48":
+        return INFRA, "B26 extra crossing after splitting at quarter circles, cause unassigned"
     if name == "fillet-pocket-floor-loop-tight":
         return COMPILER, "UpPart #9 rejects the floor and walls selector. The earlier geometric pivot leaves a crease"
     if name == "lofts-smooth":
@@ -87,7 +104,7 @@ def blocker(r, controls):
         if name == "offset-tori-past-the-hole":
             return INFRA, "B15 outer spindle ray includes an excluded sheet, see spindle diagnostic"
         if name == "fillet-down-the-crease-wider":
-            if r["isolated_batch"] == "round40":
+            if r["isolated_batch"] in ("round40","round48"):
                 return INFRA, "Q11 missing ray answers on the near-equal room"
             return INFRA, "Q10 ambiguous point on the wider room, cause unassigned"
         if name in ("lemons-and-apples", "clear-inside-the-box"):

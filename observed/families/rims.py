@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 48))
+ROUNDS = tuple(f"round{i}" for i in range(1, 49))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -227,7 +227,18 @@ def group47(i):
     return "Square with tail" if float(row["tail"]) else "Square ending on bend"
 
 
+def group48(i):
+    name = i.rsplit("-",1)[0]
+    if name in ("horn-tori","tangent-to-axis"):
+        return "Pinched axis"
+    if name=="offset-tori-past-the-hole":
+        return "Offset spindles"
+    assert name in ("clear-inside-the-box","fillet-down-the-crease-wider")
+    return "Thin internal clearances"
+
+
 GEOMETRY = {
+    "round48": group48,
     "round47": group47,
     "round46": group46,
     "round45": group45,

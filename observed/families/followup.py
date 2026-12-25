@@ -236,6 +236,11 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
+    if batch == "round48":
+        from families.axis_limits import render as limits
+        text = limits(req)
+        validate(text)
+        return text
     if batch == "round47":
         from families.adjoining import render as adjoining
         return adjoining(req)
