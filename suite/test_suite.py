@@ -71,6 +71,16 @@ class SuiteTests(unittest.TestCase):
         tool = (example / "cavity.part").read_text()
         name = "tool-" + hashlib.sha256(tool.encode()).hexdigest() + ".part"
         text = (example / "keep.part").read_text().replace("cavity.part", name)
+        from unittest.mock import patch
+        archive = self.root / "archive"
+        archive.mkdir()
+        program = worker.Program(text, tool)
+        with patch.dict("os.environ", {"PARTDOWN_OBSERVED_SOURCES": str(archive)}), \
+                patch.object(worker, "build", return_value={"empty": True}):
+            worker.run({"kind": "screw"}, "dummy", self.root, 0, render=lambda _: program)
+        self.assertEqual((archive / name).read_text(), tool)
+        entry_name = hashlib.sha256(text.encode()).hexdigest() + ".part"
+        self.assertEqual((archive / entry_name).read_text(), text)
         recorder = Recorder(self.root)
         for _ in range(2):
             recorder.record({"kind": "screw"}, worker.Program(text, tool), None)

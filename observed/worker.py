@@ -438,6 +438,8 @@ def run(request, cli, root, index, convert=None, record=None, render=None):
         record(request, text, None)
     archive = os.environ.get("PARTDOWN_OBSERVED_SOURCES")
     if archive:
+        if isinstance(text, Program):
+            text.write_tool(Path(archive))
         data = text.encode()
         dest = Path(archive) / (hashlib.sha256(data).hexdigest() + ".part")
         if not dest.exists():
