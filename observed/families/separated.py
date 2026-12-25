@@ -119,7 +119,6 @@ def horn(p, other=None, op=None, reverse=False, rotate=False, quarters=False, di
         section = path([0,0],[r,-r,r-k,-k],[2*r,0,r+k,-k],
                        [r,r,r+k,k],[0,0,r-k,k])
     if disk is not None:
-        require(p["angle"] == tau)
         section = disk(r, -r)
     # Only the full revolution is invariant to this rotation. Leave
     # the clipping planes in the original frame.

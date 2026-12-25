@@ -8,6 +8,13 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 69](observed/families/coverage/README.md#partdown-2-round-69)
+added six strict passes on 0.2.0. All 23 former diagnostic spindle recoveries now pass on the pinned reader. Both partial horns also passed.
+Combined remains **3,011/5,217**. The **1,147 isolated wins** comprise
+1,100 unsupported, 14 refusals and 33 failures. Remaining gaps are
+629 unsupported, 0 uncredited refusals and 2 failures, plus 428 exclusions.
+Across records 4,158 distinct IDs have credit including 12 permitted refusals. The [sleeve diagnostic](diagnostics/thin-tube/README.md) isolates two of three measurement gaps. The third is the B15 linked ring chamfer.
+
 [Round 68](observed/families/coverage/README.md#partdown-2-round-68)
 added eight strict passes on 0.2.0. Seven pilots and the remaining polygon passed live and standalone. Three of the original 23 reader controls remain open.
 Combined remains **3,011/5,217**. The **1,141 isolated wins** comprise

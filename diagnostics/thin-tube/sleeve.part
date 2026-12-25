@@ -1,0 +1,9 @@
+partdown 2
+part "Thin sleeve" {
+  sketch section on xy(0) {
+    outside = circle(r:3.0001,center:[0,0])
+    bore = circle(r:3,center:[0,0])
+    annulus = outside - bore
+  }
+  sleeve = extrude(section,20)
+}

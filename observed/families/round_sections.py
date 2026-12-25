@@ -20,7 +20,7 @@ def column(text, p, pos, radius, r, depth, cut=False, top=False):
     base = 0 if top else r
     # Add the straight portion, the central flat and the quarter disk.
     for region in (rules.rect(radius, depth-r, -radius/2, base+(depth-r)/2),
-                   rules.rect(x, r, -x/2, depth-r/2 if top else r/2),
+                   rules.rect(rules.D(str(x)), r, rules.D(str(-x/2)), depth-r/2 if top else r/2),
                    (disk(r, -x, z), "&", rules.rect(2*r, 2*r, -radius, depth if top else 0))):
         text = pivot.piece(text, p, pos, "x", None, region, cut)
     return text

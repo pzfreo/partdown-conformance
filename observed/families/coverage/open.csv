@@ -10,7 +10,7 @@ chamfer-analytic-pairs-off-axis-5df00fe8bc48ec2a,Missing translation coverage,Ma
 chamfer-analytic-pairs-off-axis-afe11cdedcea21c3,Missing translation coverage,Map both setbacks along the curved intersection,combined,unsupported
 chamfer-analytic-pairs-off-axis-c03dd0fbcb37aad6,Missing translation coverage,Map both setbacks along the curved intersection,combined,unsupported
 chamfer-analytic-pairs-off-axis-c81015fadab1e108,Missing translation coverage,Map both setbacks along the curved intersection,combined,unsupported
-chamfer-analytic-pairs-ring-ring-28972a50a0fcc67f,Independently reproducible compiler defect,Reflected ring chamfer breaks a trim loop. See UpPart #27,round66,refused
+chamfer-analytic-pairs-ring-ring-28972a50a0fcc67f,Conformance infrastructure problem,Diagonal seam builds but B15 classification remains ambiguous. Reflected seam separately fails #27,round69,fail
 chamfer-analytic-pairs-ring-ring-3b01562d69edca63,Missing translation coverage,Map both setbacks along the curved intersection,combined,unsupported
 chamfer-analytic-pairs-ring-ring-cf48e9e8a7072df0,Missing translation coverage,Map both setbacks along the curved intersection,combined,unsupported
 chamfer-curved-slab-top-with-boss-and-hole-0add8b23a9bd43e8,Insufficient language evidence,Bicubic height field with its specified control net,healing,unsupported
@@ -90,8 +90,8 @@ chamfer-two-elliptic-drum-aad87f16f17f5c2a,Insufficient language evidence,Need u
 chamfer-two-elliptic-drum-b3fd3cf4ae4230be,Insufficient language evidence,Need unequal setbacks or the true inward parallel of an ellipse. See round 60,combined,unsupported
 chamfer-two-elliptic-drum-c07739b595f4c95c,Insufficient language evidence,Need unequal setbacks or the true inward parallel of an ellipse. See round 60,combined,unsupported
 chamfer-two-elliptic-drum-db26745d51715700,Insufficient language evidence,Need unequal setbacks or the true inward parallel of an ellipse. See round 60,combined,unsupported
-clear-inside-the-box-d3971312fb012d5d,Conformance infrastructure problem,"B9 ambiguous STEP point, inspect sheet selection and trims",round68,fail
-clear-inside-the-box-eadc16d7a17acb02,Conformance infrastructure problem,"B9 ambiguous STEP point, inspect sheet selection and trims",round68,fail
+clear-inside-the-box-d3971312fb012d5d,Conformance infrastructure problem,B9 unresolved through thin walls. See diagnostics/thin-tube,round69,fail
+clear-inside-the-box-eadc16d7a17acb02,Conformance infrastructure problem,B9 unresolved through thin walls. See diagnostics/thin-tube,round69,fail
 conic-profiles-0c8878b6f2bdd764,Insufficient language evidence,"Exact parabolic and hyperbolic arcs, beyond the ellipse profile",combined,unsupported
 conic-profiles-20b63061d80e8d3a,Insufficient language evidence,"Exact parabolic and hyperbolic arcs, beyond the ellipse profile",combined,unsupported
 conic-profiles-2146618faeb2309e,Insufficient language evidence,"Exact parabolic and hyperbolic arcs, beyond the ellipse profile",combined,unsupported
@@ -152,8 +152,6 @@ fillet-down-the-crease-of-two-earlier-rounds-5c7e9fb3698516db,Insufficient langu
 fillet-down-the-crease-of-two-earlier-rounds-b3c04e4e8c4cf973,Insufficient language evidence,Ball centre on an ellipse in the diagonal plane,round40,unsupported
 fillet-down-the-crease-of-two-earlier-rounds-c144c2de2d47bc33,Insufficient language evidence,Ball centre on an ellipse in the diagonal plane,round37,unsupported
 fillet-down-the-crease-of-two-earlier-rounds-e167dba96f7dfff8,Insufficient language evidence,Ball centre on an ellipse in the diagonal plane,round40,unsupported
-fillet-down-the-crease-wider-0b5d404494fde704,Conformance infrastructure problem,Cleared only by diagnostic outer-sheet filtering,round37,fail
-fillet-down-the-crease-wider-479459c24ee00bac,Conformance infrastructure problem,Q11 missing ray answers on the near-equal room,round61,fail
 fillet-ends-on-a-curved-spline-face-0f978980c15f2d78,Insufficient language evidence,"Exact spline degree, control data, knots and endpoint behaviour",combined,unsupported
 fillet-ends-on-a-curved-spline-face-38790841a937d838,Insufficient language evidence,"Exact spline degree, control data, knots and endpoint behaviour",combined,unsupported
 fillet-ends-on-a-curved-spline-face-3bd16b8f26bbe43d,Insufficient language evidence,"Exact spline degree, control data, knots and endpoint behaviour",combined,unsupported
@@ -190,7 +188,6 @@ fillet-loft-caps-2204083e0d297cce,Insufficient language evidence,Smooth section 
 fillet-loft-caps-760434ccc7bfd19c,Insufficient language evidence,Smooth section interpolation and correspondence,combined,unsupported
 fillet-loft-caps-88d3be2b628d04c5,Insufficient language evidence,Smooth section interpolation and correspondence,combined,unsupported
 fillet-loft-caps-906f766da16c78df,Insufficient language evidence,Smooth section interpolation and correspondence,combined,unsupported
-fillet-onto-an-earlier-round-turned-321cdf91dcaa3d74,Conformance infrastructure problem,Cleared only by diagnostic outer-sheet filtering,round26,fail
 fillet-post-hole-in-a-leaning-wall-0d428f34b1f15b72,Independently reproducible compiler defect,Combining three edge witnesses fails to parse on c310fa9. See UpPart #16,combined,unsupported
 fillet-post-hole-in-a-leaning-wall-0e6b5ee9c6475197,Independently reproducible compiler defect,Combining three edge witnesses fails to parse on c310fa9. See UpPart #16,combined,unsupported
 fillet-post-hole-in-a-leaning-wall-6c0cf2caee12c0cd,Independently reproducible compiler defect,Combining three edge witnesses fails to parse on c310fa9. See UpPart #16,combined,unsupported
@@ -409,7 +406,6 @@ lofts-smooth-cbeb17545e70f288,Insufficient language evidence,Need a smooth arbit
 lofts-smooth-d37e21bd2202d601,Insufficient language evidence,Need a smooth arbitrary-pose loft through circular stations. The waist control has a crease,combined,unsupported
 lofts-smooth-ee5b680b31559233,Insufficient language evidence,Need a smooth arbitrary-pose loft through circular stations. The waist control has a crease,combined,unsupported
 lofts-smooth-f6be9e0065ebd187,Insufficient language evidence,Need a smooth arbitrary-pose loft through circular stations. The waist control has a crease,combined,unsupported
-offset-past-holes-e6f7afc6cf60f80f,Conformance infrastructure problem,Cleared only by diagnostic outer-sheet filtering,combined,fail
 paraboloid-tips-2cf6e601fcfb6319,Insufficient language evidence,Weighted conic or exact unequal-axis section,combined,unsupported
 paraboloid-tips-44786d56e997a44c,Insufficient language evidence,Weighted conic or exact unequal-axis section,combined,unsupported
 paraboloid-tips-6d89ede239c49d01,Insufficient language evidence,Weighted conic or exact unequal-axis section,combined,unsupported
@@ -622,9 +618,7 @@ tangent-to-axis-561faa1207cd6a22,Insufficient language evidence,Weighted conic o
 tangent-to-axis-7bca68f69e2ebafe,Insufficient language evidence,Weighted conic or exact unequal-axis section,combined,unsupported
 tangent-to-axis-947041721c76cdd2,Insufficient language evidence,Weighted conic or exact unequal-axis section,combined,unsupported
 tangent-to-axis-b4c143d0f23944cb,Insufficient language evidence,"Exact spline degree, control data, knots and endpoint behaviour",combined,unsupported
-tangent-to-axis-c3ce32ef108aea44,Independently reproducible compiler defect,Partial horn trim still refused on c310fa9. See UpPart #15,round48,refused
 tangent-to-axis-ca367dbd86ffdafb,Insufficient language evidence,"Exact spline degree, control data, knots and endpoint behaviour",combined,unsupported
-tangent-to-axis-cb0284aa689a3c06,Independently reproducible compiler defect,Partial horn trim still refused on c310fa9. See UpPart #15,round48,refused
 tangent-to-axis-ce6ffcda457de6bd,Insufficient language evidence,Weighted conic or exact unequal-axis section,combined,unsupported
 tangent-to-axis-edcc571e8dfd1548,Insufficient language evidence,"Exact spline degree, control data, knots and endpoint behaviour",combined,unsupported
 tangent-to-axis-f8e291e1f4a22a21,Insufficient language evidence,Weighted conic or exact unequal-axis section,combined,unsupported

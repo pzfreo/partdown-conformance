@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,141 isolated wins comprise the previous 343
-and 798 additional passes below. Of 1,729 combined unsupported IDs,
-1,095 now have a strict isolated win and 634 remain open. Another
-14 came from 14 refusals and 32 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 637 unresolved modelling cases.
-The historical family ledger contains 1,114 isolated wins because
+distinct strict wins outside the combined passes. The 1,147 isolated wins comprise the previous 343
+and 804 additional passes below. Of 1,729 combined unsupported IDs,
+1,100 now have a strict isolated win and 629 remain open. Another
+14 came from 14 refusals and 33 from 35 failures. The [generator ledger](generators.csv)
+covers all 5,217 cases, leaving 631 unresolved modelling cases.
+The historical family ledger contains 1,120 isolated wins because
 27 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,221 IDs in the post-combined trials. A blank means no
+path for the 1,222 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -46,10 +46,9 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 637 open modelling IDs after round 68, 548 need language evidence,
-14 need translations and six need measurement investigation. The 69
-compiler blockers comprise one [ring chamfer](../../../diagnostics/ring-chamfer/issue.md), two partial
-horn cuts under [#15](../../../diagnostics/horn-placements/README.md),
+Of 631 open modelling IDs after round 69, 548 need language evidence,
+14 need translations and three need measurement investigation. The 66
+compiler blockers comprise
 six three-edge post treatments under [#16](../../../diagnostics/edge-addition/issue.md),
 34 helical constructions under [#18](../../../diagnostics/placed-helix/issue.md),
 and seven affine cones plus 19 moved lofts under [#20](../../../diagnostics/placed-loft/issue.md).
@@ -125,6 +124,35 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 then remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 69
+
+[Six of nine](round69/outcomes.csv) passed live and on standalone
+replay. All three successive rounds passed and no open member of
+their generators remains. See the [69-round audit](expansions69.csv).
+All 23 diagnostic spindle recoveries now have strict translations
+with the unmodified reader across rounds 67–69.
+
+* Reuse the lower corner column for the two inside fillets. Emit
+  the small core width in decimal notation. For the turned shoulder
+  split at the cylinder tangent height and at the sphere join.
+  The meridian disk centred at radial distance x is clipped to this
+  height interval. The outer radius decreases to u > x, so fill the
+  axial core of radius x throughout. The first attempt omitted this
+  core and failed B14 on a small internal cavity.
+* For a plate with a hole of radius b smaller than the offset r,
+  the outward extent at radius ρ ≤ b past either end is
+  √(r² − (b − ρ)²) by distance to the rim. Replace the two full
+  end cylinders in the expanded blank with this clipped disk turn.
+  The [thin sleeve diagnostic](../../../diagnostics/thin-tube/)
+  explains both remaining B9 ambiguities.
+* Turn an equal-axis ellipse tangent to the axis, then remove the
+  unwanted half or quadrant in the original frame. The first draft
+  handled the operand alone. Apply the same trim inside each Boolean
+  request. Both partial horns now pass. The linked torus chamfer
+  builds with a 45° change to the second starting meridian but B15
+  remains ambiguous. [#27](../../../diagnostics/ring-chamfer/issue.md)
+  concerns a separate reflected frame.
 
 ## Partdown 2 round 68
 

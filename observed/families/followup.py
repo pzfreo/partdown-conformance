@@ -236,6 +236,9 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
+    if batch == "round69":
+        from families.trimmed import render as trimmed
+        return trimmed(req)
     if batch == "round68":
         from families.round_sections import render as round_sections
         return round_sections(req)

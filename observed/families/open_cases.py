@@ -93,6 +93,10 @@ def blocker(r, controls):
         return EVIDENCE, "General affine image of a sphere or torus needs a non-axisymmetric quadric or quartic"
     if name == "fillet-analytic-pairs-ring-ring" and last == "refused":
         return TRANSLATION, "Reversed seam rejected for rolling sections. Original seam had B15 ambiguity. See round 60"
+    if name == "clear-inside-the-box" and r["isolated_batch"] == "round69":
+        return INFRA, "B9 unresolved through thin walls. See diagnostics/thin-tube"
+    if name == "chamfer-analytic-pairs-ring-ring" and r["isolated_batch"] == "round69":
+        return INFRA, "Diagonal seam builds but B15 classification remains ambiguous. Reflected seam separately fails #27"
     if i in controls:
         assert last=="fail"
         return INFRA, "Cleared only by diagnostic outer-sheet filtering"
@@ -161,7 +165,7 @@ def main():
     assert len(controls) == 23
     # The diagnostic build never earns credit. Retire a blocker only
     # when a new standalone translation passes the pinned reader.
-    resolved = {r["id"] for r in cases if r["isolated_batch"] in ("round67", "extend67", "round68", "extend68")
+    resolved = {r["id"] for r in cases if r["isolated_batch"] in ("round67", "extend67", "round68", "extend68", "round69")
                 and r["isolated"] == "pass" and r["isolated_result"] == "1e-7"}
     assert controls - resolved <= {r["id"] for r in outstanding}
     writer = csv.writer(sys.stdout,lineterminator="\n")

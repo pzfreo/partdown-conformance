@@ -9,7 +9,7 @@ from translate import place
 from worker import rules, source
 
 
-def render(req, base=source):
+def render(req, base=source, column=None):
     fs = []
     while req.get("op")=="fillet":
         fs.insert(0,req["feature"])
@@ -48,6 +48,8 @@ def render(req, base=source):
     if t > r:
         # At each height the disk reaches both earlier rounds tangentially.
         text = section(text,p,[0,0,0],(0,1),(1,1),h,rules.rect(t,t,t/2,t/2),inside)
+        if inside and column is not None:
+            return column(text, p, [t,t,0], t, r, h+1, cut=True)
         f = shifted(p,[t,t,0])["frame"]
         k = r/sqrt(2)
         if inside:
