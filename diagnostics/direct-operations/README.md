@@ -49,3 +49,25 @@ for f in diagnostics/edge-addition/*.part diagnostics/direct-operations/*.part; 
     "$UPPART" build "$f" -o "$out" && original/target/release/examples/oval_mass "$out" | tail -1
 done
 ```
+
+## Offsetting an angle and a drilled plate
+
+For the [angle](angle.part) the 2D parallel at distance t has area
+27 + 24t + (5π/4 − 1)t². Five convex corners supply quarter disks,
+and the inside corner subtracts a square counted by both strips.
+Use t = 1 over height 4 and t = √(1 − z²) over each end for
+0 ≤ z ≤ 1. The predicted and measured volumes are 311.30972953367615 mm³.
+
+A 10 × 10 × 4 block grown by 2 has volume
+400 + 720 + 96π + 32π/3. Inside the original bore the nearest
+point on its rim is at the same azimuth. At height z beyond either
+end the remaining empty radius is max(0, r − √(4 − z²)), from z = 0
+to 2. Subtract the integral of the corresponding disk areas for
+both ends and the central cylinder of radius max(0, r − 2).
+The direct sketch offset creates the external footprint and revolved
+cuts restore the empty regions. The bore profile changes topology.
+
+| Bore radius | Calculated volume in mm³ | Measured volume in mm³ |
+| --- | ---: | ---: |
+| [1](hole1.part) | 1454.8343852212624 | 1454.834385221263 |
+| [3](hole3.part) | 1414.3644414141006 | 1414.364441414101 |

@@ -8,6 +8,9 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Direct variants](observed/direct/README.md) on 0.2.1 now have **267/268** strict passes in both modes. All 90 rim treatments passed. Three analytical controls qualify the next drilled and L-shaped offset pilots. No duplicate geometry credit.
+
+
 [Direct variants](observed/direct/README.md) on 0.2.1 now have **177/178** strict passes in both modes. All 56 drafts passed. Every requested operation now has strict standalone examples. No duplicate geometry credit.
 
 

@@ -88,6 +88,8 @@ def offset(p,d):
     require(d>0)
     k = p["kind"]
     f = p["frame"]
+    if k=="extrude" and len(p["profile"])==2:
+        return drilled(p,d)
     if k in ("box","extrude"):
         if k=="box":
             w,b,h = p["size"]
@@ -99,9 +101,14 @@ def offset(p,d):
             require(all("line" in e for e in edges))
             vertices = [e["line"][0] for e in edges]
             require([e["line"][1] for e in edges]==vertices[1:]+vertices[:1])
-            for a,b in zip(vertices,vertices[1:]+vertices[:1]):
-                require(all((b[0]-a[0])*(v[1]-a[1])-(b[1]-a[1])*(v[0]-a[0])>=-1e-10
-                            for v in vertices))
+            convex = all((b[0]-a[0])*(v[1]-a[1])-(b[1]-a[1])*(v[0]-a[0])>=-1e-10
+                         for a,b in zip(vertices,vertices[1:]+vertices[:1]) for v in vertices)
+            if not convex:
+                # One re-entrant right angle. Neither arm disappears.
+                w,b = vertices[2]
+                a,l = vertices[4]
+                require(vertices==[[0,0],[w,0],[w,b],[a,b],[a,l],[0,l]])
+                require(0<d<min(w-a,l-b))
             region = path(*vertices)
         support = plane(shifted(p,[0,0,-d]))
         end = [f"  block = extrude(plan,{num(h+2*d)})",
@@ -187,3 +194,30 @@ def draft(p,points,values):
                     [q["frame"][k][0] for k in "xyz"])
         text += f"  side{j} = cut(import: wedge, origin: {inv})\n"
     return Program(text+"}\n",tool)
+
+def drilled(p,d):
+    """At radius u inside the bore the axial extension is sqrt(d²-(r-u)²)."""
+    from math import acos, cos, pi, sin, sqrt, tau
+    outer,(inner,) = p["profile"]
+    arc = inner["arc"]
+    x,y = arc["center"]
+    r,h = arc["radius"],p["height"]
+    w,b = outer[2]["line"][0]
+    require(abs(arc["sweep"])==tau and 0<r<min(x,w-x,y,b-y) and d!=r)
+    require([e["line"][0] for e in outer]==[[0,0],[w,0],[w,b],[0,b]])
+    base = offset(dict(p,profile=[outer]),d)
+    f = shifted(p,[x,y,0])["frame"]
+    support = place(f["origin"],[-q for q in f["y"]],f["x"])
+    angle = (acos(min(1,r/d))+pi/2)/2
+    u,v = r-d*cos(angle),d*sin(angle)
+    op = "cut({plan},axis:y,at:0)"
+    if d<r:
+        hole = path([0,-d-1],[r,-d-1],[r,-d],[r-d,0,u,-v],
+                    [r-d,h],[r,h+d,u,h+v],[r,h+d+1],[0,h+d+1])
+        return append(base,support,hole,op)
+    limit = sqrt(d*d-r*r)
+    for z,sign in ((0,-1),(h,1)):
+        far = z+sign*(d+1)
+        cup = path([0,far],[r,far],[r,z+sign*d],[0,z+sign*limit,u,z+sign*v])
+        base = append(base,support,cup,op)
+    return base

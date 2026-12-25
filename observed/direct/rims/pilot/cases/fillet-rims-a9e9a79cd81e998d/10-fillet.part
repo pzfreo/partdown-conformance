@@ -1,0 +1,8 @@
+partdown 2
+part "Benchmark" {
+  sketch plan0 on place(origin:[0.0,0.0,0.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r0_0 = circle(r:4.295183413490413,center:[0,0])
+  }
+  body0 = extrude(plan0,6.672567620370895)
+  finish = fillet(edges(near: [2.540846061684951,-3.4630480571807305,0.0]),1.6619127417062909)
+}
