@@ -21,7 +21,7 @@ done
 * [Taper](taper.part) draws all four sides inward from 12 by 10
   over a height of 3. Integration gives 372 − 66√3 mm³. Measured
   257.68464670045415. The equivalent [placed draft](placed.part)
-  fails as reported in [#63](https://github.com/pzfreo/uppart/issues/63).
+  fails as reported in [#63](https://github.com/pzfreo/partup/issues/63).
   See the [reproduction](issue.md).
 * [One wall](single-xy.part) and [steep wall](steep-xy.part) taper
   an oversized rectangle and trim to the original footprint. At

@@ -28,14 +28,14 @@ to individual files. No third-party file contents are redistributed.
   and [two bearing edges](https://github.com/rjbarbour/aprilia-450/blob/5a8b660c69e1249ff3312cb75b626481f515745f/model/source/roller_bearing_nj.part.txt#L16)
   support adding edge selections for a single fillet or chamfer.
   The [original controls](../../../diagnostics/edge-addition/issue.md)
-  reproduce [UpPart #16](https://github.com/pzfreo/uppart/issues/16).
+  reproduce [UpPart #16](https://github.com/pzfreo/partup/issues/16).
   Six leaning-wall post and hole inputs each supply three points in
   one fillet call. The parser blocks this route. A future check must
   still verify the intended three edges and the simultaneous treatment.
 * [Face plate](https://github.com/starbucks005-alt/etl-lab/blob/0dfba3935868e6745859b5e3118919f703664e51/al-panel/3D_printer_files/scripts/copper_v4/face_plate.part.txt#L11-L29)
   shows a grid of measured triples used with skin and thickness.
   The [flat control](../../../diagnostics/skin-grid/issue.md) reproduces
-  [UpPart #17](https://github.com/pzfreo/uppart/issues/17).
+  [UpPart #17](https://github.com/pzfreo/partup/issues/17).
   The 40 slabs need a specified bicubic height field. The example leaves
   open whether the grid represents samples or control points and how
   thickness is applied. No slab has been scored on this evidence.
@@ -105,7 +105,7 @@ ShapeKit. Both files were published with the texts.
   The exports establish a specific interacting round. Their trimmed
   supports do not establish a general law for corner patches.
 
-[UpPart #24](https://github.com/pzfreo/uppart/issues/24) records the
+[UpPart #24](https://github.com/pzfreo/partup/issues/24) records the
 [original named-face control](../../../diagnostics/named-root/issue.md).
 The paired-feature spelling builds. No Springcraft win follows from
 these examples alone.
@@ -141,7 +141,7 @@ The following designs and ShapeKit STEP files are from
   contains 32 opening down at z = −43.2 and 28 opening up at −39.8
   with reference radius 2. Four opening up use the equivalent radius
   2.8 at −39. All half angles are π/4. The floor spans −44 to −39.
-  Thus the bevel removes 0.8 at both ends. [UpPart #25](https://github.com/pzfreo/uppart/issues/25)
+  Thus the bevel removes 0.8 at both ends. [UpPart #25](https://github.com/pzfreo/partup/issues/25)
   has an [independent circular control](../../../diagnostics/bore-mouths/issue.md).
 * [Wire cover](https://github.com/drishyabashyal/open-robot-designs/blob/2bd940d352dc0a442acb827d54329cc4afcdb821/rail-wire-clip/source/cover.part#L10-L33)
   adds two near-edge selections. At wire diameter 6.1, centre spacing
@@ -216,7 +216,7 @@ at #2776 and #4447, consistent with the floor in the fourth quadrant.
 This ties the file to the operation and establishes the sign in this
 example. The independent [sector probe](../../../diagnostics/axis-parabola/quarter-turn.part)
 on UpPart 0.2.0 turns towards positive Y (end radius 6 at #139).
-This is already tracked in [UpPart #36](https://github.com/pzfreo/uppart/issues/36).
+This is already tracked in [UpPart #36](https://github.com/pzfreo/partup/issues/36).
 Keep placed-frame sign assumptions separate from this XZ observation.
 
 The [symmetric control](../../../diagnostics/axis-parabola/symmetric.part)
@@ -245,7 +245,7 @@ share a revision of Kelva, 67b47ba79d3826354558cd33c8363c63139efcbf,
 specifies Apache-2.0 or MIT. This clarifies the abbreviated licence
 label in the earlier candidate register. An independent additive
 control gives the predicted volume for four oblique ellipse segments.
-The subtractive control reproduces [UpPart #59](https://github.com/pzfreo/uppart/issues/59).
+The subtractive control reproduces [UpPart #59](https://github.com/pzfreo/partup/issues/59).
 
 ### Search update at 11:27 UTC
 

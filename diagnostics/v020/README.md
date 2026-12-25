@@ -1,6 +1,6 @@
 # UpPart 0.2.0 black-box controls
 
-The [Linux binary wheel](https://raw.githubusercontent.com/pzfreo/uppart/02381d3ee640f7f53c2fac61a813be43a8e2ab4d/wheels/uppart_cli-0.2.0+g20a73caa3a9642e2a360c5671e3bf658e283296c-py3-none-manylinux_2_35_x86_64.whl)
+The [Linux binary wheel](https://raw.githubusercontent.com/pzfreo/partup/02381d3ee640f7f53c2fac61a813be43a8e2ab4d/wheels/uppart_cli-0.2.0+g20a73caa3a9642e2a360c5671e3bf658e283296c-py3-none-manylinux_2_35_x86_64.whl)
 was frozen on the binary-artifacts branch on 2026-12-25 UTC, commit
 02381d3ee640f7f53c2fac61a813be43a8e2ab4d, for compiler revision
 20a73caa3a9642e2a360c5671e3bf658e283296c. Verified the supplied

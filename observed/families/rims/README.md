@@ -26,7 +26,7 @@ The [tight corner](cases/fillet-chains-tight-0979fb21fee0abf4) has a larger top 
 
 The [spheroid](cases/spheroids-114a4a0af73bbe38) and [elliptical drum](cases/chamfer-two-elliptic-drum-0cb63644641591ae) require unequal axes of 6 and 3 or 10 and 6. For a circular arc the two tangent segments from the apex to the endpoints would have equal lengths. The [turned profile](cases/conic-profiles-0c8878b6f2bdd764) is a noncollinear quadratic with unit weight, a parabola. Splitting any of these curves into a finite number of lines and circular arcs cannot reproduce it exactly.
 
-The 326 rows in the [public register](https://github.com/pzfreo/uppart/blob/9f45274/docs/language-sources.tsv) matched 325 distinct file hashes. A case-insensitive search for calls named ellipse, conic, parabola, ellipsoid, ellipticalArc, scale, readStep or importStep (including underscore variants of the STEP names) found none. This leaves those forms unverified. No approximations, experimental imports or changes to the judge were used.
+The 326 rows in the [public register](https://github.com/pzfreo/partup/blob/9f45274/docs/language-sources.tsv) matched 325 distinct file hashes. A case-insensitive search for calls named ellipse, conic, parabola, ellipsoid, ellipticalArc, scale, readStep or importStep (including underscore variants of the STEP names) found none. This leaves those forms unverified. No approximations, experimental imports or changes to the judge were used.
 
 ## Reproduce
 

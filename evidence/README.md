@@ -4,13 +4,13 @@
 
 [Public search and published STEP observations](discovery/README.md) · [Provenance](discovery/pairs.csv)
 
-[UpPart’s rotary review](https://github.com/pzfreo/uppart/blob/10d21c845a86775e3e835f1bd774bd4d63599164/docs/rotary.md) documents the public design evidence for full turns on explicit frames, ordered addition, subtraction and rotary intersection. See also the [placement review](https://github.com/pzfreo/uppart/blob/10d21c845a86775e3e835f1bd774bd4d63599164/docs/place.md) and [rule register](https://github.com/pzfreo/uppart/blob/10d21c845a86775e3e835f1bd774bd4d63599164/docs/language-audit.md). The compiler already implemented these operations.
+[UpPart’s rotary review](https://github.com/pzfreo/partup/blob/10d21c845a86775e3e835f1bd774bd4d63599164/docs/rotary.md) documents the public design evidence for full turns on explicit frames, ordered addition, subtraction and rotary intersection. See also the [placement review](https://github.com/pzfreo/partup/blob/10d21c845a86775e3e835f1bd774bd4d63599164/docs/place.md) and [rule register](https://github.com/pzfreo/partup/blob/10d21c845a86775e3e835f1bd774bd4d63599164/docs/language-audit.md). The compiler already implemented these operations.
 
 [Programs and manifests](programs.tar.gz) · [Scores](scores/summary.json) · [Remaining cases](scores/unrewritten.csv) · [Rotary changes](scores/rotary-changes.csv) · [Geometry comparison](scores/rotary-geometry.csv) · [Historical failure diagnostics](scores/rotary-occt.csv)
 
 The programs are modified translations of the benchmark inputs described in the repository [NOTICE](../NOTICE). The original suites remain available.
 
-## Native Rust on [UpPart 3077983](https://github.com/pzfreo/uppart/tree/30779832030d96fea4fd64e0f66ef90f30994506)
+## Native Rust on [UpPart 3077983](https://github.com/pzfreo/partup/tree/30779832030d96fea4fd64e0f66ef90f30994506)
 
 | Suite | OBSERVED | INFERRED | Total |
 |---|---:|---:|---:|
@@ -21,9 +21,9 @@ We rebuilt and scored every program with the release Rust CLI and the locked par
 
 The [ten status changes](scores/native-changes.csv) are all recoveries. The six random-chain files went from 32 mismatches across 1,152 probes to zero. The four trimmed revolutions now return mass. Where both native reports contain measurements, the largest relative change in either volume or area was below 1.3 × 10⁻¹². This is a comparison of reader measurements, not a geometric error bound.
 
-The [Rust writer](https://github.com/pzfreo/uppart/blob/30779832030d96fea4fd64e0f66ef90f30994506/src/step/partition.rs) partitions trimmed periodic faces using SpringRep. It splits individual solids, matches contact edges, removes internal cut faces and sews the exterior. It checks topology, names, bounds, centroid, area and volume before accepting a new representation. This export operates independently of any reference data. Neither building nor scoring requires Open Cascade.
+The [Rust writer](https://github.com/pzfreo/partup/blob/30779832030d96fea4fd64e0f66ef90f30994506/src/step/partition.rs) partitions trimmed periodic faces using SpringRep. It splits individual solids, matches contact edges, removes internal cut faces and sews the exterior. It checks topology, names, bounds, centroid, area and volume before accepting a new representation. This export operates independently of any reference data. Neither building nor scoring requires Open Cascade.
 
-## Historical STEP transfer on [UpPart 5d1954b](https://github.com/pzfreo/uppart/tree/5d1954ba0df687472c06ff786da4a128cea2c6ec)
+## Historical STEP transfer on [UpPart 5d1954b](https://github.com/pzfreo/partup/tree/5d1954ba0df687472c06ff786da4a128cea2c6ec)
 
 | Exporter | Expanded OBSERVED | Expanded INFERRED | Expanded total | Shared |
 |---|---:|---:|---:|---:|
@@ -36,13 +36,13 @@ The two runs use the same programs, manifests and locked reader. The shared set 
 
 The native writer now exports a tangent cylindrical cavity as an oriented inner shell, removing a zero-area slit from the outside wall. The reader reports 924.6017763138457 mm³, consistent with 1000 − 24π. This accounts for the only native status change. Six point discrepancies and four mass refusals remain in the [previous native report](https://github.com/pzfreo/partdown-conformance/blob/ef8fd532ae019a76be88bf5d418174fb8751ad4e/evidence/scores/expanded-observed.json.gz).
 
-The [optional exporter](https://github.com/pzfreo/uppart/blob/5d1954ba0df687472c06ff786da4a128cea2c6ec/tools/uppart_split.py) uses Open Cascade to subdivide closed faces in parts with trimmed periodic surfaces. It runs before measurement, with no reference data. An ordinary Open Cascade round trip alone left the six random-chain point discrepancies. With splitting, the locked reader matched all 1,152 probes on those six parts and returned mass on the four trimmed revolutions. The [second-reader diagnostic](scores/step-occt.csv) checks all eleven former failures. Open Cascade also writes the optional export, so its readback is a consistency check. Only the pinned Quiddity reader contributes scores.
+The [optional exporter](https://github.com/pzfreo/partup/blob/5d1954ba0df687472c06ff786da4a128cea2c6ec/tools/uppart_split.py) uses Open Cascade to subdivide closed faces in parts with trimmed periodic surfaces. It runs before measurement, with no reference data. An ordinary Open Cascade round trip alone left the six random-chain point discrepancies. With splitting, the locked reader matched all 1,152 probes on those six parts and returned mass on the four trimmed revolutions. The [second-reader diagnostic](scores/step-occt.csv) checks all eleven former failures. Open Cascade also writes the optional export, so its readback is a consistency check. Only the pinned Quiddity reader contributes scores.
 
 The split exporter retains the original file with a warning if the rewritten topology is invalid or its solid count changes. Two tiny caps triggered this guard during development. The [split reports](split-scores/) include every program, including those passed through. Face names, face counts and rounding may differ. These findings do not establish the cause of each reader discrepancy or prove exact geometric equivalence.
 
 ## Finishing and profiles since 1ef1d03
 
-The [finishing review](https://github.com/pzfreo/uppart/blob/10d21c845a86775e3e835f1bd774bd4d63599164/docs/finishing.md) supports the paired outer rims and fillet radius used in 68 translations. R048a lets the sprocket retain absolute lines and through arcs. One right-angle recess uses the tangent triangle minus the circular segment to fill a concave corner.
+The [finishing review](https://github.com/pzfreo/partup/blob/10d21c845a86775e3e835f1bd774bd4d63599164/docs/finishing.md) supports the paired outer rims and fillet radius used in 68 translations. R048a lets the sprocket retain absolute lines and through arcs. One right-angle recess uses the tangent triangle minus the circular segment to fill a concave corner.
 
 Eight outlines become two independent extrusions at their shared sharp vertex. For 23 rotary pairs we keep the guard against merging a pinched or disconnected section and sweep each simple meridian separately. These translations compose R066 and R079a. They do not establish a general self-contact or multiple-island rule.
 
@@ -73,7 +73,7 @@ At the rotary milestone the pinned reader reported point failures on six random-
 The inputs come from [partdown-conformance at daeb8ed](https://github.com/pzfreo/partdown-conformance/tree/daeb8edb1bc4e62251fef3cb6dd23bd75feb82c0). This covers cases/ and results/expanded.tar.gz, excluding archived releases and live generators. The archive SHA-256 is bef9f13357564fb6915d39613ed2d223d6385932101b739d4825e07016fe83a1.
 
 
-Use Python 3.11+, the [release binary built from UpPart 3077983](https://github.com/pzfreo/uppart/tree/30779832030d96fea4fd64e0f66ef90f30994506) and partdown-measure built from the benchmark revision with its locked dependencies (Quiddity 0.7.3). Put the binaries on PATH. From this directory, with BENCH pointing to the pinned benchmark checkout, run
+Use Python 3.11+, the [release binary built from UpPart 3077983](https://github.com/pzfreo/partup/tree/30779832030d96fea4fd64e0f66ef90f30994506) and partdown-measure built from the benchmark revision with its locked dependencies (Quiddity 0.7.3). Put the binaries on PATH. From this directory, with BENCH pointing to the pinned benchmark checkout, run
 
 ```sh
 sha256sum -c SHA256SUMS

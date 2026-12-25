@@ -2,8 +2,8 @@
 
 [Every case and its outcome](springcraft.csv) · [Method and reproduction](ORIGINAL.md) · [Partdown guide](PARTDOWN.md)
 
-The shared run began with [UpPart 67b7b37](https://github.com/pzfreo/uppart/tree/67b7b374c783b1c1406b3c257112bf198a5f4da4) with SpringRep 2.6.1, Quiddity 0.7.3 and the [adapter at 1ba7135](https://github.com/pzfreo/partdown-conformance/tree/1ba7135850a3d12fa691fd18cead28aa43c80aeb). This is a third-party test of the full path from Partdown to the measured STEP.
-The patterns and rejection batches spanned the rebuild to [UpPart ee21417](https://github.com/pzfreo/uppart/tree/ee2141775528b86539a5d4f0cff24435e57bbf7a). The change affects duplicate point selectors, which the shared run disables.
+The shared run began with [UpPart 67b7b37](https://github.com/pzfreo/partup/tree/67b7b374c783b1c1406b3c257112bf198a5f4da4) with SpringRep 2.6.1, Quiddity 0.7.3 and the [adapter at 1ba7135](https://github.com/pzfreo/partdown-conformance/tree/1ba7135850a3d12fa691fd18cead28aa43c80aeb). This is a third-party test of the full path from Partdown to the measured STEP.
+The patterns and rejection batches spanned the rebuild to [UpPart ee21417](https://github.com/pzfreo/partup/tree/ee2141775528b86539a5d4f0cff24435e57bbf7a). The change affects duplicate point selectors, which the shared run disables.
 
 **1,524 cases passed at the strictest geometry tier.** All 1,479 B2 checks across 831 cases passed. All 1,209 B20 repeatability checks passed. The 54 pattern cases passed, including the 400-tool patterns. A deliberately incorrect subtraction in place of an intersection failed eight clauses, even though the exported STEP was readable.
 

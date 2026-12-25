@@ -1,6 +1,6 @@
 # UpPart c310fa9 controls
 
-[Supplied Linux wheel](https://raw.githubusercontent.com/pzfreo/uppart/2a48b9f34412c06cf486525484321b5361e4cc63/wheels/uppart_cli-0.1.0+gc310fa9ab6861a49434c8ad2daddef67e5749b8e-py3-none-manylinux_2_35_x86_64.whl) for commit `c310fa9ab6861a49434c8ad2daddef67e5749b8e`.
+[Supplied Linux wheel](https://raw.githubusercontent.com/pzfreo/partup/2a48b9f34412c06cf486525484321b5361e4cc63/wheels/uppart_cli-0.1.0+gc310fa9ab6861a49434c8ad2daddef67e5749b8e-py3-none-manylinux_2_35_x86_64.whl) for commit `c310fa9ab6861a49434c8ad2daddef67e5749b8e`.
 The following SHA-256 values were measured locally after download.
 
 * Wheel `5ee536326c0c9697d544812afec078be6c1d1991dc3e9bb52beb78c3cd96675d`

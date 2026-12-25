@@ -18,6 +18,6 @@ The ruled top is z = 8 + xy/30 on 0 ≤ x ≤ 10 and −6 ≤ y ≤ 6. The adjac
 
 The selection form is evidenced by [cell_door.part.txt line 21](https://github.com/YiannisBourkelis/autoptis/blob/4d02ad98e0f0fb1afeb032112c97254fdfded792/hardware/case/source/cell_door.part.txt#L21), commit 4d02ad98e0f0fb1afeb032112c97254fdfded792, 2026-12-23 UTC, MIT. This is a request to support the geometric transition, without assuming how other implementations treat a change of convexity.
 
-[Midpoint follow-up](https://github.com/pzfreo/uppart/issues/19#issuecomment-8061146709)
+[Midpoint follow-up](https://github.com/pzfreo/partup/issues/19#issuecomment-8061146709)
 
 Two more controls on c310fa9 keep the change of convexity. Change only `[6,10]` in the high polygon to `[6,9]` or `[6,11]`. Both build successfully with the same command. If the high endpoint height is H, the far top rises from 6 to H, so the cross-edge slope vanishes at fraction 2/(H−6) of the straight edge from y = −6. The successes put tangency at 2/3 and 2/5. The failure at H = 10 puts it exactly at 1/2. This isolates midpoint tangency as a useful regression case. The witness stays at y = −4 in all three tests.

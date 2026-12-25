@@ -1,6 +1,6 @@
 # Axis-contact retry with c310fa9
 
-[UpPart #15](https://github.com/pzfreo/uppart/issues/15) contains the
+[UpPart #15](https://github.com/pzfreo/partup/issues/15) contains the
 [original reproduction and volume derivation](issue.md). The initial
 [#13 fixture](../horn/horn.part) built. Both [placed](placed.part)
 and [three-quarter](three.part) controls failed. The placed control

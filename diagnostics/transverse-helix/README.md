@@ -25,7 +25,7 @@ and remove the negative half. At height z₀+s the phase becomes
 | [Two turns followed by ¼](double.part) | 8000 − 9π/4 | 7992.931416529445 |
 | [Mirror then trim](mirrored.part) | 2π | 6.283185307157711 |
 
-The [101-turn diagnostic](issue.md) is [UpPart #57](https://github.com/pzfreo/uppart/issues/57).
+The [101-turn diagnostic](issue.md) is [UpPart #57](https://github.com/pzfreo/partup/issues/57).
 These are independent controls outside the benchmark.
 
 ```sh

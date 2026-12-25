@@ -44,7 +44,7 @@ The [raw judge report](reports/judge.json.gz) covers 4,789 IDs. [All 5,217 outco
 
 ## Scope
 
-The language basis is UpPart's [audit of 326 public design files](https://github.com/pzfreo/uppart/blob/62762f6/docs/language-audit.md). OBSERVED describes support in these designs. Authorship of every file by Claude is unverified, and this is an independently derived subset without an official Anthropic grammar. Neither another Partdown compiler nor its outputs supply language rules.
+The language basis is UpPart's [audit of 326 public design files](https://github.com/pzfreo/partup/blob/62762f6/docs/language-audit.md). OBSERVED describes support in these designs. Authorship of every file by Claude is unverified, and this is an independently derived subset without an official Anthropic grammar. Neither another Partdown compiler nor its outputs supply language rules.
 
 The worker receives only modelling requests. It converts the requests to sketch and sweep parameters, rewrites the history and applies the [evidence validator](../evidence/tools/split.py) before every compilation. The only Partdown programs passed to the compiler are the validated results. The compiler uses default features. Coordinate edge picks, direct edits, control geometry commands and STEP imports are disabled. The [experimental trial](../experimental/README.md) has its own inputs and score.
 
@@ -67,7 +67,7 @@ The selection comes from [coverage.tsv](../coverage.tsv) and [unmapped-invalid.i
 
 ## Reproduce
 
-Use sibling checkouts of this repository and [UpPart 62762f6](https://github.com/pzfreo/uppart/tree/62762f6). From the conformance root, use the pinned upstream revision and a new output directory. The observed feature belongs to the judge adapter. Keep UpPart on its defaults.
+Use sibling checkouts of this repository and [UpPart 62762f6](https://github.com/pzfreo/partup/tree/62762f6). From the conformance root, use the pinned upstream revision and a new output directory. The observed feature belongs to the judge adapter. Keep UpPart on its defaults.
 
 ```sh
 git clone https://github.com/springcraft-ai/brep-conformance.git upstream

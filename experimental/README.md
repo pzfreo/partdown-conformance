@@ -26,7 +26,7 @@ File coverage is 5,217/5,217. This is not a conformance score. UpPart 0fb61a7 pa
 | validation | 1 | The reader may refuse or identify an invalid solid |
 | **Total** | **3,150** | |
 
-The directories identify the most specialized command used in each program. There are 851 basic, 914 point-edges, 924 direct, 2,606 precision and 187 exchange files. A case can span directories. 408 IDs use only basic translation, including 292 sets of query operands. Basic translation does not confer OBSERVED status. Point witnesses, directEdit, precisionSweep and readStep are experimental [UpPart extensions](https://github.com/pzfreo/uppart/blob/0fb61a7/docs/compatibility.md#experimental-modelling-commands). No programs in this supplement are added to the language evidence or the frozen score.
+The directories identify the most specialized command used in each program. There are 851 basic, 914 point-edges, 924 direct, 2,606 precision and 187 exchange files. A case can span directories. 408 IDs use only basic translation, including 292 sets of query operands. Basic translation does not confer OBSERVED status. Point witnesses, directEdit, precisionSweep and readStep are experimental [UpPart extensions](https://github.com/pzfreo/partup/blob/0fb61a7/docs/compatibility.md#experimental-modelling-commands). No programs in this supplement are added to the language evidence or the frozen score.
 
 ## Inspect and check
 

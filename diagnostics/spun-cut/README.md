@@ -1,6 +1,6 @@
 # Repeated circular features
 
-[UpPart #59](https://github.com/pzfreo/uppart/issues/59) · [Original example and public syntax evidence](issue.md)
+[UpPart #59](https://github.com/pzfreo/partup/issues/59) · [Original example and public syntax evidence](issue.md)
 
 The additive control [crown.part](crown.part) has four identical
 elliptical segments. Its base area by the shoelace formula is

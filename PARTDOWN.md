@@ -1,8 +1,8 @@
 # Reading and writing Partdown 2
 
-Partdown describes a CAD design in a text file. A `.part` file can explain how to make a solid, from the first sketch through to a hole or a rounded edge. A compiler such as [UpPart](https://github.com/pzfreo/uppart) builds that design and exports the result as STEP. This repository tests whether the exported solid has the intended geometry.
+Partdown describes a CAD design in a text file. A `.part` file can explain how to make a solid, from the first sketch through to a hole or a rounded edge. A compiler such as [UpPart](https://github.com/pzfreo/partup) builds that design and exports the result as STEP. This repository tests whether the exported solid has the intended geometry.
 
-This is a working guide to the subset used here. It draws on the [test files](cases/), our [translator](tools/translate.py) and [UpPart’s compatibility notes](https://github.com/pzfreo/uppart/blob/a9b655ac60c881618e289a1b4114a1035a7e7deb/docs/compatibility.md). It describes UpPart’s conventions. Other implementations may differ. It is an independent guide with no claim to be the official language specification.
+This is a working guide to the subset used here. It draws on the [test files](cases/), our [translator](tools/translate.py) and [UpPart’s compatibility notes](https://github.com/pzfreo/partup/blob/a9b655ac60c881618e289a1b4114a1035a7e7deb/docs/compatibility.md). It describes UpPart’s conventions. Other implementations may differ. It is an independent guide with no claim to be the official language specification.
 
 ## Make a plate with a hole
 

@@ -11,9 +11,9 @@ We selected the 965 IDs that previously stopped at edge selection (809) or a com
 | Failed point classification with the extension enabled | 18 |
 | Total | 965 |
 
-**A fresh 965-case run on UpPart ee21417 and adapter e5a8d90 confirmed all 947 strict passes and the same 18 failures.** The first run with [UpPart 67b7b37](https://github.com/pzfreo/uppart/tree/67b7b374c783b1c1406b3c257112bf198a5f4da4) and [adapter 1ba7135](https://github.com/pzfreo/partdown-conformance/tree/1ba7135850a3d12fa691fd18cead28aa43c80aeb) produced 918 passes, 15 failures, 29 unsupported cases and three refusals.
+**A fresh 965-case run on UpPart ee21417 and adapter e5a8d90 confirmed all 947 strict passes and the same 18 failures.** The first run with [UpPart 67b7b37](https://github.com/pzfreo/partup/tree/67b7b374c783b1c1406b3c257112bf198a5f4da4) and [adapter 1ba7135](https://github.com/pzfreo/partdown-conformance/tree/1ba7135850a3d12fa691fd18cead28aa43c80aeb) produced 918 passes, 15 failures, 29 unsupported cases and three refusals.
 
-We reran [all 32 unsupported or refused cases](original/edge-followup.ids) with [UpPart ee21417](https://github.com/pzfreo/uppart/tree/ee2141775528b86539a5d4f0cff24435e57bbf7a) and the updated adapter. We retained every earlier failure. Twenty shells after fillets, six engineering parts with operations after blends and three repeated edge selections passed. Three shells around inside corners reached the checks and failed. The CSV records both observations. The later full rerun reproduced the combined verdicts.
+We reran [all 32 unsupported or refused cases](original/edge-followup.ids) with [UpPart ee21417](https://github.com/pzfreo/partup/tree/ee2141775528b86539a5d4f0cff24435e57bbf7a) and the updated adapter. We retained every earlier failure. Twenty shells after fillets, six engineering parts with operations after blends and three repeated edge selections passed. Three shells around inside corners reached the checks and failed. The CSV records both observations. The later full rerun reproduced the combined verdicts.
 
 All 156 compound-operand cases passed with the extension enabled. Of these, 32 also needed edge selection. The other 124 are already included in the 1,524 strict passes of the shared run. Adding 947 to that score would double count those IDs. ShapeKit was not used.
 

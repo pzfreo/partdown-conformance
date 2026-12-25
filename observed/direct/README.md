@@ -66,7 +66,7 @@ compiler declining a complete program is a refusal. Missing source
 is a translation gap. Neither contributes to the strict totals.
 
 The [drafted taper pilots](tapers/pilot/outcomes.csv) failed B43 on a
-rotated plane ([UpPart #63](https://github.com/pzfreo/uppart/issues/63)).
+rotated plane ([UpPart #63](https://github.com/pzfreo/partup/issues/63)).
 The [turned pilots](turned/pilot/outcomes.csv) revisit those same nine
 IDs. Similarly, the [shelves](shelves/pilot/outcomes.csv) pilots revisit
 the nine [step refusals](steps/pilot/outcomes.csv) using a transverse

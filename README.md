@@ -1,5 +1,7 @@
 # Partdown Conformance
 
+The compiler project is now [PartUp](https://github.com/pzfreo/partup). Historical results retain the UpPart name. The [pinned 0.2.2 wheel](diagnostics/release022/README.md) still uses `uppart_cli` and the suite accepts its executable through `UPPART`.
+
 [Direct operation variants](observed/direct/README.md) exercise fillet, chamfer, shell, sketch offset and extrusion draft under the same Springcraft judge. See the [command inventory](observed/direct/catalog/variants.csv) for individual cases.
 
 A shared set of Partdown 2 files for testing CAD compilers. Run any implementation against the same designs and check its STEP exports against independently calculated answers. No reference compiler is required.
@@ -24,7 +26,7 @@ The full run retained all 2,793 prior passes and added 218, including all 180 wi
 
 ## Individual program results
 
-[UpPart 85ce4ef](https://github.com/pzfreo/uppart/tree/85ce4ef50994bc92f1e9a5620a1ab2d2f37db845) passed **5,440 of 5,452 programs** on the [rebuilt inputs](results/expanded.tar.gz). All 5,393 positive programs exported STEP. The reader confirmed 5,381 of them. The compiler also rejected all 59 invalid inputs as expected. [Results and reproduction instructions](results/README.md) explain the 32 recoveries and compare the native SpringRep run.
+[UpPart 85ce4ef](https://github.com/pzfreo/partup/tree/85ce4ef50994bc92f1e9a5620a1ab2d2f37db845) passed **5,440 of 5,452 programs** on the [rebuilt inputs](results/expanded.tar.gz). All 5,393 positive programs exported STEP. The reader confirmed 5,381 of them. The compiler also rejected all 59 invalid inputs as expected. [Results and reproduction instructions](results/README.md) explain the 32 recoveries and compare the native SpringRep run.
 
 The [language evidence split](evidence/README.md) separates programs that rely on observed Partdown rules from those that still need inferred behaviour. On these inputs UpPart 3077983 passed **5,452 of 5,452** using native Rust export, including 65 inferred originals. No Open Cascade installation is needed. The overlapping shared comparison passed **387 of 387** using observed rules. [Download the rewritten suites](evidence/programs.tar.gz) or [inspect the remaining cases](evidence/scores/unrewritten.csv).
 

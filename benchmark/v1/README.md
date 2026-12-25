@@ -2,13 +2,13 @@
 
 [Download the frozen kit](partdown-benchmark-v1.zip) · [All 69 non-passes](failures.csv) · [Independent checks on 12 exports](occt.csv)
 
-**UpPart passed 5,383 of 5,452 programs (98.73%).** The [compiler revision](https://github.com/pzfreo/uppart/tree/ee2141775528b86539a5d4f0cff24435e57bbf7a) built 5,336 STEP files. Of the 5,393 positive programs, 5,324 passed. All 59 negative programs were rejected with recognised diagnostics. For a comparison using only STEP files use **5,324 / 5,393** as UpPart’s baseline.
+**UpPart passed 5,383 of 5,452 programs (98.73%).** The [compiler revision](https://github.com/pzfreo/partup/tree/ee2141775528b86539a5d4f0cff24435e57bbf7a) built 5,336 STEP files. Of the 5,393 positive programs, 5,324 passed. All 59 negative programs were rejected with recognised diagnostics. For a comparison using only STEP files use **5,324 / 5,393** as UpPart’s baseline.
 
 An export-only control re-read all 5,336 STEP files and reproduced all 5,324 passes, seven point discrepancies and five read failures. It recorded the 57 missing positive files and the 59 unobserved rejections separately.
 
 The fixed inputs translate operations from 2,067 Springcraft 3.1.1 source cases, seed 1. UpPart passed every translated program for 2,007 source IDs. A source case may have additional tests outside this collection. These figures describe the independent Partdown benchmark. The separate 965-case trial and the 387-intersection collection overlap with these results. Do not add their totals.
 
-Every verdict and recorded measurement matched the [earlier baseline](https://github.com/pzfreo/uppart/tree/a9b655ac60c881618e289a1b4114a1035a7e7deb). Repeating the 69 non-passes reproduced all 69. The full baseline JSON in the kit includes per-program measurements, diagnostics with local path prefixes removed and reference values.
+Every verdict and recorded measurement matched the [earlier baseline](https://github.com/pzfreo/partup/tree/a9b655ac60c881618e289a1b4114a1035a7e7deb). Repeating the 69 non-passes reproduced all 69. The full baseline JSON in the kit includes per-program measurements, diagnostics with local path prefixes removed and reference values.
 
 ## What failed
 

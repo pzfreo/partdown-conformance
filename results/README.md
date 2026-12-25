@@ -1,6 +1,6 @@
 # UpPart geometry results
 
-[UpPart 85ce4ef](https://github.com/pzfreo/uppart/tree/85ce4ef50994bc92f1e9a5620a1ab2d2f37db845) passed **5,440 of 5,452 programs**. It exported all 5,393 positive inputs, passed 5,381 STEP checks and correctly rejected 59 invalid programs. **2,061 of 2,067 source IDs** passed every translated check. Inputs, tolerances, expected results and Quiddity 0.7.3 stayed fixed. All 5,408 previous passes held.
+[UpPart 85ce4ef](https://github.com/pzfreo/partup/tree/85ce4ef50994bc92f1e9a5620a1ab2d2f37db845) passed **5,440 of 5,452 programs**. It exported all 5,393 positive inputs, passed 5,381 STEP checks and correctly rejected 59 invalid programs. **2,061 of 2,067 source IDs** passed every translated check. Inputs, tolerances, expected results and Quiddity 0.7.3 stayed fixed. All 5,408 previous passes held.
 
 [Inputs](expanded.tar.gz) · [Full report](uppart.json.gz) · [Changes and remaining failures](changes.csv) · [Native and STEP comparison](comparison.csv) · [Checksums](SHA256SUMS) · [Previous run and cut migration](https://github.com/pzfreo/partdown-conformance/tree/a421c1ac21ebee286f43fa2ffb8866404eddb9e4/results)
 
@@ -10,7 +10,7 @@ The native Springcraft judge can ask a kernel for the volume of an empty result.
 
 We ran Springcraft 3.1.1 seed 1 with the SpringRep 2.6.1 adapter across the seven affected families. All 145 IDs passed at the strictest tier, including the 35 behind the previous 44 failures. Native operation volumes for **all 26** missing exports were zero. The [suite’s tolerance band](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/generate.rs#L216-L226) extends to ten times 1e-7 mm. The [key test](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/generate/hair.rs#L13-L36) explicitly permits either outcome for its first four shifts.
 
-For example, a 4 mm wide key inserted 3 mm deep and shifted 1e-7 mm overlaps the pocket wall by 1.2e-6 mm³. SpringRep reported zero and passed. UpPart now preserves the thin solid and the live judge also passes that ID. The [working-scale retry](https://github.com/pzfreo/uppart/blob/85ce4ef50994bc92f1e9a5620a1ab2d2f37db845/docs/compatibility.md#very-thin-boolean-results) recovered 19 box differences, six pocket intersections and one rod intersection. Separating a tangent circle from its perimeter recovered another six programs. Other CAD readers may merge sub-tolerance features or reject non-manifold contacts.
+For example, a 4 mm wide key inserted 3 mm deep and shifted 1e-7 mm overlaps the pocket wall by 1.2e-6 mm³. SpringRep reported zero and passed. UpPart now preserves the thin solid and the live judge also passes that ID. The [working-scale retry](https://github.com/pzfreo/partup/blob/85ce4ef50994bc92f1e9a5620a1ab2d2f37db845/docs/compatibility.md#very-thin-boolean-results) recovered 19 box differences, six pocket intersections and one rod intersection. Separating a tangent circle from its perimeter recovered another six programs. Other CAD readers may merge sub-tolerance features or reject non-manifold contacts.
 
 ## Remaining 12 programs
 

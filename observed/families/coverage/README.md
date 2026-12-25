@@ -498,7 +498,7 @@ qualified for expansion.
   Its angle is T + |T|(h−s)/h = Ts/h. Clear the construction on the
   negative side. The threaded core and both bands are above z = 0.
   See [knurls.py](../knurls.py).
-* The 128-turn pilot was refused both ways. [UpPart #57](https://github.com/pzfreo/uppart/issues/57)
+* The 128-turn pilot was refused both ways. [UpPart #57](https://github.com/pzfreo/partup/issues/57)
   records independent 100 and 101 turn controls. Two 64-turn sections
   would meet at the same phase. This separate diagnostic reached the
   unchanged 60 s timeout both ways. Its first operand took 132.8 s
@@ -554,7 +554,7 @@ or assumption of cubic reproduction is involved.
 The construction depends on three-point quadratic reproduction.
 This is independently testable on the supplied wheel, with no claim
 that every interpreter uses it. The [spline window](../../../diagnostics/spline-window/issue.md)
-fails separately under [#55](https://github.com/pzfreo/uppart/issues/55).
+fails separately under [#55](https://github.com/pzfreo/partup/issues/55).
 
 ## Partdown 2 round 76
 
@@ -845,7 +845,7 @@ Seven of nine passed on 0.2.0. The [last cap chamfer](extend66/outcomes.csv)
 also passed. All 24 spheroid Boolean cases and all 12 spheroid cap
 treatments now have strict passes. Two perpendicular ring fillets passed.
 The ring chamfer failed to close a loop in this representation.
-[UpPart #27](https://github.com/pzfreo/uppart/issues/27) includes an
+[UpPart #27](https://github.com/pzfreo/partup/issues/27) includes an
 [original two-ring control](../../../diagnostics/ring-chamfer/issue.md).
 This goes beyond the seam-dependent fillet in #22.
 
@@ -931,7 +931,7 @@ outside the circular construction.
 
 Nine IDs on [0.2.0](../../../diagnostics/v020/README.md), 72 standalone
 requests. The first construction had six missing mass results and
-three refusals for sketch subtraction. [UpPart #26](https://github.com/pzfreo/uppart/issues/26)
+three refusals for sketch subtraction. [UpPart #26](https://github.com/pzfreo/partup/issues/26)
 has an [original rectangular control](../../../diagnostics/ellipse-notch/issue.md).
 Retesting the same nine with the following exact specialisations
 gave one strict pass per triple. All outcomes matched on replay.
@@ -1161,7 +1161,7 @@ become tangent is determined by the geometry. No substitute stopping
 plane or adjusted radius is used.
 
 A separate [placed helical cut control](../../../diagnostics/placed-helix/issue.md)
-reproduces [UpPart #18](https://github.com/pzfreo/uppart/issues/18).
+reproduces [UpPart #18](https://github.com/pzfreo/partup/issues/18).
 The pinned reader measured one valid solid of volume 1091.494937688037
 mm³ for standard.part. Both straight.part and tilt.part were rejected.
 This blocks the current moved-intersection construction in rounds 41
@@ -1853,7 +1853,7 @@ validated by generator and recorded separately from historical families.
 
 An independent [two-extrusion diagnostic](../../../diagnostics/short-flat/issue.md)
 failed in both orders on the pinned wheel. The separate pieces and
-the larger-flat control built. Filed [UpPart #4](https://github.com/pzfreo/uppart/issues/4).
+the larger-flat control built. Filed [UpPart #4](https://github.com/pzfreo/partup/issues/4).
 This diagnostic contributes no benchmark credit.
 
 ## Partdown 2 round 25

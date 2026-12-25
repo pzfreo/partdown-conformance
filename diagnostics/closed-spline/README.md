@@ -1,6 +1,6 @@
 # Can the knot samples supply the public point list?
 
-[UpPart #71](https://github.com/pzfreo/uppart/issues/71) ·
+[UpPart #71](https://github.com/pzfreo/partup/issues/71) ·
 [Control and provenance](issue.md) · [Per-profile measurements](chords.csv)
 
 The [four-point test](chords.part) separates chord length from uniform

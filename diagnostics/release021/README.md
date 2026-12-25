@@ -1,6 +1,6 @@
 # UpPart 0.2.1 black-box checks
 
-[Linux wheel and checksum](https://github.com/pzfreo/uppart/tree/12cd04e0a173ef14056324c901d5ffafc5d57545/wheels)
+[Linux wheel and checksum](https://github.com/pzfreo/partup/tree/12cd04e0a173ef14056324c901d5ffafc5d57545/wheels)
 published 25 December 2026 at 11:17 UTC, build e1b0e31f2ad1c3b05797d3ef97fbb335d80e62bc.
 The downloaded wheel matched SHA-256
 `78bad5859095e8169fb82625c4931371bf20bd1b029c073b16c747adb8e7e0ad`.
@@ -16,7 +16,7 @@ done
 
 All three [grooves](../placed-helix/issue.md) yield 1091.494937688037 mm³,
 as predicted from the first radial moment. This confirms the fix for
-[#18](https://github.com/pzfreo/uppart/issues/18) on these examples.
+[#18](https://github.com/pzfreo/partup/issues/18) on these examples.
 
 The [local](local.part) and [placed](placed.part) clipped ellipse
 are transverse to the spindle. At axial coordinate z the screw
@@ -32,7 +32,7 @@ The [quarter turn](../axis-parabola/quarter-turn.part) now ends at
 [public sector evidence](../../evidence/discovery/dec25/README.md)
 for #36. The [four ports](../spun-cut/plate.part) now build with
 volume 394.3008881569226 mm³, agreeing with 432 − 12π. Reported
-[on #59](https://github.com/pzfreo/uppart/issues/59#issuecomment-8064722242).
+[on #59](https://github.com/pzfreo/partup/issues/59#issuecomment-8064722242).
 The [seam split](../axis-parabola/spout.part) still fails with
 “a hole lies in no region” and the [nested tool](../nested-cutter/frame.part)
 still returns “tool requires source path”. Use the same build command

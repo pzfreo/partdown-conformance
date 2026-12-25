@@ -21,8 +21,8 @@ File suffixes include .part and .asm with optional .txt, and .step or .stp.
 A STEP listing alone establishes neither provenance as a Partdown export
 nor a match to any particular source. No match was assumed across versions.
 
-The [public register](https://github.com/pzfreo/uppart/blob/main/docs/language-sources.tsv)
-and [December additions](https://github.com/pzfreo/uppart/blob/main/docs/dec24-designs.tsv)
+The [public register](https://github.com/pzfreo/partup/blob/main/docs/language-sources.tsv)
+and [December additions](https://github.com/pzfreo/partup/blob/main/docs/dec24-designs.tsv)
 used for deduplication had SHA-256 digests
 `4a72245155981a9153b68a63a314b63aaf57dca9aee67afe9da4762153eaa1c8`
 and `b97683af53ef4244ed9d6cb0e7af45b82ebf89ebd0887677cb22d67e1ae496fb`.
