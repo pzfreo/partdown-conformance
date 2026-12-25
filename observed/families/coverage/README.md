@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,399 isolated wins comprise the previous 343
-and 1,056 additional passes below. Of 1,729 combined unsupported IDs,
-1,352 now have a strict isolated win and 377 remain open. Another
+distinct strict wins outside the combined passes. The 1,417 isolated wins comprise the previous 343
+and 1,074 additional passes below. Of 1,729 combined unsupported IDs,
+1,370 now have a strict isolated win and 359 remain open. Another
 14 came from 14 refusals and 33 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 379 unresolved modelling cases.
-The historical family ledger contains 1,372 isolated wins because
+covers all 5,217 cases, leaving 361 unresolved modelling cases.
+The historical family ledger contains 1,390 isolated wins because
 27 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,464 IDs in the post-combined trials. A blank means no
+path for the 1,484 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -46,9 +46,9 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 379 open modelling IDs after round 95, 290 need language evidence,
-61 need translation work,
-12 have compiler blockers and 16
+Of 361 open modelling IDs after round 95, 290 need language evidence,
+42 need translation work,
+12 have compiler blockers and 17
 need infrastructure investigation. The [14 skew bevels](../../../diagnostics/skew-setbacks/README.md) require variable ruling lengths. The
 affine cones, helices, threads and lofts previously blocked on #18 and
 #20 have independent constructions in rounds 73–75. These tests do
@@ -194,7 +194,14 @@ The former includes a refused difference at a relative rotation of
 0.000001 rad (e208828cf6a3dadf). In the latter, the moved intersection
 in b7f34ce861a18637 timed out live and passed on replay. Retain
 the timeout in the ledger. Only the first group qualifies for expansion.
-Independent evaluation of all 18 operands gave a maximum discrepancy
+The [expansion live](extend93/live.csv) and [standalone](extend93/outcomes.csv)
+results agree on 18 strict passes, one refused union (81015a3ee623fd46)
+and one union timeout (d05aa952b1148e2b). Across the 40 additional
+operands the largest projection discrepancy was below 3.05 × 10⁻¹² mm.
+Use `--pilot extend93` with a fresh output directory for that group.
+The [updated audit](expansions95.csv) includes the expansion.
+
+Independent evaluation of all 18 pilot operands gave a maximum discrepancy
 below 3.31 × 10⁻¹¹ mm. Timing can vary. The runner reports any
 live versus replay disagreement.
 

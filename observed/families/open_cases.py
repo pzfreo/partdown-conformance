@@ -141,6 +141,10 @@ def blocker(r, controls):
             return INFRA, "Moved intersection exceeded 60 s live. Standalone passed. See round 93"
         if i=="spline-prisms-e208828cf6a3dadf":
             return TRANSLATION, "Near-aligned difference refused at the lower cap. Isolate the split before attributing a defect"
+        if r["isolated_batch"]=="extend93":
+            if r["isolated"]=="timeout":
+                return INFRA, "Union exceeded 60 s in both modes. See the round 93 expansion"
+            return TRANSLATION, "Union refused on a singly used edge. Isolate the operand before attribution"
         if r["isolated_batch"]=="round92":
             return TRANSLATION, "Projected prisms exported. Near-aligned union fails on a face split. Try a different Boolean construction"
         return TRANSLATION, "Project tilted cubic lofts, continuing the polynomial before clipping to its sector. See diagnostics/projected"

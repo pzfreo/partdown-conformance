@@ -1,0 +1,7 @@
+partdown 2
+part "Enclosure" {
+  sketch plan on xy(-56.63675405004658) { box = rect(113.27350810009315,113.27350810009315,center:[0,0]) }
+  body = extrude(plan,113.27350810009315)
+  use trimTool0 = part("tool-8d150beebca440f62f78ce67d07c7d7eb3ecef0816bf1f1a579bd156bafacc95.part")
+  difference0 = cut(import: trimTool0, origin: place(origin:[0,0,0],z:[0,0,1],x:[1,0,0]))
+}

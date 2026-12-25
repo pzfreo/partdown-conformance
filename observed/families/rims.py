@@ -18,6 +18,7 @@ from run import ADAPTER, batch, inventory, write  # noqa: E402
 ROUNDS = tuple(f"round{i}" for i in range(1, 96))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
+    "extend93": ("round93", 20),
     "extend91": ("round91", 4),
     "extend88": ("round88", 15),
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -797,6 +798,18 @@ def plan(pilot="rims"):
             wins = Counter(samples[r["id"]] for r in csv.DictReader(f)
                            if (r["outcome"], r["result"]) == ("pass", "1e-7"))
         previous = set(samples)
+        if batch=="round93":
+            with (folder/"live.csv").open() as f:
+                live = {r["id"] for r in csv.DictReader(f)
+                        if (r["outcome"],r["result"])==("pass","1e-7")}
+            groups = {g for g,n in wins.items() if n==3
+                      and all(i in live for i,h in samples.items() if h==g)}
+            assert groups=={"Few continuations"}
+            with (ROOT/"diagnostics/projected/screen.csv").open() as f:
+                ids = {r["id"]:r["family"] for r in csv.DictReader(f)
+                       if r["phase"]=="expand" and r["family"] in groups}
+            assert len(ids)==BATCHES[pilot][1] and previous.isdisjoint(ids)
+            return ids, {}
         if batch=="round91":
             assert wins["Top named"]==wins["Wall named"]==3
             drums = {r["id"]:GEOMETRY[batch](r["id"]) for r in rows
