@@ -14,6 +14,13 @@ This merge incorporates the public evidence record from f7662f76 and the owner's
 
 ## Resume here
 
+[PartUp #94](https://github.com/pzfreo/partup/issues/94) records the
+[independent sketch union controls](diagnostics/ellipse-union/README.md).
+On 0.2.4 a circle joined to a rectangle gives the derived 90 + 6π volume.
+The identical disk specified as an ellipse fails. Moving the revolution
+axis outside the noncircular union leaves the same unsupported diagnostic.
+No change to credit. Recheck alongside #86 when a newer binary is available.
+
 [Cam verification](diagnostics/drive/README.md#round-103-verification) checked all 16 segments. Both gear unions timed out, and the three reversed prism Booleans were refused in both modes. At 21:06 UTC the helical standalone runs and three timed prism pilots were still executing. The through-102 offline case and expansion ledgers matched exactly. Local helper target/finish106 is already waiting for target/r106 and target/r103 to finish before checking and regenerating the ledgers. Inspect target/finish106.log before restarting any work. Finalize the registered selections, counts, documentation and integration commit when both raw archives are through audit.
 
 [Gripper gear checks](evidence/discovery/hoses/gears.md) account for 840 tooth vertices across three public Partdown 3 solids. [PartUp #93](https://github.com/pzfreo/partup/issues/93) records the measured internal angular difference. No changes to Partdown 2 eligibility. All 21 strict IDs from completed paired results after round 102 are disjoint from each other and from earlier wins (cam, 14 rims and six poles). Hold both long sweeps out of that subtotal awaiting replay.
