@@ -8,6 +8,13 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 83](observed/families/coverage/README.md#partdown-2-round-83)
+closed all 20 ordinary circular setbacks with an independent tangent patch. All nine pilots and 11 additional IDs passed at 1e-7 live and on standalone replay.
+Combined remains **3,011/5,217**. The **1,321 isolated wins** comprise
+1,274 unsupported, 14 refusals and 33 failures. Remaining gaps are
+455 unsupported, 0 uncredited refusals and 2 failures, plus 428 exclusions.
+Across records **4,332 distinct IDs** have credit including 12 permitted refusals. There are 457 remaining modelling gaps.
+
 [Direct variants](observed/direct/README.md) on UpPart 0.2.1 cover
 **709 distinct IDs**. All 15 nine-case rounds and their qualified
 expansions are archived with **692 strict passes**, 14 refusals

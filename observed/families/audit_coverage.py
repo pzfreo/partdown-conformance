@@ -111,6 +111,8 @@ def audit(index_only=False, generators=False):
     # Rounds grouped by geometry may cross the historical inventory.
     # Pin the exact old records for any such repeat, including failures.
     revisits = {
+        "extend83": {"fillet-setbacks-0bd757e90a13da52": ("sections", "unsupported")},
+
         "round82": {
             "chamfer-analytic-pairs-ring-ring-28972a50a0fcc67f": ("round69", "fail"),
             "clear-inside-the-box-d3971312fb012d5d": ("round69", "fail"),
@@ -453,8 +455,10 @@ def audit(index_only=False, generators=False):
                     assert last["op"]=="difference"
                     assert (index.parent/last["file"]).read_text().count("axis:y,at:0")==2
             files = {s["file"] for s in record["steps"] if "file" in s}
-            if name in ("round79","extend79","round80","round81","extend81","round82"):
-                if name=="round82":
+            if name in ("round79","extend79","round80","round81","extend81","round82","round83","extend83"):
+                if name in ("round83","extend83"):
+                    from families.setback import check
+                elif name=="round82":
                     from families.recheck import check
                 elif name in ("round81","extend81"):
                     from families.collars import check

@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,301 isolated wins comprise the previous 343
-and 958 additional passes below. Of 1,729 combined unsupported IDs,
-1,254 now have a strict isolated win and 475 remain open. Another
+distinct strict wins outside the combined passes. The 1,321 isolated wins comprise the previous 343
+and 978 additional passes below. Of 1,729 combined unsupported IDs,
+1,274 now have a strict isolated win and 455 remain open. Another
 14 came from 14 refusals and 33 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 477 unresolved modelling cases.
-The historical family ledger contains 1,274 isolated wins because
+covers all 5,217 cases, leaving 457 unresolved modelling cases.
+The historical family ledger contains 1,294 isolated wins because
 27 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,346 IDs in the post-combined trials. A blank means no
+path for the 1,365 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -46,7 +46,7 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 477 open modelling IDs after round 82, 462 need language evidence,
+Of 457 open modelling IDs after round 83, 442 need language evidence,
 six have compiler blockers and nine
 need infrastructure investigation. The [14 skew bevels](../../../diagnostics/skew-setbacks/README.md) require variable ruling lengths. The
 affine cones, helices, threads and lofts previously blocked on #18 and
@@ -124,6 +124,33 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 then remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 83
+
+[Pilots](round83/outcomes.csv) · [Expansion](extend83/outcomes.csv) · [Construction](../setback.py) · [Independent control](../../../diagnostics/setback/README.md)
+
+All 20 ordinary circular setbacks passed at 1e-7 live and in
+standalone replay. Divide the public setback/radius interval
+[2.5,3.5] into equal thirds. Choose the first, middle and last
+of each group ordered by ratio. Expand only after all three
+strict passes per group. See the [audit](expansions83.csv).
+
+For lengths w, radius r and setback s, start with the positive
+box ending at L = w − (r,r,r). Clip its high corner by
+Σ(Lᵢ − xᵢ) ≥ s − r. The resulting triangular face has vertices
+L − (s − r)eᵢ, so each original edge of the core ends precisely
+at coordinate wᵢ − s. Grow the core on its high sides by r.
+The associated axial quarter cylinders end at the requested
+setbacks. Each new triangular edge carries a sector of angle
+acos(1/√3) and each vertex contributes the exposed part of its
+ball. A convex core has unique nearest points, giving a continuous
+normal on the whole exterior patch. Face, edge and corner cells
+meet tangentially. These are ordinary circular cases only.
+Curvature continuity requires a different argument.
+
+The judge also cuts the actual corner zone from each part.
+All 20 archives include this difference. These programs test
+geometry and earn no direct fillet command credit.
 
 ## Partdown 2 round 82
 

@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 83))
+ROUNDS = tuple(f"round{i}" for i in range(1, 84))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -70,10 +70,11 @@ BATCHES = {
     "extend78": ("round78", 6),
     "extend79": ("round79", 1),
     "extend81": ("round81", 15),
+    "extend83": ("round83", 11),
     "extend56": ("round56", 5),
 }
 EXPANSIONS = {k: v[0] for k, v in BATCHES.items()}
-SUBGROUPS = {"round81", "round79", "round78", "round75", "round74", "round73", "round72", "round66", "round65", "round64", "round60", "round59", "round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32", "round35", "round36", "round38", "round56", "round57", "round58", "round53", "round54"}
+SUBGROUPS = {"round83", "round81", "round79", "round78", "round75", "round74", "round73", "round72", "round66", "round65", "round64", "round60", "round59", "round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32", "round35", "round36", "round38", "round56", "round57", "round58", "round53", "round54"}
 
 
 def group26(i):
@@ -490,7 +491,33 @@ def group82(i):
     return "Ambiguous point classification"
 
 
+# Split the public interval 2.5 <= setback/radius <= 3.5 into thirds.
+SETBACKS = {
+    "fillet-setbacks-0bd757e90a13da52": "Long circular setbacks",
+    "fillet-setbacks-1545bd1ec9510620": "Short circular setbacks",
+    "fillet-setbacks-172555cda73858dc": "Long circular setbacks",
+    "fillet-setbacks-3c5c6cd5c7755159": "Long circular setbacks",
+    "fillet-setbacks-5c95e454786fab13": "Long circular setbacks",
+    "fillet-setbacks-67b52dcb672375b7": "Short circular setbacks",
+    "fillet-setbacks-684613e34090be8a": "Long circular setbacks",
+    "fillet-setbacks-71b7cca3029ea782": "Middle circular setbacks",
+    "fillet-setbacks-80d58e2529c3ab05": "Long circular setbacks",
+    "fillet-setbacks-83ba8e5053aca79c": "Short circular setbacks",
+    "fillet-setbacks-8709c42662dd12ef": "Short circular setbacks",
+    "fillet-setbacks-a948e0580e752277": "Long circular setbacks",
+    "fillet-setbacks-aa9912a58d5e8ba2": "Long circular setbacks",
+    "fillet-setbacks-b65298324db3801f": "Short circular setbacks",
+    "fillet-setbacks-c78ec9580feb7723": "Middle circular setbacks",
+    "fillet-setbacks-c96836dba24f63a8": "Middle circular setbacks",
+    "fillet-setbacks-d77a94f0931def25": "Middle circular setbacks",
+    "fillet-setbacks-dbadfa8d31cbda3f": "Short circular setbacks",
+    "fillet-setbacks-fae5c5e30102f6fe": "Short circular setbacks",
+    "fillet-setbacks-fd753f9e4af374f4": "Short circular setbacks",
+}
+
+
 GEOMETRY = {
+    "round83": SETBACKS.__getitem__,
     "round82": group82,
     "round81": group81,
     "round80": group80,
@@ -767,7 +794,7 @@ def trial(folder, ids, mode, pilot):
         UPPART=str(compiler),
     )
     pilot = EXPANSIONS.get(pilot, pilot)
-    if pilot in ("round19", "round20", "round21", "round28", "round30", "round38", "round47", "round51", "round58", "round62", "round63", "round64", "round65", "round66", "round67", "round68", "round69", "round70", "round71", "round72", "round73", "round74", "round76", "round79", "round80", "round81", "round82"):
+    if pilot in ("round19", "round20", "round21", "round28", "round30", "round38", "round47", "round51", "round58", "round62", "round63", "round64", "round65", "round66", "round67", "round68", "round69", "round70", "round71", "round72", "round73", "round74", "round76", "round79", "round80", "round81", "round82", "round83"):
         env["PARTDOWN_HEALING_TRIAL"] = "1"
         env["PARTDOWN_SECTIONS_TRIAL"] = "1"
     if pilot in ("round59", "round75"):
