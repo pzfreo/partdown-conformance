@@ -1,5 +1,22 @@
 # Handover
 
+## Round 71, 25 December 2026 UTC
+
+[Cardinal ellipses](results/pilot71/README.md) add 32 complete program sets
+and ten stocks. The two translator audits resolved 99 ID-level gaps
+outside the original 891, including 89 complete programs. Ten need
+two-distance chamfers. Of the 936 untested IDs lacking complete
+translations, 282 have partial programs and 654 have no programs.
+
+All 14 rim cases and two tangent turns passed. The quarter turn
+tangent-to-axis-f8e291e1f4a22a21 failed B9. OCCT passed the identical
+STEP. Exact membership confirms a Quiddity classification fault. Keep
+the failure pending. All 52 inputs and 13 paired STEP hashes matched.
+3,684 assessed, 2,708 passes, 29 PartUp issues, 921 B, 26 pending and
+1,533 untested. Mixed 0.2.4 and 0.2.5. No full benchmark, CI or push.
+Next consider the elliptic foot and hole fillets and chamfers plus
+chamfers past the curvature limit. Keep B and C separate per AGENTS.md.
+
 ## Rounds 68–70 and syntax audit, 25 December 2026 UTC
 
 [Evidence and ID crosswalk](evidence/discovery/syntax-audit/README.md).

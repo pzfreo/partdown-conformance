@@ -2,20 +2,20 @@
 
 ## Current position
 
-**3,667 assessed cases, including 209 complete families and three tangent-to-axis cases.** All cases passed in
-120 families. The [family table](families.csv) accounts for every ID,
-including the 1,550 still untested. Rebuild with
+**3,684 assessed cases, including 211 complete families and six tangent-to-axis cases.** All cases passed in
+122 families. The [family table](families.csv) accounts for every ID,
+including the 1,533 still untested. Rebuild with
 `cargo run --locked --release --example status >results/families.csv`.
 These selections are deliberate and cannot predict the full-suite score.
 
 | Reviewed outcome | Cases | Evidence |
 |---|---:|---|
-| Pass | 2,692 | Original checks including required and permitted refusals |
+| Pass | 2,708 | Original checks including required and permitted refusals |
 | PartUp issue | 29 | Two reproducible limitations |
 | A - Documented language limit | 0 | Requires affirmative evidence excluding the operation |
 | B - No public evidence either way | 921 | [Case groups and missing semantics](../evidence/discovery/syntax-audit/README.md) |
-| C - Translator gap | 0 | [57 mappings added outside the earlier 891](../evidence/discovery/syntax-audit/resolved.csv). Tests are tracked separately. |
-| Under review | 25 | Two near-coincident boxes, 16 classification disagreements and seven unresolved revolutions |
+| C - Translator gap | 0 | [99 profile or constructor gaps resolved](../evidence/discovery/syntax-audit/README.md#distinguishing-evidence-from-coverage). Another 936 incomplete translations await triage. |
+| Under review | 26 | Two near-coincident boxes, 17 classification disagreements and seven unresolved revolutions |
 
 | PartUp issue | Affected IDs |
 |---|---:|
@@ -27,10 +27,10 @@ column records the first serializer obstacle. Some requests there are
 still untested. A missing program alone assigns no label. Raw Springcraft
 verdicts remain unchanged, including the 24 raw loft passes reviewed as B.
 
-The latest raw marks are 2,716 passes, 25 failures, 897 unsupported
+The latest raw marks are 2,732 passes, 26 failures, 897 unsupported
 and 29 refused. [PartUp 0.2.5](partup-025.md) passed 216 of the 245
 previous compiler issue cases, including all STEP imports, parallel lofts
-and placed revolutions in those selections. Rounds 34–70 add 1,122 cases on 0.2.5.
+and placed revolutions in those selections. Rounds 34–71 add 1,139 cases on 0.2.5.
 Of the raw passes, 24 [smooth lofts](pilot44/README.md) have measurable
 creases at interior sections. Q11 was skipped. These cases remain in
 group B pending evidence for smooth interpolation.
@@ -131,6 +131,7 @@ presuming the cause. Timings are incidental and vary across machines.
 | [Pilot 68](pilot68/README.md) and [expansion](round68/selection.ids) | Positional edges on posts, notches and lenses | 9 + 17 |
 | [Pilot 69](pilot69/README.md) and [expansion](round69/selection.ids) | Helical sweeps, curved lofts and partial turns | 9 + 32 |
 | [Pilot 70](pilot70/README.md) and [expansion](round70/selection.ids) | Post chamfers, polyhedron edges and oblique splits | 9 + 38 |
+| [Pilot 71](pilot71/README.md) and [expansion](round71/selection.ids) | Elliptical turns and prism rims | 9 + 8 |
 
 Round 44 corrected a [loop-order translation error](pilot44/README.md).
 All eight holed sections passed after correction. Rounds 45–65 document

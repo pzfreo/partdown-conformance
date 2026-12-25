@@ -12,5 +12,5 @@ cmp results/families.csv "$work/families.csv"
 cargo run --locked --release -- export "$work/suite"
 diff --recursive --brief --no-dereference suite "$work/suite"
 test "$(find suite/cases -name index.json | wc -l)" -eq 5217
-test "$(find suite/cases -name '*.part' | wc -l)" -eq 16829
+test "$(find suite/cases -name '*.part' | wc -l)" -eq 16921
 echo "Matched the pinned Springcraft input set and all checked-in programs."

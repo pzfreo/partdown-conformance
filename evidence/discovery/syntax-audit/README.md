@@ -99,3 +99,27 @@ operation names and arguments. No new matched STEP semantics are claimed.
 Version 3 examples remain separate. Dates are snapshot dates and all
 access was on 2026-12-25 UTC. Repository licences may not cover every
 design. No third-party content is redistributed.
+
+## Follow-up on complete ellipse outlines
+
+A second encoding uses exact cardinal coordinates. The [42 affected
+IDs](ellipses.csv) were outside the 891. These are C for the profile
+translation at 91f7889ff. All 42 now have direct ellipse profiles.
+Thirty-two gained complete primary programs. Ten still need two
+independent bevel setbacks, even though their stock is now represented.
+See [the exact identity and pilot](../../../results/pilot71/README.md).
+The profile label is separate from the current whole-case review.
+
+## Distinguishing evidence from coverage
+
+Through round 71 the original 891 and 30 oblique splits have label B.
+Of those 921, 897 have a raw unsupported verdict. Another 24 are
+smooth lofts with raw passes that did not test continuity. The 57
+earlier C cases and 42 later C profiles are distinct IDs. They supplied
+89 complete program sets and ten additional stocks. There is no
+confirmed A in this review.
+
+The remaining 936 untested IDs with an incomplete or missing translation
+still need individual triage. These are outside the counts above. The
+source inventory reports 3,384 IDs with primary programs. This is a
+source availability figure, not a language expressivity percentage.

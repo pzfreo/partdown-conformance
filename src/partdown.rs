@@ -58,9 +58,64 @@ fn ellipse_axes(segs: &[Seg]) -> Option<[f64; 2]> {
         .then_some(axes)
 }
 
+// Some inputs supply the cardinal points directly, with no trigonometric
+// roundoff. A quarter of an ellipse has tangent intersection at the
+// bounding rectangle corner and middle weight 1/sqrt(2).
+fn cardinal_ellipse(segs: &[Seg]) -> Option<String> {
+    use std::f64::consts::FRAC_1_SQRT_2;
+    if segs.len() != 4 {
+        return None;
+    }
+    for start in 0..4 {
+        let get = |i: usize| &segs[(start + i) % 4];
+        let [
+            Seg::Conic { a: [right, y], .. },
+            Seg::Conic { a: [x, top], .. },
+            Seg::Conic { a: [left, _], .. },
+            Seg::Conic { a: [_, bottom], .. },
+        ] = [get(0), get(1), get(2), get(3)]
+        else {
+            return None;
+        };
+        if !(left < x
+            && x < right
+            && bottom < y
+            && y < top
+            && right - x == x - left
+            && top - y == y - bottom)
+        {
+            continue;
+        }
+        let ends = [[*right, *y], [*x, *top], [*left, *y], [*x, *bottom]];
+        let corners = [
+            [*right, *top],
+            [*left, *top],
+            [*left, *bottom],
+            [*right, *bottom],
+        ];
+        if (0..4).all(|i| {
+            let Seg::Conic { a, b, apex, w } = get(i) else {
+                return false;
+            };
+            *a == ends[i] && *b == ends[(i + 1) % 4] && *apex == corners[i] && *w == FRAC_1_SQRT_2
+        }) {
+            return Some(format!(
+                "ellipse({}, {}, center: {})",
+                right - left,
+                top - bottom,
+                vector([*x, *y])
+            ));
+        }
+    }
+    None
+}
+
 // A path's closing straight line is implicit. Arc witnesses come from
 // Springcraft's own parameterization, never from a fitted curve.
 fn wire(segs: &[Seg]) -> Result<String> {
+    if let Some(ellipse) = cardinal_ellipse(segs) {
+        return Ok(ellipse);
+    }
     if let Some([a, b]) = ellipse_axes(segs) {
         return Ok(format!("ellipse({}, {})", 2. * a, 2. * b));
     }
@@ -485,6 +540,25 @@ mod tests {
         }
     }
 
+    #[test]
+    fn exact_ellipse_never_fits_incomplete_or_changed_conics() {
+        let ends = [[1., 1.], [4., -1.], [7., 1.], [4., 3.]];
+        let corners = [[1., -1.], [7., -1.], [7., 3.], [1., 3.]];
+        let mut segments: Vec<_> = (0..4)
+            .map(|i| Seg::Conic {
+                a: ends[i],
+                b: ends[(i + 1) % 4],
+                apex: corners[i],
+                w: std::f64::consts::FRAC_1_SQRT_2,
+            })
+            .collect();
+        assert_eq!(wire(&segments).unwrap(), "ellipse(6, 4, center: [4, 1])");
+        assert!(wire(&segments[..3]).is_err());
+        if let Seg::Conic { w, .. } = &mut segments[0] {
+            *w = w.next_up();
+        }
+        assert!(wire(&segments).is_err());
+    }
     #[test]
     fn screw_uses_pitch_per_turn_and_original_spindle() {
         let mut d = Document::default();

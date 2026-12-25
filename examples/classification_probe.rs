@@ -24,6 +24,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut probes = match case["family"].as_str() {
         Some("fillet-rim-takes-the-whole-end") => rim_samples(case),
         Some("ball-beside-rod") => intersection_samples(case),
+        Some("tangent-to-axis" | "lemons-and-apples") => b9_samples(id),
         _ => return Err("no analytic control for this family".into()),
     };
     let grid_len = probes.len();
@@ -197,4 +198,23 @@ fn intersection_samples(case: &Value) -> Vec<Sample> {
         }
     }
     probes
+}
+
+// Repeat only the judge's sampling coordinates on a saved intersection.
+// No compiler invocation. Keep the oracle on the review side of the boundary.
+fn b9_samples(id: &str) -> Vec<Sample> {
+    use brep_conformance::{generate, oracle};
+    let case = generate::cases(1).into_iter().find(|c| c.id == id).unwrap();
+    let bounds = oracle::overlap(
+        oracle::bounds(&case.a).unwrap(),
+        oracle::bounds(&case.b).unwrap(),
+    )
+    .unwrap();
+    oracle::samples(bounds, 4096)
+        .into_iter()
+        .map(|p| {
+            let inside = oracle::contains(&case.a, p) && oracle::contains(&case.b, p);
+            (p, if inside { "In" } else { "Out" })
+        })
+        .collect()
 }

@@ -957,3 +957,104 @@ fn oblique_split_probes_stay_out_of_standard_programs() {
     }
     assert_eq!(count, 30);
 }
+
+#[test]
+fn documented_gap_counts_follow_the_case_reviews() {
+    let mut expected = BTreeMap::<String, usize>::new();
+    for row in fs::read_to_string("evidence/discovery/syntax-audit/families.csv")
+        .unwrap()
+        .lines()
+        .skip(1)
+    {
+        let fields = row.split(',').collect::<Vec<_>>();
+        *expected.entry(fields[1].into()).or_default() += fields[2].parse::<usize>().unwrap();
+    }
+    assert_eq!(expected.len(), 79);
+    assert_eq!(expected.values().sum::<usize>(), 891);
+    let mut observed = BTreeMap::<String, usize>::new();
+    for entry in fs::read_dir("results").unwrap() {
+        let path = entry.unwrap().path();
+        if !path.is_dir() {
+            continue;
+        }
+        let reviews = fs::read_to_string(path.join("outcomes.csv")).unwrap();
+        for line in reviews.lines().skip(1) {
+            let fields = line.split(',').collect::<Vec<_>>();
+            let family = fields[0].rsplit_once('-').unwrap().0;
+            if !expected.contains_key(family) {
+                continue;
+            }
+            assert_eq!(fields[2], "B - No public evidence either way");
+            *observed.entry(family.into()).or_default() += 1;
+        }
+    }
+    assert_eq!(observed, expected);
+}
+
+#[test]
+fn cardinal_profile_audit_keeps_remaining_obstacles_visible() {
+    let rows = fs::read_to_string("evidence/discovery/syntax-audit/ellipses.csv").unwrap();
+    let mut totals = [0, 0];
+    for line in rows.lines().skip(1) {
+        let fields = line.split(',').collect::<Vec<_>>();
+        let [id, family, old, label, remaining] = fields[..] else {
+            panic!("{line}")
+        };
+        assert_eq!((old, label), ("rational conic", "C - Translator gap"));
+        let path = Path::new("suite/cases").join(id);
+        let index: serde_json::Value =
+            serde_json::from_slice(&fs::read(path.join("index.json")).unwrap()).unwrap();
+        assert_eq!(index["family"], family);
+        assert_eq!(index["unsupported"].as_str().unwrap_or_default(), remaining);
+        let mut ellipse = false;
+        for file in fs::read_dir(&path).unwrap() {
+            let file = file.unwrap().path();
+            if file.extension().is_some_and(|x| x == "part") {
+                let s = fs::read_to_string(&file).unwrap();
+                ellipse |= s.contains("ellipse(");
+                if family == "tangent-to-axis" && file.file_name().unwrap() != "b.part" {
+                    assert!(s.contains("ellipse(8, 18, center: [4, 0])") && s.contains("angle: -"));
+                }
+            }
+        }
+        assert!(ellipse, "{id}");
+        totals[usize::from(!remaining.is_empty())] += 1;
+    }
+    assert_eq!(totals, [32, 10]);
+}
+
+#[test]
+fn quarter_turn_classification_is_bound_to_the_same_export() {
+    let read = |file: &str| -> serde_json::Value {
+        serde_json::from_slice(&fs::read(format!("results/pilot71/{file}.json")).unwrap()).unwrap()
+    };
+    let probe = read("witness");
+    let pair = &read("comparison")["cases"][0];
+    assert_eq!(pair["id"], probe["id"]);
+    assert_eq!(pair["exports"]["0004"]["sha256"], probe["sha256"]);
+    assert_eq!(probe["quiddity_unknown"], 2);
+    assert_eq!(probe["occt_misses"], 0);
+    let case = recorded_cases("pilot71")
+        .into_iter()
+        .find(|r| r["id"] == probe["id"])
+        .unwrap();
+    assert_eq!(
+        case["a"]["angle"].as_f64().unwrap(),
+        std::f64::consts::FRAC_PI_2
+    );
+    let p: [f64; 3] = serde_json::from_value(probe["first_quiddity"]["point"].clone()).unwrap();
+    let local = |key: &str| {
+        let frame = &case[key]["frame"];
+        ["x", "y", "z"].map(|axis| {
+            (0..3)
+                .map(|i| {
+                    (p[i] - frame["origin"][i].as_f64().unwrap()) * frame[axis][i].as_f64().unwrap()
+                })
+                .sum::<f64>()
+        })
+    };
+    let [x, y, z] = local("a");
+    assert!(x > 0. && y > 0. && ((x.hypot(y) - 4.) / 4.).powi(2) + (z / 9.).powi(2) < 1.);
+    assert_eq!(case["b"]["size"], serde_json::json!([24.0, 24.0, 24.0]));
+    assert!(local("b").iter().all(|&v| v > 0. && v < 24.));
+}
