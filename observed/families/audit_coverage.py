@@ -113,6 +113,25 @@ def audit(index_only=False, generators=False, through=len(ROUNDS)):
     # Rounds grouped by geometry may cross the historical inventory.
     # Pin the exact old records for any such repeat, including failures.
     revisits = {
+        "round106": {
+            "paraboloid-tips-44786d56e997a44c": ("round80","refused"),
+            "paraboloid-tips-ad3241900c1a1976": ("round80","refused"),
+            "paraboloid-tips-cd97f0c69980c07d": ("round80","refused"),
+            "spline-prisms-5047af56fefb81d4": ("round102","refused"),
+            "spline-prisms-81015a3ee623fd46": ("round102","refused"),
+            "spline-prisms-e208828cf6a3dadf": ("round102","refused"),
+            "spline-prisms-5655066fbe0e0416": ("extend96","timeout"),
+            "spline-prisms-d05aa952b1148e2b": ("round97","timeout"),
+            "spline-prisms-b7f34ce861a18637": ("round102","timeout"),
+        },
+        "round104": {"chamfer-loft-caps-041312f1c5f7773e": ("round90","unsupported")},
+        "round103": {
+            "part-gears-meshing-equal-91c29246e1f6e7f7": ("round89","timeout"),
+            "part-gears-meshing-pinion-and-wheel-8b7a1d2f01630c05": ("round89","timeout"),
+            "part-gear-helical-right-15-f737dd03aff75558": ("round89","timeout"),
+            "sweeps-twisted-45d01cd83ce270d5": ("round89","unsupported"),
+            "sweeps-twisted-b9dd1be5123dbfad": ("round89","timeout"),
+        },
         "round102": {
             "spline-prisms-5047af56fefb81d4": ("round97","refused"),
             "spline-prisms-81015a3ee623fd46": ("round97","refused"),
@@ -520,7 +539,7 @@ def audit(index_only=False, generators=False, through=len(ROUNDS)):
         outcomes = by_id(folder / "outcomes.csv")
         ids, extra = plan(name)
         assert outcomes.keys() == ids.keys()
-        if name in ("round92","round93","extend97","extend96","extend93","round94","round95","round96","round97","round98","round99","extend99","round100","round101","round102"):
+        if name in ("round92","round93","extend97","extend96","extend93","round94","round95","round96","round97","round98","round99","extend99","round100","round101","round102","round103","round104","round105","extend105","round106","extend106"):
             live=by_id(folder/"live.csv")
             timeouts = {"round102":"spline-prisms-b7f34ce861a18637",
                         "round93":"spline-prisms-b7f34ce861a18637",
@@ -550,7 +569,7 @@ def audit(index_only=False, generators=False, through=len(ROUNDS)):
         assert {p.name for p in (folder / "cases").iterdir()} == ids.keys()
         for i, r in outcomes.items():
             assert base[i]["outcome"] in ("unsupported", "refused", "fail")
-            if name not in GEOMETRY and name not in ("extend44", "extend67", "extend68", "extend91", "extend97", "extend96", "extend93", "extend99"):
+            if name not in GEOMETRY and name not in ("extend44", "extend67", "extend68", "extend91", "extend97", "extend96", "extend93", "extend99", "extend105", "extend106"):
                 assert families[i] == ids[i]
             stages[families.get(i, "Outside inventory")].append(name)
             if r["outcome"] == "pass":
@@ -577,6 +596,27 @@ def audit(index_only=False, generators=False, through=len(ROUNDS)):
                 continue
             if name in ("round92","round93","extend97","extend96","extend93","round94","round95","round96","round97","round98","round99","extend99","round100","round101","round102"):
                 from families.projected import audit
+                audit(record,index.parent)
+                continue
+            if name in ("round106","extend106"):
+                from families.pole import audit
+                audit(record,index.parent)
+                continue
+            if name in ("round104","round105","extend105"):
+                from families.extended import audit
+                audit(record,index.parent)
+                if name=="round104" and "-turned-spline-rim-" in i:
+                    direct=ROOT/"diagnostics/extended/direct"
+                    alt=direct/"cases"/i
+                    original=json.loads((alt/"index.json").read_text())
+                    assert original["case"]==i and r["outcome"]=="pass"
+                    assert [s["request"] for s in original["steps"]]==[s["request"] for s in record["steps"]]
+                    for mode in ("live.csv","outcomes.csv"):
+                        assert by_id(direct/mode)[i]["outcome"]=="refused"
+                    audit(original,alt,direct=True)
+                continue
+            if name == "round103":
+                from families.drive import audit
                 audit(record,index.parent)
                 continue
             if name == "round90":

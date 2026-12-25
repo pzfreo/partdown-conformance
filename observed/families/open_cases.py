@@ -18,7 +18,7 @@ EVIDENCE_GAPS = {
     "Asymmetric bevels": "Two independent setbacks with varying ruling length. See diagnostics/skew-setbacks",
     "Spline boundaries": "Exact spline degree, control data, knots and endpoint behaviour",
     "Conic profiles": "Weighted conic or exact unequal-axis section",
-    "Height fields": "Bicubic height field with its specified control net",
+    "Height fields": "Bicubic height field needs control poles. See diagnostics/curve-inventory/grid.csv and PartUp #92",
     "Lofts": "Smooth section interpolation and correspondence",
     "Path sweeps": "Moving section frame, path and twist",
     "Variable or noncircular blends": "Radius law or specified conic or curvature-continuous section",
@@ -48,8 +48,6 @@ SPECIAL = {
     "lofts-equal-curved-sections": (TRANSLATION, "Map equal sections to a 12 by 6 ellipse extrusion and verify the Boolean tools on c310fa9"),
     "conic-profiles": (EVIDENCE, "Exact hyperbolic arc with weight greater than one. See round 77"),
     "fillet-conic": (EVIDENCE, "Hyperbolic shoulder with weight greater than one. See round 76"),
-    "chamfer-loft-caps": (EVIDENCE, "Periodic cubic on both caps. Four samples per span excluded by diagnostics/cubic-spans"),
-    "fillet-loft-caps": (EVIDENCE, "Periodic cubic on both caps. Four samples per span excluded by diagnostics/cubic-spans"),
     "sweeps": (EVIDENCE, "Reverse subtraction needs placed partial turns or a cut along both adjoining radii"),
     "blend-post-foot-on-a-ball-by-kind": (EVIDENCE, "G2 wall-to-sphere transition"),
     "fillet-square-hole-rim-in-a-ball": (EVIDENCE, "Conic blend at the sphere and pocket wall"),
@@ -93,6 +91,18 @@ def blocker(r, controls):
     name = i.rsplit("-",1)[0]
     family = r["historical_family"]
     last = r["isolated"] or r["combined"]
+    if r["isolated_batch"]=="round106":
+        assert name=="spline-prisms"
+        if last=="timeout":
+            return INFRA, "Boolean with both prism caps reversed exceeded 60 seconds. See round 106"
+        return TRANSLATION, "Reversing both prism caps did not resolve the nested Boolean. See round 106"
+    if name in ("chamfer-loft-caps","fillet-loft-caps"):
+        if i.endswith(("eedc3e82aac96fb9","7dd29062ee086f01","47cf70b3e7dd3cf8")):
+            return EVIDENCE, "Unequal bevel on a tapered spline wall needs two contact distances. See diagnostics/extended"
+        if r["isolated_batch"]=="round104":
+            assert last=="refused"
+            return TRANSLATION, "Tapered stock built. Isolate "+name.split("-")[0]+" contact across sectors. See PartUp #88"
+        return TRANSLATION, "No successful tapered edit triple for expansion. See round 104 and PartUp #88"
     if r["isolated_batch"]=="round102":
         if i.endswith("61a18637"):
             assert last=="timeout"
@@ -105,6 +115,12 @@ def blocker(r, controls):
         if name=="spline-prisms":
             return TRANSLATION, "Isolate the rotated nested Boolean after the two prism operands. See diagnostics/placements"
         return TRANSLATION, "Curved chamfer refused on the periodic prism. See diagnostics/placements"
+    if r["isolated_batch"]=="round103" and name.startswith("part-gear-helical-"):
+        return INFRA, "Helical tooth spaces exceeded 60 seconds while making the base. See round 103"
+    if r["isolated_batch"]=="round103" and "-sharp-corner-" in i:
+        if last=="timeout":
+            return INFRA, "Sharp lens fillet exceeded 60 seconds. See round 103"
+        return TRANSLATION, "Isolate the refused lens edge treatment. See diagnostics/drive"
     if i in ("sweeps-twisted-45d01cd83ce270d5","sweeps-twisted-b9dd1be5123dbfad"):
         return INFRA, "Both moved intersections exceeded 60 s independently. See round 89 supplements and PartUp #72"
     if i in ("fillet-surface-pair-matrix-27ef7435cbd0795b","fillet-surface-pair-matrix-77c4901027456ee0"):
@@ -127,7 +143,7 @@ def blocker(r, controls):
     if name == "paraboloid-tips":
         return COMPILER, "Symmetric quadratic needs a half-window before revolution. See PartUp #55"
     if name.startswith("part-gears-meshing-"):
-        return INFRA, "Both gears build but their union exceeds the 60 s budget. See rounds 80, 82 and 89"
+        return INFRA, "Both gears build but their union exceeds the 60 s budget. See rounds 80, 82, 89 and 103"
     if name.startswith(("part-gear-spur-", "part-gear-internal")):
         return TRANSLATION, "Restore oblique ellipse segments over each tooth chord. See diagnostics/spun-cut"
     if name.endswith("-cut-across-a-knot-then-blended"):
@@ -188,7 +204,7 @@ def blocker(r, controls):
         return TRANSLATION, "Apply the requested edits to a projected spline prism. See diagnostics/projected"
     if name in ("chamfer-spline-prism-rim","chamfer-spline-against-spline","fillet-spline-walls-chamfer-two"):
         if i in TWO_DISTANCES:
-            return EVIDENCE, "Projected stock available. Need unequal setbacks on a curved wall. See diagnostics/projected/edits.csv"
+            return EVIDENCE, "Projected stock available. Need unequal setbacks on a curved wall. See diagnostics/projected/edits.csv and PartUp #89"
         return TRANSLATION, "Try an equal chamfer on projected stock. See diagnostics/projected/rim"
     if family == "Spline boundaries":
         degree = 5 if name=="fillet-surface-pair-matrix" else 3

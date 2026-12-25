@@ -15,9 +15,11 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 103))
+ROUNDS = tuple(f"round{i}" for i in range(1, 107))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
+    "extend106": ("round106", 3),
+    "extend105": ("round105", 2),
     "extend97": ("round97", 6),
     "extend96": ("round96", 7),
     "extend99": ("round99", 2),
@@ -582,6 +584,14 @@ SCALED = {
 
 
 GEOMETRY = {
+    "round106": {r["id"]:r["family"] for r in csv.DictReader(
+        (ROOT/"diagnostics/pole/selection.csv").read_text().splitlines())}.__getitem__,
+    "round105": {r["id"]:r["family"] for r in csv.DictReader(
+        (ROOT/"diagnostics/extended/feet.csv").read_text().splitlines())}.__getitem__,
+    "round104": {r["id"]:r["family"] for r in csv.DictReader(
+        (ROOT/"diagnostics/extended/selection.csv").read_text().splitlines())}.__getitem__,
+    "round103": {r["id"]:r["family"] for r in csv.DictReader(
+        (ROOT/"diagnostics/drive/selection.csv").read_text().splitlines())}.__getitem__,
     "round102": {r["id"]:r["family"] for r in csv.DictReader(
         (ROOT/"diagnostics/placements/selection.csv").read_text().splitlines())}.__getitem__,
     "round101": {r["id"]:r["family"] for r in csv.DictReader(
@@ -820,7 +830,7 @@ def plan(pilot="rims"):
             wins = Counter(samples[r["id"]] for r in csv.DictReader(f)
                            if (r["outcome"], r["result"]) == ("pass", "1e-7"))
         previous = set(samples)
-        if batch in ("round93","round96","round97","round99"):
+        if batch in ("round93","round96","round97","round99","round105","round106"):
             with (folder/"live.csv").open() as f:
                 live = {r["id"] for r in csv.DictReader(f)
                         if (r["outcome"],r["result"])==("pass","1e-7")}
@@ -829,6 +839,12 @@ def plan(pilot="rims"):
             if batch in ("round96","round97"):
                 assert groups=={"Tilted axes" if batch=="round96" else "Counterclockwise"}
                 screen="projected/axes.csv"
+            elif batch=="round106":
+                assert "Pole interval" in groups
+                screen="pole/selection.csv"
+            elif batch=="round105":
+                assert groups - {"Raised fillet"}=={"Equal setback","Ordered setback"}
+                screen="extended/feet.csv"
             elif batch=="round99":
                 assert groups=={"Named roof chain","Sloped rim"}
                 screen="ridge/local.csv"
@@ -1013,7 +1029,7 @@ def trial(folder, ids, mode, pilot, jobs=1):
         PARTUP=str(compiler),
     )
     pilot = EXPANSIONS.get(pilot, pilot)
-    if pilot in ("round19", "round20", "round21", "round28", "round30", "round38", "round47", "round51", "round58", "round62", "round63", "round64", "round65", "round66", "round67", "round68", "round69", "round70", "round71", "round72", "round73", "round74", "round76", "round79", "round80", "round81", "round82", "round83", "round89", "round90", "round98", "round99"):
+    if pilot in ("round19", "round20", "round21", "round28", "round30", "round38", "round47", "round51", "round58", "round62", "round63", "round64", "round65", "round66", "round67", "round68", "round69", "round70", "round71", "round72", "round73", "round74", "round76", "round79", "round80", "round81", "round82", "round83", "round89", "round90", "round98", "round99", "round103", "round104"):
         env["PARTDOWN_HEALING_TRIAL"] = "1"
         env["PARTDOWN_SECTIONS_TRIAL"] = "1"
     if pilot in ("round59", "round75"):

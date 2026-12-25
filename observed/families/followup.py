@@ -236,6 +236,21 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
+    if batch=="round106":
+        from families.pole import render
+        return render(req)
+    if batch=="round105":
+        from families.capped_turn import render
+        return render(req)
+    if batch=="round104":
+        if os.getenv("PARTDOWN_CAP_CONTACTS","1")=="1" and req.get("op") in ("intersection","fillet"):
+            from families.capped_turn import render
+            return render(req)
+        from families.extended import render
+        return render(req)
+    if batch=="round103":
+        from families.drive import render
+        return render(req)
     if batch=="round102":
         from families.placements import render
         return render(req)
