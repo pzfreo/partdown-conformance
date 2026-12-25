@@ -107,6 +107,19 @@ def audit(index_only=False, generators=False):
     # Rounds grouped by geometry may cross the historical inventory.
     # Pin the exact old records for any such repeat, including failures.
     revisits = {
+        "extend50": {
+            "fillet-leaning-cylinder-foot-789ec3235c2b783c": ("extend5", "unsupported"),
+            "fillet-pipe-tee-junction-0671b8fa5e5e11ea": ("extend5", "unsupported"),
+            "fillet-pipe-tee-junction-a83928fac32d4c83": ("extend5", "unsupported"),
+            "fillet-pipe-tee-junction-e69078ebd1845206": ("extend5", "unsupported"),
+            "fillet-pipe-tee-junction-f94cd866ffa890d4": ("extend5", "unsupported"),
+        },
+        "round50": {
+            "fillet-leaning-cylinder-foot-378ee6da252c6fed": ("extend5", "unsupported"),
+            "fillet-leaning-cylinder-foot-a6a7f8de407eb503": ("extend5", "unsupported"),
+            "fillet-pipe-tee-junction-03cefb0a6c3e7f17": ("extend5", "unsupported"),
+            "fillet-pipe-tee-junction-d0d39e509464ca1f": ("extend5", "unsupported"),
+        },
         "round49": {
             "fillet-down-the-crease-wider-479459c24ee00bac": ("round48", "fail"),
         },
@@ -228,6 +241,10 @@ def audit(index_only=False, generators=False):
                         assert text.count("  sketch ") == 2
                         assert all(f"  sketch plan{n} on xy(" in text for n in range(2))
                         text = text[:-len(suffix)] + "}\n"
+                    if name in ("round50","extend50"):
+                        from families.near_edges import check
+                        check(text)
+                        continue
                     if name in ("round44","extend44","round45","extend45","round46","extend46","round47"):
                         from families.placed_rims import validate_finish
                         validate_finish(text)

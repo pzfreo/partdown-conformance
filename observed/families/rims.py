@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 50))
+ROUNDS = tuple(f"round{i}" for i in range(1, 51))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -48,6 +48,7 @@ BATCHES = {
     "extend45": ("round45", 10),
     "extend46": ("round46", 1),
     "extend49": ("round49", 2),
+    "extend50": ("round50", 11),
 }
 EXPANSIONS = {k: v[0] for k, v in BATCHES.items()}
 SUBGROUPS = {"round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32", "round35", "round36", "round38"}
@@ -248,6 +249,7 @@ def group49(i):
 
 
 GEOMETRY = {
+    "round50": lambda i: i.rsplit("-",1)[0],
     "round49": group49,
     "round48": group48,
     "round47": group47,

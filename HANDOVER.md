@@ -8,6 +8,19 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 50](observed/families/coverage/README.md#partdown-2-round-50)
+closed all 20 pipe tee, leaning cylinder foot and slant-cut rim cases on c310fa9. All passed live and on standalone replay at 1e-7.
+Combined remains **3,011/5,217**. The **942 isolated wins** comprise
+913 unsupported, 14 refusals and 15 failures. Remaining gaps are
+816 unsupported, 0 uncredited refusals and 20 failures, plus 428 exclusions.
+There are 836 open modelling IDs across 118 generators. The latest breakdown is 630 evidence gaps, 158 missing translations, 29 measurement investigations and 19 spheroids blocked on the half-ellipse route. The isolated records now span two compiler builds. The 23 diagnostic-only reader recoveries remain uncredited.
+
+Next sample three tight pocket floors, three equal elliptical lofts
+and three elliptical rim fillets. Keep the published near syntax
+distinct from experimental selectors. Repeat archived horn cuts in
+a separate axis-contact group. No full benchmark has been run on
+the new wheel.
+
 Filed [UpPart #14](https://github.com/pzfreo/uppart/issues/14).
 [Ellipse subtraction and intersection](diagnostics/ellipse-band/README.md)
 still need support on c310fa9. The washer and half-section fail while

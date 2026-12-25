@@ -1,6 +1,6 @@
 # Pilot coverage of the 38 frozen families
 
-[Family ledger](families.csv) · [Pilot selections](selection.csv) · [Translator](../followup.py) · [Compiler identity](../healing/compiler.json)
+[Family ledger](families.csv) · [Pilot selections](selection.csv) · [Translator](../followup.py) · [Earlier compiler](../healing/compiler.json) · [Round 50 compiler](../../../diagnostics/c310/README.md)
 
 The [initial survey](../reports/results.csv) sampled three IDs in each of
 38 families. All 30 modelling families now also have a follow-up or
@@ -13,22 +13,35 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 922 isolated wins comprise the previous 343
-and 579 additional passes below. Of 1,729 combined unsupported IDs,
-893 now have a strict isolated win and 836 remain open. Another
+distinct strict wins outside the combined passes. The 942 isolated wins comprise the previous 343
+and 599 additional passes below. Of 1,729 combined unsupported IDs,
+913 now have a strict isolated win and 816 remain open. Another
 14 came from 14 refusals and 15 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 856 unresolved modelling cases.
-The historical family ledger contains 912 isolated wins because
+covers all 5,217 cases, leaving 836 unresolved modelling cases.
+The historical family ledger contains 932 isolated wins because
 10 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,094 IDs in the post-combined trials. A blank means no
+path for the 1,105 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
 ## Remaining Partdown 2 work
+
+See [round 50](#partdown-2-round-50) for the first results with the
+new wheel. The [live ledger](open.csv) classifies the next obstacle
+using the current controls while retaining each latest scored result.
+
+Of 836 open modelling IDs after round 50, 630 need language evidence,
+158 need translations, 29 need measurement investigation and 19 need
+the half-ellipse construction blocked by [#14](../../../diagnostics/ellipse-band/README.md).
+The 42 cases moved from old compiler blockers to translation work
+include 36 ellipse cases, four tight pockets and two partial horns.
+No credit was awarded for passing an issue control.
+
+### Historical breakdown after round 49
 
 The [open ledger](open.csv) records the last attempt for each unresolved
 modelling ID. The counts below partition the 136 missing translations
@@ -93,6 +106,25 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 50
+
+[All nine pilots](round50/outcomes.csv) and [all eleven remaining
+cases](extend50/outcomes.csv) passed at 1e-7 live and on standalone
+replay. This completes ten pipe tee junctions, six leaning cylinder
+feet and four slant-cut rims. The 20 passes are isolated results.
+
+The [new compiler](../../../diagnostics/c310/README.md) is used from
+round 50. Earlier archives retain their original compiler identities.
+The [published selector](../../../diagnostics/near/issue.md) takes
+a point in model coordinates. No experimental option is enabled.
+The [translation](../near_edges.py) uses the supplied feature point
+and radius unchanged. In each operand frame, a cylindrical side
+requires x²+y²=R² with 0<z<h. A box cap requires z=0 or z=h and
+the point strictly inside the rectangle. These checks distinguish
+the tee intersection from the free rims and identify the intended
+inclined join on the feet and slant cuts. They establish selection
+only. The unmodified judge tests the resulting blend.
 
 ## Partdown 2 round 49
 

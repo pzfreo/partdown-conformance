@@ -236,6 +236,9 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
+    if batch == "round50":
+        from families.near_edges import render as near_edges
+        return near_edges(req)
     if batch == "round49":
         from families.touching import render as touching
         text = touching(req)

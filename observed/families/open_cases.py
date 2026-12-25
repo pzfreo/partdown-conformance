@@ -38,8 +38,8 @@ CONSTRUCTIONS = {
 SPECIAL = {
     "helices": (EVIDENCE, "Moved intersection requires a tilted helical tool. See round 41 and UpPart issue 5 for the additive alternative"),
     "lofts": (EVIDENCE, "Homothetic off-axis arcs need oblique conical faces"),
-    "lofts-equal-curved-sections": (COMPILER, "UpPart #6 blocks the 12 by 6 ellipse extrusion for equal sections"),
-    "spheroids": (COMPILER, "UpPart #6 blocks a half ellipse revolved on its straight edge"),
+    "lofts-equal-curved-sections": (TRANSLATION, "Map equal sections to a 12 by 6 ellipse extrusion and verify the Boolean tools on c310fa9"),
+    "spheroids": (COMPILER, "UpPart #14 blocks clipping the ellipse to its axial half before revolution"),
     "conic-profiles": (EVIDENCE, "Exact parabolic and hyperbolic arcs, beyond the ellipse profile"),
     "sweeps": (EVIDENCE, "Reverse subtraction needs placed partial turns or a cut along both adjoining radii"),
     "blend-post-foot-on-a-ball-by-kind": (EVIDENCE, "G2 wall-to-sphere transition"),
@@ -88,11 +88,11 @@ def blocker(r, controls):
         assert last=="fail"
         return INFRA, "Cleared only by diagnostic outer-sheet filtering"
     if name == "tangent-to-axis" and r["isolated_batch"]=="round48":
-        return COMPILER, "UpPart #13 fails to split a horn torus at the pinch"
+        return TRANSLATION, "Replay the partial horn with c310fa9 after the #13 split control passed"
     if name == "horn-tori" and r["isolated_batch"]=="round48":
         return INFRA, "B26 extra crossing after splitting at quarter circles, cause unassigned"
     if name == "fillet-pocket-floor-loop-tight":
-        return COMPILER, "UpPart #9 rejects the floor and walls selector. The earlier geometric pivot leaves a crease"
+        return TRANSLATION, "Test the #9 floor and walls selector on the tight loop after its c310fa9 control passed"
     if name == "lofts-smooth":
         return EVIDENCE, "Need a smooth arbitrary-pose loft through circular stations. The waist control has a crease"
     if last == "fail":
@@ -111,7 +111,7 @@ def blocker(r, controls):
             return INFRA, "B9 ambiguous STEP point, inspect sheet selection and trims"
         return INFRA, "B15 ambiguous STEP point, inspect sheet selection and trims"
     if name.startswith(("fillet-elliptic-", "chamfer-elliptic-", "chamfer-two-elliptic-")):
-        return COMPILER, "UpPart #6 blocks the initial ellipse. Subsequent edge treatments still need testing"
+        return TRANSLATION, "Use the #6 ellipse profile and verify edge selection and finishing on c310fa9"
     if family == "Helices and threads" and name != "helices":
         if name.startswith("part-gear-helical-"):
             return EVIDENCE, "Axially twisted gear profile with weighted flanks, beyond the round 42 screw construction"
@@ -119,7 +119,7 @@ def blocker(r, controls):
             return EVIDENCE, "A moved thread intersection needs a tilted helical tool as in round 41"
         return TRANSLATION, "Adapt the round 42 trapezoidal thread to this stock and its finishing operations"
     if name == "fillet-pipe-tee-junction":
-        return TRANSLATION, "Resolve the pipe contact loop. UpPart #8 blocks the feature-pair selector on joined tees"
+        return TRANSLATION, "Verify selection of the pipe contact loop on joined and bored tees"
     if name in SPECIAL:
         return SPECIAL[name]
     if family in EVIDENCE_GAPS:
