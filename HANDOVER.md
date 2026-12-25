@@ -8,6 +8,8 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[UpPart #62](https://github.com/pzfreo/uppart/issues/62) reproduces a wrong solid for [spun imported cuts](diagnostics/spun-import/issue.md) on 0.2.1. The original four explicit cuts give 384 mm³. The spun cutter leaves 420 mm³. Do not apply the spin shortcut to imported tooth spaces.
+
 [Printer evidence](evidence/discovery/dec25/README.md#printer-assemblies-at-1152-utc) adds 64 public version 2 files without paired STEP. The [independent gear control](diagnostics/release021/README.md#gear-outline) has planar flanks. Retain the explicit elliptic patches.
 
 [Round 81](observed/families/coverage/README.md#partdown-2-round-81)
