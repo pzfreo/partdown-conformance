@@ -14,6 +14,8 @@ This merge incorporates the public evidence record from f7662f76 and the owner's
 
 ## Resume here
 
+Nested Partdown cutters now record their dependencies beside each case. Replay verifies child digests and rejects missing or symlinked children. All 13 transport tests passed. Two original projected cubic controls match the calculated volumes. The nine projected-prism pilots and separate contained-sweep controls are in progress. No pilot credit yet.
+
 [Public robot-arm evidence](evidence/discovery/dec25/README.md#public-robot-designs) verified thread-only bore geometry and circular selection. Filed PartUp #73 for recessed drilling, #74 for circular selection and #75 for rounding. Added evidence to #44 and #32. Indexed side orientation remains uncertain. These checks do not change Springcraft credit.
 
 [Small-radius unit slopes](observed/families/coverage/README.md#round-87-with-a-small-sphere-and-unit-slopes) verified one existing strict case in nine on 0.2.3. Five lacked STEP mass and three were refused in both modes. No expansion or new credit.

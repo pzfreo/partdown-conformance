@@ -56,7 +56,9 @@ Keep that sibling Partdown 2 source beside the entry in `file`.
 Compile the entry directly. It loads the cutter with `use` and
 `cut(import: …)`. Each case folder is self-contained. Replay checks
 the tool filename against the SHA-256 of its contents and rejects
-missing files and symlinks. The [placement controls](../diagnostics/attached-cutter/)
+missing files and symlinks. For nested cuts, keep every sibling in
+the same directory. Replay follows the generated imports recursively
+and checks each referenced filename and digest. The [placement controls](../diagnostics/attached-cutter/)
 give independent constructions. The published recording has no such
 dependencies.
 

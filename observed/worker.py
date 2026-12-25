@@ -414,6 +414,8 @@ class Program(str):
 
     def write_tool(self, folder):
         for name, text in {self.filename:self.tool, **self.additional}.items():
+            if isinstance(text, Program):
+                text.write_tool(folder)
             path = folder / name
             if path.is_symlink() or (path.exists() and path.read_text() != text):
                 raise ValueError("conflicting Partdown cutter")

@@ -133,6 +133,31 @@ class SuiteTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"invalid case cutter"):
             lookup(self.root)
 
+    def test_nested_cutters(self):
+        from record import Recorder, worker
+        examples = Path(__file__).resolve().parents[1]/"diagnostics/nested-cutter"
+        child = (examples/"notch.part").read_text()
+        name = "tool-"+hashlib.sha256(child.encode()).hexdigest()+".part"
+        window = (examples/"window.part").read_text().replace("notch.part",name)
+        tool = worker.Program(window,child)
+        frame = (examples/"frame.part").read_text().replace("window.part",
+                    "tool-"+hashlib.sha256(tool.encode()).hexdigest()+".part")
+        recorder = Recorder(self.root)
+        recorder.record({"op":"difference"},worker.Program(frame,tool),None)
+        recorder.finish()
+        self.assertEqual(len(lookup(self.root)),1)
+        target = self.root/name
+        self.assertEqual(target.read_text(),child)
+        target.write_text(child+" ")
+        with self.assertRaisesRegex(ValueError,"invalid nested cutter"):
+            lookup(self.root)
+        target.unlink()
+        with self.assertRaisesRegex(ValueError,"invalid nested cutter"):
+            lookup(self.root)
+        target.symlink_to(examples/"notch.part")
+        with self.assertRaisesRegex(ValueError,"invalid nested cutter"):
+            lookup(self.root)
+
     def test_missing(self):
         self.assertEqual(
             Replay(self.root).build({}, self.root, 0),

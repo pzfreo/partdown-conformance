@@ -3,6 +3,7 @@
 from hashlib import sha256
 import json
 import os
+import re
 from pathlib import Path
 import signal
 import subprocess
@@ -48,6 +49,20 @@ def invoke(command, source, output, timeout):
     raise ValueError("invalid driver response or inconsistent STEP output")
 
 
+def check_children(folder, parent, checked):
+    """Follow content-addressed Partdown imports inside an indexed cutter."""
+    for name in re.findall(r'part\("([^"]*)"\)', parent.read_text()):
+        if name in checked:
+            continue
+        path = folder / name
+        if (not re.fullmatch(r"tool-[0-9a-f]{64}\.part", name) or
+                path.is_symlink() or not path.is_file() or
+                name != "tool-" + sha256(path.read_bytes()).hexdigest() + ".part"):
+            raise ValueError("invalid nested cutter")
+        checked.add(name)
+        check_children(folder, path, checked)
+
+
 def lookup(folder):
     path = folder / "index.json"
     if not path.exists():
@@ -56,6 +71,7 @@ def lookup(folder):
     if index["case"] != folder.name:
         raise ValueError("wrong case index")
     records = {}
+    checked = set()
     for row in index["steps"]:
         key = row["request"]
         if row != records.setdefault(key, row):
@@ -82,6 +98,7 @@ def lookup(folder):
                         or tool != "tool-" + sha256(path.read_bytes()).hexdigest() + ".part"
                         or (folder / name).read_text().count('part("' + tool + '")') != 1):
                     raise ValueError("invalid case cutter")
+                check_children(folder, path, checked)
     return records
 
 
