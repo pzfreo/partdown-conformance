@@ -14,7 +14,7 @@ This merge incorporates the public evidence record from f7662f76 and the owner's
 
 ## Resume here
 
-[PartUp 0.2.4](diagnostics/release024/README.md) installed in a separate environment from the verified tagged Linux wheel. STEP import, wall exceptions, bounded solid offsets, closed splines and spline windows remain rejected. Longer helix exports under measurement. Keep existing trials on their original binary. The [fillet limit round](observed/rejections/fillets/selection.csv) passed all nine plus all 18 additional cases live and standalone on 0.2.4. No changes to the judge.
+[PartUp 0.2.4](diagnostics/release024/README.md) installed in a separate environment from the verified tagged Linux wheel. STEP import, wall exceptions, bounded solid offsets, closed splines and spline windows remain rejected. The 100, 101 and 128 turn sketch sweeps each yielded a single valid solid within 2 × 10⁻¹⁰ mm³ of Nπ/16. This verifies the requested #72 examples. The separate wire coil limit remains 100. Keep existing trials on their original binary. The [fillet limit round](observed/rejections/fillets/selection.csv) passed all nine plus all 18 additional cases live and standalone on 0.2.4. No changes to the judge.
 
 [Public edit review](evidence/discovery/edits/README.md) independently confirms Partdown 2 STEP import. The [PartUp guide](evidence/discovery/partup-reference.md) describes a subset. Version 0.2.3 rejects even its own sibling STEP. [Issue 80](https://github.com/pzfreo/partup/issues/80) includes a control, minimal input and geometry expectations. Retest native STEP separately when supported. Shell exceptions and bounded solid offsets remain open in #50 and #53. No geometry credit from language probes.
 

@@ -39,3 +39,31 @@ and PartUp [#80](https://github.com/pzfreo/partup/issues/80),
 [#53](https://github.com/pzfreo/partup/issues/53).
 [Closed spline](../closed-spline/loop.part) and [window](../spline-window/window.part)
 still fail on coincident endpoints and the standalone outline requirement.
+
+## Sketch helix sweeps
+
+[Release notes](https://github.com/pzfreo/partup/releases/tag/v0.2.4)
+describe a geometry budget for sketch sweeps. The separate wire coil
+limit remains 100. The [original #72 control](../transverse-helix/limit.md)
+keeps a horizontal disk of radius 0.25 mm at every height from 0 to N.
+Its volume is Nπ/16 mm³ by integration of the cross-sectional area.
+
+| Turns | Expected volume | Measured volume (mm³) |
+|---:|---:|---:|
+| 100 | 19.634954084936 | 19.634954084810 |
+| 101 | 19.831303625786 | 19.831303625661 |
+| 128 | 25.132741228718 | 25.132741228524 |
+
+Quiddity read each export as one geometrically valid solid without
+unresolved faces. These are diagnostic controls outside Springcraft.
+From the repository root, with the verified executable set above, run
+
+~~~sh
+cargo build --locked --release --manifest-path original/Cargo.toml --features observed --example oval_mass
+work=$(mktemp -d)
+for n in 100 101 128; do
+  sed "s/turns:101/turns:$n/" diagnostics/transverse-helix/long.part > "$work/$n.part"
+  "$PARTUP" build "$work/$n.part" -o "$work/$n.step" &&
+    original/target/release/examples/oval_mass "$work/$n.step"
+done
+~~~
