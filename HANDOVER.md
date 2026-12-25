@@ -8,6 +8,14 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Outer spindle reader isolation](diagnostics/outer-sheet/README.md)
+cleared all nine round 39 failures in a **diagnostic build only**.
+The independent control went from 865 disagreed and 234 ambiguous
+to zero of each. The original reader, judge and scores are unchanged.
+The local [reader handover](diagnostics/outer-sheet/reader-prompt.txt)
+is for Quiddity, separate from the UpPart issues. A versioned reader
+fix is needed before considering a new scoring baseline.
+
 [Open work](observed/families/coverage/open.csv) reconciles all 925
 remaining modelling IDs across 141 generators. The circular loft expansion
 passed live and replay. Combined remains **3,011/5,217**. The **853 isolated

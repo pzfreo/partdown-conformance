@@ -1,0 +1,12 @@
+Work in pzfreo/quiddity on the Haecceity STEP reader. Investigate false
+inner-sheet hits on analytic outer spindle faces in 0.7.3. A reproducer
+uses a DEGENERATE_TOROIDAL_SURFACE selecting the outer sheet, major radius
+0.00044314184272842283 mm and minor radius 4.430975285440407 mm, trimmed
+from the outside equator to the top. In its local frame cast a radial
+ray from (0,0,minor/2) in unit direction (0.6,0.8,0). The only positive
+exit is major + sqrt(3)*minor/2. The quartic also returns the excluded
+root sqrt(3)*minor/2 - major. Check both faces and classifier parity.
+Keep common axis roots, tangencies, ring and horn tori and existing
+inner-sheet rejection covered. Do not change tolerances. See the local
+diagnostics/outer-sheet in pzfreo/partdown-conformance for the independent
+control and prototype. Provide a versioned reader fix for revalidation.
