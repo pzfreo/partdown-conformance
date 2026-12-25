@@ -236,6 +236,9 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
+    if batch=="round96":
+        from families.axes import render
+        return render(req)
     if batch in ("round94","round95"):
         from families.projected_edges import render
         return render(req)

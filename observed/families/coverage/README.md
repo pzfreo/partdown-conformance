@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,417 isolated wins comprise the previous 343
-and 1,074 additional passes below. Of 1,729 combined unsupported IDs,
-1,370 now have a strict isolated win and 359 remain open. Another
+distinct strict wins outside the combined passes. The 1,420 isolated wins comprise the previous 343
+and 1,077 additional passes below. Of 1,729 combined unsupported IDs,
+1,373 now have a strict isolated win and 356 remain open. Another
 14 came from 14 refusals and 33 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 361 unresolved modelling cases.
-The historical family ledger contains 1,390 isolated wins because
+covers all 5,217 cases, leaving 358 unresolved modelling cases.
+The historical family ledger contains 1,393 isolated wins because
 27 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,484 IDs in the post-combined trials. A blank means no
+path for the 1,491 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -46,8 +46,8 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 361 open modelling IDs after round 95, 290 need language evidence,
-42 need translation work,
+Of 358 open modelling IDs after round 96, 290 need language evidence,
+39 need translation work,
 12 have compiler blockers and 17
 need infrastructure investigation. The [14 skew bevels](../../../diagnostics/skew-setbacks/README.md) require variable ruling lengths. The
 affine cones, helices, threads and lofts previously blocked on #18 and
@@ -149,6 +149,23 @@ original/target/release/examples/operation_inputs |
   python3 -B observed/families/check_uneven.py --small-unit observed/families/coverage/round87/small-unit
 python3 -B observed/families/expansion_audit.py --small-corner --middle-corner --small-unit
 ~~~
+
+## Partdown 2 round 96
+
+[Selection](../../../diagnostics/projected/axes.csv) · [Live](round96/live.csv) · [Standalone](round96/outcomes.csv) · [Audit](expansions96.csv)
+
+For the remaining pairs with three or more continued spans, separate
+tilted axes from coaxial pairs. Split the coaxial pairs by the sign
+of the second profile’s initial control angle. Choose the first, middle
+and last ID of each group.
+
+For coaxial prisms restrict both to the common axial interval before
+applying both sets of exterior cuts. All six failed when a redundant
+cutter missed the remaining stock. For tilted prisms compute B ∩ A
+as B minus the complement of A in a bounding box. These three passed
+live and standalone on 0.2.3. Independent checks on the 18 original
+operands gave maximum projection error below 3.69 × 10⁻¹² mm.
+Run `python3 -B observed/families/rims.py target/axes96 --pilot round96`.
 
 ## Partdown 2 round 95
 

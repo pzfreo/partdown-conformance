@@ -137,6 +137,8 @@ def blocker(r, controls):
         assert last=="refused" and name=="fillet-spline-against-spline"
         return COMPILER, "Convex seam contact crosses a tangent wall join. See PartUp #78 and diagnostics/projected/seam"
     if name=="spline-prisms":
+        if r["isolated_batch"]=="round96":
+            return TRANSLATION, "Common slab cut misses stock. Try the reversed nested complement in round 97"
         if i=="spline-prisms-b7f34ce861a18637":
             return INFRA, "Moved intersection exceeded 60 s live. Standalone passed. See round 93"
         if i=="spline-prisms-e208828cf6a3dadf":

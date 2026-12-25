@@ -113,6 +113,10 @@ def audit(index_only=False, generators=False, through=len(ROUNDS)):
     # Rounds grouped by geometry may cross the historical inventory.
     # Pin the exact old records for any such repeat, including failures.
     revisits = {
+        "round96": {
+            "spline-prisms-072cec4a05af8d48": ("round90", "unsupported"),
+            "spline-prisms-fa67760bb38a91b6": ("round90", "unsupported"),
+        },
         "round91": {
             "fillet-uneven-corners-4aff8497372797ce": ("round87", "refused"),
             "fillet-uneven-corners-a17c4708ebe6f8f2": ("round87", "fail"),
@@ -469,7 +473,7 @@ def audit(index_only=False, generators=False, through=len(ROUNDS)):
         outcomes = by_id(folder / "outcomes.csv")
         ids, extra = plan(name)
         assert outcomes.keys() == ids.keys()
-        if name in ("round92","round93","extend93","round94","round95"):
+        if name in ("round92","round93","extend93","round94","round95","round96"):
             live=by_id(folder/"live.csv")
             replay=by_id(folder/"replay.csv") if name=="round93" else outcomes
             assert live.keys()==replay.keys()==ids.keys()
@@ -518,7 +522,7 @@ def audit(index_only=False, generators=False, through=len(ROUNDS)):
                 from families.uneven import audit
                 audit(record,index.parent)
                 continue
-            if name in ("round92","round93","extend93","round94","round95"):
+            if name in ("round92","round93","extend93","round94","round95","round96"):
                 from families.projected import audit
                 audit(record,index.parent)
                 continue
