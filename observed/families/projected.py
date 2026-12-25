@@ -219,7 +219,15 @@ def audit(record,folder):
             assert text.count("cut(import: "+label+", origin: place(")==1
             assert tool==filename((folder/tool).read_text())
             visit(tool)
-        if 'part "Spline trimming tool"' in text:
+        if 'part "Roof tool"' in text or 'part "Roof chain"' in text:
+            assert not imports and text.count("spline([")==4
+            if 'part "Roof chain"' in text:
+                assert text.count("roof = cut(loft: [base,cap])")==1
+                assert text.count("trim = cut(endplan,depth:11)")==1
+                assert text.count("(edges(roof,trim,convex),")==1
+            else:
+                assert text.count(" = loft([base,cap])")==1
+        elif 'part "Spline trimming tool"' in text:
             assert not imports and text.count("spline([")==2
             assert text.count(" = loft([base,cap])")==1
             assert text.count(" = cut(limit,depth:") in (0,1)
@@ -229,9 +237,17 @@ def audit(record,folder):
                 if not imports:
                     validate(text)
                 else:
-                    assert text.count(" = cut(import: trimTool")==1
+                    if 'use cutter =' in text:
+                        assert text.count(" = cut(import: cutter,")==1
+                        assert text.count(" = extrude(")==1
+                    else:
+                        assert text.count(" = cut(import: trimTool")==1
                 return
-            assert text.count(" = extrude(")==1 and imports
+            second = record["case"].startswith("fillet-sloped-rim-") and "body1 = extrude(plan1," in text
+            if second:
+                assert 'part "Cubic prism"' in text
+                assert "r1_2 = r1_0 & r1_1" in text
+            assert text.count(" = extrude(")==1+int(second) and imports
             if 'part "Cubic prism"' in text:
                 assert text.count(" = cut(import: side")>=8
             else:
@@ -244,8 +260,12 @@ def audit(record,folder):
             continue
         if step["op"] in ("fillet","chamfer"):
             text=(folder/step["file"]).read_text()
-            assert text.count("  treatment = "+step["op"]+"(edges(near: ")==1
+            if record["steps"][0]["op"]=="slab" and 'part "Enclosure"' in text:
+                chain,=[p for p in folder.glob("tool-*.part") if 'part "Roof chain"' in p.read_text()]
+                assert chain.read_text().count("  treatment = "+step["op"]+"(edges(roof,trim,convex),")==1
+            else:
+                assert text.count("  treatment = "+step["op"]+"(edges(near: ")==1
         else:
-            assert step["op"] in ("extrude","union","difference","intersection")
+            assert step["op"] in ("slab","extrude","union","difference","intersection")
         visit(step["file"])
     assert visited=={p.name for p in folder.glob("*.part")}

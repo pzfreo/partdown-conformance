@@ -236,6 +236,15 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
+    if batch=="round98":
+        from families.ridge import render
+        return render(req)
+    if batch=="round97":
+        from families.projected import render
+        # Both operations commute. The difference keeps its original order.
+        if req.get("op") in ("intersection","union"):
+            req = dict(req,a=req["b"],b=req["a"])
+        return render(req, True)
     if batch=="round96":
         from families.axes import render
         return render(req)

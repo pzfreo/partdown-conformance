@@ -124,6 +124,18 @@ def blocker(r, controls):
         return EVIDENCE, "Bicubic height net curved in both directions. See diagnostics/curve-inventory"
     if name == "sweeps-spline" or name.endswith("-sweep-path-caps"):
         return EVIDENCE, "Nonplanar cubic path with prescribed section transport. See diagnostics/curve-inventory"
+    if r["isolated_batch"] in ("round97","extend96","extend97"):
+        if last=="timeout":
+            return INFRA, "Nested Boolean exceeded 60 s. See "+r["isolated_batch"]
+        return TRANSLATION, "Isolate the refused nested Boolean. See "+r["isolated_batch"]
+    if r["isolated_batch"] in ("round98","round99","extend99"):
+        if last=="timeout":
+            return INFRA, "Projected edge treatment exceeded 60 s. See "+r["isolated_batch"]
+        if "knot" in name:
+            return TRANSLATION, "Ambiguous point at the knot. Select the shared chain by feature names"
+        if name=="chamfer-spline-against-spline":
+            return TRANSLATION, "Isolate curved chamfer end contact beyond the end face. See round 98"
+        return TRANSLATION, "Isolate the sloped rim treatment. See round 99"
     if r["isolated_batch"]=="round95":
         if last=="timeout":
             return INFRA, "Boss fillet exceeded 60 seconds in both modes. See round 95"

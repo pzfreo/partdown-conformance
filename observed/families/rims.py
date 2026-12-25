@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 97))
+ROUNDS = tuple(f"round{i}" for i in range(1, 99))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend93": ("round93", 20),
@@ -579,6 +579,15 @@ SCALED = {
 
 
 GEOMETRY = {
+    "round98": {r["id"]:r["family"] for r in csv.DictReader(
+        (ROOT/"diagnostics/ridge/selection.csv").read_text().splitlines())}.__getitem__,
+    "round97": {
+        **{r["id"]:r["family"] for r in csv.DictReader(
+            (ROOT/"diagnostics/projected/axes.csv").read_text().splitlines())
+           if r["family"]!="Tilted axes"},
+        **{"spline-prisms-"+key:"Reversed union" for key in
+           ("5047af56fefb81d4","81015a3ee623fd46","d05aa952b1148e2b")},
+    }.__getitem__,
     "round96": {r["id"]:r["family"] for r in csv.DictReader(
         (ROOT/"diagnostics/projected/axes.csv").read_text().splitlines())}.__getitem__,
     "round95": {
@@ -985,7 +994,7 @@ def trial(folder, ids, mode, pilot, jobs=1):
         PARTUP=str(compiler),
     )
     pilot = EXPANSIONS.get(pilot, pilot)
-    if pilot in ("round19", "round20", "round21", "round28", "round30", "round38", "round47", "round51", "round58", "round62", "round63", "round64", "round65", "round66", "round67", "round68", "round69", "round70", "round71", "round72", "round73", "round74", "round76", "round79", "round80", "round81", "round82", "round83", "round89", "round90"):
+    if pilot in ("round19", "round20", "round21", "round28", "round30", "round38", "round47", "round51", "round58", "round62", "round63", "round64", "round65", "round66", "round67", "round68", "round69", "round70", "round71", "round72", "round73", "round74", "round76", "round79", "round80", "round81", "round82", "round83", "round89", "round90", "round98"):
         env["PARTDOWN_HEALING_TRIAL"] = "1"
         env["PARTDOWN_SECTIONS_TRIAL"] = "1"
     if pilot in ("round59", "round75"):

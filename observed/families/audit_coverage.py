@@ -113,6 +113,25 @@ def audit(index_only=False, generators=False, through=len(ROUNDS)):
     # Rounds grouped by geometry may cross the historical inventory.
     # Pin the exact old records for any such repeat, including failures.
     revisits = {
+        "round97": {
+            "spline-prisms-10c11419dd83630b": ("round96","refused"),
+            "spline-prisms-2dac118d578ab1d3": ("round96","refused"),
+            "spline-prisms-37e2f828116ea715": ("round96","refused"),
+            "spline-prisms-5047af56fefb81d4": ("round92","refused"),
+            "spline-prisms-6b020cd46796a72f": ("round96","refused"),
+            "spline-prisms-81015a3ee623fd46": ("extend93","refused"),
+            "spline-prisms-d05aa952b1148e2b": ("extend93","timeout"),
+            "spline-prisms-dcbf2418f8ed5c2a": ("round96","refused"),
+            "spline-prisms-f503bd5f1f4d9165": ("round96","refused"),
+        },
+        "round98": {
+        },
+        "round99": {
+            "chamfer-cut-across-a-knot-then-blended-3b1a967f227a4316": ("round98","refused"),
+            "chamfer-spline-against-spline-44106da53b9b3293": ("round98","refused"),
+            "chamfer-spline-against-spline-eb8cf57400a51386": ("round98","refused"),
+            "fillet-cut-across-a-knot-then-blended-236c07698fd0d140": ("round98","refused"),
+        },
         "round96": {
             "spline-prisms-072cec4a05af8d48": ("round90", "unsupported"),
             "spline-prisms-fa67760bb38a91b6": ("round90", "unsupported"),
@@ -473,7 +492,7 @@ def audit(index_only=False, generators=False, through=len(ROUNDS)):
         outcomes = by_id(folder / "outcomes.csv")
         ids, extra = plan(name)
         assert outcomes.keys() == ids.keys()
-        if name in ("round92","round93","extend93","round94","round95","round96"):
+        if name in ("round92","round93","extend93","round94","round95","round96","round97","round98","round99"):
             live=by_id(folder/"live.csv")
             replay=by_id(folder/"replay.csv") if name=="round93" else outcomes
             assert live.keys()==replay.keys()==ids.keys()
@@ -522,7 +541,7 @@ def audit(index_only=False, generators=False, through=len(ROUNDS)):
                 from families.uneven import audit
                 audit(record,index.parent)
                 continue
-            if name in ("round92","round93","extend93","round94","round95","round96"):
+            if name in ("round92","round93","extend93","round94","round95","round96","round97","round98","round99"):
                 from families.projected import audit
                 audit(record,index.parent)
                 continue
