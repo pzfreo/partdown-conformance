@@ -44,7 +44,83 @@ def stock(p):
     return source(p)
 
 
+def closed_round(p,t):
+    """Shell a dome or rounded drum and seal its opening."""
+    from math import dist, pi, tau
+    blank = 'partdown 2\npart "Sealed case" {\n}\n'
+    if p["kind"]=="sphere":
+        r = p["radius"]
+        require(0<t<r)
+        # Leave a straight skirt for the opening, then trim at the equator.
+        text = append(blank,plane(shifted(p,[0,0,-r])),rules.circle(r,0,0),
+                      "extrude({plan},"+num(2*r)+")")
+        text = text[:-2]+f"  dome = fillet(edges(body0.top,body0.sides),{num(r)})\n  cup = shell(open:body0.bottom,wall:{num(t)})\n}}\n"
+        text = append(text,plane(p),rules.circle(2*r,0,0),"cut({plan},depth:"+num(2*r)+")")
+        f = p["frame"]
+        support = place(f["origin"],[-y for y in f["y"]],f["x"])
+        u = r-t
+        lid = path([r,0],[0,-r,3*r/5,-4*r/5],[0,-u],[u,0,3*u/5,-4*u/5])
+        return append(text,support,lid,"revolve({plan},axis:y,at:0)")
+
+    require(p["kind"]=="revolve" and p["angle"]==tau and len(p["profile"])==1)
+    edges = p["profile"][0]
+    require(len(edges)==6)
+    first,last = [edges[i]["arc"] for i in (1,3)]
+    a,r = first["center"]
+    h = edges[4]["line"][0][1]
+    R = a+r
+    require(0<r<R and 0<t<R and 2*max(t,r)<h)
+    require(first["radius"]==last["radius"]==r and first["start"]==-pi/2
+            and last["start"]==0 and first["sweep"]==last["sweep"]==pi/2)
+    require(dist(last["center"],[a,h-r])<1e-9)
+    lines = [[[0,0],[a,0]],[[R,r],[R,h-r]],[[a,h],[0,h]],[[0,h],[0,0]]]
+    for i,ends in zip((0,2,4,5),lines):
+        require(all(dist(x,y)<1e-9 for x,y in zip(edges[i]["line"],ends)))
+    cylinder = dict(kind="cylinder",radius=R,height=h,frame=p["frame"])
+    if t>=r:
+        # The inner rounds have disappeared. Round only the sealed exterior.
+        text = shell(cylinder,dict(points=[],size=t))
+        lo,hi = [shifted(p,[R,0,z])["frame"]["origin"] for z in (0,h)]
+        return text[:-2]+f"  rims = fillet(edges(near: {vec(lo)}) + edges(near: {vec(hi)}),{num(r)})\n}}\n"
+    text = stock(cylinder)[:-2]+f"  rims = fillet(edges(body0.top,body0.sides) + edges(body0.bottom,body0.sides),{num(r)})\n  cup = shell(open:body0.top,wall:{num(t)})\n}}\n"
+    return append(text,plane(shifted(p,[0,0,h-t])),rules.circle(a,0,0),
+                  "extrude({plan},"+num(t)+")")
+
+
+def turned_shell(p,f):
+    """Retain both named end faces of the blank through the rotary cut."""
+    h,a,b,t = p["height"],p["bottom"],p["top"],f["size"]
+    require(h>2*t>0 and a>b>=0)
+    height = h if f["points"] else h-t
+    cap = "top"
+    if f["points"]:
+        require(len(f["points"])==1)
+        x,y,z = local(p,f["points"][0])
+        cap = "top" if abs(z-h)<1e-8 else "bottom"
+        require((cap=="top" or abs(z)<1e-8) and x*x+y*y<p[cap]**2)
+    slope = (a-b)/h
+    # Extend the cutter beyond both ends while staying off the axis.
+    pad = min(h/4,b/(2*slope)) if b else h/4
+    outer = 2*a
+    frame = p["frame"]
+    support = place(frame["origin"],[-v for v in frame["y"]],frame["x"])
+    text = stock(dict(kind="cylinder",frame=frame,height=height,radius=outer))
+    end = [[b-slope*pad,h+pad]] if b else [[0,h+pad],[0,h]]
+    contour = path([a+slope*pad,-pad],[3*a,-pad],[3*a,h+pad],*end)
+    text = append(text,support,contour,"cut({plan},axis:y,at:0)")
+    text = text[:-2]+f"  cup = shell(open:body0.{cap},wall:{num(t)})\n}}\n"
+    if not f["points"]:
+        lid = path([0,height],[b+slope*t,height],[b,h],[0,h])
+        text = append(text,support,lid,"revolve({plan},axis:y,at:0)")
+    return text
+
+
 def shell(p,f):
+    import os
+    if p["kind"]=="cone" and os.getenv("PARTDOWN_DIRECT_TAPER")=="turned":
+        return turned_shell(p,f)
+    if not f["points"] and p["kind"] in ("sphere","revolve"):
+        return closed_round(p,f["size"])
     kind = p["kind"]
     require(kind in ("box","cylinder","extrude","cone") and len(f["points"])<=2)
     t = f["size"]

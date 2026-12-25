@@ -1,0 +1,13 @@
+partdown 2
+part "Benchmark" {
+  sketch plan0 on place(origin:[0.0,0.0,0.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r0_0 = circle(r:5.004785693984927,center:[0,0])
+  }
+  body0 = extrude(plan0,2.022437779451248)
+  cup = shell(open:body0.top,wall:1.0914017849582804)
+  sketch plan1 on place(origin:[0.0,0.0,2.022437779451248],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r1_0 = circle(r:5.004785693984927,center:[0,0])
+  }
+  body1 = extrude(plan1,1.0914017849582804)
+  rims = fillet(edges(near: [5.004785693984927,0.0,0.0]) + edges(near: [5.004785693984927,0.0,3.1138395644095285]),0.8154118490461434)
+}

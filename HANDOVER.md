@@ -8,6 +8,9 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Direct variants](observed/direct/README.md) on 0.2.1 now have **1271/1305** strict passes in both modes. All 14 ball and puck shells passed with real shell and fitted lids. Filed [UpPart #67](https://github.com/pzfreo/uppart/issues/67) for radial wall thickness on a circular loft. The [independent controls](diagnostics/loft-wall/issue.md) compare the same frustum made with a revolved cut. No duplicate geometry credit.
+
+
 [Groove classification control](diagnostics/groove-classify/README.md)
 reproduces a point outside the analytically verified torus and beyond
 the sole trimmed ray hit that Quiddity 0.7.3 classifies inside. The

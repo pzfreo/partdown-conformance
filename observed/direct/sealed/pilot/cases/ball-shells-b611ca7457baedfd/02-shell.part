@@ -1,0 +1,17 @@
+partdown 2
+part "Sealed case" {
+  sketch plan0 on place(origin:[0.0,0.0,-3.431954399881601],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r0_0 = circle(r:3.431954399881601,center:[0,0])
+  }
+  body0 = extrude(plan0,6.863908799763202)
+  dome = fillet(edges(body0.top,body0.sides),3.431954399881601)
+  cup = shell(open:body0.bottom,wall:0.3440338280938542)
+  sketch plan1 on place(origin:[0.0,0.0,0.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r1_0 = circle(r:6.863908799763202,center:[0,0])
+  }
+  body1 = cut(plan1,depth:6.863908799763202)
+  sketch plan2 on place(origin:[0.0,0.0,0.0],z:[-0.0,-1.0,-0.0],x:[1.0,0.0,0.0]) {
+    r2_0 = path([3.431954399881601,0],arc([0,-3.431954399881601],through:[2.0591726399289607,-2.745563519905281]),line([0,-3.0879205717877465]),arc([3.0879205717877465,0],through:[1.8527523430726478,-2.4703364574301974]))
+  }
+  body2 = revolve(plan2,axis:y,at:0)
+}

@@ -1,0 +1,7 @@
+partdown 2
+part "Tapered sleeve" {
+  sketch low on xy(0) { first = circle(r:7,center:[0,0]) }
+  sketch high on xy(6) { last = circle(r:4,center:[0,0]) }
+  body = loft([low,high])
+  cup = shell(open:body.top,wall:1)
+}

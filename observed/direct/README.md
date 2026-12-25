@@ -7,8 +7,8 @@ geometry coverage. A second successful version earns no additional ID.
 
 ## Results on UpPart 0.2.1
 
-**1,257 of 1,291 distinct cases passed at 1e-7** during live generation
-and standalone replay. The 41 rounds used 369 pilot IDs and 922
+**1,271 of 1,305 distinct cases passed at 1e-7** during live generation
+and standalone replay. The 42 rounds used 378 pilot IDs and 927
 expansion IDs. 67 cases exercise two different commands, so the
 command rows overlap. The final column counts distinct operation
 files in strict cases, including transformed requests.
@@ -17,7 +17,7 @@ files in strict cases, including transformed requests.
 | --- | ---: | ---: | ---: |
 | Fillet | 848 | 840 | 1650 |
 | Chamfer | 207 | 207 | 544 |
-| Shell | 100 | 80 | 143 |
+| Shell | 114 | 94 | 171 |
 | Sketch offset | 147 | 140 | 260 |
 | Extrusion draft | 56 | 56 | 112 |
 
@@ -84,6 +84,7 @@ is a translation gap. Neither contributes to the strict totals.
 | [Cusps](cusps.csv) | [9/9](cusps/pilot/outcomes.csv) | [3/3](cusps/expand/outcomes.csv) | 12 fillet |
 | [Wider](wider.csv) | [8/9](wider/pilot/outcomes.csv) | [2/2](wider/expand/outcomes.csv) | 11 fillet |
 | [Ovals](ovals.csv) | [5/9](ovals/pilot/outcomes.csv) | [2/2](ovals/expand/outcomes.csv) | 8 fillet, 1 fillet+shell, 2 shell |
+| [Sealed](sealed.csv) | [9/9](sealed/pilot/outcomes.csv) | [5/5](sealed/expand/outcomes.csv) | 14 shell |
 
 More examples using [offset](parallels/pilot/cases/offset-cones-to-apex-3875dabc2acac1d0/02-offset.part) and [draft](drafts/pilot/cases/closing-drafts-64f793a18369079a/02-draft.part). The operations column counts attempts.
 A dash means no group qualified for expansion. The first circular
@@ -114,6 +115,15 @@ whether the parallel closes the central hole. Each has its own triple.
   selectors. The nine stepped trials exercise the proximity selector
   rejected in [#64](../../diagnostics/shell-face/README.md). One
   rotated box has an unresolved directional face name. See the [checks and sources](../../diagnostics/direct-operations/README.md).
+  For a ball of radius R, fillet the top of a cylinder spanning
+  [−R,R] by R. Shell from the open bottom and trim away the skirt at
+  the equator. Seal it with a revolved hemispherical lid of radii R
+  and R−t. For a drum with rim radius r and wall t < r, shell the
+  rounded blank and replace the missing planar cap with a disk of
+  thickness t. Both inner and outer quarter circles have the same
+  centre, so the disk radius is the drum radius minus r. At t ≥ r
+  the inner rounds vanish. Shell and seal the cylinder first, then
+  round only its exterior. This preserves a sharp cylindrical cavity.
 * **Offset.** Call the documented planar offset function. For solids
   of revolution, in a meridian the closest point on a ring is at the
   same azimuth. Distance therefore reduces to distance in the (r,z)
