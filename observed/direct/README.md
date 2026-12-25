@@ -1,0 +1,71 @@
+# Direct Partdown 2 operation variants
+
+These tests ask a compiler to perform an operation that an existing
+Springcraft program may express by constructing its result. Each case
+retains its original ID and judge. Keep these outcomes separate from
+geometry coverage. A second successful version earns no additional ID.
+
+## What each program exercises
+
+* **Fillet and chamfer.** Extrude the original straight-sided outline.
+  Apply one finish to the precise Springcraft witnesses, including the
+  full sum of edge selections for simultaneous edits. Witness positions
+  and sizes are taken from the modelling request. No rounded vertices
+  or bevels are precomputed.
+* **Shell.** Open the specified cap with a positive wall thickness.
+  For a sealed box or cylinder, shell an extrusion shorter by one wall
+  thickness, then add that thickness back as a lid. This tests an open
+  shell followed by an additive feature. It does not establish a
+  closed-shell command. See the [checks and sources](../../diagnostics/direct-operations/README.md).
+* **Offset.** Call the documented planar offset function. For solids
+  of revolution, in a meridian the closest point on a ring is at the
+  same azimuth. Distance therefore reduces to distance in the (r,z)
+  plane. Offset the full symmetric axial profile and intersect it with
+  r ≥ 0. A torus needs only the positive-radius generating disk, since
+  the negative copy cannot be nearer. Revolve the retained region.
+  For a convex prism extend the offset footprint by the distance d at
+  both ends and round both rims by d. At height u past either end this
+  leaves the footprint grown by √(d²−u²), the parallel solid's section.
+  This tests sketch offset plus solid operations. No solid offset call
+  is inferred from the sketch syntax.
+* **Draft.** Use the [Partdown 2 draft argument](../../diagnostics/placed-draft/README.md)
+  on an extrusion. Each selected side advances z tan α. Pad unselected
+  sides beyond the maximum run and trim to the original footprint.
+  For opposing sides that meet early, or a moved frame, use a drafted
+  tool per side. In the inward coordinate of that side the reversed
+  tool covers x ≤ (h+1)tan α − (h+1−z)tan α = z tan α. Its other
+  three walls remain outside the stock. Each cutting tool is a
+  sibling Partdown file identified by its SHA-256 digest. Use both
+  files together. The version 3 standalone draft form is excluded.
+
+## Reproduction
+
+Use the [pinned compiler](../../diagnostics/release021/README.md) for
+the recorded version. From the repository root build the unchanged
+Springcraft adapter and driver as described in [suite](../../suite/README.md).
+Set UPPART to the executable's absolute path. Choose a manifest and
+a fresh output directory. For example
+
+```sh
+python3 -B observed/direct/exercise.py observed/direct/prisms.csv target/direct-prisms pilot
+python3 -B observed/direct/exercise.py observed/direct/prisms.csv target/direct-prisms expand
+```
+
+The pilot selects nine IDs, three per group. Expansion selects only
+remaining members of groups with three strict passes. Each run checks
+the programs for the requested operation, replays them without a
+translator, and requires agreement on outcome and tier for every ID.
+The timeout is 60 seconds. The original judge compares at 1e-7.
+
+The [inventory script](inventory.py) scans the combined archives,
+preferring an isolated strict pass when one exists. It counts distinct
+edit files for each ID and operation. Repeated requests for the same
+file count once. A call count measures files containing the operation,
+not how many times it was invoked inside each one. A command used in a
+different request, for example a stock fillet before offset, is not a
+direct variant of that offset. Blank variant fields indicate no
+recorded trial. Regenerate the comparison with
+
+```sh
+python3 -B observed/direct/inventory.py > target/direct-coverage.csv
+```

@@ -1,0 +1,178 @@
+"""Operation tests. Never replace a requested finish by its resulting profile."""
+from families.contacts import append
+from families.followup import require
+from families.pivot import path
+from solids import local, shifted
+from translate import num, place, vec
+from worker import Gap, rules, source
+
+
+def plane(p):
+    f = p["frame"]
+    return place(f["origin"],f["z"],f["x"])
+
+
+def stock(p):
+    if p.get("kind")=="extrude":
+        loops = p["profile"]
+        if len(loops)==1 and all("line" in edge for edge in loops[0]):
+            vertices = [e["line"][0] for e in loops[0]]
+            require([e["line"][1] for e in loops[0]]==vertices[1:]+vertices[:1])
+            blank = 'partdown 2\npart "Prism" {\n}\n'
+            return append(blank,plane(p),path(*vertices),"extrude({plan},"+num(p["height"])+")")
+    return source(p)
+
+
+def shell(p,f):
+    kind = p["kind"]
+    require(kind in ("box","cylinder","extrude") and len(f["points"])<=1)
+    t = f["size"]
+    h = p["size"][2] if kind=="box" else p["height"]
+    require(t>0)
+    if f["points"]:
+        z = local(p,f["points"][0])[2]
+        require(min(abs(z),abs(z-h))<1e-8)
+        cap = "top" if abs(z-h)<1e-8 else "bottom"
+        base = stock(p)
+    else:
+        # Leave one wall thickness for the lid. The shell floor still
+        # starts at the stock origin, so the sealed cavity spans [t,h-t].
+        require(kind in ("box","cylinder") and h>2*t)
+        cap = "top"
+        if kind=="box":
+            w,d,_ = p["size"]
+            base = stock(dict(p,size=[w,d,h-t]))
+            lid = rules.rect(w,d,w/2,d/2)
+        else:
+            base = stock(dict(p,height=h-t))
+            lid = rules.circle(p["radius"],0,0)
+    text = base[:-2]+f"  cup = shell(open:body0.{cap},wall:{num(t)})\n}}\n"
+    if not f["points"]:
+        text = append(text,plane(shifted(p,[0,0,h-t])),lid,"extrude({plan},"+num(t)+")")
+    return text
+
+
+def render(req):
+    op = req.get("op")
+    if req.get("action")=="draft":
+        return draft(req["a"],req["points"],req["values"])
+    if req.get("action")=="offset":
+        d, = req["values"]
+        return offset(req["a"],d)
+    if not op:
+        return stock(req)
+    if op in ("fillet","chamfer","shell"):
+        f = req["feature"]
+        require(op==f["act"] and f["size"]>0)
+        if op=="shell":
+            return shell(req["a"],f)
+        require(f["points"])
+        edges = " + ".join("edges(near: "+vec(pt)+")" for pt in f["points"])
+        return stock(req["a"])[:-2]+f"  finish = {op}({edges},{num(f['size'])})\n}}\n"
+    raise Gap("no direct command for this request")
+
+
+def offset(p,d):
+    """Use a true planar parallel in the meridian or the transverse sketch."""
+    require(d>0)
+    k = p["kind"]
+    f = p["frame"]
+    if k in ("box","extrude"):
+        if k=="box":
+            w,b,h = p["size"]
+            region = rules.rect(w,b,w/2,b/2)
+        else:
+            h = p["height"]
+            require(len(p["profile"])==1)
+            edges = p["profile"][0]
+            require(all("line" in e for e in edges))
+            vertices = [e["line"][0] for e in edges]
+            require([e["line"][1] for e in edges]==vertices[1:]+vertices[:1])
+            for a,b in zip(vertices,vertices[1:]+vertices[:1]):
+                require(all((b[0]-a[0])*(v[1]-a[1])-(b[1]-a[1])*(v[0]-a[0])>=-1e-10
+                            for v in vertices))
+            region = path(*vertices)
+        support = plane(shifted(p,[0,0,-d]))
+        end = [f"  block = extrude(plan,{num(h+2*d)})",
+               f"  upper = fillet(edges(block.top,block.sides),{num(d)})",
+               f"  lower = fillet(edges(block.bottom,block.sides),{num(d)})"]
+        trim = []
+    else:
+        support = place(f["origin"],[-y for y in f["y"]],f["x"])
+        if k=="sphere":
+            span = p["radius"]
+            region = rules.circle(span,0,0)
+        elif k=="torus":
+            span = p["major"]+p["minor"]
+            region = rules.circle(p["minor"],p["major"],0)
+        elif k=="cylinder":
+            h,r = p["height"],p["radius"]
+            span = h+r
+            region = rules.rect(2*r,h,0,h/2)
+        else:
+            require(k=="cone")
+            a,b,h = p["bottom"],p["top"],p["height"]
+            span = a+b+h
+            low = [[-a,0],[a,0]] if a else [[0,0]]
+            high = [[b,h],[-b,h]] if b else [[0,h]]
+            region = path(*low,*high)
+        extent = span+d+1
+        trim = ["    window = "+rules.rect(extent,2*extent,extent/2,0),
+                "    meridian = parallel & window"]
+        end = ["  result = revolve(plan,axis:y,at:0)"]
+    return "\n".join(['partdown 2','part "Parallel body" {',
+                      f"  sketch plan on {support} {{","    outline = "+region,
+                      f"    parallel = offset(outline,{num(d)})",*trim,"  }",*end,"}",""])
+
+
+def draft(p,points,values):
+    """Extrude with draft on chosen sides, trimming excess on the others."""
+    from math import degrees, tan
+    from families import imported
+    from families.contacts import AXES
+    from solids import box_faces, draft_planes
+    from worker import Program
+
+    # Validate the pull, neutral plane, angle and all supplied side witnesses.
+    require(list(draft_planes(p,points,values)))
+    faces = sorted(box_faces(p,points))
+    w,b,h = p["size"]
+    t = tan(values[6])
+    angle = num(degrees(values[6]))
+    closing = [size/(t*n) for i,size in enumerate((w,b))
+               if (n:=sum(j==i for j,_ in faces))]
+    height = min(h,1.25*min(closing))
+    margin = 2*height*t+1
+    low = [0 if (i,0) in faces else -margin for i in range(2)]
+    high = [size if (i,1) in faces else size+margin for i,size in enumerate((w,b))]
+    if p["frame"]==dict(AXES,origin=[0,0,0]) and all(y-x>2*height*t for x,y in zip(low,high)):
+        sizes = [y-x for x,y in zip(low,high)]
+        center = [(x+y)/2 for x,y in zip(low,high)]
+        region = rules.rect(*sizes,*center)
+        text = append('partdown 2\npart "Drawn block" {\n}\n',"xy(0)",region,
+                      "extrude({plan},"+num(height)+",draft:"+angle+" deg)")
+        if len(faces)<4:
+            text = append(text,"xy(0)",rules.rect(w,b,w/2,b/2),"cut({plan},outside:true)")
+        return text
+
+    # Opposing faces can meet before the extrusion ends. Trim the stock
+    # with a reversed drafted prism per witness instead of extruding
+    # through a zero-width section. Each tool has one active boundary.
+    z0 = h+1
+    xmax = z0*t
+    reach = (h+2)*t+w+b+2
+    region = rules.rect(reach+xmax,2*reach,(xmax-reach)/2,0)
+    tool = append('partdown 2\npart "Draw tool" {\n}\n',"xy(0)",region,
+                  "extrude({plan},"+num(h+2)+",draft:"+angle+" deg)")
+    text = stock(p)[:-2]+'  use wedge = part("'+imported.filename(tool)+'")\n'
+    for j,(axis,side) in enumerate(faces):
+        o = [0,0,z0]
+        o[axis] = side*p["size"][axis]
+        f = shifted(p,o)["frame"]
+        x = [(1-2*side)*v for v in f["xy"[axis]]]
+        z = [-v for v in f["z"]]
+        q = dict(frame=dict(origin=f["origin"],x=x,y=rules.cross(z,x),z=z))
+        inv = place(local(q,[0,0,0]),[q["frame"][k][2] for k in "xyz"],
+                    [q["frame"][k][0] for k in "xyz"])
+        text += f"  side{j} = cut(import: wedge, origin: {inv})\n"
+    return Program(text+"}\n",tool)

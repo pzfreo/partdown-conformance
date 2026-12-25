@@ -8,6 +8,8 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Direct operation trials](observed/direct/README.md) have three manifests covering 195 candidates. Each group needs a strict triple before expansion. The first seven completed round 82 IDs have no new passes. Both helical gears and both pair unions timed out. Two sleeves and a ring chamfer still give ambiguous point classifications. Both 128-turn IDs are running. No round 82 or direct-command credit yet.
+
 [Draft evidence and controls](diagnostics/placed-draft/README.md) establish the Partdown 2 extrude draft argument. Filed [UpPart #63](https://github.com/pzfreo/uppart/issues/63) for the identity frame. Use XY for the direct draw and an inverted local tool for arbitrary placements. The standalone draft call is evidenced only in version 3.
 
 [Setback control](diagnostics/setback/README.md) gives an independent route for 20 ordinary circular setbacks. Volume and area agree on 0.2.1. The construction requires a future pilot after the direct-command variants and earns no direct-command credit.

@@ -75,7 +75,11 @@ if __name__ == "__main__":
         from families.contacts import render
 
         Recorder.render = staticmethod(render)
-    if os.getenv("PARTDOWN_COVERAGE_TRIAL"):
+    if os.getenv("PARTDOWN_COVERAGE_TRIAL") == "direct":
+        from direct.operations import render
+
+        Recorder.render = staticmethod(render)
+    elif os.getenv("PARTDOWN_COVERAGE_TRIAL"):
         from families.followup import render
 
         Recorder.render = staticmethod(render)

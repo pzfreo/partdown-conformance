@@ -1,0 +1,104 @@
+"""Record and independently replay operation-specific variants of Springcraft IDs."""
+import argparse
+from collections import Counter, defaultdict
+import csv
+import json
+from hashlib import sha256
+import os
+from pathlib import Path
+import re
+import sys
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0,str(ROOT/"suite"))
+from run import ADAPTER, batch, inventory, write  # noqa: E402
+
+
+def read(path):
+    with path.open(newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def audit(folder, rows, results):
+    assert set(results)=={r["id"] for r in rows}=={p.name for p in (folder/"cases").iterdir()}
+    for r in rows:
+        root = folder/"cases"/r["id"]
+        index = json.loads((root/"index.json").read_text())
+        assert index["case"]==r["id"]
+        command = r["command"]
+        seen = set()
+        edits = 0
+        for step in index["steps"]:
+            if "file" not in step:
+                assert "unsupported" in step and results[r["id"]][0]!="pass"
+                continue
+            seen.add(step["file"])
+            text = (root/step["file"]).read_text()
+            assert text.startswith("partdown 2\n")
+            if "tool" in step:
+                tool = (root/step["tool"]).read_text()
+                assert step["tool"]=="tool-"+sha256(tool.encode()).hexdigest()+".part"
+                assert f'part("{step["tool"]}")' in text and "cut(import: wedge," in text
+                assert tool.startswith("partdown 2\n")
+                text += tool
+                seen.add(step["tool"])
+            if step["op"]==command:
+                edits += 1
+                if command=="draft":
+                    assert re.search(r"= extrude\(plan\d+,[-.0-9]+,draft:[.0-9]+ deg\)",text)
+                else:
+                    assert re.search(r"^ +\w+ = "+command+r"\(",text,re.M)
+        assert seen=={p.name for p in root.glob("*.part")}
+        if results[r["id"]][0]=="pass":
+            assert edits and results[r["id"]][1]=="1e-7"
+
+
+def run(manifest, root, phase):
+    items = inventory(ROOT/"suite")
+    rows = read(manifest)
+    assert len({r["id"] for r in rows})==len(rows)
+    assert all(not items[r["id"]]["excluded"] for r in rows)
+    pilots = [r for r in rows if r["phase"]=="pilot"]
+    assert sorted(Counter(r["family"] for r in pilots).values())==[3,3,3]
+    if phase=="pilot":
+        chosen = pilots
+    else:
+        verdict = {r["id"]:(r["outcome"],r["result"]) for r in read(root/"pilot"/"outcomes.csv")}
+        audit(root/"pilot",pilots,verdict)
+        wins = Counter(r["family"] for r in pilots if verdict[r["id"]]==("pass","1e-7"))
+        chosen = [r for r in rows if r["phase"]=="expand" and wins[r["family"]]==3]
+    if not chosen:
+        print("No qualified additions")
+        return
+    folder = (root/phase).resolve()
+    folder.mkdir(parents=True)
+    ids = sorted(r["id"] for r in chosen)
+    env = dict(os.environ,PARTDOWN_CASES=str(folder/"cases"),PARTDOWN_TIMEOUT="60",
+               PARTDOWN_COVERAGE_TRIAL="direct")
+    assert not any(env.get(k) for k in ("PARTDOWN_OCCT_POINTS","UPPART_POINT_EDGES",
+                   "PARTDOWN_FAMILY_PILOT","PARTDOWN_SECTIONS_TRIAL","PARTDOWN_HEALING_TRIAL",
+                   "PARTDOWN_CONTACTS_TRIAL"))
+    live = batch(ids,dict(env,PARTDOWN_SUITE_MODE="record"),env["UPPART"],"3.1.1",folder)
+    audit(folder,chosen,live)
+    print("live",Counter(v[:2] for v in live.values()),flush=True)
+    driver = json.dumps([str(ADAPTER.with_name("uppart-driver"))])
+    replay = batch(ids,dict(env,PARTDOWN_SUITE_MODE="replay"),driver,"3.1.1",folder)
+    audit(folder,chosen,replay)
+    assert all(live[i][:2]==replay[i][:2] for i in ids)
+    write(folder,items,replay)
+    groups = defaultdict(Counter)
+    for r in chosen:
+        groups[r["family"]][replay[r["id"]][1]] += 1
+    print("verified",dict(groups),flush=True)
+
+
+if __name__=="__main__":
+    if not __debug__:
+        raise RuntimeError("enable assertions")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("manifest",type=Path)
+    parser.add_argument("output",type=Path)
+    parser.add_argument("phase",choices=("pilot","expand"))
+    args = parser.parse_args()
+    run(args.manifest,args.output,args.phase)
