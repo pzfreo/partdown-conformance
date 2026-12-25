@@ -8,6 +8,8 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+The [14 unequal chamfers](diagnostics/unequal/README.md) have a 2:1 ratio and skew contact lines. Parallel and homothetic rulings failed the numerical screen. No scores changed. Filed [UpPart #22](https://github.com/pzfreo/uppart/issues/22) with an [independent pair](diagnostics/ring-seam/issue.md) where a remote change of meridian switches a root fillet between refusal and success. Repeated with fresh output paths. Build success alone leaves geometry unverified.
+
 [Round 60](observed/families/coverage/README.md#partdown-2-round-60)
 added seven strict passes on c310fa9. Six pilot wins and the final crowned bar replayed at 1e-7. The three perpendicular ring cases remain uncredited. All 93 requests have standalone files.
 Combined remains **3,011/5,217**. The **1,075 isolated wins** comprise
