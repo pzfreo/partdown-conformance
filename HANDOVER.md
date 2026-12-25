@@ -14,6 +14,8 @@ This merge incorporates the public evidence record from f7662f76 and the owner's
 
 ## Resume here
 
+[Paraboloid pole](diagnostics/pole/README.md) verified the first spline interval by an independent derivative solve. Maximum station error 3.41 × 10⁻¹⁴ mm and maximum placed residual 5.11 × 10⁻¹⁵ mm. Round 106 pole pilots recovered all three round 80 refusals live and standalone. The other three pole IDs are running in target/x106. Reverse placement and timed prisms are the remaining six pilots in target/r106. The two twisted sweeps in target/r103/Helicalsweeps passed live but the helical gear timed out. Replay is pending. All remain separate from the reconciled ledger through 102. No full run or further push.
+
 [All 14 turned spline rims](diagnostics/extended/README.md#standalone-results-on-024) now have strict passes in both modes. Round 105 was 9/9 plus 2/2 in expansion, joining the three lower fillets in round 104. Input-only regeneration and independent geometric checks covered all 20 records including the six tapered refusals. One tapered retry from round 90, no repeated wins. Raw records archived separately while the round 103 helical group runs. Do not add these to the through-102 count twice.
 
 An independent padded first-interval control now gives a parabolic pole without the window in PartUp #55. Full unplaced stock measured 804.2477193189902 mm³ (256π) and small standalone tips matched 4πh² at the three cut heights. Check real placed stock and Boolean paths in the next nine.

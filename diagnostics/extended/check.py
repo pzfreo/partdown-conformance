@@ -34,22 +34,22 @@ def tangent(points):
     return vector(*zip(weights, points[:4]))
 
 
-def segments(points):
+def segments(points, count=8):
     lengths = list(map(dist, points, points[1:]))
-    assert len(lengths) == 7 and min(lengths) > 0
+    assert len(lengths) == count - 1 and min(lengths) > 0
     slopes = [
         vector((1 / h, b), (-1 / h, a)) for a, b, h in zip(points, points[1:], lengths)
     ]
     # Solve the complete C2 system with endpoint slopes by elimination.
-    m = [[0.0] * 8 for _ in points]
+    m = [[0.0] * count for _ in points]
     m[0][0] = m[-1][-1] = 1
     rhs = [tangent(points)]
     for j, (a, b) in enumerate(zip(lengths, lengths[1:])):
         m[j + 1][j : j + 3] = [b, 2 * (a + b), a]
         rhs.append(vector((3 * b, slopes[j]), (3 * a, slopes[j + 1])))
     rhs.append(vector((-1, tangent(points[::-1]))))
-    for j in range(8):
-        for k in range(8):
+    for j in range(count):
+        for k in range(count):
             if j != k and m[k][j]:
                 q = m[k][j] / m[j][j]
                 m[k] = [a - q * b for a, b in zip(m[k], m[j])]

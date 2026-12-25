@@ -1,0 +1,11 @@
+partdown 2
+part "Pole" {
+  sketch base on xy(-0.5) { outline = circle(r:8) }
+  blank = extrude(base,8.5)
+  use trim0 = part("trim0.part")
+  wall0 = cut(import: trim0, origin: place(origin:[0,0,0],z:[0,0,1],x:[1,0,0]))
+  use trim1 = part("trim1.part")
+  wall1 = cut(import: trim1, origin: place(origin:[0,0,0],z:[0,0,1],x:[1,0,0]))
+  use trim2 = part("trim2.part")
+  wall2 = cut(import: trim2, origin: place(origin:[0,0,0],z:[0,0,1],x:[1,0,0]))
+}
