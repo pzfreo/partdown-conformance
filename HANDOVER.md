@@ -8,6 +8,8 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[UpPart #60](https://github.com/pzfreo/uppart/issues/60) documents a capacity boundary with [independent rectangular rails](diagnostics/history-bound/issue.md). 512 pads build, 513 are rejected. In the same nine round 80 pilots the pinion, internal gear and lightened gear have strict results in both modes. Repeating the same [cutter](diagnostics/spun-cut/notch.part) at different [placements](diagnostics/spun-cut/slots.part) gave the predicted 408 mm³. The spur wheel passed live with this reduction and is replaying. No provisional additions to the ledger.
+
 The [curve inventory](diagnostics/curve-inventory/README.md) checks 260 open IDs offline. It separates 138 periodic profiles, 35 nonplanar paths, 79 height nets curved in both parameters and eight extruded double-knot cubic ridges. No diagnostic credit. Round 80 is in progress with six gear IDs and three tips. The pinion passed live, awaiting replay.
 
 [Round 79](observed/families/coverage/README.md#partdown-2-round-79)
