@@ -115,3 +115,15 @@ has an [independent sleeve and controls](closed-rim/issue.md) showing
 the limitation at a smooth subdivision. The tapered loft fillets also
 failed but with a different diagnostic. Simple loft controls succeeded,
 so there is no independent attribution for those cases yet.
+
+## Splitting a parabolic wall
+
+[PartUp #88](https://github.com/pzfreo/partup/issues/88) isolates the
+effect of a join on a tapered wall. [Original examples and reproduction
+instructions](parabolic/issue.md) include the two stocks. The joined
+stock refuses both top edits. A single symmetric parabolic cutter
+permits both. The same volume integral applies to the two stocks.
+Run `python3 -B diagnostics/extended/check_parabola.py` to check the
+four stations on each of the two retained spans at both section heights.
+The maximum residual was below 1.61 × 10⁻¹⁴ mm. This isolates a compiler
+limitation but does not establish the cause of every tapered refusal.

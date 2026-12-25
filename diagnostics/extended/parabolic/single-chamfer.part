@@ -1,0 +1,8 @@
+partdown 2
+part "Canopy" {
+  sketch plan on xy(0) { slab = rect(4,14,center:[0,6]) }
+  blank = extrude(plan,10)
+  use left = part("whole.part")
+  north = cut(import: left, origin: place(origin:[0,0,0],z:[0,0,1],x:[1,0,0]))
+  finish = chamfer(edges(near: [0.6,5.955,10]),0.5)
+}

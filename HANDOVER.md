@@ -14,6 +14,8 @@ This merge incorporates the public evidence record from f7662f76 and the owner's
 
 ## Resume here
 
+[PartUp #88](https://github.com/pzfreo/partup/issues/88) reproduces two edit failures on an original split parabolic wall. Both unedited volumes agree with the integral to within 3 × 10⁻¹¹ mm³. The matching single cutter admits both edits. See [checks](diagnostics/extended/README.md#splitting-a-parabolic-wall). In round 105 both ordered and equal chamfer groups now pass all four cases apiece live and standalone. The second witnesses were independently verified on the plate or halfway along the matching cubic. Raised fillets are three strict live with replay pending. Count these only after ledger integration.
+
 [Round 102](observed/families/coverage/README.md#partdown-2-round-102) added one strict common-interval intersection on 0.2.4. Retain the standalone timeout for b7f34ce861a18637 despite the live pass. The cumulative position is **4,808/5,217 (92.16%)**, with 4,615 strict passes, 187 required refusals and six NIST validity results. Open counts are 318 modelling, 29 exchange and 62 rejection. Published results remain unchanged.
 
 Round 103 is still running the two twisted sweep measurements. Round 104 finished with three strict turned fillets and six refused tapered edits in both modes. Round 105 has six strict chamfer pilots in both modes and a strict fourth equal-setback result. The final ordered setback and raised fillets are in progress. Keep these separate pending ledger reconciliation.

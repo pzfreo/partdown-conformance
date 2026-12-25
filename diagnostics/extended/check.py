@@ -130,8 +130,18 @@ def check_cap(path, controls, height, feature):
             planar = wall = feature["size"]
             if operation == "chamfer_two":
                 (wall,) = feature["radii"]
-                if abs(feature["points"][1][2] - height) > 1e-10:
+                x, y, z = feature["points"][1]
+                radius = hypot(x, y)
+                if abs(z - height) > 1e-10:
+                    # The two wall witnesses lie halfway along opposite spans.
+                    station = 6.5 if sigma > 0 else 1.5
+                    assert dist(original(controls, station), (radius, z)) < 1e-11
+                    assert (height - z) * sigma > 0
                     wall, planar = planar, wall
+                else:
+                    # On the exposed plate, inside the raised ring's inner rim.
+                    assert sigma < 0 and s < 0 and radius < edge[0]
+                    assert "plate = extrude(base,3)" in text
             assert dist(top, (edge[0] - s * sigma * planar, height)) < 1e-11
             assert abs(dist(p, edge) - wall) < 1e-11 and sigma * (height - p[1]) > 0
             continue

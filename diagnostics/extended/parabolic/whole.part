@@ -1,0 +1,6 @@
+partdown 2
+part "Tool" {
+  sketch base on xy(-1) { edgebase = path([-5.2,10.4468],spline([[0.0,10.3168],[5.2,10.4468]]),line([8,17]),line([-8,17])) }
+  sketch top on xy(11) { edgetop = path([-2.8,5.6252],spline([[0.0,5.5552],[2.8,5.6252]]),line([8,17]),line([-8,17])) }
+  blank = loft([base,top])
+}
