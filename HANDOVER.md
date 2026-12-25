@@ -8,6 +8,9 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Direct variants](observed/direct/README.md) on 0.2.1 now have **762/780** strict passes in both modes. All 36 curved-edge variants and 34 of 35 limit trials passed. A tiny remaining cap at b88486fc29762cee returned ambiguous B15. No duplicate geometry credit.
+
+
 [Round 83](observed/families/coverage/README.md#partdown-2-round-83)
 closed all 20 ordinary circular setbacks with an independent tangent patch. All nine pilots and 11 additional IDs passed at 1e-7 live and on standalone replay.
 Combined remains **3,011/5,217**. The **1,321 isolated wins** comprise
@@ -16,9 +19,9 @@ Combined remains **3,011/5,217**. The **1,321 isolated wins** comprise
 Across records **4,332 distinct IDs** have credit including 12 permitted refusals. There are 457 remaining modelling gaps.
 
 [Direct variants](observed/direct/README.md) on UpPart 0.2.1 cover
-**709 distinct IDs**. All 15 nine-case rounds and their qualified
-expansions are archived with **692 strict passes**, 14 refusals
-and three B15 failures. The [command inventory](observed/direct/coverage.csv)
+**780 distinct IDs**. All 17 nine-case rounds and their qualified
+expansions are archived with **762 strict passes**, 14 refusals
+and four B15 failures. The [command inventory](observed/direct/coverage.csv)
 counts 60 IDs under two commands. No duplicate geometry credit.
 All 56 drafts and all 20 successive offsets passed. The first
 root-offset run disagreed over refusal labels. The direct recorder
@@ -34,7 +37,7 @@ translation. The same nine IDs then agreed in both modes. All
   refusal on a tilted box needs evidence about the right selector.
 * [UpPart #65](https://github.com/pzfreo/uppart/issues/65) covers
   four [disappearing arcs](diagnostics/arc-offset/README.md).
-  Two spindle offsets and one closed bore still fail B15.
+  Two spindle offsets, one closed bore and a nearly vanished cap fail B15.
 * Next recheck affected triples on a new binary. Keep standard
   [controls](diagnostics/direct-operations/README.md) separate from
   Springcraft. Use check.py for offline audits and standalone replay.
