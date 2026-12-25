@@ -14,7 +14,7 @@ This merge incorporates the public evidence record from f7662f76 and the owner's
 
 ## Resume here
 
-Synced origin/main and pushed b1cb656a through round 88 with permission for CI. The [corpus](https://github.com/pzfreo/partdown-conformance/actions/runs/51807316171) and [Springcraft smoke](https://github.com/pzfreo/partdown-conformance/actions/runs/51807316097) checks passed. The [standalone replay](https://github.com/pzfreo/partdown-conformance/actions/runs/51807316113) is running. Round 89 remains local.
+Synced origin/main and pushed b1cb656a through round 88 with permission for CI. The [corpus](https://github.com/pzfreo/partdown-conformance/actions/runs/51807316171) and [Springcraft smoke](https://github.com/pzfreo/partdown-conformance/actions/runs/51807316097) checks passed. The [standalone replay](https://github.com/pzfreo/partdown-conformance/actions/runs/51807316113) matched all 5,217 published outcomes and passed the edge and section checks. All three workflows passed on 25 December 2026 UTC. Round 89 remains local.
 
 [Round 89](observed/families/coverage/README.md#partdown-2-round-89) verified the ball, cone and lens in both modes on 0.2.2 under B36, completing all 27 sewing cases. The [audit](observed/families/coverage/expansions89.csv) and formed ledger give **4,372 distinct strict passes across records** (2,999 combined solids, 12 formed alternatives, 1,361 isolated). The published combined score remains 3,011/5,217. The [417 modelling gaps](observed/families/coverage/open.csv) comprise 395 needing evidence, 16 infrastructure problems and six compiler defects. Another 428 are excluded. The [LPG scale](evidence/discovery/dec25/README.md#lpg-scale-follow-up) is version 3 only.
 
