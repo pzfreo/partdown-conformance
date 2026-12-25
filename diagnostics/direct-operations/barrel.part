@@ -1,0 +1,10 @@
+partdown 2
+part "Grown cylinder" {
+  sketch plan on xz(0) {
+    disk = rect(6,4,center:[0,0])
+    parallel = offset(disk,1)
+    half = rect(6,12,center:[3,0])
+    meridian = parallel & half
+  }
+  ball = revolve(plan,axis:y,at:0)
+}
