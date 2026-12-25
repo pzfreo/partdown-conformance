@@ -31,7 +31,7 @@ def arm(t):
         yield z, min(x), min(y), max(x), max(y)
 
 
-def angle(t, feature):
+def angle_geometry(t):
     sections = []
     segments = []
     for a,b in zip(arm(t["a"]), arm(t["b"])):
@@ -42,8 +42,13 @@ def angle(t, feature):
         sections.append((z, ring))
         vertices = [p+[z] for p in ring]
         segments.extend(zip(vertices, vertices[1:]+vertices[:1]))
+    segments.extend(zip(*[[p+[z] for p in ring] for z,ring in sections]))
+    return sections, segments
+
+
+def angle(t, feature):
+    sections, segments = angle_geometry(t)
     if feature:
-        segments.extend(zip(*[[p+[z] for p in ring] for z,ring in sections]))
         remaining = list(feature["points"])
         for a,b in segments:
             mid = [(i+j)/2 for i,j in zip(a,b)]

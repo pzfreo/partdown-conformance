@@ -86,6 +86,7 @@ def audit(index_only=False, generators=False):
     # Keep both the earlier
     # recording and its successor, with an explicit count per stage.
     retries = {
+        "extend60": ("extend5", 1),
         "round59": ("extend5", 9),
         "extend59": ("extend5", 4),
         "round37": ("extend5", 5),
@@ -109,6 +110,13 @@ def audit(index_only=False, generators=False):
     # Rounds grouped by geometry may cross the historical inventory.
     # Pin the exact old records for any such repeat, including failures.
     revisits = {
+        "round60": {
+            "chamfer-analytic-pairs-ring-ring-28972a50a0fcc67f": ("extend53", "fail"),
+            "fillet-analytic-pairs-ring-ring-eb0fd9aacf0a5a73": ("round53", "fail"),
+            "fillet-crowned-bar-on-a-hub-in-two-calls-8339399a2371eb78": ("round34", "unsupported"),
+            "fillet-crowned-bar-on-a-hub-in-two-calls-8cb95067f47d0661": ("round40", "unsupported"),
+            "fillet-crowned-bar-on-a-hub-in-two-calls-fa77edab642f5414": ("extend5", "unsupported"),
+        },
         "round58": {
             "chamfer-convexity-flips-along-an-edge-00a29a5e5ca089d4": ("round3", "unsupported"),
         },
@@ -305,7 +313,7 @@ def audit(index_only=False, generators=False):
             trials[i] = (name, r["outcome"], r["result"], index.relative_to(ROOT))
             record = json.loads(index.read_text())
             assert record["case"] == i
-            if name in ("round51", "extend51", "round52", "extend52", "round53", "extend53", "round54", "extend54", "round55", "extend55", "round56", "extend56", "round57", "extend57", "round58", "extend58", "round59", "extend59"):
+            if name in ("round51", "extend51", "round52", "extend52", "round53", "extend53", "round54", "extend54", "round55", "extend55", "round56", "extend56", "round57", "extend57", "round58", "extend58", "round59", "extend59", "round60", "extend60"):
                 assert all("file" in step for step in record["steps"])
                 if i.startswith("fillet-pocket-floor-loop-tight-"):
                     last = record["steps"][-1]
@@ -316,6 +324,10 @@ def audit(index_only=False, generators=False):
             if name in coverage:
                 for file in files:
                     text = (index.parent / file).read_text()
+                    if name in ("round60", "extend60"):
+                        from families.remaining_edges import check
+                        check(text)
+                        continue
                     if name in ("round59", "extend59"):
                         from families.affine_round import check
                         check(text)

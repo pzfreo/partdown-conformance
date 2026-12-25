@@ -37,7 +37,8 @@ CONSTRUCTIONS = {
 }
 SPECIAL = {
     "helices": (COMPILER, "UpPart #18 rejects placed helical cuts for moved intersections. See round 41"),
-    "lofts": (EVIDENCE, "Homothetic off-axis arcs need oblique conical faces"),
+    "lofts": (COMPILER, "Moved intersection requires a placed loft of parallel sections. See UpPart #20"),
+    "chamfer-two-elliptic-drum": (EVIDENCE, "Need unequal setbacks or the true inward parallel of an ellipse. See round 60"),
     "lofts-equal-curved-sections": (TRANSLATION, "Map equal sections to a 12 by 6 ellipse extrusion and verify the Boolean tools on c310fa9"),
     "spheroids": (COMPILER, "UpPart #14 blocks clipping the ellipse to its axial half before revolution"),
     "conic-profiles": (EVIDENCE, "Exact parabolic and hyperbolic arcs, beyond the ellipse profile"),
@@ -91,6 +92,8 @@ def blocker(r, controls):
         ):
             return COMPILER, "Parallel placed lofts for affine cone sections rejected on c310fa9. See UpPart #20"
         return EVIDENCE, "General affine image of a sphere or torus needs a non-axisymmetric quadric or quartic"
+    if name == "fillet-analytic-pairs-ring-ring" and last == "refused":
+        return TRANSLATION, "Reversed seam rejected for rolling sections. Original seam had B15 ambiguity. See round 60"
     if i in controls:
         assert last=="fail"
         return INFRA, "Cleared only by diagnostic outer-sheet filtering"
@@ -117,7 +120,7 @@ def blocker(r, controls):
         if name in ("lemons-and-apples", "clear-inside-the-box"):
             return INFRA, "B9 ambiguous STEP point, inspect sheet selection and trims"
         return INFRA, "B15 ambiguous STEP point, inspect sheet selection and trims"
-    if name.startswith(("fillet-elliptic-", "chamfer-elliptic-", "chamfer-two-elliptic-")):
+    if name.startswith(("fillet-elliptic-", "chamfer-elliptic-")):
         return TRANSLATION, "Use the #6 ellipse profile and verify edge selection and finishing on c310fa9"
     if family == "Helices and threads" and name != "helices":
         if name.startswith("part-gear-helical-"):

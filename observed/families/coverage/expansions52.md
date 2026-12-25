@@ -54,6 +54,6 @@ Regenerate the historical pilot ledger from the repository root without
 running a compiler or judge.
 
 ```bash
-python3 -B observed/families/expansion_audit.py > /tmp/expansions52.csv
+python3 -B observed/families/expansion_audit.py --through 52 > /tmp/expansions52.csv
 diff -u observed/families/coverage/expansions52.csv /tmp/expansions52.csv
 ```

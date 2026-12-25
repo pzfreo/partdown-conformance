@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 60))
+ROUNDS = tuple(f"round{i}" for i in range(1, 61))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -57,10 +57,11 @@ BATCHES = {
     "extend57": ("round57", 7),
     "extend58": ("round58", 2),
     "extend59": ("round59", 4),
+    "extend60": ("round60", 1),
     "extend56": ("round56", 5),
 }
 EXPANSIONS = {k: v[0] for k, v in BATCHES.items()}
-SUBGROUPS = {"round59", "round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32", "round35", "round36", "round38", "round56", "round57", "round58", "round53", "round54"}
+SUBGROUPS = {"round60", "round59", "round20", "round21", "round23", "round24", "round25", "round28", "round30", "round32", "round35", "round36", "round38", "round56", "round57", "round58", "round53", "round54"}
 
 
 def group26(i):
@@ -293,6 +294,7 @@ STRETCHED_CONES = {
 
 
 GEOMETRY = {
+    "round60": lambda i: "Perpendicular rings" if "-ring-ring-" in i else i.rsplit("-", 1)[0],
     "round59": lambda i: ("Near-similarity cylinders" if i.startswith("transform-limits-")
                           else "Stretched cones" if i in STRETCHED_CONES else "Stretched cylinders"),
     "round58": lambda i: i.rsplit("-", 1)[0],

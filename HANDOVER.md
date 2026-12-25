@@ -8,7 +8,18 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
-Round 60 provisional — all six angle and crown pilots passed live. Await the last replay before expansion. [UpPart #21](https://github.com/pzfreo/uppart/issues/21) reproduces the run_on parser rejection for chamfers and fillets. Added a subtractive loft control to [#20](https://github.com/pzfreo/uppart/issues/20).
+[Round 60](observed/families/coverage/README.md#partdown-2-round-60)
+added seven strict passes on c310fa9. Six pilot wins and the final crowned bar replayed at 1e-7. The three perpendicular ring cases remain uncredited. All 93 requests have standalone files.
+Combined remains **3,011/5,217**. The **1,075 isolated wins** comprise
+1,046 unsupported, 14 refusals and 15 failures. Remaining gaps are
+683 unsupported, 0 uncredited refusals and 20 failures, plus 428 exclusions.
+Across records 4,086 distinct IDs pass including 12 permitted refusals. Of 703 modelling gaps in 94 generators, 570 need evidence, 15 translations, 31 measurement work and 87 have a blocked compiler route.
+
+[UpPart #21](https://github.com/pzfreo/uppart/issues/21) reproduces the run_on parser rejection for chamfers and fillets. Added a subtractive loft control to [#20](https://github.com/pzfreo/uppart/issues/20). All 19 remaining two-section lofts need moved intersections. The direct route requires placed planes. Ten unequal elliptic drum chamfers lack an exact offset construction. Next investigate the other 14 unequal treatments, the ring refusal and reader ambiguities.
+
+The [expansion audit](observed/families/coverage/expansions60.csv) now covers 180 triples. The historical --through 52 report reproduces byte for byte.
+
+## Previous wheel milestones
 
 [Round 59](observed/families/coverage/README.md#partdown-2-round-59)
 added 10 strict passes with c310fa9. Two cylinder triples and four expansion cases passed live and on replay. Three stretched cone pilots were refused in both modes.
@@ -18,8 +29,6 @@ Combined remains **3,011/5,217**. The **1,068 isolated wins** comprise
 Across records 4,079 distinct IDs pass including 12 permitted refusals. Of 710 modelling gaps in 96 generators, 579 need evidence, 32 translations, 31 measurement work and 68 compiler fixes.
 
 [UpPart #20](https://github.com/pzfreo/uppart/issues/20) blocks the placed loft route for seven affine cones. See the [original example](diagnostics/placed-loft/issue.md). Check moving two-section lofts and grouped edge operations next.
-
-## Previous wheel milestones
 
 [Round 58](observed/families/coverage/README.md#partdown-2-round-58)
 added 11 strict passes with 94 standalone programs on c310fa9. All nine pilots and both expansion cases passed live and on replay at 1e-7.

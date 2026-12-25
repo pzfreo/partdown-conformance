@@ -1,9 +1,10 @@
-"""Reconcile the first 52 rounds with their frozen expansion plans, offline."""
+"""Reconcile all recorded rounds with their frozen expansion plans, offline."""
+import argparse
 import csv
 from collections import defaultdict
 import sys
 
-from rims import EXPANSIONS, GEOMETRY, HERE, plan
+from rims import ROUNDS, EXPANSIONS, GEOMETRY, HERE, plan
 
 
 def read(name):
@@ -20,10 +21,13 @@ def outcomes(stage):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--through", type=int, default=len(ROUNDS), choices=range(52,len(ROUNDS)+1))
+    args = parser.parse_args()
     writer = csv.writer(sys.stdout, lineterminator="\n")
     writer.writerow(["round", "pilot_group", "strict_of_three", "expansion",
                      "additional_attempts", "additional_strict", "pilot_ids"])
-    for n in range(1, 53):
+    for n in range(1, args.through+1):
         stage = f"round{n}"
         wins = outcomes(stage)
         samples = defaultdict(list)

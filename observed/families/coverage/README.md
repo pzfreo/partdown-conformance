@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,068 isolated wins comprise the previous 343
-and 725 additional passes below. Of 1,729 combined unsupported IDs,
-1,039 now have a strict isolated win and 690 remain open. Another
+distinct strict wins outside the combined passes. The 1,075 isolated wins comprise the previous 343
+and 732 additional passes below. Of 1,729 combined unsupported IDs,
+1,046 now have a strict isolated win and 683 remain open. Another
 14 came from 14 refusals and 15 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 710 unresolved modelling cases.
-The historical family ledger contains 1,058 isolated wins because
+covers all 5,217 cases, leaving 703 unresolved modelling cases.
+The historical family ledger contains 1,065 isolated wins because
 10 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,173 IDs in the post-combined trials. A blank means no
+path for the 1,177 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -36,14 +36,24 @@ using the current controls while retaining each latest scored result.
 
 The [audit of the first 52 rounds](expansions52.md) reconciles the
 pilot triples, expansions and remaining cases sharing their generators.
-Of 710 open modelling IDs after round 59, 579 need language evidence,
-32 need translations and 31 need measurement investigation. The 68
+The [60-round audit](expansions60.csv) records 428 strict passes in
+540 pilot slots. Of 131 successful triples, 107 had direct expansions
+with 540 strict passes in 561 additional attempts. Counts here are
+per attempt, so retries are included. Rebuild offline with
+`python3 -B observed/families/expansion_audit.py --through 60`.
+The five new strict triples with no direct additions are the three
+equal tee chamfers, the three matrix fillets, the three foot
+transitions and both three-member drafted angle groups. The remaining
+tee and matrix gaps require unequal setbacks.
+
+Of 703 open modelling IDs after round 60, 570 need language evidence,
+15 need translations and 31 need measurement investigation. The 87
 compiler blockers comprise 19 half-ellipse constructions under
 [#14](../../../diagnostics/ellipse-band/README.md) and two partial
 horn cuts under [#15](../../../diagnostics/horn-placements/README.md),
-six three-edge post treatments under [#16](../../../diagnostics/edge-addition/issue.md)
+six three-edge post treatments under [#16](../../../diagnostics/edge-addition/issue.md),
 34 helical constructions under [#18](../../../diagnostics/placed-helix/issue.md),
-and seven affine cones under [#20](../../../diagnostics/placed-loft/issue.md).
+and seven affine cones plus 19 moved lofts under [#20](../../../diagnostics/placed-loft/issue.md).
 In round 50 the 42 cases moved from old compiler blockers to translation work
 include 36 ellipse cases, four tight pockets and two partial horns.
 No credit was awarded for passing an issue control. The
@@ -116,6 +126,65 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 then remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 60
+
+The three two-call drafted angles and three crowned bars passed live
+and on standalone replay at 1e-7. The last crowned bar also passed
+both ways. All three ring programs still have unresolved outcomes.
+
+* Reconstruct both L sections as in [round 58](#partdown-2-round-58).
+  The first point is the midpoint of the fourth upright, the concave
+  corner. Apply its radius alone. On each cap the two edges at the
+  rounded corner are joined by a tangent arc. The 15 remaining witnesses
+  select the other five uprights and five sharp chains per cap.
+  Match the points to those midpoints and apply the second radius
+  to the wedge's remaining sharp edges. The first radius stays distinct.
+* Use [the crowned bar construction](../crowns.py) through the end
+  treatment. The two side witnesses lie at y = ±1.5 and
+  z = 2.5 + √(9 − 1.5²). Their ball centres lie at y = ±(1.5−r)
+  against the two parallel walls. Even the inward extrema of the balls
+  stay at least 1.5−2r ≥ 0.3 mm away from the symmetry plane for
+  r ≤ 0.6. The two operations act in disjoint regions, including
+  their contacts on the earlier end round, so apply the two witnessed
+  fillets in order. This argument does not extend to interacting edges.
+* For the perpendicular rings, reversing local X and Z on the full
+  first revolution preserves both radial and axial squared distances.
+  The first meridian then lies on the negative X side, away from
+  the second ring which has x ≥ 3. The second meridian lies beyond
+  the first ring's maximum x = 13. Preserve the original Boolean,
+  treatment size and witness point. This did not clear the two
+  [round 53](#partdown-2-round-53) measurement failures.
+
+### Other geometry reviewed alongside round 60
+
+The 19 moving two-section lofts require the original judge's
+transformed intersection (Springcraft 3.1.1, suite/src/run.rs lines 4718–4722).
+For all 19 input rotations the greatest absolute component of the
+transformed Z direction is below 0.992. No principal plane represents
+those sections. The direct loft route is blocked by [UpPart #20](../../../diagnostics/placed-loft/issue.md).
+A [subtractive control](../../../diagnostics/placed-loft/placed-bore.part)
+fails as well. No loft score changed.
+
+A lexical screen of 5,705 distinct cached public Partdown 2 texts
+found 195 chamfer calls. Two had a third argument, both run_on.
+Two indexed arrays selected a single value. No call demonstrated two
+independent setbacks. [UpPart #21](../../../diagnostics/run-on/issue.md)
+records the two public option examples and independent parser controls.
+This evidence is limited to the surveyed texts.
+
+For the ten elliptic drums with semiaxes 10 and 6 the inward parallel
+at distance t has support function √(100 cos² θ + 36 sin² θ) − t
+since 0 < t ≤ 2 < 3.6, the minimum curvature radius. An ellipse would
+have to have semiaxes 10−t and 6−t from the axial supports. At 45°
+its squared support is 68−16t+t², different from 68−2√68 t+t².
+Even a loft with the correct end intercepts would miss this boundary.
+The 14 other unequal treatments need separate contact analysis.
+
+The two B15 ambiguities in round 60 are the union chamfer and
+difference fillet. The union fillet now refuses the rolling sections.
+Its earlier STEP ambiguity remains unresolved. No credit is assigned
+to any of the three ring cases.
 
 ## Partdown 2 round 59
 
