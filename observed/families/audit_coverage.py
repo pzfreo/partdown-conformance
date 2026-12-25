@@ -113,6 +113,17 @@ def audit(index_only=False, generators=False, through=len(ROUNDS)):
     # Rounds grouped by geometry may cross the historical inventory.
     # Pin the exact old records for any such repeat, including failures.
     revisits = {
+        "round101": {
+            "fillet-spline-against-spline-544ba30762aee066": ("round94","refused"),
+            "fillet-spline-against-spline-9eccb2877c1a8a42": ("round94","refused"),
+            "fillet-spline-against-spline-fb89938152bf8bf7": ("round94","refused"),
+            "fillet-spline-walls-at-a-sharp-corner-02e28bf53e203248": ("round95","refused"),
+            "fillet-spline-walls-at-a-sharp-corner-19f5ce3efb5e0466": ("round95","timeout"),
+            "fillet-spline-walls-at-a-sharp-corner-25ebe5f585549574": ("round95","refused"),
+            "fillet-spline-walls-at-a-sharp-corner-56a2203ef7e486ee": ("round95","timeout"),
+            "fillet-spline-walls-at-a-sharp-corner-5a64f35ace3b1903": ("round95","timeout"),
+            "fillet-spline-walls-at-a-sharp-corner-6ff731905075bad2": ("round95","refused"),
+        },
         "round100": {
             "chamfer-spline-against-spline-44106da53b9b3293": ("round99","refused"),
             "chamfer-spline-against-spline-eb8cf57400a51386": ("round99","refused"),
@@ -499,7 +510,7 @@ def audit(index_only=False, generators=False, through=len(ROUNDS)):
         outcomes = by_id(folder / "outcomes.csv")
         ids, extra = plan(name)
         assert outcomes.keys() == ids.keys()
-        if name in ("round92","round93","extend93","round94","round95","round96","round97","round98","round99","extend99","round100"):
+        if name in ("round92","round93","extend93","round94","round95","round96","round97","round98","round99","extend99","round100","round101"):
             live=by_id(folder/"live.csv")
             replay=by_id(folder/"replay.csv") if name=="round93" else outcomes
             assert live.keys()==replay.keys()==ids.keys()
@@ -548,7 +559,7 @@ def audit(index_only=False, generators=False, through=len(ROUNDS)):
                 from families.uneven import audit
                 audit(record,index.parent)
                 continue
-            if name in ("round92","round93","extend93","round94","round95","round96","round97","round98","round99","extend99","round100"):
+            if name in ("round92","round93","extend93","round94","round95","round96","round97","round98","round99","extend99","round100","round101"):
                 from families.projected import audit
                 audit(record,index.parent)
                 continue

@@ -248,7 +248,8 @@ def audit(record,folder):
                 assert 'part "Cubic prism"' in text
                 assert "r1_2 = r1_0 & r1_1" in text
             extra = record["case"].startswith("chamfer-spline-against-spline-") and "setback = extrude(tip," in text
-            assert text.count(" = extrude(")==1+int(second)+int(extra) and imports
+            tip = record["case"].startswith("fillet-spline-against-spline-") and "roundTip = extrude(contact," in text
+            assert text.count(" = extrude(")==1+int(second)+int(extra)+int(tip) and imports
             if 'part "Cubic prism"' in text:
                 assert text.count(" = cut(import: side")>=8
             else:
@@ -259,7 +260,14 @@ def audit(record,folder):
             validate((folder/step["file"]).read_text())
             visited.add(step["file"])
             continue
-        if step["op"] in ("chamfer","chamfer_two") and '  setback = ' in (folder/step["file"]).read_text():
+        top=(folder/step["file"]).read_text()
+        if step["op"]=="fillet" and "roundTip = extrude(contact," in top:
+            assert record["case"].startswith("fillet-spline-against-spline-")
+            assert top.count("clip = cut(tip,from:-7.0,depth:8.0)")==1
+            assert top.count("disk = circle(r:1.0,center:")==1
+        elif step["op"]=="fillet" and record["case"].startswith("fillet-spline-walls-at-a-sharp-corner-") and "  treatment = " not in top:
+            assert sum("  rounding = fillet(edges(near: " in t.read_text() for t in folder.glob("tool-*.part"))==2
+        elif step["op"] in ("chamfer","chamfer_two") and '  setback = ' in (folder/step["file"]).read_text():
             text=(folder/step["file"]).read_text()
             assert record["case"].startswith("chamfer-spline-against-spline-")
             assert text.count("chord = polygon(")==1

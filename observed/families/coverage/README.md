@@ -1,6 +1,6 @@
 # Pilot coverage of the 38 frozen families
 
-[Family ledger](families.csv) · [Pilot selections](selection.csv) · [Translator](../followup.py) · [Earlier compiler](../healing/compiler.json) · [Compiler from round 50](../../../diagnostics/c310/README.md) · [Compiler from round 62](../../../diagnostics/v020/README.md) · [Compiler from round 81](../../../diagnostics/release021/README.md) · [Compiler from round 86](../../../diagnostics/release022/README.md) · [Compiler from round 91](../../../diagnostics/release023/README.md)
+[Family ledger](families.csv) · [Pilot selections](selection.csv) · [Translator](../followup.py) · [Earlier compiler](../healing/compiler.json) · [Compiler from round 50](../../../diagnostics/c310/README.md) · [Compiler from round 62](../../../diagnostics/v020/README.md) · [Compiler from round 81](../../../diagnostics/release021/README.md) · [Compiler from round 86](../../../diagnostics/release022/README.md) · [Compiler in rounds 91–96](../../../diagnostics/release023/README.md) · [PartUp 0.2.4](../../../diagnostics/release024/README.md)
 
 The [initial survey](../reports/results.csv) sampled three IDs in each of
 38 families. All 30 modelling families now also have a follow-up or
@@ -8,17 +8,17 @@ expansion. The remaining eight are the four STEP exchange groups and
 four rejection-policy groups. All 24 of their survey entries were audited
 against the inventory, including the [12 unscored rejection probes](../reports/negative.csv).
 Two invalid builds were accepted in those diagnostics. No rejection policy
-has been inferred from a compiler response. All 428 exclusions remain.
+has been inferred from a compiler response. The 428 published exclusions have a [separate ledger](../../supplements.csv).
 
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,445 isolated wins comprise the previous 343
-and 1,102 additional passes below. Of 1,729 combined unsupported IDs,
-1,398 now have a strict isolated win and 331 remain open. Another
+distinct strict wins outside the combined passes. The 1,448 isolated wins comprise the previous 343
+and 1,105 additional passes below. Of 1,729 combined unsupported IDs,
+1,401 now have a strict isolated win and 328 remain open. Another
 14 came from 14 refusals and 33 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 333 unresolved modelling cases.
-The historical family ledger contains 1,418 isolated wins because
+covers all 5,217 cases, leaving 330 unresolved modelling cases.
+The historical family ledger contains 1,421 isolated wins because
 27 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
@@ -46,9 +46,9 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 333 open modelling IDs after round 100, 278 need language evidence,
+Of 330 open modelling IDs after round 101, 278 need language evidence,
 25 need translation work,
-12 have compiler blockers and 18
+6 have compiler blockers and 21
 need infrastructure investigation. The [14 skew bevels](../../../diagnostics/skew-setbacks/README.md) require variable ruling lengths. The
 affine cones, helices, threads and lofts previously blocked on #18 and
 #20 have independent constructions in rounds 73–75. These tests do
@@ -149,6 +149,19 @@ original/target/release/examples/operation_inputs |
   python3 -B observed/families/check_uneven.py --small-unit observed/families/coverage/round87/small-unit
 python3 -B observed/families/expansion_audit.py --small-corner --middle-corner --small-unit
 ~~~
+
+## Partdown 2 round 101
+
+[Construction and independent checks](../../../diagnostics/mitres/README.md) · [Live](round101/live.csv) · [Standalone](round101/outcomes.csv) · [Audit](expansions101.csv)
+
+On PartUp 0.2.4 the three upright contact disks passed at 1e-7 in
+both modes. These complete the six upright spline fillets with the
+three earlier passes from round 94. The remaining three raised bosses
+and three pockets in this pilot timed out during the final fillet in
+both modes. Their fourth members remain outside the pilot. The direct
+command issues [#78](../../../diagnostics/projected/seam/README.md)
+and [#79](../../../diagnostics/projected/pocket/README.md) remain
+separate from the geometric construction.
 
 ## Partdown 2 round 100
 

@@ -1,0 +1,10 @@
+partdown 2
+part "Benchmark" {
+  sketch plan0 on place(origin:[-30,-30,-10],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
+    r0_0 = rect(60,60,center:[30.0,30.0])
+  }
+  body0 = extrude(plan0,10)
+  use trimTool0 = part("tool-9b9d137d75b3cbc820d9d18777d0231f6d227df7e9ffba538a835be657a71c93.part")
+  difference0 = cut(import: trimTool0, origin: place(origin:[0,0,0],z:[0,0,1],x:[1,0,0]))
+  rounding = fillet(edges(near: [0.555421492377317,-5.351566554451622,0.0]),0.9002559793728698)
+}
