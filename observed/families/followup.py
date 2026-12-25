@@ -236,7 +236,10 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
-    if batch == "round39":
+    if batch == "round40":
+        from families.turns import render as turns
+        text = turns(req)
+    elif batch == "round39":
         from families.quarters import render as quarters
         text = quarters(req)
     elif batch == "round38":

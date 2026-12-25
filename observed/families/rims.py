@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 40))
+ROUNDS = tuple(f"round{i}" for i in range(1, 41))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -158,7 +158,15 @@ def group38(i):
     return {"1": "Round adjoining", "8": "Rounded square adjoining"}[row["section_edges"]]
 
 
+def group40(i):
+    return {"fillet-crowned-bar-on-a-hub-in-two-calls": "Two-call crowns",
+            "fillet-down-the-crease-of-two-earlier-rounds": "Near-equal uprights",
+            "fillet-down-the-crease-wider": "Near-equal uprights",
+            "fillet-crossing-an-earlier-round-tight": "Tight crossings"}[i.rsplit("-",1)[0]]
+
+
 GEOMETRY = {
+    "round40": group40,
     "round39": lambda i: i.rsplit("-", 1)[0],
     "round38": group38,
     "round37": group37,

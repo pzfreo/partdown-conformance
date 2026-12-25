@@ -8,6 +8,19 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 40](observed/families/coverage/README.md#partdown-2-round-40)
+added two strict wins on crowned bars, live and replayed.
+Combined remains **3,011/5,217**. The **855 isolated wins** comprise
+843 unsupported, seven refusals and five failures. Remaining gaps are
+886 unsupported, seven refusals and 30 failures, plus 428 exclusions.
+The updated [open ledger](observed/families/coverage/open.csv) has 923
+modelling cases across 141 generators. Of these, 703 lack language
+evidence, 193 still need translations and 27 have measurement issues.
+Next separate the remaining spindle, apple and turned-rim measurements
+using matched nine-case controls. Keep the pinned results unchanged.
+For further geometry work, examine whether the tight pivots can be
+joined with a smooth transition within the exact volume and point bounds.
+
 [Outer spindle reader isolation](diagnostics/outer-sheet/README.md)
 cleared all nine round 39 failures in a **diagnostic build only**.
 The independent control went from 865 disagreed and 234 ambiguous

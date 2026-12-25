@@ -56,7 +56,7 @@ def blocker(r):
     family = r["historical_family"]
     last = r["isolated"] or r["combined"]
     if last == "fail":
-        if name in ("fillet-chains-tight","fillet-pocket-floor-loop-tight",
+        if name in ("fillet-crossing-an-earlier-round-tight","fillet-chains-tight","fillet-pocket-floor-loop-tight",
                     "fillet-top-loop-with-tight-corners","fillet-second-round-wider-than-the-first"):
             return TRANSLATION, "Q11 detected a crease at the end of the pivoting ball"
         if name == "near-coincident-boxes":
@@ -64,9 +64,13 @@ def blocker(r):
         if name == "offset-tori-past-the-hole":
             return INFRA, "B15 outer spindle ray includes an excluded sheet, see spindle diagnostic"
         if name == "fillet-down-the-crease-wider":
+            if r["isolated_batch"] == "round40":
+                return INFRA, "Q11 missing ray answers on the near-equal room"
             return INFRA, "Q10 ambiguous point on the wider room, cause unassigned"
         if name in ("lemons-and-apples", "clear-inside-the-box"):
             return INFRA, "B9 ambiguous STEP point, inspect sheet selection and trims"
+        if r["isolated_batch"] == "round39":
+            return INFRA, "B15 cleared only by diagnostic outer-sheet filtering"
         return INFRA, "B15 ambiguous STEP point, inspect sheet selection and trims"
     if name in SPECIAL:
         return SPECIAL[name]

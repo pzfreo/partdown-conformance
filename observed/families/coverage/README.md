@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 853 isolated wins comprise the previous 343
-and 510 additional passes below. Of 1,729 combined unsupported IDs,
-841 now have a strict isolated win and 888 remain open. Seven wins came
+distinct strict wins outside the combined passes. The 855 isolated wins comprise the previous 343
+and 512 additional passes below. Of 1,729 combined unsupported IDs,
+843 now have a strict isolated win and 886 remain open. Seven wins came
 from 14 refusals and five from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 925 unresolved modelling cases.
-The historical family ledger contains 847 isolated wins because
+covers all 5,217 cases, leaving 923 unresolved modelling cases.
+The historical family ledger contains 849 isolated wins because
 six passes in rounds 27–28 lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,022 IDs in the post-combined trials. A blank means no
+path for the 1,026 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -48,6 +48,25 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 40
+
+[Two of nine](round40/outcomes.csv) passed live and replayed.
+The [turn constructions](../turns.py) use the explicit limit in
+crowned_bar.rs TWOS and the Inputs at a limit provision of
+Springcraft doc/api.md. For the 0.8 mm end round and side radius
+0.8(1−10⁻⁶), the generator marks the stationary equal-radius turn
+as a formed limit. Its centre is the intersection of the inset end
+plane, side plane and crown cylinder. The 0.6 mm side instead needs
+a moving centre on the earlier ring.
+
+The upright cases at 2±0.000002 mm are outside the limit margin.
+Two need an elliptic centre path. The wider room used the exact
+round 37 meridian, with no detected crease but 304 missing answers
+in Q11. For the three tight crossings the top quarter cylinders
+end at x=a−r and y=r. An octant of the pivot ball completes their
+lower volume bound. The smaller upright leaves a ledge at z=h−r
+and all three failed Q11. None of these groups was expanded.
 
 ## Partdown 2 round 39
 

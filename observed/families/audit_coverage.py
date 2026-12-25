@@ -107,6 +107,13 @@ def audit(index_only=False, generators=False):
     # Rounds grouped by geometry may cross the historical inventory.
     # Pin the exact old records for any such repeat, including failures.
     revisits = {
+        "round40": {
+            "fillet-crowned-bar-on-a-hub-in-two-calls-2b9db86bf7fb1bc1": ("extend5", "unsupported"),
+            "fillet-crowned-bar-on-a-hub-in-two-calls-8cb95067f47d0661": ("extend5", "unsupported"),
+            "fillet-crowned-bar-on-a-hub-in-two-calls-96132969f986cf37": ("extend5", "unsupported"),
+            "fillet-down-the-crease-of-two-earlier-rounds-b3c04e4e8c4cf973": ("extend5", "unsupported"),
+            "fillet-down-the-crease-of-two-earlier-rounds-e167dba96f7dfff8": ("round37", "unsupported"),
+        },
         "round39": {
             "fillet-rim-takes-the-whole-end-6d7dd2370451c697": ("round28", "fail"),
             "fillet-rim-takes-the-whole-end-746e5d5e4bbfa4a2": ("round28", "fail"),
