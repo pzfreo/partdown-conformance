@@ -236,6 +236,9 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
+    if batch == "round47":
+        from families.adjoining import render as adjoining
+        return adjoining(req)
     if batch == "round46":
         from families.end_trims import render as end_trims
         return end_trims(req)

@@ -8,6 +8,13 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 47](observed/families/coverage/README.md#partdown-2-round-47)
+verified three adjoining sweeps at 1e-7, one per group. Six need reverse cuts through both bends.
+Combined remains **3,011/5,217**. The **913 isolated wins** comprise
+884 unsupported, 14 refusals and 15 failures. Remaining gaps are
+845 unsupported, 0 uncredited refusals and 20 failures, plus 428 exclusions.
+Next test the singular horns, offset spindles and thin internal clearances.
+
 [Round 46](observed/families/coverage/README.md#partdown-2-round-46)
 expanded to the final crossing. All ten turns passed, including the two sequential box constructions.
 Combined remains **3,011/5,217**. The **910 isolated wins** comprise

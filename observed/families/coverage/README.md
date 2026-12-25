@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 910 isolated wins comprise the previous 343
-and 567 additional passes below. Of 1,729 combined unsupported IDs,
-881 now have a strict isolated win and 848 remain open. Another
+distinct strict wins outside the combined passes. The 913 isolated wins comprise the previous 343
+and 570 additional passes below. Of 1,729 combined unsupported IDs,
+884 now have a strict isolated win and 845 remain open. Another
 14 came from 14 refusals and 15 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 868 unresolved modelling cases.
-The historical family ledger contains 900 isolated wins because
+covers all 5,217 cases, leaving 865 unresolved modelling cases.
+The historical family ledger contains 903 isolated wins because
 10 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,080 IDs in the post-combined trials. A blank means no
+path for the 1,082 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -48,6 +48,32 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 47
+
+[Three strict wins](round47/outcomes.csv), one in each group of three
+[adjoining paths](adjoining.csv). All nine use the same
+[planar construction](../adjoining.py). For section half-width w,
+half-height h and corner radius r, trace both offsets of the centreline
+at radii R±w and close the ends with semicircles. Extrude through 2h.
+Roll both rims with the round 44 selector. At depth d ≤ r from either
+cap the remaining half-width is w−r+√(2rd−d²), exactly the requested
+section, including the disk limit w=h=r. Local outward half disks of
+radius 1.05w remove the end extensions. The offsets recede from each
+end plane through the first quarter turn since R>w. Beyond it, bound
+the travel of every offset point from its interval midpoint by
+(R+w)Δθ/2 or half the straight subinterval. Require separation from
+the trimming disk or its outward half-plane.
+
+For reverse subtraction, distance to the stock is 1-Lipschitz. Bound
+each moving section by its half-diagonal and add (R−u)Δθ/2 for travel
+of its centre at inward offset u. This proves both bends clear in
+b474 and f4ec. For d602 the four r by r corner squares of the first
+bend clear the cylinder. Its sharp sector thus cuts exactly the same
+subset of the stock. Subtract the second bend by the full meridian
+and sector restoration, then cut the straight run. The six other
+requests for stock minus sweep stay unsupported. None of the three
+groups qualifies for expansion.
 
 ## Partdown 2 round 46
 

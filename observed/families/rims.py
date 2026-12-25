@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 47))
+ROUNDS = tuple(f"round{i}" for i in range(1, 48))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -219,7 +219,16 @@ def group46(i):
     return "Upright up to half" if ratio <= 0.5 else "Upright over half"
 
 
+def group47(i):
+    with (HERE/"coverage/adjoining.csv").open() as f:
+        row, = (r for r in csv.DictReader(f) if r["id"]==i)
+    if row["section_edges"]=="1":
+        return "Circular bend pair"
+    return "Square with tail" if float(row["tail"]) else "Square ending on bend"
+
+
 GEOMETRY = {
+    "round47": group47,
     "round46": group46,
     "round45": group45,
     "round44": group44,
@@ -418,7 +427,7 @@ def trial(folder, ids, mode, pilot):
         UPPART=str(compiler),
     )
     pilot = EXPANSIONS.get(pilot, pilot)
-    if pilot in ("round19", "round20", "round21", "round28", "round30", "round38"):
+    if pilot in ("round19", "round20", "round21", "round28", "round30", "round38", "round47"):
         env["PARTDOWN_HEALING_TRIAL"] = "1"
         env["PARTDOWN_SECTIONS_TRIAL"] = "1"
     if pilot == "round10":

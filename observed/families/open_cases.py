@@ -41,7 +41,7 @@ SPECIAL = {
     "lofts-equal-curved-sections": (COMPILER, "UpPart #6 blocks the 12 by 6 ellipse extrusion for equal sections"),
     "spheroids": (COMPILER, "UpPart #6 blocks a half ellipse revolved on its straight edge"),
     "conic-profiles": (EVIDENCE, "Exact parabolic and hyperbolic arcs, beyond the ellipse profile"),
-    "sweeps": (EVIDENCE, "Placed partial turns or a local trim that preserves the adjoining bend"),
+    "sweeps": (EVIDENCE, "Reverse subtraction needs placed partial turns or a cut along both adjoining radii"),
     "blend-post-foot-on-a-ball-by-kind": (EVIDENCE, "G2 wall-to-sphere transition"),
     "fillet-square-hole-rim-in-a-ball": (EVIDENCE, "Conic blend at the sphere and pocket wall"),
     "fillet-down-the-crease-of-two-earlier-rounds": (EVIDENCE, "Ball centre on an ellipse in the diagonal plane"),
