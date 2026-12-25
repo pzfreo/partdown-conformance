@@ -13,13 +13,13 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 1,133 isolated wins comprise the previous 343
-and 790 additional passes below. Of 1,729 combined unsupported IDs,
-1,092 now have a strict isolated win and 637 remain open. Another
-14 came from 14 refusals and 27 from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 645 unresolved modelling cases.
-The historical family ledger contains 1,111 isolated wins because
-22 passes lie outside its inventory.
+distinct strict wins outside the combined passes. The 1,141 isolated wins comprise the previous 343
+and 798 additional passes below. Of 1,729 combined unsupported IDs,
+1,095 now have a strict isolated win and 634 remain open. Another
+14 came from 14 refusals and 32 from 35 failures. The [generator ledger](generators.csv)
+covers all 5,217 cases, leaving 637 unresolved modelling cases.
+The historical family ledger contains 1,114 isolated wins because
+27 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
@@ -46,8 +46,8 @@ equal tee chamfers, the three matrix fillets, the three foot
 transitions and both three-member drafted angle groups. The remaining
 tee and matrix gaps require unequal setbacks.
 
-Of 645 open modelling IDs after round 67, 548 need language evidence,
-14 need translations and 14 need measurement investigation. The 69
+Of 637 open modelling IDs after round 68, 548 need language evidence,
+14 need translations and six need measurement investigation. The 69
 compiler blockers comprise one [ring chamfer](../../../diagnostics/ring-chamfer/issue.md), two partial
 horn cuts under [#15](../../../diagnostics/horn-placements/README.md),
 six three-edge post treatments under [#16](../../../diagnostics/edge-addition/issue.md),
@@ -125,6 +125,29 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 then remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 68
+
+[Round 68](round68/outcomes.csv) and [expansion](extend68/outcomes.csv)
+added eight strict wins with the original reader on 0.2.0. Seven of
+nine pilots passed live and standalone. The last rounded polygon
+also passed both ways. The [expansion audit](expansions68.csv)
+records the groups.
+
+At height z above the start of a top round of radius r, dilate the
+convex polygon of corner centres by a disk of radius
+R − r + √(r² − z²), for 0 ≤ z ≤ r. Below that use radius R.
+The core polygon, swept tangent strips and full corner disks cover
+the dilation. Each corner turn uses a clipped equal-axis ellipse
+and retains the positive R − r flat. Mirror the same section for
+the lower elbows, including the inner tool for the shell.
+
+For the horn, turn a complete equal-axis ellipse tangent to the axis.
+This also recovers the union in the [ray investigation](../../../diagnostics/horn-ray/).
+For the two 0.0001 mm overlaps, subtract a coaxial bore from a disk
+extrusion over the plate height. B9 still reports ambiguous points.
+A separate attempt using equal-axis ellipses for the original operands
+was refused at the plate sketch. Neither clearance is credited.
 
 ## Partdown 2 round 67
 

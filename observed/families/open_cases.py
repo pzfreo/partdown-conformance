@@ -161,7 +161,7 @@ def main():
     assert len(controls) == 23
     # The diagnostic build never earns credit. Retire a blocker only
     # when a new standalone translation passes the pinned reader.
-    resolved = {r["id"] for r in cases if r["isolated_batch"] in ("round67", "extend67")
+    resolved = {r["id"] for r in cases if r["isolated_batch"] in ("round67", "extend67", "round68", "extend68")
                 and r["isolated"] == "pass" and r["isolated_result"] == "1e-7"}
     assert controls - resolved <= {r["id"] for r in outstanding}
     writer = csv.writer(sys.stdout,lineterminator="\n")

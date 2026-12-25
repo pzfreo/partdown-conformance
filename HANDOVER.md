@@ -8,6 +8,13 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 68](observed/families/coverage/README.md#partdown-2-round-68)
+added eight strict passes on 0.2.0. Seven pilots and the remaining polygon passed live and standalone. Three of the original 23 reader controls remain open.
+Combined remains **3,011/5,217**. The **1,141 isolated wins** comprise
+1,095 unsupported, 14 refusals and 32 failures. Remaining gaps are
+634 unsupported, 0 uncredited refusals and 3 failures, plus 428 exclusions.
+Across records 4,152 distinct IDs have credit including 12 permitted refusals. Six measurement cases remain. The [public rescan](evidence/discovery/dec25/README.md) found no further independent evidence in the two pedestal leads.
+
 [Round 67](observed/families/coverage/README.md#partdown-2-round-67)
 added 13 strict passes on 0.2.0. All nine pilots and four apple expansions passed live and on replay with the original reader. Ten of the 23 earlier diagnostic recoveries still need independent solutions.
 Combined remains **3,011/5,217**. The **1,133 isolated wins** comprise

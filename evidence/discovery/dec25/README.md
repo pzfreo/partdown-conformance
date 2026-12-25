@@ -162,3 +162,16 @@ at 81a266cecc50bf2cb956a06935ede7cf98df114b, 25 December 2026 UTC,
 no root licence found, uses a spline point list. There is no matching
 STEP or definition of the knot vector, degree or endpoint conditions.
 The retained Partdown 2 texts provide no new exact spline or skin law.
+
+### Follow-up at 09:42 UTC
+
+A public GitHub commit search for Partdown since 08:10 UTC surfaced
+[Aetheris](https://github.com/yuechen-li-dev/Aetheris/tree/135c4bf3fb190e621ade01b2d7b80740d2574a5c)
+(25 December 2026, 09:22 UTC, AGPL-3.0) and
+[HeliosCAD](https://github.com/yuechen-li-dev/HeliosCAD/tree/72e60f0781c4834a69e3883039f16370041ad26b)
+(25 December 2026, 09:11 UTC, AGPL-3.0). A filename-only screen
+found three and two pedestal files respectively. These are kernel
+or CAD project fixtures with no independent provenance established
+in this screen. No implementation or comparison data was used and
+no new language behaviour inferred. These leads are outside the
+49-repository sample.

@@ -86,7 +86,7 @@ def tight(p, feature, block=None):
     return text
 
 
-def render(req, split=False):
+def render(req, split=False, corner=None):
     if req.get("op") == "difference":
         a,b = req["a"],req["b"]
         require(a.get("kind") == "box" and b.get("kind") == "extrude")
@@ -110,7 +110,7 @@ def render(req, split=False):
             require(dist(arc["center"],[x,y]) < EPS and arc["radius"] == r)
         return tight(p,edit["feature"],block)
     require(len(arcs) == 6 and block is None, "need rounded L")
-    return elbow(p,arcs,edit["feature"],req["feature"] if req["op"]=="shell" else None,split)
+    return elbow(p,arcs,edit["feature"],req["feature"] if req["op"]=="shell" else None,split,corner)
 
 
 def bisect(start, steps):
@@ -135,7 +135,7 @@ def bisect(start, steps):
     return out
 
 
-def elbow(p,arcs,f,shell,split=False):
+def elbow(p,arcs,f,shell,split=False,corner=None):
     """Start with the re-entrant quarter turn. Overlap it with two rounded arms."""
     from rounds import sweep
     h, r = p["height"], f["size"]
@@ -196,6 +196,9 @@ def elbow(p,arcs,f,shell,split=False):
             text = piece(text,p,[0,height-big,inset],"x",height-big-bottom,
                          profile(inset,width-inset,rad,depth,False),cut)
         for i in (0,1,2,4,5):
+            if corner is not None:
+                text = corner(text, p, [*centers[i],inset], big-inset, rad, depth, cut)
+                continue
             shape = profile(0,big-inset,rad,depth,True)
             if split:
                 k = rad/sqrt(2)
