@@ -26,6 +26,7 @@ def main():
                               ("rejections/fillets","unverified rejection policy","refused-as-required"),
                               ("rejections/profiles","unverified rejection policy","refused-as-required"),
                               ("rejections/displacement","unverified rejection policy","refused-as-required"),
+                              ("rejections/rolling","unverified rejection policy","refused-as-required"),
                               ("rejections/selectors","unverified rejection policy","refused-as-required"),
                               ("rejections","unverified rejection policy","refused-as-required"),
                               ("rejections/meridians","unverified rejection policy","refused-as-required")):

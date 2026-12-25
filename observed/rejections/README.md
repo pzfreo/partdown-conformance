@@ -128,3 +128,28 @@ test the geometric consequences of displacement. They earn no direct
 face-edit command coverage.
 
 Run `python3 -B observed/rejections/check.py observed/rejections/displacement audit displacement`.
+
+## Rolling ball reach
+
+[Selection](rolling/selection.csv) · [Pilot](rolling/pilot/outcomes.csv) · [Expansion](rolling/expand/outcomes.csv)
+
+On PartUp 0.2.4 all nine pilots passed B18 live and standalone.
+The remaining two passed both ways. Choose first, upper middle and last
+by ID for each family. Each stock must build before the fillet request.
+Only the specific invalid-input diagnostic for the failed geometric
+condition qualifies. Audit with
+`python3 -B observed/rejections/check.py observed/rejections/rolling audit rolling`.
+
+For [all-edge rounds](../../upstream/suite/src/generate/bodies.rs)
+a ball inside a half disk of radius R has radius at most R/2 by the
+distance between diameter and opposite tangent. In the lens formed
+by equal circles centred at ±d the corresponding bound is R−d.
+Check all six edge picks and the prism height independently.
+
+For [openings in a sphere](../../upstream/suite/src/generate/posts.rs)
+of radius R the centre of an internal rolling ball of radius r is at
+distance R−r from the origin. On the high wall x = a its x coordinate
+is a+r. Hence its reach in Y is at most √((R−r)²−(a+r)²). The original
+edge spans the opening. The ball cannot reach either end for the
+single-wall requests, or the low-Y corner for the paired requests.
+The adapter verifies picks on the original sphere and walls.

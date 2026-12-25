@@ -4,6 +4,7 @@ import os
 from math import tau
 
 import displacement
+import rolling
 from protocol import serve
 from replay import Replay
 
@@ -111,6 +112,10 @@ def edit(p):
 
 
 def dimension(p):
+    if rolling.applies(p):
+        return "Stock", None
+    if p.get("op")=="fillet" and rolling.applies(p["a"]):
+        return rolling.limit(p)
     if p.get("op")=="direct":
         return displacement.reduction(p)[0], "expected positive sweep depth"
     if p.get("kind")=="sphere" and p["radius"]<=0:
@@ -164,6 +169,9 @@ def dimension(p):
 def render(p):
     from worker import num, place
     dimension(p)
+    if rolling.applies(p):
+        from worker import source
+        return source(p)
     if p.get("op")=="direct":
         return displacement.render(p["a"],displacement.reduction(p)[1])
     if p.get("kind")=="extrude" and len(p["profile"][0])==6:

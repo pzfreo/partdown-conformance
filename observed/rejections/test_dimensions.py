@@ -44,6 +44,33 @@ class TestDimensions(unittest.TestCase):
             with self.assertRaises(ValueError):
                 dimension(dict(req,**change))
 
+    def test_round_must_miss_the_wall_end(self):
+        from math import sqrt
+        from rolling import WORLD
+        sphere = dict(kind="sphere",frame=WORLD,radius=10)
+        box = dict(kind="box",frame=dict(WORLD,origin=[2,-5,0]),size=[2,10,11])
+        stock = dict(op="difference",a=sphere,b=box)
+        pick = [[4,0,sqrt(84)]]
+        def case(r, points):
+            return dict(op="fillet",a=stock,feature=dict(act="fillet",size=r,points=points))
+        self.assertEqual(dimension(case(2.5,pick))[0],"Single wall")
+        for req in (case(1,pick),case(2.5,[[4,0,9]]),case(2.5,pick+pick)):
+            with self.assertRaises(ValueError):
+                dimension(req)
+
+    def test_all_six_edges_and_strict_inradius(self):
+        from math import pi
+        from rolling import WORLD
+        profile = [[dict(line=[[-4,0],[4,0]]), dict(arc=dict(center=[0,0],radius=4,start=0,sweep=pi))]]
+        stock = dict(kind="extrude",frame=WORLD,height=10,profile=profile)
+        picks = [[4,0,5],[-4,0,5],[0,0,0],[0,0,10],[0,4,0],[0,4,10]]
+        def case(r, points):
+            return dict(op="fillet",a=stock,feature=dict(act="fillet",size=r,points=points))
+        self.assertEqual(dimension(case(2.1,picks))[0],"Curved prism")
+        for req in (case(2,picks),case(2.1,picks[:-1]+picks[:1])):
+            with self.assertRaises(ValueError):
+                dimension(req)
+
     def test_unregistered_dimensions(self):
         for p in (dict(kind="cylinder",radius=0,height=0),
                   dict(kind="extrude",height=1)):
