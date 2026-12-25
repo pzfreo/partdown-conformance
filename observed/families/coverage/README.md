@@ -13,18 +13,18 @@ has been inferred from a compiler response. All 428 exclusions remain.
 The inventory groups 2,387 historical gaps. It does not partition all
 5,217 cases or the earlier 37 failed and refused cases. The ledger's
 combined columns come from the published replay. Its isolated column counts
-distinct strict wins outside the combined passes. The 870 isolated wins comprise the previous 343
-and 527 additional passes below. Of 1,729 combined unsupported IDs,
-858 now have a strict isolated win and 871 remain open. Seven wins came
-from 14 refusals and five from 35 failures. The [generator ledger](generators.csv)
-covers all 5,217 cases, leaving 908 unresolved modelling cases.
-The historical family ledger contains 864 isolated wins because
-six passes in rounds 27–28 lie outside its inventory.
+distinct strict wins outside the combined passes. The 879 isolated wins comprise the previous 343
+and 536 additional passes below. Of 1,729 combined unsupported IDs,
+861 now have a strict isolated win and 868 remain open. Another
+13 came from 14 refusals and 5 from 35 failures. The [generator ledger](generators.csv)
+covers all 5,217 cases, leaving 899 unresolved modelling cases.
+The historical family ledger contains 870 isolated wins because
+9 passes lie outside its inventory.
 
 The [case lookup](cases.csv) lists all 5,217 IDs. Published programs
 live at `suite/cases/<id>/index.json`. The separate isolated columns
 give the latest batch, outcome, tier and repository-relative index
-path for the 1,052 IDs in the post-combined trials. A blank means no
+path for the 1,053 IDs in the post-combined trials. A blank means no
 such record. Historical family is blank outside the original inventory.
 Retries preserve earlier archives. No row replaces a published verdict.
 
@@ -48,6 +48,31 @@ arc by a factor other than one. Their moving circle centres prevent
 a perpendicular circular frustum construction. The 33 remaining
 affine inputs comprise eight spheres, eight tori, ten cylinders
 and seven cones. No untested planar box reduction remains there.
+
+## Partdown 2 round 44
+
+The [placed tank rim](https://github.com/moshrell/demo/blob/c17405a45ea4629f394a737234ffdaf4ed6576af/gegenlauf/tools/motor-cad/ladeluftkuehler_black.part.txt#L8-L11)
+uses a frame and selects the end and sides of its extrusion. The
+snapshot c17405a45ea4629f394a737234ffdaf4ed6576af is dated
+2026-12-24 UTC, no detected root licence. See the [public index](../../../evidence/discovery/candidates.csv)
+and [paired rim review](../../../evidence/README.md). An end/sides
+selection on a single smooth closed loop gives exactly its cap rim.
+The [translator](../placed_rims.py) checks the seed, endpoint
+coordinates and tangent directions. It uses no point selector.
+
+For a convex plate with all edges selected, let K be its planar inset
+by the requested radius r. The desired solid is the dilation of
+K × [r,h−r] by a ball of radius r. At a distance t from the nearer
+cap with 0 ≤ t ≤ r, the cross section is K dilated by a disc of
+radius √(2rt−t²). In the middle it is K dilated by a disc of radius r.
+This is precisely the result of rounding both rims of that middle
+profile extruded the full height. Keep the actual finite band h−2r.
+
+[All nine pilots](round44/outcomes.csv) passed live and on replay.
+The first version left the optional outside-zone query unsupported.
+The archived tight-loop programs include both sphere subtractions
+and passed again with Q4 evaluated. All three thin plates, three
+rounded polygons and three tight loops are credited once each.
 
 ## Partdown 2 round 43
 

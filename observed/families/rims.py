@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "suite"))
 from run import ADAPTER, batch, inventory, write  # noqa: E402
 
 
-ROUNDS = tuple(f"round{i}" for i in range(1, 44))
+ROUNDS = tuple(f"round{i}" for i in range(1, 45))
 # Parent pilot and number of remaining cases at the frozen baseline.
 BATCHES = {
     "extend1": ("round1", 111), "extend2": ("round2", 103),
@@ -192,7 +192,14 @@ def group43(i):
     raise ValueError("other thread")
 
 
+def group44(i):
+    return {"fillet-plate-all-edges-at-half-thickness": "Thin plate rims",
+            "fillet-corner-radius-equals-round": "Near-equal polygon rims",
+            "fillet-top-loop-with-tight-corners": "Tight top loops"}[i.rsplit("-",1)[0]]
+
+
 GEOMETRY = {
+    "round44": group44,
     "round43": group43,
     "round42": group42,
     "round41": group41,

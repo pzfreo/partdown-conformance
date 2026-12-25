@@ -236,6 +236,9 @@ def first(req):
 
 def render(req):
     batch = os.environ["PARTDOWN_COVERAGE_TRIAL"]
+    if batch == "round44":
+        from families.placed_rims import render as placed_rims
+        return placed_rims(req)
     if batch in ("round41", "round42", "round43"):
         from families.screws import render as screws
         return screws(req, batch != "round41")

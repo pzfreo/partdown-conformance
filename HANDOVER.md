@@ -8,6 +8,13 @@ Read [AGENTS.md](AGENTS.md) and [CLEAN_ROOM.md](CLEAN_ROOM.md) first. This check
 
 ## Resume here
 
+[Round 44](observed/families/coverage/README.md#partdown-2-round-44)
+confirmed nine strict replayed passes. Explicit spherical subtractions also passed Q4 on the three tight loops.
+Combined remains **3,011/5,217**. The **879 isolated wins** comprise
+861 unsupported, 13 refusals and 5 failures. Remaining gaps are
+868 unsupported, one refusal and 30 failures, plus 428 exclusions.
+Expand the upper rims to the remaining five polygons and one tight loop.
+
 [Round 43](observed/families/coverage/README.md#partdown-2-round-43)
 added five strict replayed passes for all three hex heads, the chamfered rod and the threaded cap. Four runouts remain blocked by the moved intersection.
 Combined remains **3,011/5,217**. The **870 isolated wins** comprise

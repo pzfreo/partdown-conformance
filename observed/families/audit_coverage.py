@@ -107,6 +107,16 @@ def audit(index_only=False, generators=False):
     # Rounds grouped by geometry may cross the historical inventory.
     # Pin the exact old records for any such repeat, including failures.
     revisits = {
+        "round44": {
+            "fillet-corner-radius-equals-round-10e4686733da79ed": ("round26", "refused"),
+            "fillet-corner-radius-equals-round-7b2a4924ddf35c5d": ("round26", "refused"),
+            "fillet-plate-all-edges-at-half-thickness-013968220f283b30": ("round4", "refused"),
+            "fillet-plate-all-edges-at-half-thickness-0ec3f3ffef52f23f": ("round26", "refused"),
+            "fillet-plate-all-edges-at-half-thickness-bf69107706ab8325": ("round26", "refused"),
+            "fillet-top-loop-with-tight-corners-191386f041b1f430": ("round6", "fail"),
+            "fillet-top-loop-with-tight-corners-4fc2c785599cf1ee": ("round6", "fail"),
+            "fillet-top-loop-with-tight-corners-66e4ff0814d8c0a4": ("round6", "fail"),
+        },
         "round43": {"chamfered-threaded-rod-e916d108e6b303bc": ("round4", "unsupported")},
         "round42": {"part-fasteners-compression-spring-634107188044b5c9": ("round4", "unsupported")},
         "round40": {
@@ -185,7 +195,10 @@ def audit(index_only=False, generators=False):
                         assert text.count("  sketch ") == 2
                         assert all(f"  sketch plan{n} on xy(" in text for n in range(2))
                         text = text[:-len(suffix)] + "}\n"
-                    if name in ("round41", "round42", "extend42", "round43"):
+                    if name == "round44":
+                        from families.placed_rims import validate_finish
+                        validate_finish(text)
+                    elif name in ("round41", "round42", "extend42", "round43"):
                         from families.screws import validate_screw
                         validate_screw(text)
                     else:
