@@ -29,7 +29,14 @@ fn reviewed_outcomes_match_original_reports() {
         let selection = fs::read_to_string(selection).unwrap();
         let mut latest = BTreeMap::new();
         for kind in [
-            "retest", "sections", "curved", "assembly", "spheres", "radial", "straight",
+            "retest",
+            "sections",
+            "curved",
+            "assembly",
+            "spheres",
+            "radial",
+            "straight",
+            "visibility",
         ] {
             let retry = dir.join(kind);
             if !retry.join("record.json").exists() {
@@ -43,10 +50,18 @@ fn reviewed_outcomes_match_original_reports() {
             for (id, row) in repeated_ids.lines().zip(repeated_cases) {
                 assert_eq!(id, row["id"]);
                 if let Some(previous) = latest.insert(id.to_string(), row.clone()) {
-                    assert!(matches!(kind, "radial" | "straight"));
+                    assert!(matches!(kind, "radial" | "straight" | "visibility"));
                     assert_eq!(previous["a"], row["a"]);
                     assert_eq!(previous["test"], row["test"]);
-                    assert_eq!(previous["outcome"], "fail");
+                    if kind == "visibility" {
+                        assert_eq!(previous["family"], "projections");
+                        let was_miss = include_str!("../pilots/visibility/selection.ids")
+                            .lines()
+                            .any(|s| s == id);
+                        assert_eq!(previous["outcome"], if was_miss { "fail" } else { "pass" });
+                    } else {
+                        assert_eq!(previous["outcome"], "fail");
+                    }
                     assert_eq!(row["outcome"], "pass");
                 }
             }
@@ -3071,4 +3086,58 @@ fn straight_sections_measure_one_closed_outline_with_correct_area_and_length() {
         assert!((norm(twice_area) / 2. - w * h).abs() < TOLERANCE);
     }
     assert_eq!(counts, [4, 2, 3]);
+}
+
+#[test]
+fn projection_visibility_transitions_match_independent_ellipse_checks() {
+    let audit: serde_json::Value =
+        serde_json::from_str(include_str!("../pilots/visibility/measurements.json")).unwrap();
+    let pilot: serde_json::Value =
+        serde_json::from_str(include_str!("../pilots/visibility/record.json")).unwrap();
+    let ids = include_str!("../pilots/visibility/selection.ids");
+    assert_eq!(audit.as_object().unwrap().len(), 12);
+    assert_eq!(pilot["cases"].as_array().unwrap().len(), 9);
+    assert_eq!(ids.lines().count(), 9);
+    for (id, c) in ids.lines().zip(pilot["cases"].as_array().unwrap()) {
+        assert_eq!(c["id"], id);
+        assert_eq!(c["result"], "1e-7");
+    }
+    let mut counts = [0; 3];
+    for (id, r) in audit.as_object().unwrap() {
+        let hash = r["step_sha256"].as_str().unwrap();
+        assert!(
+            include_str!("../results/measurement-inputs.csv")
+                .lines()
+                .any(|l| l.starts_with(&format!("{id},a,")) && l.ends_with(hash))
+        );
+        assert!(include_str!("../results/cases.csv").lines().any(|l| {
+            l.starts_with(&format!("{id},"))
+                && l.contains(",pass,Pass,")
+                && l.contains("/visibility/record.json")
+        }));
+        let v = &r["visibility"];
+        assert_eq!(v.is_object(), ids.lines().any(|s| s == id));
+        if v.is_null() {
+            counts[0] += 1;
+            continue;
+        }
+        let bore = v["bore"].as_bool().unwrap();
+        counts[1 + bore as usize] += 1;
+        let [x, y]: [f64; 2] = serde_json::from_value(r["far_center"].clone()).unwrap();
+        let [u, w]: [f64; 2] = serde_json::from_value(r["near_center"].clone()).unwrap();
+        let [major, minor]: [f64; 2] = serde_json::from_value(r["semiaxes"].clone()).unwrap();
+        let (dx, dy) = (u - x, w - y);
+        let d = dx.hypot(dy);
+        let ends: [[f64; 2]; 2] = serde_json::from_value(v["transitions"].clone()).unwrap();
+        let mut cross = vec![];
+        for [a, b] in ends {
+            let s = ((a - x) * dx + (b - y) * dy) / d;
+            let t = ((a - x) * dy - (b - y) * dx) / d;
+            assert!((s - if bore { d / 2. } else { 0. }).abs() < 1e-9);
+            assert!(((s / minor).powi(2) + (t / major).powi(2) - 1.).abs() < 1e-9);
+            cross.push(t);
+        }
+        assert!(cross[0] * cross[1] < 0.);
+    }
+    assert_eq!(counts, [3, 6, 3]);
 }

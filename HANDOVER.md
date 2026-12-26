@@ -1,5 +1,33 @@
 # Handover
 
+## Projection completion, 26 December 2026 UTC
+
+All 131 former measurement gaps now pass the original judge. The
+[nine projection pilots](pilots/visibility/README.md) and 12 fresh
+retests passed B38. Quiddity’s far circular rim intervals switched
+visibility at approximate endpoints. The worker measures transitions
+on the actual STEP edge using outward wall normals for cylinders and
+ray clearance through the near opening for bores. Only edges with a
+visibility split are refined. Other lines retain Quiddity’s HLR result.
+The nine repeated transition records agreed exactly. All 12 source and
+STEP hashes matched and the projected ellipse checks passed. Earlier
+paired results remain archived. Local runs are target/visibility-nine
+and target/visibility-{pilot116,round116}.
+Offline verification passed 75 tests with two ignored and reproduced
+all 20,157 corpus files and the 27 separate Partdown 3 probes.
+
+Mixed totals across PartUp 0.2.4 and 0.2.5 are 3,506 passes (67.20%),
+94 PartUp issues, 1,556 B and 61 under review. Raw marks are 3,506
+passes, 80 failures, 1,540 unsupported, 85 refusals and six timeouts.
+All cases pass in 268 families. No full run, CI, push or new compiler
+attribution.
+
+Next examine [spheroid and cap mass](results/pilot90/mass.md) on the
+saved exports. Thirteen IDs have mass-only misses. Investigate whether
+Quiddity exposes reliable trim bounds and surface derivatives for
+independent integration on the actual faces. Never substitute dimensions
+from the requests, expected masses or OCCT values for primary readings.
+
 ## Straight sections complete, 26 December 2026 UTC
 
 [All nine remaining cuts](pilots/straight-sections/README.md) passed

@@ -16,7 +16,8 @@ different releases. None of those results carry over.
 | No program supplied | 666 |
 | Total | 5,217 |
 
-All 43 [section cases](results/sections.md) and
+All 43 [sections](results/sections.md), 30 [projections](results/projections.md),
+28 [displays](pilots/displays/README.md) and
 30 [assembly cases](pilots/assemblies/README.md) passed.
 
 These are source counts. The 20,157 files include separate operands, Boolean
@@ -28,9 +29,9 @@ Another 16 [STEP fixtures](results/pilot129/README.md) passed, including
 two permitted refusals.
 
 [Reviewed outcomes](results/README.md) follow the [case review rules](AGENTS.md#case-outcomes).
-Of the [5,217 assessed cases](results/cases.csv), 3,497 passed review, 94 reproduce seven
+Of the [5,217 assessed cases](results/cases.csv), 3,506 passed review, 94 reproduce seven
 PartUp issues and 1,556 have [insufficient evidence](evidence/discovery/syntax-audit/README.md).
-Seventy remain under investigation, including [nine projection disagreements](results/projections.md) and [24 spheroid and cap misses](results/pilot90/mass.md).
+Sixty-one remain under investigation, including [24 spheroid and cap misses](results/pilot90/mass.md).
 [Family counts](results/families.csv)
 combine the latest evidence per ID across 0.2.4 and 0.2.5. The [0.2.5 verification](results/partup-025.md)
 covers 245 previous compiler issues. Rounds 34–135 add 2,672 new cases

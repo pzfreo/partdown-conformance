@@ -382,6 +382,9 @@ fn edge_projection(edge: &quiddity::kernel::brep::Edge, p: Point) -> Option<Poin
 use brep_protocol::{Display, DisplayEdge, DisplayFace, Projection};
 use quiddity::kernel::hlr;
 
+#[path = "rim_visibility.rs"]
+mod rim_visibility;
+
 pub struct Drawing<'a>(&'a Part);
 impl Export {
     pub fn drawing(&self, enabled: bool, t: f64) -> R<Drawing<'_>> {
@@ -515,15 +518,22 @@ impl Drawing<'_> {
             hlr::Plane::new(o, n).ok_or_else(|| Refusal::failed("invalid section plane"))?;
         hlr::section(self.0, &plane).map_err(|_| Refusal::failed("unresolved section"))
     }
-    pub fn projection_lines(&self, d: Point) -> R<Projection> {
+    pub fn projection_lines(&self, d: Point) -> R<(Projection, Option<serde_json::Value>)> {
         // Springcraft looks along d. Quiddity's toward points back to the viewer.
         let (_, up) = brep_protocol::view_axes(d);
         let view =
             hlr::View::new(d.map(|x| -x), up).ok_or_else(|| Refusal::failed("invalid view"))?;
         let mut result = Projection::default();
-        for line in
-            hlr::project(self.0, &view).map_err(|_| Refusal::failed("unresolved projection"))?
-        {
+        let lines = hlr::project_with_origin(self.0, &view)
+            .map_err(|_| Refusal::failed("unresolved projection"))?;
+        let rim = rim_visibility::measure(self.0, &view, &lines);
+        for (line, origin) in lines {
+            if rim
+                .as_ref()
+                .is_some_and(|r| origin == hlr::ProjectionOrigin::Edge(r.edge))
+            {
+                continue;
+            }
             // Evaluate Quiddity’s exact projected conic on its own visibility interval.
             // The interpolation error is bounded by max radius * step² / 8.
             let points = if let Some(curve @ hlr::Exact::Conic { radii, .. }) = &line.exact {
@@ -546,7 +556,17 @@ impl Drawing<'_> {
                 result.hidden.push(points);
             }
         }
-        Ok(result)
+        let audit = rim.map(|r| {
+            for (visible, points) in r.intervals {
+                if visible {
+                    result.visible.push(points);
+                } else {
+                    result.hidden.push(points);
+                }
+            }
+            r.audit
+        });
+        Ok((result, audit))
     }
     pub fn display_mesh(&self, t: f64) -> R<Display> {
         let mut result = Display::default();

@@ -851,7 +851,11 @@ impl Kernel for Compiler {
                 file.query(&format!("project {x} {y} {z} {u} {v} {w} {}", t / 10.0))?;
             return Ok(brep_protocol::Projection::new(visible, hidden));
         }
-        s.export.drawing(self.drawings, t)?.projection_lines(d)
+        let (projection, audit) = s.export.drawing(self.drawings, t)?.projection_lines(d)?;
+        if let Some(data) = audit {
+            s.record("_rim_visibility", data);
+        }
+        Ok(projection)
     }
     fn display(&mut self, s: &Solid, t: f64) -> R<brep_protocol::Display> {
         s.export.drawing(self.drawings, t)?.display_mesh(t)

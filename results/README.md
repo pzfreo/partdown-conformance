@@ -3,7 +3,7 @@
 ## Current position
 
 **All 5,217 cases assessed across 445 families.** All cases passed in
-267 families. Rebuild the [family table](families.csv) with
+268 families. Rebuild the [family table](families.csv) with
 `cargo run --locked --release --example status >results/families.csv`.
 The [case index](cases.csv) joins each inventory row to its latest
 judge record, worker release and review evidence. Paths start in
@@ -21,13 +21,13 @@ with `cargo run --locked --release --example release_review >results/releases.md
 
 | Reviewed outcome | Cases | Evidence |
 |---|---:|---|
-| Pass | 3,497 | Original checks including required and permitted refusals |
+| Pass | 3,506 | Original checks including required and permitted refusals |
 | PartUp issue | 94 | Seven reproducible issues |
 | A - Documented language limit | 0 | Requires affirmative evidence excluding the operation |
 | B - No public evidence either way | 1,556 | [Case groups and missing semantics](../evidence/discovery/syntax-audit/README.md) |
 | C - Translator gap | 0 | [99 profile or constructor gaps resolved](../evidence/discovery/syntax-audit/README.md#distinguishing-evidence-from-coverage). After [16 single-bend](pilot77/README.md) and [five terminal sweep translations](pilot81/README.md), the final 15 incomplete translations were reviewed as B. |
 | Harness measurement pending | 0 | [All 2,023 input programs built](measurements.md) |
-| Under review | 70 | [55 reader faults, nine projection disagreements and six timeouts](#pending-diagnostics) |
+| Under review | 61 | [55 reader faults and six timeouts](#pending-diagnostics) |
 
 ### Public evidence gaps
 
@@ -39,19 +39,18 @@ passing the initial run. Rebuild with `cargo run --locked --release --example ev
 
 ### Pending diagnostics
 
-The [current OCCT comparisons](readers.md) show 41 secondary passes,
-13 failures and 16 timeouts among the 70 pending cases. A separate
+The [current OCCT comparisons](readers.md) show 32 secondary passes,
+13 failures and 16 timeouts among the 61 pending cases. A separate
 confirmed PartUp issue and 24 lofts awaiting language evidence failed in both readers. Rebuild this table after
 the case index with `cargo run --locked --release --example reader_review >results/readers.md`.
 
-Each of the 70 [case index](cases.csv) rows under review links to its
+Each of the 61 [case index](cases.csv) rows under review links to its
 diagnosis and original judge report. A reader fault explains a missed
 measurement. It does not certify every operation in the program. Retain
 the primary mark until a reader retest passes the original judge.
 
 | Evidence | Cases | Next check |
 |---|---:|---|
-| [Projections](projections.md) | 9 | Check visibility intervals and projected vertices |
 | [Spheroids and caps](pilot90/mass.md), [nearly coincident boxes](round2/boxes.md) | 24 + 2 | Retest mass properties and any failed point queries |
 | [Ring finishes](pilot130/ring-points.md), [fillets](pilot37/README.md), [chains and annuli](chain-points.md) | 2 + 10 + 4 | Retest point classification |
 | [Ball and rod](pilot40/README.md), [tangent turn](pilot71/README.md), [revolutions](pilot66/README.md) | 2 + 1 + 7 | Retest intersection membership |
@@ -74,7 +73,7 @@ A, B and C describe reviewed requests. The inventory's `unsupported`
 column records the first serializer obstacle. A missing program alone assigns no label. Raw Springcraft
 verdicts remain archived for both the original and repeated selections.
 
-The latest raw marks are 3,497 passes, 89 failures, six timeouts, 1,540 unsupported
+The latest raw marks are 3,506 passes, 80 failures, six timeouts, 1,540 unsupported
 and 85 refused. [PartUp 0.2.5](partup-025.md) passed 216 of the 245
 previous compiler issue cases, including all STEP imports, parallel lofts
 and placed revolutions in those selections. Rounds 34–135 add 2,672 cases on 0.2.5.

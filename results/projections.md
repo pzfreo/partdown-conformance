@@ -1,5 +1,9 @@
 # Hidden-line projections, 26 December 2026 UTC
 
+All 30 projections now pass B38. The [rim visibility review](../pilots/visibility/README.md) resolved the nine earlier disagreements. Fresh builds of all six cylinders and six drilled boxes passed. The other 18 results stand.
+
+## Original measurements
+
 All 30 IDs now have Springcraft B38 results. The [three pilots](pilot116/retest/record.json)
 passed again in isolation. The [other 27](round116/retest/record.json)
 gave 18 passes and nine failures. The earlier [mixed pilots](../pilots/drawings/README.md)
