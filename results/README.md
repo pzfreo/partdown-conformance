@@ -2,21 +2,20 @@
 
 ## Current position
 
-**4,275 assessed cases, including 265 complete families and six tangent-to-axis cases.** All cases passed in
-152 families. The [family table](families.csv) accounts for every ID,
-including 942 outside the assessed ledger. Of these, 36 have
-[provisional reports](../pilots/pilot90/README.md) and 906 are untested. Rebuild with
+**4,341 assessed cases, including 269 complete families and six tangent-to-axis cases.** All cases passed in
+153 families. The [family table](families.csv) accounts for every ID,
+including 876 untested cases. Rebuild with
 `cargo run --locked --release --example status >results/families.csv`.
 These selections are deliberate and cannot predict the full-suite score.
 
 | Reviewed outcome | Cases | Evidence |
 |---|---:|---|
-| Pass | 2,967 | Original checks including required and permitted refusals |
+| Pass | 3,006 | Original checks including required and permitted refusals |
 | PartUp issue | 75 | Four reproducible limitations |
 | A - Documented language limit | 0 | Requires affirmative evidence excluding the operation |
-| B - No public evidence either way | 1,199 | [Case groups and missing semantics](../evidence/discovery/syntax-audit/README.md) |
-| C - Translator gap | 0 | [99 profile or constructor gaps resolved](../evidence/discovery/syntax-audit/README.md#distinguishing-evidence-from-coverage). After [16 single-bend](pilot77/README.md) and [five terminal sweep translations](pilot81/README.md), 590 incomplete translations await triage. |
-| Under review | 34 | Two near-coincident boxes, 17 classification disagreements, seven unresolved revolutions, six volume timeouts, one ray disagreement and one tangent void |
+| B - No public evidence either way | 1,202 | [Case groups and missing semantics](../evidence/discovery/syntax-audit/README.md) |
+| C - Translator gap | 0 | [99 profile or constructor gaps resolved](../evidence/discovery/syntax-audit/README.md#distinguishing-evidence-from-coverage). After [16 single-bend](pilot77/README.md) and [five terminal sweep translations](pilot81/README.md), 557 incomplete translations await triage. |
+| Under review | 58 | [24 spheroids and caps](pilot90/README.md), two near-coincident boxes, 17 classification disagreements, seven unresolved revolutions, six volume timeouts, one ray disagreement and one tangent void |
 
 | PartUp issue | Affected IDs |
 |---|---:|
@@ -30,10 +29,10 @@ column records the first serializer obstacle. Some requests there are
 still untested. A missing program alone assigns no label. Raw Springcraft
 verdicts remain unchanged, including the 24 raw loft passes reviewed as B.
 
-The latest raw marks are 2,991 passes, 28 failures, six timeouts, 1,175 unsupported
+The latest raw marks are 3,030 passes, 52 failures, six timeouts, 1,178 unsupported
 and 75 refused. [PartUp 0.2.5](partup-025.md) passed 216 of the 245
 previous compiler issue cases, including all STEP imports, parallel lofts
-and placed revolutions in those selections. Rounds 34–89 and 91–92 add 1,730 cases on 0.2.5.
+and placed revolutions in those selections. Rounds 34–94 add 1,796 cases on 0.2.5.
 Of the raw passes, 24 [smooth lofts](pilot44/README.md) have measurable
 creases at interior sections. Q11 was skipped. These cases remain in
 group B pending evidence for smooth interpolation.
@@ -153,8 +152,11 @@ presuming the cause. Timings are incidental and vary across machines.
 | [Pilot 87](pilot87/README.md) and [expansion](round87/selection.ids) | Direct boxes, cones and tori | 9 + 27 |
 | [Pilot 88](pilot88/README.md) and [expansion](round88/selection.ids) | Batch Booleans and spheres | 9 + 57 |
 | [Pilot 89](pilot89/README.md) and [expansion](round89/selection.ids) | Cylinders and invalid dimensions | 9 + 18 |
+| [Pilot 90](pilot90/README.md) and [expansion](round90/selection.ids) | Spheroids and cap finishes | 9 + 27 |
 | [Pilot 91](pilot91/README.md) and [expansion](round91/selection.ids) | Invalid boxes, spheres and cones | 9 + 6 |
 | [Pilot 92](pilot92/README.md) and [expansion](round92/selection.ids) | Sharp corners, top loops and drafted L sections | 9 + 9 |
+| [Pilot 93](pilot93/README.md) and [expansion](round93/selection.ids) | Curvature on boxes, cylinders and bores | 9 + 6 |
+| [Pilot 94](pilot94/README.md) and [expansion](round94/selection.ids) | Curvature on cones, spheres and ring tori | 9 + 6 |
 
 Round 44 corrected a [loop-order translation error](pilot44/README.md).
 All eight holed sections passed after correction. Rounds 45–65 document

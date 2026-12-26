@@ -189,6 +189,12 @@ impl Entry {
         }
         // Springcraft builds operand A only, then queries the exported solid.
         // The point list and expected bounds stay exclusively in the judge.
+        if x.curvature.is_some() {
+            self.request = "curvature".into();
+            d.shape_with_cylinders(&c.a, true, true)?;
+            self.add("a", d);
+            return Ok(());
+        }
         if !x.closest.is_empty() || x.bbox.is_some() || !x.sides.is_empty() {
             self.request = if !x.closest.is_empty() {
                 "closest"
@@ -205,7 +211,6 @@ impl Entry {
         for (active, op) in [
             (x.split.is_some(), "split"),
             (x.section.is_some(), "section"),
-            (x.curvature.is_some(), "curvature"),
             (x.drawing.is_some(), "project"),
             (x.display.is_some(), "display"),
         ] {

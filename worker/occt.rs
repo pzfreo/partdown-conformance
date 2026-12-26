@@ -96,6 +96,15 @@ impl File {
         assert_eq!(values.len(), points.len());
         Ok(values)
     }
+    pub fn curvature(&self, points: &[Point]) -> R<Vec<Option<[f64; 2]>>> {
+        let mut line = format!("curvature {TOLERANCE} {}", points.len());
+        for [x, y, z] in points {
+            write!(line, " {x} {y} {z}").unwrap();
+        }
+        let values: Vec<Option<[f64; 2]>> = self.query(&line)?;
+        assert_eq!(values.len(), points.len());
+        Ok(values)
+    }
     pub fn normal(&self, points: &[Point]) -> R<Vec<Option<Point>>> {
         let mut line = format!("normal {TOLERANCE} {}", points.len());
         for [x, y, z] in points {

@@ -79,7 +79,6 @@ impl Export {
     // bounding curve or at a vertex. Ask Quiddity for each projection.
     // No input dimensions or expected distances are available here.
     pub fn closest(&self, points: &[Point]) -> R<Vec<Point>> {
-        use quiddity::kernel::geom::{Curve, Surface, dist};
         if let Self::Occt { file, .. } = self {
             return file.closest(points);
         }
@@ -94,45 +93,134 @@ impl Export {
                 if !matches!(side, Side::Out) {
                     return Ok(p);
                 }
-                let mut best = None;
-                let mut distance = f64::INFINITY;
-                let mut consider = |q| {
-                    let d = dist(q, p);
-                    if d < distance {
-                        distance = d;
-                        best = Some(q);
-                    }
-                };
-                for (i, face) in part.faces.iter().enumerate() {
-                    if matches!(
-                        face.surface,
-                        Surface::Freeform { .. } | Surface::Other { .. }
-                    ) {
-                        return Err(Refusal::failed("unverified nearest surface projection"));
-                    }
-                    let (u, v) = face
-                        .surface
-                        .parameters(p, None)
-                        .ok_or_else(|| Refusal::failed("surface projection"))?;
-                    if part.domain(i).is_some_and(|d| d.contains(u, v)) {
-                        consider(face.surface.value(u, v));
-                    }
-                }
-                for edge in &part.edges {
-                    consider(edge.start);
-                    consider(edge.end);
-                    let curve = &edge.curve;
-                    if matches!(curve, Curve::Nurbs(_)) {
-                        return Err(Refusal::failed("unverified nearest curve projection"));
-                    }
-                    if let Some(q) = edge_projection(edge, p) {
-                        consider(q);
-                    }
-                }
-                best.ok_or_else(|| Refusal::failed("no closest point"))
+                Self::boundary_point(part, p)
             })
             .collect()
     }
+    fn boundary_point(part: &Part, p: Point) -> R<Point> {
+        use quiddity::kernel::geom::{Curve, Surface, dist};
+        let mut best = None;
+        let mut distance = f64::INFINITY;
+        let mut consider = |q| {
+            let d = dist(q, p);
+            if d < distance {
+                distance = d;
+                best = Some(q);
+            }
+        };
+        for (i, face) in part.faces.iter().enumerate() {
+            if matches!(
+                face.surface,
+                Surface::Freeform { .. } | Surface::Other { .. }
+            ) {
+                return Err(Refusal::failed("unverified nearest surface projection"));
+            }
+            let (u, v) = face
+                .surface
+                .parameters(p, None)
+                .ok_or_else(|| Refusal::failed("surface projection"))?;
+            if part.domain(i).is_some_and(|d| d.contains(u, v)) {
+                consider(face.surface.value(u, v));
+            }
+        }
+        for edge in &part.edges {
+            consider(edge.start);
+            consider(edge.end);
+            let curve = &edge.curve;
+            if matches!(curve, Curve::Nurbs(_)) {
+                return Err(Refusal::failed("unverified nearest curve projection"));
+            }
+            if let Some(q) = edge_projection(edge, p) {
+                consider(q);
+            }
+        }
+        best.ok_or_else(|| Refusal::failed("no closest point"))
+    }
+    // Domain parity may exclude a point on a trim. Check the bounded
+    // edge itself, including endpoints, before rejecting that point.
+    fn on_face(part: &Part, i: usize, u: f64, v: f64, p: Point) -> bool {
+        use super::TOLERANCE;
+        use quiddity::kernel::geom::dist;
+        part.domain(i).is_some_and(|d| d.contains(u, v))
+            || part.face_edges(i).into_iter().any(|e| {
+                let edge = &part.edges[e];
+                if dist(edge.start, p) <= TOLERANCE || dist(edge.end, p) <= TOLERANCE {
+                    return true;
+                }
+                edge_projection(edge, p).is_some_and(|q| dist(q, p) <= TOLERANCE)
+            })
+    }
+    pub fn curvature(&self, points: &[Point]) -> R<Vec<Option<[f64; 2]>>> {
+        use super::TOLERANCE;
+        use quiddity::kernel::geom::{Surface, dist};
+        if let Self::Occt { file, .. } = self {
+            return file.curvature(points);
+        }
+        let Self::Step { part, .. } = self else {
+            return Err(Refusal::failed("empty solid"));
+        };
+        points
+            .iter()
+            .map(|&p| {
+                let q = Self::boundary_point(part, p)?;
+                // A trim edge can be a seam. Require a unique outward normal
+                // across all incident faces before using either curvature.
+                let Some(n) = self.normal(&[q])?[0] else {
+                    return Ok(None);
+                };
+                let mut value = None;
+                for (i, face) in part.faces.iter().enumerate() {
+                    let Some((u, v)) = face.surface.parameters(q, None) else {
+                        continue;
+                    };
+                    if dist(face.surface.value(u, v), q) > TOLERANCE
+                        || !Self::on_face(part, i, u, v, q)
+                    {
+                        continue;
+                    }
+                    let Some(natural) = face.surface.normal(u, v) else {
+                        return Ok(None);
+                    };
+                    let orientation = if dist(n, natural) < TOLERANCE {
+                        1.
+                    } else {
+                        -1.
+                    };
+                    // Principal rates of rotation of the normal per unit
+                    // surface distance in the parallel and meridian directions.
+                    let mut pair = match face.surface {
+                        Surface::Plane { .. } => [0., 0.],
+                        Surface::Cylinder { radius, .. } => [1. / radius, 0.],
+                        Surface::Sphere { radius, .. } => [1. / radius; 2],
+                        Surface::Cone {
+                            radius, semi_angle, ..
+                        } => {
+                            let rho = radius + v * semi_angle.sin();
+                            if rho <= 0. {
+                                return Ok(None);
+                            }
+                            [semi_angle.cos() / rho, 0.]
+                        }
+                        Surface::Torus { major, minor, .. } if major > minor => {
+                            [v.cos() / (major + minor * v.cos()), 1. / minor]
+                        }
+                        _ => return Err(Refusal::failed("unverified principal curvatures")),
+                    }
+                    .map(|k| k * orientation);
+                    if !pair.iter().all(|k| k.is_finite()) {
+                        return Err(Refusal::failed("nonfinite curvature"));
+                    }
+                    pair.sort_by(|a, b| b.total_cmp(a));
+                    if value.is_some_and(|prior| prior != pair) {
+                        return Ok(None);
+                    }
+                    value = Some(pair);
+                }
+                Ok(value)
+            })
+            .collect()
+    }
+
     pub fn normal(&self, points: &[Point]) -> R<Vec<Option<Point>>> {
         use super::TOLERANCE;
         use quiddity::kernel::geom::dist;
@@ -153,17 +241,7 @@ impl Export {
                     if dist(face.surface.value(u, v), p) > TOLERANCE {
                         continue;
                     }
-                    // Domain parity can exclude an exact boundary. Include every
-                    // incident face, testing trimmed edges, not their extensions.
-                    if !part.domain(i).is_some_and(|d| d.contains(u, v))
-                        && !part.face_edges(i).into_iter().any(|e| {
-                            let edge = &part.edges[e];
-                            if dist(edge.start, p) <= TOLERANCE || dist(edge.end, p) <= TOLERANCE {
-                                return true;
-                            }
-                            edge_projection(edge, p).is_some_and(|q| dist(q, p) <= TOLERANCE)
-                        })
-                    {
+                    if !Self::on_face(part, i, u, v, p) {
                         continue;
                     }
                     let n = part.face_normal(i, u, v)?;

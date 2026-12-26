@@ -145,6 +145,7 @@ struct Compiler {
     screw: bool,
     sweep: bool,
     cylinder: bool,
+    curvature: bool,
     sweep_path: bool,
 }
 
@@ -218,6 +219,7 @@ impl Compiler {
         let mut screw = false;
         let mut sweep = false;
         let mut cylinder = false;
+        let mut curvature = false;
         let mut sweep_path = false;
         let mut replay = None;
         let mut secondary = None;
@@ -243,6 +245,8 @@ impl Compiler {
                 )));
             } else if arg == "--cylinder" {
                 cylinder = true;
+            } else if arg == "--curvature" {
+                curvature = true;
             } else if arg == "--sweep-path" {
                 sweep_path = true;
             } else if arg == "--sweep" {
@@ -257,7 +261,7 @@ impl Compiler {
                 step_input = true;
             } else {
                 return Err(
-                    "usage: partup-springcraft [--archive DIR] [--replay DIR] [--step-input] [--normals] [--closest] [--screw] [--sweep] [--sweep-path] [--cylinder]"
+                    "usage: partup-springcraft [--archive DIR] [--replay DIR] [--step-input] [--normals] [--closest] [--screw] [--sweep] [--sweep-path] [--cylinder] [--curvature]"
                         .into(),
                 );
             }
@@ -279,6 +283,7 @@ impl Compiler {
             screw = false;
             sweep = false;
             cylinder = false;
+            curvature = false;
             sweep_path = false;
             for flag in lines {
                 match flag {
@@ -286,6 +291,7 @@ impl Compiler {
                     "Screw enabled: true" => screw = true,
                     "Sweep enabled: true" => sweep = true,
                     "Cylinder enabled: true" => cylinder = true,
+                    "Curvature enabled: true" => curvature = true,
                     "Sweep path enabled: true" => sweep_path = true,
                     "Closest enabled: true" => closest = true,
                     _ => return Err("unknown recording configuration".into()),
@@ -322,7 +328,12 @@ impl Compiler {
         fs::write(
             root.join("version.txt"),
             format!(
-                "{version}\n{reader_name}\nSTEP input enabled: {step_input}\n{}{}{}{}{}{}",
+                "{version}\n{reader_name}\nSTEP input enabled: {step_input}\n{}{}{}{}{}{}{}",
+                if curvature {
+                    "Curvature enabled: true\n"
+                } else {
+                    ""
+                },
                 if cylinder {
                     "Cylinder enabled: true\n"
                 } else {
@@ -364,6 +375,7 @@ impl Compiler {
             screw,
             sweep,
             cylinder,
+            curvature,
             sweep_path,
         })
     }
@@ -606,6 +618,9 @@ impl Kernel for Compiler {
         if self.cylinder {
             ops.push("cylinder".into());
         }
+        if self.curvature {
+            ops.push("curvature".into());
+        }
         if self.sweep_path {
             ops.push("sweep_path".into());
         }
@@ -683,6 +698,12 @@ impl Kernel for Compiler {
     }
     fn inertia(&mut self, s: &Solid) -> R<Matrix> {
         Ok(s.export.moments()?.1)
+    }
+    fn curvature(&mut self, s: &Solid, p: &[Point]) -> R<Vec<Option<[f64; 2]>>> {
+        if !self.curvature {
+            return Err(Refusal::unsupported("curvature disabled"));
+        }
+        s.export.curvature(p)
     }
     fn closest(&mut self, s: &Solid, p: &[Point]) -> R<Vec<Point>> {
         if !self.closest {

@@ -547,11 +547,21 @@ impl Document {
     }
 
     pub fn shape(&mut self, s: &Shape, permit: bool) -> Result<String> {
+        self.shape_with_cylinders(s, permit, false)
+    }
+
+    pub fn shape_with_cylinders(
+        &mut self,
+        s: &Shape,
+        permit: bool,
+        cylinders: bool,
+    ) -> Result<String> {
         match s {
+            Shape::Prim(p @ Primitive::Cylinder { .. }) if cylinders => self.direct(p),
             Shape::Prim(p) => self.primitive(p, permit),
             Shape::Bool(op, left, right) => {
-                let a = self.shape(left, permit)?;
-                let b = self.shape(right, permit)?;
+                let a = self.shape_with_cylinders(left, permit, cylinders)?;
+                let b = self.shape_with_cylinders(right, permit, cylinders)?;
                 Ok(self.boolean(*op, &a, &b))
             }
         }

@@ -80,7 +80,7 @@ static void measure(const TopoDS_Shape& s, std::istream& in, std::ostream& out) 
         size_t n;
         require(bool(in >> tolerance >> n) && tolerance > 0);
         out << '[';
-        if (op == "closest") {
+        if (op == "closest" || op == "curvature") {
             for (size_t i=0; i<n; ++i) {
                 const auto p = point(in);
                 gp_Pnt best;
@@ -89,10 +89,12 @@ static void measure(const TopoDS_Shape& s, std::istream& in, std::ostream& out) 
                     const double d = p.Distance(q);
                     if (d < distance) { best = q; distance = d; }
                 };
-                for (TopExp_Explorer ex(s, TopAbs_SOLID); ex.More(); ex.Next()) {
-                    BRepClass3d_SolidClassifier classifier(ex.Current(), p, tolerance);
-                    require(classifier.State() != TopAbs_UNKNOWN);
-                    if (classifier.State() != TopAbs_OUT) consider(p);
+                if (op == "closest") {
+                    for (TopExp_Explorer ex(s, TopAbs_SOLID); ex.More(); ex.Next()) {
+                        BRepClass3d_SolidClassifier classifier(ex.Current(), p, tolerance);
+                        require(classifier.State() != TopAbs_UNKNOWN);
+                        if (classifier.State() != TopAbs_OUT) consider(p);
+                    }
                 }
                 for (TopExp_Explorer ex(s, TopAbs_FACE); ex.More(); ex.Next()) {
                     const auto face = TopoDS::Face(ex.Current());
@@ -116,6 +118,38 @@ static void measure(const TopoDS_Shape& s, std::istream& in, std::ostream& out) 
                     consider(BRep_Tool::Pnt(TopoDS::Vertex(ex.Current())));
                 require(std::isfinite(distance));
                 if (i) out << ',';
+                if (op == "curvature") {
+                    gp_Dir normal;
+                    bool found = false, unique = true;
+                    double high = 0, low = 0;
+                    for (TopExp_Explorer ex(s, TopAbs_FACE); ex.More(); ex.Next()) {
+                        const auto face = TopoDS::Face(ex.Current());
+                        const auto surface = BRep_Tool::Surface(face);
+                        GeomAPI_ProjectPointOnSurf projection(best, surface);
+                        if (!projection.NbPoints() || projection.LowerDistance() > tolerance) continue;
+                        double u, v;
+                        projection.LowerDistanceParameters(u, v);
+                        BRepClass_FaceClassifier test(face, gp_Pnt2d(u,v), tolerance);
+                        if (test.State() != TopAbs_IN && test.State() != TopAbs_ON) continue;
+                        GeomLProp_SLProps props(surface, u, v, 2, Precision::Confusion());
+                        if (!props.IsNormalDefined() || !props.IsCurvatureDefined()) { unique = false; break; }
+                        auto next = props.Normal();
+                        const bool reversed = face.Orientation() == TopAbs_REVERSED;
+                        if (reversed) next.Reverse();
+                        if (found && (next.XYZ() - normal.XYZ()).Modulus() > tolerance) {
+                            unique = false;
+                            break;
+                        }
+                        // OCCT uses the negative of the outward normal derivative.
+                        high = reversed ? props.MaxCurvature() : -props.MinCurvature();
+                        low = reversed ? props.MinCurvature() : -props.MaxCurvature();
+                        normal = next;
+                        found = true;
+                    }
+                    if (found && unique) out << '[' << high << ',' << low << ']';
+                    else out << "null";
+                    continue;
+                }
                 out << '[' << best.X() << ',' << best.Y() << ',' << best.Z() << ']';
             }
         } else if (op == "normal") {

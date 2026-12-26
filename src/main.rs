@@ -84,6 +84,7 @@ fn run_cli(ids: &str, dir: &Path, opts: &[String]) -> ResultBox<()> {
     let mut screw = false;
     let mut sweep = false;
     let mut cylinder = false;
+    let mut curvature = false;
     let mut sweep_path = false;
     let mut replay = None;
     let mut args = opts.iter();
@@ -92,6 +93,7 @@ fn run_cli(ids: &str, dir: &Path, opts: &[String]) -> ResultBox<()> {
             "--screw" => screw = true,
             "--sweep" => sweep = true,
             "--cylinder" => cylinder = true,
+            "--curvature" => curvature = true,
             "--sweep-path" => sweep_path = true,
             "--closest" => closest = true,
             "--normals" => normals = true,
@@ -126,6 +128,7 @@ fn run_cli(ids: &str, dir: &Path, opts: &[String]) -> ResultBox<()> {
             ("screw", screw, "--screw"),
             ("sweep", sweep, "--sweep"),
             ("cylinder", cylinder, "--cylinder"),
+            ("curvature", curvature, "--curvature"),
             ("sweep_path", sweep_path, "--sweep-path"),
             ("closest", closest, "--closest"),
             ("normal", normals, "--normals"),
@@ -155,6 +158,9 @@ fn run_cli(ids: &str, dir: &Path, opts: &[String]) -> ResultBox<()> {
         ];
         if cylinder {
             cmd.push("--cylinder".into());
+        }
+        if curvature {
+            cmd.push("--curvature".into());
         }
         if sweep_path {
             cmd.push("--sweep-path".into());
@@ -204,7 +210,7 @@ fn run_request(args: &[String]) -> ResultBox<()> {
         }
         [mode, ids, dir, opts @ ..] if mode == "run" => run_cli(ids, Path::new(dir), opts),
         _ => Err(concat!(
-            "expected run IDS NEW_DIR [--replay DIR] [--step-input] [--normals] [--closest] [--screw] [--sweep] [--sweep-path] [--cylinder] ",
+            "expected run IDS NEW_DIR [--replay DIR] [--step-input] [--normals] [--closest] [--screw] [--sweep] [--sweep-path] [--cylinder] [--curvature] ",
             "or second-opinion RECORDED_DIR NEW_DIR"
         )
         .into()),

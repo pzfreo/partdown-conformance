@@ -1,5 +1,26 @@
 # Handover
 
+## Curvature and completed spheroid comparisons, 26 December 2026 UTC
+
+The [ledger](results/README.md) covers 4,341 IDs including 3,006 passes,
+75 confirmed compiler issues, 1,202 B and 58 still under review.
+876 are untested. Mixed PartUp 0.2.4 and 0.2.5. No full run, CI or push.
+
+* [Round 90](results/pilot90/README.md) moved into the ledger with nine
+  passes, three B and 24 unresolved primary failures. OCCT passed 22
+  misses on the same STEP files. All 274 hashes matched. Two thin caps
+  expose additional reader disagreements. No secondary result is credited.
+* [Round 93](results/pilot93/README.md) and [round 94](results/pilot94/README.md)
+  added 30 Partdown 2 files and passed all 30 curvature requests at 1e-7.
+  The two-reader cylinder control checks an interior point, exterior point,
+  planar cap and crease. Use --curvature and --cylinder for these selections.
+  The programs contain the source solid alone. Probes stay in the judge.
+* 3,498 primary programs, 17,476 Partdown 2 files. Among the untested,
+  319 have primary programs, 282 have partial programs and 275 have none.
+  Continue with the direct edge families and investigate the display,
+  section and projection contracts separately. A reader must never
+  generate replacement geometry.
+
 ## Rounds 85–92, 26 December 2026 UTC
 
 4,275 assessed across PartUp 0.2.4 and 0.2.5. The [ledger](results/README.md)
@@ -22,29 +43,6 @@ separate Partdown 3 probes. The two CLI measurement controls passed.
   including invalid cylinders and zero-depth extrusions after narrowing
   the diagnostic mapping. [Ordered edge calls](results/pilot92/README.md)
   passed all 18. Other selections use the previous capability set.
-* [Round 90](pilots/pilot90/README.md) has nine raw passes, 24 failures
-  and three unavailable requests in 36 cases.
-  The five pilot failures all passed with OCCT at 1e-7 on the same
-  exports. All 57 hashes matched. Keep the raw primary failures.
-  Keep both selections provisional until all comparisons finish. Both original
-  diagnostic jobs started before the reader timing correction. Inspect
-  their logs and repeat any timed-out or incomplete comparisons with
-  the corrected worker. Do not rerun the primary judge to replace a miss.
-  Move both selections from pilots to results only with complete paired
-  reports, and regenerate the family table. Preserve all primary marks.
-  The primary archives are target/cli025/p90 and exp90. The secondary
-  directories are secondp90 and secondexp90 in the same parent. The
-  pilot pair is already in pilots/pilot90. The expansion runner writes
-  under results/round90 when complete. Merge with pilots/round90.
-
-Next investigate the 30 curvature requests as a measurement capability.
-Springcraft asks for principal curvatures on the nearest trimmed face.
-Quiddity exposes analytic surface types, domains and normal orientation.
-Read only the exported STEP. Keep points and expected quantities out
-of program generation. Use separate worker flags for replay. Group
-three analytic surface types per nine-ID pilot. Keep historical cylinder
-stand-ins reproducible and prefer direct tubes in new cylinder programs.
-
 ## Elliptical meridians, 26 December 2026 UTC
 
 [Profile intersection](evidence/discovery/meridians/README.md) expresses the

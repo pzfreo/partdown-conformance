@@ -27,6 +27,7 @@ fn normal_cli_and_independent_reader() {
             "--step-input".into(),
             "--normals".into(),
             "--closest".into(),
+            "--curvature".into(),
         ],
         Duration::from_secs(60),
     )
@@ -50,6 +51,7 @@ fn normal_cli_and_independent_reader() {
     let s = k.make(&p).unwrap();
     assert!(k.supports().contains(&"normal".to_owned()));
     check_closest(&mut k, &s);
+    check_curvature(&mut k, &s);
     let normals = k
         .normal(
             &s,
@@ -162,6 +164,7 @@ fn independent_occt_measurements_of_same_cylinder() {
             original.display().to_string(),
             "--normals".into(),
             "--closest".into(),
+            "--curvature".into(),
         ],
         Duration::from_secs(60),
     )
@@ -203,6 +206,8 @@ fn independent_occt_measurements_of_same_cylinder() {
     assert!(before.get("occt_issues").is_none());
     assert!(other.check(&t).unwrap().is_empty());
     check_closest(&mut other, &t);
+    check_curvature(&mut primary, &s);
+    check_curvature(&mut other, &t);
     let probes = [[2., 0., 1.], [0., 0., 3.], [2., 0., 3.], [0., 0., 1.]];
     assert_eq!(
         other.normal(&t, &probes).unwrap(),
@@ -285,4 +290,21 @@ fn check_closest<K: Kernel>(k: &mut K, s: &K::Solid) {
             "{q:?} versus {want:?}"
         );
     }
+}
+
+// Side probes from inside and outside, a planar cap, and a sharp rim.
+fn check_curvature<K: Kernel>(k: &mut K, s: &K::Solid) {
+    let values = k
+        .curvature(
+            s,
+            &[[0., 1.8, 1.], [0., 2.3, 1.], [0.5, 0., 2.9], [0., 2., 3.]],
+        )
+        .unwrap();
+    assert_eq!(values.len(), 4);
+    for (value, want) in values[..3].iter().zip([[0.5, 0.], [0.5, 0.], [0., 0.]]) {
+        for (x, y) in value.unwrap().into_iter().zip(want) {
+            assert!((x - y).abs() < 1e-12);
+        }
+    }
+    assert_eq!(values[3], None);
 }

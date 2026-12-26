@@ -109,7 +109,7 @@ design. No third-party content is redistributed.
 A second encoding uses exact cardinal coordinates. The [42 affected
 IDs](ellipses.csv) were outside the 891. These are C for the profile
 translation at 91f7889ff. All 42 now have direct ellipse profiles.
-Thirty-four gained complete primary programs. Ten still need two
+Fifty-eight gained complete primary programs. Ten still need two
 independent bevel setbacks, even though their stock is now represented.
 See [the exact identity and pilot](../../../results/pilot71/README.md).
 The profile label is separate from the current whole-case review.
@@ -134,10 +134,11 @@ add eight and 22 complete sets respectively, all in Partdown 2.
 program sets and three stocks awaiting two-distance chamfers.
 The [paths and matrices](paths-and-matrices.md) account for 145 further B
 requests and [constructors and batches](constructors-and-batches.md)
-account for 117. The assessed total in B is 1,199.
-The inventory now has 3,468 IDs with primary programs. Among 942
-IDs outside the assessed ledger, 352 have primary programs, 285 have partial programs and
-305 still have none. The last two groups need individual triage.
+account for 117. Three [cap chamfers](../../../results/pilot90/README.md)
+need two distances and a reference face. The assessed total in B is 1,202.
+The inventory now has 3,498 IDs with primary programs. Among 876
+IDs outside the assessed ledger, 319 have primary programs, 282 have partial programs and
+275 still have none. The last two groups need individual triage.
 
 ## Argument review and version separation, 25 December 2026 UTC
 
