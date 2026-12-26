@@ -1,5 +1,16 @@
 # Handover
 
+## Language and release breakdown, 26 December 2026 UTC
+
+[Release review](results/releases.md) separates the latest 2,300
+PartUp 0.2.4 assessments, 2,672 initial 0.2.5 assessments and 245
+0.2.5 retests. All target Partdown 2. The family rows sum to 5,217
+IDs in 445 families, 3,327 raw passes and 3,303 reviewed passes.
+The 18 separate Partdown 3 probes all used 0.2.5, including three IDs
+whose primary records used 0.2.4. None received a Springcraft mark.
+The tables are generated from the verified case index in verify.sh.
+No benchmark execution or score change.
+
 ## Public Partdown 3 skin measurements, 26 December 2026 UTC
 
 [Screened 274 additional public source paths](evidence/discovery/dec26/README.md)

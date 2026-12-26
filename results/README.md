@@ -14,6 +14,10 @@ column records [separate build attempts](../pilots/v3/README.md).
 They never replace a judge mark. Rebuild the index with
 `cargo run --locked --release --example case_index >results/cases.csv`.
 These targeted runs span two releases and do not give a single-release score.
+The [release breakdown](releases.md) separates initial runs from retests,
+shows raw and reviewed totals per family, and lists overlapping Partdown 3
+probes by their own compiler version. Regenerate it after the case index
+with `cargo run --locked --release --example release_review >results/releases.md`.
 
 | Reviewed outcome | Cases | Evidence |
 |---|---:|---|
