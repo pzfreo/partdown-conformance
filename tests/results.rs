@@ -1721,3 +1721,73 @@ fn wider_crease_probes_distinguish_missing_hits_from_actual_creases() {
         }
     }
 }
+
+#[test]
+fn half_apple_disputes_match_the_cut_and_the_generating_arc() {
+    use serde_json::{Value, json};
+    let read = |name: &str| -> Value {
+        serde_json::from_slice(&fs::read(format!("results/round66/{name}.json")).unwrap()).unwrap()
+    };
+    let points = read("apple-points");
+    let comparison = read("comparison");
+    let cases = recorded_cases("round66");
+    let vector = |v: &Value| serde_json::from_value::<[f64; 3]>(v.clone()).unwrap();
+    let mut counts = [0; 3];
+    let mut ids = BTreeSet::new();
+    assert_eq!(comparison["cases"].as_array().unwrap().len(), 7);
+    for (j, row) in points.as_array().unwrap().iter().enumerate() {
+        let id = row["id"].as_str().unwrap();
+        assert!(ids.insert(id));
+        let pair = &comparison["cases"][j];
+        assert_eq!(pair["id"], id);
+        assert_eq!(pair["occt"]["outcome"], "timeout");
+        let c = cases.iter().find(|c| c["id"] == id).unwrap();
+        assert_eq!(
+            c["why"],
+            "B9: classify gave no answer: failed: ambiguous STEP point"
+        );
+        let arc = &c["a"]["profile"][0][0]["arc"];
+        assert_eq!(arc["center"], json!([3.0, 0.0]));
+        assert_eq!(arc["radius"], 5.0);
+        let a = &c["a"]["frame"];
+        let b = &c["b"]["frame"];
+        assert_eq!(c["b"]["size"], json!([24.0, 24.0, 12.0]));
+        let origin = vector(&a["origin"]);
+        for i in 0..3 {
+            assert!((vector(&b["z"])[i] - vector(&a["x"])[i]).abs() < 1e-12);
+            assert!(
+                (vector(&b["origin"])[i] + 12. * (vector(&b["x"])[i] + vector(&b["y"])[i])
+                    - origin[i])
+                    .abs()
+                    < 1e-12
+            );
+        }
+        assert_eq!(row["points"], 4096);
+        assert!(row["min_clearance"].as_f64().unwrap() > 8e-5);
+        assert_eq!(row["sha256"].as_str().unwrap().len(), 64);
+        let mut seen = BTreeSet::new();
+        let before = counts[0];
+        for d in row["disputed"].as_array().unwrap() {
+            let index = d["index"].as_u64().unwrap();
+            assert!(index < 4096 && seen.insert(index));
+            let p = vector(&d["point"]);
+            let [x, y, z] = ["x", "y", "z"].map(|k| {
+                (0..3)
+                    .map(|i| vector(&a[k])[i] * (p[i] - origin[i]))
+                    .sum::<f64>()
+            });
+            let inside = x > 0. && (x.hypot(y) - 3.).hypot(z) < 5.;
+            assert_eq!(d["expected"], if inside { "In" } else { "Out" });
+            assert_eq!(d["occt"], d["expected"]);
+            counts[match (d["quiddity"].as_str().unwrap(), inside) {
+                ("Unknown", _) => 0,
+                ("Out", true) => 1,
+                ("In", false) => 2,
+                _ => panic!(),
+            }] += 1;
+        }
+        assert!(counts[0] > before);
+    }
+    assert_eq!(ids.len(), 7);
+    assert_eq!(counts, [20, 26, 7]);
+}

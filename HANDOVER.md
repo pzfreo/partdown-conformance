@@ -1,5 +1,18 @@
 # Handover
 
+## Half-apple B9 diagnostics, 26 December 2026 UTC
+
+[Round 66](results/pilot66/README.md) now traces the seven ambiguous
+revolutions to a Quiddity point classification fault. Direct OCCT queries
+on the identical intersection bytes agreed with both the analytic half
+profile and Springcraft at all 28,672 points. Quiddity had 20 unknowns
+and 33 wrong answers. The seven primary failures and secondary timeouts
+remain under review. Retest with an updated reader before changing marks.
+The ledger still has 3,303 passes, 93 PartUp issues, 1,759 evidence gaps
+and 62 pending. Next trace the ten round 37 fillet misses at the original
+judge points. Continue to prefer Partdown 2 and keep version 3 separate
+where only that version has a faithful public expression.
+
 ## Wider crease diagnostics, 26 December 2026 UTC
 
 [Exact scan trace](results/pilot99/crease.md) reproduced the original
