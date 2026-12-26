@@ -33,6 +33,7 @@ enum Source {
     Boolean(Op, Rc<Source>, Rc<Source>),
     Edit(Rc<Source>, Feature),
     Import(String),
+    Placed(String, [[f64; 4]; 3]),
     // Keep the actual standalone recipe even when its previous build was empty.
     KnownEmpty(Rc<Source>),
 }
@@ -66,12 +67,16 @@ impl Source {
                 let stock = s.write(doc, input)?;
                 doc.edit(&stock, f)
             }
-            Self::Import(text) => {
+            Self::Import(text) | Self::Placed(text, _) => {
                 if input.is_some() {
                     return Err("multiple STEP inputs in a single document".into());
                 }
                 *input = Some(text);
-                Ok(doc.input())
+                if let Self::Placed(_, matrix) = self {
+                    doc.placed_input(*matrix)
+                } else {
+                    Ok(doc.input())
+                }
             }
         }
     }
@@ -671,6 +676,7 @@ impl Kernel for Compiler {
         }
         if self.step_input {
             ops.push("read_step".into());
+            ops.push("transform".into());
         }
         ops
     }
@@ -706,6 +712,13 @@ impl Kernel for Compiler {
             Export::Empty => Err(Refusal::unsupported("no STEP for empty set")),
             Export::Step { text, .. } | Export::Occt { text, .. } => Ok(text.clone()),
         }
+    }
+    fn transform(&mut self, s: &Solid, matrix: [[f64; 4]; 3]) -> R<Solid> {
+        if !self.step_input {
+            return Err(Refusal::unsupported("STEP placement disabled"));
+        }
+        let text = self.write_step(s)?;
+        self.compile(Source::Placed(text, matrix))
     }
     fn read_step(&mut self, text: &str) -> R<Solid> {
         if !self.step_input {

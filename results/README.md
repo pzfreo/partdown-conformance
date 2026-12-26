@@ -3,7 +3,7 @@
 ## Current position
 
 **All 5,217 cases assessed across 445 families.** All cases passed in
-258 families. Rebuild the [family table](families.csv) with
+260 families. Rebuild the [family table](families.csv) with
 `cargo run --locked --release --example status >results/families.csv`.
 The [case index](cases.csv) joins each inventory row to its latest
 judge record, worker release and review evidence. Paths start in
@@ -21,18 +21,19 @@ with `cargo run --locked --release --example release_review >results/releases.md
 
 | Reviewed outcome | Cases | Evidence |
 |---|---:|---|
-| Pass | 3,303 | Original checks including required and permitted refusals |
+| Pass | 3,343 | Original checks including required and permitted refusals |
 | PartUp issue | 94 | Seven reproducible issues |
 | A - Documented language limit | 0 | Requires affirmative evidence excluding the operation |
-| B - No public evidence either way | 1,759 | [Case groups and missing semantics](../evidence/discovery/syntax-audit/README.md) |
+| B - No public evidence either way | 1,588 | [Case groups and missing semantics](../evidence/discovery/syntax-audit/README.md) |
 | C - Translator gap | 0 | [99 profile or constructor gaps resolved](../evidence/discovery/syntax-audit/README.md#distinguishing-evidence-from-coverage). After [16 single-bend](pilot77/README.md) and [five terminal sweep translations](pilot81/README.md), the final 15 incomplete translations were reviewed as B. |
+| Harness measurement pending | 131 | [All 2,023 input programs built](measurements.md) |
 | Under review | 61 | [55 documented reader faults and six timeouts](#pending-diagnostics) |
 
 ### Public evidence gaps
 
-The [source breakdown](evidence-gaps.md) partitions the 1,759 open evidence
-questions across 161 families. There are 829 cases without a program and
-890 with only part of the request. Of 40 with complete files, 16 stop at
+The [source breakdown](evidence-gaps.md) partitions the 1,588 open evidence
+questions across 152 families. There are 698 cases without a program and
+850 with only part of the request. Of 40 with complete files, 16 stop at
 a self-touching outline and 24 fail the normal check after
 passing the initial run. Rebuild with `cargo run --locked --release --example evidence_gaps >results/evidence-gaps.md`.
 
@@ -72,13 +73,14 @@ A, B and C describe reviewed requests. The inventory's `unsupported`
 column records the first serializer obstacle. A missing program alone assigns no label. Raw Springcraft
 verdicts remain archived for both the original and repeated selections.
 
-The latest raw marks are 3,303 passes, 80 failures, six timeouts, 1,743 unsupported
+The latest raw marks are 3,343 passes, 80 failures, six timeouts, 1,703 unsupported
 and 85 refused. [PartUp 0.2.5](partup-025.md) passed 216 of the 245
 previous compiler issue cases, including all STEP imports, parallel lofts
 and placed revolutions in those selections. Rounds 34–135 add 2,672 cases on 0.2.5.
 The [normal-enabled retest](pilot44/README.md#normal-enabled-retest) of
 30 cases supersedes 24 original passes with Q7 failures and confirms six
 equal-section passes. The varying lofts remain B pending language evidence.
+The [placement retests](pilot118/README.md) added 40 passes across two families.
 The [tight-chain retests](pilot24/README.md) confirmed 26 passes on 0.2.5.
 The 2,274 earlier IDs outside these retests retain
 their 0.2.4 assessments. This is a mixed-version ledger.

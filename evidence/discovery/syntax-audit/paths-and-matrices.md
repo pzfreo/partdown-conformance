@@ -76,3 +76,10 @@ observations and leave the unsolved semantics open to further evidence.
 The linked reference revision is dated 25 December 2026, Apache-2.0.
 The nightstand revision is dated 22 December 2026 with no root licence
 identified. Rechecked 26 December 2026 UTC from pinned public sources.
+
+## Update, 26 December 2026 UTC
+
+[Import placement](../placements/README.md) enables genuine rigid transforms.
+This activates Springcraft's fallback after a refused reflection. Both
+[chain families](../../../results/pilot118/README.md) passed. The 32 separate
+mirror joins need fresh tests. Scaling and general matrices remain open.

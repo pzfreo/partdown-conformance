@@ -324,6 +324,39 @@ impl Document {
         self.feature("import(\"input.step\")".into())
     }
 
+    /// STEP origin is a source frame, so import maps p to Fᵀ(p − o).
+    /// For the requested R p + t, use F = Rᵀ and o = −Rᵀ t.
+    pub fn placed_input(&mut self, m: [[f64; 4]; 3]) -> Result<String> {
+        let [x, y, z] = m.map(|[a, b, c, _]| [a, b, c]);
+        let dot = |a: [f64; 3], b: [f64; 3]| a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+        let cross = [
+            z[1] * x[2] - z[2] * x[1],
+            z[2] * x[0] - z[0] * x[2],
+            z[0] * x[1] - z[1] * x[0],
+        ];
+        // Allow floating point roundoff in rotations only. Do not silently
+        // convert scaling, near-similarities or reflections to rotations.
+        let roundoff = 32. * f64::EPSILON;
+        if !m.iter().flatten().all(|v| v.is_finite())
+            || (dot(x, x) - 1.).abs() > roundoff
+            || (dot(z, z) - 1.).abs() > roundoff
+            || dot(x, z).abs() > roundoff
+            || (0..3).any(|k| (cross[k] - y[k]).abs() > roundoff)
+        {
+            return Err("STEP placement requires a proper rigid motion".into());
+        }
+        let origin = [0, 1, 2].map(|k| -(0..3).map(|i| m[i][k] * m[i][3]).sum::<f64>());
+        if !origin.iter().all(|v| v.is_finite()) {
+            return Err("nonfinite source frame".into());
+        }
+        Ok(self.feature(format!(
+            "import(\"input.step\", origin: place(origin: {}, z: {}, x: {}))",
+            vector(origin),
+            vector(z),
+            vector(x)
+        )))
+    }
+
     fn sketch(
         &mut self,
         profile: &Profile,

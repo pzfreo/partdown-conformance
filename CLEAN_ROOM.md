@@ -19,6 +19,8 @@ Record one source entry per design in PartUp’s PROVENANCE.md or the conformanc
 
 `Partdown link | published STEP link (if used) | commit(s) | access date (YYYY-MM-DD) | licence(s) | observation and limits`
 
+Public files with no stated licence may be read for evidence. Do not copy or redistribute them. Skip files with restrictive licences. For licensed material, only copy what the licence allows and comply with attribution and other conditions.
+
 Link directly to the publisher’s files. Verify that the STEP export matches the design revision and parameters. If the pairing is uncertain, use the source text alone. Record missing commit or licence information explicitly and pin a release or file hash where possible. Respect redistribution rights. Explain what the pair distinguishes and leave ambiguous behaviour inferred.
 
 ## Excluded evidence

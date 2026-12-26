@@ -40,6 +40,9 @@ fn main() {
         "ball-shells",
         "cone-shells-closed",
         "frustum-shells-closed",
+        "closing-drafts",
+        "draft-inside-its-limit",
+        "drafts",
     ] {
         let shell = family.contains("shells");
         let group = cases
@@ -47,7 +50,9 @@ fn main() {
             .filter(|c| {
                 c.family == family
                     && c.feature.as_ref().is_some_and(|f| {
-                        if shell {
+                        if family.contains("draft") {
+                            f.act == Act::Draft
+                        } else if shell {
                             f.act == Act::Shell && f.points.is_empty()
                         } else {
                             f.act == Act::ChamferTwo
@@ -87,6 +92,28 @@ fn main() {
                         f.size
                     ),
                 )
+            } else if f.act == Act::Draft {
+                assert_eq!(*plane, "  sketch plan0_0 on xy(0) {");
+                assert_eq!(f.pull, Some(([0.; 3], [0., 0., 1.])));
+                let h = extrusion
+                    .strip_prefix("  solid0 = extrude(plan0_0, ")
+                    .unwrap()
+                    .strip_suffix(')')
+                    .unwrap()
+                    .parse::<f64>()
+                    .unwrap();
+                let faces = f
+                    .points
+                    .iter()
+                    .map(|&p| format!("stock.near({})", point(p)))
+                    .collect::<Vec<_>>()
+                    .join(" + ");
+                assert!(!faces.is_empty());
+                let text = format!(
+                    "partdown 3\npart \"Springcraft\" {{\n  sketch plan on xy {{\n    outline = {shape}\n  }}\n  stock = extrude(plan, {h} mm)\n  taper = draft({faces}, angle: {} deg, from: xy(0 mm))\n}}\n",
+                    f.size.to_degrees()
+                );
+                ("drafts", text)
             } else {
                 assert_eq!(*plane, "  sketch plan0_0 on xy(0) {");
                 let (&[edge, face], &[d2]) = (f.points.as_slice(), f.radii.as_slice()) else {

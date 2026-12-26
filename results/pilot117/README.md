@@ -1,5 +1,7 @@
 # Display data, sewing and face thickening
 
+**Update, 26 December** — [Harness measurements pending](../measurements.md) supersedes the original evidence diagnosis for sections, projections, assemblies and displays below.
+
 The [display query](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/protocol/src/lib.rs#L599-L603) requires face triangles with
 exact normals at their vertices and crease polylines. A rendered image
 does not preserve those data. The [sewing request](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/protocol/src/lib.rs#L753-L758)

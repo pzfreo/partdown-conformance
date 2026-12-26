@@ -35,6 +35,8 @@ fn main() {
                 | "round44/retest/record.json"
         ) {
             "normal queries enabled"
+        } else if record.contains("118/retest/") {
+            "placement enabled"
         } else if record.contains("/retest/") {
             "retest"
         } else {
@@ -43,7 +45,7 @@ fn main() {
         for scope in ["All families", family] {
             let counts = groups
                 .entry((scope, language, worker, selection))
-                .or_insert([0usize; 10]);
+                .or_insert([0usize; 11]);
             counts[match judge {
                 "pass" => 0,
                 "fail" => 1,
@@ -57,10 +59,11 @@ fn main() {
                 "PartUp issue" => 6,
                 "B - No public evidence either way" => 7,
                 "Under review" => 8,
+                "Harness measurement pending" => 9,
                 _ => panic!("{row}"),
             }] += 1;
             if !probe.is_empty() {
-                counts[9] += 1;
+                counts[10] += 1;
                 *probes.entry((scope, probe)).or_insert(0usize) += 1;
             }
         }
@@ -75,15 +78,15 @@ fn main() {
             println!("\n## Breakdown of the same selections by family\n");
         }
         println!(
-            "| Family | Partdown | Worker | Selection | IDs | Raw pass | Fail | Refused | Unsupported | Timeout | Reviewed pass | PartUp issue | B | Pending | Also tried v3 |"
+            "| Family | Partdown | Worker | Selection | IDs | Raw pass | Fail | Refused | Unsupported | Timeout | Reviewed pass | PartUp issue | B | Pending | Harness | Also tried v3 |"
         );
-        println!("|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|");
+        println!("|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|");
         for (&(scope, language, worker, selection), counts) in &groups {
             if (scope == "All families") != aggregate {
                 continue;
             }
             let total: usize = counts[..5].iter().sum();
-            assert_eq!(total, counts[5..9].iter().sum::<usize>());
+            assert_eq!(total, counts[5..10].iter().sum::<usize>());
             print!("| {scope} | {language} | {worker} | {selection} | {total} |");
             for n in counts {
                 print!(" {n} |")

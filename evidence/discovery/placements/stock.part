@@ -1,0 +1,7 @@
+partdown 2
+part "Off-centre stock" {
+  sketch plan on xy(3) {
+    outline = rect(8, 4, center: [6, 3])
+  }
+  stock = extrude(plan, 9)
+}

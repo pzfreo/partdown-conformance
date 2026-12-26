@@ -78,3 +78,10 @@ equivalent of the following [face edits](https://github.com/springcraft-ai/brep-
 
 All three edit types require point-selected faces. Availability of a
 selector alone does not establish the corresponding operation.
+
+## Update, 26 December 2026 UTC
+
+[Paired Partdown 3 draft evidence](discovery/placements/README.md) settles
+named end faces and tilt about a horizontal plane. The remaining question
+for the 64 cases is selecting the requested walls. All use +Z. Keep the
+[build probes](../pilots/v3/README.md) separate from Partdown 2 results.

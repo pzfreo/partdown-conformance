@@ -1,5 +1,29 @@
 # Handover
 
+## Measurement inputs and placement retests, 26 December 2026 UTC
+
+All 5,217 IDs assessed. Reviewed passes 3,343 (64.08%, 260 complete
+families), PartUp issues 94, B 1,588, [harness measurements pending](results/measurements.md)
+131, under review 61 (55 reader faults, six timeouts). Raw marks
+3,343 pass, 80 fail, 1,703 unsupported, 85 refused and six timeouts.
+Mixed releases as below. The original 891 B cases remain open.
+
+* All 2,023 stock builds passed on 0.2.5 for 43 sections, 30 projections,
+  30 assemblies and 28 displays. The 131 retain raw unsupported marks.
+  Next try three each of sections, projections and displays through
+  Quiddity measurements. Check tolerance, view frame and exact normals.
+  Assemblies need pairwise gap and common volume. Keep construction in
+  Partdown and PartUp. Preserve both reader marks on misses.
+* [Placement](results/pilot118/README.md) added 40 passes from nine pilots
+  and 34 follow-ups. Check the 32 separate mirror joins in a future
+  pilot group. Only Springcraft may supply the reflected alternative.
+* [Paired hood](evidence/discovery/placements/README.md) confirms named
+  Partdown 3 draft. All 64 requests use +Z. PartUp #109 tracks the
+  rejected named control. Nine point-selection probes stop before
+  argument checks. No Partdown 3 score. Follow the revised licence rules.
+* Offline verify.sh passed 66 tests with two ignored, 19,599 primary
+  programs and 27 separate v3 probes. No full run, CI or push.
+
 ## Normal-enabled tight fillet chains, 26 December 2026 UTC
 
 All [nine pilots and 17 follow-ups](results/pilot24/README.md) passed.

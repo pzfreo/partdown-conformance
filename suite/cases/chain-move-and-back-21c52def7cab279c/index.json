@@ -3,10 +3,15 @@
   "family": "chain-move-and-back",
   "id": "chain-move-and-back-21c52def7cab279c",
   "programs_and_springcraft_alternatives": {
-    "base.part": []
+    "base.part": [],
+    "step-01.part": [],
+    "step-02.part": []
   },
   "request": "transform + transform",
-  "round_trip": {},
+  "round_trip": {
+    "step-01.part": "base.part",
+    "step-02.part": "step-01.part"
+  },
   "test": "modify/move-and-back",
-  "unsupported": "transform"
+  "unsupported": null
 }

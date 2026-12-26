@@ -55,6 +55,24 @@ fn reviewed_outcomes_match_original_reports() {
             if let Some(new) = latest.remove(id) {
                 if dir.ends_with("round8") {
                     assert_eq!(case["outcome"], "unsupported");
+                } else if dir.join("outcomes-before-placement.csv").is_file() {
+                    assert_eq!(case["outcome"], "unsupported");
+                    assert_eq!(new["family"], case["family"]);
+                    assert_eq!(new["a"], case["a"]);
+                    assert_eq!(new["b"], case["b"]);
+                    let old =
+                        fs::read_to_string(dir.join("outcomes-before-placement.csv")).unwrap();
+                    assert!(
+                        old.lines()
+                            .any(|l| l.starts_with(&format!("{id},unsupported,B - ")))
+                    );
+                    if id.starts_with("chain-") {
+                        assert_eq!(row[2], "Pass");
+                        assert_eq!(new["result"], "1e-7");
+                    } else {
+                        assert_eq!(case["family"], "transform-limits");
+                        assert_eq!(new["outcome"], "unsupported");
+                    }
                 } else if dir.join("outcomes-before-normals.csv").is_file() {
                     assert_eq!(case["outcome"], "pass");
                     assert_eq!(case["family"], new["family"]);
@@ -121,6 +139,10 @@ fn reviewed_outcomes_match_original_reports() {
                         }
                     }
                     assert_ne!(row[3], "record.json", "{id}");
+                }
+                "Harness measurement pending" => {
+                    assert_eq!(row[1], "unsupported");
+                    assert_eq!(row[3], "../measurements.md");
                 }
                 "" => continue, // Under investigation, no final outcome.
                 other => panic!("unknown outcome {other} for {id}"),
@@ -2470,4 +2492,97 @@ fn normal_retests_complete_the_tight_chain_scans() {
     }
     assert_eq!(counts, [6, 20, 78493, 12446]);
     assert!(inputs.is_empty());
+}
+
+#[test]
+fn supplied_measurement_stock_and_chain_exports_are_pinned() {
+    use sha2::{Digest, Sha256};
+    let mut programs = BTreeSet::new();
+    let mut hashes = BTreeMap::new();
+    for (csv, stem, rows) in [
+        (
+            include_str!("../results/measurement-inputs.csv"),
+            true,
+            2023,
+        ),
+        (include_str!("../results/pilot118/sources.csv"), false, 140),
+    ] {
+        assert_eq!(csv.lines().skip(1).count(), rows);
+        for line in csv.lines().skip(1) {
+            let f: Vec<_> = line.split(',').collect();
+            let id = f[0];
+            let (file, hash, step) = if stem {
+                (format!("{}.part", f[1]), f[2], f[3])
+            } else {
+                hashes.insert((id, f[1]), f[4]);
+                (f[2].to_owned(), f[3], f[4])
+            };
+            let bytes = fs::read(format!("suite/cases/{id}/{file}")).unwrap();
+            let got: String = Sha256::digest(bytes)
+                .iter()
+                .map(|b| format!("{b:02x}"))
+                .collect();
+            assert_eq!(got, hash);
+            assert!(step.len() == 64 && step.bytes().all(|c| c.is_ascii_hexdigit()));
+            assert!(programs.insert((id, file)));
+        }
+    }
+    let mut counts = [0; 2];
+    for row in include_str!("../results/cases.csv").lines().skip(1) {
+        let fields: Vec<_> = row.split(',').collect();
+        let id = fields[0];
+        if fields[4] == "Harness measurement pending" {
+            assert!(fields[11].starts_with("harness lacks "));
+            counts[0] += 1;
+        } else if matches!(
+            fields[8],
+            "chain-move-and-back" | "chain-across-a-mirror-join"
+        ) {
+            assert_eq!(&fields[3..5], &["pass", "Pass"]);
+            counts[1] += 1;
+        } else {
+            continue;
+        }
+        let dir = Path::new("suite/cases").join(id);
+        let index: serde_json::Value =
+            serde_json::from_slice(&fs::read(dir.join("index.json")).unwrap()).unwrap();
+        for file in index["programs_and_springcraft_alternatives"]
+            .as_object()
+            .unwrap()
+            .keys()
+        {
+            assert!(programs.remove(&(id, file.clone())));
+        }
+        if fields[8] == "chain-move-and-back" {
+            assert_eq!(index["round_trip"]["step-01.part"], "base.part");
+            assert_eq!(index["round_trip"]["step-02.part"], "step-01.part");
+        }
+    }
+    assert!(programs.is_empty());
+    assert_eq!(counts, [131, 40]);
+    let mut poses = BTreeSet::new();
+    for row in include_str!("../results/pilot118/placement.csv")
+        .lines()
+        .skip(1)
+    {
+        let fields: Vec<_> = row.split(',').collect();
+        let key = (fields[0], fields[1]);
+        assert_eq!(hashes[&key], fields[2]);
+        assert!(poses.insert(key));
+        assert!((0.0..=1e-7).contains(&fields[8].parse::<f64>().unwrap()));
+    }
+    assert_eq!(poses.len(), 60);
+}
+
+#[test]
+fn draft_requests_share_the_horizontal_neutral_plane() {
+    use brep_conformance::generate::{self, Act};
+    let mut count = 0;
+    for case in generate::cases(1) {
+        if let Some(edit) = case.feature.filter(|f| f.act == Act::Draft) {
+            assert_eq!(edit.pull, Some(([0.; 3], [0., 0., 1.])), "{}", case.id);
+            count += 1;
+        }
+    }
+    assert_eq!(count, 64);
 }

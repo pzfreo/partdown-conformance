@@ -28,6 +28,7 @@ separate authorization.
 Read [CLEAN_ROOM.md](CLEAN_ROOM.md), [HANDOVER.md](HANDOVER.md) and [evidence/README.md](evidence/README.md) before technical work. Use a clean session with only the benchmark workspace, documented inputs and necessary tools.
 
 Public Partdown files and the matching STEP files published with them may inform compiler and conformance work. Record links, commit, access date and licence under the [public evidence policy](CLEAN_ROOM.md#public-evidence). Keep private test results and our own ShapeKit runs out of language evidence. PartUp outputs are allowed for implementation checks against independently derived expectations.
+Read unlicensed public designs only for evidence. Never copy them. Skip restrictively licensed files and follow the licence terms on any copying.
 
 [Private feedback procedure](CLEAN_ROOM.md#what-may-cross-back) — Accept only the approved general question. Establish the rule independently before designing a test. Send only independently reproduced defects and their basis to PartUp.
 
@@ -74,6 +75,9 @@ Use the following labels when an operation lacks a faithful mapping.
 * Never present B or C as a language limitation. An unsupported judge
   verdict, a missing manual entry or one compiler rejection proves no
   such limit. Keep unreviewed inputs separate from all three labels.
+* **Harness measurement pending** is an open infrastructure diagnosis.
+  Use it when all requested solids build and the worker lacks a required
+  measurement. Keep the original verdict and track the missing query.
 * **PartUp issue** means a faithful program is rejected or produces an
   independently verified incorrect result. Save a reproducer, the expected
   behaviour and compiler version. Link the issue where available.

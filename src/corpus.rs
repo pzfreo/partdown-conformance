@@ -149,7 +149,36 @@ impl Entry {
                     };
                     d.boolean(op, &base, &right)
                 }
-                Step::Move(_) => return Err("transform".into()),
+                Step::Move(matrix) => {
+                    let before = if i == 0 {
+                        "base.part".into()
+                    } else {
+                        format!("step-{i:02}.part")
+                    };
+                    d = Document::default();
+                    let placed = d.placed_input(*matrix)?;
+                    self.round_trip
+                        .insert(format!("step-{:02}.part", i + 1), before);
+                    placed
+                }
+                // run_chain -> mirror_image uses Springcraft's own primitive
+                // when transform rejects the reflection. Never reflect a STEP.
+                Step::MirrorJoin(m) if i == 0 => {
+                    let Shape::Prim(p) = &c.a else {
+                        return Err("mirror join".into());
+                    };
+                    let image = Shape::Prim(p.mirrored(m).ok_or("mirror join")?);
+                    let mut image_doc = Document::default();
+                    self.shape(&mut image_doc, &image, true)?;
+                    image_doc
+                        .alternatives
+                        .push("Springcraft Primitive::mirrored".into());
+                    self.add("mirror", image_doc);
+                    let right = self.shape(&mut d, &image, true)?;
+                    d.alternatives
+                        .push("Springcraft Primitive::mirrored".into());
+                    d.boolean(Op::Union, &base, &right)
+                }
                 Step::MirrorJoin(_) => return Err("mirror join".into()),
                 Step::StepRoundTrip => {
                     // Only the STEP output of the preceding PartUp call may
@@ -219,15 +248,38 @@ impl Entry {
             self.add("a", d);
             return Ok(());
         }
-        for (active, op) in [
-            (x.split.is_some(), "split"),
+        // run_section, run_projection and run_display all pass c.a to made().
+        // Supply the stock even though the reader lacks the subsequent query.
+        for (active, query) in [
             (x.section.is_some(), "section"),
             (x.drawing.is_some(), "project"),
             (x.display.is_some(), "display"),
         ] {
             if active {
-                return self.unsupported(op);
+                self.request = query.into();
+                self.shape(&mut d, &c.a, true)?;
+                self.add("a", d);
+                return Err(format!("harness lacks {query} measurement"));
             }
+        }
+        if x.split.is_some() {
+            return self.unsupported("split");
+        }
+        if let Some(a) = &x.assembly {
+            self.request = "assembly".into();
+            // Match Springcraft run_assembly exactly. It supplies a placed
+            // primitive for each occurrence before asking for pairwise gaps.
+            for (j, &(i, m)) in a.parts.iter().enumerate() {
+                let motion = brep_conformance::model::Rigid {
+                    r: m.map(|[x, y, z, _]| [x, y, z]),
+                    t: m.map(|row| row[3]),
+                };
+                let mut doc = Document::default();
+                let placed = Shape::Prim(a.shapes[i].moved(&motion));
+                self.shape(&mut doc, &placed, true)?;
+                self.add(&format!("part-{j:03}"), doc);
+            }
+            return Err("harness lacks interference measurement".into());
         }
         if let Some(steps) = &x.chain {
             return self.chain(c, steps);
@@ -239,9 +291,6 @@ impl Entry {
             d.edit(&base, f)?;
             self.add("edit", d);
             return Ok(());
-        }
-        if x.assembly.is_some() {
-            return self.unsupported("assembly");
         }
         if let Some(m) = &x.many {
             return self.unsupported(if m.target.is_some() {
