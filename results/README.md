@@ -2,15 +2,15 @@
 
 ## Current position
 
-**4,427 assessed cases, including 290 complete families and six tangent-to-axis cases.** All cases passed in
-172 families. The [family table](families.csv) accounts for every ID,
-including 790 untested cases. Rebuild with
+**4,437 assessed cases, including 293 complete families and six tangent-to-axis cases.** All cases passed in
+175 families. The [family table](families.csv) accounts for every ID,
+including 780 untested cases. Rebuild with
 `cargo run --locked --release --example status >results/families.csv`.
 These selections are deliberate and cannot predict the full-suite score.
 
 | Reviewed outcome | Cases | Evidence |
 |---|---:|---|
-| Pass | 3,086 | Original checks including required and permitted refusals |
+| Pass | 3,096 | Original checks including required and permitted refusals |
 | PartUp issue | 79 | Four reproducible limitations |
 | A - Documented language limit | 0 | Requires affirmative evidence excluding the operation |
 | B - No public evidence either way | 1,202 | [Case groups and missing semantics](../evidence/discovery/syntax-audit/README.md) |
@@ -32,7 +32,7 @@ verdicts remain unchanged, including the 24 raw loft passes reviewed as B.
 The latest raw marks are 3,110 passes, 54 failures, six timeouts, 1,178 unsupported
 and 79 refused. [PartUp 0.2.5](partup-025.md) passed 216 of the 245
 previous compiler issue cases, including all STEP imports, parallel lofts
-and placed revolutions in those selections. Rounds 34–101 add 1,882 cases on 0.2.5.
+and placed revolutions in those selections. Rounds 34–102 add 1,892 cases on 0.2.5.
 Of the raw passes, 24 [smooth lofts](pilot44/README.md) have measurable
 creases at interior sections. Q11 was skipped. These cases remain in
 group B pending evidence for smooth interpolation.
@@ -164,6 +164,7 @@ presuming the cause. Timings are incidental and vary across machines.
 | [Pilot 99](pilot99/README.md) and [expansion](round99/selection.ids) | Tight turns and wider crease rounds | 9 + 3 |
 | [Pilot 100](pilot100/README.md) and [expansion](round100/selection.ids) | Sphere pairs and tangent continuation | 9 + 3 |
 | [Pilot 101](pilot101/README.md) and [expansion](round101/selection.ids) | Stepped shells and conical openings | 9 + 3 |
+| [Pilot 102](pilot102/README.md) and [expansion](round102/selection.ids) | Repeated edge picks, excessive fillets and shallow intersections | 9 + 1 |
 
 Round 44 corrected a [loop-order translation error](pilot44/README.md).
 All eight holed sections passed after correction. Rounds 45–65 document

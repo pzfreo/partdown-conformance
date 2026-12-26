@@ -1,5 +1,12 @@
 # Handover
 
+## Round 102, 26 December 2026 UTC
+
+[Ten Partdown 2 passes](results/pilot102/README.md) include three mandatory
+refusals. The mixed-release ledger covers 4,437 IDs with 3,096 passes.
+Of 780 untested IDs, 223 have complete primary programs. Other counts
+are unchanged from round 101. No full benchmark, CI or push.
+
 ## Rounds 95–101 and version 3 preview, 26 December 2026 UTC
 
 [Reviewed results](results/README.md) cover 4,427 IDs across PartUp 0.2.4
