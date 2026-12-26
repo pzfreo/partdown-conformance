@@ -833,7 +833,7 @@ impl Kernel for Compiler {
     fn union_all(&mut self, solids: &[&Solid]) -> R<Solid> {
         let tools = solids.iter().map(|s| match s.source.as_ref() {
             Source::Make(p) => Ok(p.clone()),
-            _ => Err(Refusal::unsupported("union_all needs translated extrusions")),
+            _ => Err(Refusal::unsupported("union_all needs translated extrusions or cylinders")),
         }).collect::<R<Vec<_>>>()?;
         self.compile(Source::TranslatedUnion(tools))
     }

@@ -1,20 +1,20 @@
 # Open evidence questions by Springcraft family
 
-1396 of 5217 IDs are in B. They cover all cases in 116 families and part of another 25. Public evidence has yet to establish a faithful expression or exclude one. See the [case records](cases.csv) and [individual gaps](evidence-gaps.md).
+1381 of 5217 IDs are in B. They cover all cases in 116 families and part of another 25. Public evidence has yet to establish a faithful expression or exclude one. See the [case records](cases.csv) and [individual gaps](evidence-gaps.md).
 
 Each case counts once at its first missing operation. Families can span several rows. None, partial and full describe the availability of standalone programs. A full source can still depend on an unresolved interpretation.
 
 | First obstacle | Cases | Share | Families touched | None | Partial | Full |
 |---|---:|---:|---:|---:|---:|---:|
-| Fillets and chamfers | 325 | 23.3% | 27 | 0 | 325 | 0 |
-| Face edits and draft | 281 | 20.1% | 28 | 0 | 281 | 0 |
-| Solid offsets, shells and thickening | 222 | 15.9% | 21 | 0 | 222 | 0 |
-| Profiles and curves | 191 | 13.7% | 30 | 191 | 0 | 0 |
-| Height-field slabs | 121 | 8.7% | 17 | 121 | 0 | 0 |
-| Direct primitives | 67 | 4.8% | 6 | 67 | 0 | 0 |
-| Transforms | 59 | 4.2% | 3 | 46 | 13 | 0 |
+| Fillets and chamfers | 325 | 23.5% | 27 | 0 | 325 | 0 |
+| Face edits and draft | 281 | 20.3% | 28 | 0 | 281 | 0 |
+| Solid offsets, shells and thickening | 222 | 16.1% | 21 | 0 | 222 | 0 |
+| Profiles and curves | 191 | 13.8% | 30 | 191 | 0 | 0 |
+| Height-field slabs | 121 | 8.8% | 17 | 121 | 0 | 0 |
+| Direct primitives | 67 | 4.9% | 6 | 67 | 0 | 0 |
+| Transforms | 59 | 4.3% | 3 | 46 | 13 | 0 |
 | Sweeps | 54 | 3.9% | 4 | 54 | 0 | 0 |
-| Batch Booleans | 48 | 3.4% | 2 | 48 | 0 | 0 |
+| Batch Booleans | 33 | 2.4% | 2 | 33 | 0 | 0 |
 | STEP face sewing | 28 | 2.0% | 5 | 28 | 0 | 0 |
 
 ## Where the same request encounters different obstacles
@@ -49,7 +49,6 @@ These are the same IDs grouped by requested operation. For example, a two-distan
 | fillet-faces | 24 | 24 | fillet_faces (24) |
 | fillet-g2 | 24 | 24 | fillet_g2 (24) |
 | move-faces | 24 | 24 | move_faces (24) |
-| patterns | 24 | 30 | difference_all (9), union_all (15) |
 | sewing | 24 | 24 | sew (24) |
 | sweeps-spline | 24 | 24 | sweep_path constructor (24) |
 | thicken | 24 | 24 | thicken (24) |
@@ -81,6 +80,7 @@ These are the same IDs grouped by requested operation. For example, a two-distan
 | tori | 12 | 12 | torus constructor (12) |
 | chamfer-two-elliptic-drum | 10 | 10 | chamfer_two (10) |
 | offset-polyhedra | 9 | 9 | offset (9) |
+| patterns | 9 | 30 | difference_all (9) |
 | spline-prisms-low-degree | 9 | 9 | periodic control spline (9) |
 | chamfer-ends-on-a-curved-spline-face | 8 | 8 | slab constructor (8) |
 | chamfer-spline-against-spline | 8 | 8 | periodic control spline (8) |

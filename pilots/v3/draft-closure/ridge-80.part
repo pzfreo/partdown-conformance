@@ -1,0 +1,6 @@
+partdown 3
+part "Draft ridge 80" {
+  sketch profile on yz { outline = rect(8 mm, 10 mm, center: [0 mm, 5 mm]) }
+  body = extrude(profile, 12 mm, both: true)
+  taper = draft(body.start + body.end, angle: 80 deg, from: xy(0 mm))
+}

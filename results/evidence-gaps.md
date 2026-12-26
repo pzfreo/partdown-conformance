@@ -1,12 +1,12 @@
 # Cases awaiting public language evidence
 
-1396 IDs across 141 families remain in B. The public evidence leaves a faithful translation unresolved. This is an open question about each request. A missing mapping in the [inventory](../suite/inventory.csv) alone cannot establish a language restriction.
+1381 IDs across 141 families remain in B. The public evidence leaves a faithful translation unresolved. This is an open question about each request. A missing mapping in the [inventory](../suite/inventory.csv) alone cannot establish a language restriction.
 
 The first three counts partition the [case index](cases.csv) by source availability. Partial cases have some programs, such as stock before a requested edit. A full program can still leave a question about its meaning. The [Partdown 3 probes](../pilots/v3/README.md) overlap those primary IDs and add no passes. A case may need more operations after the first gap is resolved.
 
 | First inventory gap or review question | None | Partial | Full | Total | Also tried v3 |
 |---|---:|---:|---:|---:|---:|
-| **All B** | 555 | 841 | 0 | 1396 | 27 |
+| **All B** | 540 | 841 | 0 | 1381 | 32 |
 | periodic control spline | 152 | 0 | 0 | 152 | 0 |
 | no direct offset mapping | 0 | 149 | 0 | 149 | 0 |
 | no direct slab constructor | 121 | 0 | 0 | 121 | 0 |
@@ -17,7 +17,7 @@ The first three counts partition the [case index](cases.csv) by source availabil
 | no direct move_faces mapping | 0 | 56 | 0 | 56 | 0 |
 | no direct fillet_variable mapping | 0 | 47 | 0 | 47 | 0 |
 | no direct fillet_radii mapping | 0 | 41 | 0 | 41 | 0 |
-| shell without a selector | 0 | 37 | 0 | 37 | 9 |
+| shell without a selector | 0 | 37 | 0 | 37 | 14 |
 | no direct thicken mapping | 0 | 36 | 0 | 36 | 0 |
 | no direct sweep_path constructor | 35 | 0 | 0 | 35 | 0 |
 | no direct difference_all mapping | 33 | 0 | 0 | 33 | 0 |
@@ -37,7 +37,6 @@ The first three counts partition the [case index](cases.csv) by source availabil
 | no direct sphere constructor | 17 | 0 | 0 | 17 | 0 |
 | no direct torus constructor | 16 | 0 | 0 | 16 | 0 |
 | no direct transform mapping | 16 | 0 | 0 | 16 | 0 |
-| no direct union_all mapping | 15 | 0 | 0 | 15 | 0 |
 | STEP placement requires a proper rigid motion | 0 | 13 | 0 | 13 | 0 |
 | raw multi-loop constructor input | 10 | 0 | 0 | 10 | 0 |
 | arc sweep cannot be preserved | 3 | 0 | 0 | 3 | 0 |

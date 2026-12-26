@@ -448,16 +448,29 @@ fn wire(segs: &[Seg]) -> Result<String> {
     }
     // A polygon lists each visit to a vertex explicitly. Keep a point
     // contact in one ordered loop, without splitting it into regions.
-    if segs.len() >= 3 && segs.iter().enumerate().all(|(i, seg)| {
-        matches!((seg, &segs[(i + 1) % segs.len()]),
+    if segs.len() >= 3
+        && segs.iter().enumerate().all(|(i, seg)| {
+            matches!((seg, &segs[(i + 1) % segs.len()]),
             (Seg::Line { a, b }, Seg::Line { a: next, .. }) if a != b && b == next)
-    }) {
-        let vertices: Vec<_> = segs.iter().map(|seg| match seg {
-            Seg::Line { a, .. } => *a,
-            _ => unreachable!(),
-        }).collect();
-        if vertices.iter().enumerate().any(|(i, a)| vertices[..i].contains(a)) {
-            let points = vertices.into_iter().map(vector).collect::<Vec<_>>().join(", ");
+        })
+    {
+        let vertices: Vec<_> = segs
+            .iter()
+            .map(|seg| match seg {
+                Seg::Line { a, .. } => *a,
+                _ => unreachable!(),
+            })
+            .collect();
+        if vertices
+            .iter()
+            .enumerate()
+            .any(|(i, a)| vertices[..i].contains(a))
+        {
+            let points = vertices
+                .into_iter()
+                .map(vector)
+                .collect::<Vec<_>>()
+                .join(", ");
             return Ok(format!("polygon([{points}])"));
         }
     }
@@ -661,30 +674,35 @@ impl Document {
         Ok(self.feature(format!("loft([{}])", names.join(", "))))
     }
 
-    // Springcraft names a translated pattern as a union_all. Encode a
-    // single additive feature with explicit world offsets, never a series
-    // of binary unions. With the seed at zero the offsets are input data.
+    // Springcraft names a translated pattern as a union_all. Use a single
+    // additive feature. Spell out the supplied coordinates in Partdown
+    // even when the seed is away from zero. Do not infer a circular array.
     pub fn translated_union(&mut self, tools: &[Primitive]) -> Result<String> {
         let unsupported = "no direct union_all mapping";
-        let Some(Primitive::Extrude { frame, profile, height }) = tools.first() else {
+        let [first, _, ..] = tools else {
             return Err(unsupported.into());
         };
-        if tools.len() < 2 || frame.origin != [0.; 3] {
-            return Err(unsupported.into());
-        }
+        let origin = first.frame().origin;
         let mut offsets = Vec::new();
         for (i, tool) in tools.iter().enumerate() {
-            let Primitive::Extrude { frame: f, profile: p, height: h } = tool else {
-                return Err(unsupported.into());
-            };
-            if p != profile || h != height || f.x != frame.x || f.y != frame.y || f.z != frame.z
-                || tools[..i].iter().any(|previous| previous.frame().origin == f.origin)
-            {
+            let mut translated = first.clone();
+            let at = tool.frame().origin;
+            match &mut translated {
+                Primitive::Extrude { frame, .. } if origin == [0.; 3] => frame.origin = at,
+                Primitive::Cylinder { frame, .. } => frame.origin = at,
+                _ => return Err(unsupported.into()),
+            }
+            if &translated != tool || tools[..i].iter().any(|p| p.frame().origin == at) {
                 return Err(unsupported.into());
             }
-            offsets.push(vector(f.origin));
+            let components = [0, 1, 2].map(|j| match (at[j], origin[j]) {
+                (x, y) if x == y => "0".to_string(),
+                (x, 0.) => x.to_string(),
+                (x, y) => format!("{x} - ({y})"),
+            });
+            offsets.push(format!("[{}]", components.join(", ")));
         }
-        let seed = self.direct(&tools[0])?;
+        let seed = self.direct(first)?;
         Ok(self.feature(format!("repeat({seed}, at: [{}])", offsets.join(", "))))
     }
 
@@ -853,21 +871,12 @@ impl Document {
     }
 
     pub fn shape(&mut self, s: &Shape, permit: bool) -> Result<String> {
-        self.shape_with_cylinders(s, permit, true)
-    }
-
-    pub fn shape_with_cylinders(
-        &mut self,
-        s: &Shape,
-        permit: bool,
-        cylinders: bool,
-    ) -> Result<String> {
         match s {
-            Shape::Prim(p @ Primitive::Cylinder { .. }) if cylinders => self.direct(p),
+            Shape::Prim(p @ Primitive::Cylinder { .. }) => self.direct(p),
             Shape::Prim(p) => self.primitive(p, permit),
             Shape::Bool(op, left, right) => {
-                let a = self.shape_with_cylinders(left, permit, cylinders)?;
-                let b = self.shape_with_cylinders(right, permit, cylinders)?;
+                let a = self.shape(left, permit)?;
+                let b = self.shape(right, permit)?;
                 Ok(self.boolean(*op, &a, &b))
             }
         }
@@ -1291,10 +1300,14 @@ mod tests {
 
     #[test]
     fn translated_union_requires_identical_extrusions_at_distinct_offsets() {
-        let block = |x: f64, width: f64, height: f64| Primitive::Box {
-            frame: Frame::at([x, 0., 0.]),
-            size: [width, 3., height],
-        }.stand_in().unwrap();
+        let block = |x: f64, width: f64, height: f64| {
+            Primitive::Box {
+                frame: Frame::at([x, 0., 0.]),
+                size: [width, 3., height],
+            }
+            .stand_in()
+            .unwrap()
+        };
         let a = block(0., 4., 2.);
         let b = block(4., 4., 2.);
         let mut turned = b.clone();
@@ -1303,14 +1316,44 @@ mod tests {
             frame.y = [-1., 0., 0.];
         }
         for bad in [a.clone(), block(4., 4., 3.), block(4., 5., 2.), turned] {
-            assert!(Document::default().translated_union(&[a.clone(), bad]).is_err());
+            assert!(
+                Document::default()
+                    .translated_union(&[a.clone(), bad])
+                    .is_err()
+            );
         }
-        assert!(Document::default().translated_union(&[b.clone(), a.clone()]).is_err());
+        assert!(
+            Document::default()
+                .translated_union(&[b.clone(), a.clone()])
+                .is_err()
+        );
         let mut doc = Document::default();
         doc.translated_union(&[a, b, block(-4., 4., 2.)]).unwrap();
         let text = doc.finish();
         assert!(text.contains("repeat(solid0, at: [[0, 0, 0], [4, 0, 0], [-4, 0, 0]])"));
         assert!(!text.contains("union("));
+    }
+
+    #[test]
+    fn translated_tubes_preserve_world_origins_and_require_equal_geometry() {
+        let tube = |x, radius, height| Primitive::Cylinder {
+            frame: Frame::at([x, -2., 1.]),
+            radius,
+            height,
+        };
+        let a = tube(4., 1., 3.);
+        for bad in [a.clone(), tube(-2., 2., 3.), tube(-2., 1., 4.)] {
+            assert!(
+                Document::default()
+                    .translated_union(&[a.clone(), bad])
+                    .is_err()
+            );
+        }
+        let mut doc = Document::default();
+        doc.translated_union(&[a, tube(-2., 1., 3.)]).unwrap();
+        let text = doc.finish();
+        assert!(text.contains("tube(along: [[4, -2, 1], [4, -2, 4]], d: 2)"));
+        assert!(text.contains("repeat(solid0, at: [[0, 0, 0], [-2 - (4), 0, 0]])"));
     }
 
     #[test]

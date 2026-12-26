@@ -35,8 +35,12 @@ fn main() {
                 | "round44/retest/record.json"
         ) {
             "normal queries enabled"
+        } else if record.contains("/main1ce7/") {
+            "crowned bar fillets"
         } else if record.contains("/assembly/") {
             "interference enabled"
+        } else if record.contains("/tube-repeat/") {
+            "translated cylinder pattern"
         } else if record.contains("/translated/") {
             "translated extrusion pattern"
         } else if record.contains("/polygon/") {
@@ -184,9 +188,9 @@ fn main() {
                 "\nB means the public evidence leaves the question open. The [review](README.md) explains the loft failures held in B and the compiler issues with raw unsupported marks.\n"
             );
             println!(
-                "## Partdown 3 build attempts\n\nThe [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler here is the one used for the probe, even when the primary record used an earlier release.\n"
+                "## Latest Partdown 3 diagnostics\n\nThe [32 fallback probes](../pilots/v3/README.md) include 27 [original attempts](../pilots/v3/outcomes.csv) retested on 2e65acf4 and five additional shells. The 14 measured shells cover canonical stock only. The 18 selector diagnostics record build rejections. None has a Springcraft judge mark. Family rows break down the same totals.\n"
             );
-            println!("| Family | PartUp build result | IDs |\n|---|---|---:|");
+            println!("| Family | Latest PartUp diagnostic | IDs |\n|---|---|---:|");
             for ((scope, probe), n) in &probes {
                 println!("| {scope} | {probe} | {n} |")
             }

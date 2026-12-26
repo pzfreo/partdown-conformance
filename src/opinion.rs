@@ -14,6 +14,9 @@ fn disagreements(a: &Value, b: &Value) -> bool {
 }
 pub fn compare(old: &Path, dir: &Path) -> ResultBox<()> {
     let report = read(&old.join("report.json"))?;
+    if report["environment"]["threads"].as_u64().is_some_and(|n| n > 1) {
+        return Err("second opinion requires a single-thread case order".into());
+    }
     if report["kernel"]["name"] != "Partdown 2 / PartUp CLI / Quiddity" {
         return Err("expected the primary Quiddity report".into());
     }
@@ -68,7 +71,7 @@ pub fn compare(old: &Path, dir: &Path) -> ResultBox<()> {
             .collect::<String>(),
     )?;
     let secondary = dir.join("report.json");
-    judge(&all, &secondary, |i| {
+    judge(&all, &secondary, 1, |i| {
         let (session, map) = if i == 0 {
             ("calibration", "calibration.map")
         } else {

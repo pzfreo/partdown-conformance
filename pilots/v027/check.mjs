@@ -6,6 +6,11 @@ const here = 'pilots/v027/'
 const prior = 'pilots/main16b8/'
 const issueIds = new Set(readFileSync('results/cases.csv','utf8').split('\n')
   .map(x=>x.split(',')).filter(r=>r[4]==='PartUp issue').map(r=>r[0]))
+// #135 was fixed on a later main build. The tagged release still declined both.
+for(const id of readFileSync('pilots/cylinders/junctions/declined.ids','utf8').trim().split('\n')){
+  assert(!issueIds.has(id))
+  issueIds.add(id)
+}
 const failed = c=>c.checks.filter(x=>!x.ok).map(x=>x.clause).join(' ')
 const rows=['id,quiddity,quiddity_failed_checks,occt,occt_failed_checks']
 for(const batch of ['', 'confirm/']){

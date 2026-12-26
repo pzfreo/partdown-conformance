@@ -11,9 +11,6 @@ use std::{collections::BTreeMap, fs, path::Path};
 
 #[derive(Default)]
 pub struct Entry {
-    // Static export only. Preserve the exact Springcraft alternatives used
-    // in archived selections. The worker never receives case identifiers.
-    legacy_cylinders: bool,
     pub files: BTreeMap<String, String>,
     pub request: String,
     pub programs: BTreeMap<String, Vec<String>>,
@@ -22,14 +19,6 @@ pub struct Entry {
 }
 
 impl Entry {
-    fn shape(&self, doc: &mut Document, shape: &Shape, permit: bool) -> Result<String> {
-        if self.legacy_cylinders {
-            doc.shape_with_cylinders(shape, permit, false)
-        } else {
-            doc.shape(shape, permit)
-        }
-    }
-
     fn add(&mut self, name: &str, doc: Document) {
         let file = format!("{name}.part");
         assert!(self.files.insert(file.clone(), doc.finish()).is_none());
@@ -93,7 +82,7 @@ impl Entry {
         };
         for (name, s) in [("a", &c.a), ("b", &c.b)] {
             let mut d = Document::default();
-            self.shape(&mut d, s, stand_in(s))?;
+            d.shape(s, stand_in(s))?;
             self.add(name, d);
         }
         for (name, op, x, y) in [
@@ -110,8 +99,8 @@ impl Entry {
             ),
         ] {
             let mut doc = Document::default();
-            let a = self.shape(&mut doc, x, stand_in(x))?;
-            let b = self.shape(&mut doc, y, stand_in(y))?;
+            let a = doc.shape(x, stand_in(x))?;
+            let b = doc.shape(y, stand_in(y))?;
             doc.boolean(op, &a, &b);
             self.add(name, doc);
         }
@@ -131,12 +120,12 @@ impl Entry {
         };
         let image = Shape::Prim(p.mirrored(m).ok_or("mirror join")?);
         let mut image_doc = Document::default();
-        self.shape(&mut image_doc, &image, true)?;
+        image_doc.shape(&image, true)?;
         image_doc
             .alternatives
             .push("Springcraft Primitive::mirrored".into());
         self.add("mirror", image_doc);
-        let right = self.shape(d, &image, true)?;
+        let right = d.shape(&image, true)?;
         d.alternatives
             .push("Springcraft Primitive::mirrored".into());
         Ok(d.boolean(Op::Union, base, &right))
@@ -159,13 +148,13 @@ impl Entry {
             self.request = "base".into();
         }
         let mut d = Document::default();
-        let mut base = self.shape(&mut d, &c.a, true)?;
+        let mut base = d.shape(&c.a, true)?;
         self.add("base", d.clone());
         for (i, s) in steps.iter().enumerate() {
             base = match s {
                 Step::Act(f) => d.edit(&base, f)?,
                 Step::Cut(tool) | Step::Join(tool) => {
-                    let right = self.shape(&mut d, tool, true)?;
+                    let right = d.shape(tool, true)?;
                     let op = if matches!(s, Step::Cut(_)) {
                         Op::Difference
                     } else {
@@ -219,7 +208,7 @@ impl Entry {
         }
         if x.itself {
             self.request = "self booleans".into();
-            let a = self.shape(&mut d, &c.a, true)?;
+            let a = d.shape(&c.a, true)?;
             self.add("a", d.clone());
             for op in [Op::Union, Op::Intersection, Op::Difference] {
                 let mut one = d.clone();
@@ -240,7 +229,7 @@ impl Entry {
         // The point list and expected bounds stay exclusively in the judge.
         if x.curvature.is_some() {
             self.request = "curvature".into();
-            self.shape(&mut d, &c.a, true)?;
+            d.shape(&c.a, true)?;
             self.add("a", d);
             return Ok(());
         }
@@ -253,7 +242,7 @@ impl Entry {
                 "classify"
             }
             .into();
-            self.shape(&mut d, &c.a, true)?;
+            d.shape(&c.a, true)?;
             self.add("a", d);
             return Ok(());
         }
@@ -266,14 +255,14 @@ impl Entry {
         ] {
             if active {
                 self.request = query.into();
-                self.shape(&mut d, &c.a, true)?;
+                d.shape(&c.a, true)?;
                 self.add("a", d);
                 return Ok(());
             }
         }
         if let Some((origin, normal)) = x.split {
             self.request = "split".into();
-            self.shape(&mut d, &c.a, true)?;
+            d.shape(&c.a, true)?;
             self.add("base", d);
             let plane = brep_conformance::model::Frame::along(origin, normal);
             for (side, positive) in [("positive", true), ("negative", false)] {
@@ -302,7 +291,7 @@ impl Entry {
                 };
                 let mut doc = Document::default();
                 let placed = Shape::Prim(a.shapes[i].moved(&motion));
-                self.shape(&mut doc, &placed, true)?;
+                doc.shape(&placed, true)?;
                 self.add(&format!("part-{j:03}"), doc);
                 operands.push(placed);
             }
@@ -321,8 +310,8 @@ impl Entry {
                 let j = cols.next().unwrap().parse::<usize>().unwrap();
                 assert!(i < j && cols.next().is_none());
                 let mut doc = Document::default();
-                let left = self.shape(&mut doc, &operands[i], true)?;
-                let right = self.shape(&mut doc, &operands[j], true)?;
+                let left = doc.shape(&operands[i], true)?;
+                let right = doc.shape(&operands[j], true)?;
                 doc.boolean(Op::Intersection, &left, &right);
                 self.add(&format!("common-{i:03}-{j:03}"), doc);
             }
@@ -333,7 +322,7 @@ impl Entry {
         }
         if let Some(f) = &c.feature {
             self.request = f.act.word().into();
-            let base = self.shape(&mut d, &c.a, true)?;
+            let base = d.shape(&c.a, true)?;
             self.add("base", d.clone());
             if f.act == brep_conformance::generate::Act::OffsetFaces
                 && let Shape::Prim(p) = &c.a
@@ -344,7 +333,8 @@ impl Entry {
                     self.add("edit-local", d);
                     d = Document::default();
                     d.placed_input(Document::to_world(&p.frame()))?;
-                    self.round_trip.insert("edit.part".into(), "edit-local.part".into());
+                    self.round_trip
+                        .insert("edit.part".into(), "edit-local.part".into());
                 }
             } else if f.act == brep_conformance::generate::Act::FilletVariable
                 && let Shape::Prim(p) = &c.a
@@ -362,19 +352,23 @@ impl Entry {
             }
             self.request = "union_all".into();
             // Use the same stand-in as Springcraft's construct() for a box.
-            let tools: Vec<_> = m.tools.iter().map(|p| match p {
-                brep_conformance::model::Primitive::Box { .. } => {
-                    d.alternatives.push("box -> extrude".into());
-                    p.stand_in().unwrap()
-                }
-                _ => p.clone(),
-            }).collect();
+            let tools: Vec<_> = m
+                .tools
+                .iter()
+                .map(|p| match p {
+                    brep_conformance::model::Primitive::Box { .. } => {
+                        d.alternatives.push("box -> extrude".into());
+                        p.stand_in().unwrap()
+                    }
+                    _ => p.clone(),
+                })
+                .collect();
             d.translated_union(&tools)?;
             self.add("all", d);
             let mut each = Document::default();
-            let mut acc = self.shape(&mut each, &Shape::Prim(m.tools[0].clone()), true)?;
+            let mut acc = each.shape(&Shape::Prim(m.tools[0].clone()), true)?;
             for p in &m.tools[1..] {
-                let right = self.shape(&mut each, &Shape::Prim(p.clone()), true)?;
+                let right = each.shape(&Shape::Prim(p.clone()), true)?;
                 acc = each.boolean(Op::Union, &acc, &right);
             }
             self.add("each", each);
@@ -382,7 +376,7 @@ impl Entry {
         }
         if let Some(m) = &x.mirror {
             self.request = "mirror join".into();
-            let base = self.shape(&mut d, &c.a, true)?;
+            let base = d.shape(&c.a, true)?;
             self.add("base", d.clone());
             self.mirror_join(c, &m.matrix, &mut d, &base)?;
             self.add("union", d);
@@ -390,13 +384,13 @@ impl Entry {
         }
         if let Some(n) = &x.normals {
             self.request = "normal".into();
-            let a = self.shape(&mut d, &c.a, true)?;
+            let a = d.shape(&c.a, true)?;
             if let Some(op) = n.op {
                 self.add("a", d.clone());
                 let mut right = Document::default();
-                self.shape(&mut right, &c.b, true)?;
+                right.shape(&c.b, true)?;
                 self.add("b", right);
-                let b = self.shape(&mut d, &c.b, true)?;
+                let b = d.shape(&c.b, true)?;
                 d.boolean(op, &a, &b);
             }
             self.add("solid", d);
@@ -421,7 +415,7 @@ impl Entry {
             // B25 applies the supplied matrix to the already built solid.
             // Keep its stock even when a scale or reflection prevents import.
             self.request = "transform".into();
-            self.shape(&mut d, &c.a, true)?;
+            d.shape(&c.a, true)?;
             self.add("base", d);
             let mut placed = Document::default();
             placed.placed_input(c.matrix.unwrap())?;
@@ -442,7 +436,7 @@ impl Entry {
             if let Shape::Prim(p) = &c.a {
                 crate::partdown::check_raw_profile(p)?;
             }
-            self.shape(&mut d, &c.a, false)?;
+            d.shape(&c.a, false)?;
             self.add("make", d);
             return Ok(());
         }
@@ -450,17 +444,7 @@ impl Entry {
     }
 
     pub fn make(c: &Case) -> (Self, Value) {
-        static LEGACY: std::sync::OnceLock<std::collections::BTreeSet<&str>> =
-            std::sync::OnceLock::new();
-        let legacy = LEGACY.get_or_init(|| {
-            include_str!("../evidence/discovery/syntax-audit/legacy-cylinder-inputs.ids")
-                .lines()
-                .collect()
-        });
-        let mut e = Self {
-            legacy_cylinders: legacy.contains(c.id.as_str()),
-            ..Self::default()
-        };
+        let mut e = Self::default();
         let error = e.render(c).err();
         assert!(!e.request.is_empty());
         let mut info = json!({"id":c.id,"family":c.family,"test":c.test,"request":e.request,"round_trip":e.round_trip,

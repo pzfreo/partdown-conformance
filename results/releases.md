@@ -10,7 +10,7 @@ Each [case](cases.csv) contributes once to the first table. Retests replace earl
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | display deviation checked | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | display enabled | 24 | 24 | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | elliptical axis crossing | 2 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
-| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 1980 | 927 | 0 | 0 | 1053 | 0 | 927 | 0 | 1053 | 0 | 0 | 24 |
+| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 1965 | 927 | 0 | 0 | 1038 | 0 | 927 | 0 | 1038 | 0 | 0 | 29 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | interference enabled | 30 | 30 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | inward side offsets | 7 | 7 | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | left-handed axial twist | 3 | 2 | 0 | 0 | 1 | 0 | 2 | 0 | 1 | 0 | 0 | 0 |
@@ -37,7 +37,7 @@ Each [case](cases.csv) contributes once to the first table. Retests replace earl
 | All families | 2 | partup 0.2.5+2e65acf4 / Quiddity 0.7.3 | native cutters and clearance pairs | 15 | 15 | 0 | 0 | 0 | 0 | 15 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5+2e65acf4 / Quiddity 0.7.3 | native cylinder bounds and identities | 18 | 18 | 0 | 0 | 0 | 0 | 18 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5+2e65acf4 / Quiddity 0.7.3 | native cylinder end treatments | 26 | 26 | 0 | 0 | 0 | 0 | 26 | 0 | 0 | 0 | 0 | 0 |
-| All families | 2 | partup 0.2.5+2e65acf4 / Quiddity 0.7.3 | native cylinder junction fillets | 20 | 18 | 0 | 0 | 2 | 0 | 18 | 2 | 0 | 0 | 0 | 0 |
+| All families | 2 | partup 0.2.5+2e65acf4 / Quiddity 0.7.3 | native cylinder junction fillets | 12 | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5+2e65acf4 / Quiddity 0.7.3 | native cylinder queries | 25 | 25 | 0 | 0 | 0 | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5+2e65acf4 / Quiddity 0.7.3 | native fitted pins | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5+2e65acf4 / Quiddity 0.7.3 | native off-axis fillets and random chains | 29 | 29 | 0 | 0 | 0 | 0 | 29 | 0 | 0 | 0 | 0 | 0 |
@@ -51,26 +51,30 @@ Each [case](cases.csv) contributes once to the first table. Retests replace earl
 | All families | 2 | partup 0.2.6+16b827ee / Quiddity 0.7.3 | one radius for one chain | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.6+16b827ee / Quiddity 0.7.3 | setback with one selected wall | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.7 / Quiddity 0.7.3 | polygon with repeated vertex | 16 | 16 | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 0 | 0 |
+| All families | 2 | partup 0.2.7 / Quiddity 0.7.3 | translated cylinder pattern | 15 | 15 | 0 | 0 | 0 | 0 | 15 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.7 / Quiddity 0.7.3 | translated extrusion pattern | 6 | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
+| All families | 2 | partup 0.2.7+1ce74656 / Quiddity 0.7.3 | crowned bar fillets | 8 | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
 
 B means the public evidence leaves the question open. The [review](README.md) explains the loft failures held in B and the compiler issues with raw unsupported marks.
 
-## Partdown 3 build attempts
+## Latest Partdown 3 diagnostics
 
-The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler here is the one used for the probe, even when the primary record used an earlier release.
+The [32 fallback probes](../pilots/v3/README.md) include 27 [original attempts](../pilots/v3/outcomes.csv) retested on 2e65acf4 and five additional shells. The 14 measured shells cover canonical stock only. The 18 selector diagnostics record build rejections. None has a Springcraft judge mark. Family rows break down the same totals.
 
-| Family | PartUp build result | IDs |
+| Family | Latest PartUp diagnostic | IDs |
 |---|---|---:|
-| All families | 0.2.5 build exit 1 | 27 |
-| ball-shells | 0.2.5 build exit 1 | 3 |
-| chamfer-half-cylinder-straight-distances | 0.2.5 build exit 1 | 3 |
-| chamfer-two-elliptic-drum | 0.2.5 build exit 1 | 3 |
-| chamfer-uneven | 0.2.5 build exit 1 | 3 |
-| closing-drafts | 0.2.5 build exit 1 | 3 |
-| cone-shells-closed | 0.2.5 build exit 1 | 3 |
-| draft-inside-its-limit | 0.2.5 build exit 1 | 3 |
-| drafts | 0.2.5 build exit 1 | 3 |
-| frustum-shells-closed | 0.2.5 build exit 1 | 3 |
+| All families | 0.2.5+2e65acf4 canonical shell measured | 14 |
+| All families | 0.2.5+2e65acf4 draft expects a named start or end cap | 9 |
+| All families | 0.2.5+2e65acf4 expected face group | 9 |
+| ball-shells | 0.2.5+2e65acf4 canonical shell measured | 4 |
+| chamfer-half-cylinder-straight-distances | 0.2.5+2e65acf4 expected face group | 3 |
+| chamfer-two-elliptic-drum | 0.2.5+2e65acf4 expected face group | 3 |
+| chamfer-uneven | 0.2.5+2e65acf4 expected face group | 3 |
+| closing-drafts | 0.2.5+2e65acf4 draft expects a named start or end cap | 3 |
+| cone-shells-closed | 0.2.5+2e65acf4 canonical shell measured | 4 |
+| draft-inside-its-limit | 0.2.5+2e65acf4 draft expects a named start or end cap | 3 |
+| drafts | 0.2.5+2e65acf4 draft expects a named start or end cap | 3 |
+| frustum-shells-closed | 0.2.5+2e65acf4 canonical shell measured | 6 |
 
 ## Breakdown of the same selections by family
 
@@ -79,7 +83,7 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | assemblies | 2 | partup 0.2.5 / Quiddity 0.7.3 | interference enabled | 30 | 30 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
 | ball-beside-rod | 2 | partup 0.2.5+2e65acf4 / Quiddity 0.7.3 | native rods | 10 | 10 | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 0 | 0 | 0 |
 | ball-in-ring-tube | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 8 | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
-| ball-shells | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 3 |
+| ball-shells | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 4 |
 | blend-beside-a-self-touching-edge | 2 | partup 0.2.7 / Quiddity 0.7.3 | polygon with repeated vertex | 8 | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
 | blend-on-a-self-touching-edge | 2 | partup 0.2.7 / Quiddity 0.7.3 | polygon with repeated vertex | 8 | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
 | blend-post-foot-on-a-ball-by-kind | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
@@ -169,7 +173,7 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | cone-apex-cuts | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 20 | 20 | 0 | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 | 0 |
 | cone-box | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 30 | 30 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
 | cone-cylinder-coaxial | 2 | partup 0.2.5+2e65acf4 / Quiddity 0.7.3 | direct cylinder pairs | 30 | 30 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
-| cone-shells-closed | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 3 |
+| cone-shells-closed | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 4 |
 | cone-shells-open-base | 2 | partup 0.2.5+30aa4c30 / Quiddity 0.7.3 | post-release issue retest | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | cones | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 12 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 12 | 0 | 0 | 0 |
 | cones-touching | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 32 | 32 | 0 | 0 | 0 | 0 | 32 | 0 | 0 | 0 | 0 | 0 |
@@ -223,7 +227,7 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | fillet-corners-rounded-by-a-call-then-the-top-loop | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | fillet-crossing-an-earlier-round-tight | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 8 | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
 | fillet-crowned-bar-on-a-hub-in-one-call | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
-| fillet-crowned-bar-on-a-hub-in-two-calls | 2 | partup 0.2.5+2e65acf4 / Quiddity 0.7.3 | native cylinder junction fillets | 8 | 6 | 0 | 0 | 2 | 0 | 6 | 2 | 0 | 0 | 0 | 0 |
+| fillet-crowned-bar-on-a-hub-in-two-calls | 2 | partup 0.2.7+1ce74656 / Quiddity 0.7.3 | crowned bar fillets | 8 | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
 | fillet-crowned-bar-side-rounds-wider | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | fillet-curved-slab-top-with-boss-and-hole | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
 | fillet-cut-across-a-knot-then-blended | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
@@ -358,7 +362,7 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | fixture-void-outside | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | flush-bores | 2 | partup 0.2.5+2e65acf4 / Quiddity 0.7.3 | direct cylinder pairs | 20 | 20 | 0 | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 | 0 |
 | flush-pockets | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 30 | 30 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
-| frustum-shells-closed | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 6 | 0 | 0 | 3 |
+| frustum-shells-closed | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 6 | 0 | 0 | 6 |
 | frustum-shells-open-bottom | 2 | partup 0.2.5+30aa4c30 / Quiddity 0.7.3 | post-release issue retest | 6 | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | frustum-shells-open-top | 2 | partup 0.2.5+30aa4c30 / Quiddity 0.7.3 | post-release issue retest | 6 | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | full-rounds | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 20 | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 20 | 0 | 0 | 0 |
@@ -478,7 +482,8 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | part-structural-i-beam | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | part-washer-m12 | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | part-washer-m3 | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| patterns | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 24 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 24 | 0 | 0 | 0 |
+| patterns | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 9 | 0 | 0 | 0 | 9 | 0 | 0 | 0 | 9 | 0 | 0 | 0 |
+| patterns | 2 | partup 0.2.7 / Quiddity 0.7.3 | translated cylinder pattern | 15 | 15 | 0 | 0 | 0 | 0 | 15 | 0 | 0 | 0 | 0 | 0 |
 | patterns | 2 | partup 0.2.7 / Quiddity 0.7.3 | translated extrusion pattern | 6 | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | plane-along-tilted-hole | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 3 | 3 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
 | post-in-a-corner-round | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |

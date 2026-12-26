@@ -1,0 +1,8 @@
+partdown 3
+part "rim bevel 2 by 1" {
+  sketch plan on xy {
+    outline = ellipse(20 mm, 12 mm, center: [0 mm, 0 mm])
+  }
+  stock = extrude(plan, 8 mm)
+  bevel = chamfer(edges(stock.top, stock.sides), [2 mm, 1 mm], along: stock.top)
+}

@@ -1,0 +1,6 @@
+partdown 3
+part "Calibration top 2" {
+  sketch plan on xy { outline = rect(24 mm, 18 mm) }
+  plate = extrude(plan, 8 mm)
+  drill = hole(plate.top.near([0 mm, 0 mm, 8 mm]), at: [5 mm, 2 mm], d: 2 mm, counterbore_d: 6 mm, counterbore_depth: 2 mm)
+}

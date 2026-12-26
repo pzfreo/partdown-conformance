@@ -48,3 +48,5 @@ diff -u measurements.txt "$dest/observed.txt"
 
 [Original controls and PartUp tracking](../../../../pilots/v027/phoenix/README.md)
 remain separate from the public observations.
+
+[Surface grids](grids/README.md) covers the full 210-file source screen and three additional STEP exports.

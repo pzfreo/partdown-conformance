@@ -17,6 +17,10 @@ each selection and its per-ID assessments.
 | Rigid movement of selected faces | 56 | Rounds 47, 49 and 52 |
 | Delete and heal selected faces | 60 | Rounds 50 and 55–57 |
 
+[Initial stock and witness checks](../pilots/face-stock/README.md) cover all
+170 deletion, motion and thickening requests across the full inventory.
+These partial programs leave the requested edits unresolved.
+
 ## Retest of the three largest open groups
 
 On 26 December 2026 UTC we checked the [current inventory](../results/evidence-gaps.md)

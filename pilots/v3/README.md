@@ -5,6 +5,27 @@ Springcraft marks. Twelve of those overlap the original 891. The 15 others exten
 the investigation to different sections. Do not add them to Partdown 2
 counts. Compare by Springcraft ID and language version.
 
+## Latest per-case evidence
+
+The [case index](../../results/cases.csv) now shows one Partdown 3
+diagnostic for each of 32 IDs. The [release table](../../results/releases.md#latest-partdown-3-diagnostics)
+uses the diagnostic build 0.2.5+2e65acf4 independently of the primary
+worker. The original 27 attempts and their diagnostic positions remain
+in outcomes.csv. All 27 were retried and the shell check expanded by five.
+
+| Operation | Original IDs | Additional IDs | Latest observation |
+|---|---:|---:|---|
+| Closed shell | 9 | 5 | [14 measured shells](shells-2e65.csv) on canonical stock |
+| Unequal chamfer | 9 | 0 | [9 rejected face groups](chamfers-2e65.csv) |
+| Draft | 9 | 0 | [9 rejected face selectors](drafts-2e65.csv) |
+
+The shell probes leave the moved-stock check outstanding. The other
+two groups test unconfirmed selector combinations. These observations
+give no PartUp defect verdict or Springcraft pass. The separate controls
+on 0.2.7 do not carry Springcraft IDs.
+
+## Initial chamfer pilots
+
 | Family | Eligible two-distance requests | Version 3 probes | STEP produced |
 |---|---:|---:|---:|
 | chamfer-uneven | 30 | 3 | 0 |
@@ -180,6 +201,10 @@ tail -n +2 "$out/round124.csv"
 
 ## Draft recheck on 26 December 2026 UTC
 
+[Named-cap closure controls](draft-closure/README.md) on 1ce74656
+verified both retained tops and closing ridges. The 104 requested
+wall witnesses across 64 IDs all lie off the supplied extrusion caps.
+
 The [2e65acf4 CLI](../../results/main2e65.md) builds the [named cap
 control](control/draft.part). For z from −10 to 10 its expected width
 is 24−2(z−2)tan(7°). The end coordinates have magnitude 13.47341473
@@ -189,3 +214,11 @@ Quiddity 0.7.3 found one valid solid with that volume. The [nine
 point-based selectors](drafts-2e65.csv) all failed at the face argument.
 The published hood supports named caps. A colour selector alone does
 not establish a general draft target. Preserve all original marks.
+
+## Named-cap experiments on 0.2.7
+
+[Two nine-control rounds](cap-controls/README.md) distinguish cap and
+side setbacks on blocks, circles and ellipses. Twelve measured results
+agree with the first distance on the named cap. The six other controls
+separate ambiguous edge points from an unsupported face selector
+combination. These are additional original controls outside the 27 probes.

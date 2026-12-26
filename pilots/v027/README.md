@@ -1,9 +1,10 @@
 # PartUp 0.2.7 pilot and diagnostic regression
 
-The [release index](../../results/partup-0.2.7.csv) links the 220 confirmed retests and 22 new ledger cases to their reports. See the [publication review](../../results/publication.md) for the complete breakdown.
+The [release index](../../results/partup-0.2.7.csv) links the 220 confirmed retests and 37 new ledger cases to their reports. See the [publication review](../../results/publication.md) for the complete breakdown.
 
 [Point-contact polygons](point-contact/README.md) added 16 new passes.
 [Translated extrusions](translated/README.md) added six box unions.
+[Translated cylinders](tube-repeat/README.md) added 15 ring unions.
 [Invalid inputs](invalid/README.md) cover a separate diagnostic fix and 35 confirmed B18 verdicts.
 [Oversized edits, invalid profiles and missed edges](rejections/README.md) confirm 41 more required refusals.
 [Positive controls](positive/README.md) confirm 44 passes, including all 33 NIST STEP imports.
@@ -85,3 +86,5 @@ node "$d/replay.mjs" "$w" --v027-pilot | cmp - <(head -10 "$d/confirm/manifest.c
 "$cli" second-opinion "$w/pilot" "$w/reader"
 cargo run --locked --release --example loft_outline -- --selection "$d/lofts.ids" "$w/pilot" | cmp - "$d/outline.csv"
 ~~~
+
+[Point-grid sewing](sew-grids/README.md) records nine unscored syntax probes, separate from the loose-face STEP requests.

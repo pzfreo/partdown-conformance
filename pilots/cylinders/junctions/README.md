@@ -1,5 +1,9 @@
 # Fillets on native cylinder junctions
 
+Update 26 December 2026. [Main 1ce74656](../../main1ce7/README.md) passes
+both requests and the other six crowned bars. The results below describe
+the older builds, including tagged 0.2.7.
+
 [PartUp #135](https://github.com/pzfreo/partup/issues/135) affects the
 [two declined requests](declined.ids). The original judge reports
 unsupported on fillet 3. There is no final STEP for either reader.

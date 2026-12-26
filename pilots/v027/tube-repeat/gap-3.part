@@ -1,0 +1,5 @@
+partdown 2
+part "Tube gap 3" {
+  seed = tube(along: [[5, 1, 0], [5, 1, 3]], d: 2)
+  copies = repeat(seed, at: [[0, 0, 0], [2 - 5, 1 - 1, 0], [-1 - 5, 1 - 1, 0]])
+}
