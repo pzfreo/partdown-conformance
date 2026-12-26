@@ -45,6 +45,7 @@ fn reviewed_outcomes_match_original_reports() {
             "residual-extra",
             "clipped",
             "axis",
+            "rigid",
             "main30aa",
         ] {
             let retry = dir.join(kind);
@@ -228,7 +229,10 @@ fn reviewed_outcomes_match_original_reports() {
                         old.lines()
                             .any(|l| l.starts_with(&format!("{id},unsupported,B - ")))
                     );
-                    if id.starts_with("chain-") || id.starts_with("mirror-joins-") {
+                    if case["family"] == "transforms" {
+                        assert_eq!(case["matrix"], new["matrix"]);
+                        assert_eq!(row[3], "../pilot86/README.md");
+                    } else if id.starts_with("chain-") || id.starts_with("mirror-joins-") {
                         assert_eq!(row[2], "Pass");
                         assert_eq!(new["result"], "1e-7");
                     } else {
@@ -3799,4 +3803,73 @@ fn main30aa_retests_only_previously_attributed_issues() {
         assert_eq!(f[7], "0");
         assert!(f[6].parse::<usize>().unwrap() > 0);
     }
+}
+
+#[test]
+fn standalone_motions_keep_the_stock_and_require_both_b25_checks() {
+    use sha2::{Digest, Sha256};
+    let mut sources = BTreeSet::new();
+    for line in include_str!("../pilots/rigid/sources.csv").lines().skip(1) {
+        let fields: Vec<_> = line.split(',').collect();
+        let [id, stem, part, step] = fields[..] else {
+            panic!("{line}")
+        };
+        let file = fs::read(format!("suite/cases/{id}/{stem}.part")).unwrap();
+        let digest: String = Sha256::digest(file)
+            .iter()
+            .map(|x| format!("{x:02x}"))
+            .collect();
+        assert_eq!(digest, part);
+        assert_eq!(step.len(), 64);
+        assert!(step.bytes().all(|x| x.is_ascii_hexdigit()));
+        assert!(sources.insert((id.to_owned(), stem)));
+    }
+    let mut counts = [0; 3];
+    let mut pilot = BTreeMap::new();
+    for c in recorded_cases("../pilots/rigid") {
+        pilot.insert(c["id"].as_str().unwrap().to_owned(), c);
+    }
+    assert_eq!(pilot.len(), 9);
+    for batch in ["pilot86/rigid", "round86/rigid"] {
+        for c in recorded_cases(batch) {
+            let id = c["id"].as_str().unwrap();
+            assert!(sources.remove(&(id.to_owned(), "base")));
+            if let Some(previous) = pilot.remove(id) {
+                for field in ["a", "matrix", "outcome", "checks"] {
+                    assert_eq!(previous[field], c[field]);
+                }
+            }
+            let meta: serde_json::Value =
+                serde_json::from_slice(&fs::read(format!("suite/cases/{id}/index.json")).unwrap())
+                    .unwrap();
+            let m: [[f64; 4]; 3] = serde_json::from_value(c["matrix"].clone()).unwrap();
+            let [[a, b, c0, _], [d, e, f, _], [g, h, i, _]] = m;
+            let det = a * (e * i - f * h) - b * (d * i - f * g) + c0 * (d * h - e * g);
+            if (det - 1.).abs() < 1e-14 {
+                assert!(sources.remove(&(id.to_owned(), "moved")));
+                assert_eq!(meta["round_trip"]["moved.part"], "base.part");
+                assert_eq!(c["outcome"], "pass");
+                assert_eq!(c["result"], "1e-7");
+                let checks = c["checks"].as_array().unwrap();
+                assert_eq!(checks.len(), 2);
+                assert!(
+                    checks
+                        .iter()
+                        .all(|r| r["clause"] == "B25" && r["ok"] == true)
+                );
+                assert_eq!(checks[1]["counts"][0]["got"], 0);
+                counts[0] += 1;
+            } else {
+                assert_eq!(c["outcome"], "unsupported");
+                assert_eq!(
+                    meta["unsupported"],
+                    "STEP placement requires a proper rigid motion"
+                );
+                assert!(!Path::new(&format!("suite/cases/{id}/moved.part")).exists());
+                counts[if det < 0. { 1 } else { 2 }] += 1;
+            }
+        }
+    }
+    assert_eq!(counts, [27, 5, 8]);
+    assert!(sources.is_empty() && pilot.is_empty());
 }

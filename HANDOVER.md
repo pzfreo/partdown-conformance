@@ -1,5 +1,27 @@
 # Handover
 
+## Standalone rigid motions, 26 December 2026 UTC
+
+The static exporter had rejected all 40 transformations as one group.
+The existing Partdown 2 import placement works for 27 proper motions.
+The [nine pilots and family retest](results/pilot86/README.md#standalone-rigid-motions)
+verified all 27 on tagged PartUp 0.2.5 and Quiddity 0.7.3, with zero
+incorrect placements in 27,648 samples. The other eight scales and five
+reflections retain usable stock files and remain B. No change to the
+worker, judge or tolerances. The standalone torus build matched the
+judge export byte for byte.
+
+Current mixed-build totals are 3,689 passes (70.71%), seven PartUp issue
+IDs and 1,521 in B. All 67 new source files matched their compiled inputs.
+85 offline tests passed and two were ignored. All 5,217 static cases and
+20,244 Partdown 2 programs regenerated identically in two selections.
+The full verify.sh temporary tree needs over 30,835 free inodes. When
+space is tight, split the sorted inventory IDs in half and run
+`partdown-corpus export IDS NEW_DIR` on each, compare all case directories
+and concatenate the two inventory bodies for comparison. No full benchmark.
+Next audit B for other operations offered by the worker but skipped by
+the static exporter. The separate Partdown 3 placement hold still applies.
+
 ## Complete-source Partdown 2 pilots, 26 December 2026 UTC
 
 [Nine targeted retests](pilots/main30aa/complete/README.md) on 30aa4c30

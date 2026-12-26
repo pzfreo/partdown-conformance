@@ -150,8 +150,8 @@ reviews](../../../results/README.md) for the missing arguments and
 operations. Rounds 129–135 add four [sewing requests](../../../results/pilot129/README.md),
 one [plate cam](../../../results/pilot132/README.md) and ten
 [gears or inserts](../../../results/pilot133/README.md). The assessed
-total in B was 1,759 before the 26 December review. All 5,217 IDs have a record, including the 3,709
-with primary programs. The [placement retests](../placements/README.md) resolved 40 and [harness queries](../../../results/measurements.md) account for 131. The [32 mirror joins](../../../results/pilot86/README.md) also passed. This left 1,556 in B. The [clipped profile retests](../../../pilots/clipped/README.md) added six passes and [elliptical axis crossings](../../../pilots/axis/README.md) added two, leaving 1,548.
+total in B was 1,759 before the 26 December review. All 5,217 IDs have a record, including the 3,736
+with primary programs. The [placement retests](../placements/README.md) resolved 40 and [harness queries](../../../results/measurements.md) account for 131. The [32 mirror joins](../../../results/pilot86/README.md) also passed. This left 1,556 in B. The [clipped profile retests](../../../pilots/clipped/README.md) added six passes and [elliptical axis crossings](../../../pilots/axis/README.md) added two, leaving 1,548. The [standalone placement review](../../../results/pilot86/README.md#standalone-rigid-motions) resolved 27 more, leaving 1,521.
 
 
 ## Argument review and version separation, 25 December 2026 UTC

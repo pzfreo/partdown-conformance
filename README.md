@@ -11,16 +11,16 @@ different releases. None of those results carry over.
 
 | Case status | IDs |
 |---|---:|
-| Primary Partdown programs supplied | 3,709 |
-| Partial translation awaiting evidence | 856 |
-| No program supplied | 652 |
+| Primary Partdown programs supplied | 3,736 |
+| Partial translation awaiting evidence | 869 |
+| No program supplied | 612 |
 | Total | 5,217 |
 
 All 43 [sections](results/sections.md), 30 [projections](results/projections.md),
 28 [displays](pilots/displays/README.md) and
 30 [assembly cases](pilots/assemblies/README.md) passed.
 
-These are source counts. The 20,177 files include separate operands, Boolean
+These are source counts. The 20,244 files include separate operands, Boolean
 orders, changed placements and intermediate programs. A supplied program can
 still fail, be declined by PartUp, or need unavailable measurements.
 All 163 [STEP import retests](results/partup-025.md) passed on PartUp 0.2.5,
@@ -29,14 +29,15 @@ Another 16 [STEP fixtures](results/pilot129/README.md) passed, including
 two permitted refusals.
 
 [Reviewed outcomes](results/README.md) follow the [case review rules](AGENTS.md#case-outcomes).
-Of the [5,217 assessed cases](results/cases.csv), 3,662 passed review (70.19%), seven
-retain PartUp issues and 1,548 have [insufficient evidence](evidence/discovery/syntax-audit/README.md).
+Of the [5,217 assessed cases](results/cases.csv), 3,689 passed review (70.71%), seven
+retain PartUp issues and 1,521 have [insufficient evidence](evidence/discovery/syntax-audit/README.md).
 The [post-release retest](results/main30aa.md) passed 87 of 94 prior issue IDs.
 The [last 13 measurement retests](pilots/residual/README.md) passed, leaving no pending reader investigations.
 [Family counts](results/families.csv)
 combine the latest evidence per ID across 0.2.4, tagged 0.2.5 and build 30aa4c30. The [0.2.5 verification](results/partup-025.md)
 covers 245 previous compiler issues. Rounds 34–135 add 2,672 new cases
 on that release. [Placement retests](results/pilot118/README.md) added 40 passes.
+[Standalone rigid motions](results/pilot86/README.md#standalone-rigid-motions) added 27 more.
 The [32 mirror joins](results/pilot86/README.md) passed using Springcraft’s reflected operands.
 The 24 [lofts with creased joins](results/pilot44/README.md#normal-enabled-retest) were
 detected by the normal-enabled judge on retest.
@@ -84,6 +85,11 @@ and [its index](suite/cases/box-box-02fad487a9843fd9/index.json) illustrate
 the two Springcraft-provided operand substitutions. For external NIST inputs,
 fetch the archive below first. The wrapper stages the exact file as input.step.
 
+For a [rigid motion](results/pilot86/README.md#standalone-rigid-motions),
+the wrapper first builds base.part and stages that exact STEP file for
+moved.part. For example, to move a torus, run
+`python3 build.py transforms-72f877f2ab21b64a moved.part target/motion`.
+
 ## Reproduce the inputs
 
 Use a recent stable Rust toolchain, Git, Bash and Python 3. The pinned
@@ -100,6 +106,9 @@ bash verify.sh
 
 Verification regenerates the corpus into a new directory, checks all files
 byte for byte and runs serializer tests. It does not run the benchmark.
+To regenerate just a selection into a fresh directory, use
+`cargo run --locked --release -- export pilots/rigid/selection.ids target/inputs`.
+The file lists one Springcraft ID per line.
 
 ## Run the compiler benchmark
 

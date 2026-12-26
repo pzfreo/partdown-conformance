@@ -247,6 +247,9 @@ fn main() -> ResultBox<()> {
             }
             Ok(())
         }
+        [mode, ids, path] if mode == "export" => {
+            Ok(corpus::export(&selected_cases(ids)?, Path::new(path))?)
+        }
         [mode, path] if mode == "export" => Ok(corpus::export(&cases()?, Path::new(path))?),
         [mode, ids, out, command @ ..] if mode == "judge" && !command.is_empty() => {
             judge(&selected_cases(ids)?, Path::new(out), |_| command.to_vec())

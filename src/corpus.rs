@@ -367,6 +367,19 @@ impl Entry {
         if c.nist.is_some() || c.step {
             return self.read_step(c);
         }
+        if c.family == "transforms" {
+            // B25 applies the supplied matrix to the already built solid.
+            // Keep its stock even when a scale or reflection prevents import.
+            self.request = "transform".into();
+            self.shape(&mut d, &c.a, true)?;
+            self.add("base", d);
+            let mut placed = Document::default();
+            placed.placed_input(c.matrix.unwrap())?;
+            self.round_trip
+                .insert("moved.part".into(), "base.part".into());
+            self.add("moved", placed);
+            return Ok(());
+        }
         if c.matrix.is_some() {
             return self.unsupported(if c.family == "stretches" {
                 "affine"

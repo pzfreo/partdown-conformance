@@ -50,3 +50,52 @@ for group in pilot86 round86; do
   target/release/partdown-corpus run results/$group/retest/selection.ids target/mirror-$group --drawings --normals --closest --step-input --cylinder
 done
 ~~~
+
+## Standalone rigid motions
+
+On 26 December 2026 UTC, rechecking the [40 similarities](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/generate.rs#L1049-L1063)
+showed that our exporter still declined all standalone matrices even
+after we enabled rigid placement in chains. That was a translator gap.
+The [Partdown 2 import rule](../../evidence/discovery/placements/README.md)
+also applies here. The stock is exported by PartUp and its exact STEP
+bytes become input.step beside moved.part. For q = Rp + t, a source
+frame with axes given by the rows of R and origin −Rᵀt gives
+R(p + Rᵀt) = q for proper orthogonal R. The worker checks orthogonality
+and handedness. The determinant alone is used only to stratify the
+generator's known similarities for the [pilot](../../pilots/rigid/record.json).
+
+| Matrix | Pilot | Complete family including pilots | B25 passes |
+|---|---:|---:|---:|
+| Proper rigid | 3 | 27 | 27 |
+| Uniform scaling | 3 | 8 | 0 |
+| Reflection | 3 | 5 | 0 |
+
+The [pilot batch](rigid/record.json) and [remaining batch](../round86/rigid/record.json)
+follow the original round 86 group boundaries. The nine exploratory IDs
+are counted once. PartUp 0.2.5 and Quiddity 0.7.3 passed both
+[B25 checks](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/run.rs#L2553-L2628)
+at 1e-7 for every proper motion, including zero misplaced points out of
+27 × 1,024. All [67 input and export digests](../../pilots/rigid/sources.csv)
+were checked. The other 13 stocks build but require an existing-solid
+operation beyond a rigid frame. No primitive replacement is permitted
+for those edits. Keep those and all 30 stretches in B. The 16 separate
+transform-limit cases still require their exact perturbed matrices.
+
+Reproduce from the repository root with the tagged 0.2.5 executable.
+Use the first, middle and last sorted IDs within each group for the pilot.
+
+~~~sh
+d=pilots/rigid
+work=$(mktemp -d)
+awk -f "$d/groups.awk" evidence/discovery/syntax-audit/path-and-matrix-inputs.csv | sort >"$work/groups"
+for group in rigid reflected scaled; do
+  awk -v g="$group" '$1==g{a[++n]=$2}END{print a[1];print a[int(n/2)+1];print a[n]}' "$work/groups"
+done | cmp - "$d/selection.ids"
+cargo build --locked --release --bins
+flags=(--step-input --cylinder --normals --closest --screw --sweep --sweep-path)
+target/release/partdown-corpus run "$d/selection.ids" "$work/nine" "${flags[@]}"
+for batch in pilot86 round86; do
+  target/release/partdown-corpus run "results/$batch/rigid/selection.ids" "$work/run-$batch" "${flags[@]}"
+done
+bash "$d/check.sh" "$work/run" | cmp - "$d/sources.csv"
+~~~

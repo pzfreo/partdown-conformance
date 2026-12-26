@@ -13,7 +13,7 @@ The last four fields come directly from the inventory. The v3 probe
 column records [separate build attempts](../pilots/v3/README.md).
 They never replace a judge mark. Rebuild the index with
 `cargo run --locked --release --example case_index >results/cases.csv`.
-These targeted runs span two releases and do not give a single-release score.
+These targeted runs span two releases and a post-release build and do not give a single-release score.
 The [release breakdown](releases.md) separates initial runs from retests,
 shows raw and reviewed totals per family, and lists overlapping Partdown 3
 probes by their own compiler version. Regenerate it after the case index
@@ -21,19 +21,19 @@ with `cargo run --locked --release --example release_review >results/releases.md
 
 | Reviewed outcome | Cases | Evidence |
 |---|---:|---|
-| Pass | 3,662 | Original checks including required and permitted refusals |
+| Pass | 3,689 | Original checks including required and permitted refusals |
 | PartUp issue | 7 | [Post-release retests](main30aa.md) |
 | A - Documented language limit | 0 | Requires affirmative evidence excluding the operation |
-| B - No public evidence either way | 1,548 | [Case groups and missing semantics](../evidence/discovery/syntax-audit/README.md) |
+| B - No public evidence either way | 1,521 | [Case groups and missing semantics](../evidence/discovery/syntax-audit/README.md) |
 | C - Translator gap | 0 | [99 profile or constructor gaps resolved](../evidence/discovery/syntax-audit/README.md#distinguishing-evidence-from-coverage). After [16 single-bend](pilot77/README.md) and [five terminal sweep translations](pilot81/README.md), the final 15 incomplete translations were reviewed as B. |
 | Harness measurement pending | 0 | [All 2,023 input programs built](measurements.md) |
 | Under review | 0 | [Boundary measurement retests](../pilots/residual/README.md) |
 
 ### Public evidence gaps
 
-The [source breakdown](evidence-gaps.md) partitions the 1,548 open evidence
-questions across 150 families. There are 652 cases without a program and
-856 with only part of the request. Of 40 with complete files, 16 stop at
+The [source breakdown](evidence-gaps.md) partitions the 1,521 open evidence
+questions across 150 families. There are 612 cases without a program and
+869 with only part of the request. Of 40 with complete files, 16 stop at
 a self-touching outline and 24 fail the normal check after
 passing the initial run. Rebuild with `cargo run --locked --release --example evidence_gaps >results/evidence-gaps.md`.
 
@@ -60,7 +60,7 @@ A, B and C describe reviewed requests. The inventory's `unsupported`
 column records the first serializer obstacle. A missing program alone assigns no label. Raw Springcraft
 verdicts remain archived for both the original and repeated selections.
 
-The latest raw marks are 3,662 passes, 24 failures, zero timeouts, 1,526 unsupported
+The latest raw marks are 3,689 passes, 24 failures, zero timeouts, 1,499 unsupported
 and 5 refused. [PartUp 0.2.5](partup-025.md) passed 216 of the 245
 previous compiler issue cases, including all STEP imports, parallel lofts
 and placed revolutions in those selections. Rounds 34–135 add 2,672 cases on 0.2.5.

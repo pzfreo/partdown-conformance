@@ -1,12 +1,12 @@
 # Cases awaiting public language evidence
 
-1548 IDs across 150 families remain in B. The public evidence leaves a faithful translation unresolved. This is an open question about each request. A missing mapping in the [inventory](../suite/inventory.csv) alone cannot establish a language restriction.
+1521 IDs across 150 families remain in B. The public evidence leaves a faithful translation unresolved. This is an open question about each request. A missing mapping in the [inventory](../suite/inventory.csv) alone cannot establish a language restriction.
 
 The first three counts partition the [case index](cases.csv) by source availability. Partial cases have some programs, such as stock before a requested edit. The two rows with full programs still have a review gap. The [Partdown 3 probes](../pilots/v3/README.md) overlap those primary IDs and add no passes. A case may need more operations after the first gap is resolved.
 
 | First inventory gap or review question | None | Partial | Full | Total | Also tried v3 |
 |---|---:|---:|---:|---:|---:|
-| **All B** | 652 | 856 | 40 | 1548 | 27 |
+| **All B** | 612 | 869 | 40 | 1521 | 27 |
 | periodic control spline | 152 | 0 | 0 | 152 | 0 |
 | no direct offset mapping | 0 | 149 | 0 | 149 | 0 |
 | no direct slab constructor | 121 | 0 | 0 | 121 | 0 |
@@ -15,7 +15,6 @@ The first three counts partition the [case index](cases.csv) by source availabil
 | no direct chamfer_two mapping | 0 | 73 | 0 | 73 | 9 |
 | no direct draft mapping | 0 | 64 | 0 | 64 | 9 |
 | no direct move_faces mapping | 0 | 56 | 0 | 56 | 0 |
-| no direct transform mapping | 56 | 0 | 0 | 56 | 0 |
 | no direct fillet_variable mapping | 0 | 53 | 0 | 53 | 0 |
 | no direct fillet_radii mapping | 0 | 45 | 0 | 45 | 0 |
 | rational conic | 44 | 0 | 0 | 44 | 0 |
@@ -41,6 +40,8 @@ The first three counts partition the [case index](cases.csv) by source availabil
 | no direct sphere constructor | 17 | 0 | 0 | 17 | 0 |
 | [Point contact in outline](pilot82/README.md) | 0 | 0 | 16 | 16 | 0 |
 | no direct torus constructor | 16 | 0 | 0 | 16 | 0 |
+| no direct transform mapping | 16 | 0 | 0 | 16 | 0 |
+| STEP placement requires a proper rigid motion | 0 | 13 | 0 | 13 | 0 |
 | raw multi-loop constructor input | 10 | 0 | 0 | 10 | 0 |
 | arc sweep cannot be preserved | 3 | 0 | 0 | 3 | 0 |
 | Gn curve | 2 | 0 | 0 | 2 | 0 |
