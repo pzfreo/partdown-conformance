@@ -1,5 +1,19 @@
 # Handover
 
+## Spheroid measurements, 26 December 2026 UTC
+
+[Call audit](results/pilot90/mass.md) reproduced 68 missing masses
+on the original hashed STEP files from 24 IDs. OCCT measured 67,
+with volume and area independently checked from the inputs. In 13
+IDs the only observed failures trace to missing measurements. Nine
+also have point failures and two have a secondary miss on a thin cap.
+Retain all original marks and keep the 13 measuring faults pending
+a successful primary replay. No compiler issue established.
+The offline check passed 48 tests and regenerated both indexes,
+the mass table and both sets of programs. Next inspect B9, B15
+and B43 witnesses on the saved intersections and finished caps.
+
+
 ## All IDs assessed, 26 December 2026 UTC
 
 The [case index](results/cases.csv) records all 5,217 IDs exactly once.
@@ -22,7 +36,7 @@ benchmark, CI, push or publication was requested for this milestone.
 Offline verification passed all 47 tests and matched the two indexes,
 17,476 primary programs and 18 separate version 3 probes.
 
-Next, isolate the 24 [spheroid and cap misses](results/pilot90/README.md)
+Follow-up above covers the 24 [spheroid and cap misses](results/pilot90/README.md)
 at the precise failed calls. Compare the identical exports against
 independent checks. Preserve both readers' marks. The 62 open cases
 include six primary timeouts and two ring B15 failures with secondary

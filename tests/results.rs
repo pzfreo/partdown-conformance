@@ -1278,3 +1278,48 @@ fn step_fixtures_keep_opaque_inputs_and_separate_sewing() {
     assert!(hashes.is_empty());
     assert_eq!(counts, [4, 2, 14, 2]);
 }
+
+#[test]
+fn spheroid_diagnostics_preserve_both_marks() {
+    let mut groups = BTreeMap::new();
+    let mut calls = BTreeSet::new();
+    let mut absent = Vec::new();
+    let table = include_str!("../results/pilot90/mass.csv");
+    for row in table.lines().skip(1) {
+        let fields: Vec<_> = row.split(',').collect();
+        let [id, _, call, hash, q, v, ov, a, oa, group] = fields[..] else {
+            panic!("{row}")
+        };
+        assert!(calls.insert((id, call)));
+        assert_eq!(hash.len(), 64);
+        assert_eq!(q, "unavailable");
+        assert_eq!(*groups.entry(id).or_insert(group), group);
+        if ov == "null" {
+            assert_eq!(oa, "null");
+            absent.push((id, call));
+        } else {
+            for value in [v, ov, a, oa] {
+                assert!(value.parse::<f64>().unwrap().is_finite());
+            }
+        }
+    }
+    assert_eq!(calls.len(), 68);
+    assert_eq!(absent, [("spheroids-2046dd0e32e52398", "0010")]);
+    let mut counts = BTreeMap::new();
+    for row in include_str!("../results/cases.csv").lines().skip(1) {
+        let fields: Vec<_> = row.split(',').collect();
+        if let Some(group) = groups.remove(fields[0]) {
+            assert_eq!(&fields[3..5], &["fail", "Under review"]);
+            *counts.entry(group).or_insert(0) += 1;
+        }
+    }
+    assert!(groups.is_empty());
+    assert_eq!(
+        counts,
+        BTreeMap::from([
+            ("mass only", 13),
+            ("point failure", 9),
+            ("secondary miss", 2)
+        ])
+    );
+}

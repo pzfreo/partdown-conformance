@@ -62,3 +62,10 @@ cuts at c − h. Integrating πa²(1 − z²/c²) over this interval gives
 
 All 24 primary failures remain under review. Secondary agreement with an
 analytic volume on one call cannot settle every operation of a case.
+
+## Call-level follow-up
+
+The [mass audit](mass.md) isolates 68 failed measurements in the
+24 cases. Thirteen cases have evidence of a measuring fault alone,
+nine also have primary point failures and two have secondary misses.
+Keep all primary verdicts until the original checks can pass.
