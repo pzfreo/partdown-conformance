@@ -168,6 +168,7 @@ fn independent_occt_measurements_of_same_cylinder() {
     .unwrap();
     let s = primary.make(&shape).unwrap();
     let step = primary.write_step(&s).unwrap();
+    let qvolume = primary.volume(&s).unwrap();
     let open_reader = || {
         Remote::new(
             vec![
@@ -187,6 +188,19 @@ fn independent_occt_measurements_of_same_cylinder() {
     assert!(other.name().contains("OCCT"));
     let t = other.make(&shape).unwrap();
     assert_eq!(other.write_step(&t).unwrap(), step);
+    let file = fs::read_dir(dir.join("secondary"))
+        .unwrap()
+        .next()
+        .unwrap()
+        .unwrap()
+        .path()
+        .join("00000/0001/measurements.json");
+    let logged = || serde_json::from_slice::<serde_json::Value>(&fs::read(&file).unwrap()).unwrap();
+    // Before the first OCCT query only the original reader has a value.
+    let before = logged();
+    assert_eq!(before["quiddity"][0].as_f64(), Some(qvolume));
+    assert_eq!(before.get("occt"), Some(&serde_json::Value::Null));
+    assert!(before.get("occt_issues").is_none());
     assert!(other.check(&t).unwrap().is_empty());
     check_closest(&mut other, &t);
     let probes = [[2., 0., 1.], [0., 0., 3.], [2., 0., 3.], [0., 0., 1.]];
@@ -198,6 +212,11 @@ fn independent_occt_measurements_of_same_cylinder() {
     let close = |a: f64, b: f64| assert!((a - b).abs() < 1e-7, "{a} vs {b}");
     close(other.volume(&t).unwrap(), 12. * pi);
     close(other.area(&t).unwrap(), 20. * pi);
+    let after = logged();
+    assert_eq!(before["sha256"], after["sha256"]);
+    assert_eq!(before["quiddity"], after["quiddity"]);
+    close(after["occt"][0].as_f64().unwrap(), 12. * pi);
+    assert_eq!(after["occt_issues"], serde_json::json!([]));
     for (a, b) in other
         .centroid(&t)
         .unwrap()

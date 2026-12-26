@@ -80,6 +80,53 @@ impl Source {
 struct Solid {
     source: Rc<Source>,
     export: Export,
+    dir: PathBuf,
+    log: std::cell::RefCell<serde_json::Value>,
+    logged_mass: std::cell::Cell<bool>,
+}
+
+impl Solid {
+    // Persist only queries that actually returned. A worker killed by a
+    // timeout leaves the previous complete JSON record in place.
+    fn record(&self, suffix: &str, value: serde_json::Value) {
+        let reader = match &self.export {
+            Export::Empty => return,
+            Export::Occt { .. } => "occt",
+            Export::Step { .. } => "quiddity",
+        };
+        let mut log = self.log.borrow_mut();
+        log[format!("{reader}{suffix}")] = value;
+        let tmp = self.dir.join("measurements.tmp");
+        fs::write(&tmp, serde_json::to_vec(&*log).unwrap()).unwrap();
+        fs::rename(tmp, self.dir.join("measurements.json")).unwrap();
+    }
+
+    fn mass(&self) -> R<(f64, f64)> {
+        let value = self.export.mass();
+        if !self.logged_mass.replace(true) {
+            self.record("", serde_json::json!(value.as_ref().ok()));
+        }
+        value
+    }
+}
+
+fn export_record(bytes: &[u8], original: Option<&Path>) -> serde_json::Value {
+    use sha2::{Digest, Sha256};
+    let digest = Sha256::digest(bytes)
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect::<String>();
+    if let Some(dir) = original {
+        let path = dir.join("measurements.json");
+        if path.is_file() {
+            let mut log: serde_json::Value =
+                serde_json::from_slice(&fs::read(path).unwrap()).unwrap();
+            assert_eq!(log["sha256"], digest, "primary measurement bytes changed");
+            log["occt"] = serde_json::Value::Null;
+            return log;
+        }
+    }
+    serde_json::json!({"sha256":digest,"quiddity":null,"occt":null})
 }
 
 struct Compiler {
@@ -372,6 +419,7 @@ impl Compiler {
             }
         }
         let output = dir.join("output.step");
+        let mut log = serde_json::Value::Null;
         let export = if let Some(reader) = &self.secondary {
             let record = prior.unwrap();
             let old = record.join("output.step");
@@ -383,25 +431,12 @@ impl Compiler {
                     reader: reader.clone(),
                     props: Default::default(),
                 };
-                // Bind both readings to this exact export, including old runs
-                // whose protocol log did not retain a failed scalar query.
-                use sha2::{Digest, Sha256};
-                let digest = Sha256::digest(&bytes)
-                    .iter()
-                    .map(|b| format!("{b:02x}"))
-                    .collect::<String>();
-                let primary = Export::parse(bytes.clone());
-                let comparison = serde_json::json!({
-                    "occt_moments_available":file.moments().is_ok(),
-                    "sha256":digest,
-                    "quiddity":primary.mass().ok(),
-                    "occt":file.mass().ok(),
-                    "quiddity_issues":primary.issues(),
-                    "occt_issues":file.query::<Vec<String>>("check").ok()
-                });
+                // The OCCT worker must never time a second Quiddity read
+                // or precompute a later volume query during construction.
+                log = export_record(&bytes, Some(&record));
                 fs::write(
                     dir.join("measurements.json"),
-                    serde_json::to_vec(&comparison).unwrap(),
+                    serde_json::to_vec(&log).unwrap(),
                 )
                 .unwrap();
                 Export::Occt {
@@ -430,7 +465,9 @@ impl Compiler {
             fs::write(dir.join("stderr.txt"), &result.stderr).unwrap();
             fs::write(dir.join("stdout.txt"), &result.stdout).unwrap();
             if result.status.success() {
-                Export::parse(fs::read(output).expect("compiler returned no STEP"))
+                let bytes = fs::read(output).expect("compiler returned no STEP");
+                log = export_record(&bytes, None);
+                Export::parse(bytes)
             } else {
                 let error = String::from_utf8_lossy(&result.stderr);
                 assert!(
@@ -445,7 +482,13 @@ impl Compiler {
         if matches!(export, Export::Empty) {
             source = Rc::new(Source::KnownEmpty(source));
         }
-        Ok(Solid { source, export })
+        Ok(Solid {
+            source,
+            export,
+            dir,
+            log: log.into(),
+            logged_mass: false.into(),
+        })
     }
     fn pair(&mut self, op: Op, a: &Solid, b: &Solid) -> R<Solid> {
         self.compile(Source::Boolean(op, a.source.clone(), b.source.clone()))
@@ -481,6 +524,26 @@ fn refusal(source: &Source, file: &Path, error: &str) -> R<Export> {
         {
             return Ok(Export::Empty);
         }
+    }
+    // A depth error can include a source line and column. Do not strip
+    // coordinates from unrelated diagnostics or accept a parser failure.
+    if let Source::Make(Primitive::Extrude { height, .. }) = source
+        && *height <= 0.
+        && let Some(location) = msg.strip_suffix(": expected positive sweep depth")
+        && let Some((line, column)) = location.split_once(':')
+        && [line, column]
+            .iter()
+            .all(|s| s.parse::<usize>().is_ok_and(|x| x > 0))
+    {
+        return Err(Refusal::invalid(msg));
+    }
+    // Only a direct two-station cylinder with a matching bad dimension.
+    // A tube inside another recipe could have failed for a different reason.
+    if let Source::Make(Primitive::Cylinder { radius, height, .. }) = source
+        && ((*height == 0. && msg == "kernel: zero length tube segment")
+            || (*radius <= 0. && msg == "invalid tube solid0"))
+    {
+        return Err(Refusal::invalid(msg));
     }
     // The loft_through contract requires rising station heights.
     if msg == "loft sections must advance monotonically"
@@ -605,13 +668,15 @@ impl Kernel for Compiler {
         self.compile(Source::Import(text.into()))
     }
     fn volume(&mut self, s: &Solid) -> R<f64> {
-        Ok(s.export.mass()?.0)
+        Ok(s.mass()?.0)
     }
     fn area(&mut self, s: &Solid) -> R<f64> {
-        Ok(s.export.mass()?.1)
+        Ok(s.mass()?.1)
     }
     fn check(&mut self, s: &Solid) -> R<Vec<String>> {
-        Ok(s.export.issues())
+        let issues = s.export.issues();
+        s.record("_issues", serde_json::json!(&issues));
+        Ok(issues)
     }
     fn centroid(&mut self, s: &Solid) -> R<Option<Point>> {
         Ok(s.export.moments()?.0)
@@ -667,6 +732,53 @@ mod tests {
         assert_eq!(input, Some("opaque"));
         assert_eq!(d.finish().matches("import(").count(), 1);
         assert!(d.finish().contains("difference(solid0, solid0)"));
+    }
+
+    #[test]
+    fn located_depth_errors_are_specific_to_nonpositive_extrusions() {
+        let signal = "6:29: expected positive sweep depth";
+        for (height, msg, invalid) in [
+            (0., signal, true),
+            (1., signal, false),
+            (0., "1:2: unknown sweep", false),
+            (0., "line:2: expected positive sweep depth", false),
+            (0., "0:3: expected positive sweep depth", false),
+            (0., "1:2: expected positive sweep depth here", false),
+        ] {
+            let src = Source::Make(Primitive::Extrude {
+                frame: Frame::at([0.; 3]),
+                profile: Profile { loops: vec![] },
+                height,
+            });
+            let error = refusal(&src, Path::new("input.part"), msg).err().unwrap();
+            assert_eq!(error.kind == Kind::Invalid, invalid);
+        }
+    }
+
+    #[test]
+    fn tube_diagnostics_require_the_specific_invalid_dimension() {
+        let zero = "kernel: zero length tube segment";
+        let diameter = "invalid tube solid0";
+        for (radius, height, diagnostic, invalid) in [
+            (1., 0., zero, true),
+            (0., 3., diameter, true),
+            (-1., 3., diameter, true),
+            (1., 3., zero, false),
+            (1., 0., diameter, false),
+            (0., 3., zero, false),
+            (-1., 3., "invalid tube solid1", false),
+            (-1., 3., "unknown tube", false),
+        ] {
+            let src = Source::Make(Primitive::Cylinder {
+                frame: Frame::at([0.; 3]),
+                radius,
+                height,
+            });
+            let error = refusal(&src, Path::new("input.part"), diagnostic)
+                .err()
+                .unwrap();
+            assert_eq!(error.kind == Kind::Invalid, invalid);
+        }
     }
 
     #[test]

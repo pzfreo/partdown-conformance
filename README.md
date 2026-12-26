@@ -23,11 +23,12 @@ All 163 [STEP import cases](results/partup-025.md) passed on PartUp 0.2.5,
 including 33 NIST files. The NIST checks cover import and solid validity.
 
 [Reviewed outcomes](results/README.md) follow the [case review rules](AGENTS.md#case-outcomes).
-Of 3,960 assessed cases, 2,916 passed review, 75 reproduce four
-PartUp issues and 937 have [insufficient evidence](evidence/discovery/syntax-audit/README.md). Thirty-two
-remain under investigation and 1,257 are untested. [Family counts](results/families.csv)
+Of 4,275 assessed cases, 2,967 passed review, 75 reproduce four
+PartUp issues and 1,199 have [insufficient evidence](evidence/discovery/syntax-audit/README.md). Thirty-four
+remain under investigation. Of 942 outside this ledger, 36 have
+[provisional spheroid reports](pilots/pilot90/README.md) and 906 are untested. [Family counts](results/families.csv)
 combine the latest evidence per ID across 0.2.4 and 0.2.5. The [0.2.5 verification](results/partup-025.md)
-covers 245 previous compiler issues. Rounds 34–84 add 1,415 new cases
+covers 245 previous compiler issues. Rounds 34–89 and 91–92 add 1,730 new cases
 on that release. This includes 528 [unsupported requests](evidence/operation-gaps.md)
 and 24 [lofts with creased joins](results/pilot44/README.md) that the
 available judge checks did not detect.
@@ -156,7 +157,7 @@ failures or unsupported cases. Inspect the case outcomes.
   selections omit it. For round 67 use both `--normals` and `--closest`
   to measure nearest points. Round 68 uses the same two flags. Add
   `--screw` for rounds 69–76. From round 77 also add `--sweep`.
-  From round 85 add `--sweep-path`. Enable `--cylinder` for the
+  From round 85 add `--sweep-path`. Enable `--cylinder` for round 89 only, the
   [direct cylinder selections](evidence/discovery/syntax-audit/cylinders.md). Replay checks
   that the capability flags match the original report.
 * Quiddity checks exported solids, volume, area, centroid, inertia, bounds,
@@ -206,7 +207,10 @@ the standard OCCT reader defaults. No separate repair pass is requested.
 * `comparison.json` records both outcomes, result tiers, reasons, separate
   disagreement flags and measurements keyed by call. Each export includes
   its SHA-256 and both readers' [volume in mm³, area in mm²] pairs. Null
-  means unavailable. These hashes identify the measured bytes within this
+  means unavailable or unqueried. New recordings store each reader’s
+  own returned measurements. Historical recordings can lack the primary
+  values. Replay never repeats Quiddity inside the timed OCCT call.
+  These hashes identify the measured bytes within this
   recording. New exports may include different timestamps.
 * OCCT uses adaptive Gauss–Kronrod volume integration, adaptive surface
   integration, a relative integration target of 1e-10 and the original

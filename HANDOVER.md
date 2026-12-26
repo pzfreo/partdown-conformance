@@ -1,5 +1,48 @@
 # Handover
 
+## Rounds 85–92, 26 December 2026 UTC
+
+4,275 assessed across PartUp 0.2.4 and 0.2.5. The [ledger](results/README.md)
+counts 2,967 reviewed passes, 75 PartUp issues, 1,199 B and 34 under
+review. Of 942 outside the assessed ledger, 36 have provisional marks
+and 906 are untested. No full run, CI or push.
+Offline verification matched all 17,446 Partdown 2 files and the 18
+separate Partdown 3 probes. The two CLI measurement controls passed.
+
+* [Twisted sweeps](results/pilot85/README.md) passed six of eight.
+  Both 128-turn measurements timed out during volume. OCCT reached
+  the check limit on the same STEP bytes. The harness now records
+  measurements when requested and avoids remeasuring Quiddity during
+  OCCT replay. Both CLI reader controls passed.
+* [Matrix operations](results/pilot86/README.md), [direct constructors](results/pilot87/README.md),
+  [batch Booleans and spheres](results/pilot88/README.md),
+  [invalid sizes](results/pilot91/README.md) and 43 unresolved paths
+  add 262 B. No public prohibition is inferred.
+* [Cylinders](results/pilot89/README.md) passed all 27 with --cylinder,
+  including invalid cylinders and zero-depth extrusions after narrowing
+  the diagnostic mapping. [Ordered edge calls](results/pilot92/README.md)
+  passed all 18. Other selections use the previous capability set.
+* [Round 90](pilots/pilot90/README.md) has nine raw passes, 24 failures
+  and three unavailable requests in 36 cases. Keep both selections
+  provisional until same-export reader reviews finish. Both original
+  diagnostic jobs started before the reader timing correction. Inspect
+  their logs and repeat any timed-out or incomplete comparisons with
+  the corrected worker. Do not rerun the primary judge to replace a miss.
+  Move both selections from pilots to results only with complete paired
+  reports, and regenerate the family table. Preserve all primary marks.
+  The primary archives are target/cli025/p90 and exp90. The secondary
+  directories are secondp90 and secondexp90 in the same parent. The
+  runners write paired files under results/pilot90 and results/round90
+  when complete. Merge with the corresponding pilots folders.
+
+Next investigate the 30 curvature requests as a measurement capability.
+Springcraft asks for principal curvatures on the nearest trimmed face.
+Quiddity exposes analytic surface types, domains and normal orientation.
+Read only the exported STEP. Keep points and expected quantities out
+of program generation. Use separate worker flags for replay. Group
+three analytic surface types per nine-ID pilot. Keep historical cylinder
+stand-ins reproducible and prefer direct tubes in new cylinder programs.
+
 ## Elliptical meridians, 26 December 2026 UTC
 
 [Profile intersection](evidence/discovery/meridians/README.md) expresses the
