@@ -4,6 +4,8 @@ See also the [December edit and STEP import evidence](edits/README.md).
 
 [25 December follow-up](dec25/README.md)
 
+[26 December public sources and paired skin measurements](dec26/README.md)
+
 [Repository snapshots](snapshots.csv) · [Added paths](additions.csv) ·
 [Partdown 2 leads](candidates.csv) · [Three published pairs](pairs.csv)
 

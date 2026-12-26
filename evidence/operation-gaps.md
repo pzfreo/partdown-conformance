@@ -33,6 +33,11 @@ of the top. A slab missing from a cut or union also blocks later blends.
 Even an intentionally invalid height field must reach the requested
 constructor before a refusal can be credited.
 
+The [26 December Partdown 3 measurements](discovery/dec26/README.md#paired-skin-evidence)
+show interpolation at all 84 supplied sites and normal thickness at
+16 corners. They still leave the independently specified floor and
+control coefficients unresolved.
+
 The [profile review](profile-gaps.md) explains the separate periodic
 spline requirement. Each of these additional 60 requests contains a
 periodic spline with degree, control vertices and knots. Interpolating

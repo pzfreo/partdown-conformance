@@ -2175,3 +2175,61 @@ fn isolated_stage_traces_account_for_the_six_original_timeouts() {
         }
     }
 }
+
+#[test]
+fn public_skin_evidence_is_pinned_and_separate_from_the_slab_cases() {
+    use serde_json::Value;
+    let path = Path::new("evidence/discovery/dec26");
+    let files = fs::read_to_string(path.join("files.csv")).unwrap();
+    let mut versions = BTreeMap::new();
+    let mut hashes = BTreeSet::new();
+    for line in files.lines().skip(1) {
+        let fields: Vec<_> = line.split(',').collect();
+        assert_eq!(fields.len(), 8);
+        assert!(fields[0].contains(&format!("/blob/{}/", fields[1])));
+        assert_eq!(fields[1].len(), 40);
+        assert!(!fields[2].is_empty() && !fields[3].is_empty());
+        assert_eq!(fields[4].len(), 40);
+        assert_eq!(fields[5].len(), 64);
+        *versions.entry(fields[6]).or_insert(0) += 1;
+        if fields[6] != "STEP" {
+            hashes.insert(fields[5]);
+        }
+    }
+    assert_eq!(
+        versions,
+        BTreeMap::from([("2", 63), ("3", 211), ("STEP", 5)])
+    );
+    assert_eq!(hashes.len(), 255);
+    let measures: Vec<Value> =
+        serde_json::from_slice(&fs::read(path.join("skin.json")).unwrap()).unwrap();
+    assert_eq!(measures.len(), 4);
+    for (row, face) in measures.iter().zip([19080, 20031, 22122, 23147]) {
+        assert_eq!(row["surface"], face);
+        let ids = row["opposite_points"].as_array().unwrap();
+        assert_eq!(ids.len(), 4);
+        assert_eq!(
+            ids.iter()
+                .map(|v| v.as_u64().unwrap())
+                .collect::<BTreeSet<_>>()
+                .len(),
+            4
+        );
+        for (field, upper) in [
+            ("max_grid_error_mm", 1.6e-14),
+            ("max_normal_offset_error_mm", 2e-12),
+        ] {
+            assert!((0.0..upper).contains(&row[field].as_f64().unwrap()));
+        }
+    }
+    let index = fs::read_to_string("results/cases.csv").unwrap();
+    let slab: Vec<_> = index
+        .lines()
+        .filter(|l| l.ends_with(",no direct slab constructor"))
+        .collect();
+    assert_eq!(slab.len(), 121);
+    assert!(
+        slab.iter()
+            .all(|l| l.contains(",B - No public evidence either way,"))
+    );
+}

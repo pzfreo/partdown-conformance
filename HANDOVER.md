@@ -1,5 +1,20 @@
 # Handover
 
+## Public Partdown 3 skin measurements, 26 December 2026 UTC
+
+[Screened 274 additional public source paths](evidence/discovery/dec26/README.md)
+across 34 snapshots, including 63 version 2 and 211 version 3 paths.
+Four version 3 surfaces interpolate all 84 input sites. The opposite
+corners follow the surface normals by 0.762 mm at all 16 sites.
+[PartUp #107](https://github.com/pzfreo/partup/issues/107) records this
+language evidence. It does not establish direct control coefficients or
+a separately specified planar floor for the 121 slab cases. They remain
+B. No benchmark programs, outcomes or compiler defect counts changed.
+
+The hash-checked public STEP probe reproduced skin.json byte for byte.
+Offline verification passed 61 tests with two worker tests ignored and
+matched the main corpus and all 18 separate Partdown 3 pilots.
+
 ## Six reader timeouts isolated, 26 December 2026 UTC
 
 [24 diagnostic probes](results/reader-stages.md) on the archived STEP

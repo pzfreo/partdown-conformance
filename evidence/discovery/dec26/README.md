@@ -1,0 +1,109 @@
+# Public Partdown designs checked on 26 December 2026 UTC
+
+GitHub searches for Partdown and Claude 3D Builds in public READMEs and
+commit messages led to [34 repository snapshots](snapshots.csv). The
+search focused on activity since 25 December and selected design projects.
+It is a sample. Neither commit dates nor a cache miss establish the first
+publication date of a design.
+
+The pinned trees contained 946 part and assembly paths, including optional
+.txt extensions, and 129 STEP paths. Of those source paths, 672 matched Git
+blob IDs in the prior public register or local public design cache. The
+[screen](files.csv) covers the remaining 274 paths, 255 distinct source
+contents, and five published STEP files inspected for possible matches.
+All 63 Partdown 2 and 211 Partdown 3 headers were counted separately.
+The final column is a lexical search aid, including possible comment
+matches. Conclusions below follow from inspecting the specific calls.
+The files record revision, commit date, link and root licence where found.
+All were accessed on 26 December 2026 UTC. Only the poinsettia STEP was
+used for the numerical observations below.
+
+## Partdown 2 first
+
+The 25 version 2 files containing spline calls include both the
+[planar clip](https://github.com/junhwi9252-cpu/3d/blob/a1b5eb4dda16998a8590502de194a5ab601f97ed/rc-car/project/clip_black.part.txt)
+and [wire centreline](https://github.com/junhwi9252-cpu/3d/blob/a1b5eb4dda16998a8590502de194a5ab601f97ed/rc-car/project/wire_yellow_uno.part.txt#L8).
+They pass lists of points. None supplies the degree, periodic control
+vertices and knot vector required by [Springcraft](../../profile-gaps.md).
+No new version 2 source in this screen established the required solid
+offset, face offset or height-field constructor.
+
+## Partdown 3 and the Springcraft requests
+
+* The [water scale skirt](https://github.com/boodskap/water-can-scale/blob/68195c43ee2d8f4dfa11abbe0ff84ed75198aa16/hardware/source/platform.part.txt#L35-L42)
+  offsets a rectangle inside a sketch. The [pantry scale](https://github.com/boodskap/pantry-scale/blob/4dd41520eed5d173318fa2f70b8e05e462d9f1c0/hardware/source/top.part.txt#L50)
+  and the [tub](https://github.com/captrambo/mjx-hypercar-printable-rc-car/blob/a749bafe09e4e6cc14a9949f551bab7533b9a511/project/tub.part.txt#L25)
+  likewise offset profiles. None establishes an edit on an existing
+  solid or its selected faces. The tub's [split](https://github.com/captrambo/mjx-hypercar-printable-rc-car/blob/a749bafe09e4e6cc14a9949f551bab7533b9a511/project/tub.part.txt#L62)
+  uses xz. Springcraft's [30 splits](../../../results/pilot70/README.md)
+  require arbitrary plane origins and normals.
+* The [Yeti](https://github.com/Nrico/yeti-buddy/blob/f3a37f10b5edfcda42f9f9e49e6c6edda7fe599b/design/yeti.part.txt#L17-L19)
+  and [feet](https://github.com/Nrico/yeti-buddy/blob/f3a37f10b5edfcda42f9f9e49e6c6edda7fe599b/design/feet.part.txt#L20-L21)
+  call slab within sculpt, with a planar region, depth and rounding.
+  They supply no control net or knots. The identically named
+  [Springcraft primitive](../../operation-gaps.md#stock-and-profiles)
+  has a planar floor and an independently specified bicubic top.
+* The [hub cut](https://github.com/pagarca/ender3-mmx-hub/blob/775f5274287a4852f92d4d4456d7429ff3d7e6e5/src/hub_body.part.txt#L66)
+  and plant stems use spatial spline points without the missing periodic
+  controls. No version fallback was justified for these requests.
+
+## Paired skin evidence
+
+[PartUp #107](https://github.com/pzfreo/partup/issues/107) records the
+finding for the ongoing nonuniform-grid question in #53. This is public
+language evidence, separate from compiler defects and benchmark scores.
+
+The [main assembly](https://github.com/az9713/claude-3d-build-poinsettias-stand/blob/0b8697801060ab3a18c6990d4eea458bb8b873db/project/main.asm.txt#L232-L288)
+references the [left](https://github.com/az9713/claude-3d-build-poinsettias-stand/blob/0b8697801060ab3a18c6990d4eea458bb8b873db/project/plant_left.asm.txt#L8-L131)
+and [right](https://github.com/az9713/claude-3d-build-poinsettias-stand/blob/0b8697801060ab3a18c6990d4eea458bb8b873db/project/plant_right.asm.txt#L11-L179)
+plants. These use a [red bract](https://github.com/az9713/claude-3d-build-poinsettias-stand/blob/0b8697801060ab3a18c6990d4eea458bb8b873db/project/bract.part.txt#L7-L11)
+and [green leaf](https://github.com/az9713/claude-3d-build-poinsettias-stand/blob/0b8697801060ab3a18c6990d4eea458bb8b873db/project/leaf.part.txt#L7-L11).
+The [published STEP](https://github.com/az9713/claude-3d-build-poinsettias-stand/blob/0b8697801060ab3a18c6990d4eea458bb8b873db/exports/poinsettia-stand.step)
+has the same assembly title, product names and four matching parameter
+sets. All links use revision 0b8697801060ab3a18c6990d4eea458bb8b873db
+of 25 December 2026 UTC. No root licence found. No design is redistributed.
+
+| Product | Long, wide, droop (inches) | Surface | Face |
+|---|---|---:|---:|
+| Red bract | 4.6, 2.7, 0.7 | 19080 | 19886 |
+| Red bract.32 | 2.3, 1.2, 0.3 | 20031 | 20845 |
+| Green leaf | 4.4, 2.4, 1.5 | 22122 | 22912 |
+| Red bract.37 | 3, 1.8, 0.4 | 23147 | 23953 |
+
+Each input grid has seven rows and three columns. The corresponding STEP
+surface has nine by five controls and degree three in each direction.
+At each pair of distinct knots the [measurement](../../../examples/public_skin.rs)
+computes the weighted sum of the STEP controls using the two cubic
+basis functions' tensor product. All 84 positions agree with the input
+triples converted to millimetres to within 1.6 × 10⁻¹⁴ mm.
+
+At each corner the clamped surface tangents follow adjacent control
+differences in increasing parameter order. Their normalized cross
+product gives the positive unit normal. The opposite trimmed vertices
+lie 0.03 inch (0.762 mm) along its negative direction. The largest
+vector residual in the [16 corner measurements](skin.json) is below
+2 × 10⁻¹² mm. In particular the displacement has lateral components.
+
+This establishes interpolation at these grid points and normal thickness
+at the corners. The knot selection rule, end conditions and behaviour
+across the offset interior remain open. The observations give no basis
+to treat a supplied height coefficient as a sampled point, to assume
+a planar bottom or to transfer the result to version 2. The 121 slab
+requests retain label B.
+
+### Reproduce from public files
+
+Run from the repository root. The probe checks all three file hashes
+and does not invoke a compiler.
+
+~~~sh
+base=https://raw.githubusercontent.com/az9713/claude-3d-build-poinsettias-stand/0b8697801060ab3a18c6990d4eea458bb8b873db
+work=$(mktemp -d)
+for name in bract leaf; do
+  curl -fsSL "$base/project/$name.part.txt" -o "$work/$name.part.txt"
+done
+curl -fsSL "$base/exports/poinsettia-stand.step" -o "$work/stand.step"
+cargo run --release --locked --example public_skin -- \
+  "$work/bract.part.txt" "$work/leaf.part.txt" "$work/stand.step" >"$work/skin.json"
+diff -u evidence/discovery/dec26/skin.json "$work/skin.json"
+~~~
