@@ -52,7 +52,7 @@ Springcraft B18 requires rejection. Each diameter exceeds the thickness. PartUp 
 
 ## 3 failed loft round trips
 
-Springcraft B17 checked STEP reimport of the loft and box union. The previous records lacked this check. Only surface area exceeded its bound in each case. The judge assigned tier 1e-3 and outcome fail. Reader versus compiler attribution remains open.
+Springcraft B17 checked STEP reimport of the loft and box union. The previous records lacked this check. Only surface area exceeded its bound in each case. The judge assigned tier 1e-3 and outcome fail. [Both readers](lofts/README.md) confirm the area change on identical exports. PartUp [#149](https://github.com/pzfreo/partup/issues/149) tracks it.
 
 * [`lofts-equal-sections-5a3bf7e80e85682e`](../../suite/cases/lofts-equal-sections-5a3bf7e80e85682e/index.json) — area error 6.576153 mm², allowance 0.003615 mm²
 * [`lofts-equal-sections-5f55cd6c4d23b189`](../../suite/cases/lofts-equal-sections-5f55cd6c4d23b189/index.json) — area error 7.412062 mm², allowance 0.003603 mm²
