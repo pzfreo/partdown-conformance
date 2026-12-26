@@ -62,7 +62,7 @@ detected by the normal-enabled judge on retest.
   Each index lists replacements per program.
   From round 105, enable [native cylinders](evidence/discovery/syntax-audit/cylinders.md#cylinder-operands-after-round-104)
   in new cylinder selections. The [110 cylinder pairs](pilots/cylinders/README.md)
-  have also been rechecked with direct tubes. The [next 90](pilots/cylinders/limits/README.md) also passed. The [61 contact retests](pilots/cylinders/contact/README.md) exposed nine export issues. The remaining 627 archived
+  have also been rechecked with direct tubes. The [next 90](pilots/cylinders/limits/README.md) also passed. The [61 contact retests](pilots/cylinders/contact/README.md) exposed nine export issues. The [60 joint](pilots/cylinders/joints/README.md) and [50 bore](pilots/cylinders/bores/README.md) retests all passed. The remaining 517 archived
   selections still use Springcraft's extrusion for cylinder operands.
 * A request for a solid offset, a face move, a two-sided split, a draft edit
   or a specialized blend needs that operation. No sketch adjustment, partition,

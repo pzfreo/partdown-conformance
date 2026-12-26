@@ -78,3 +78,8 @@ operands preserve Springcraft's cone revolutions. All 90 passed at
 The [contact expansion](../../../pilots/cylinders/contact/README.md)
 replaced 74 cylinders in 61 more cases. There are 627 historical IDs
 left. Nine tangent exports stopped in PartUp before measurement.
+
+The [joint](../../../pilots/cylinders/joints/README.md) and
+[bore](../../../pilots/cylinders/bores/README.md) confirmations moved
+170 further cylinders in 110 cases to direct tubes. All passed at 1e-7.
+The historical list now contains 517 IDs.

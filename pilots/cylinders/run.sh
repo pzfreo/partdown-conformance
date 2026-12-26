@@ -9,7 +9,9 @@ for group in "$@"; do
         nine) selection=pilots/cylinders/selection.ids;;
         limits) selection=pilots/cylinders/limits/selection.ids;;
         contact) selection=pilots/cylinders/contact/selection.ids;;
-        pilot3|round3|pilot4|round4|pilot9|round9|pilot13|round13|pilot15|round15|pilot5|round5) selection=results/$group/tube/selection.ids;;
+        joints) selection=pilots/cylinders/joints/selection.ids;;
+        bores) selection=pilots/cylinders/bores/selection.ids;;
+        pilot3|round3|pilot4|round4|pilot9|round9|pilot13|round13|pilot15|round15|pilot5|round5|pilot25|round25|pilot33|round33|pilot12|round12|pilot21|round21|pilot39|round39) selection=results/$group/tube/selection.ids;;
         *) exit 2;;
     esac
     jq -cn --args '$ARGS.positional' -- run "$selection" "$root/$group" "${flags[@]}"

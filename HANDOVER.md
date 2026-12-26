@@ -1,5 +1,24 @@
 # Handover
 
+## Cylinder joints and bores, 26 December 2026 UTC
+
+Two independent rounds each started with nine pilots on 2e65acf4.
+All pilot checks repeated in the [60 joint](pilots/cylinders/joints/README.md)
+and [50 bore](pilots/cylinders/bores/README.md) confirmations. All 110 passed
+at 1e-7. Native tubes replaced 170 cylinder alternatives. All 880 programs
+matched the compiled inputs. Tests check all 220 operand masses and the
+closed forms for 20 centred Steinmetz pairs. Local recordings are in
+target/cylinder-joints-recordings.tar.gz and target/cylinder-bores-recordings.tar.gz.
+Offline verification passed 94 tests with two ignored. All 20,409
+primary programs and 27 separate Partdown 3 probes matched.
+
+The 110 earlier passes came from 0.2.4 (98) and tagged 0.2.5 (12).
+Mixed builds retain 3,726 passes (71.42%), nine PartUp issues and
+1,482 B across all 5,217 IDs. There are 517 historical cylinder IDs left.
+Next take three pilots each from scaled (27 eligible), far-from-origin
+(18) and rods-a-hair-apart (10). Check the scale and translations before
+applying analytical checks. Maintain the Partdown 3 placement hold.
+
 ## Contact exports, 26 December 2026 UTC
 
 The [nine pilots and 61 confirmations](pilots/cylinders/contact/README.md)

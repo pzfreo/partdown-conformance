@@ -1504,7 +1504,7 @@ fn refused_shells_after_fillets_and_bores_have_interior_cap_points() {
 fn cylinder_stand_ins_are_confined_to_archived_selections() {
     let archive = include_str!("../evidence/discovery/syntax-audit/legacy-cylinder-inputs.ids");
     let legacy: BTreeSet<_> = archive.lines().collect();
-    assert_eq!(legacy.len(), 627);
+    assert_eq!(legacy.len(), 517);
     for row in include_str!("../suite/inventory.csv").lines().skip(1) {
         let id = row.split_once(',').unwrap().0;
         let index = fs::read_to_string(format!("suite/cases/{id}/index.json")).unwrap();
@@ -1560,6 +1560,16 @@ fn native_tube_operands_preserve_recorded_cylinder_parameters() {
         "round15/tube",
         "pilot5/tube",
         "round5/tube",
+        "pilot25/tube",
+        "round25/tube",
+        "pilot33/tube",
+        "round33/tube",
+        "pilot12/tube",
+        "round12/tube",
+        "pilot21/tube",
+        "round21/tube",
+        "pilot39/tube",
+        "round39/tube",
     ]
     .into_iter()
     .flat_map(recorded_cases)
@@ -1580,7 +1590,7 @@ fn native_tube_operands_preserve_recorded_cylinder_parameters() {
             assert!(lines.next().is_none());
         }
     }
-    assert_eq!(cylinders, 24 + 220 + 150 + 74);
+    assert_eq!(cylinders, 24 + 220 + 150 + 74 + 120 + 50);
 }
 
 #[test]
@@ -4302,7 +4312,7 @@ fn direct_cylinder_pair_sources_and_exact_masses() {
     let mut cases = BTreeSet::new();
     for group in [
         "pilot3", "round3", "pilot4", "round4", "pilot9", "round9", "pilot13", "round13",
-        "pilot15", "round15",
+        "pilot15", "round15", "pilot25", "round25", "pilot33", "round33",
     ] {
         for case in recorded_cases(&format!("{group}/tube")) {
             let id = case["id"].as_str().unwrap().to_owned();
@@ -4340,11 +4350,12 @@ fn direct_cylinder_pair_sources_and_exact_masses() {
             }
         }
     }
-    assert_eq!(cases.len(), 200);
+    assert_eq!(cases.len(), 260);
     let mut programs = BTreeSet::new();
     for row in [
         include_str!("../pilots/cylinders/sources.csv"),
         include_str!("../pilots/cylinders/limits/sources.csv"),
+        include_str!("../pilots/cylinders/joints/sources.csv"),
     ]
     .into_iter()
     .flat_map(|table| table.lines().skip(1))
@@ -4369,15 +4380,48 @@ fn direct_cylinder_pair_sources_and_exact_masses() {
         assert_eq!(source.matches("revolve(").count(), cones);
         assert_eq!(source.matches("tube(along:").count(), operands - cones);
     }
-    assert_eq!(programs.len(), 1600);
+    assert_eq!(programs.len(), 2080);
 }
 
 #[test]
 fn contact_sources_and_operand_properties() {
+    check_mixed_cylinder_pairs(
+        include_str!("../pilots/cylinders/contact/record.json"),
+        include_str!("../pilots/cylinders/contact/sources.csv"),
+        &["pilot5/tube", "round5/tube"],
+        ["circle-contact", "inscribed", "line-contact"],
+        [[24, 0, 0], [9, 6, 0], [19, 0, 3]],
+    );
+}
+
+#[test]
+fn bore_sources_and_operand_properties() {
+    check_mixed_cylinder_pairs(
+        include_str!("../pilots/cylinders/bores/record.json"),
+        include_str!("../pilots/cylinders/bores/sources.csv"),
+        &[
+            "pilot12/tube",
+            "round12/tube",
+            "pilot21/tube",
+            "round21/tube",
+            "pilot39/tube",
+            "round39/tube",
+        ],
+        ["thin-solids", "flush-bores", "hole-near-breaking"],
+        [[18, 0, 0], [20, 0, 0], [12, 0, 0]],
+    );
+}
+
+fn check_mixed_cylinder_pairs(
+    record: &str,
+    audit: &str,
+    groups: &[&str],
+    families: [&str; 3],
+    expected: [[usize; 3]; 3],
+) {
     use sha2::{Digest, Sha256};
     use std::f64::consts::PI;
-    let nine: serde_json::Value =
-        serde_json::from_str(include_str!("../pilots/cylinders/contact/record.json")).unwrap();
+    let nine: serde_json::Value = serde_json::from_str(record).unwrap();
     let mut pilots: BTreeMap<_, _> = nine["cases"]
         .as_array()
         .unwrap()
@@ -4387,22 +4431,14 @@ fn contact_sources_and_operand_properties() {
     assert_eq!(pilots.len(), 9);
     let mut counts = [[0; 3]; 3];
     let mut sources = BTreeMap::new();
-    for case in ["pilot5/tube", "round5/tube"]
-        .into_iter()
-        .flat_map(recorded_cases)
-    {
+    for case in groups.iter().copied().flat_map(recorded_cases) {
         let id = case["id"].as_str().unwrap();
         if let Some(pilot) = pilots.remove(id) {
             for key in ["outcome", "checks", "why"] {
                 assert_eq!(case[key], pilot[key]);
             }
         }
-        let family = match case["family"].as_str().unwrap() {
-            "circle-contact" => 0,
-            "inscribed" => 1,
-            "line-contact" => 2,
-            _ => panic!("{id}"),
-        };
+        let family = families.iter().position(|&f| case["family"] == f).unwrap();
         let mark = match case["outcome"].as_str().unwrap() {
             "pass" => {
                 assert_eq!(case["result"], "1e-7");
@@ -4464,12 +4500,9 @@ fn contact_sources_and_operand_properties() {
         assert!(sources.insert(id.to_owned(), tubes).is_none());
     }
     assert!(pilots.is_empty());
-    assert_eq!(counts, [[24, 0, 0], [9, 6, 0], [19, 0, 3]]);
+    assert_eq!(counts, expected);
     let mut files = BTreeSet::new();
-    for row in include_str!("../pilots/cylinders/contact/sources.csv")
-        .lines()
-        .skip(1)
-    {
+    for row in audit.lines().skip(1) {
         let fields = row.split(',').collect::<Vec<_>>();
         let [id, file, _, hash] = fields[..] else {
             panic!("{row}")
@@ -4493,5 +4526,90 @@ fn contact_sources_and_operand_properties() {
             hash
         );
     }
-    assert_eq!(files.len(), 488);
+    assert_eq!(files.len(), sources.len() * 8);
+}
+
+#[test]
+fn joint_pilots_repeat_and_centred_steinmetz_solids_match_closed_forms() {
+    use std::f64::consts::PI;
+    let nine: serde_json::Value =
+        serde_json::from_str(include_str!("../pilots/cylinders/joints/record.json")).unwrap();
+    let mut pilots: BTreeMap<_, _> = nine["cases"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|c| (c["id"].as_str().unwrap(), c))
+        .collect();
+    assert_eq!(pilots.len(), 9);
+    let mut counts = [[0; 2]; 3];
+    for case in [
+        "pilot25/tube",
+        "round25/tube",
+        "pilot33/tube",
+        "round33/tube",
+    ]
+    .into_iter()
+    .flat_map(recorded_cases)
+    {
+        let id = case["id"].as_str().unwrap();
+        let family = match case["family"].as_str().unwrap() {
+            "steinmetz" => 0,
+            "near-steinmetz" => 1,
+            "rod-nodes" => 2,
+            _ => panic!("{id}"),
+        };
+        counts[family][0] += 1;
+        if let Some(pilot) = pilots.remove(id) {
+            counts[family][1] += 1;
+            for key in ["a", "b", "outcome", "checks", "result"] {
+                assert_eq!(case[key], pilot[key]);
+            }
+        }
+        assert_eq!(case["result"], "1e-7");
+        if family != 0 {
+            continue;
+        }
+        let r = case["a"]["radius"].as_f64().unwrap();
+        for (key, axis) in [("a", 2), ("b", 0)] {
+            let shape = &case[key];
+            assert_eq!(shape["radius"], r);
+            assert_eq!(shape["height"], 4. * r);
+            for j in 0..3 {
+                let direction = if j == axis { 1. } else { 0. };
+                assert_eq!(shape["frame"]["z"][j], direction);
+                assert_eq!(shape["frame"]["origin"][j], -2. * r * direction);
+            }
+        }
+        // Integrate square sections with side 2 sqrt(r²-y²).
+        let overlap = 16. * r.powi(3) / 3.;
+        let skin = 16. * r * r;
+        let volume = 4. * PI * r.powi(3);
+        let area = 10. * PI * r * r;
+        let ops = case["ops"].as_array().unwrap();
+        for (name, v, a) in [
+            ("a ∩ b", overlap, skin),
+            ("b ∩ a", overlap, skin),
+            ("moved a ∩ moved b", overlap, skin),
+            ("a ∪ b", 2. * volume - overlap, 2. * area - skin),
+            (
+                "a ∪ b through STEP",
+                2. * volume - overlap,
+                2. * area - skin,
+            ),
+            ("a ∖ b", volume - overlap, area),
+            ("b ∖ a", volume - overlap, area),
+        ] {
+            let op = ops.iter().find(|o| o["op"] == name).unwrap();
+            assert!(
+                (op["volume"].as_f64().unwrap() - v).abs() < 1e-8,
+                "{id} {name}"
+            );
+            assert!(
+                (op["area"].as_f64().unwrap() - a).abs() < 1e-8,
+                "{id} {name}"
+            );
+        }
+    }
+    assert_eq!(counts, [[20, 3], [24, 3], [16, 3]]);
+    assert!(pilots.is_empty());
 }
