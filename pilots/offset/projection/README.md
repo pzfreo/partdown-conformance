@@ -30,8 +30,12 @@ in the translator. Table dimensions are rounded in mm.
 
 The shelf uses the [existing frame handoff](../closing/README.md).
 The remaining eight low shelves and one L wall exceed the depth of this
-strip. All ten slots need separate coverage analysis. No partial result
-can stand in for a full wall. The unit test rejects even a one-ULP depth
+strip. The [slot check](slots.mjs) rules out all ten unchanged slot masks
+in these coordinate planes. XY excludes the added material. On XZ every
+depth exceeds the slot floor, leaving part of the interval between
+the two walls uncovered. On YZ two wall heights exceed the mask width
+and the other eight wall intervals overlap its notch. Run
+`node pilots/offset/projection/slots.mjs` from the root. The unit test rejects even a one-ULP depth
 overrun and a changed selector.
 
 ## Reproduction
