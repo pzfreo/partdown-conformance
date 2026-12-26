@@ -448,20 +448,51 @@ impl Drawing<'_> {
                 return Err(Refusal::failed("mesh did not converge"));
             }
             let mut face = DisplayFace::default();
-            face.positions = m.points;
-            face.normals =
-                m.uv.into_iter()
-                    .map(|(u, v)| {
-                        self.0
-                            .face_normal(i, u, v)
-                            .ok_or_else(|| Refusal::failed("missing vertex normal"))
-                    })
-                    .collect::<R<_>>()?;
-            face.triangles = m
-                .triangles
+            face.positions = m.points.clone();
+            let apex = self.0.faces[i].surface.cone_apex();
+            let at_tip = |j: usize| {
+                apex.is_some_and(|p| {
+                    quiddity::kernel::geom::dist(p, m.points[j]) <= super::TOLERANCE
+                })
+            };
+            let mut normals: Vec<_> =
+                m.uv.iter()
+                    .map(|&(u, v)| self.0.face_normal(i, u, v))
+                    .collect();
+            let mut assigned = vec![false; m.points.len()];
+            for tri in m.triangles {
+                let mut indices = tri.map(|j| j as u32);
+                // Springcraft B42 permits a separate limiting normal for each
+                // triangle at a cone tip. A cone's normal is constant on a
+                // ruling, so use the reader's normal at the next corner.
+                // Only the display index is split. No triangle moves.
+                if apex.is_some() {
+                    for (k, &j) in tri.iter().enumerate() {
+                        if !at_tip(j) {
+                            continue;
+                        }
+                        let other = tri[(k + 1) % 3];
+                        if at_tip(other) {
+                            return Err(Refusal::failed("degenerate cone tip"));
+                        }
+                        let n = normals[other]
+                            .ok_or_else(|| Refusal::failed("missing ruling normal"))?;
+                        if assigned[j] {
+                            indices[k] = normals.len() as u32;
+                            face.positions.push(m.points[j]);
+                            normals.push(Some(n));
+                        } else {
+                            assigned[j] = true;
+                            normals[j] = Some(n);
+                        }
+                    }
+                }
+                face.triangles.push(indices);
+            }
+            face.normals = normals
                 .into_iter()
-                .map(|tri| tri.map(|v| v as u32))
-                .collect();
+                .collect::<Option<_>>()
+                .ok_or_else(|| Refusal::failed("missing vertex normal"))?;
             result.faces.push(face);
         }
         for (i, (edge, faces)) in self.0.edges.iter().zip(self.0.edge_faces()).enumerate() {

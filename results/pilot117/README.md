@@ -1,5 +1,7 @@
 # Display data, sewing and face thickening
 
+**Display review** — [24 nonspherical cases](../../pilots/displays/README.md) passed B42. Four sphere displays remain pending.
+
 **Update, 26 December** — [Harness measurements pending](../measurements.md) supersedes the original evidence diagnosis for sections, projections, assemblies and displays below.
 
 The [display query](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/protocol/src/lib.rs#L599-L603) requires face triangles with

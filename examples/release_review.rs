@@ -37,6 +37,8 @@ fn main() {
             "normal queries enabled"
         } else if record.contains("/sections/") || record.contains("/curved/") {
             "section enabled"
+        } else if record.contains("117/retest/") {
+            "display enabled"
         } else if record.contains("116/retest/") {
             "projection enabled"
         } else if record.contains("118/retest/") || record.contains("86/retest/") {

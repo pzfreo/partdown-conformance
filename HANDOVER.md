@@ -1,5 +1,33 @@
 # Handover
 
+## Display family review, 26 December 2026 UTC
+
+[Two nine-pilot rounds](pilots/displays/README.md) and targeted follow-ups
+confirmed 24 passes on fresh builds. All six nonspherical variants pass
+B42. Three cones initially refused at the tip. Springcraft permits a
+limiting normal on each incident triangle there. Repeating the point
+index with Quiddity's normal on a ruling resolved all three on the same
+exports, then the fourth cone passed. Triangle geometry is unchanged.
+Optional signed turns and split flags remain unreported. Four spheres
+remain pending after the earlier nonconvergent mesh. Local recordings
+are target/display-a, target/display-b and target/display-{pilot,round}117.
+
+Mixed totals 3,437 passes (65.88%), 94 PartUp issues, 1,556 B, 47 pending
+measurements and 83 under review. Raw 3,437 pass, 102 fail, 1,587
+unsupported, 85 refused and six timeouts. Offline verification passed
+70 tests with two ignored, reproduced the corpus and matched the 27
+separate Partdown 3 probes. No full run, CI or push.
+
+Next investigate the 30 assemblies in three Springcraft size classes.
+The original judge requests shared volume and gap. Check whether
+Quiddity can certify distances by bounding them above with measured
+point pairs and below with its face_projection_bounds along the same
+direction. Keep any common-volume construction in standalone Partdown
+intersection calls via PartUp. Never infer a result from the generator,
+an empty export, a failed measurement or an uncertified distance.
+Check the upstream protocol and preserve traceable programs for every
+call. The other 17 pending queries are 13 sections and four displays.
+
 ## Curved section follow-up, 26 December 2026 UTC
 
 The [nine pilots](pilots/curved-sections/README.md) and five follow-ups

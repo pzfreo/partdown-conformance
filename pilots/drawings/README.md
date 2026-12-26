@@ -1,6 +1,6 @@
 # Quiddity drawing measurements, 26 December 2026 UTC
 
-**Update** — The [projection](../../results/projections.md) and [section](../../results/sections.md) reviews supersede those two pilot groups. Display results remain provisional.
+**Update** — The [projection](../../results/projections.md) and [section](../../results/sections.md) reviews supersede those two pilot groups. The [display review](../displays/README.md) covers all nonspherical displays. Sphere displays remain pending.
 
 These are original Partdown 2 measurements with PartUp 0.2.5 and Quiddity 0.7.3.
 Use each ID once. The [initial record](initial.json) is historical.

@@ -61,7 +61,11 @@ fn reviewed_outcomes_match_original_reports() {
                     assert_eq!(case["outcome"], "unsupported");
                 } else if dir.join("outcomes-before-drawings.csv").is_file() {
                     assert_eq!(case["outcome"], "unsupported");
-                    assert!(case["family"] == "projections" || id.starts_with("sections-"));
+                    assert!(
+                        case["family"] == "projections"
+                            || case["family"] == "displays"
+                            || id.starts_with("sections-")
+                    );
                     assert_eq!(case["family"], new["family"]);
                     assert_eq!(case["a"], new["a"]);
                     assert_eq!(case["test"], new["test"]);
@@ -2740,4 +2744,51 @@ fn section_controls_match_recorded_export_hashes_and_judge_closure() {
         assert_eq!(pair["marks_differ"], true);
     }
     assert_eq!(counts, [17, 6, 4, 3]);
+}
+
+#[test]
+fn display_retests_cover_every_nonspherical_input_and_retain_cone_refusals() {
+    let mut groups = BTreeMap::new();
+    let mut passed = BTreeSet::new();
+    for batch in ["pilot117", "round117"] {
+        let report: serde_json::Value = serde_json::from_slice(
+            &fs::read(format!("results/{batch}/retest/record.json")).unwrap(),
+        )
+        .unwrap();
+        for c in report["cases"].as_array().unwrap() {
+            assert_eq!(c["result"], "1e-7");
+            assert!(
+                c["checks"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .all(|q| q["clause"] == "B42" && q["ok"] == true)
+            );
+            assert!(passed.insert(c["id"].as_str().unwrap().to_owned()));
+            *groups
+                .entry(c["test"].as_str().unwrap().to_owned())
+                .or_insert(0) += 1;
+        }
+    }
+    assert_eq!(groups.len(), 6);
+    assert!(!groups.contains_key("queries/display-of-a-sphere"));
+    assert!(groups.values().all(|&n| n == 4));
+    let before: serde_json::Value =
+        serde_json::from_str(include_str!("../pilots/displays/round/record.json")).unwrap();
+    let after: serde_json::Value =
+        serde_json::from_str(include_str!("../pilots/displays/round/apex.json")).unwrap();
+    let mut changed = 0;
+    for (i, c) in before["cases"].as_array().unwrap().iter().enumerate() {
+        let replay = &after["cases"][i];
+        assert_eq!(replay["id"], c["id"]);
+        assert_eq!(replay["a"], c["a"]);
+        assert_eq!(replay["result"], "1e-7");
+        assert!(passed.contains(c["id"].as_str().unwrap()));
+        if c["outcome"] != "pass" {
+            assert_eq!(c["test"], "queries/display-of-a-cone");
+            assert_eq!(c["why"], "display: failed: missing vertex normal");
+            changed += 1;
+        }
+    }
+    assert_eq!(changed, 3);
 }

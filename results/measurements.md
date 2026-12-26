@@ -1,6 +1,6 @@
 # Harness measurements pending
 
-[Projection retests](projections.md) and [section retests](sections.md) account for 38 primary passes and 22 disagreements. The remaining 71 IDs cover 13 sections, 28 displays and 30 assemblies. The first two queries are available with `--drawings`. Assembly interference is still missing.
+[Projection](projections.md), [section](sections.md) and [display](../pilots/displays/README.md) retests account for 62 primary passes and 22 disagreements. The remaining 47 IDs cover 13 sections, four sphere displays and 30 assemblies. The first two queries are available with `--drawings`. Assembly interference is still missing.
 
 On 26 December 2026 UTC we checked all 131 requests against the
 [Springcraft 3.1.1 judge](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/run.rs#L3126-L3185).
