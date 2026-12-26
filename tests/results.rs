@@ -39,6 +39,7 @@ fn reviewed_outcomes_match_original_reports() {
             "visibility",
             "pole",
             "point-retest",
+            "spindle",
         ] {
             let retry = dir.join(kind);
             if !retry.join("record.json").exists() {
@@ -82,7 +83,14 @@ fn reviewed_outcomes_match_original_reports() {
             assert_eq!(row.len(), 4);
             assert_eq!(row[0], id);
             if let Some(new) = latest.remove(id) {
-                if dir.join("pole/selection.ids").is_file() {
+                if dir.join("spindle/selection.ids").is_file() {
+                    assert_eq!(case["outcome"], "fail");
+                    for key in ["a", "b", "test", "family", "feature"] {
+                        assert_eq!(case[key], new[key]);
+                    }
+                    assert_eq!(new["result"], "1e-7");
+                    assert_eq!(row[3], "spindle/record.json");
+                } else if dir.join("pole/selection.ids").is_file() {
                     assert_eq!(case["outcome"], "fail");
                     for key in ["a", "b", "test", "family", "feature"] {
                         assert_eq!(case[key], new[key]);
@@ -3271,4 +3279,75 @@ fn pole_sections_match_all_archived_witness_sets() {
         ids.into_iter()
             .eq(include_str!("../pilots/pole-points/selection.ids").lines())
     );
+}
+
+#[test]
+fn spindle_controls_and_passes_cover_the_original_misses() {
+    use serde_json::Value;
+    let mut archived = BTreeMap::new();
+    for (input, call, count) in [
+        (
+            include_str!("../results/pilot37/fillet-points.json"),
+            "0002",
+            "8192",
+        ),
+        (
+            include_str!("../results/round66/apple-points.json"),
+            "0004",
+            "4096",
+        ),
+    ] {
+        for row in serde_json::from_str::<Vec<Value>>(input).unwrap() {
+            assert!(
+                archived
+                    .insert(
+                        row["id"].as_str().unwrap().to_owned(),
+                        (row["sha256"].clone(), call, count)
+                    )
+                    .is_none()
+            );
+        }
+    }
+    let mut ids = BTreeSet::new();
+    for line in include_str!("../pilots/spindle/controls.csv")
+        .lines()
+        .skip(1)
+    {
+        let f = line.split(',').collect::<Vec<_>>();
+        let [id, call, hash, count, "0"] = f[..] else {
+            panic!("{line}")
+        };
+        let (sha, expected, n) = archived.remove(id).unwrap();
+        assert_eq!(sha, hash);
+        assert_eq!((call, count), (expected, n));
+        assert!(ids.insert(id));
+    }
+    assert!(archived.is_empty());
+    assert_eq!(ids.len(), 17);
+    let mut pending = ids.clone();
+    let pilot: Value = serde_json::from_str(include_str!("../pilots/spindle/record.json")).unwrap();
+    let selected = include_str!("../pilots/spindle/selection.ids")
+        .lines()
+        .collect::<Vec<_>>();
+    assert_eq!(selected.len(), 9);
+    assert_eq!(pilot["cases"].as_array().unwrap().len(), 9);
+    for (id, c) in selected.iter().zip(pilot["cases"].as_array().unwrap()) {
+        assert_eq!(c["id"], *id);
+        assert_eq!(c["outcome"], "pass");
+        assert_eq!(c["result"], "1e-7");
+        assert!(pending.remove(id));
+    }
+    assert!(
+        pending
+            .into_iter()
+            .eq(include_str!("../pilots/spindle/expansion.ids").lines())
+    );
+    for row in include_str!("../results/cases.csv").lines().skip(1) {
+        let f = row.split(',').collect::<Vec<_>>();
+        if ids.remove(f[0]) {
+            assert_eq!(&f[3..5], &["pass", "Pass"]);
+            assert!(f[5].ends_with("/spindle/record.json"));
+        }
+    }
+    assert!(ids.is_empty());
 }

@@ -263,16 +263,26 @@ impl Export {
         };
         let classifier = Classifier::new(part);
         let sections = pole_points::Sections::read(part);
+        let spindle = spindle::Shell::read(part);
         points
             .iter()
-            .map(
-                |&p| match pole_points::measured(sections.as_ref(), p, classifier.classify(p)) {
+            .map(|&p| {
+                let native = classifier.classify(p);
+                let side = if native == State::On {
+                    native
+                } else {
+                    spindle
+                        .as_ref()
+                        .and_then(|s| s.classify(p))
+                        .unwrap_or_else(|| pole_points::measured(sections.as_ref(), p, native))
+                };
+                match side {
                     State::In => Ok(Side::In),
                     State::Out => Ok(Side::Out),
                     State::On => Ok(Side::On),
                     _ => Err(Refusal::failed("ambiguous STEP point")),
-                },
-            )
+                }
+            })
             .collect()
     }
     pub fn hits(&self, rays: &[(Point, Point)]) -> R<Vec<Vec<f64>>> {
@@ -319,6 +329,8 @@ impl Export {
 mod pole_mass;
 #[path = "pole_points.rs"]
 mod pole_points;
+#[path = "spindle.rs"]
+mod spindle;
 
 fn mass(s: &Part) -> R<(f64, f64)> {
     let mut volume = 0.;

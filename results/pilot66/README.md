@@ -1,5 +1,7 @@
 # Surface normals, long Boolean chains and revolved arcs
 
+**Retest** — [All seven half-apple cases passed](../../pilots/spindle/README.md) with the new Quiddity measurements. The original marks and independent controls follow.
+
 For each family use the first, middle and last ID in sorted order. On
 PartUp 0.2.5 and Quiddity 0.7.3 all nine pilots passed at 1e-7. All 53
 checked-in programs matched their compiled inputs by SHA-256.

@@ -3,7 +3,7 @@
 ## Current position
 
 **All 5,217 cases assessed across 445 families.** All cases passed in
-269 families. Rebuild the [family table](families.csv) with
+272 families. Rebuild the [family table](families.csv) with
 `cargo run --locked --release --example status >results/families.csv`.
 The [case index](cases.csv) joins each inventory row to its latest
 judge record, worker release and review evidence. Paths start in
@@ -21,13 +21,13 @@ with `cargo run --locked --release --example release_review >results/releases.md
 
 | Reviewed outcome | Cases | Evidence |
 |---|---:|---|
-| Pass | 3,528 | Original checks including required and permitted refusals |
+| Pass | 3,545 | Original checks including required and permitted refusals |
 | PartUp issue | 94 | Seven reproducible issues |
 | A - Documented language limit | 0 | Requires affirmative evidence excluding the operation |
 | B - No public evidence either way | 1,556 | [Case groups and missing semantics](../evidence/discovery/syntax-audit/README.md) |
 | C - Translator gap | 0 | [99 profile or constructor gaps resolved](../evidence/discovery/syntax-audit/README.md#distinguishing-evidence-from-coverage). After [16 single-bend](pilot77/README.md) and [five terminal sweep translations](pilot81/README.md), the final 15 incomplete translations were reviewed as B. |
 | Harness measurement pending | 0 | [All 2,023 input programs built](measurements.md) |
-| Under review | 39 | [33 reader faults and six timeouts](#pending-diagnostics) |
+| Under review | 22 | [16 reader faults and six timeouts](#pending-diagnostics) |
 
 ### Public evidence gaps
 
@@ -39,12 +39,12 @@ passing the initial run. Rebuild with `cargo run --locked --release --example ev
 
 ### Pending diagnostics
 
-The [current OCCT comparisons](readers.md) show 10 secondary passes,
-13 failures and 16 timeouts among the 39 pending cases. A separate
+The [current OCCT comparisons](readers.md) show eight secondary passes,
+five failures and nine timeouts among the 22 pending cases. A separate
 confirmed PartUp issue and 24 lofts awaiting language evidence failed in both readers. Rebuild this table after
 the case index with `cargo run --locked --release --example reader_review >results/readers.md`.
 
-Each of the 39 [case index](cases.csv) rows under review links to its
+Each of the 22 [case index](cases.csv) rows under review links to its
 diagnosis and original judge report. A reader fault explains a missed
 measurement. It does not certify every operation in the program. Retain
 the primary mark until a reader retest passes the original judge.
@@ -52,8 +52,8 @@ the primary mark until a reader retest passes the original judge.
 | Evidence | Cases | Next check |
 |---|---:|---|
 | [Spheroids and caps](pilot90/mass.md), [nearly coincident boxes](round2/boxes.md) | 2 + 2 | Review thin caps and box mass |
-| [Ring finishes](pilot130/ring-points.md), [fillets](pilot37/README.md), [chains and annuli](chain-points.md) | 2 + 10 + 4 | Retest point classification |
-| [Ball and rod](pilot40/README.md), [tangent turn](pilot71/README.md), [revolutions](pilot66/README.md) | 2 + 1 + 7 | Retest intersection membership |
+| [Ring finishes](pilot130/ring-points.md), [chains and annuli](chain-points.md) | 2 + 4 | Retest point classification |
+| [Ball and rod](pilot40/README.md), [tangent turn](pilot71/README.md) | 2 + 1 | Retest intersection membership |
 | [Wider creases](pilot99/crease.md), [horn torus](pilot81/README.md) | 2 + 1 | Retest ray crossings and normals |
 | [Fillet timeouts](pilot74/README.md), [twisted sweep timeouts](pilot85/README.md) | 4 + 2 | Retest the [isolated reader stages](reader-stages.md) |
 
@@ -73,7 +73,7 @@ A, B and C describe reviewed requests. The inventory's `unsupported`
 column records the first serializer obstacle. A missing program alone assigns no label. Raw Springcraft
 verdicts remain archived for both the original and repeated selections.
 
-The latest raw marks are 3,528 passes, 58 failures, six timeouts, 1,540 unsupported
+The latest raw marks are 3,545 passes, 41 failures, six timeouts, 1,540 unsupported
 and 85 refused. [PartUp 0.2.5](partup-025.md) passed 216 of the 245
 previous compiler issue cases, including all STEP imports, parallel lofts
 and placed revolutions in those selections. Rounds 34–135 add 2,672 cases on 0.2.5.
@@ -85,6 +85,7 @@ All [32 standalone mirror joins](pilot86/README.md) also passed.
 All [28 displays](../pilots/displays/README.md) passed B42.
 The [pole measurements](../pilots/pole-mass/README.md) resolved 13 previous mass failures.
 [Direct point measurements](../pilots/pole-points/README.md) and inertia checks resolved nine more.
+[Spindle surface measurements](../pilots/spindle/README.md) resolved 17 point classification failures.
 The [tight-chain retests](pilot24/README.md) confirmed 26 passes on 0.2.5.
 The 2,274 earlier IDs outside these retests retain
 their 0.2.4 assessments. This is a mixed-version ledger.

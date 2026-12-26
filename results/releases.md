@@ -7,7 +7,7 @@ Each [case](cases.csv) contributes once to the first table. Retests replace earl
 | All families | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 2274 | 1932 | 3 | 0 | 339 | 0 | 1932 | 0 | 339 | 3 | 0 | 3 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | display deviation checked | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | display enabled | 24 | 24 | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
-| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 2414 | 1123 | 31 | 56 | 1198 | 6 | 1123 | 65 | 1190 | 36 | 0 | 24 |
+| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 2397 | 1123 | 14 | 56 | 1198 | 6 | 1123 | 65 | 1190 | 19 | 0 | 24 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | interference enabled | 30 | 30 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | normal queries enabled | 56 | 32 | 24 | 0 | 0 | 0 | 32 | 0 | 24 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | placement enabled | 75 | 72 | 0 | 0 | 3 | 0 | 72 | 0 | 3 | 0 | 0 | 0 |
@@ -17,6 +17,7 @@ Each [case](cases.csv) contributes once to the first table. Retests replace earl
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | retest | 245 | 216 | 0 | 29 | 0 | 0 | 216 | 29 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | rim visibility measured | 12 | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | section enabled | 17 | 17 | 0 | 0 | 0 | 0 | 17 | 0 | 0 | 0 | 0 | 0 |
+| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | spindle membership | 17 | 17 | 0 | 0 | 0 | 0 | 17 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | straight section intervals | 9 | 9 | 0 | 0 | 0 | 0 | 9 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | trimmed ray sections | 17 | 17 | 0 | 0 | 0 | 0 | 17 | 0 | 0 | 0 | 0 | 0 |
 
@@ -169,7 +170,8 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | fillet-chains-tight | 2 | partup 0.2.5 / Quiddity 0.7.3 | normal queries enabled | 20 | 20 | 0 | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 | 0 |
 | fillet-conic | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 24 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 24 | 0 | 0 | 0 |
 | fillet-convexity-flips-along-an-edge | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
-| fillet-corner-radius-equals-round | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 12 | 8 | 4 | 0 | 0 | 0 | 8 | 0 | 0 | 4 | 0 | 0 |
+| fillet-corner-radius-equals-round | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 8 | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
+| fillet-corner-radius-equals-round | 2 | partup 0.2.5 / Quiddity 0.7.3 | spindle membership | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | fillet-corners-rounded-by-a-call-then-the-top-loop | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | fillet-crossing-an-earlier-round-tight | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 8 | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
 | fillet-crowned-bar-on-a-hub-in-one-call | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
@@ -247,7 +249,8 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | fillet-rim-onto-a-lone-eave | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 8 | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
 | fillet-rim-past-the-radius | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 3 | 3 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
 | fillet-rim-round-ending-at-a-cusp | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
-| fillet-rim-takes-the-whole-end | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 9 | 3 | 6 | 0 | 0 | 0 | 3 | 0 | 0 | 6 | 0 | 0 |
+| fillet-rim-takes-the-whole-end | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 3 | 3 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
+| fillet-rim-takes-the-whole-end | 2 | partup 0.2.5 / Quiddity 0.7.3 | spindle membership | 6 | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | fillet-rims | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 30 | 30 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
 | fillet-runs-on-past-a-narrow-chamfer | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 8 | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
 | fillet-second-round-wider-than-the-first | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
@@ -323,7 +326,8 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | invalid-sizes | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 30 | 15 | 0 | 0 | 15 | 0 | 15 | 0 | 15 | 0 | 0 | 0 |
 | islands | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 20 | 20 | 0 | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 | 0 |
 | key-in-pocket | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 12 | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
-| lemons-and-apples | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 16 | 9 | 7 | 0 | 0 | 0 | 9 | 0 | 0 | 7 | 0 | 0 |
+| lemons-and-apples | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 9 | 9 | 0 | 0 | 0 | 0 | 9 | 0 | 0 | 0 | 0 | 0 |
+| lemons-and-apples | 2 | partup 0.2.5 / Quiddity 0.7.3 | spindle membership | 7 | 7 | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
 | line-contact | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 32 | 32 | 0 | 0 | 0 | 0 | 32 | 0 | 0 | 0 | 0 | 0 |
 | lofts | 2 | partup 0.2.5 / Quiddity 0.7.3 | retest | 30 | 30 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
 | lofts-equal-curved-sections | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 8 | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 | 0 |

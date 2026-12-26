@@ -1,5 +1,39 @@
 # Handover
 
+## Three complete spindle families, 26 December 2026 UTC
+
+All [nine pilots and 17 grouped retests](pilots/spindle/README.md)
+passed the unchanged Springcraft judge at 1e-7. The 17 include eight
+additional IDs. All 37 cases in the three families now pass. The worker
+uses Quiddity STEP frames and trims to measure tangent-plane gaps on
+convex rounded ends and the outer meridian on axial half-apples.
+All 110,592 saved membership queries agreed with independent controls.
+All 81 pilot and 149 final export hashes checked against the archives
+matched. Original marks including OCCT timeouts are retained. No new
+PartUp issue. No full benchmark, CI or push. Offline verification passed
+79 tests with two ignored and reproduced all 20,157 Partdown 2 files
+and all 27 separate Partdown 3 probes.
+
+Recordings are target/sp-pilot and target/sp-{pilot37,round37,round66}.
+Originals are target/cli025/{p37,exp37,exp66}. The two identical
+temporary verify.sh suite trees in target/check.{CygD7GlL,I4q4J6oP}
+were deduplicated with hardlinks to free inodes. Keep them read-only.
+
+Mixed 0.2.4 and 0.2.5 totals are 3,545 passes (67.95%), 94 PartUp
+issues, 1,556 B and 22 under review (16 reader faults, six timeouts).
+Raw results are 3,545 passes, 41 failures, 1,540 unsupported, 85
+refusals and six timeouts. All tests pass in 272 families.
+
+Next investigate the nine remaining point classification misses in
+three groups. The two ball/rod intersections and quarter turn have
+B9 witnesses in pilot40 and pilot71. The two thin annuli and random
+chain have B9 controls in results/chain-points.md. The turned fillet
+chain there and the two ring joints in pilot130/ring-points.md have B15
+controls. Check exported faces and trim domains before any pilot.
+The random chain is a 0.2.4 recording. Keep a 0.2.5 rebuild separate
+and check hashes. The two thin caps, two box mass cases, three ray or
+normal cases and six timeouts have separate evidence.
+
 ## Nine point retests verified, 26 December 2026 UTC
 
 All [nine point cases](pilots/pole-points/README.md) passed the original
