@@ -129,9 +129,11 @@ settle how a sketch treats material regions meeting at a point.
 bends](../../../results/pilot81/README.md) added 21 complete program sets.
 [Straight twists](paths-and-matrices.md) and [direct cylinders](cylinders.md)
 add eight and 22 complete sets respectively, all in Partdown 2.
-The inventory now has 3,435 IDs with primary programs. Among 1,257
-untested IDs, 372 have primary programs, 282 have partial programs and
-603 still have none. The last two groups need individual triage.
+[Elliptical meridians](../meridians/README.md) add 33 more primary
+program sets and three stocks awaiting two-distance chamfers.
+The inventory now has 3,468 IDs with primary programs. Among 1,257
+untested IDs, 405 have primary programs, 285 have partial programs and
+567 still have none. The last two groups need individual triage.
 
 ## Argument review and version separation, 25 December 2026 UTC
 

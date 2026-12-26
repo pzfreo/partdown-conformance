@@ -11,12 +11,12 @@ different releases. None of those results carry over.
 
 | Case status | IDs |
 |---|---:|
-| Primary Partdown programs supplied | 3,435 |
-| Only stock or an earlier step supplied | 887 |
-| No program supplied | 895 |
+| Primary Partdown programs supplied | 3,468 |
+| Only stock or an earlier step supplied | 890 |
+| No program supplied | 859 |
 | Total | 5,217 |
 
-These are source counts. The 17,233 files include separate operands, Boolean
+These are source counts. The 17,446 files include separate operands, Boolean
 orders, changed placements and intermediate programs. A supplied program can
 still fail, be declined by PartUp, or need unavailable measurements.
 All 163 [STEP import cases](results/partup-025.md) passed on PartUp 0.2.5,

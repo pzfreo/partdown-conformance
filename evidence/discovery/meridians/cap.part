@@ -1,0 +1,7 @@
+partdown 2
+part "Cap" {
+  sketch plan on xz {
+    meridian = ellipse(10, 6) * rect(5, 1.5, center: [2.5, 2.25])
+  }
+  body = revolve(plan, axis: y, at: 0)
+}

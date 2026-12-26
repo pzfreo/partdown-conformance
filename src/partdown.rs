@@ -110,10 +110,125 @@ fn cardinal_ellipse(segs: &[Seg]) -> Option<String> {
     None
 }
 
+// Two exact encodings used for Springcraft meridians. The rectangle
+// encodes the straight edges of the input sketch, never a solid edit.
+fn ellipse_meridian(segs: &[Seg]) -> Option<String> {
+    use brep_protocol::portable::Portable;
+    use std::f64::consts::{FRAC_1_SQRT_2, FRAC_PI_2, FRAC_PI_6};
+    let (a, c, low) = match segs {
+        [
+            Seg::Conic {
+                a: start,
+                apex: p,
+                b: equator,
+                w: u,
+            },
+            Seg::Conic {
+                a: next,
+                apex: q,
+                b: top,
+                w: v,
+            },
+            Seg::Line { a: end, b: base },
+        ] => {
+            let (a, c) = (equator[0], top[1]);
+            if *start != [0., -c]
+                || *p != [a, -c]
+                || *equator != [a, 0.]
+                || next != equator
+                || *q != [a, c]
+                || *top != [0., c]
+                || end != top
+                || base != start
+                || *u != FRAC_1_SQRT_2
+                || v != u
+            {
+                return None;
+            }
+            (a, c, -c)
+        }
+        [
+            Seg::Line { a: base, b: rim },
+            Seg::Conic {
+                a: start,
+                apex,
+                b: tip,
+                w,
+            },
+            Seg::Line { a: top, b: end },
+        ] => {
+            // Cap from latitude pi/6 to the pole. Recheck every conic
+            // parameter with the same portable functions as the request.
+            let c = top[1];
+            let middle = (FRAC_PI_6 + FRAC_PI_2) / 2.;
+            let weight = ((FRAC_PI_2 - FRAC_PI_6) / 2.).pcos();
+            // Recover the same scale from either the rim or tangent
+            // intersection. Division can lose the last bit. Only accept
+            // a candidate which reproduces every supplied value exactly.
+            let a = [
+                rim[0] / FRAC_PI_6.psin_cos().1,
+                apex[0] / (middle.pcos() / weight),
+            ]
+            .into_iter()
+            .find(|a| {
+                let point = |t: f64| {
+                    let (s, k) = t.psin_cos();
+                    [a * k, c * s]
+                };
+                *rim == point(FRAC_PI_6)
+                    && *tip == point(FRAC_PI_2)
+                    && *apex == point(middle).map(|x| x / weight)
+            })?;
+            if *base != [0., c / 2.]
+                || start != rim
+                || *w != weight
+                || *top != [0., c]
+                || end != base
+            {
+                return None;
+            }
+            (a, c, base[1])
+        }
+        _ => return None,
+    };
+    if !(a > 0. && c > 0. && a.is_finite() && c.is_finite()) {
+        return None;
+    }
+    if a == c {
+        // A circular meridian uses the usual three-point arcs. Retain
+        // both quarters and use the axis endpoints from the line.
+        let first = if low < 0. {
+            format!(
+                "arc({}, through: {})",
+                vector([a, 0.]),
+                vector(segs[0].eval(0.5).0)
+            )
+        } else {
+            let Seg::Line { b, .. } = segs[0] else {
+                return None;
+            };
+            format!("line({})", vector(b))
+        };
+        return Some(format!(
+            "path({}, {first}, arc({}, through: {}))",
+            vector([0., low]),
+            vector([0., c]),
+            vector(segs[1].eval(0.5).0)
+        ));
+    }
+    Some(format!(
+        "ellipse({}, {}) * rect({a}, {}, center: {})",
+        2. * a,
+        2. * c,
+        c - low,
+        vector([a / 2., (low + c) / 2.])
+    ))
+}
+
 // A path's closing straight line is implicit. Arc witnesses come from
 // Springcraft's own parameterization, never from a fitted curve.
 fn wire(segs: &[Seg]) -> Result<String> {
-    if let Some(ellipse) = cardinal_ellipse(segs) {
+    if let Some(ellipse) = ellipse_meridian(segs).or_else(|| cardinal_ellipse(segs)) {
         return Ok(ellipse);
     }
     if let Some([a, b]) = ellipse_axes(segs) {
@@ -651,6 +766,79 @@ mod tests {
             assert!(d.edit(&base, &f).is_err());
             assert_eq!(before, d.finish());
         }
+    }
+
+    #[test]
+    fn cap_keeps_latitude_and_checks_the_tangent_intersection() {
+        use brep_protocol::portable::Portable;
+        use std::f64::consts::{FRAC_PI_2, FRAC_PI_6};
+        let point = |t: f64| {
+            let (s, c) = t.psin_cos();
+            [3. * c, 2. * s]
+        };
+        let w = ((FRAC_PI_2 - FRAC_PI_6) / 2.).pcos();
+        let mut cap = [
+            Seg::Line {
+                a: [0., 1.],
+                b: point(FRAC_PI_6),
+            },
+            Seg::Conic {
+                a: point(FRAC_PI_6),
+                apex: point((FRAC_PI_6 + FRAC_PI_2) / 2.).map(|x| x / w),
+                b: point(FRAC_PI_2),
+                w,
+            },
+            Seg::Line {
+                a: [0., 2.],
+                b: [0., 1.],
+            },
+        ];
+        assert_eq!(
+            wire(&cap).unwrap(),
+            "ellipse(6, 4) * rect(3, 1, center: [1.5, 1.5])"
+        );
+        if let Seg::Conic { apex, .. } = &mut cap[1] {
+            apex[1] = apex[1].next_up();
+        }
+        assert!(wire(&cap).is_err());
+    }
+
+    #[test]
+    fn meridian_requires_the_original_weights_and_axis() {
+        let w = std::f64::consts::FRAC_1_SQRT_2;
+        let mut profile = [
+            Seg::Conic {
+                a: [0., -3.],
+                apex: [5., -3.],
+                b: [5., 0.],
+                w,
+            },
+            Seg::Conic {
+                a: [5., 0.],
+                apex: [5., 3.],
+                b: [0., 3.],
+                w,
+            },
+            Seg::Line {
+                a: [0., 3.],
+                b: [0., -3.],
+            },
+        ];
+        assert_eq!(
+            wire(&profile).unwrap(),
+            "ellipse(10, 6) * rect(5, 6, center: [2.5, 0])"
+        );
+        if let Seg::Conic { w, .. } = &mut profile[1] {
+            *w = w.next_down();
+        }
+        assert!(wire(&profile).is_err());
+        if let Seg::Conic { w, .. } = &mut profile[1] {
+            *w = w.next_up();
+        }
+        if let Seg::Line { b, .. } = &mut profile[2] {
+            b[0] = 0.001;
+        }
+        assert!(wire(&profile).is_err());
     }
 
     #[test]

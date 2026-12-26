@@ -14,7 +14,7 @@ These selections are deliberate and cannot predict the full-suite score.
 | PartUp issue | 75 | Four reproducible limitations |
 | A - Documented language limit | 0 | Requires affirmative evidence excluding the operation |
 | B - No public evidence either way | 937 | [Case groups and missing semantics](../evidence/discovery/syntax-audit/README.md) |
-| C - Translator gap | 0 | [99 profile or constructor gaps resolved](../evidence/discovery/syntax-audit/README.md#distinguishing-evidence-from-coverage). After [16 single-bend](pilot77/README.md) and [five terminal sweep translations](pilot81/README.md), 885 incomplete translations await triage. |
+| C - Translator gap | 0 | [99 profile or constructor gaps resolved](../evidence/discovery/syntax-audit/README.md#distinguishing-evidence-from-coverage). After [16 single-bend](pilot77/README.md) and [five terminal sweep translations](pilot81/README.md), 852 incomplete translations await triage. |
 | Under review | 32 | Two near-coincident boxes, 17 classification disagreements, seven unresolved revolutions, four volume timeouts, one ray disagreement and one tangent void |
 
 | PartUp issue | Affected IDs |

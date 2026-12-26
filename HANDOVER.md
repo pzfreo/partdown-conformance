@@ -1,5 +1,14 @@
 # Handover
 
+## Elliptical meridians, 26 December 2026 UTC
+
+[Profile intersection](evidence/discovery/meridians/README.md) expresses the
+24 spheroids, six cap fillets and three cap chamfers in Partdown 2.
+Three two-distance requests gain only the original stock. Primary program
+coverage is 3,468 with 17,446 files. No new verdicts yet. Quiddity
+returned no mass for three original controls, while OCCT measured the
+expected volumes. Keep these observations separate from case scores.
+
 ## Rounds 84 onward, 26 December 2026 UTC
 
 Through round 84, 3,960 assessed with 2,916 passes, 75 compiler issues,

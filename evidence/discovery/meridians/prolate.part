@@ -1,0 +1,7 @@
+partdown 2
+part "Prolate" {
+  sketch plan on xz {
+    meridian = ellipse(6, 10) * rect(3, 10, center: [1.5, 0])
+  }
+  body = revolve(plan, axis: y, at: 0)
+}
