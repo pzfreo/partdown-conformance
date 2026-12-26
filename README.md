@@ -34,9 +34,9 @@ Separate follow-ups on the same compiler produced [eight required refusals](resu
 [Cubic profiles](pilots/cubic/README.md) added five required refusal passes,
 69 failures and 44 refusals. [PartUp 0.2.8](pilots/v028/README.md) passed three corrected revolutions.
 Two prior rejection passes used a straight closing chord and are historical only.
-The [four-point spline fix](pilots/fix160/README.md) recovered 89 more cases.
-Of the original 1,395, 112 have passed with the current sources, 33 remain
-misses, two await verification and 1,248 lack complete standard
+The [four-point spline fix](pilots/fix160/README.md) recovered 89 more cases. [Three outward offsets](pilots/offset/projection/README.md) also passed.
+Of the original 1,395, 115 have passed with the current sources, 33 remain
+misses, two await verification and 1,245 lack complete standard
 translations. Within that last group, [33 opt-in drill batches](pilots/batch-drill/README.md)
 passed at 1e-7 pending Springcraft review of the finite-tool representation.
 [46 matrix cases](pilots/matrix-stock/README.md) now have verified starting solids. Their edits remain open.

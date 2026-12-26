@@ -2,6 +2,7 @@
 const csv=process.argv.includes('--csv')
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
+import {createHash} from 'node:crypto'
 import {gunzipSync} from 'node:zlib'
 const read=name=>readFileSync(new URL(name,import.meta.url))
 const report=name=>JSON.parse(gunzipSync(read(name+'.json.gz')))
@@ -64,6 +65,31 @@ for(const [name,outcome,status] of [
     if(status==='PartUp #160')afterFix(c.id)
     else register(c.id,status)
   }
+}
+const projection='../../../pilots/offset/projection/'
+const sides=report(projection+'report')
+const sources=read(projection+'sources.csv').toString().trim().split('\n').slice(1).map(l=>l.split(','))
+assert.deepEqual(sides.cases.map(c=>c.id),read(projection+'selection.ids').toString().trim().split('\n'))
+assert.equal(sides.cases.length,3)
+assert.equal(sides.kernel.version,'partup 0.2.8 / Quiddity 0.7.3')
+for(const k of ['suite','contract','tolerance','unsupported'])assert.deepEqual(sides[k],frozen[k])
+for(const c of sides.cases){
+  assert(!held.has(c.id))
+  for(const k of ['a','b','family','test','feature'])assert.deepEqual(c[k],pending.get(c.id)[k])
+  assert.equal(c.feature.act,'offset_faces')
+  assert(c.feature.size>0)
+  const names=c.family==='closing-offsets'?['base','edit-local','edit']:['base','edit']
+  assert.deepEqual(inventory.get(c.id).slice(3),[String(names.length),''])
+  const calls=sources.filter(([id])=>id===c.id)
+  assert.equal(calls.length,names.length===3?14:10)
+  for(const [i,name] of names.entries()){
+    const input=read('../../../suite/cases/'+c.id+'/'+name+'.part')
+    assert.equal(calls[i][2],createHash('sha256').update(input).digest('hex'))
+  }
+  assert.equal(c.outcome,'pass')
+  assert.equal(c.result,'1e-7')
+  assert(c.checks.length>=11&&c.checks.every(b=>b.ok))
+  register(c.id,'Projected side offset passes')
 }
 const latest='../../../pilots/v028/'
 const turns=report(latest+'turns')

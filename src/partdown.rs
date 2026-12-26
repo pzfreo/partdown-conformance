@@ -1052,14 +1052,14 @@ impl Document {
         self.feature(format!("{}({left}, {right})", op.word()))
     }
 
-    // For inward offsets on straight walls the original outline already
-    // contains the whole removed strip. Never construct a new mask.
+    // Reuse the supplied outline in its own plane for inward edits,
+    // or on a perpendicular plane when it covers the entire outward layer.
     pub fn local_offset(&mut self, p: &Primitive, f: &Feature) -> Result<String> {
         let missing = || "no direct offset_faces mapping".to_string();
         let [point] = f.points.as_slice() else {
             return Err(missing());
         };
-        if self.count != 0 || f.act != Act::OffsetFaces || f.size >= 0. {
+        if self.count != 0 || f.act != Act::OffsetFaces || !f.size.is_finite() || f.size == 0. {
             return Err(missing());
         }
         let supplied;
@@ -1079,18 +1079,18 @@ impl Document {
         else {
             return Err(missing());
         };
-        let [wire] = profile.loops.as_slice() else {
+        let [outline] = profile.loops.as_slice() else {
             return Err(missing());
         };
-        if *height <= 0. || !matches!(wire.len(), 4 | 6) {
+        if *height <= 0. || !matches!(outline.len(), 4 | 6) {
             return Err(missing());
         }
         let mut vertices = vec![];
-        for (i, seg) in wire.iter().enumerate() {
+        for (i, seg) in outline.iter().enumerate() {
             let Seg::Line { a, b } = seg else {
                 return Err(missing());
             };
-            if !matches!(&wire[(i+1)%wire.len()],Seg::Line{a,..} if a==b) {
+            if !matches!(&outline[(i+1)%outline.len()],Seg::Line{a,..} if a==b) {
                 return Err(missing());
             }
             vertices.push(*a);
@@ -1109,7 +1109,9 @@ impl Document {
         {
             // The original sketch also covers the full strip above the
             // lower shelf when the high wall is recessed flush with it.
-            if s == t {
+            if f.size > 0. && f.size == h - t {
+                vec![(2, t)]
+            } else if s == t && f.size < w - s {
                 vec![(3, t)]
             } else if f.size == t - h {
                 vec![(4, h)]
@@ -1162,8 +1164,29 @@ impl Document {
                     });
                     format!("[{}]", coordinates.join(", "))
                 };
+                let mask = if f.size < 0. {
+                    "plan0_0"
+                } else {
+                    // Repeat the supplied path unchanged on a coordinate plane.
+                    // Its [0,w] x [0,t] strip must cover the whole projected side.
+                    // Only positive X/Y normals project away from the origin.
+                    let (plane, args) = match i {
+                        1 | 3 if b[1] > a[1] && b[1] <= w && *height <= t => ("yz", "zone"),
+                        2 if a[0] > b[0] && a[0] <= w && *height <= t => {
+                            ("xz", "zone, down: true")
+                        }
+                        _ => return Err(missing()),
+                    };
+                    writeln!(
+                        self.body,
+                        "  sketch zone on {plane} {{ patch = {} }}",
+                        wire(outline)?
+                    )
+                    .unwrap();
+                    args
+                };
                 return Ok(self.feature(format!(
-                    "offset({base}.side(loop0_0_0.seg[{i}]).near({}), by: {}, within: plan0_0)",
+                    "offset({base}.side(loop0_0_0.seg[{i}]).near({}), by: {}, within: {mask})",
                     witness, f.size
                 )));
             }
@@ -1659,6 +1682,34 @@ mod tests {
                 })
                 .is_err()
         );
+    }
+
+    #[test]
+    fn outward_side_requires_the_entire_mask_and_original_selector() {
+        let edit = |depth: f64, x: f64| {
+            let p = Primitive::Box {
+                frame: Frame::at([0.; 3]),
+                size: [6., 4., depth],
+            };
+            let f = Feature {
+                act: Act::OffsetFaces,
+                points: vec![[x, 2., depth / 2.]],
+                size: 1.,
+                pull: None,
+                radii: vec![],
+                matrix: None,
+            };
+            let mut d = Document::default();
+            d.local_offset(&p, &f)?;
+            Ok::<_, String>(d.body)
+        };
+        let text = edit(4., 6.).unwrap();
+        assert!(text.contains("sketch zone on yz"));
+        assert_eq!(text.matches("offset(").count(), 1);
+        assert!(text.contains(".near([6, 2, 2]), by: 1, within: zone"));
+        assert!(edit(4_f64.next_up(), 6.).is_err());
+        assert!(edit(4., 7.).is_err());
+        assert!(edit(4., 0.).is_err());
     }
 
     #[test]

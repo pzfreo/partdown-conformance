@@ -83,7 +83,7 @@ function diagnostic(id, family, outcome){
   return 'PartUp #170 smooth join'
 }
 
-const verified=new Set(['Required refusal passes','Low-degree prism passes','Four-point follow-up pass',
+const verified=new Set(['Projected side offset passes','Required refusal passes','Low-degree prism passes','Four-point follow-up pass',
   'Cubic required refusal passes','Periodic plots pass on 0.2.8'])
 export function registerRows({inventory,status,held,drills,shells,frozen}){
   const originals=new Map(frozen.cases.filter(c=>c.outcome==='unsupported').map(c=>[c.id,c]))

@@ -91,14 +91,14 @@ when #167 fixed two isolated controls.
 
 | Disposition | IDs | Interpretation |
 |---|---:|---|
-| pass | 112 | Verified follow-up on current source |
+| pass | 115 | Verified follow-up on current source |
 | miss | 33 | Six #113 contacts and 27 [spline misses](../../../pilots/fix160/README.md), including two reader faults |
 | changed source | 2 | Earlier pass, source changed since, no rerun |
 | provisional | 33 | [Drill batches](../../../pilots/batch-drill/README.md) excluded from standard passes |
 | hold | 43 | 37 moved shells and six IDs overlapping the evidence hold |
-| pending evidence | 1,172 | Remaining incomplete translations. No conclusion about language impossibility |
+| pending evidence | 1,169 | Remaining incomplete translations. No conclusion about language impossibility |
 
-The last three rows partition the 1,248 incomplete standard translations.
+The last three rows partition the 1,245 incomplete standard translations.
 The register uses the original B25 matrices to distinguish five reflections
 from eight scaled placements. A proper rigid placement has determinant
 +1. It also joins the separate audits of [slabs](../../../evidence/discovery/dec26/slabs/README.md),
@@ -117,7 +117,7 @@ node results/frozen/unsupported/progress.mjs --csv > /tmp/frozen-gaps.csv
 node results/frozen/unsupported/stocks.mjs /tmp/frozen-gaps.csv
 ~~~
 
-Among 1,172 pending evidence cases, **997 have one partial program**
+Among 1,169 pending evidence cases, **994 have one partial program**
 with a matching source hash and recorded STEP export. Build records
 span multiple PartUp versions. These are input checks only. The first
 untranslated operation remains open in each case.
@@ -125,7 +125,7 @@ untranslated operation remains open in each case.
 | Starting input | Cases | Records |
 |---|---:|---|
 | Fillet or chamfer | 348 | [286 bases](../../../pilots/finish-stock/README.md), [39 junctions](../../../pilots/junction-stock/README.md), [23 spline stocks](../../../pilots/fix160/references/README.md) |
-| Offset or draft | 290 | [40 cylinder stocks](../../../pilots/cylinders/stock/README.md), [250 other stocks](../../../pilots/offset/stocks/README.md) |
+| Offset or draft | 287 | [40 cylinder stocks](../../../pilots/cylinders/stock/README.md), 247 pending from [250 other stocks](../../../pilots/offset/stocks/README.md) |
 | Face deletion, move or thickening | 170 | [Face selections](../../../pilots/face-stock/README.md) |
 | Second operand only | 130 | [Companions](../../../pilots/companions/README.md) |
 | Matrix edit | 59 | [46 matrices](../../../pilots/matrix-stock/README.md) and [13 failed placements](../../pilot86/README.md#standalone-rigid-motions) |

@@ -21,7 +21,7 @@ The full local recording is /tmp/springcraft-1ce74656-full/recording.tar.zst.
 ## Follow-ups to the original 1,395 · 26 December 2026 UTC
 
 Run `node results/frozen/unsupported/progress.mjs`. Add `--csv` for [one row per original ID](results/frozen/unsupported/README.md#current-follow-up-by-id) including holds and issue leads.
-112 current-source passes, 33 misses, two corrected inputs awaiting checks, 1,248 incomplete (208 without programs, 1,040 partial). [28 sew inputs](pilots/sewing/README.md) retain 0.002 mm explicitly. Still B.
+115 current-source passes, 33 misses, two corrected inputs awaiting checks, 1,245 incomplete (208 without programs, 1,037 partial). [28 sew inputs](pilots/sewing/README.md) retain 0.002 mm explicitly. Still B.
 Passes include eight B18 worker recoveries, [nine prisms](pilots/low-degree/README.md),
 three self-crossings and [three periodic turns on 0.2.8](pilots/v028/README.md).
 Two earlier B18 dip passes used literal closure. The new plots were not rerun.
@@ -34,6 +34,6 @@ Two earlier B18 dip passes used literal closure. The new plots were not rerun.
 All 2,919 sequential cuts verified. Seek Springcraft review before counting these.
 [Two public v3 wing pairs](evidence/discovery/dec26/legs/README.md) and an original control support PartUp #175. [Outward offsets](pilots/offset/outward/README.md) #176 confirms the stock mask misses the added layer. No Springcraft credit.
 [37 v3 shells](pilots/v3/closed-stock/README.md) checked on original stock only. See independent review prompt.
-All [997 available partial inputs](results/frozen/unsupported/README.md#which-pending-cases-have-tested-inputs) matched build records. [250 new stocks](pilots/offset/stocks/README.md) include 14 seam lookup misses. No extra passes.
+All [994 available partial inputs](results/frozen/unsupported/README.md#which-pending-cases-have-tested-inputs) matched build records. [250 new stocks](pilots/offset/stocks/README.md) include 14 seam lookup misses. [Three outward edits passed](pilots/offset/projection/README.md) with a perpendicular projection.
 No passing retests or further sweeps. CI is manual. Keep all holds including [phone lead #180](evidence/discovery/dec26/phone/README.md) pending independent review.
 Continue across unproductive rounds. [PartUp #178](pilots/fix167/README.md) tracks overlapping prisms. All three unchanged on ad2bf54. [Union](pilots/fix167/union.md) isolated at 53.11384 mm³.

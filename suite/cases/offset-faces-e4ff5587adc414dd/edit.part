@@ -1,0 +1,9 @@
+partdown 2
+part "Springcraft" {
+  sketch plan0_0 on xy(0) {
+    loop0_0_0 = path([0, 0], line([3.9176425293727903, 0]), line([3.9176425293727903, 6.166244106784232]), line([0, 6.166244106784232]))
+  }
+  solid0 = extrude(plan0_0, 4.429437831407485)
+  sketch zone on xz { patch = path([0, 0], line([3.9176425293727903, 0]), line([3.9176425293727903, 6.166244106784232]), line([0, 6.166244106784232])) }
+  solid1 = offset(solid0.side(loop0_0_0.seg[2]).near([1.9588212646863952, 6.166244106784232, 2.2147189157037426]), by: 0.522533605624543, within: zone, down: true)
+}
