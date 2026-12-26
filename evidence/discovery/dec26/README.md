@@ -107,3 +107,47 @@ cargo run --release --locked --example public_skin -- \
   "$work/bract.part.txt" "$work/leaf.part.txt" "$work/stand.step" >"$work/skin.json"
 diff -u evidence/discovery/dec26/skin.json "$work/skin.json"
 ~~~
+
+## Open shells on tapered walls
+
+[PartUp #108](https://github.com/pzfreo/partup/issues/108) records this
+independent evidence for version 3. The [drip pan](https://github.com/az9713/claude-3d-build-poinsettias-stand/blob/0b8697801060ab3a18c6990d4eea458bb8b873db/project/drip_pan.part.txt#L8-L12)
+and [nursery pot](https://github.com/az9713/claude-3d-build-poinsettias-stand/blob/0b8697801060ab3a18c6990d4eea458bb8b873db/project/pot.part.txt#L8-L14)
+appear in the same [published assembly](https://github.com/az9713/claude-3d-build-poinsettias-stand/blob/0b8697801060ab3a18c6990d4eea458bb8b873db/exports/poinsettia-stand.step)
+as the leaves. Revision 0b8697801060ab3a18c6990d4eea458bb8b873db
+was committed on 25 December and accessed on 26 December 2026 UTC.
+No root licence was identified. The [probe](../../../examples/public_walls.rs)
+checks the three hashes against [the register](files.csv).
+
+In the pan solid #15599 the sketch is at z = 25.4 mm. The 12° positive
+draft on the downward extrusion reduces each half-span at z = 0 by
+25.4 tan(12°) mm. Points #14949 and #14943 give half-spans of
+150.811063334 and 214.311063334 mm. The added rim changes the mouth,
+so the comparison uses the original sketch dimensions.
+
+For two parallel planes take the difference of points on them dotted
+with the outer unit normal. For two coaxial cones at equal reference
+height, multiply the difference in radii by the cosine of the half-angle.
+The [eleven face pairs](walls.csv) use the solid's own coordinates.
+
+| Solid | Surfaces | Radial gap (mm) | Normal gap (mm) | Specified wall |
+|---|---|---:|---:|---:|
+| Pan | Four sides and floor | | 1.270 | 0.05 inch |
+| Pan | Four 12° corners | 1.298372555479 | 1.270 | 0.05 inch |
+| Pot #16861 | Loft with slope (6.4 − 4.9) / 12 | 1.535860101051 | 1.524 | 0.06 inch |
+| Pot #16861 | Floor | | 1.524 | 0.06 inch |
+
+Both parts open the top face. This leaves 37 requests without an opening
+and 64 requests for draft applied to existing faces unresolved. The STEP
+checks measure public evidence only. They do not score Springcraft cases.
+
+Run after the skin reproduction above in the same shell.
+
+~~~sh
+for name in drip_pan pot; do
+  curl -fsSL "$base/project/$name.part.txt" -o "$work/$name.part.txt"
+done
+cargo run --release --locked --example public_walls -- \
+  "$work/drip_pan.part.txt" "$work/pot.part.txt" "$work/stand.step" >"$work/walls.csv"
+diff -u evidence/discovery/dec26/walls.csv "$work/walls.csv"
+~~~

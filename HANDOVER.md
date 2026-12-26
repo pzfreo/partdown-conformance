@@ -1,5 +1,16 @@
 # Handover
 
+## Tapered wall evidence and review branch, 26 December 2026 UTC
+
+[PR #1](https://github.com/pzfreo/partdown-conformance/pull/1) targets main
+from review/standalone-corpus-c46d47b08 at c46d47b08. It excludes this
+subsequent local [open-shell evidence](evidence/discovery/dec26/README.md#open-shells-on-tapered-walls).
+[PartUp #108](https://github.com/pzfreo/partup/issues/108) records the
+published normal wall thicknesses on all eleven face pairs and the sign
+of downward draft. Neither design uses a closed shell or drafts existing
+selected faces. No benchmark changes. Reproduce with public_walls using
+the three pinned files in the linked instructions.
+
 ## Language and release breakdown, 26 December 2026 UTC
 
 [Release review](results/releases.md) separates the latest 2,300
