@@ -23,12 +23,12 @@ All 163 [STEP import cases](results/partup-025.md) passed on PartUp 0.2.5,
 including 33 NIST files. The NIST checks cover import and solid validity.
 
 [Reviewed outcomes](results/README.md) follow the [case review rules](AGENTS.md#case-outcomes).
-Of 4,437 assessed cases, 3,096 passed review, 79 reproduce four
-PartUp issues and 1,202 have [insufficient evidence](evidence/discovery/syntax-audit/README.md). Sixty
+Of 4,493 assessed cases, 3,119 passed review, 85 reproduce five
+PartUp issues and 1,229 have [insufficient evidence](evidence/discovery/syntax-audit/README.md). Sixty
 remain under investigation, including [24 spheroid and cap misses](results/pilot90/README.md).
-Another 780 are untested. [Family counts](results/families.csv)
+Another 724 are untested. [Family counts](results/families.csv)
 combine the latest evidence per ID across 0.2.4 and 0.2.5. The [0.2.5 verification](results/partup-025.md)
-covers 245 previous compiler issues. Rounds 34–102 add 1,892 new cases
+covers 245 previous compiler issues. Rounds 34–104 add 1,948 new cases
 on that release. This includes 528 [unsupported requests](evidence/operation-gaps.md)
 and 24 [lofts with creased joins](results/pilot44/README.md) that the
 available judge checks did not detect.
@@ -158,7 +158,9 @@ failures or unsupported cases. Inspect the case outcomes.
   to measure nearest points. Round 68 uses the same two flags. Add
   `--screw` for rounds 69–76. From round 77 also add `--sweep`.
   From round 85 add `--sweep-path`. Enable `--cylinder` for [round 89](results/pilot89/README.md).
-  For rounds 93 and 94 add both `--cylinder` and `--curvature`. Replay checks
+  For rounds 93 and 94 add both `--cylinder` and `--curvature`.
+  For [round 104](results/pilot104/README.md) use `--raw-profiles` to preserve
+  the distinction between raw boundaries and region subtraction. Replay checks
   that the capability flags match the original report.
 * Quiddity checks exported solids, volume, area, centroid, inertia, bounds,
   ray hits, [principal curvatures](results/pilot93/README.md) and point classification. The harness aggregates measurements

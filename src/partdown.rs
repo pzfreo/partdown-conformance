@@ -9,6 +9,17 @@ use std::fmt::Write;
 
 pub type Result<T> = std::result::Result<T, String>;
 
+/// Raw constructor requests must preserve each boundary. Region
+/// subtraction can clip a protruding wire or discard an outside one.
+pub fn check_raw_profile(p: &Primitive) -> Result<()> {
+    if matches!(p, Primitive::Extrude { profile, .. } | Primitive::Revolve { profile, .. }
+        if profile.loops.len() > 1)
+    {
+        return Err("raw multi-loop constructor input".into());
+    }
+    Ok(())
+}
+
 fn vector<const N: usize>(v: [f64; N]) -> String {
     format!("[{}]", v.map(|x| x.to_string()).join(", "))
 }
@@ -604,6 +615,40 @@ impl Document {
 mod tests {
     use super::*;
     use brep_conformance::profile::circle;
+    #[test]
+    fn raw_profiles_do_not_clip_outside_wires_by_region_subtraction() {
+        let mut profile = Profile {
+            loops: vec![circle([0., 0.], 4., true)],
+        };
+        let frame = Frame::at([0.; 3]);
+        assert!(
+            check_raw_profile(&Primitive::Extrude {
+                frame: frame.clone(),
+                profile: profile.clone(),
+                height: 2.,
+            })
+            .is_ok()
+        );
+        profile.loops.push(circle([6., 0.], 1., false));
+        for primitive in [
+            Primitive::Extrude {
+                frame: frame.clone(),
+                profile: profile.clone(),
+                height: 2.,
+            },
+            Primitive::Revolve {
+                frame,
+                profile,
+                angle: TAU,
+            },
+        ] {
+            assert_eq!(
+                check_raw_profile(&primitive).unwrap_err(),
+                "raw multi-loop constructor input"
+            );
+        }
+    }
+
     #[test]
     fn loft_regions_preserve_hole_order_when_outer_wire_is_last() {
         let mut p = Profile {

@@ -1,5 +1,25 @@
 # Handover
 
+## Invalid inputs and diagnostic categories, 26 December 2026 UTC
+
+Rounds [103](results/pilot103/README.md) and [104](results/pilot104/README.md)
+finish three families. The latest mixed-release ledger covers 4,493 IDs
+with 3,119 passes, 85 confirmed PartUp issues, 1,229 B and 60 pending.
+Of 724 untested IDs, 194 have complete programs, 275 partial and 255 none.
+
+* The CLI reports invalid straight crossings outside the kernel. Narrowed
+  the harness diagnostic mapping to the exact invalid-region message on
+  direct profiles. Repeated the same nine pilots and expanded. All 23
+  required refusals passed, including four bow ties.
+* Six curved profiles explicitly received unsupported. Reported the
+  classification gap with two independent controls in [PartUp #103](https://github.com/pzfreo/partup/issues/103).
+  No compiler acceptance of a bad solid was observed.
+* Use the new raw-profile mode for round 104. All 27 inputs stopped
+  before compilation. A region difference can discard a bad inner wire.
+  Preserve the original boundaries or leave the mapping open.
+* Latest release check still showed 0.2.5. No full benchmark, CI or push.
+  Prioritise remaining cylinder operands using native Partdown 2 tubes.
+
 ## Round 102, 26 December 2026 UTC
 
 [Ten Partdown 2 passes](results/pilot102/README.md) include three mandatory

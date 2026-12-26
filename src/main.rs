@@ -85,6 +85,7 @@ fn run_cli(ids: &str, dir: &Path, opts: &[String]) -> ResultBox<()> {
     let mut sweep = false;
     let mut cylinder = false;
     let mut curvature = false;
+    let mut raw_profiles = false;
     let mut sweep_path = false;
     let mut replay = None;
     let mut args = opts.iter();
@@ -94,6 +95,7 @@ fn run_cli(ids: &str, dir: &Path, opts: &[String]) -> ResultBox<()> {
             "--sweep" => sweep = true,
             "--cylinder" => cylinder = true,
             "--curvature" => curvature = true,
+            "--raw-profiles" => raw_profiles = true,
             "--sweep-path" => sweep_path = true,
             "--closest" => closest = true,
             "--normals" => normals = true,
@@ -159,6 +161,9 @@ fn run_cli(ids: &str, dir: &Path, opts: &[String]) -> ResultBox<()> {
         if cylinder {
             cmd.push("--cylinder".into());
         }
+        if raw_profiles {
+            cmd.push("--raw-profiles".into());
+        }
         if curvature {
             cmd.push("--curvature".into());
         }
@@ -210,7 +215,7 @@ fn run_request(args: &[String]) -> ResultBox<()> {
         }
         [mode, ids, dir, opts @ ..] if mode == "run" => run_cli(ids, Path::new(dir), opts),
         _ => Err(concat!(
-            "expected run IDS NEW_DIR [--replay DIR] [--step-input] [--normals] [--closest] [--screw] [--sweep] [--sweep-path] [--cylinder] [--curvature] ",
+            "expected run IDS NEW_DIR [--replay DIR] [--step-input] [--normals] [--closest] [--screw] [--sweep] [--sweep-path] [--cylinder] [--curvature] [--raw-profiles] ",
             "or second-opinion RECORDED_DIR NEW_DIR"
         )
         .into()),

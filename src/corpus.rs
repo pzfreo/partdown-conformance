@@ -280,12 +280,8 @@ impl Entry {
         }
         if c.refuse {
             self.request = "make".into();
-            // Region subtraction could silently clip a protruding inner
-            // wire. A raw invalid-wire test needs the original boundaries.
-            if matches!(&c.a,Shape::Prim(brep_conformance::model::Primitive::Extrude{profile,..} |
-                brep_conformance::model::Primitive::Revolve{profile,..}) if profile.loops.len()>1)
-            {
-                return Err("raw multi-loop constructor input".into());
+            if let Shape::Prim(p) = &c.a {
+                crate::partdown::check_raw_profile(p)?;
             }
             d.shape(&c.a, false)?;
             self.add("make", d);

@@ -135,10 +135,11 @@ program sets and three stocks awaiting two-distance chamfers.
 The [paths and matrices](paths-and-matrices.md) account for 145 further B
 requests and [constructors and batches](constructors-and-batches.md)
 account for 117. Three [cap chamfers](../../../results/pilot90/README.md)
-need two distances and a reference face. The assessed total in B is 1,202.
-The inventory now has 3,498 IDs with primary programs. Among 790
-IDs outside the assessed ledger, 233 have primary programs, 282 have partial programs and
-275 still have none. The last two groups need individual triage.
+need two distances and a reference face. [Round 104](../../../results/pilot104/README.md)
+adds 27 invalid requests. The assessed total in B is 1,229.
+The inventory now has 3,498 IDs with primary programs. Among 724
+IDs outside the assessed ledger, 194 have primary programs, 275 have partial programs and
+255 still have none. The last two groups need individual triage.
 
 ## Argument review and version separation, 25 December 2026 UTC
 

@@ -146,6 +146,7 @@ struct Compiler {
     sweep: bool,
     cylinder: bool,
     curvature: bool,
+    raw_profiles: bool,
     sweep_path: bool,
 }
 
@@ -220,6 +221,7 @@ impl Compiler {
         let mut sweep = false;
         let mut cylinder = false;
         let mut curvature = false;
+        let mut raw_profiles = false;
         let mut sweep_path = false;
         let mut replay = None;
         let mut secondary = None;
@@ -245,6 +247,8 @@ impl Compiler {
                 )));
             } else if arg == "--cylinder" {
                 cylinder = true;
+            } else if arg == "--raw-profiles" {
+                raw_profiles = true;
             } else if arg == "--curvature" {
                 curvature = true;
             } else if arg == "--sweep-path" {
@@ -261,7 +265,7 @@ impl Compiler {
                 step_input = true;
             } else {
                 return Err(
-                    "usage: partup-springcraft [--archive DIR] [--replay DIR] [--step-input] [--normals] [--closest] [--screw] [--sweep] [--sweep-path] [--cylinder] [--curvature]"
+                    "usage: partup-springcraft [--archive DIR] [--replay DIR] [--step-input] [--normals] [--closest] [--screw] [--sweep] [--sweep-path] [--cylinder] [--curvature] [--raw-profiles]"
                         .into(),
                 );
             }
@@ -284,6 +288,7 @@ impl Compiler {
             sweep = false;
             cylinder = false;
             curvature = false;
+            raw_profiles = false;
             sweep_path = false;
             for flag in lines {
                 match flag {
@@ -292,6 +297,7 @@ impl Compiler {
                     "Sweep enabled: true" => sweep = true,
                     "Cylinder enabled: true" => cylinder = true,
                     "Curvature enabled: true" => curvature = true,
+                    "Raw profiles: true" => raw_profiles = true,
                     "Sweep path enabled: true" => sweep_path = true,
                     "Closest enabled: true" => closest = true,
                     _ => return Err("unknown recording configuration".into()),
@@ -328,7 +334,12 @@ impl Compiler {
         fs::write(
             root.join("version.txt"),
             format!(
-                "{version}\n{reader_name}\nSTEP input enabled: {step_input}\n{}{}{}{}{}{}{}",
+                "{version}\n{reader_name}\nSTEP input enabled: {step_input}\n{}{}{}{}{}{}{}{}",
+                if raw_profiles {
+                    "Raw profiles: true\n"
+                } else {
+                    ""
+                },
                 if curvature {
                     "Curvature enabled: true\n"
                 } else {
@@ -376,6 +387,7 @@ impl Compiler {
             sweep,
             cylinder,
             curvature,
+            raw_profiles,
             sweep_path,
         })
     }
@@ -398,7 +410,13 @@ impl Compiler {
             if matches!(&recipe, Source::Make(Primitive::Cylinder { .. })) && !self.cylinder {
                 Err("no direct cylinder constructor".into())
             } else {
-                recipe.write(&mut doc, &mut input)
+                let guard = match &recipe {
+                    Source::Make(p) if self.raw_profiles => {
+                        partdown_corpus::partdown::check_raw_profile(p)
+                    }
+                    _ => Ok(()),
+                };
+                guard.and_then(|_| recipe.write(&mut doc, &mut input))
             };
         if let Err(reason) = written {
             if let Some(record) = &prior {
@@ -536,6 +554,21 @@ fn refusal(source: &Source, file: &Path, error: &str) -> R<Export> {
         {
             return Ok(Export::Empty);
         }
+    }
+    // PartUp distinguishes invalid regions from unsupported ones, even
+    // when both messages locate the same type of self-intersection.
+    if matches!(
+        source,
+        Source::Make(Primitive::Extrude { .. } | Primitive::Revolve { .. })
+    ) && let Some(point) = msg
+        .strip_prefix("invalid input: the region crosses itself near (")
+        .and_then(|s| s.strip_suffix(')'))
+        && let Some((x, y)) = point.split_once(", ")
+        && [x, y]
+            .iter()
+            .all(|v| v.parse::<f64>().is_ok_and(f64::is_finite))
+    {
+        return Err(Refusal::invalid(msg));
     }
     // A depth error can include a source line and column. Do not strip
     // coordinates from unrelated diagnostics or accept a parser failure.
@@ -753,6 +786,42 @@ mod tests {
         assert_eq!(input, Some("opaque"));
         assert_eq!(d.finish().matches("import(").count(), 1);
         assert!(d.finish().contains("difference(solid0, solid0)"));
+    }
+
+    #[test]
+    fn crossing_requires_an_explicit_invalid_region_on_a_direct_profile() {
+        let source = Source::Make(Primitive::Extrude {
+            frame: Frame::at([0.; 3]),
+            profile: Profile { loops: vec![] },
+            height: 1.,
+        });
+        let file = Path::new("input.part");
+        let valid = "invalid input: the region crosses itself near (-1.25, 0.5)";
+        let other = Source::Import("input.step".into());
+        for (recipe, msg, kind) in [
+            (&source, valid, Kind::Invalid),
+            (&other, valid, Kind::Unsupported),
+            (
+                &source,
+                "unsupported: the region crosses itself near (-1.25, 0.5)",
+                Kind::Unsupported,
+            ),
+            (
+                &source,
+                "invalid input: the region crosses itself near (NaN, 1)",
+                Kind::Unsupported,
+            ),
+            (
+                &source,
+                "invalid input: the region crosses itself near (0, 1) extra",
+                Kind::Unsupported,
+            ),
+        ] {
+            let err = refusal(recipe, file, &format!("error: input.part: {msg}"))
+                .err()
+                .unwrap();
+            assert_eq!(err.kind, kind);
+        }
     }
 
     #[test]
