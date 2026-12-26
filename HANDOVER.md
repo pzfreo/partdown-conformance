@@ -1,5 +1,21 @@
 # Handover
 
+## Nearly coincident boxes and pending index, 26 December 2026 UTC
+
+[Round 2](results/round2/boxes.md) covers both difference orders on
+the two boxes rotated around their centres. All six shells have closed,
+consistently oriented loops and positive signed volume. Quiddity supplied
+no mass for three reverse shells. OCCT reported negative signed volumes
+for both forward differences. Keep both failures until reader retests.
+
+All 62 pending IDs now have diagnostic links. The [breakdown](results/README.md#pending-diagnostics)
+counts 55 with documented reader faults including the two boxes and
+the horn torus whose extra hit was already explained in pilot 81.
+The earlier count listed the horn separately. Six volume timeouts and
+one tangent void remain to investigate. Next inspect round 82 call 0006
+for the line contact between the cavity and outer face, then isolate
+the slow measurements on rounds 74 and 85. No judge marks changed.
+
 ## Boolean, fillet and annulus classification, 26 December 2026 UTC
 
 [Direct replay](results/chain-points.md) covers the remaining four

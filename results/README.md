@@ -22,7 +22,25 @@ These targeted runs span two releases and do not give a single-release score.
 | A - Documented language limit | 0 | Requires affirmative evidence excluding the operation |
 | B - No public evidence either way | 1,759 | [Case groups and missing semantics](../evidence/discovery/syntax-audit/README.md) |
 | C - Translator gap | 0 | [99 profile or constructor gaps resolved](../evidence/discovery/syntax-audit/README.md#distinguishing-evidence-from-coverage). After [16 single-bend](pilot77/README.md) and [five terminal sweep translations](pilot81/README.md), the final 15 incomplete translations were reviewed as B. |
-| Under review | 62 | [Two ring finishes with reader faults](pilot130/ring-points.md), [two wider crease rounds with reader faults](pilot99/crease.md), [24 spheroids and caps with reader faults](pilot90/mass.md), two near-coincident boxes, [ten fillet classification faults](pilot37/README.md), [four chain and annulus reader faults](chain-points.md), [two ball and rod reader faults](pilot40/README.md), [one tangent turn reader fault](pilot71/README.md), [seven revolutions with reader faults](pilot66/README.md), six volume timeouts, one ray disagreement and one tangent void |
+| Under review | 62 | [55 documented reader faults, six timeouts and one tangent void](#pending-diagnostics) |
+
+### Pending diagnostics
+
+Each of the 62 [case index](cases.csv) rows under review links to its
+diagnosis and original judge report. A reader fault explains a missed
+measurement. It does not certify every operation in the program. Retain
+the primary mark until a reader retest passes the original judge.
+
+| Evidence | Cases | Next check |
+|---|---:|---|
+| [Spheroids and caps](pilot90/mass.md), [nearly coincident boxes](round2/boxes.md) | 24 + 2 | Retest mass properties and any failed point queries |
+| [Ring finishes](pilot130/ring-points.md), [fillets](pilot37/README.md), [chains and annuli](chain-points.md) | 2 + 10 + 4 | Retest point classification |
+| [Ball and rod](pilot40/README.md), [tangent turn](pilot71/README.md), [revolutions](pilot66/README.md) | 2 + 1 + 7 | Retest intersection membership |
+| [Wider creases](pilot99/crease.md), [horn torus](pilot81/README.md) | 2 + 1 | Retest ray crossings and normals |
+| [Fillet timeouts](pilot74/README.md), [twisted sweep timeouts](pilot85/README.md) | 4 + 2 | Isolate slow reader operations on saved STEP files |
+| [Void touching the skin](pilot82/README.md) | 1 | Check the line contact and shell topology |
+
+### Confirmed compiler issues
 
 | PartUp issue | Affected IDs |
 |---|---:|
@@ -259,7 +277,7 @@ issue independently of STEP measurement.
 No expressivity issue was established in these nine families. The other
 4,857 cases were outside these selections.
 
-### Two unresolved measurements
+### Two box measurement failures
 
 For [606d4cb2c19f1ee5](../suite/cases/near-coincident-boxes-606d4cb2c19f1ee5/reverse-difference.part)
 and [e35f8199cf77a812](../suite/cases/near-coincident-boxes-e35f8199cf77a812/reverse-difference.part)
@@ -268,10 +286,10 @@ records unavailable volume and area and two checker issues per case.
 Reproduce with the round2 selection. Calls 0007 in zero-based cases 00012
 and 00032 match the linked programs byte for byte. PartUp exported two
 closed shells per file. Each declares a linear uncertainty of 1e-7 mm.
-The translations are only a few billionths of a millimetre. Quiddity
-returned no mass for at least one solid in each export. Establish whether
-the exported boundaries are defective or the reader cannot resolve them
-before attributing either failure. No empty result was substituted.
+Both inputs rotate the box about its centre by roughly 10⁻⁹ radians.
+The [oriented loop measurements](round2/boxes.md) give positive signed
+volumes for all six shells. Quiddity returned no mass for three reverse
+shells. Preserve both original failures pending a reader retest.
 
 ### Second opinion on the same box exports
 

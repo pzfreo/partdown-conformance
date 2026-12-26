@@ -1938,3 +1938,67 @@ fn chain_and_clearance_witnesses_match_the_paired_steps_and_section_signs() {
         }
     }
 }
+
+#[test]
+fn opposite_box_differences_have_positive_oriented_volumes_despite_reader_failures() {
+    use serde_json::Value;
+    let read = |name: &str| -> Value {
+        serde_json::from_slice(&fs::read(format!("results/round2/{name}.json")).unwrap()).unwrap()
+    };
+    let pairs = read("comparison");
+    let data = read("boxes");
+    let rows = data.as_array().unwrap();
+    assert_eq!(rows.len(), 4);
+    let mut missing = 0;
+    for (i, pair) in pairs["cases"].as_array().unwrap().iter().enumerate() {
+        assert_eq!(pair["quiddity"]["outcome"], "fail");
+        assert_eq!(pair["occt"]["outcome"], "fail");
+        let mut volumes = [0.; 2];
+        for (j, call) in ["0006", "0007"].iter().enumerate() {
+            let r = &rows[2 * i + j];
+            assert_eq!(r["id"], pair["id"]);
+            assert_eq!(r["call"], *call);
+            let export = &pair["exports"][*call];
+            assert_eq!(r["sha256"], export["sha256"]);
+            let shells = r["shells"].as_array().unwrap();
+            assert_eq!(shells.len(), j + 1);
+            for shell in shells {
+                let v = shell["signed_volume"].as_f64().unwrap();
+                assert!(v > 0.);
+                volumes[j] += v;
+                let euler = shell["vertices"].as_i64().unwrap() + shell["faces"].as_i64().unwrap()
+                    - shell["edges"].as_i64().unwrap();
+                assert_eq!(euler, if j == 0 { 0 } else { 2 });
+                assert!(
+                    shell["orientation_disagreements"]
+                        .as_array()
+                        .unwrap()
+                        .is_empty()
+                );
+                for k in [
+                    "max_plane_residual",
+                    "max_line_residual",
+                    "max_difference_residual",
+                ] {
+                    assert!(shell[k].as_f64().unwrap() < 3e-15);
+                }
+            }
+            // Recorded numerical agreement only. These checks do not score a case.
+            assert!((volumes[j] - r["first_order_volume"].as_f64().unwrap()).abs() < 1e-13);
+            let occt = r["occt"]["signed_volume"].as_f64().unwrap();
+            let quiddity = r["quiddity_solids"].as_array().unwrap();
+            assert_eq!(quiddity.len(), shells.len());
+            if j == 0 {
+                assert!(occt < 0. && export["occt"].is_null());
+                assert_eq!(quiddity[0], export["quiddity"]);
+            } else {
+                assert!(export["quiddity"].is_null() && quiddity.contains(&Value::Null));
+                missing += quiddity.iter().filter(|s| s.is_null()).count();
+                assert!(occt > 0. && occt < volumes[j] / 3.);
+                assert_eq!(r["occt"]["signed_volume"], export["occt"][0]);
+            }
+        }
+        assert!((volumes[0] - volumes[1]).abs() < 1e-13);
+    }
+    assert_eq!(missing, 3);
+}
