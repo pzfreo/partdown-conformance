@@ -1,0 +1,8 @@
+partdown 3
+part "Springcraft" {
+  sketch plan on xz {
+    outline = path([0 mm, -3.7888456559676476 mm], arc([0 mm, 3.7888456559676476 mm], through: [3.7888456559676476 mm, 0 mm]))
+  }
+  stock = revolve(plan, axis: y)
+  hollow = shell(wall: 0.8497089784198018 mm)
+}

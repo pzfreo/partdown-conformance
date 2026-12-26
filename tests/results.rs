@@ -1058,3 +1058,83 @@ fn quarter_turn_classification_is_bound_to_the_same_export() {
     assert_eq!(case["b"]["size"], serde_json::json!([24.0, 24.0, 24.0]));
     assert!(local("b").iter().all(|&v| v > 0. && v < 24.));
 }
+
+#[test]
+fn refused_shells_after_fillets_and_bores_have_interior_cap_points() {
+    use brep_conformance::generate::{self, Act, Step};
+    let witnesses: BTreeMap<_, _> = generate::cases(1)
+        .into_iter()
+        .filter(|c| c.family == "chain-shell-after-fillet")
+        .map(|c| {
+            let Step::Act(f) = c.exact.chain.as_ref().unwrap().last().unwrap() else {
+                panic!("{}", c.id)
+            };
+            assert_eq!(f.act, Act::Shell);
+            assert_eq!(f.points.len(), 1);
+            (c.id, f.points[0])
+        })
+        .collect();
+    let mut counts = [0; 2];
+    for case in ["pilot78", "round78"].into_iter().flat_map(recorded_cases) {
+        if case["outcome"] != "refused" {
+            continue;
+        }
+        assert!(
+            case["why"]
+                .as_str()
+                .unwrap()
+                .ends_with("failed: kernel: missing planar shell opening at witness")
+        );
+        let stock = &case["a"];
+        let id = case["id"].as_str().unwrap();
+        let (name, point) = if case["family"] == "chain-shell-after-fillet" {
+            let dims: [f64; 3] = serde_json::from_value(stock["size"].clone()).unwrap();
+            let [w, d, h] = dims;
+            let source = fs::read_to_string(format!("suite/cases/{id}/step-01.part")).unwrap();
+            let line = source.lines().find(|s| s.contains(" = fillet(")).unwrap();
+            assert_eq!(line.matches("edges(near:").count(), 4);
+            let r = line
+                .rsplit_once(", ")
+                .unwrap()
+                .1
+                .strip_suffix(')')
+                .unwrap()
+                .parse::<f64>()
+                .unwrap();
+            assert!(r > 0. && r < w.min(d) / 2.);
+            counts[0] += 1;
+            // The generated witness uses the original dimensions. The
+            // box is derived from rounded-profile bounds, which can differ
+            // by one rounding step. Prove strict clearance from all corners.
+            let [x, y, z] = witnesses[id];
+            assert!(r < x && x < w - r && r < y && y < d - r);
+            assert_eq!(z, h);
+            ("step-02", witnesses[id])
+        } else {
+            assert_eq!(case["family"], "shells-open-at-two-faces");
+            let bore = &stock["profile"][1][0]["arc"];
+            assert_eq!(bore["center"], serde_json::json!([5., 2.]));
+            assert_eq!(bore["radius"], 1.);
+            assert_eq!(stock["height"], 2.);
+            let frame = &stock["frame"];
+            let p: [f64; 3] = serde_json::from_value(case["feature"]["points"][0].clone()).unwrap();
+            for (i, x) in p.iter().enumerate() {
+                let at = |key: &str| frame[key][i].as_f64().unwrap();
+                let expected = at("origin") + at("x") + at("y") + 2. * at("z");
+                assert!((x - expected).abs() < 1e-12);
+            }
+            counts[1] += 1;
+            ("edit", p)
+        };
+        let file = fs::read_to_string(format!("suite/cases/{id}/{name}.part")).unwrap();
+        let coords = file
+            .split_once(".near(")
+            .unwrap()
+            .1
+            .split_once("), wall:")
+            .unwrap()
+            .0;
+        assert_eq!(serde_json::from_str::<[f64; 3]>(coords).unwrap(), point);
+    }
+    assert_eq!(counts, [20, 3]);
+}

@@ -1,0 +1,7 @@
+partdown 2
+part "Tray with corner fillets" {
+  sketch plan on xy { outline = rect(16, 12) }
+  body = extrude(plan, 6)
+  rounded = fillet(edges(near: [8, 6, 3]) + edges(near: [-8, 6, 3]) + edges(near: [-8, -6, 3]) + edges(near: [8, -6, 3]), 2)
+  tray = shell(open: rounded.near([0, 0, 6]), wall: 1)
+}

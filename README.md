@@ -11,23 +11,23 @@ different releases. None of those results carry over.
 
 | Case status | IDs |
 |---|---:|
-| Primary Partdown programs supplied | 3,384 |
+| Primary Partdown programs supplied | 3,400 |
 | Only stock or an earlier step supplied | 887 |
-| No program supplied | 946 |
+| No program supplied | 930 |
 | Total | 5,217 |
 
-These are source counts. The 16,921 files include separate operands, Boolean
+These are source counts. The 17,021 files include separate operands, Boolean
 orders, changed placements and intermediate programs. A supplied program can
 still fail, be declined by PartUp, or need unavailable measurements.
 All 163 [STEP import cases](results/partup-025.md) passed on PartUp 0.2.5,
 including 33 NIST files. The NIST checks cover import and solid validity.
 
 [Reviewed outcomes](results/README.md) follow the [case review rules](AGENTS.md#case-outcomes).
-Of 3,743 assessed cases, 2,763 passed review, 29 reproduce two
+Of 3,832 assessed cases, 2,829 passed review, 52 reproduce three
 PartUp issues and 921 have [insufficient evidence](evidence/discovery/syntax-audit/README.md). Thirty
-remain under investigation and 1,474 are untested. [Family counts](results/families.csv)
+remain under investigation and 1,385 are untested. [Family counts](results/families.csv)
 combine the latest evidence per ID across 0.2.4 and 0.2.5. The [0.2.5 verification](results/partup-025.md)
-covers 245 previous compiler issues. Rounds 34–74 add 1,198 new cases
+covers 245 previous compiler issues. Rounds 34–78 add 1,287 new cases
 on that release. This includes 528 [unsupported requests](evidence/operation-gaps.md)
 and 24 [lofts with creased joins](results/pilot44/README.md) that the
 available judge checks did not detect.
@@ -154,7 +154,7 @@ failures or unsupported cases. Inspect the case outcomes.
   flag also activates optional normal checks in other families. Earlier
   selections omit it. For round 67 use both `--normals` and `--closest`
   to measure nearest points. Round 68 uses the same two flags. Add
-  `--screw` for rounds 69–74. Replay checks
+  `--screw` for rounds 69–76. From round 77 also add `--sweep`. Replay checks
   that the capability flags match the original report.
 * Quiddity checks exported solids, volume, area, centroid, inertia, bounds,
   ray hits and point classification. The harness aggregates measurements

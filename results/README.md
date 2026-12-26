@@ -2,24 +2,25 @@
 
 ## Current position
 
-**3,743 assessed cases, including 220 complete families and six tangent-to-axis cases.** All cases passed in
-129 families. The [family table](families.csv) accounts for every ID,
-including the 1,474 still untested. Rebuild with
+**3,832 assessed cases, including 231 complete families, six tangent-to-axis cases and six general sweeps.** All cases passed in
+138 families. The [family table](families.csv) accounts for every ID,
+including the 1,385 still untested. Rebuild with
 `cargo run --locked --release --example status >results/families.csv`.
 These selections are deliberate and cannot predict the full-suite score.
 
 | Reviewed outcome | Cases | Evidence |
 |---|---:|---|
-| Pass | 2,763 | Original checks including required and permitted refusals |
-| PartUp issue | 29 | Two reproducible limitations |
+| Pass | 2,829 | Original checks including required and permitted refusals |
+| PartUp issue | 52 | Three reproducible limitations |
 | A - Documented language limit | 0 | Requires affirmative evidence excluding the operation |
 | B - No public evidence either way | 921 | [Case groups and missing semantics](../evidence/discovery/syntax-audit/README.md) |
-| C - Translator gap | 0 | [99 profile or constructor gaps resolved](../evidence/discovery/syntax-audit/README.md#distinguishing-evidence-from-coverage). Another 936 incomplete translations await triage. |
+| C - Translator gap | 0 | [99 profile or constructor gaps resolved](../evidence/discovery/syntax-audit/README.md#distinguishing-evidence-from-coverage). After [16 sweep translations](pilot77/README.md), 920 incomplete translations await triage. |
 | Under review | 30 | Two near-coincident boxes, 17 classification disagreements, seven unresolved revolutions and four volume timeouts |
 
 | PartUp issue | Affected IDs |
 |---|---:|
 | [#97 Shell opening](https://github.com/pzfreo/partup/issues/97) | 24 |
+| [#101 Bored and filleted caps](https://github.com/pzfreo/partup/issues/101) | 23 |
 | [#96 Empty intermediate Booleans](https://github.com/pzfreo/partup/issues/96) | 5 |
 
 A, B and C describe reviewed requests. The inventory's `unsupported`
@@ -27,10 +28,10 @@ column records the first serializer obstacle. Some requests there are
 still untested. A missing program alone assigns no label. Raw Springcraft
 verdicts remain unchanged, including the 24 raw loft passes reviewed as B.
 
-The latest raw marks are 2,787 passes, 26 failures, four timeouts, 897 unsupported
-and 29 refused. [PartUp 0.2.5](partup-025.md) passed 216 of the 245
+The latest raw marks are 2,853 passes, 26 failures, four timeouts, 897 unsupported
+and 52 refused. [PartUp 0.2.5](partup-025.md) passed 216 of the 245
 previous compiler issue cases, including all STEP imports, parallel lofts
-and placed revolutions in those selections. Rounds 34–74 add 1,198 cases on 0.2.5.
+and placed revolutions in those selections. Rounds 34–78 add 1,287 cases on 0.2.5.
 Of the raw passes, 24 [smooth lofts](pilot44/README.md) have measurable
 creases at interior sections. Q11 was skipped. These cases remain in
 group B pending evidence for smooth interpolation.
@@ -135,6 +136,10 @@ presuming the cause. Timings are incidental and vary across machines.
 | [Pilot 72](pilot72/README.md) and [expansion](round72/selection.ids) | Elliptical feet, bores and curvature limits | 9 + 2 |
 | [Pilot 73](pilot73/selection.ids) and [expansion](round73/selection.ids) | Square hole in ball, crossing and valley rounds | 9 + 13 |
 | [Pilot 74](pilot74/README.md) and [expansion](round74/selection.ids) | Off-axis pairs, changing convexity and pipe tees | 9 + 17 |
+| [Pilot 75](pilot75/selection.ids) and [expansion](round75/selection.ids) | Hole mouths and drafted rims | 9 + 9 |
+| [Pilot 76](pilot76/selection.ids) and [expansion](round76/selection.ids) | Valley walls, leaning cylinders and bores | 9 + 9 |
+| [Pilot 77](pilot77/README.md) and [expansion](round77/selection.ids) | Single-bend sweeps and bend limits | 9 + 7 |
+| [Pilot 78](pilot78/README.md) and [expansion](round78/selection.ids) | Shells after fillets, multiple openings and steps | 9 + 28 |
 
 Round 44 corrected a [loop-order translation error](pilot44/README.md).
 All eight holed sections passed after correction. Rounds 45–65 document

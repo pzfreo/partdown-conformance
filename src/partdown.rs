@@ -285,6 +285,44 @@ impl Document {
                 let plan = self.sketch(profile, frame, false, 0., 0)?;
                 Ok(self.feature(format!("extrude({plan}, {height})")))
             }
+            Primitive::Sweep {
+                frame,
+                profile,
+                path,
+            } => {
+                use brep_protocol::model::{
+                    PathSeg::{Arc, Line},
+                    add, scale,
+                };
+                let [
+                    Line { length: a },
+                    Arc { radius, angle },
+                    Line { length: b },
+                ] = path.as_slice()
+                else {
+                    return Err("sweep needs a single bend between straight legs".into());
+                };
+                if !(*angle > 0.
+                    && *angle < std::f64::consts::PI
+                    && *a > 0.
+                    && *b > 0.
+                    && *radius > 0.)
+                {
+                    return Err("unsupported sweep bend dimensions".into());
+                }
+                // Partdown takes the intersection of the two tangents.
+                // Each tangent point is R tan(angle/2) from this corner.
+                let (sin, cos) = angle.sin_cos();
+                let setback = radius * (angle / 2.).tan();
+                let corner = add(frame.origin, scale(frame.z, a + setback));
+                let outgoing = add(scale(frame.x, sin), scale(frame.z, cos));
+                let end = add(corner, scale(outgoing, b + setback));
+                let plan = self.sketch(profile, frame, false, 0., 0)?;
+                let stations = [frame.origin, corner, end].map(vector).join(", ");
+                Ok(self.feature(format!(
+                    "sweep({plan}, along: [{stations}], bend: {radius})"
+                )))
+            }
             Primitive::Screw {
                 frame,
                 profile,
@@ -559,6 +597,47 @@ mod tests {
         }
         assert!(wire(&segments).is_err());
     }
+    #[test]
+    fn sweep_corner_uses_world_tangents_and_one_radius() {
+        use brep_protocol::model::PathSeg::{Arc, Line};
+        let frame = Frame {
+            origin: [1., 2., 3.],
+            x: [0., 1., 0.],
+            y: [0., 0., 1.],
+            z: [1., 0., 0.],
+        };
+        let mut sweep = Primitive::Sweep {
+            frame,
+            profile: Profile {
+                loops: vec![circle([0., 0.], 1., true)],
+            },
+            path: vec![
+                Line { length: 10. },
+                Arc {
+                    radius: 5.,
+                    angle: TAU / 4.,
+                },
+                Line { length: 10. },
+            ],
+        };
+        let mut d = Document::default();
+        d.direct(&sweep).unwrap();
+        assert!(
+            d.finish()
+                .contains("sweep(plan0_0, along: [[1, 2, 3], [16, 2, 3], [16, 17, 3]], bend: 5)")
+        );
+        if let Primitive::Sweep { path, .. } = &mut sweep {
+            path.push(Arc {
+                radius: 3.,
+                angle: TAU / 4.,
+            });
+            path.push(Line { length: 10. });
+        }
+        let before = d.finish();
+        assert!(d.direct(&sweep).is_err());
+        assert_eq!(before, d.finish());
+    }
+
     #[test]
     fn screw_uses_pitch_per_turn_and_original_spindle() {
         let mut d = Document::default();

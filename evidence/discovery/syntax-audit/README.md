@@ -21,11 +21,11 @@ request still requires a test, and an untested ID has no judge verdict.
 
 ## Edges first
 
-| Historical reason | Direct selector present | Verified passes through round 74 | Timeouts | Awaiting test |
+| Historical reason | Direct selector present | Verified passes through round 78 | Timeouts | Awaiting test |
 |---|---:|---:|---:|---:|
-| Need aligned arms | 187 | 102 | 1 | 84 |
-| Edge selection on a composite | 142 | 75 | 3 | 64 |
-| Nonpolygonal edge selection | 124 | 94 | 0 | 30 |
+| Need aligned arms | 187 | 117 | 1 | 69 |
+| Edge selection on a composite | 142 | 84 | 3 | 55 |
+| Nonpolygonal edge selection | 124 | 106 | 0 | 18 |
 
 Each of the 453 IDs has a file with `edges(near: …)`. The current body
 determines the selected edge. The point comes from Springcraft. No
@@ -33,8 +33,8 @@ aligned-box decomposition, polygonal approximation or construction
 history lookup is required. A sum of selections passes multiple witnesses
 to one finish. [Round 68](../../../results/pilot68/README.md) verified
 all 26 cases of three families. [Round 70](../../../results/pilot70/README.md)
-added 17 passes for a total of 227. Rounds 73 and 74 bring the total to
-271 passes, four volume timeouts and 178 untested. The [argument audit](../../../tests/selectors.rs)
+added 17 passes for a total of 227. Rounds 73–76 bring the total to
+307 passes, four volume timeouts and 142 untested. The [argument audit](../../../tests/selectors.rs)
 checked all 1,000 points and 548 sizes exactly, including 179 multiple-edge
 edits. A selector alone cannot specify an
 independent second setback, a varying radius or the surface of a G2 blend.

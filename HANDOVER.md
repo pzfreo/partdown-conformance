@@ -1,5 +1,39 @@
 # Handover
 
+## Through round 78, 26 December 2026 UTC
+
+[Round 78](results/pilot78/README.md) adds 14 passes and 23 refusals
+on planar shell openings. Both independent controls reproduced the
+diagnostic with PartUp 0.2.5. Filed [#101](https://github.com/pzfreo/partup/issues/101).
+Round 76 also passed all nine expansion cases. Rounds 75–76 matched
+all 80 primary programs. Of 453 historical edge cases, 307 passed,
+four timed out and 142 are untested.
+
+3,832 assessed, 2,829 passes, 52 compiler issues, 921 B, 30 pending,
+1,385 untested. The ledger combines 0.2.4 and 0.2.5. No full run, CI
+or push. Next try shell-inside-its-limit, shell-past-its-limit and
+shell-round-an-inside-corner. Follow up the 24 general sweeps by grouping
+paths ending on a tangent point separately from unequal successive bends.
+Keep the CLI probes for version 3 out of all Partdown 2 totals.
+
+## Single-bend sweeps, 26 December 2026 UTC
+
+[Round 77](results/pilot77/README.md) resolves 16 missing Partdown 2
+translations using the documented sweep command. All passed, including
+four required refusals. Use --sweep in addition to the existing flags
+from round 77. There are 3,400 complete sets and 17,021 primary files.
+The 24 remaining general sweeps need a terminal bend or multiple bends.
+Round 75 passed all 18 hole-mouth and drafted-box cases. Round 76
+passed all nine pilots and the expansion is recorded separately.
+
+## Closed shells, 26 December 2026 UTC
+
+[Version 3 fallback](pilots/v3/README.md) now has 18 CLI probes across
+six families. PartUp 0.2.5 rejected all nine closed shells and the
+sphere control for missing open. Filed [#100](https://github.com/pzfreo/partup/issues/100).
+The example establishes the spelling. Inward direction and geometry
+still need confirmation. No language version 3 judge mark is counted.
+
 ## Partdown 3 fallback pilots, 25 December 2026 UTC
 
 Use Partdown 2 first under the revised [policy](AGENTS.md). Track version

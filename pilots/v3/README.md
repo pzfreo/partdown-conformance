@@ -1,7 +1,7 @@
 # Partdown 3 fallback pilots
 
-Partdown 2 remains the first choice. These [nine CLI probes](outcomes.csv) have no
-Springcraft marks. Three overlap the original 891. The six others extend
+Partdown 2 remains the first choice. These [18 CLI probes](outcomes.csv) have no
+Springcraft marks. Three overlap the original 891. The 15 others extend
 the investigation to different sections. Do not add them to Partdown 2
 counts. Compare by Springcraft ID and language version.
 
@@ -33,16 +33,43 @@ contact positions as well. The [control](control/plate.part) distinguishes
 the two conventions by top dimensions and volume as explained in
 [PartUp #99](https://github.com/pzfreo/partup/issues/99).
 
-PartUp 0.2.5 rejected all nine at line 7 with expected "run_on".
+PartUp 0.2.5 rejected all nine chamfers at line 7 with expected "run_on".
 The control using only named faces gave expected ")" at line 5.
 Keep the composition provisional pending compiler support and independent
 confirmation. Do not expand the other 34 requests yet.
 
 ~~~sh
-cargo run --release --locked --example chamfers_v3 -- target/v3
-diff -ru pilots/v3/chamfers target/v3
-for file in target/v3/*.part pilots/v3/control/plate.part
+cargo run --release --locked --example pilots_v3 -- target/v3
+diff -ru pilots/v3/chamfers target/v3/chamfers
+diff -ru pilots/v3/shells target/v3/shells
+for file in target/v3/*/*.part pilots/v3/control/*.part
 do
   "$PARTUP" build "$file" -o "target/v3/$(basename "$file" .part).step"
 done
 ~~~
+
+## Closed shells
+
+| Family | Requests | Version 3 probes | STEP produced |
+|---|---:|---:|---:|
+| ball-shells | 4 | 3 | 0 |
+| cone-shells-closed | 4 | 3 | 0 |
+| frustum-shells-closed | 6 | 3 | 0 |
+
+The [version 2 reference](https://github.com/pzfreo/partup/blob/1c9884b5c9ca3851a5b67282f9b3f691965f129f/docs/guide/partdown-2/reference/drilling.md)
+(25 December 2026, Apache-2.0) specifies an opening. All 20 shell calls
+in the version 2 argument review supply one. The [version 3 egg](https://github.com/qiaob/3d-resources/blob/dfeb3f64b5474cdd85e5fc1255598ecbba57eb80/print/articulated/dance-spider-robot/source/egg.part.txt#L7)
+(25 December 2026, MIT) uses wall alone before later cuts. See also
+[an XZ arc](https://github.com/123avihai-collab/House-3d/blob/13a70e0ba16016213d6ffe520227f8871219bc84/tools/plumbing/pexgol-3d/elbow_male_20.part.txt#L8)
+(25 December 2026, licence unidentified). Accessed 25 December 2026 UTC.
+
+The generator preserves the original profile, with XZ shorthand for
+the explicit frame whose local axes are +X and +Z. The local Y axis
+is world Z. The requested thickness is positive and the opening list
+is empty. Springcraft requires inward thickness. The public egg's
+direction remains unconfirmed. PartUp 0.2.5 rejected all nine calls
+at 7:18 with expected "open". See [PartUp #100](https://github.com/pzfreo/partup/issues/100)
+and the [sphere control](control/ball.part). An inward millimetre on
+a sphere of radius 5 mm gives a cavity of radius 4 mm, volume of
+material 244π/3 mm³ and area 164π mm². Verify both radii before
+expansion. The other 23 missing closed shells involve different stocks.
