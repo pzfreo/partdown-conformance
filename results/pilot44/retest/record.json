@@ -1,0 +1,3585 @@
+{
+  "calibration_ms": 182.416682,
+  "cases": [
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            -1.3037972372755222,
+            -3.9435679500589114,
+            0.5775956265138973
+          ],
+          "x": [
+            0.9852804633598353,
+            -0.050248499363556846,
+            -0.1633936866379446
+          ],
+          "y": [
+            0.16911837979916408,
+            0.14714244734204818,
+            0.9745501905003653
+          ],
+          "z": [
+            -0.02492753769496492,
+            -0.9878381388172373,
+            0.15347452349677737
+          ]
+        },
+        "height": 7.283230268886812,
+        "kind": "extrude",
+        "profile": [
+          [
+            {
+              "line": [
+                [
+                  12.0,
+                  12.0
+                ],
+                [
+                  -12.0,
+                  12.0
+                ]
+              ]
+            },
+            {
+              "line": [
+                [
+                  -12.0,
+                  12.0
+                ],
+                [
+                  -12.0,
+                  -12.0
+                ]
+              ]
+            },
+            {
+              "line": [
+                [
+                  -12.0,
+                  -12.0
+                ],
+                [
+                  12.0,
+                  -12.0
+                ]
+              ]
+            },
+            {
+              "line": [
+                [
+                  12.0,
+                  -12.0
+                ],
+                [
+                  12.0,
+                  12.0
+                ]
+              ]
+            }
+          ],
+          [
+            {
+              "arc": {
+                "center": [
+                  0.0,
+                  0.0
+                ],
+                "radius": 6.0,
+                "start": 0.0,
+                "sweep": -6.283185307179586
+              }
+            }
+          ]
+        ]
+      },
+      "asset": "8e60dc58118828f1",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            -1.3037972372755222,
+            -3.9435679500589114,
+            0.5775956265138973
+          ],
+          "x": [
+            0.9852804633598353,
+            -0.050248499363556846,
+            -0.1633936866379446
+          ],
+          "y": [
+            0.16911837979916408,
+            0.14714244734204818,
+            0.9745501905003653
+          ],
+          "z": [
+            -0.02492753769496492,
+            -0.9878381388172373,
+            0.15347452349677737
+          ]
+        },
+        "height": 7.283230268886812,
+        "kind": "extrude",
+        "profile": [
+          [
+            {
+              "line": [
+                [
+                  12.0,
+                  12.0
+                ],
+                [
+                  -12.0,
+                  12.0
+                ]
+              ]
+            },
+            {
+              "line": [
+                [
+                  -12.0,
+                  12.0
+                ],
+                [
+                  -12.0,
+                  -12.0
+                ]
+              ]
+            },
+            {
+              "line": [
+                [
+                  -12.0,
+                  -12.0
+                ],
+                [
+                  12.0,
+                  -12.0
+                ]
+              ]
+            },
+            {
+              "line": [
+                [
+                  12.0,
+                  -12.0
+                ],
+                [
+                  12.0,
+                  12.0
+                ]
+              ]
+            }
+          ],
+          [
+            {
+              "arc": {
+                "center": [
+                  0.0,
+                  0.0
+                ],
+                "radius": 6.0,
+                "start": 0.0,
+                "sweep": -6.283185307179586
+              }
+            }
+          ]
+        ]
+      },
+      "checks": [
+        {
+          "clause": "Q1",
+          "counts": [],
+          "detail": "",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "Q2",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B3",
+          "counts": [],
+          "detail": "|loft ∪ box| + |loft ∩ box| − |loft| − |box| = 0.000e0; volume off by 0.000e0 of 4.064e-3 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.004063645282178505,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B4",
+          "counts": [],
+          "detail": "|loft ∖ box| + |loft ∩ box| − |loft| = 4.547e-13; volume off by 4.547e-13 of 4.064e-3 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.004063645282178505,
+              "error": 4.547473508864641e-13,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B4",
+          "counts": [],
+          "detail": "|box ∖ loft| + |loft ∩ box| − |box| = -4.547e-13; volume off by -4.547e-13 of 4.064e-3 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.004063645282178505,
+              "error": -4.547473508864641e-13,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B12",
+          "counts": [],
+          "detail": "moved loft ∩ moved box against loft ∩ box moved; first moment off by 4.547e-12 of 1.551e-1 mm⁴ allowed; second moment off by 4.366e-11 of 5.923e0 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.15514739050434753,
+              "error": 4.547473508864641e-12,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 5.923428623525007,
+              "error": 4.3655745685100555e-11,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B20",
+          "counts": [],
+          "detail": "loft ∩ box twice: volumes 842.856674355463 and 842.856674355463, areas 750.0424009095359 and 750.0424009095359",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "Q7",
+          "counts": [
+            {
+              "count": "outline points off the boundary",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "0 outline points off the boundary, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "the loft against the prism of its sections; volume off by 1.819e-12 of 1.903e-3 mm³ allowed; area off by 2.274e-13 of 1.900e-3 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.0019029381739377419,
+              "error": 1.8189894035458565e-12,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.00189956774724032,
+              "error": 2.2737367544323206e-13,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "0 of 4096 points placed differently; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": true,
+      "family": "lofts-equal-holed-sections",
+      "id": "lofts-equal-holed-sections-274733b32b288113",
+      "kind": "exact",
+      "ops": [
+        {
+          "area": 1899.5667472403204,
+          "ms": 30.414877,
+          "op": "loft_through",
+          "outcome": "done",
+          "volume": 3371.4266974218513
+        },
+        {
+          "area": 1899.5667472403204,
+          "ms": 11.771652000000001,
+          "op": "loft",
+          "outcome": "done",
+          "volume": 3371.4266974218513
+        },
+        {
+          "area": 2156.9938161332084,
+          "ms": 2.093756,
+          "op": "box",
+          "outcome": "done",
+          "volume": 3713.292107554727
+        },
+        {
+          "area": 3306.518162463994,
+          "ms": 213.173709,
+          "op": "loft ∪ box",
+          "outcome": "done",
+          "volume": 6241.862130621115
+        },
+        {
+          "area": 750.0424009095359,
+          "ms": 237.020276,
+          "op": "loft ∩ box",
+          "outcome": "done",
+          "volume": 842.856674355463
+        },
+        {
+          "area": 1699.825774529696,
+          "ms": 185.095098,
+          "op": "loft ∖ box",
+          "outcome": "done",
+          "volume": 2528.570023066389
+        },
+        {
+          "area": 2356.7347888434592,
+          "ms": 160.262192,
+          "op": "box ∖ loft",
+          "outcome": "done",
+          "volume": 2870.4354331992636
+        },
+        {
+          "area": 750.0424009095359,
+          "ms": 155.849636,
+          "op": "loft ∩ box again",
+          "outcome": "done",
+          "volume": 842.856674355463
+        },
+        {
+          "area": 750.0424006926067,
+          "ms": 228.152685,
+          "op": "moved loft ∩ moved box",
+          "outcome": "done",
+          "volume": 842.8566743554627
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "sound": true,
+      "step_ms": null,
+      "test": "constructions/loft-through-sections-with-holes",
+      "time_ms": 1223.833881
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            -1.4623677439336347,
+            -1.0239136314504549,
+            4.340320824646724
+          ],
+          "x": [
+            0.5496467602252035,
+            0.835050788385727,
+            0.02405451704593725
+          ],
+          "y": [
+            0.5007264191019674,
+            -0.3523631693113314,
+            0.7906410374665578
+          ],
+          "z": [
+            0.6687013475291181,
+            -0.42252855256094785,
+            -0.611807265471318
+          ]
+        },
+        "height": 7.5361255627144175,
+        "kind": "extrude",
+        "profile": [
+          [
+            {
+              "line": [
+                [
+                  12.0,
+                  -12.0
+                ],
+                [
+                  12.0,
+                  12.0
+                ]
+              ]
+            },
+            {
+              "line": [
+                [
+                  12.0,
+                  12.0
+                ],
+                [
+                  -12.0,
+                  12.0
+                ]
+              ]
+            },
+            {
+              "line": [
+                [
+                  -12.0,
+                  12.0
+                ],
+                [
+                  -12.0,
+                  -12.0
+                ]
+              ]
+            },
+            {
+              "line": [
+                [
+                  -12.0,
+                  -12.0
+                ],
+                [
+                  12.0,
+                  -12.0
+                ]
+              ]
+            }
+          ],
+          [
+            {
+              "arc": {
+                "center": [
+                  -6.0,
+                  0.0
+                ],
+                "radius": 3.0,
+                "start": 0.0,
+                "sweep": -6.283185307179586
+              }
+            }
+          ],
+          [
+            {
+              "arc": {
+                "center": [
+                  6.0,
+                  0.0
+                ],
+                "radius": 3.0,
+                "start": 0.0,
+                "sweep": -6.283185307179586
+              }
+            }
+          ]
+        ]
+      },
+      "asset": "c4cfbf4242cd43e7",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            -1.4623677439336347,
+            -1.0239136314504549,
+            4.340320824646724
+          ],
+          "x": [
+            0.5496467602252035,
+            0.835050788385727,
+            0.02405451704593725
+          ],
+          "y": [
+            0.5007264191019674,
+            -0.3523631693113314,
+            0.7906410374665578
+          ],
+          "z": [
+            0.6687013475291181,
+            -0.42252855256094785,
+            -0.611807265471318
+          ]
+        },
+        "height": 7.5361255627144175,
+        "kind": "extrude",
+        "profile": [
+          [
+            {
+              "line": [
+                [
+                  12.0,
+                  -12.0
+                ],
+                [
+                  12.0,
+                  12.0
+                ]
+              ]
+            },
+            {
+              "line": [
+                [
+                  12.0,
+                  12.0
+                ],
+                [
+                  -12.0,
+                  12.0
+                ]
+              ]
+            },
+            {
+              "line": [
+                [
+                  -12.0,
+                  12.0
+                ],
+                [
+                  -12.0,
+                  -12.0
+                ]
+              ]
+            },
+            {
+              "line": [
+                [
+                  -12.0,
+                  -12.0
+                ],
+                [
+                  12.0,
+                  -12.0
+                ]
+              ]
+            }
+          ],
+          [
+            {
+              "arc": {
+                "center": [
+                  -6.0,
+                  0.0
+                ],
+                "radius": 3.0,
+                "start": 0.0,
+                "sweep": -6.283185307179586
+              }
+            }
+          ],
+          [
+            {
+              "arc": {
+                "center": [
+                  6.0,
+                  0.0
+                ],
+                "radius": 3.0,
+                "start": 0.0,
+                "sweep": -6.283185307179586
+              }
+            }
+          ]
+        ]
+      },
+      "checks": [
+        {
+          "clause": "Q1",
+          "counts": [],
+          "detail": "",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "Q2",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B3",
+          "counts": [],
+          "detail": "|loft ∪ box| + |loft ∩ box| − |loft| − |box| = 4.093e-12; volume off by 4.093e-12 of 4.226e-3 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0042263725933949945,
+              "error": 4.092726157978177e-12,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B4",
+          "counts": [],
+          "detail": "|loft ∖ box| + |loft ∩ box| − |loft| = 5.002e-12; volume off by 5.002e-12 of 4.226e-3 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0042263725933949945,
+              "error": 5.002220859751105e-12,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B4",
+          "counts": [],
+          "detail": "|box ∖ loft| + |loft ∩ box| − |box| = 0.000e0; volume off by 0.000e0 of 4.226e-3 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0042263725933949945,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B12",
+          "counts": [],
+          "detail": "moved loft ∩ moved box against loft ∩ box moved; first moment off by 7.276e-11 of 3.792e-1 mm⁴ allowed; second moment off by 3.027e-9 of 3.403e1 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.37923507427765973,
+              "error": 7.275957614183426e-11,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 34.02900203052231,
+              "error": 3.026798367500305e-9,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B20",
+          "counts": [],
+          "detail": "loft ∩ box twice: volumes 978.6626158612844 and 978.6626158612844, areas 861.7781628317866 and 861.7781628317866",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "Q7",
+          "counts": [
+            {
+              "count": "outline points off the boundary",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "0 outline points off the boundary, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "the loft against the prism of its sections; volume off by 1.364e-12 of 2.050e-3 mm³ allowed; area off by 4.547e-13 of 2.046e-3 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.0020503906094070426,
+              "error": 1.3642420526593924e-12,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.0020464769589435975,
+              "error": 4.547473508864641e-13,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "0 of 4096 points placed differently; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "lofts-equal-holed-sections",
+      "id": "lofts-equal-holed-sections-72995359e2016b83",
+      "kind": "exact",
+      "ops": [
+        {
+          "area": 2046.475958943598,
+          "ms": 27.137511,
+          "op": "loft_through",
+          "outcome": "done",
+          "volume": 3914.650463445136
+        },
+        {
+          "area": 2046.475958943598,
+          "ms": 19.752421,
+          "op": "loft",
+          "outcome": "done",
+          "volume": 3914.650463445136
+        },
+        {
+          "area": 2172.1675337628653,
+          "ms": 1.695866,
+          "op": "box",
+          "outcome": "done",
+          "volume": 3814.4502250857677
+        },
+        {
+          "area": 3299.985231287873,
+          "ms": 286.89801,
+          "op": "loft ∪ box",
+          "outcome": "done",
+          "volume": 6750.438072669624
+        },
+        {
+          "area": 861.7781628317866,
+          "ms": 231.208666,
+          "op": "loft ∩ box",
+          "outcome": "done",
+          "volume": 978.6626158612844
+        },
+        {
+          "area": 1828.1360437167823,
+          "ms": 224.666675,
+          "op": "loft ∖ box",
+          "outcome": "done",
+          "volume": 2935.987847583857
+        },
+        {
+          "area": 2333.6273504028777,
+          "ms": 255.273346,
+          "op": "box ∖ loft",
+          "outcome": "done",
+          "volume": 2835.7876092244833
+        },
+        {
+          "area": 861.7781628317866,
+          "ms": 196.724031,
+          "op": "loft ∩ box again",
+          "outcome": "done",
+          "volume": 978.6626158612844
+        },
+        {
+          "area": 861.778162765663,
+          "ms": 235.472672,
+          "op": "moved loft ∩ moved box",
+          "outcome": "done",
+          "volume": 978.6626158612827
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "sound": true,
+      "step_ms": null,
+      "test": "constructions/loft-through-sections-with-holes",
+      "time_ms": 1478.829198
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            1.4428317812727798,
+            3.594737435973874,
+            -3.6762790231882256
+          ],
+          "x": [
+            0.5992580121399487,
+            -0.749661421133222,
+            0.2808871455773565
+          ],
+          "y": [
+            0.10310189162432137,
+            -0.2756724549434264,
+            -0.9557063866737268
+          ],
+          "z": [
+            0.7938890570032842,
+            0.6016747055095322,
+            -0.08790741675452507
+          ]
+        },
+        "height": 7.9840270707223695,
+        "kind": "extrude",
+        "profile": [
+          [
+            {
+              "line": [
+                [
+                  12.0,
+                  12.0
+                ],
+                [
+                  -12.0,
+                  12.0
+                ]
+              ]
+            },
+            {
+              "line": [
+                [
+                  -12.0,
+                  12.0
+                ],
+                [
+                  -12.0,
+                  -12.0
+                ]
+              ]
+            },
+            {
+              "line": [
+                [
+                  -12.0,
+                  -12.0
+                ],
+                [
+                  12.0,
+                  -12.0
+                ]
+              ]
+            },
+            {
+              "line": [
+                [
+                  12.0,
+                  -12.0
+                ],
+                [
+                  12.0,
+                  12.0
+                ]
+              ]
+            }
+          ],
+          [
+            {
+              "arc": {
+                "center": [
+                  0.0,
+                  0.0
+                ],
+                "radius": 6.0,
+                "start": 0.0,
+                "sweep": -6.283185307179586
+              }
+            }
+          ]
+        ]
+      },
+      "asset": "9c773f3434c3aaa9",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            1.4428317812727798,
+            3.594737435973874,
+            -3.6762790231882256
+          ],
+          "x": [
+            0.5992580121399487,
+            -0.749661421133222,
+            0.2808871455773565
+          ],
+          "y": [
+            0.10310189162432137,
+            -0.2756724549434264,
+            -0.9557063866737268
+          ],
+          "z": [
+            0.7938890570032842,
+            0.6016747055095322,
+            -0.08790741675452507
+          ]
+        },
+        "height": 7.9840270707223695,
+        "kind": "extrude",
+        "profile": [
+          [
+            {
+              "line": [
+                [
+                  12.0,
+                  12.0
+                ],
+                [
+                  -12.0,
+                  12.0
+                ]
+              ]
+            },
+            {
+              "line": [
+                [
+                  -12.0,
+                  12.0
+                ],
+                [
+                  -12.0,
+                  -12.0
+                ]
+              ]
+            },
+            {
+              "line": [
+                [
+                  -12.0,
+                  -12.0
+                ],
+                [
+                  12.0,
+                  -12.0
+                ]
+              ]
+            },
+            {
+              "line": [
+                [
+                  12.0,
+                  -12.0
+                ],
+                [
+                  12.0,
+                  12.0
+                ]
+              ]
+            }
+          ],
+          [
+            {
+              "arc": {
+                "center": [
+                  0.0,
+                  0.0
+                ],
+                "radius": 6.0,
+                "start": 0.0,
+                "sweep": -6.283185307179586
+              }
+            }
+          ]
+        ]
+      },
+      "checks": [
+        {
+          "clause": "Q1",
+          "counts": [],
+          "detail": "",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "Q2",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B3",
+          "counts": [],
+          "detail": "|loft ∪ box| + |loft ∩ box| − |loft| − |box| = -1.364e-12; volume off by -1.364e-12 of 4.200e-3 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.004199993719704078,
+              "error": -1.3642420526593924e-12,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B4",
+          "counts": [],
+          "detail": "|loft ∖ box| + |loft ∩ box| − |loft| = -4.547e-13; volume off by -4.547e-13 of 4.200e-3 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.004199993719704078,
+              "error": -4.547473508864641e-13,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B4",
+          "counts": [],
+          "detail": "|box ∖ loft| + |loft ∩ box| − |box| = 1.364e-12; volume off by 1.364e-12 of 4.200e-3 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.004199993719704078,
+              "error": 1.3642420526593924e-12,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B12",
+          "counts": [],
+          "detail": "moved loft ∩ moved box against loft ∩ box moved; first moment off by 1.819e-12 of 2.480e-1 mm⁴ allowed; second moment off by 5.821e-11 of 1.465e1 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.24801186287308122,
+              "error": 1.8189894035458565e-12,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 14.645232405278422,
+              "error": 5.820766091346741e-11,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B20",
+          "counts": [],
+          "detail": "loft ∩ box twice: volumes 923.9568510610302 and 923.9568510610302, areas 777.6711593873478 and 777.6711593873478",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "Q7",
+          "counts": [
+            {
+              "count": "outline points off the boundary",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "0 outline points off the boundary, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "the loft against the prism of its sections; volume off by 1.364e-12 of 1.997e-3 mm³ allowed; area off by 0.000e0 of 1.993e-3 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.0019969584846324475,
+              "error": 1.3642420526593924e-12,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.001993263657228203,
+              "error": 0.0,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "0 of 4096 points placed differently; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "lofts-equal-holed-sections",
+      "id": "lofts-equal-holed-sections-cb6e3ac5322f7dfb",
+      "kind": "exact",
+      "ops": [
+        {
+          "area": 1993.2626572282034,
+          "ms": 20.904297,
+          "op": "loft_through",
+          "outcome": "done",
+          "volume": 3695.8274042441226
+        },
+        {
+          "area": 1993.2626572282034,
+          "ms": 10.432007,
+          "op": "loft",
+          "outcome": "done",
+          "volume": 3695.8274042441226
+        },
+        {
+          "area": 2199.041624243343,
+          "ms": 1.513557,
+          "op": "box",
+          "outcome": "done",
+          "volume": 3993.6108282889486
+        },
+        {
+          "area": 3414.633122084199,
+          "ms": 167.383164,
+          "op": "loft ∪ box",
+          "outcome": "done",
+          "volume": 6765.48138147204
+        },
+        {
+          "area": 777.6711593873478,
+          "ms": 134.015894,
+          "op": "loft ∩ box",
+          "outcome": "done",
+          "volume": 923.9568510610302
+        },
+        {
+          "area": 1774.3024880014495,
+          "ms": 159.92083100000002,
+          "op": "loft ∖ box",
+          "outcome": "done",
+          "volume": 2771.870553183092
+        },
+        {
+          "area": 2418.001793470565,
+          "ms": 193.794515,
+          "op": "box ∖ loft",
+          "outcome": "done",
+          "volume": 3069.6539772279198
+        },
+        {
+          "area": 777.6711593873478,
+          "ms": 228.816316,
+          "op": "loft ∩ box again",
+          "outcome": "done",
+          "volume": 923.9568510610302
+        },
+        {
+          "area": 777.6711589992433,
+          "ms": 219.301509,
+          "op": "moved loft ∩ moved box",
+          "outcome": "done",
+          "volume": 923.9568510610301
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "sound": true,
+      "step_ms": null,
+      "test": "constructions/loft-through-sections-with-holes",
+      "time_ms": 1136.08209
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            -3.054863293599843,
+            3.41025617416628,
+            -7.184844787466533
+          ],
+          "x": [
+            0.9397427178917536,
+            0.3260151939415786,
+            -0.10294521595807582
+          ],
+          "y": [
+            0.0,
+            0.3011128811964387,
+            0.9535885028551777
+          ],
+          "z": [
+            0.34188247128131616,
+            -0.896127851423453,
+            0.282968637367758
+          ]
+        },
+        "height": 7.89926835424753,
+        "kind": "extrude",
+        "profile": [
+          [
+            {
+              "arc": {
+                "center": [
+                  -1.602553144345114,
+                  -1.3499209702372594
+                ],
+                "radius": 2.1605245010784655,
+                "start": 3.141592653589793,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  -1.6025531443451144,
+                  -3.5104454713157245
+                ],
+                [
+                  1.6025531443451144,
+                  -3.5104454713157245
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  1.6025531443451144,
+                  -1.349920970237259
+                ],
+                "radius": 2.1605245010784655,
+                "start": -1.5707963267948966,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  3.7630776454235795,
+                  -1.3499209702372594
+                ],
+                [
+                  3.7630776454235795,
+                  1.3499209702372594
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  1.602553144345114,
+                  1.3499209702372594
+                ],
+                "radius": 2.1605245010784655,
+                "start": 0.0,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  1.6025531443451144,
+                  3.5104454713157245
+                ],
+                [
+                  -1.6025531443451144,
+                  3.5104454713157245
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  -1.6025531443451144,
+                  1.349920970237259
+                ],
+                "radius": 2.1605245010784655,
+                "start": 1.5707963267948966,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  -3.7630776454235795,
+                  1.3499209702372594
+                ],
+                [
+                  -3.7630776454235795,
+                  -1.3499209702372594
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "asset": "1dd23b3968cc6777",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            -3.054863293599843,
+            3.41025617416628,
+            -7.184844787466533
+          ],
+          "x": [
+            0.9397427178917536,
+            0.3260151939415786,
+            -0.10294521595807582
+          ],
+          "y": [
+            0.0,
+            0.3011128811964387,
+            0.9535885028551777
+          ],
+          "z": [
+            0.34188247128131616,
+            -0.896127851423453,
+            0.282968637367758
+          ]
+        },
+        "height": 7.89926835424753,
+        "kind": "extrude",
+        "profile": [
+          [
+            {
+              "arc": {
+                "center": [
+                  -1.602553144345114,
+                  -1.3499209702372594
+                ],
+                "radius": 2.1605245010784655,
+                "start": 3.141592653589793,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  -1.6025531443451144,
+                  -3.5104454713157245
+                ],
+                [
+                  1.6025531443451144,
+                  -3.5104454713157245
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  1.6025531443451144,
+                  -1.349920970237259
+                ],
+                "radius": 2.1605245010784655,
+                "start": -1.5707963267948966,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  3.7630776454235795,
+                  -1.3499209702372594
+                ],
+                [
+                  3.7630776454235795,
+                  1.3499209702372594
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  1.602553144345114,
+                  1.3499209702372594
+                ],
+                "radius": 2.1605245010784655,
+                "start": 0.0,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  1.6025531443451144,
+                  3.5104454713157245
+                ],
+                [
+                  -1.6025531443451144,
+                  3.5104454713157245
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  -1.6025531443451144,
+                  1.349920970237259
+                ],
+                "radius": 2.1605245010784655,
+                "start": 1.5707963267948966,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  -3.7630776454235795,
+                  1.3499209702372594
+                ],
+                [
+                  -3.7630776454235795,
+                  -1.3499209702372594
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "checks": [
+        {
+          "clause": "Q1",
+          "counts": [],
+          "detail": "",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "Q2",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B3",
+          "counts": [],
+          "detail": "|loft ∪ box| + |loft ∩ box| − |loft| − |box| = 0.000e0; volume off by 0.000e0 of 2.496e-3 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0024964902446136094,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B4",
+          "counts": [],
+          "detail": "|loft ∖ box| + |loft ∩ box| − |loft| = 0.000e0; volume off by 0.000e0 of 2.496e-3 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0024964902446136094,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B4",
+          "counts": [],
+          "detail": "|box ∖ loft| + |loft ∩ box| − |box| = -9.095e-13; volume off by -9.095e-13 of 2.496e-3 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0024964902446136094,
+              "error": -9.094947017729282e-13,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B12",
+          "counts": [],
+          "detail": "moved loft ∩ moved box against loft ∩ box moved; first moment off by 1.091e-11 of 2.214e-1 mm⁴ allowed; second moment off by 5.530e-10 of 1.963e1 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.22135075120647504,
+              "error": 1.0913936421275139e-11,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 19.626015028652397,
+              "error": 5.529727786779404e-10,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B20",
+          "counts": [],
+          "detail": "loft ∩ box twice: volumes 96.43700308187442 and 96.43700308187442, areas 126.6938152733891 and 126.6938152733891",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "Q7",
+          "counts": [
+            {
+              "count": "outline points off the boundary",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "0 outline points off the boundary, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "the loft against the prism of its sections; volume off by 5.684e-14 of 2.986e-4 mm³ allowed; area off by 5.684e-14 of 2.982e-4 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.00029857443601705896,
+              "error": 5.684341886080802e-14,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.0002981896880047315,
+              "error": 5.684341886080802e-14,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "0 of 4096 points placed differently; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "lofts-equal-sections",
+      "id": "lofts-equal-sections-0ad2f35f6d0d7a1c",
+      "kind": "exact",
+      "ops": [
+        {
+          "area": 298.18868800473155,
+          "ms": 102.14988,
+          "op": "loft_through",
+          "outcome": "done",
+          "volume": 385.7480123274977
+        },
+        {
+          "area": 298.18868800473155,
+          "ms": 26.009621,
+          "op": "loft",
+          "outcome": "done",
+          "volume": 385.7480123274977
+        },
+        {
+          "area": 2193.956101254852,
+          "ms": 1.6518789999999999,
+          "op": "box",
+          "outcome": "done",
+          "volume": 3959.707341699013
+        },
+        {
+          "area": 2365.4509739861946,
+          "ms": 226.21717999999998,
+          "op": "loft ∪ box",
+          "outcome": "done",
+          "volume": 4249.018350944636
+        },
+        {
+          "area": 126.6938152733891,
+          "ms": 225.094378,
+          "op": "loft ∩ box",
+          "outcome": "done",
+          "volume": 96.43700308187442
+        },
+        {
+          "area": 275.7881592757549,
+          "ms": 236.04637400000001,
+          "op": "loft ∖ box",
+          "outcome": "done",
+          "volume": 289.31100924562327
+        },
+        {
+          "area": 2216.356629983829,
+          "ms": 230.975349,
+          "op": "box ∖ loft",
+          "outcome": "done",
+          "volume": 3863.2703386171374
+        },
+        {
+          "area": 126.6938152733891,
+          "ms": 274.22891799999996,
+          "op": "loft ∩ box again",
+          "outcome": "done",
+          "volume": 96.43700308187442
+        },
+        {
+          "area": 126.69381526985894,
+          "ms": 328.104797,
+          "op": "moved loft ∩ moved box",
+          "outcome": "done",
+          "volume": 96.4370030818742
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "sound": true,
+      "step_ms": null,
+      "test": "constructions/smooth-loft-through-equal-sections",
+      "time_ms": 1650.478376
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            -6.664426627253642,
+            -9.727536760522753,
+            2.4524557818007438
+          ],
+          "x": [
+            0.2981700358227946,
+            0.9529023276521904,
+            0.05542367447644824
+          ],
+          "y": [
+            -0.18274913571046447,
+            0.0,
+            0.9831595767712781
+          ],
+          "z": [
+            0.9368550491588928,
+            -0.3032773548338845,
+            0.17414207679492755
+          ]
+        },
+        "height": 10.00821743061544,
+        "kind": "extrude",
+        "profile": [
+          [
+            {
+              "arc": {
+                "center": [
+                  -3.480379188613303,
+                  -1.326169363276867
+                ],
+                "radius": 0.33478314929302233,
+                "start": 3.141592653589793,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  -3.480379188613303,
+                  -1.6609525125698892
+                ],
+                [
+                  3.480379188613303,
+                  -1.6609525125698892
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  3.480379188613303,
+                  -1.326169363276867
+                ],
+                "radius": 0.33478314929302233,
+                "start": -1.5707963267948966,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  3.815162337906325,
+                  -1.326169363276867
+                ],
+                [
+                  3.815162337906325,
+                  1.326169363276867
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  3.480379188613303,
+                  1.326169363276867
+                ],
+                "radius": 0.33478314929302233,
+                "start": 0.0,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  3.480379188613303,
+                  1.6609525125698892
+                ],
+                [
+                  -3.480379188613303,
+                  1.6609525125698892
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  -3.480379188613303,
+                  1.326169363276867
+                ],
+                "radius": 0.33478314929302233,
+                "start": 1.5707963267948966,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  -3.815162337906325,
+                  1.326169363276867
+                ],
+                [
+                  -3.815162337906325,
+                  -1.326169363276867
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "asset": "e0182a0bec75dbba",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            -6.664426627253642,
+            -9.727536760522753,
+            2.4524557818007438
+          ],
+          "x": [
+            0.2981700358227946,
+            0.9529023276521904,
+            0.05542367447644824
+          ],
+          "y": [
+            -0.18274913571046447,
+            0.0,
+            0.9831595767712781
+          ],
+          "z": [
+            0.9368550491588928,
+            -0.3032773548338845,
+            0.17414207679492755
+          ]
+        },
+        "height": 10.00821743061544,
+        "kind": "extrude",
+        "profile": [
+          [
+            {
+              "arc": {
+                "center": [
+                  -3.480379188613303,
+                  -1.326169363276867
+                ],
+                "radius": 0.33478314929302233,
+                "start": 3.141592653589793,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  -3.480379188613303,
+                  -1.6609525125698892
+                ],
+                [
+                  3.480379188613303,
+                  -1.6609525125698892
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  3.480379188613303,
+                  -1.326169363276867
+                ],
+                "radius": 0.33478314929302233,
+                "start": -1.5707963267948966,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  3.815162337906325,
+                  -1.326169363276867
+                ],
+                [
+                  3.815162337906325,
+                  1.326169363276867
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  3.480379188613303,
+                  1.326169363276867
+                ],
+                "radius": 0.33478314929302233,
+                "start": 0.0,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  3.480379188613303,
+                  1.6609525125698892
+                ],
+                [
+                  -3.480379188613303,
+                  1.6609525125698892
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  -3.480379188613303,
+                  1.326169363276867
+                ],
+                "radius": 0.33478314929302233,
+                "start": 1.5707963267948966,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  -3.815162337906325,
+                  1.326169363276867
+                ],
+                [
+                  -3.815162337906325,
+                  -1.326169363276867
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "checks": [
+        {
+          "clause": "Q1",
+          "counts": [],
+          "detail": "",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "Q2",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B3",
+          "counts": [],
+          "detail": "|loft ∪ box| + |loft ∩ box| − |loft| − |box| = 9.095e-13; volume off by 9.095e-13 of 2.590e-3 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0025895233209825143,
+              "error": 9.094947017729282e-13,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B4",
+          "counts": [],
+          "detail": "|loft ∖ box| + |loft ∩ box| − |loft| = -2.842e-14; volume off by -2.842e-14 of 2.590e-3 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0025895233209825143,
+              "error": -2.842170943040401e-14,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B4",
+          "counts": [],
+          "detail": "|box ∖ loft| + |loft ∩ box| − |box| = 9.095e-13; volume off by 9.095e-13 of 2.590e-3 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0025895233209825143,
+              "error": 9.094947017729282e-13,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B12",
+          "counts": [],
+          "detail": "moved loft ∩ moved box against loft ∩ box moved; first moment off by 2.046e-11 of 2.370e-1 mm⁴ allowed; second moment off by 1.048e-9 of 2.169e1 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.23701135489120728,
+              "error": 2.0463630789890885e-11,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 21.692943211668847,
+              "error": 1.0477378964424133e-9,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B20",
+          "counts": [],
+          "detail": "loft ∩ box twice: volumes 63.17938408590353 and 63.17938408590353, areas 95.24224344416824 and 95.24224344416824",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "Q7",
+          "counts": [
+            {
+              "count": "outline points off the boundary",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "0 outline points off the boundary, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "the loft against the prism of its sections; volume off by 1.421e-13 of 2.642e-4 mm³ allowed; area off by 5.684e-14 of 2.640e-4 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.00026422698817334025,
+              "error": 1.4210854715202004e-13,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.00026397527063699665,
+              "error": 5.684341886080802e-14,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "0 of 4096 points placed differently; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "lofts-equal-sections",
+      "id": "lofts-equal-sections-84127390b0125509",
+      "kind": "exact",
+      "ops": [
+        {
+          "area": 263.9742706369967,
+          "ms": 164.852878,
+          "op": "loft_through",
+          "outcome": "done",
+          "volume": 252.71753634361403
+        },
+        {
+          "area": 263.9742706369967,
+          "ms": 48.124548000000004,
+          "op": "loft",
+          "outcome": "done",
+          "volume": 252.71753634361403
+        },
+        {
+          "area": 2320.4930458369276,
+          "ms": 2.25656,
+          "op": "box",
+          "outcome": "done",
+          "volume": 4803.286972246179
+        },
+        {
+          "area": 2489.2250730297565,
+          "ms": 285.217701,
+          "op": "loft ∪ box",
+          "outcome": "done",
+          "volume": 4992.82512450389
+        },
+        {
+          "area": 95.24224344416824,
+          "ms": 223.472307,
+          "op": "loft ∩ box",
+          "outcome": "done",
+          "volume": 63.17938408590353
+        },
+        {
+          "area": 227.22937876266664,
+          "ms": 285.11858,
+          "op": "loft ∖ box",
+          "outcome": "done",
+          "volume": 189.53815225771046
+        },
+        {
+          "area": 2357.2379377112584,
+          "ms": 247.74427500000002,
+          "op": "box ∖ loft",
+          "outcome": "done",
+          "volume": 4740.1075881602765
+        },
+        {
+          "area": 95.24224344416824,
+          "ms": 250.47970400000003,
+          "op": "loft ∩ box again",
+          "outcome": "done",
+          "volume": 63.17938408590353
+        },
+        {
+          "area": 95.24224344404303,
+          "ms": 530.670004,
+          "op": "moved loft ∩ moved box",
+          "outcome": "done",
+          "volume": 63.17938408590312
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "sound": true,
+      "step_ms": null,
+      "test": "constructions/smooth-loft-through-equal-sections",
+      "time_ms": 2037.936557
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            1.6072404673430167,
+            6.605049149845563,
+            -6.660652702283681
+          ],
+          "x": [
+            0.43956154829786975,
+            0.44195047494111317,
+            -0.7819625457509484
+          ],
+          "y": [
+            -2.7755575615628914e-17,
+            0.8705763613092122,
+            0.49203333131975113
+          ],
+          "z": [
+            0.8982124722235711,
+            -0.21627893292906847,
+            0.38267189328860285
+          ]
+        },
+        "height": 10.825823427629802,
+        "kind": "extrude",
+        "profile": [
+          [
+            {
+              "arc": {
+                "center": [
+                  -1.1156920079908201,
+                  -0.9611486425092213
+                ],
+                "radius": 1.931946155333859,
+                "start": 3.141592653589793,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  -1.1156920079908204,
+                  -2.89309479784308
+                ],
+                [
+                  1.1156920079908204,
+                  -2.89309479784308
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  1.1156920079908204,
+                  -0.961148642509221
+                ],
+                "radius": 1.931946155333859,
+                "start": -1.5707963267948966,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  3.047638163324679,
+                  -0.9611486425092213
+                ],
+                [
+                  3.047638163324679,
+                  0.9611486425092213
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  1.1156920079908201,
+                  0.9611486425092213
+                ],
+                "radius": 1.931946155333859,
+                "start": 0.0,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  1.1156920079908204,
+                  2.89309479784308
+                ],
+                [
+                  -1.1156920079908204,
+                  2.89309479784308
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  -1.1156920079908204,
+                  0.961148642509221
+                ],
+                "radius": 1.931946155333859,
+                "start": 1.5707963267948966,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  -3.047638163324679,
+                  0.9611486425092213
+                ],
+                [
+                  -3.047638163324679,
+                  -0.9611486425092213
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "asset": "bbbe3ba6d810545d",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            1.6072404673430167,
+            6.605049149845563,
+            -6.660652702283681
+          ],
+          "x": [
+            0.43956154829786975,
+            0.44195047494111317,
+            -0.7819625457509484
+          ],
+          "y": [
+            -2.7755575615628914e-17,
+            0.8705763613092122,
+            0.49203333131975113
+          ],
+          "z": [
+            0.8982124722235711,
+            -0.21627893292906847,
+            0.38267189328860285
+          ]
+        },
+        "height": 10.825823427629802,
+        "kind": "extrude",
+        "profile": [
+          [
+            {
+              "arc": {
+                "center": [
+                  -1.1156920079908201,
+                  -0.9611486425092213
+                ],
+                "radius": 1.931946155333859,
+                "start": 3.141592653589793,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  -1.1156920079908204,
+                  -2.89309479784308
+                ],
+                [
+                  1.1156920079908204,
+                  -2.89309479784308
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  1.1156920079908204,
+                  -0.961148642509221
+                ],
+                "radius": 1.931946155333859,
+                "start": -1.5707963267948966,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  3.047638163324679,
+                  -0.9611486425092213
+                ],
+                [
+                  3.047638163324679,
+                  0.9611486425092213
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  1.1156920079908201,
+                  0.9611486425092213
+                ],
+                "radius": 1.931946155333859,
+                "start": 0.0,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  1.1156920079908204,
+                  2.89309479784308
+                ],
+                [
+                  -1.1156920079908204,
+                  2.89309479784308
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  -1.1156920079908204,
+                  0.961148642509221
+                ],
+                "radius": 1.931946155333859,
+                "start": 1.5707963267948966,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  -3.047638163324679,
+                  0.9611486425092213
+                ],
+                [
+                  -3.047638163324679,
+                  -0.9611486425092213
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "checks": [
+        {
+          "clause": "Q1",
+          "counts": [],
+          "detail": "",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "Q2",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B3",
+          "counts": [],
+          "detail": "|loft ∪ box| + |loft ∩ box| − |loft| − |box| = 0.000e0; volume off by 0.000e0 of 2.661e-3 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0026605021249460933,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B4",
+          "counts": [],
+          "detail": "|loft ∖ box| + |loft ∩ box| − |loft| = 0.000e0; volume off by 0.000e0 of 2.661e-3 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0026605021249460933,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B4",
+          "counts": [],
+          "detail": "|box ∖ loft| + |loft ∩ box| − |box| = 0.000e0; volume off by 0.000e0 of 2.661e-3 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0026605021249460933,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B12",
+          "counts": [],
+          "detail": "moved loft ∩ moved box against loft ∩ box moved; first moment off by 6.366e-12 of 2.931e-1 mm⁴ allowed; second moment off by 4.075e-10 of 3.230e1 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.29313710358798006,
+              "error": 6.366462912410498e-12,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 32.2981743537195,
+              "error": 4.0745362639427185e-10,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B20",
+          "counts": [],
+          "detail": "loft ∩ box twice: volumes 86.78112999409706 and 86.78112999409706, areas 118.72119535265213 and 118.72119535265213",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "Q7",
+          "counts": [
+            {
+              "count": "outline points off the boundary",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "0 outline points off the boundary, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "the loft against the prism of its sections; volume off by 0.000e0 of 2.858e-4 mm³ allowed; area off by 1.137e-13 of 2.855e-4 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.0002858223899172526,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.0002854762653972762,
+              "error": 1.1368683772161603e-13,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "0 of 4096 points placed differently; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "lofts-equal-sections",
+      "id": "lofts-equal-sections-ea67e4c6f8495be5",
+      "kind": "exact",
+      "ops": [
+        {
+          "area": 285.4752653972763,
+          "ms": 190.241343,
+          "op": "loft_through",
+          "outcome": "done",
+          "volume": 347.12451997638794
+        },
+        {
+          "area": 285.4752653972763,
+          "ms": 53.245203999999994,
+          "op": "loft",
+          "outcome": "done",
+          "volume": 347.12451997638794
+        },
+        {
+          "area": 2369.5494056577886,
+          "ms": 3.622459,
+          "op": "box",
+          "outcome": "done",
+          "volume": 5130.329371051921
+        },
+        {
+          "area": 2536.303475702413,
+          "ms": 364.646719,
+          "op": "loft ∪ box",
+          "outcome": "done",
+          "volume": 5390.672761034212
+        },
+        {
+          "area": 118.72119535265213,
+          "ms": 313.405278,
+          "op": "loft ∩ box",
+          "outcome": "done",
+          "volume": 86.78112999409706
+        },
+        {
+          "area": 261.45882805129025,
+          "ms": 396.16396,
+          "op": "loft ∖ box",
+          "outcome": "done",
+          "volume": 260.3433899822909
+        },
+        {
+          "area": 2393.5658430037743,
+          "ms": 412.606547,
+          "op": "box ∖ loft",
+          "outcome": "done",
+          "volume": 5043.548241057824
+        },
+        {
+          "area": 118.72119535265213,
+          "ms": 320.829813,
+          "op": "loft ∩ box again",
+          "outcome": "done",
+          "volume": 86.78112999409706
+        },
+        {
+          "area": 118.7211953755646,
+          "ms": 480.07448899999997,
+          "op": "moved loft ∩ moved box",
+          "outcome": "done",
+          "volume": 86.78112999409696
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "sound": true,
+      "step_ms": null,
+      "test": "constructions/smooth-loft-through-equal-sections",
+      "time_ms": 2534.835812
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            9.15325206875665,
+            9.140611984025398,
+            1.0626299011244953
+          ],
+          "x": [
+            0.9999775320892326,
+            0.005835310328548008,
+            -0.003299162029554204
+          ],
+          "y": [
+            4.336808689942018e-19,
+            -0.4921638846653437,
+            -0.8705025621048557
+          ],
+          "z": [
+            -0.006703380992283766,
+            0.8704830037309677,
+            -0.49215282677110017
+          ]
+        },
+        "height": 1.0,
+        "kind": "extrude",
+        "profile": [
+          [
+            {
+              "arc": {
+                "center": [
+                  -0.07798030851497872,
+                  0.1808399912320725
+                ],
+                "radius": 1.1100252176282552,
+                "start": 0.0,
+                "sweep": 6.283185307179586
+              }
+            }
+          ]
+        ]
+      },
+      "asset": "e15128bcc8ad7bec",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            9.15325206875665,
+            9.140611984025398,
+            1.0626299011244953
+          ],
+          "x": [
+            0.9999775320892326,
+            0.005835310328548008,
+            -0.003299162029554204
+          ],
+          "y": [
+            4.336808689942018e-19,
+            -0.4921638846653437,
+            -0.8705025621048557
+          ],
+          "z": [
+            -0.006703380992283766,
+            0.8704830037309677,
+            -0.49215282677110017
+          ]
+        },
+        "height": 1.0,
+        "kind": "extrude",
+        "profile": [
+          [
+            {
+              "arc": {
+                "center": [
+                  -0.07798030851497872,
+                  0.1808399912320725
+                ],
+                "radius": 1.1100252176282552,
+                "start": 0.0,
+                "sweep": 6.283185307179586
+              }
+            }
+          ]
+        ]
+      },
+      "checks": [
+        {
+          "clause": "Q1",
+          "counts": [],
+          "detail": "",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "Q2",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B3",
+          "counts": [],
+          "detail": "|loft ∪ box| + |loft ∩ box| − |loft| − |box| = -1.819e-12; volume off by -1.819e-12 of 2.673e-3 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.002672645973476583,
+              "error": -1.8189894035458565e-12,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B4",
+          "counts": [],
+          "detail": "|loft ∖ box| + |loft ∩ box| − |loft| = 7.105e-14; volume off by 7.105e-14 of 2.673e-3 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.002672645973476583,
+              "error": 7.105427357601002e-14,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B4",
+          "counts": [],
+          "detail": "|box ∖ loft| + |loft ∩ box| − |box| = 1.819e-12; volume off by 1.819e-12 of 2.673e-3 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.002672645973476583,
+              "error": 1.8189894035458565e-12,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B12",
+          "counts": [],
+          "detail": "moved loft ∩ moved box against loft ∩ box moved; first moment off by 2.638e-11 of 2.227e-1 mm⁴ allowed; second moment off by 9.968e-10 of 1.855e1 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.22268305876269118,
+              "error": 2.637534635141492e-11,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 18.55380216909325,
+              "error": 9.968061931431293e-10,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B20",
+          "counts": [],
+          "detail": "loft ∩ box twice: volumes 19.41195872289726 and 19.41195872289726, areas 50.42008498465505 and 50.42008498465505",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "Q7",
+          "counts": [
+            {
+              "count": "outline points off the boundary",
+              "got": 24,
+              "most": 0
+            }
+          ],
+          "detail": "24 outline points off the boundary, 0 allowed",
+          "measures": [],
+          "ok": false,
+          "tier": "fail"
+        },
+        {
+          "clause": "Q11",
+          "counts": [],
+          "detail": "1 creases at [7.817504162576814, 14.245149433808644, -1.6236009280729655] by 4396 rays, 22 of 1632 points without an answer",
+          "measures": [],
+          "ok": false,
+          "tier": "fail"
+        }
+      ],
+      "cold": false,
+      "failure": "geometry",
+      "family": "lofts-smooth",
+      "id": "lofts-smooth-004bc7d5e961a7e4",
+      "kind": "exact",
+      "ops": [
+        {
+          "area": 193.19795061413137,
+          "ms": 25.171859,
+          "op": "loft_through",
+          "outcome": "done",
+          "volume": 112.37298630270071
+        },
+        {
+          "area": 193.19795061413137,
+          "ms": 26.792331,
+          "op": "loft",
+          "outcome": "done",
+          "volume": 112.37298630270071
+        },
+        {
+          "area": 2473.512234976307,
+          "ms": 1.715986,
+          "op": "box",
+          "outcome": "done",
+          "volume": 5823.414899842046
+        },
+        {
+          "area": 2616.290100605783,
+          "ms": 329.312433,
+          "op": "loft ∪ box",
+          "outcome": "done",
+          "volume": 5916.375927421848
+        },
+        {
+          "area": 50.42008498465505,
+          "ms": 290.65922500000005,
+          "op": "loft ∩ box",
+          "outcome": "done",
+          "volume": 19.41195872289726
+        },
+        {
+          "area": 184.57727914490164,
+          "ms": 305.14868,
+          "op": "loft ∖ box",
+          "outcome": "done",
+          "volume": 92.96102757980351
+        },
+        {
+          "area": 2482.132906446467,
+          "ms": 359.74244,
+          "op": "box ∖ loft",
+          "outcome": "done",
+          "volume": 5804.002941119151
+        },
+        {
+          "area": 50.42008498465505,
+          "ms": 320.099693,
+          "op": "loft ∩ box again",
+          "outcome": "done",
+          "volume": 19.41195872289726
+        },
+        {
+          "area": 50.420084984452615,
+          "ms": 340.349578,
+          "op": "moved loft ∩ moved box",
+          "outcome": "done",
+          "volume": 19.41195872289796
+        }
+      ],
+      "outcome": "fail",
+      "result": "fail",
+      "sound": true,
+      "step_ms": null,
+      "test": "constructions/smooth-loft-through-sections",
+      "time_ms": 1998.9922250000002,
+      "why": "Q7: 24 outline points off the boundary, 0 allowed"
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            4.160192506434663,
+            -4.576821274889234,
+            -6.080425169137486
+          ],
+          "x": [
+            0.680135729619866,
+            -0.3690673443299997,
+            -0.6334072028668872
+          ],
+          "y": [
+            0.0,
+            0.8640282621659956,
+            -0.5034433058234159
+          ],
+          "z": [
+            0.7330862086374649,
+            0.34240978012844625,
+            0.5876564925004542
+          ]
+        },
+        "height": 1.0,
+        "kind": "extrude",
+        "profile": [
+          [
+            {
+              "arc": {
+                "center": [
+                  0.034777570036482186,
+                  -0.43282375951990815
+                ],
+                "radius": 3.6480100900905175,
+                "start": 0.0,
+                "sweep": 6.283185307179586
+              }
+            }
+          ]
+        ]
+      },
+      "asset": "9f14684a10317379",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            4.160192506434663,
+            -4.576821274889234,
+            -6.080425169137486
+          ],
+          "x": [
+            0.680135729619866,
+            -0.3690673443299997,
+            -0.6334072028668872
+          ],
+          "y": [
+            0.0,
+            0.8640282621659956,
+            -0.5034433058234159
+          ],
+          "z": [
+            0.7330862086374649,
+            0.34240978012844625,
+            0.5876564925004542
+          ]
+        },
+        "height": 1.0,
+        "kind": "extrude",
+        "profile": [
+          [
+            {
+              "arc": {
+                "center": [
+                  0.034777570036482186,
+                  -0.43282375951990815
+                ],
+                "radius": 3.6480100900905175,
+                "start": 0.0,
+                "sweep": 6.283185307179586
+              }
+            }
+          ]
+        ]
+      },
+      "checks": [
+        {
+          "clause": "Q1",
+          "counts": [],
+          "detail": "",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "Q2",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B3",
+          "counts": [],
+          "detail": "|loft ∪ box| + |loft ∩ box| − |loft| − |box| = 0.000e0; volume off by 0.000e0 of 2.879e-3 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0028787757870272672,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B4",
+          "counts": [],
+          "detail": "|loft ∖ box| + |loft ∩ box| − |loft| = -5.684e-14; volume off by -5.684e-14 of 2.879e-3 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0028787757870272672,
+              "error": -5.684341886080802e-14,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B4",
+          "counts": [],
+          "detail": "|box ∖ loft| + |loft ∩ box| − |box| = 0.000e0; volume off by 0.000e0 of 2.879e-3 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0028787757870272672,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B12",
+          "counts": [],
+          "detail": "moved loft ∩ moved box against loft ∩ box moved; first moment off by 9.095e-13 of 2.484e-1 mm⁴ allowed; second moment off by 2.910e-11 of 2.143e1 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.24839620329633827,
+              "error": 9.094947017729282e-13,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 21.43295566472381,
+              "error": 2.9103830456733704e-11,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B20",
+          "counts": [],
+          "detail": "loft ∩ box twice: volumes 90.25768657063398 and 90.25768657063398, areas 133.91392624565285 and 133.91392624565285",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "Q7",
+          "counts": [
+            {
+              "count": "outline points off the boundary",
+              "got": 24,
+              "most": 0
+            }
+          ],
+          "detail": "24 outline points off the boundary, 0 allowed",
+          "measures": [],
+          "ok": false,
+          "tier": "fail"
+        },
+        {
+          "clause": "Q11",
+          "counts": [],
+          "detail": "0 creases by 1632 rays, 0 of 1632 points without an answer",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "failure": "geometry",
+      "family": "lofts-smooth",
+      "id": "lofts-smooth-7d080fa605be67fe",
+      "kind": "exact",
+      "ops": [
+        {
+          "area": 333.73470806775504,
+          "ms": 25.24942,
+          "op": "loft_through",
+          "outcome": "done",
+          "volume": 278.1801109505157
+        },
+        {
+          "area": 333.73470806775504,
+          "ms": 18.121043999999998,
+          "op": "loft",
+          "outcome": "done",
+          "volume": 278.1801109505157
+        },
+        {
+          "area": 2538.5061909091673,
+          "ms": 1.751339,
+          "op": "box",
+          "outcome": "done",
+          "volume": 6256.7079393944405
+        },
+        {
+          "area": 2738.326972731269,
+          "ms": 280.012831,
+          "op": "loft ∪ box",
+          "outcome": "done",
+          "volume": 6444.630363774322
+        },
+        {
+          "area": 133.91392624565285,
+          "ms": 305.33176499999996,
+          "op": "loft ∩ box",
+          "outcome": "done",
+          "volume": 90.25768657063398
+        },
+        {
+          "area": 296.89632295558823,
+          "ms": 293.017343,
+          "op": "loft ∖ box",
+          "outcome": "done",
+          "volume": 187.9224243798817
+        },
+        {
+          "area": 2575.344576022792,
+          "ms": 272.089581,
+          "op": "box ∖ loft",
+          "outcome": "done",
+          "volume": 6166.450252823806
+        },
+        {
+          "area": 133.91392624565285,
+          "ms": 278.41646,
+          "op": "loft ∩ box again",
+          "outcome": "done",
+          "volume": 90.25768657063398
+        },
+        {
+          "area": 133.91392623407143,
+          "ms": 308.76828,
+          "op": "moved loft ∩ moved box",
+          "outcome": "done",
+          "volume": 90.25768657063401
+        }
+      ],
+      "outcome": "fail",
+      "result": "fail",
+      "sound": true,
+      "step_ms": null,
+      "test": "constructions/smooth-loft-through-sections",
+      "time_ms": 1782.7580629999998,
+      "why": "Q7: 24 outline points off the boundary, 0 allowed"
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            8.68828603314335,
+            -3.0493574103183025,
+            1.60490863854519
+          ],
+          "x": [
+            0.615699376644982,
+            0.7522171411868107,
+            -0.23469906285224504
+          ],
+          "y": [
+            2.7755575615628914e-17,
+            0.2978485788863273,
+            0.9546131279504776
+          ],
+          "z": [
+            0.7879811403828016,
+            -0.5877547078162256,
+            0.18338518435490547
+          ]
+        },
+        "height": 1.0,
+        "kind": "extrude",
+        "profile": [
+          [
+            {
+              "arc": {
+                "center": [
+                  -0.02611754408100042,
+                  0.14303032712375496
+                ],
+                "radius": 3.6167492550023734,
+                "start": 0.0,
+                "sweep": 6.283185307179586
+              }
+            }
+          ]
+        ]
+      },
+      "asset": "07b92082b1b12d7a",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            8.68828603314335,
+            -3.0493574103183025,
+            1.60490863854519
+          ],
+          "x": [
+            0.615699376644982,
+            0.7522171411868107,
+            -0.23469906285224504
+          ],
+          "y": [
+            2.7755575615628914e-17,
+            0.2978485788863273,
+            0.9546131279504776
+          ],
+          "z": [
+            0.7879811403828016,
+            -0.5877547078162256,
+            0.18338518435490547
+          ]
+        },
+        "height": 1.0,
+        "kind": "extrude",
+        "profile": [
+          [
+            {
+              "arc": {
+                "center": [
+                  -0.02611754408100042,
+                  0.14303032712375496
+                ],
+                "radius": 3.6167492550023734,
+                "start": 0.0,
+                "sweep": 6.283185307179586
+              }
+            }
+          ]
+        ]
+      },
+      "checks": [
+        {
+          "clause": "Q1",
+          "counts": [],
+          "detail": "",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "Q2",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B3",
+          "counts": [],
+          "detail": "|loft ∪ box| + |loft ∩ box| − |loft| − |box| = 9.095e-13; volume off by 9.095e-13 of 2.422e-3 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0024221722624133525,
+              "error": 9.094947017729282e-13,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B4",
+          "counts": [],
+          "detail": "|loft ∖ box| + |loft ∩ box| − |loft| = 2.842e-14; volume off by 2.842e-14 of 2.422e-3 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0024221722624133525,
+              "error": 2.842170943040401e-14,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B4",
+          "counts": [],
+          "detail": "|box ∖ loft| + |loft ∩ box| − |box| = 3.729e-11; volume off by 3.729e-11 of 2.422e-3 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0024221722624133525,
+              "error": 3.728928277269006e-11,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B12",
+          "counts": [],
+          "detail": "moved loft ∩ moved box against loft ∩ box moved; first moment off by 2.274e-13 of 1.914e-1 mm⁴ allowed; second moment off by 7.276e-12 of 1.512e1 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.19137770004529608,
+              "error": 2.2737367544323206e-13,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 15.12089979848719,
+              "error": 7.275957614183426e-12,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B20",
+          "counts": [],
+          "detail": "loft ∩ box twice: volumes 75.28367594320798 and 75.28367594320798, areas 108.37680224307636 and 108.37680224307636",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "Q7",
+          "counts": [
+            {
+              "count": "outline points off the boundary",
+              "got": 8,
+              "most": 0
+            }
+          ],
+          "detail": "8 outline points off the boundary, 0 allowed",
+          "measures": [],
+          "ok": false,
+          "tier": "fail"
+        },
+        {
+          "clause": "Q11",
+          "counts": [],
+          "detail": "4 creases at [13.969800002156566, -2.8870641519568427, 1.488502187043994] by 2142 rays, 0 of 1632 points without an answer",
+          "measures": [],
+          "ok": false,
+          "tier": "fail"
+        }
+      ],
+      "cold": false,
+      "failure": "geometry",
+      "family": "lofts-smooth",
+      "id": "lofts-smooth-f6be9e0065ebd187",
+      "kind": "exact",
+      "ops": [
+        {
+          "area": 214.51125624933547,
+          "ms": 30.027226,
+          "op": "loft_through",
+          "outcome": "done",
+          "volume": 235.69832348767798
+        },
+        {
+          "area": 214.51125624933547,
+          "ms": 10.926274999999999,
+          "op": "loft",
+          "outcome": "done",
+          "volume": 235.69832348767798
+        },
+        {
+          "area": 2203.402623682645,
+          "ms": 2.078643,
+          "op": "box",
+          "outcome": "done",
+          "volume": 4022.6841578842996
+        },
+        {
+          "area": 2309.537077688904,
+          "ms": 197.945237,
+          "op": "loft ∪ box",
+          "outcome": "done",
+          "volume": 4183.09880542877
+        },
+        {
+          "area": 108.37680224307636,
+          "ms": 157.724506,
+          "op": "loft ∩ box",
+          "outcome": "done",
+          "volume": 75.28367594320798
+        },
+        {
+          "area": 194.083059420995,
+          "ms": 227.464432,
+          "op": "loft ∖ box",
+          "outcome": "done",
+          "volume": 160.41464754447003
+        },
+        {
+          "area": 2223.8308205120316,
+          "ms": 179.48699200000001,
+          "op": "box ∖ loft",
+          "outcome": "done",
+          "volume": 3947.400481941129
+        },
+        {
+          "area": 108.37680224307636,
+          "ms": 170.02901400000002,
+          "op": "loft ∩ box again",
+          "outcome": "done",
+          "volume": 75.28367594320798
+        },
+        {
+          "area": 108.37680242028424,
+          "ms": 347.737663,
+          "op": "moved loft ∩ moved box",
+          "outcome": "done",
+          "volume": 75.28367594320797
+        }
+      ],
+      "outcome": "fail",
+      "result": "fail",
+      "sound": true,
+      "step_ms": null,
+      "test": "constructions/smooth-loft-through-sections",
+      "time_ms": 1323.419988,
+      "why": "Q7: 8 outline points off the boundary, 0 allowed"
+    }
+  ],
+  "contract": "3.1.1",
+  "environment": {
+    "arch": "x86_64",
+    "cores": 4,
+    "os": "linux",
+    "threads": 1
+  },
+  "format": 1,
+  "kernel": {
+    "configuration": "Compiler benchmark, independent STEP measurements. 1e-7 mm is the judge target. PartUp CLI defaults, internal tolerance unknown. STEP input enabled: false",
+    "name": "Partdown 2 / PartUp CLI / Quiddity",
+    "tolerance": 1e-7,
+    "version": "partup 0.2.5 / Quiddity 0.7.3"
+  },
+  "stand_ins": {
+    "box": "extrude",
+    "cone": "revolve",
+    "cylinder": "extrude",
+    "sphere": "revolve",
+    "torus": "revolve"
+  },
+  "started_unix": 1798254528,
+  "suite": "3.1.1",
+  "time_limit_ms": 60000.0,
+  "tolerance": 1e-7,
+  "unix": 1798254547,
+  "unsupported": [
+    "box",
+    "cylinder",
+    "sphere",
+    "torus",
+    "cone",
+    "screw",
+    "sweep",
+    "sweep_path",
+    "slab",
+    "union_all",
+    "difference_all",
+    "fillet_radii",
+    "fillet_variable",
+    "fillet_conic",
+    "fillet_g2",
+    "fillet_setback",
+    "fillet_setback_g2",
+    "fillet_faces",
+    "full_round",
+    "chamfer_two",
+    "chamfer_distances",
+    "offset",
+    "offset_faces",
+    "delete_faces",
+    "move_faces",
+    "thicken",
+    "draft",
+    "sew",
+    "read_step",
+    "closest",
+    "curvature",
+    "distance",
+    "interference",
+    "betti",
+    "section_area",
+    "section",
+    "project",
+    "split",
+    "mesh",
+    "display",
+    "transform",
+    "affine"
+  ],
+  "wall_ms": 18870.755373
+}

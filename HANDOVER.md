@@ -1,5 +1,24 @@
 # Handover
 
+## Loft retest with normal queries, 26 December 2026 UTC
+
+The [nine pilots and 21 follow-ups](results/pilot44/README.md#normal-enabled-retest)
+used the pinned PartUp 0.2.5 binary and enabled normals on the existing
+programs. Six controls passed. Both readers failed Q7 for every varying
+loft. All 408 requested points lie on the shared edges within 1e-7 mm.
+The adjacent face normals disagree at every point. Both Q11 scans
+found creases on ten cases. Quiddity alone failed an eleventh Q11
+because 44 points went unanswered. All 24 STEP hashes matched the
+earlier join witnesses.
+
+Keep the original records and outcomes-before-normals.csv. Use the
+retest subdirectories for the latest marks. The mixed-release ledger
+now has 3,303 raw passes, 80 failures, six timeouts, 1,743 unsupported
+and 85 refused. Reviewed totals stay at 3,303 passes, 94 PartUp issues,
+1,759 B and 61 pending. No public evidence establishes that an ordinary
+loft must be smooth. Revisit if a guaranteed smooth mode is documented.
+PR #1 still points at c46d47b08.
+
 ## Reader and language evidence breakdowns, 26 December 2026 UTC
 
 The [OCCT table](results/readers.md) joins the current primary failures

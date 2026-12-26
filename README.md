@@ -32,8 +32,8 @@ remain under investigation, including [24 spheroid and cap misses](results/pilot
 combine the latest evidence per ID across 0.2.4 and 0.2.5. The [0.2.5 verification](results/partup-025.md)
 covers 245 previous compiler issues. Rounds 34–135 add 2,672 new cases
 on that release. This includes 528 [unsupported requests](evidence/operation-gaps.md)
-and 24 [lofts with creased joins](results/pilot44/README.md) that the
-available judge checks did not detect.
+and 24 [lofts with creased joins](results/pilot44/README.md#normal-enabled-retest) that the
+normal-enabled judge detected on retest.
 
 ## What gets compiled
 

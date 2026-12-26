@@ -4,13 +4,15 @@ Each row uses the [current primary record](cases.csv) and its paired replay. The
 
 | Review | Quiddity | OCCT | Difference | IDs |
 |---|---|---|---|---:|
+| B - No public evidence either way | fail | fail | Clause | 1 |
+| B - No public evidence either way | fail | fail | None | 23 |
 | PartUp issue | fail | fail | Reason | 1 |
 | Under review | fail | fail | Reason | 13 |
 | Under review | fail | pass | Mark | 32 |
 | Under review | fail | timeout | Mark | 10 |
 | Under review | timeout | timeout | Reason | 6 |
 
-The case links lead to review evidence. Search the linked JSON by ID for the two judge explanations and hashes of recorded exports. The [timeout traces](reader-stages.md) cover missing final measurements in rounds 74 and 85.
+Difference lists the first discrepancy in mark, headline reason or check verdicts. See [loft checks](pilot44/README.md#normal-enabled-retest) for the Q11 disagreement. The case links lead to review evidence. Search the linked JSON by ID for the two judge explanations and hashes of recorded exports. The [timeout traces](reader-stages.md) cover missing final measurements in rounds 74 and 85.
 
 | ID | Review | Quiddity | OCCT | Difference | Comparison |
 |---|---|---|---|---|---|
@@ -51,6 +53,30 @@ The case links lead to review evidence. Search the linked JSON by ID for the two
 | [lemons-and-apples-d4123836b4a720c0](round66/../pilot66/README.md) | Under review | fail | timeout | Mark | [Both reasons and hashes](round66/comparison.json) |
 | [lemons-and-apples-d71cc1bdf50a7534](round66/../pilot66/README.md) | Under review | fail | timeout | Mark | [Both reasons and hashes](round66/comparison.json) |
 | [lemons-and-apples-e8979e4211212350](round66/../pilot66/README.md) | Under review | fail | timeout | Mark | [Both reasons and hashes](round66/comparison.json) |
+| [lofts-smooth-004bc7d5e961a7e4](pilot44/joins/lofts-smooth-004bc7d5e961a7e4.json) | B - No public evidence either way | fail | fail | None | [Both reasons and hashes](pilot44/retest/comparison.json) |
+| [lofts-smooth-05bf3ae64ac5ee06](round44/joins/lofts-smooth-05bf3ae64ac5ee06.json) | B - No public evidence either way | fail | fail | None | [Both reasons and hashes](round44/retest/comparison.json) |
+| [lofts-smooth-0cd65dda721caee2](round44/joins/lofts-smooth-0cd65dda721caee2.json) | B - No public evidence either way | fail | fail | None | [Both reasons and hashes](round44/retest/comparison.json) |
+| [lofts-smooth-18048a78a79c2814](round44/joins/lofts-smooth-18048a78a79c2814.json) | B - No public evidence either way | fail | fail | None | [Both reasons and hashes](round44/retest/comparison.json) |
+| [lofts-smooth-1c689f736189ec5e](round44/joins/lofts-smooth-1c689f736189ec5e.json) | B - No public evidence either way | fail | fail | None | [Both reasons and hashes](round44/retest/comparison.json) |
+| [lofts-smooth-2827c0d93f3ab446](round44/joins/lofts-smooth-2827c0d93f3ab446.json) | B - No public evidence either way | fail | fail | None | [Both reasons and hashes](round44/retest/comparison.json) |
+| [lofts-smooth-32da8b5665a861d6](round44/joins/lofts-smooth-32da8b5665a861d6.json) | B - No public evidence either way | fail | fail | None | [Both reasons and hashes](round44/retest/comparison.json) |
+| [lofts-smooth-3ce0d6f3f26e4427](round44/joins/lofts-smooth-3ce0d6f3f26e4427.json) | B - No public evidence either way | fail | fail | None | [Both reasons and hashes](round44/retest/comparison.json) |
+| [lofts-smooth-4777ee7929a413f9](round44/joins/lofts-smooth-4777ee7929a413f9.json) | B - No public evidence either way | fail | fail | None | [Both reasons and hashes](round44/retest/comparison.json) |
+| [lofts-smooth-56e32bdb7b63e60a](round44/joins/lofts-smooth-56e32bdb7b63e60a.json) | B - No public evidence either way | fail | fail | None | [Both reasons and hashes](round44/retest/comparison.json) |
+| [lofts-smooth-75488ff7092ca35e](round44/joins/lofts-smooth-75488ff7092ca35e.json) | B - No public evidence either way | fail | fail | None | [Both reasons and hashes](round44/retest/comparison.json) |
+| [lofts-smooth-7592ff5c22a72263](round44/joins/lofts-smooth-7592ff5c22a72263.json) | B - No public evidence either way | fail | fail | Clause | [Both reasons and hashes](round44/retest/comparison.json) |
+| [lofts-smooth-7d080fa605be67fe](pilot44/joins/lofts-smooth-7d080fa605be67fe.json) | B - No public evidence either way | fail | fail | None | [Both reasons and hashes](pilot44/retest/comparison.json) |
+| [lofts-smooth-7d33b71d467006f8](round44/joins/lofts-smooth-7d33b71d467006f8.json) | B - No public evidence either way | fail | fail | None | [Both reasons and hashes](round44/retest/comparison.json) |
+| [lofts-smooth-806462139f304c38](round44/joins/lofts-smooth-806462139f304c38.json) | B - No public evidence either way | fail | fail | None | [Both reasons and hashes](round44/retest/comparison.json) |
+| [lofts-smooth-8e662a3b4a616d69](round44/joins/lofts-smooth-8e662a3b4a616d69.json) | B - No public evidence either way | fail | fail | None | [Both reasons and hashes](round44/retest/comparison.json) |
+| [lofts-smooth-8e760196365ad1bc](round44/joins/lofts-smooth-8e760196365ad1bc.json) | B - No public evidence either way | fail | fail | None | [Both reasons and hashes](round44/retest/comparison.json) |
+| [lofts-smooth-a6cefd27a64ed3b0](round44/joins/lofts-smooth-a6cefd27a64ed3b0.json) | B - No public evidence either way | fail | fail | None | [Both reasons and hashes](round44/retest/comparison.json) |
+| [lofts-smooth-b77f2367b333f64d](round44/joins/lofts-smooth-b77f2367b333f64d.json) | B - No public evidence either way | fail | fail | None | [Both reasons and hashes](round44/retest/comparison.json) |
+| [lofts-smooth-bfb22734171bccca](round44/joins/lofts-smooth-bfb22734171bccca.json) | B - No public evidence either way | fail | fail | None | [Both reasons and hashes](round44/retest/comparison.json) |
+| [lofts-smooth-cbeb17545e70f288](round44/joins/lofts-smooth-cbeb17545e70f288.json) | B - No public evidence either way | fail | fail | None | [Both reasons and hashes](round44/retest/comparison.json) |
+| [lofts-smooth-d37e21bd2202d601](round44/joins/lofts-smooth-d37e21bd2202d601.json) | B - No public evidence either way | fail | fail | None | [Both reasons and hashes](round44/retest/comparison.json) |
+| [lofts-smooth-ee5b680b31559233](round44/joins/lofts-smooth-ee5b680b31559233.json) | B - No public evidence either way | fail | fail | None | [Both reasons and hashes](round44/retest/comparison.json) |
+| [lofts-smooth-f6be9e0065ebd187](pilot44/joins/lofts-smooth-f6be9e0065ebd187.json) | B - No public evidence either way | fail | fail | None | [Both reasons and hashes](pilot44/retest/comparison.json) |
 | [near-coincident-boxes-606d4cb2c19f1ee5](round2/boxes.md) | Under review | fail | fail | Reason | [Both reasons and hashes](round2/comparison.json) |
 | [near-coincident-boxes-e35f8199cf77a812](round2/boxes.md) | Under review | fail | fail | Reason | [Both reasons and hashes](round2/comparison.json) |
 | [random-chains-0e59080274b93a96](round8/../chain-points.md) | Under review | fail | pass | Mark | [Both reasons and hashes](round8/comparison.json) |

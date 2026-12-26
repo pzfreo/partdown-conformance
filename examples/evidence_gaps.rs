@@ -33,7 +33,7 @@ fn main() {
         families.insert(family);
         let (label, col) = match (reason, programs, judge) {
             ("", "0", _) => panic!("{line}"),
-            ("", _, "pass") if family == "lofts-smooth" => {
+            ("", _, "fail") if family == "lofts-smooth" => {
                 ("[Loft continuity](pilot44/README.md)", 2)
             }
             ("", _, "unsupported")

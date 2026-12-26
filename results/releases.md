@@ -5,10 +5,11 @@ Each [case](cases.csv) contributes once to the first table. Retests replace earl
 | Family | Partdown | Worker | Selection | IDs | Raw pass | Fail | Refused | Unsupported | Timeout | Reviewed pass | PartUp issue | B | Pending | Also tried v3 |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | All families | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 2300 | 1958 | 3 | 0 | 339 | 0 | 1958 | 0 | 339 | 3 | 3 |
-| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 2672 | 1153 | 53 | 56 | 1404 | 6 | 1129 | 65 | 1420 | 58 | 15 |
+| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 2642 | 1123 | 53 | 56 | 1404 | 6 | 1123 | 65 | 1396 | 58 | 15 |
+| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | normal queries enabled | 30 | 6 | 24 | 0 | 0 | 0 | 6 | 0 | 24 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | retest | 245 | 216 | 0 | 29 | 0 | 0 | 216 | 29 | 0 | 0 | 0 |
 
-B means the public evidence leaves the question open. The [review](README.md) explains the raw loft passes held in B and the compiler issues with raw unsupported marks.
+B means the public evidence leaves the question open. The [review](README.md) explains the loft failures held in B and the compiler issues with raw unsupported marks.
 
 ## Partdown 3 build attempts
 
@@ -307,9 +308,11 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | line-contact | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 32 | 32 | 0 | 0 | 0 | 0 | 32 | 0 | 0 | 0 | 0 |
 | lofts | 2 | partup 0.2.5 / Quiddity 0.7.3 | retest | 30 | 30 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 |
 | lofts-equal-curved-sections | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 8 | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 |
-| lofts-equal-holed-sections | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 8 | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 |
-| lofts-equal-sections | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 12 | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 0 |
-| lofts-smooth | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 0 | 0 |
+| lofts-equal-holed-sections | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 5 | 5 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 |
+| lofts-equal-holed-sections | 2 | partup 0.2.5 / Quiddity 0.7.3 | normal queries enabled | 3 | 3 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
+| lofts-equal-sections | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 9 | 9 | 0 | 0 | 0 | 0 | 9 | 0 | 0 | 0 | 0 |
+| lofts-equal-sections | 2 | partup 0.2.5 / Quiddity 0.7.3 | normal queries enabled | 3 | 3 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
+| lofts-smooth | 2 | partup 0.2.5 / Quiddity 0.7.3 | normal queries enabled | 24 | 0 | 24 | 0 | 0 | 0 | 0 | 0 | 24 | 0 | 0 |
 | long-chains | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 20 | 20 | 0 | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 |
 | many-holes | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
 | mirror-joins | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 32 | 0 | 0 | 0 | 32 | 0 | 0 | 0 | 32 | 0 | 0 |

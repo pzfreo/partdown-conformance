@@ -27,7 +27,12 @@ fn main() {
             panic!("{row}")
         };
         assert!(ids.insert(id));
-        let selection = if record.contains("/retest/") {
+        let selection = if matches!(
+            record,
+            "pilot44/retest/record.json" | "round44/retest/record.json"
+        ) {
+            "normal queries enabled"
+        } else if record.contains("/retest/") {
             "retest"
         } else {
             "initial"
@@ -84,7 +89,7 @@ fn main() {
         }
         if aggregate {
             println!(
-                "\nB means the public evidence leaves the question open. The [review](README.md) explains the raw loft passes held in B and the compiler issues with raw unsupported marks.\n"
+                "\nB means the public evidence leaves the question open. The [review](README.md) explains the loft failures held in B and the compiler issues with raw unsupported marks.\n"
             );
             println!(
                 "## Partdown 3 build attempts\n\nThe [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler here is the one used for the probe, even when the primary record used an earlier release.\n"

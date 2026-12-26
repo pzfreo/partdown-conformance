@@ -1,6 +1,23 @@
 //! Summarise current misses only. Superseded comparisons remain in their batches.
 use serde_json::Value;
 use std::{collections::BTreeMap, fs};
+// Check secondary clauses even if the headline failure is identical.
+fn clauses(record: &str, id: &str) -> Vec<(String, Option<bool>)> {
+    let data: Value =
+        serde_json::from_slice(&fs::read(format!("results/{record}")).unwrap()).unwrap();
+    let case = data["cases"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|c| c["id"] == id)
+        .unwrap();
+    case["checks"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|c| (c["clause"].as_str().unwrap().to_owned(), c["ok"].as_bool()))
+        .collect()
+}
 fn main() {
     let index = fs::read_to_string("results/cases.csv").unwrap();
     let mut reports = BTreeMap::new();
@@ -31,6 +48,8 @@ fn main() {
             "Mark"
         } else if pair["reasons_differ"] == true {
             "Reason"
+        } else if clauses(record, id) != clauses(&record.replace("record.json", "occt.json"), id) {
+            "Clause"
         } else {
             "None"
         };
@@ -48,7 +67,7 @@ fn main() {
         println!("| {review} | {p} | {s} | {d} | {n} |")
     }
     println!(
-        "\nThe case links lead to review evidence. Search the linked JSON by ID for the two judge explanations and hashes of recorded exports. The [timeout traces](reader-stages.md) cover missing final measurements in rounds 74 and 85.\n"
+        "\nDifference lists the first discrepancy in mark, headline reason or check verdicts. See [loft checks](pilot44/README.md#normal-enabled-retest) for the Q11 disagreement. The case links lead to review evidence. Search the linked JSON by ID for the two judge explanations and hashes of recorded exports. The [timeout traces](reader-stages.md) cover missing final measurements in rounds 74 and 85.\n"
     );
     println!(
         "| ID | Review | Quiddity | OCCT | Difference | Comparison |\n|---|---|---|---|---|---|"

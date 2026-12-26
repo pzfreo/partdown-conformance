@@ -33,14 +33,14 @@ with `cargo run --locked --release --example release_review >results/releases.md
 The [source breakdown](evidence-gaps.md) partitions the 1,759 open evidence
 questions across 161 families. There are 829 cases without a program and
 890 with only part of the request. Of 40 with complete files, 16 stop at
-a self-touching outline and 24 have unverified loft continuity despite
-raw passes. Rebuild with `cargo run --locked --release --example evidence_gaps >results/evidence-gaps.md`.
+a self-touching outline and 24 fail the normal check after
+passing the initial run. Rebuild with `cargo run --locked --release --example evidence_gaps >results/evidence-gaps.md`.
 
 ### Pending diagnostics
 
 The [current OCCT comparisons](readers.md) show 32 secondary passes,
 13 failures and 16 timeouts among the 61 pending cases. A separate
-confirmed PartUp issue failed in both readers. Rebuild this table after
+confirmed PartUp issue and 24 lofts awaiting language evidence failed in both readers. Rebuild this table after
 the case index with `cargo run --locked --release --example reader_review >results/readers.md`.
 
 Each of the 61 [case index](cases.csv) rows under review links to its
@@ -70,15 +70,15 @@ the primary mark until a reader retest passes the original judge.
 
 A, B and C describe reviewed requests. The inventory's `unsupported`
 column records the first serializer obstacle. A missing program alone assigns no label. Raw Springcraft
-verdicts remain unchanged, including the 24 raw loft passes reviewed as B.
+verdicts remain archived for both the original and repeated selections.
 
-The latest raw marks are 3,327 passes, 56 failures, six timeouts, 1,743 unsupported
+The latest raw marks are 3,303 passes, 80 failures, six timeouts, 1,743 unsupported
 and 85 refused. [PartUp 0.2.5](partup-025.md) passed 216 of the 245
 previous compiler issue cases, including all STEP imports, parallel lofts
 and placed revolutions in those selections. Rounds 34–135 add 2,672 cases on 0.2.5.
-Of the raw passes, 24 [smooth lofts](pilot44/README.md) have measurable
-creases at interior sections. Q11 was skipped. These cases remain in
-group B pending evidence for smooth interpolation.
+The [normal-enabled retest](pilot44/README.md#normal-enabled-retest) of
+30 cases supersedes 24 original passes with Q7 failures and confirms six
+equal-section passes. The varying lofts remain B pending language evidence.
 The 2,300 earlier IDs outside the retest retain
 their 0.2.4 assessments. This is a mixed-version ledger.
 

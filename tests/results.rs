@@ -55,6 +55,26 @@ fn reviewed_outcomes_match_original_reports() {
             if let Some(new) = latest.remove(id) {
                 if dir.ends_with("round8") {
                     assert_eq!(case["outcome"], "unsupported");
+                } else if dir.ends_with("pilot44") || dir.ends_with("round44") {
+                    assert_eq!(case["outcome"], "pass");
+                    assert_eq!(case["family"], new["family"]);
+                    assert_eq!(case["a"], new["a"]);
+                    assert_eq!(case["b"], new["b"]);
+                    let prior =
+                        fs::read_to_string(dir.join("outcomes-before-normals.csv")).unwrap();
+                    assert!(
+                        prior
+                            .lines()
+                            .any(|old| old.starts_with(&format!("{id},pass,{},", row[2])))
+                    );
+                    if case["family"] == "lofts-smooth" {
+                        assert_eq!(new["outcome"], "fail");
+                        assert_eq!(row[2], "B - No public evidence either way");
+                        assert_eq!(row[3], format!("joins/{id}.json"));
+                    } else {
+                        assert_eq!(new["outcome"], "pass");
+                        assert_eq!(row[3], "retest/record.json");
+                    }
                 } else {
                     let previous = fs::read_to_string(dir.join("outcomes-0.2.4.csv")).unwrap();
                     let old = previous
@@ -82,10 +102,7 @@ fn reviewed_outcomes_match_original_reports() {
                 | "A - Documented language limit"
                 | "B - No public evidence either way"
                 | "C - Translator gap" => {
-                    if row[1] == "pass" && case["family"] == "lofts-smooth" {
-                        assert_eq!(row[2], "B - No public evidence either way");
-                        assert_eq!(row[3], format!("joins/{id}.json"));
-                    } else if row[1] == "pass" {
+                    if row[1] == "pass" {
                         // Two empty intersections conceal the direction error confirmed below.
                         assert_eq!(row[2], "PartUp issue");
                         assert!(matches!(
@@ -223,7 +240,14 @@ fn paired_reports_retain_both_marks_and_hashes() {
         .unwrap()
         .map(|entry| entry.unwrap().path())
         .filter(|path| path.is_dir())
-        .chain([Path::new("results/pilot4/before-correction").to_owned()]);
+        .chain(
+            [
+                "pilot4/before-correction",
+                "pilot44/retest",
+                "round44/retest",
+            ]
+            .map(|batch| Path::new("results").join(batch)),
+        );
     for folder in folders {
         let read = |name: &str| -> serde_json::Value {
             serde_json::from_slice(&fs::read(folder.join(format!("{name}.json"))).unwrap()).unwrap()
@@ -2309,4 +2333,65 @@ fn paired_face_mass_covers_every_distinct_spheroid_export() {
         *missing.entry(absent[hash]).or_insert(0) += 1;
     }
     assert_eq!(missing, BTreeMap::from([(1, 64), (2, 4)]));
+}
+
+#[test]
+fn loft_retests_check_every_original_outline_on_the_same_exports() {
+    let mut outlines = BTreeMap::new();
+    for line in include_str!("../results/pilot44/outline.csv")
+        .lines()
+        .skip(1)
+    {
+        let fields: Vec<_> = line.split(',').collect();
+        let [id, hash, points, edge, face, low, high] = fields[..] else {
+            panic!("{line}")
+        };
+        let [edge, face, low, high] = [edge, face, low, high].map(|s| s.parse::<f64>().unwrap());
+        assert!((0.0..=1e-7).contains(&edge) && (0.0..=1e-7).contains(&face));
+        assert!(low > 1e-7 && high >= low && high <= 2.);
+        assert!(
+            outlines
+                .insert(id, (hash, points.parse::<usize>().unwrap()))
+                .is_none()
+        );
+    }
+    let mut counts = [0; 4];
+    for batch in ["pilot44", "round44"] {
+        let repeated = recorded_cases(&format!("{batch}/retest"));
+        let pairs: serde_json::Value = serde_json::from_slice(
+            &fs::read(format!("results/{batch}/retest/comparison.json")).unwrap(),
+        )
+        .unwrap();
+        for case in repeated {
+            if case["family"] != "lofts-smooth" {
+                assert_eq!(case["outcome"], "pass");
+                counts[0] += 1;
+                continue;
+            }
+            let id = case["id"].as_str().unwrap();
+            let (hash, n) = outlines.remove(id).unwrap();
+            let joins: serde_json::Value = serde_json::from_slice(
+                &fs::read(format!("results/{batch}/joins/{id}.json")).unwrap(),
+            )
+            .unwrap();
+            let pair = pairs["cases"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .find(|p| p["id"] == id)
+                .unwrap();
+            assert_eq!(pair["exports"]["0001"]["sha256"], hash);
+            assert_eq!(joins["step_sha256"], hash);
+            assert_eq!(joins["joins"].as_array().unwrap().len() * 8, n);
+            let checks = case["checks"].as_array().unwrap();
+            let q7 = checks.iter().find(|c| c["clause"] == "Q7").unwrap();
+            assert_eq!(q7["ok"], false);
+            assert_eq!(q7["counts"][0]["got"], n);
+            let q11 = checks.iter().find(|c| c["clause"] == "Q11").unwrap();
+            counts[1] += n;
+            counts[2 + usize::from(q11["ok"].as_bool().unwrap())] += 1;
+        }
+    }
+    assert!(outlines.is_empty());
+    assert_eq!(counts, [6, 408, 11, 13]);
 }

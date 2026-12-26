@@ -2,8 +2,8 @@
 
 The [family register](families.csv) covers 891 earlier assessments in
 79 families. One family has two kinds of face edits. The 867 raw
-unsupported verdicts and 24 raw passes with creased loft joins are
-unchanged. **All 891 fall in B.** None has an affirmative prohibition
+unsupported verdicts and 24 original passes with creased loft joins are
+archived. All 24 lofts failed the later [normal-enabled retest](../../../results/pilot44/README.md#normal-enabled-retest). **All 891 fall in B.** None has an affirmative prohibition
 in the surveyed material. They remain open to better evidence.
 
 | Label | What the evidence supports | Earlier 891 |
@@ -124,7 +124,7 @@ The profile label is separate from the current whole-case review.
 
 Through round 74 the original 891 and 30 oblique splits have label B.
 Of those 921, 897 have a raw unsupported verdict. Another 24 are
-smooth lofts with raw passes that did not test continuity. The 57
+smooth lofts whose initial passes omitted continuity and whose retests failed Q7. The 57
 earlier C cases and 42 later C profiles are distinct IDs. They supplied
 89 complete program sets and ten additional stocks. There is no
 confirmed A in this review.
