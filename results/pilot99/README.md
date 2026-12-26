@@ -32,3 +32,6 @@ with Quiddity 0.7.3.
 target/release/partdown-corpus run results/pilot99/selection.ids target/p99 --normals --closest --screw --sweep --sweep-path
 target/release/partdown-corpus run results/round99/selection.ids target/r99 --normals --closest --screw --sweep --sweep-path
 ~~~
+
+The [read-only follow-up](crease.md) identifies missing or misplaced
+ray hits on both readers. It preserves every original mark.

@@ -1634,3 +1634,90 @@ fn ring_reader_disagreements_include_points_inside_the_original_union() {
         assert_eq!(counts, expected);
     }
 }
+
+#[test]
+fn wider_crease_probes_distinguish_missing_hits_from_actual_creases() {
+    use serde_json::Value;
+    let num = |v: &Value| v.as_f64().unwrap();
+    let point = |v: &Value| serde_json::from_value::<[f64; 3]>(v.clone()).unwrap();
+    for (group, r, blind, entity) in [
+        ("pilot99", 2.311728635720634, 276, "#741"),
+        ("round99", 2.000002, 304, "#715"),
+    ] {
+        let read = |name: &str| -> Value {
+            serde_json::from_slice(&fs::read(format!("results/{group}/{name}.json")).unwrap())
+                .unwrap()
+        };
+        let trace = read("crease");
+        let pair = &read("comparison")["cases"][0];
+        assert_eq!(trace["id"], pair["id"]);
+        assert_eq!(trace["sha256"], pair["exports"]["0005"]["sha256"]);
+        assert_eq!(pair["quiddity"]["outcome"], "fail");
+        let pilot = group == "pilot99";
+        assert_eq!(pair["occt"]["outcome"], if pilot { "pass" } else { "fail" });
+        assert_eq!(trace["face_entity"], entity);
+        assert_eq!(trace["quiddity"]["seen"], 408);
+        assert_eq!(trace["quiddity"]["blind"], blind);
+        let missing = trace["quiddity"]["missing"].as_array().unwrap();
+        assert_eq!(missing.len(), blind);
+        let mut seen = BTreeSet::new();
+        for hit in missing {
+            let index = hit["index"].as_u64().unwrap();
+            assert!(index < 408 && seen.insert(index));
+            assert_eq!(hit["face"], 12);
+            let [x, y, z] = point(&hit["point"]);
+            let rho = (x - r).hypot(y - r);
+            let major = r - 2.;
+            let residual = |offset: f64| ((rho + offset).hypot(z - 2.) - 2.).abs();
+            assert!(residual(-major) > 1e-7);
+            if pilot {
+                assert!(residual(major) < 1e-7);
+            } else {
+                assert!(residual(major) > 1e-7);
+                assert!(residual(0.) < 1e-7);
+            }
+        }
+        let errors = trace["q10_misses"].as_array().unwrap();
+        assert_eq!(errors.len(), if pilot { 6 } else { 1 });
+        for e in errors {
+            let [x, y, z] = point(&e["point"]);
+            assert!((0.0..r).contains(&x) && (0.0..r).contains(&y));
+            // The last ball and the upright above its centre must stay clear.
+            assert!((x - r).hypot(y - r).hypot((r - z).max(0.)) < r);
+            if z < 2. {
+                let inset = 2. - (4. - (z - 2.).powi(2)).sqrt();
+                assert!(x.min(y) > inset);
+            }
+            assert_eq!(e["must_hold"], false);
+            assert_eq!(e["occt"] == "Out", pilot);
+            assert_eq!(e["quiddity"] == "Out", !pilot);
+        }
+        let ends = trace["occt"]["endpoints"].as_array().unwrap();
+        if pilot {
+            assert!(ends.is_empty());
+            continue;
+        }
+        assert_eq!(ends.len(), 2);
+        let crease = point(&trace["occt"]["creases"][0]);
+        for (k, c) in crease.iter().enumerate() {
+            assert_eq!(
+                *c,
+                (num(&ends[0]["point"][k]) + num(&ends[1]["point"][k])) / 2.
+            );
+        }
+        for e in ends {
+            let from = point(&e["from"]);
+            let below = point(&e["below_floor"]);
+            assert!(from.iter().all(|&v| v > r && v < 10.));
+            assert_eq!(e["from_must_hold"], false);
+            assert_eq!(e["below_must_hold"], true);
+            assert_eq!(e["occt_sides"], "[Out, In]");
+            assert!(below.iter().all(|&v| v > -4. && v < 0.));
+            let d = point(&trace["along"]);
+            let t = (below[2] - from[2]) / d[2];
+            assert!((0..3).all(|i| (from[i] + t * d[i] - below[i]).abs() < 1e-12));
+            let hits = e["hits"].as_array().unwrap();
+            assert!(hits.len() == 1 && num(&hits[0]) > t && t > 0.);
+        }
+    }
+}

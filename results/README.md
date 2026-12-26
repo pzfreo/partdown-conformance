@@ -22,7 +22,7 @@ These targeted runs span two releases and do not give a single-release score.
 | A - Documented language limit | 0 | Requires affirmative evidence excluding the operation |
 | B - No public evidence either way | 1,759 | [Case groups and missing semantics](../evidence/discovery/syntax-audit/README.md) |
 | C - Translator gap | 0 | [99 profile or constructor gaps resolved](../evidence/discovery/syntax-audit/README.md#distinguishing-evidence-from-coverage). After [16 single-bend](pilot77/README.md) and [five terminal sweep translations](pilot81/README.md), the final 15 incomplete translations were reviewed as B. |
-| Under review | 62 | [Two ring finishes with reader faults](pilot130/ring-points.md), [two wider crease rounds](pilot99/README.md), [24 spheroids and caps with reader faults](pilot90/mass.md), two near-coincident boxes, 17 classification disagreements, seven unresolved revolutions, six volume timeouts, one ray disagreement and one tangent void |
+| Under review | 62 | [Two ring finishes with reader faults](pilot130/ring-points.md), [two wider crease rounds with reader faults](pilot99/crease.md), [24 spheroids and caps with reader faults](pilot90/mass.md), two near-coincident boxes, 17 classification disagreements, seven unresolved revolutions, six volume timeouts, one ray disagreement and one tangent void |
 
 | PartUp issue | Affected IDs |
 |---|---:|

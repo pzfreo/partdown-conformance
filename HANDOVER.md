@@ -1,5 +1,23 @@
 # Handover
 
+## Wider crease diagnostics, 26 December 2026 UTC
+
+[Exact scan trace](results/pilot99/crease.md) reproduced the original
+Q10 and Q11 reader findings on call 0005 of each case. All 276
+unanswered grid normals in the pilot were requested on an excluded
+spindle sheet. All 304 in the follow-up were requested at points
+on neither sheet, matching the radius 2 sphere instead. The reported
+OCCT crease joins two outside walls after its rays missed entry.
+Independent point checks confirm both reader faults. Keep the raw
+failures and the OCCT marks. No new PartUp issue established.
+All 31 results tests passed. No benchmark, CI or push.
+
+Next investigate [seven revolved arc B9 misses](results/pilot66/README.md).
+Use the archived intersections and original oracle samples. Verify
+the actual call number and SHA-256 before reusing classification_probe.
+Check Quiddity first and isolate OCCT timeouts separately. Retain the
+original marks even if direct diagnostic point queries succeed.
+
 ## Ring diagnostics, 26 December 2026 UTC
 
 [Ring point evidence](results/pilot130/ring-points.md) isolates
