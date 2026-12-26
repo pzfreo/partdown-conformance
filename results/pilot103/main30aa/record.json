@@ -1,0 +1,445 @@
+{
+  "calibration_ms": 293.192505,
+  "cases": [
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.9022322847323141,
+            0.3469562819773979,
+            0.2561215390847257
+          ],
+          "y": [
+            0.0,
+            0.5939044722708651,
+            -0.8045355665330557
+          ],
+          "z": [
+            -0.43125039639020435,
+            0.7258779623415257,
+            0.535839788929682
+          ]
+        },
+        "height": 7.697130175600309,
+        "kind": "extrude",
+        "profile": [
+          [
+            {
+              "line": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.794043050949125,
+                  1.0587240679321668
+                ]
+              ]
+            },
+            {
+              "line": [
+                [
+                  0.794043050949125,
+                  1.0587240679321668
+                ],
+                [
+                  1.0587240679321668,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  0.5293620339660834,
+                  0.0
+                ],
+                "radius": 0.5293620339660834,
+                "start": 0.0,
+                "sweep": 3.141592653589793
+              }
+            }
+          ]
+        ]
+      },
+      "asset": "c50f574511f87109",
+      "asset_step": false,
+      "b": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B18",
+          "counts": [],
+          "detail": "refused, invalid: invalid input: the region crosses itself near (0.996446, 0.249112)",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": true,
+      "family": "self-crossing-curved-profiles",
+      "id": "self-crossing-curved-profiles-0a8ec481e4ed846a",
+      "kind": "rejection",
+      "ops": [
+        {
+          "ms": 4.704702,
+          "op": "make a",
+          "outcome": "refused"
+        }
+      ],
+      "outcome": "pass",
+      "result": "refused-as-required",
+      "step_ms": null,
+      "test": "constructions/rejects-self-crossing-curved-profile",
+      "time_ms": 4.704702
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.7097630576923615,
+            0.3800823807938022,
+            -0.5931052063043322
+          ],
+          "y": [
+            0.0,
+            -0.8419521818077926,
+            -0.5395521509076737
+          ],
+          "z": [
+            -0.7044404885688993,
+            0.38295418441272105,
+            -0.597586554990654
+          ]
+        },
+        "height": 11.068336130539851,
+        "kind": "extrude",
+        "profile": [
+          [
+            {
+              "arc": {
+                "center": [
+                  0.0,
+                  0.0
+                ],
+                "radius": 3.105548441914384,
+                "start": 0.0,
+                "sweep": 3.7699111843077517
+              }
+            },
+            {
+              "arc": {
+                "center": [
+                  0.0,
+                  0.0
+                ],
+                "radius": 3.105548441914384,
+                "start": 3.7699111843077517,
+                "sweep": -1.2566370614359172
+              }
+            },
+            {
+              "arc": {
+                "center": [
+                  0.0,
+                  0.0
+                ],
+                "radius": 3.105548441914384,
+                "start": 2.5132741228718345,
+                "sweep": 3.7699111843077517
+              }
+            }
+          ]
+        ]
+      },
+      "asset": "63f1ef2c8c13ed8d",
+      "asset_step": false,
+      "b": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B18",
+          "counts": [],
+          "detail": "unsupported: PartUp declined source: unsupported: the region crosses itself near (-2.512441, 1.825396)",
+          "measures": [],
+          "ok": false,
+          "tier": "fail"
+        }
+      ],
+      "cold": false,
+      "failure": "geometry",
+      "family": "self-crossing-curved-profiles",
+      "id": "self-crossing-curved-profiles-4e5eeda4c78a4de4",
+      "kind": "rejection",
+      "ops": [
+        {
+          "ms": 4.637575,
+          "op": "make a",
+          "outcome": "refused"
+        }
+      ],
+      "outcome": "unsupported",
+      "result": "unsupported",
+      "step_ms": null,
+      "test": "constructions/rejects-self-crossing-curved-profile",
+      "time_ms": 4.637575,
+      "why": ""
+    },
+    {
+      "a": {
+        "angle": 6.283185307179586,
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.9996415413231574,
+            -0.02459509949053599,
+            0.01057685880178255
+          ],
+          "y": [
+            1.734723475976807e-18,
+            -0.3950582019765705,
+            -0.9186560929156455
+          ],
+          "z": [
+            0.02677291282363966,
+            0.9183267926681056,
+            -0.39491658993621415
+          ]
+        },
+        "kind": "revolve",
+        "profile": [
+          [
+            {
+              "arc": {
+                "center": [
+                  4.774027767872505,
+                  0.0
+                ],
+                "radius": 2.3870138839362527,
+                "start": 0.0,
+                "sweep": 3.7699111843077517
+              }
+            },
+            {
+              "arc": {
+                "center": [
+                  4.774027767872505,
+                  0.0
+                ],
+                "radius": 2.3870138839362527,
+                "start": 3.7699111843077517,
+                "sweep": -1.2566370614359172
+              }
+            },
+            {
+              "arc": {
+                "center": [
+                  4.774027767872505,
+                  0.0
+                ],
+                "radius": 2.3870138839362527,
+                "start": 2.5132741228718345,
+                "sweep": 3.7699111843077517
+              }
+            }
+          ]
+        ]
+      },
+      "asset": "e7e5f62711ffc2e1",
+      "asset_step": false,
+      "b": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B18",
+          "counts": [],
+          "detail": "refused, invalid: invalid input: the region crosses itself near (2.387014, 0.000000)",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "self-crossing-curved-profiles",
+      "id": "self-crossing-curved-profiles-da0cf5e3709c2355",
+      "kind": "rejection",
+      "ops": [
+        {
+          "ms": 3.618344,
+          "op": "make a",
+          "outcome": "refused"
+        }
+      ],
+      "outcome": "pass",
+      "result": "refused-as-required",
+      "step_ms": null,
+      "test": "constructions/rejects-self-crossing-curved-profile",
+      "time_ms": 3.618344
+    }
+  ],
+  "contract": "3.1.1",
+  "environment": {
+    "arch": "x86_64",
+    "cores": 4,
+    "os": "linux",
+    "threads": 1
+  },
+  "format": 1,
+  "kernel": {
+    "configuration": "Compiler benchmark, independent STEP measurements. 1e-7 mm is the judge target. PartUp CLI defaults, internal tolerance unknown. STEP input enabled: false",
+    "name": "Partdown 2 / PartUp CLI / Quiddity",
+    "tolerance": 1e-7,
+    "version": "partup 0.2.5 / Quiddity 0.7.3"
+  },
+  "stand_ins": {
+    "box": "extrude",
+    "cone": "revolve",
+    "cylinder": "extrude",
+    "sphere": "revolve",
+    "torus": "revolve"
+  },
+  "started_unix": 1798263484,
+  "suite": "3.1.1",
+  "time_limit_ms": 60000.0,
+  "tolerance": 1e-7,
+  "unix": 1798263489,
+  "unsupported": [
+    "box",
+    "cylinder",
+    "sphere",
+    "torus",
+    "cone",
+    "slab",
+    "union_all",
+    "difference_all",
+    "fillet_radii",
+    "fillet_variable",
+    "fillet_conic",
+    "fillet_g2",
+    "fillet_setback",
+    "fillet_setback_g2",
+    "fillet_faces",
+    "full_round",
+    "chamfer_two",
+    "chamfer_distances",
+    "offset",
+    "offset_faces",
+    "delete_faces",
+    "move_faces",
+    "thicken",
+    "draft",
+    "sew",
+    "read_step",
+    "curvature",
+    "distance",
+    "interference",
+    "betti",
+    "section_area",
+    "section",
+    "project",
+    "split",
+    "mesh",
+    "display",
+    "transform",
+    "affine"
+  ],
+  "wall_ms": 5062.087762
+}

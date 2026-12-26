@@ -1,5 +1,7 @@
 # Constant post rounds, sloping rims and open shells
 
+> Historical results. See the [post-release retests](../main30aa.md) for updated issue assessments.
+
 The [post feet](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/generate/posts.rs#L1639-L1700) are selected on the union of the
 post and the sphere. Keep all the points in a single constant-radius
 finish. For [sloping rims](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/generate/rims.rs#L920-L982), preserve the upstream

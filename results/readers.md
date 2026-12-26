@@ -6,7 +6,6 @@ Each row uses the [current primary record](cases.csv) and its paired replay. The
 |---|---|---|---|---:|
 | B - No public evidence either way | fail | fail | Clause | 1 |
 | B - No public evidence either way | fail | fail | None | 23 |
-| PartUp issue | fail | fail | Reason | 1 |
 
 Difference lists the first discrepancy in mark, headline reason or check verdicts. See [loft checks](pilot44/README.md#normal-enabled-retest) for the Q11 disagreement. The case links lead to review evidence. Search the linked JSON by ID for the two judge explanations and hashes of recorded exports. The [timeout traces](reader-stages.md) cover missing final measurements in rounds 74 and 85.
 
@@ -36,4 +35,3 @@ Difference lists the first discrepancy in mark, headline reason or check verdict
 | [lofts-smooth-d37e21bd2202d601](round44/joins/lofts-smooth-d37e21bd2202d601.json) | B - No public evidence either way | fail | fail | None | [Both reasons and hashes](round44/retest/comparison.json) |
 | [lofts-smooth-ee5b680b31559233](round44/joins/lofts-smooth-ee5b680b31559233.json) | B - No public evidence either way | fail | fail | None | [Both reasons and hashes](round44/retest/comparison.json) |
 | [lofts-smooth-f6be9e0065ebd187](pilot44/joins/lofts-smooth-f6be9e0065ebd187.json) | B - No public evidence either way | fail | fail | None | [Both reasons and hashes](pilot44/retest/comparison.json) |
-| [void-touching-skin-71580825a19fb56d](round82/../pilot82/README.md) | PartUp issue | fail | fail | Reason | [Both reasons and hashes](round82/comparison.json) |

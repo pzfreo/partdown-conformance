@@ -29,11 +29,12 @@ Another 16 [STEP fixtures](results/pilot129/README.md) passed, including
 two permitted refusals.
 
 [Reviewed outcomes](results/README.md) follow the [case review rules](AGENTS.md#case-outcomes).
-Of the [5,217 assessed cases](results/cases.csv), 3,575 passed review (68.53%), 94 reproduce seven
-PartUp issues and 1,548 have [insufficient evidence](evidence/discovery/syntax-audit/README.md).
+Of the [5,217 assessed cases](results/cases.csv), 3,662 passed review (70.19%), seven
+retain PartUp issues and 1,548 have [insufficient evidence](evidence/discovery/syntax-audit/README.md).
+The [post-release retest](results/main30aa.md) passed 87 of 94 prior issue IDs.
 The [last 13 measurement retests](pilots/residual/README.md) passed, leaving no pending reader investigations.
 [Family counts](results/families.csv)
-combine the latest evidence per ID across 0.2.4 and 0.2.5. The [0.2.5 verification](results/partup-025.md)
+combine the latest evidence per ID across 0.2.4, tagged 0.2.5 and build 30aa4c30. The [0.2.5 verification](results/partup-025.md)
 covers 245 previous compiler issues. Rounds 34–135 add 2,672 new cases
 on that release. [Placement retests](results/pilot118/README.md) added 40 passes.
 The [32 mirror joins](results/pilot86/README.md) passed using Springcraft’s reflected operands.

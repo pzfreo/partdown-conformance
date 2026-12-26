@@ -574,6 +574,16 @@ fn refusal(source: &Source, file: &Path, error: &str) -> R<Export> {
         .strip_prefix(&format!("error: {}:", file.display()))
         .unwrap_or(error)
         .trim();
+    // Newer builds identify the actual failing binding. A named empty
+    // result is conclusive only when it belongs to the requested final operation.
+    if matches!(
+        source,
+        Source::Boolean(Op::Intersection | Op::Difference, _, _)
+    ) && let Ok(name) = source.write(&mut Document::default(), &mut None)
+        && msg == format!("kernel: {name}: boolean removed all material")
+    {
+        return Ok(Export::Empty);
+    }
     if msg == "kernel: boolean removed all material"
         && let Source::Boolean(Op::Difference | Op::Intersection, left, right) = source
     {
@@ -1074,6 +1084,17 @@ mod tests {
             stock.clone(),
         ));
         assert!(matches!(refusal(&source, file, signal), Ok(Export::Empty)));
+        let named = "kernel: solid1: boolean removed all material";
+        assert!(matches!(refusal(&source, file, named), Ok(Export::Empty)));
+        assert!(
+            refusal(
+                &source,
+                file,
+                "kernel: solid0: boolean removed all material"
+            )
+            .is_err()
+        );
+        assert!(refusal(&stock, file, named).is_err());
         assert!(refusal(&stock, file, signal).is_err());
         let empty = Rc::new(Source::KnownEmpty(source.clone()));
         let nested = Source::Boolean(Op::Difference, stock.clone(), empty);

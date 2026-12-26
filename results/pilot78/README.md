@@ -1,5 +1,7 @@
 # Planar shell openings on a bored or rounded cap
 
+> Historical results. See the [post-release retests](../main30aa.md) for updated issue assessments.
+
 The [nine pilots](record.json) gave four passes and five refusals.
 The [28 other cases](../round78/record.json) gave ten passes and 18
 refusals. All 94 primary programs matched. PartUp 0.2.5 reported

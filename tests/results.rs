@@ -45,6 +45,7 @@ fn reviewed_outcomes_match_original_reports() {
             "residual-extra",
             "clipped",
             "axis",
+            "main30aa",
         ] {
             let retry = dir.join(kind);
             if !retry.join("record.json").exists() {
@@ -58,6 +59,14 @@ fn reviewed_outcomes_match_original_reports() {
             for (id, row) in repeated_ids.lines().zip(repeated_cases) {
                 assert_eq!(id, row["id"]);
                 if let Some(previous) = latest.insert(id.to_string(), row.clone()) {
+                    if kind == "main30aa" {
+                        assert_eq!(previous["outcome"], "refused");
+                        assert_eq!(row["outcome"], "pass");
+                        for key in ["a", "b", "test", "family", "feature"] {
+                            assert_eq!(previous[key], row[key]);
+                        }
+                        continue;
+                    }
                     assert!(matches!(kind, "radial" | "straight" | "visibility"));
                     assert_eq!(previous["a"], row["a"]);
                     assert_eq!(previous["test"], row["test"]);
@@ -88,7 +97,27 @@ fn reviewed_outcomes_match_original_reports() {
             assert_eq!(row.len(), 4);
             assert_eq!(row[0], id);
             if let Some(new) = latest.remove(id) {
-                if row[3] == "axis/record.json" {
+                if dir.join("main30aa/selection.ids").is_file()
+                    && fs::read_to_string(dir.join("main30aa/selection.ids"))
+                        .unwrap()
+                        .lines()
+                        .any(|s| s == id)
+                {
+                    for key in ["a", "b", "test", "family", "feature"] {
+                        assert_eq!(case[key], new[key], "{id} {key}");
+                    }
+                    if row[1] == "pass" {
+                        assert_eq!(row[3], "main30aa/record.json");
+                        assert_eq!(row[2], "Pass");
+                        assert!(matches!(
+                            new["result"].as_str(),
+                            Some("1e-7" | "refused-as-required")
+                        ));
+                    } else {
+                        assert_eq!(row[2], "PartUp issue");
+                        assert_eq!(row[3], "../main30aa.md");
+                    }
+                } else if row[3] == "axis/record.json" {
                     assert_eq!(case["outcome"], "unsupported");
                     for key in ["a", "b", "test", "family"] {
                         assert_eq!(case[key], new[key]);
@@ -399,6 +428,7 @@ fn paired_reports_retain_both_marks_and_hashes() {
         .chain(
             [
                 "pilot4/before-correction",
+                "../pilots/main30aa/reader",
                 "pilot44/retest",
                 "round44/retest",
             ]
@@ -696,7 +726,7 @@ fn release_025_retests_cover_all_previous_compiler_issues() {
     ] {
         let base = Path::new("results").join(batch);
         let previous = if batch == "round8" {
-            "outcomes.csv"
+            "main30aa/before.csv"
         } else {
             "outcomes-0.2.4.csv"
         };
@@ -3690,4 +3720,64 @@ fn revolution_refusals_distinguish_axis_crossings_from_tangencies() {
         }
     }
     assert!(ids.next().is_none());
+}
+
+#[test]
+fn main30aa_retests_only_previously_attributed_issues() {
+    let mut selected = BTreeSet::new();
+    let mut counts = BTreeMap::new();
+    let index = include_str!("../results/cases.csv");
+    for line in include_str!("../pilots/main30aa/previous.txt").lines() {
+        let fields: Vec<_> = line.split_whitespace().collect();
+        let [id, batch, family] = fields[..] else {
+            panic!()
+        };
+        assert!(selected.insert(id));
+        let before = fs::read_to_string(format!("results/{batch}/main30aa/before.csv")).unwrap();
+        assert!(
+            before
+                .lines()
+                .any(|r| r.starts_with(id) && r.contains(",PartUp issue,"))
+        );
+        let r = index
+            .lines()
+            .find(|r| r.starts_with(id))
+            .unwrap()
+            .split(',')
+            .collect::<Vec<_>>();
+        assert_eq!(r[2], "partup 0.2.5+30aa4c30 / Quiddity 0.7.3");
+        assert_eq!(r[5], format!("{batch}/main30aa/record.json"));
+        assert_eq!(r[8], family);
+        *counts.entry(r[3]).or_insert(0) += 1;
+    }
+    assert_eq!(
+        counts,
+        BTreeMap::from([("pass", 87), ("refused", 5), ("unsupported", 2)])
+    );
+    assert_eq!(
+        selected.len(),
+        index
+            .lines()
+            .filter(|l| l.contains("/main30aa/record.json"))
+            .count()
+    );
+    let comparison: serde_json::Value =
+        serde_json::from_str(include_str!("../pilots/main30aa/reader/comparison.json")).unwrap();
+    let rows = include_str!("../pilots/main30aa/reader/points.csv");
+    assert_eq!(rows.lines().count(), 3);
+    for line in rows.lines().skip(1) {
+        let f: Vec<_> = line.split(',').collect();
+        let c = comparison["cases"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|r| r["id"] == f[0])
+            .unwrap();
+        assert_eq!(c["exports"][f[1]]["sha256"], f[2]);
+        assert_eq!(c["quiddity"]["outcome"], "fail");
+        assert_eq!(c["occt"]["outcome"], "pass");
+        assert_eq!(&f[3..6], &["8192", "0", "0"]);
+        assert_eq!(f[7], "0");
+        assert!(f[6].parse::<usize>().unwrap() > 0);
+    }
 }

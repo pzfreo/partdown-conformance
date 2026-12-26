@@ -1,5 +1,7 @@
 # Shell limits and inside corners
 
+> Historical results. See the [post-release retests](../main30aa.md) for updated issue assessments.
+
 All eight boxes below the limit passed at 1e-7. The eight beyond it
 were refused as required. For an open top on a box with dimensions
 w, d and h, a positive cavity requires w − 2t, d − 2t and h − t

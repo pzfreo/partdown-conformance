@@ -37,6 +37,8 @@ fn main() {
             "normal queries enabled"
         } else if record.contains("/assembly/") {
             "interference enabled"
+        } else if record.contains("/main30aa/") {
+            "post-release issue retest"
         } else if record.contains("/axis/") {
             "elliptical axis crossing"
         } else if record.contains("/clipped/") {

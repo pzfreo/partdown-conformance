@@ -1,0 +1,96 @@
+{
+  "cases": [
+    {
+      "exports": {
+        "0001": {
+          "occt": null,
+          "quiddity": null,
+          "sha256": "f53233d69135264980e7727c3cfc95ce3e36d3f911f1a914783b8686185a7dc4"
+        },
+        "0002": {
+          "occt": null,
+          "quiddity": null,
+          "sha256": "4fcfd27dbca4da2f94b03376051f5e2a0461f76fbee0171fb1c32f270a3ea35a"
+        },
+        "0003": {
+          "occt": [
+            2735.9966097190977,
+            4317.780681510121
+          ],
+          "occt_issues": [],
+          "quiddity": [
+            2735.9966097191013,
+            4317.780681510122
+          ],
+          "quiddity_issues": [],
+          "sha256": "435f2a45d98460cb60f3f26e06d6ace97eb648c1f65fec33be6fe5d4a367558f"
+        }
+      },
+      "id": "shell-round-an-inside-corner-9042741805c5ec5f",
+      "marks_differ": true,
+      "occt": {
+        "outcome": "pass",
+        "result": "1e-7",
+        "why": null
+      },
+      "quiddity": {
+        "outcome": "fail",
+        "result": "fail",
+        "why": "B15: classify gave no answer: failed: ambiguous STEP point"
+      },
+      "reasons_differ": true
+    },
+    {
+      "exports": {
+        "0001": {
+          "occt": null,
+          "quiddity": null,
+          "sha256": "53e39da21dab2f6f3361421076ffe319adcfea50d35727206a0c7318269f71ac"
+        },
+        "0002": {
+          "occt": null,
+          "quiddity": null,
+          "sha256": "805dea5753ba167c4a82b373e5d4c2f0da4d40e553873103def32cdb0fd89f96"
+        },
+        "0003": {
+          "occt": [
+            4120.736195938584,
+            5222.040830662805
+          ],
+          "occt_issues": [],
+          "quiddity": [
+            4120.736195938596,
+            5222.040830662805
+          ],
+          "quiddity_issues": [],
+          "sha256": "05206bd652c4c95af6785026f55fa409f52ee34e880cdb8ce1bc6d61e15816c8"
+        }
+      },
+      "id": "shell-round-an-inside-corner-ef75f45316752963",
+      "marks_differ": true,
+      "occt": {
+        "outcome": "pass",
+        "result": "1e-7",
+        "why": null
+      },
+      "quiddity": {
+        "outcome": "fail",
+        "result": "fail",
+        "why": "B15: classify gave no answer: failed: ambiguous STEP point"
+      },
+      "reasons_differ": true
+    }
+  ],
+  "primary": {
+    "configuration": "Compiler benchmark, independent STEP measurements. 1e-7 mm is the judge target. PartUp CLI defaults, internal tolerance unknown. STEP input enabled: false",
+    "name": "Partdown 2 / PartUp CLI / Quiddity",
+    "tolerance": 1e-7,
+    "version": "partup 0.2.5 / Quiddity 0.7.3"
+  },
+  "secondary": {
+    "configuration": "Compiler benchmark, independent STEP measurements. 1e-7 mm is the judge target. PartUp CLI defaults, internal tolerance unknown. STEP input enabled: false",
+    "name": "Partdown 2 / PartUp CLI / OCCT second opinion",
+    "tolerance": 1e-7,
+    "version": "partup 0.2.5 / OCCT 7.8.1 (Gauss-Kronrod)"
+  }
+}

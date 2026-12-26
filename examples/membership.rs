@@ -41,7 +41,9 @@ fn main() {
         let c = Classifier::new(&part);
         let reader = membership::Reader::read(&part).unwrap();
         let case = cases.iter().find(|c| c.id == id).unwrap();
-        let blend = id.starts_with("fillet-") || id.starts_with("chamfer-");
+        let blend = id.starts_with("shell-round-an-inside-corner-")
+            || id.starts_with("fillet-")
+            || id.starts_with("chamfer-");
         let holds = |p| {
             if blend {
                 if let Some(t) = &case.exact.truth {

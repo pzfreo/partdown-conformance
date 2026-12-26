@@ -3,7 +3,7 @@
 ## Current position
 
 **All 5,217 cases assessed across 445 families.** All cases passed in
-284 families. Rebuild the [family table](families.csv) with
+295 families. Rebuild the [family table](families.csv) with
 `cargo run --locked --release --example status >results/families.csv`.
 The [case index](cases.csv) joins each inventory row to its latest
 judge record, worker release and review evidence. Paths start in
@@ -21,8 +21,8 @@ with `cargo run --locked --release --example release_review >results/releases.md
 
 | Reviewed outcome | Cases | Evidence |
 |---|---:|---|
-| Pass | 3,575 | Original checks including required and permitted refusals |
-| PartUp issue | 94 | Seven reproducible issues |
+| Pass | 3,662 | Original checks including required and permitted refusals |
+| PartUp issue | 7 | [Post-release retests](main30aa.md) |
 | A - Documented language limit | 0 | Requires affirmative evidence excluding the operation |
 | B - No public evidence either way | 1,548 | [Case groups and missing semantics](../evidence/discovery/syntax-audit/README.md) |
 | C - Translator gap | 0 | [99 profile or constructor gaps resolved](../evidence/discovery/syntax-audit/README.md#distinguishing-evidence-from-coverage). After [16 single-bend](pilot77/README.md) and [five terminal sweep translations](pilot81/README.md), the final 15 incomplete translations were reviewed as B. |
@@ -45,29 +45,23 @@ box and cap measurements, ray crossings and timeouts to the new controls.
 The original reader marks remain in each group's comparison file.
 
 The [current OCCT comparisons](readers.md) show both readers failed
-the same 25 cases. One has a confirmed PartUp issue. The other 24 are
-lofts awaiting language evidence. One loft has a different check verdict
-and the compiler case has a different failure reason. Rebuild this table
+the same 24 lofts awaiting language evidence. One loft has a different
+check verdict. Rebuild this table
 after the case index with `cargo run --locked --release --example reader_review >results/readers.md`.
 
 ### Confirmed compiler issues
 
 | PartUp issue | Affected IDs |
 |---|---:|
-| [#97 Shell opening](https://github.com/pzfreo/partup/issues/97) | 25 |
-| [#101 Planar shell openings](https://github.com/pzfreo/partup/issues/101) | 50 |
-| [#102 Terminal bends](https://github.com/pzfreo/partup/issues/102) | 5 |
-| [#96 Empty intermediate Booleans](https://github.com/pzfreo/partup/issues/96) | 5 |
-| [#103 Curved profile diagnostics](https://github.com/pzfreo/partup/issues/103) | 6 |
-| [#105 Cross-drilled boss foot](https://github.com/pzfreo/partup/issues/105) | 2 |
-| [#106 Tangent cavity, retraced inner wire](https://github.com/pzfreo/partup/issues/106) | 1 |
+| [#110 Terminal sweep endpoints](https://github.com/pzfreo/partup/issues/110) | 5 |
+| [#103 Curved profile diagnostics](https://github.com/pzfreo/partup/issues/103), [#111 follow-up](https://github.com/pzfreo/partup/issues/111) | 2 |
 
 A, B and C describe reviewed requests. The inventory's `unsupported`
 column records the first serializer obstacle. A missing program alone assigns no label. Raw Springcraft
 verdicts remain archived for both the original and repeated selections.
 
-The latest raw marks are 3,575 passes, 25 failures, zero timeouts, 1,532 unsupported
-and 85 refused. [PartUp 0.2.5](partup-025.md) passed 216 of the 245
+The latest raw marks are 3,662 passes, 24 failures, zero timeouts, 1,526 unsupported
+and 5 refused. [PartUp 0.2.5](partup-025.md) passed 216 of the 245
 previous compiler issue cases, including all STEP imports, parallel lofts
 and placed revolutions in those selections. Rounds 34–135 add 2,672 cases on 0.2.5.
 The [normal-enabled retest](pilot44/README.md#normal-enabled-retest) of
@@ -83,6 +77,7 @@ The [pole measurements](../pilots/pole-mass/README.md) resolved 13 previous mass
 [Spindle surface measurements](../pilots/spindle/README.md) resolved 17 point classification failures.
 [Oriented membership checks](../pilots/membership/README.md) resolved the remaining nine point classification failures.
 The [tight-chain retests](pilot24/README.md) confirmed 26 passes on 0.2.5.
+The [post-release build](main30aa.md) supersedes 94 tagged assessments, adding 87 passes.
 The 2,271 earlier IDs outside these retests retain
 their 0.2.4 assessments. This is a mixed-version ledger.
 

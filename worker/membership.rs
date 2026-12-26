@@ -126,7 +126,7 @@ impl<'a> Reader<'a> {
             [9, 3, 0, 1, 0, 0, 0] => Mode::Quarter(super::torus_hits::Patch::read(part)?),
             [2, 0, 0, 0, 0, 0, 4] => Mode::NativeLines,
             [1, 1, 1, 2, 0, 0, 0] => Mode::Turned,
-            [4, 0, 0, 1, 4, 0, 0] | [0, 0, 0, 2, 0, 2, 0] => {
+            [15, 24, 0, 12, 0, 0, 0] | [4, 0, 0, 1, 4, 0, 0] | [0, 0, 0, 2, 0, 2, 0] => {
                 let rings = counts[5] > 0;
                 let mut trims = Vec::new();
                 for (i, f) in part.faces.iter().enumerate() {

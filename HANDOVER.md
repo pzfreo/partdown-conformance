@@ -1,5 +1,25 @@
 # Handover
 
+## Post-release black-box retests, 26 December 2026 UTC
+
+GitHub main artifact 17892391944 at 30aa4c30 also reports 0.2.5.
+It is distinct from the tagged binary. Use
+/workspace/scratch/partup-30aa/env/bin/partup for these retests only.
+The [retest report](results/main30aa.md) covers 94 older PartUp issue
+IDs in 21 groups, with 87 new passes. The raw and reviewed pass counts
+are now 3,662 of 5,217 (70.19%). Seven issue IDs remain and 1,548 are B.
+295 families pass completely. Keep the terminal sweep #110 and crossing
+diagnostics #103 and #111 open in the ledger. The primary reader passed
+all six inside corners after applying existing oriented trimming to the
+rounded shell arrangement. Both old misses passed OCCT replay on the same
+bytes. Only exact final-binding diagnostics count for named empty outputs.
+
+Original local captures are under target/30aa, with final groups in latest.
+Offline verification passed 84 tests, with two ignored, and reproduced
+20,177 primary files and all 27 separate Partdown 3 probes.
+The Partdown 3 named plate builds at volume 4084, but the nine point
+selectors for the along face still fail. Do not count these as passes.
+
 ## First-gap audit, 26 December 2026 UTC
 
 The [input audit](evidence/discovery/syntax-audit/README.md#input-requirements-after-the-conic-retests-26-december-2026-utc)

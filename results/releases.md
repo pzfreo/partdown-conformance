@@ -10,7 +10,7 @@ Each [case](cases.csv) contributes once to the first table. Retests replace earl
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | display deviation checked | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | display enabled | 24 | 24 | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | elliptical axis crossing | 2 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
-| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 2370 | 1123 | 1 | 56 | 1190 | 0 | 1123 | 65 | 1182 | 0 | 0 | 24 |
+| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 2305 | 1123 | 0 | 0 | 1182 | 0 | 1123 | 0 | 1182 | 0 | 0 | 24 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | interference enabled | 30 | 30 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | normal queries enabled | 56 | 32 | 24 | 0 | 0 | 0 | 32 | 0 | 24 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | oriented membership | 9 | 9 | 0 | 0 | 0 | 0 | 9 | 0 | 0 | 0 | 0 | 0 |
@@ -18,12 +18,13 @@ Each [case](cases.csv) contributes once to the first table. Retests replace earl
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | pole quadrature | 13 | 13 | 0 | 0 | 0 | 0 | 13 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | pole quadrature and membership | 9 | 9 | 0 | 0 | 0 | 0 | 9 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | projection enabled | 18 | 18 | 0 | 0 | 0 | 0 | 18 | 0 | 0 | 0 | 0 | 0 |
-| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | retest | 245 | 216 | 0 | 29 | 0 | 0 | 216 | 29 | 0 | 0 | 0 | 0 |
+| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | retest | 216 | 216 | 0 | 0 | 0 | 0 | 216 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | rim visibility measured | 12 | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | section enabled | 17 | 17 | 0 | 0 | 0 | 0 | 17 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | spindle membership | 17 | 17 | 0 | 0 | 0 | 0 | 17 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | straight section intervals | 9 | 9 | 0 | 0 | 0 | 0 | 9 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | trimmed ray sections | 17 | 17 | 0 | 0 | 0 | 0 | 17 | 0 | 0 | 0 | 0 | 0 |
+| All families | 2 | partup 0.2.5+30aa4c30 / Quiddity 0.7.3 | post-release issue retest | 94 | 87 | 0 | 5 | 2 | 0 | 87 | 7 | 0 | 0 | 0 | 0 |
 
 B means the public evidence leaves the question open. The [review](README.md) explains the loft failures held in B and the compiler issues with raw unsupported marks.
 
@@ -75,7 +76,7 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | chain-rim-after-cut | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 10 | 10 | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 0 | 0 | 0 |
 | chain-rims-of-a-pattern | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 20 | 20 | 0 | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 | 0 |
 | chain-round-trip-after-chain | 2 | partup 0.2.5 / Quiddity 0.7.3 | retest | 20 | 20 | 0 | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 | 0 |
-| chain-shell-after-fillet | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 20 | 0 | 0 | 20 | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 |
+| chain-shell-after-fillet | 2 | partup 0.2.5+30aa4c30 / Quiddity 0.7.3 | post-release issue retest | 20 | 20 | 0 | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 | 0 |
 | chain-top-loop-after-corners | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 20 | 20 | 0 | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 | 0 |
 | chain-two-calls-as-one | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 20 | 20 | 0 | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 | 0 |
 | chamfer-across-a-repeated-knot | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
@@ -135,7 +136,7 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | cone-box | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 30 | 30 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
 | cone-cylinder-coaxial | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 30 | 30 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
 | cone-shells-closed | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 3 |
-| cone-shells-open-base | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 0 | 0 | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
+| cone-shells-open-base | 2 | partup 0.2.5+30aa4c30 / Quiddity 0.7.3 | post-release issue retest | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | cones | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 12 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 12 | 0 | 0 | 0 |
 | cones-touching | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 32 | 32 | 0 | 0 | 0 | 0 | 32 | 0 | 0 | 0 | 0 | 0 |
 | conic-profiles | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 12 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 12 | 0 | 0 | 0 |
@@ -246,7 +247,7 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | fillet-removes-a-hole-in-its-wedge | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | fillet-rides-a-hole-rim | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 3 | 3 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
 | fillet-rides-a-hole-rim-in-a-bowed-wall | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 6 | 0 | 0 | 0 |
-| fillet-rides-a-hole-rim-in-a-turned-wall | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 2 | 0 | 0 | 0 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| fillet-rides-a-hole-rim-in-a-turned-wall | 2 | partup 0.2.5+30aa4c30 / Quiddity 0.7.3 | post-release issue retest | 2 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | fillet-rides-a-leaning-hole-rim | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 2 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | fillet-rides-a-leaning-rod-root | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 2 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | fillet-rides-a-rim | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 12 | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
@@ -321,8 +322,8 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | flush-bores | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 20 | 20 | 0 | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 | 0 |
 | flush-pockets | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 30 | 30 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
 | frustum-shells-closed | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 6 | 0 | 0 | 3 |
-| frustum-shells-open-bottom | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 0 | 0 | 6 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
-| frustum-shells-open-top | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 0 | 0 | 6 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
+| frustum-shells-open-bottom | 2 | partup 0.2.5+30aa4c30 / Quiddity 0.7.3 | post-release issue retest | 6 | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
+| frustum-shells-open-top | 2 | partup 0.2.5+30aa4c30 / Quiddity 0.7.3 | post-release issue retest | 6 | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | full-rounds | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 20 | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 20 | 0 | 0 | 0 |
 | half-space-millionth | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | helices | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 30 | 30 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
@@ -400,7 +401,7 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | part-hex-screw-m10x30 | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | part-hex-screw-m5x10 | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | part-hex-screw-m6x16 | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| part-housings-enclosure | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| part-housings-enclosure | 2 | partup 0.2.5+30aa4c30 / Quiddity 0.7.3 | post-release issue retest | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | part-housings-gearbox | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | part-housings-motor-mount | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | part-housings-pillow-block | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -443,7 +444,7 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | puck-shells-within-rounds | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 5 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 5 | 0 | 0 | 0 |
 | random-chains | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 34 | 34 | 0 | 0 | 0 | 0 | 34 | 0 | 0 | 0 | 0 | 0 |
 | random-chains | 2 | partup 0.2.5 / Quiddity 0.7.3 | oriented membership | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| random-chains | 2 | partup 0.2.5 / Quiddity 0.7.3 | retest | 5 | 0 | 0 | 5 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 |
+| random-chains | 2 | partup 0.2.5+30aa4c30 / Quiddity 0.7.3 | post-release issue retest | 5 | 5 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 |
 | restarted-extrusions | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 16 | 16 | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 0 | 0 |
 | revolutions | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 17 | 17 | 0 | 0 | 0 | 0 | 17 | 0 | 0 | 0 | 0 | 0 |
 | revolutions | 2 | partup 0.2.5 / Quiddity 0.7.3 | retest | 23 | 23 | 0 | 0 | 0 | 0 | 23 | 0 | 0 | 0 | 0 | 0 |
@@ -461,16 +462,19 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | sections-through-a-cylinders-axis | 2 | partup 0.2.5 / Quiddity 0.7.3 | straight section intervals | 3 | 3 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
 | sectors-sharing-apex | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 15 | 15 | 0 | 0 | 0 | 0 | 15 | 0 | 0 | 0 | 0 | 0 |
 | self-booleans | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 30 | 30 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
-| self-crossing-curved-profiles | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 18 | 0 | 0 | 0 | 18 | 0 | 0 | 6 | 12 | 0 | 0 | 0 |
+| self-crossing-curved-profiles | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 12 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 12 | 0 | 0 | 0 |
+| self-crossing-curved-profiles | 2 | partup 0.2.5+30aa4c30 / Quiddity 0.7.3 | post-release issue retest | 6 | 4 | 0 | 0 | 2 | 0 | 4 | 2 | 0 | 0 | 0 | 0 |
 | separated | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 40 | 40 | 0 | 0 | 0 | 0 | 40 | 0 | 0 | 0 | 0 | 0 |
 | sewing | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 24 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 24 | 0 | 0 | 0 |
 | shaft-off-bore | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | shell-inside-its-limit | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 8 | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
 | shell-past-its-limit | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 8 | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
-| shell-round-an-inside-corner | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 0 | 0 | 6 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
-| shelled-rounds | 2 | partup 0.2.5 / Quiddity 0.7.3 | retest | 24 | 0 | 0 | 24 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
-| shells | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 24 | 6 | 0 | 5 | 13 | 0 | 6 | 5 | 13 | 0 | 0 | 0 |
-| shells-open-at-two-faces | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 9 | 6 | 0 | 3 | 0 | 0 | 6 | 3 | 0 | 0 | 0 | 0 |
+| shell-round-an-inside-corner | 2 | partup 0.2.5+30aa4c30 / Quiddity 0.7.3 | post-release issue retest | 6 | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
+| shelled-rounds | 2 | partup 0.2.5+30aa4c30 / Quiddity 0.7.3 | post-release issue retest | 24 | 24 | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
+| shells | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 19 | 6 | 0 | 0 | 13 | 0 | 6 | 0 | 13 | 0 | 0 | 0 |
+| shells | 2 | partup 0.2.5+30aa4c30 / Quiddity 0.7.3 | post-release issue retest | 5 | 5 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 |
+| shells-open-at-two-faces | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
+| shells-open-at-two-faces | 2 | partup 0.2.5+30aa4c30 / Quiddity 0.7.3 | post-release issue retest | 3 | 3 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
 | shrink-chamfered-boxes | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 6 | 0 | 0 | 0 |
 | slab-inside-its-limit | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 6 | 0 | 0 | 0 |
 | slab-past-its-limit | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 6 | 0 | 0 | 0 |
@@ -501,7 +505,8 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | stepped-shells-leaning-back | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | stepped-shells-leaning-over | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | stretches | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 30 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 30 | 0 | 0 | 0 |
-| sweeps | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 30 | 6 | 0 | 5 | 19 | 0 | 6 | 5 | 19 | 0 | 0 | 0 |
+| sweeps | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 25 | 6 | 0 | 0 | 19 | 0 | 6 | 0 | 19 | 0 | 0 | 0 |
+| sweeps | 2 | partup 0.2.5+30aa4c30 / Quiddity 0.7.3 | post-release issue retest | 5 | 0 | 0 | 5 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 |
 | sweeps-past-a-bend | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | sweeps-spline | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 24 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 24 | 0 | 0 | 0 |
 | sweeps-twisted | 2 | partup 0.2.5 / Quiddity 0.7.3 | boundary measurements | 2 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
@@ -524,5 +529,6 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | transform-limits | 2 | partup 0.2.5 / Quiddity 0.7.3 | placement enabled | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
 | transforms | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 40 | 0 | 0 | 0 | 40 | 0 | 0 | 0 | 40 | 0 | 0 | 0 |
 | variable-fillet-on-a-closed-chain | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 6 | 0 | 0 | 0 |
-| void-touching-skin | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 9 | 8 | 1 | 0 | 0 | 0 | 8 | 1 | 0 | 0 | 0 | 0 |
+| void-touching-skin | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 8 | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
+| void-touching-skin | 2 | partup 0.2.5+30aa4c30 / Quiddity 0.7.3 | post-release issue retest | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | voids | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 30 | 30 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |

@@ -1,0 +1,7 @@
+partdown 2
+part "Reverse arc" {
+  sketch plan on xy {
+    outline = path([1,0], arc([-0.8,-0.6], through: [0,1.2]), arc([-0.8,0.6], through: [-1,0]), arc([1,0], through: [0,-1.2]))
+  }
+  body = extrude(plan,2)
+}

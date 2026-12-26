@@ -1,5 +1,7 @@
 # Shell openings on a step and a conical base
 
+> Historical results. See the [post-release retests](../main30aa.md) for updated issue assessments.
+
 All eight [leaning steps](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/generate/edits.rs#L563-L590)
 passed at 1e-7. The opening witness lies halfway along the horizontal
 ledge and halfway through the extrusion.

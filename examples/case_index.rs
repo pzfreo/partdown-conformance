@@ -41,6 +41,7 @@ fn main() {
             "residual-extra/record.json",
             "clipped/record.json",
             "axis/record.json",
+            "main30aa/record.json",
         ] {
             if !dir.join(file).exists() {
                 continue;
@@ -48,6 +49,13 @@ fn main() {
             let data: serde_json::Value =
                 serde_json::from_slice(&fs::read(dir.join(file)).unwrap()).unwrap();
             let version = data["kernel"]["version"].as_str().unwrap();
+
+            let version = if file == "main30aa/record.json" {
+                assert_eq!(version, "partup 0.2.5 / Quiddity 0.7.3");
+                "partup 0.2.5+30aa4c30 / Quiddity 0.7.3"
+            } else {
+                version
+            };
             assert!(data["kernel"]["name"]
                 .as_str()
                 .unwrap()

@@ -1,5 +1,7 @@
 # Tangent endpoints and tori
 
+> Historical results. See the [post-release retests](../main30aa.md) for updated issue assessments.
+
 > Historical diagnosis. See the [boundary measurement retests](../../pilots/residual/README.md) for the later passes.
 
 The nine pilots use three ball-in-ring cases, three horn tori and three

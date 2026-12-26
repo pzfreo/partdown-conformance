@@ -1,5 +1,7 @@
 # Required refusals on complete Partdown 2 inputs
 
+> Historical results. See the [post-release retests](../main30aa.md) for updated issue assessments.
+
 For each family take the first, middle and last sorted IDs with complete
 programs. The remaining 20 such IDs form the expansion. [Round 104](../pilot104/README.md)
 reviews the inputs that lack complete programs. All 12 pilot and 28
