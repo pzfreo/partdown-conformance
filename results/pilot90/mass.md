@@ -71,3 +71,52 @@ cmp results/pilot90/mass.csv target/mass.csv
 target/release/examples/spheroid_mass "$P90"/session-1/* "$R90"/session-1/* >target/rechecked.csv
 cmp results/pilot90/mass.csv target/rechecked.csv
 ~~~
+
+## Point classification on the same exports
+
+The [point records](points.json) cover the nine additional point
+failures above. The [probe](../../examples/classification_probe.rs)
+queries both readers without invoking PartUp. It uses the
+[global B15](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/run.rs#L1765-L1788)
+and [B43](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/run.rs#L1362-L1377)
+points from the combined bounds of stock and finished cap. For B9
+it uses the overlap of the two operand bounds. Each set has 4,096
+points. These are individual comparisons before any judge excusals.
+An unknown classification counts as a discrepancy here even when
+it caused a whole judge batch to return no answer.
+
+Across 17 exports there were 69,632 individual comparisons per reader,
+including repeated coordinates after seam rotations. OCCT 7.8.1 agreed
+on all of them. Quiddity 0.7.3 disagreed on 24,284 including 68 unknowns.
+Each of the 13 cap exports had 1,769 discrepancies. The four intersection
+exports had 187, 206, 297 and 597 respectively in ID order. In each
+export the first disagreement was an interior point reported outside
+by Quiddity. These are measuring faults on those points. They confer
+no new judge passes.
+
+| Call | Check | Export |
+|---|---|---|
+| 0002 | B15 | Original cap finish |
+| 0004 | B9 | Spheroid intersected with box |
+| 0008 | B43 | Finish after rotating the seam by the golden angle |
+| 0010 | B43 | Finish after bringing the seam beside the selected point |
+
+The [regression](../../tests/results.rs) checks the first disputed
+point in each export independently. In the spheroid's frame its
+squared normalized distance is (x² + y²)/a² + z²/c². For the
+intersection the same point must be between the box limits on all
+three axes. On the caps the disputed height is above the base plus
+twice the fillet radius or above the base plus the chamfer distance.
+Neither finish changes the surface that high. For example, the
+oblate chamfer point (0.853279, −0.526279, 1.636068) is above
+1 + 0.3 mm and has squared normalized distance below one.
+
+These samples do not cover the separate near-blend batch or the
+two tiny caps. Preserve the original classifications. Replay with
+the two archive variables above and the same OCCT helper used for
+the original second opinion.
+
+~~~sh
+export P90 R90
+bash results/pilot90/points.sh
+~~~

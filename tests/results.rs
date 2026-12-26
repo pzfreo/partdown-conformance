@@ -1323,3 +1323,94 @@ fn spheroid_diagnostics_preserve_both_marks() {
         ])
     );
 }
+
+#[test]
+fn spheroid_point_witnesses_match_the_named_exports() {
+    use serde_json::Value;
+    let probes: Vec<Value> =
+        serde_json::from_str(include_str!("../results/pilot90/points.json")).unwrap();
+    let mut ids = BTreeSet::new();
+    let mut calls = BTreeSet::new();
+    for group in ["pilot90", "round90"] {
+        let read = |name: &str| -> Value {
+            serde_json::from_slice(&fs::read(format!("results/{group}/{name}.json")).unwrap())
+                .unwrap()
+        };
+        let record = read("record");
+        let comparison = read("comparison");
+        for case in record["cases"].as_array().unwrap() {
+            let id = case["id"].as_str().unwrap();
+            for probe in probes.iter().filter(|p| p["id"] == id) {
+                let call = probe["call"].as_str().unwrap();
+                ids.insert(id.to_string());
+                assert!(calls.insert((id.to_string(), call)));
+                let pair = comparison["cases"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .find(|p| p["id"] == id)
+                    .unwrap();
+                assert_eq!(probe["sha256"], pair["exports"][call]["sha256"]);
+                assert_eq!(probe["points"], 4096);
+                assert_eq!(probe["occt_misses"], 0);
+                let clause = match call {
+                    "0002" => "B15",
+                    "0004" => "B9",
+                    "0008" | "0010" => "B43",
+                    _ => panic!("{call}"),
+                };
+                assert!(
+                    case["checks"]
+                        .as_array()
+                        .unwrap()
+                        .iter()
+                        .any(|check| check["clause"] == clause && check["ok"] == false)
+                );
+                let first = &probe["first_quiddity"];
+                assert_ne!(first["quiddity"], first["expected"]);
+                assert_eq!(first["occt"], first["expected"]);
+                let p: [f64; 3] = serde_json::from_value(first["point"].clone()).unwrap();
+                let num = |x: &Value| x.as_f64().unwrap();
+                let local = |body: &Value| {
+                    let f = &body["frame"];
+                    ["x", "y", "z"].map(|axis| {
+                        (0..3)
+                            .map(|i| (p[i] - num(&f["origin"][i])) * num(&f[axis][i]))
+                            .sum::<f64>()
+                    })
+                };
+                let [x, y, z] = local(&case["a"]);
+                let rho = x.hypot(y);
+                let inside = if call == "0004" {
+                    let apex = &case["a"]["profile"][0][0]["conic"]["apex"];
+                    let norm = (rho / num(&apex[0])).hypot(z / num(&apex[1]));
+                    assert!((norm - 1.).abs() > 1e-6);
+                    let b = &case["b"];
+                    assert_eq!(b["kind"], "box");
+                    let point = local(b);
+                    norm < 1. && (0..3).all(|i| point[i] > 0. && point[i] < num(&b["size"][i]))
+                } else {
+                    let line = &case["a"]["profile"][0][0]["line"];
+                    let h = num(&line[0][1]);
+                    let a = num(&line[1][0]) / 0.75_f64.sqrt();
+                    let d = num(&case["feature"]["size"]);
+                    // The blend cannot reach above h + 2d. The chamfer's
+                    // chord gives the tighter h + d bound.
+                    let rise = if case["feature"]["act"] == "fillet" {
+                        2. * d
+                    } else {
+                        d
+                    };
+                    assert!(z > h + rise, "{id} z={z}");
+                    let norm = (rho / a).hypot(z / (2. * h));
+                    assert!((norm - 1.).abs() > 1e-6);
+                    norm < 1.
+                };
+                assert_eq!(first["expected"], if inside { "In" } else { "Out" }, "{id}");
+            }
+        }
+    }
+    assert_eq!(ids.len(), 9);
+    assert_eq!(calls.len(), 17);
+    assert_eq!(calls.len(), probes.len());
+}

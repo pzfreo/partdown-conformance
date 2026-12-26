@@ -1,5 +1,18 @@
 # Handover
 
+## Spheroid point measurements, 26 December 2026 UTC
+
+[Point probes](results/pilot90/mass.md#point-classification-on-the-same-exports)
+cover the nine cases with additional B9, B15 or B43 discrepancies.
+All 17 original STEP hashes matched. OCCT agreed on all 69,632
+global point queries. Quiddity disagreed on 24,284 including 68
+unknowns. The first discrepancy on every export was independently
+verified inside by the new regression. Keep all raw marks. This
+leaves separate near-blend sampling and two thin caps open. Do
+not infer any single-release score. Next investigate the two
+thin caps, in particular moved intersection 0010 in
+spheroids-2046dd0e32e52398, where neither reader returned mass.
+
 ## Spheroid measurements, 26 December 2026 UTC
 
 [Call audit](results/pilot90/mass.md) reproduced 68 missing masses

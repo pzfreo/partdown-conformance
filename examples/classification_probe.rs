@@ -24,7 +24,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut probes = match case["family"].as_str() {
         Some("fillet-rim-takes-the-whole-end") => rim_samples(case),
         Some("ball-beside-rod") => intersection_samples(case),
-        Some("tangent-to-axis" | "lemons-and-apples") => b9_samples(id),
+        Some("tangent-to-axis" | "lemons-and-apples" | "spheroids") => b9_samples(id),
+        Some("chamfer-spheroid-cap-rim" | "fillet-spheroid-cap-rim") => cap_samples(id),
         _ => return Err("no analytic control for this family".into()),
     };
     let grid_len = probes.len();
@@ -214,6 +215,25 @@ fn b9_samples(id: &str) -> Vec<Sample> {
         .into_iter()
         .map(|p| {
             let inside = oracle::contains(&case.a, p) && oracle::contains(&case.b, p);
+            (p, if inside { "In" } else { "Out" })
+        })
+        .collect()
+}
+
+// Global B15 and B43 points only. Turning the stock seam does not
+// change membership in the required axisymmetric result.
+fn cap_samples(id: &str) -> Vec<Sample> {
+    use brep_conformance::{generate, oracle};
+    let case = generate::cases(1).into_iter().find(|c| c.id == id).unwrap();
+    assert!(case.exact.truth.is_none());
+    let a = oracle::bounds(&case.a).unwrap();
+    let b = oracle::bounds(&case.b).unwrap();
+    let low = [0, 1, 2].map(|i| a.0[i].min(b.0[i]));
+    let high = [0, 1, 2].map(|i| a.1[i].max(b.1[i]));
+    oracle::samples((low, high), 4096)
+        .into_iter()
+        .map(|p| {
+            let inside = oracle::contains(&case.b, p);
             (p, if inside { "In" } else { "Out" })
         })
         .collect()
