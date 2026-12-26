@@ -732,6 +732,22 @@ fn refusal(source: &Source, file: &Path, error: &str) -> R<Export> {
     {
         return Err(Refusal::invalid(msg));
     }
+    // 0.2.9 drops the kernel prefix on located modelling errors.
+    // Preserve the original text for location checks and fallbacks.
+    let raw_specific = specific;
+    let normalized;
+    let specific = if specific != msg
+        && (specific.starts_with("invalid input: ")
+            || specific.starts_with("invalid result: #")
+            || matches!(specific, "zero length tube segment" | "fillet consumes support")
+            || (specific.starts_with("solid")
+                && (specific.contains(": no edge at [") || specific.contains(": ambiguous edge at ["))))
+    {
+        normalized = format!("kernel: {specific}");
+        normalized.as_str()
+    } else {
+        specific
+    };
     // Only a direct two-station cylinder with a matching bad dimension.
     // A tube inside another recipe could have failed for a different reason.
     if let Source::Make(Primitive::Cylinder { radius, height, .. }) = source
@@ -784,7 +800,7 @@ fn refusal(source: &Source, file: &Path, error: &str) -> R<Export> {
                     .find(|(_, s)| s.trim_start().starts_with(&prefix))
                 {
                     let column = line.len() - line.trim_start().len() + 1;
-                    if msg == format!("{}:{column}: {specific}", index + 1) {
+                    if msg == format!("{}:{column}: {raw_specific}", index + 1) {
                         return Err(Refusal::failed(msg));
                     }
                 }
@@ -1485,6 +1501,10 @@ mod tests {
         };
         let diagnostic = "error: input.part:4:3: kernel: fillet consumes support";
         assert_eq!(kind(&fillet, diagnostic), Kind::Failed);
+        let current = diagnostic.replace("kernel: ", "");
+        assert_eq!(kind(&fillet, &current), Kind::Failed);
+        assert_eq!(kind(&fillet, &current.replace("4:3", "3:3")), Kind::Unsupported);
+        assert_eq!(kind(&chamfer, &current), Kind::Unsupported);
         // The older, unlocated kernel form already uses the same protocol kind.
         assert_eq!(kind(&fillet, &diagnostic.replace("4:3: ", "")), Kind::Failed);
         assert_eq!(kind(&chamfer, diagnostic), Kind::Unsupported);
