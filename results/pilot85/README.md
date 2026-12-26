@@ -63,5 +63,8 @@ only logs properties returned by the requested reader. Replaying the
 two misses with the unchanged limits produced [two OCCT check
 timeouts](../round85/comparison.json). Four operand files matched the
 original exports byte for byte. Quiddity timed out on volume, OCCT
-on validity. The reports give no basis to certify or reject either
+on the first check request while loading the STEP. The reports give no basis to certify or reject either
 128-turn solid. The official marks remain Quiddity timeouts.
+
+The [isolated measurements and STEP knot checks](../reader-stages.md#twisted-sweeps)
+distinguish file loading from the first OCCT request on both 128-turn files.

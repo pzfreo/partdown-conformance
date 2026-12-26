@@ -2072,3 +2072,106 @@ fn tangent_void_has_a_retraced_inner_wire_on_the_planar_wall() {
     }
     assert_eq!(traces.as_array().unwrap().len(), 3);
 }
+
+#[test]
+fn twisted_sweep_knot_records_match_the_spindle_requests_and_paired_hashes() {
+    use serde_json::Value;
+    let read = |name: &str| -> Value {
+        serde_json::from_slice(&fs::read(format!("results/round85/{name}.json")).unwrap()).unwrap()
+    };
+    let report = read("record");
+    let paired = read("comparison");
+    let rows = read("sweep-knots");
+    let knots = rows.as_array().unwrap();
+    assert_eq!(knots.len(), 2);
+    for (i, r) in knots.iter().enumerate() {
+        let pair = &paired["cases"][i];
+        assert_eq!(pair["id"], r["id"]);
+        assert_eq!(pair["exports"]["0001"]["sha256"], r["sha256"]);
+        let case = report["cases"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|c| c["id"] == r["id"])
+            .unwrap();
+        assert_eq!(case["outcome"], "timeout");
+        let a = &case["a"];
+        assert_eq!(a["twist"], 128. * std::f64::consts::TAU);
+        assert_eq!(a["profile"][0][0]["arc"]["radius"], 0.5);
+        assert_eq!(
+            a["profile"][0][0]["arc"]["center"],
+            serde_json::json!([1.5, 0.0])
+        );
+        for (j, ctrl) in a["path"]["ctrl"].as_array().unwrap().iter().enumerate() {
+            assert_eq!(ctrl[0], 0.);
+            assert_eq!(ctrl[1], 0.);
+            assert!((ctrl[2].as_f64().unwrap() - 10. * j as f64 / 3.).abs() < 1e-13);
+        }
+        assert_eq!(r["angular_knots"], 2774);
+        assert_eq!(r["section_knots"], 5);
+        assert_eq!(r["control_references"], 9 * (7 * 2773 + 1));
+        for field in ["max_axial_error", "max_radius_error"] {
+            assert!((0.0..8e-15).contains(&r[field].as_f64().unwrap()));
+        }
+    }
+}
+
+#[test]
+fn isolated_stage_traces_account_for_the_six_original_timeouts() {
+    use serde_json::Value;
+    let rows: Vec<Value> =
+        serde_json::from_slice(&fs::read("results/reader-stages.json").unwrap()).unwrap();
+    assert_eq!(rows.len(), 6);
+    let mut seen = BTreeSet::new();
+    for row in &rows {
+        let id = row["id"].as_str().unwrap();
+        assert!(seen.insert(id));
+        let sweep = id.starts_with("sweeps-twisted-");
+        let batch = if sweep { "round85" } else { "round74" };
+        let call = if sweep { "0001" } else { "0004" };
+        assert_eq!(row["call"], call);
+        let report: Value =
+            serde_json::from_slice(&fs::read(format!("results/{batch}/comparison.json")).unwrap())
+                .unwrap();
+        let pair = report["cases"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|p| p["id"] == id)
+            .unwrap();
+        assert_eq!(pair["quiddity"]["outcome"], "timeout");
+        assert_eq!(pair["occt"]["outcome"], "timeout");
+        if sweep {
+            assert_eq!(pair["exports"][call]["sha256"], row["sha256"]);
+        } else {
+            assert!(pair["exports"].get(call).is_none());
+        }
+        let hash = row["sha256"].as_str().unwrap();
+        assert!(hash.len() == 64 && hash.bytes().all(|b| b.is_ascii_hexdigit()));
+        let queries = row["queries"].as_array().unwrap();
+        assert_eq!(queries.len(), 4);
+        for reader in ["occt", "quiddity"] {
+            for op in ["check", "mass"] {
+                let q = queries
+                    .iter()
+                    .find(|q| q["reader"] == reader && q["operation"] == op)
+                    .unwrap();
+                let t = q["trace"].as_array().unwrap();
+                assert_eq!(t[0]["stage"], "load");
+                if sweep && reader == "occt" {
+                    assert_eq!(t.len(), 1);
+                    assert_eq!(t[0]["timeout_seconds"], 60);
+                } else {
+                    assert!(t[0]["ms"].as_u64().unwrap() < 60000);
+                    assert_eq!(t[1]["stage"], op);
+                    if op == "check" {
+                        assert_eq!(t[2]["result"], serde_json::json!([]));
+                    } else {
+                        assert_eq!(t.len(), 2);
+                        assert_eq!(t[1]["timeout_seconds"], 60);
+                    }
+                }
+            }
+        }
+    }
+}

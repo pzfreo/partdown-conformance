@@ -56,7 +56,10 @@ static gp_Pnt point(std::istream& in) {
 static void measure(const TopoDS_Shape& s, std::istream& in, std::ostream& out) {
     std::string op;
     in >> op;
-    if (op == "check") {
+    if (op == "load_trace") {
+        // Diagnostic handshake after read_export, before validity or mass queries.
+        out << "true";
+    } else if (op == "check") {
         out << (BRepCheck_Analyzer(s, true).IsValid() ? "[]" : "[\"OCCT invalid B-rep\"]");
     } else if (op == "wire_trace") {
         // Diagnostic only. Report wire errors in the context of their parent face.

@@ -32,3 +32,6 @@ the saved export. The 12 completed measurement pairs have matching
 hashes. The four unfinished final exports also matched byte for byte
 between archives. There is no final volume comparison for these calls.
 No measuring fault or compiler defect is inferred.
+
+[Isolated measurements](../reader-stages.md) now reproduce all four
+mass timeouts independently on each reader after loading the saved STEP.

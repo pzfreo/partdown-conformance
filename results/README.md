@@ -37,7 +37,7 @@ the primary mark until a reader retest passes the original judge.
 | [Ring finishes](pilot130/ring-points.md), [fillets](pilot37/README.md), [chains and annuli](chain-points.md) | 2 + 10 + 4 | Retest point classification |
 | [Ball and rod](pilot40/README.md), [tangent turn](pilot71/README.md), [revolutions](pilot66/README.md) | 2 + 1 + 7 | Retest intersection membership |
 | [Wider creases](pilot99/crease.md), [horn torus](pilot81/README.md) | 2 + 1 | Retest ray crossings and normals |
-| [Fillet timeouts](pilot74/README.md), [twisted sweep timeouts](pilot85/README.md) | 4 + 2 | Isolate slow reader operations on saved STEP files |
+| [Fillet timeouts](pilot74/README.md), [twisted sweep timeouts](pilot85/README.md) | 4 + 2 | Retest the [isolated reader stages](reader-stages.md) |
 
 ### Confirmed compiler issues
 

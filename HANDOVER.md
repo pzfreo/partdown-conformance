@@ -1,5 +1,27 @@
 # Handover
 
+## Six reader timeouts isolated, 26 December 2026 UTC
+
+[24 diagnostic probes](results/reader-stages.md) on the archived STEP
+files from rounds 74 and 85 ran without invoking PartUp or the judge.
+All four fillet files load and return clean validity checks in both
+readers. Each isolated mass query timed out. For the two 128-turn
+sweeps Quiddity timed out in mass and OCCT reached 60 seconds in
+STEP loading before the requested check or mass query. The
+[27,740 knot observations](results/round85/sweep-knots.json) agree
+with the input disc motion at the sampled positions. Interior spans,
+validity and volume remain unverified. Preserve all original timeout
+marks. No new compiler attribution. All 61 pending cases now have a
+reader diagnosis or stage trace. Use the same limits on retest.
+
+A public GitHub commit search for Partdown since 25 December found
+the six design snapshots already in evidence/discovery/dec25 and two
+other trees without .part or .part.txt files. No evidence change from
+that search. Continue the public review beyond that term, especially
+published Partdown 3 examples with STEP that could unblock the
+periodic splines, offset and slab families. Retain Partdown 2 priority,
+the three evidence labels and the separate version 3 ledger.
+
 ## Tangent cavity export, 26 December 2026 UTC
 
 Filed [PartUp #106](https://github.com/pzfreo/partup/issues/106)
