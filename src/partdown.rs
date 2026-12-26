@@ -288,6 +288,52 @@ fn clipped_ellipse(segs: &[Seg]) -> Option<String> {
             (line(l, [4., -y], [4., y]) && arc(first, t, PI) && arc(last, PI, TAU - t))
                 .then(|| "ellipse(10, 6) * rect(10, 8, center: [-1, 0])".into())
         }
+        // Three sides of a rectangle plus a left half ellipse. Preserve
+        // the negative radius when the revolution must be refused.
+        [
+            Seg::Line { a, b },
+            side,
+            top,
+            Seg::Conic {
+                a: p,
+                apex: q,
+                b: r,
+                w: u,
+            },
+            Seg::Conic {
+                a: s,
+                apex: t,
+                b: end,
+                w: v,
+            },
+        ] => {
+            let (width, h, d) = (b[0], -a[1], -r[0]);
+            (width >= d
+                && d > 0.
+                && h > 0.
+                && [width, h, d].iter().all(|x| x.is_finite())
+                && *a == [0., -h]
+                && *b == [width, -h]
+                && line(side, *b, [width, h])
+                && line(top, [width, h], [0., h])
+                && *p == [0., h]
+                && *q == [-d, h]
+                && *r == [-d, 0.]
+                && r == s
+                && *t == [-d, -h]
+                && end == a
+                && *u == FRAC_1_SQRT_2
+                && v == u)
+                .then(|| {
+                    format!(
+                        "rect({width}, {}, center: [{}, 0]) + ellipse({}, {})",
+                        2. * h,
+                        width / 2.,
+                        2. * d,
+                        2. * h
+                    )
+                })
+        }
         [floor, lower, first, last, upper, top, axis] => {
             let point = |t: f64| {
                 let (s, c) = t.psin_cos();

@@ -21,18 +21,18 @@ with `cargo run --locked --release --example release_review >results/releases.md
 
 | Reviewed outcome | Cases | Evidence |
 |---|---:|---|
-| Pass | 3,573 | Original checks including required and permitted refusals |
+| Pass | 3,575 | Original checks including required and permitted refusals |
 | PartUp issue | 94 | Seven reproducible issues |
 | A - Documented language limit | 0 | Requires affirmative evidence excluding the operation |
-| B - No public evidence either way | 1,550 | [Case groups and missing semantics](../evidence/discovery/syntax-audit/README.md) |
+| B - No public evidence either way | 1,548 | [Case groups and missing semantics](../evidence/discovery/syntax-audit/README.md) |
 | C - Translator gap | 0 | [99 profile or constructor gaps resolved](../evidence/discovery/syntax-audit/README.md#distinguishing-evidence-from-coverage). After [16 single-bend](pilot77/README.md) and [five terminal sweep translations](pilot81/README.md), the final 15 incomplete translations were reviewed as B. |
 | Harness measurement pending | 0 | [All 2,023 input programs built](measurements.md) |
 | Under review | 0 | [Boundary measurement retests](../pilots/residual/README.md) |
 
 ### Public evidence gaps
 
-The [source breakdown](evidence-gaps.md) partitions the 1,550 open evidence
-questions across 150 families. There are 654 cases without a program and
+The [source breakdown](evidence-gaps.md) partitions the 1,548 open evidence
+questions across 150 families. There are 652 cases without a program and
 856 with only part of the request. Of 40 with complete files, 16 stop at
 a self-touching outline and 24 fail the normal check after
 passing the initial run. Rebuild with `cargo run --locked --release --example evidence_gaps >results/evidence-gaps.md`.
@@ -66,7 +66,7 @@ A, B and C describe reviewed requests. The inventory's `unsupported`
 column records the first serializer obstacle. A missing program alone assigns no label. Raw Springcraft
 verdicts remain archived for both the original and repeated selections.
 
-The latest raw marks are 3,573 passes, 25 failures, zero timeouts, 1,534 unsupported
+The latest raw marks are 3,575 passes, 25 failures, zero timeouts, 1,532 unsupported
 and 85 refused. [PartUp 0.2.5](partup-025.md) passed 216 of the 245
 previous compiler issue cases, including all STEP imports, parallel lofts
 and placed revolutions in those selections. Rounds 34–135 add 2,672 cases on 0.2.5.
@@ -77,6 +77,7 @@ The [placement retests](pilot118/README.md) added 40 passes across two families.
 All [32 standalone mirror joins](pilot86/README.md) also passed.
 All [28 displays](../pilots/displays/README.md) passed B42.
 The [clipped profiles](../pilots/clipped/README.md) add six groove fillet passes and six verified stocks awaiting face deletion.
+The [axis crossing retests](../pilots/axis/README.md) add two required refusals on elliptical profiles.
 The [pole measurements](../pilots/pole-mass/README.md) resolved 13 previous mass failures.
 [Direct point measurements](../pilots/pole-points/README.md) and inertia checks resolved nine more.
 [Spindle surface measurements](../pilots/spindle/README.md) resolved 17 point classification failures.

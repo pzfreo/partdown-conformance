@@ -1,0 +1,230 @@
+{
+  "calibration_ms": 221.018156,
+  "cases": [
+    {
+      "a": {
+        "angle": 6.283185307179586,
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "revolve",
+        "profile": [
+          [
+            {
+              "line": [
+                [
+                  0.0,
+                  -2.6310159963918966
+                ],
+                [
+                  4.3017931481169525,
+                  -2.6310159963918966
+                ]
+              ]
+            },
+            {
+              "line": [
+                [
+                  4.3017931481169525,
+                  -2.6310159963918966
+                ],
+                [
+                  4.3017931481169525,
+                  2.6310159963918966
+                ]
+              ]
+            },
+            {
+              "line": [
+                [
+                  4.3017931481169525,
+                  2.6310159963918966
+                ],
+                [
+                  0.0,
+                  2.6310159963918966
+                ]
+              ]
+            },
+            {
+              "conic": {
+                "a": [
+                  0.0,
+                  2.6310159963918966
+                ],
+                "apex": [
+                  -1.3601898428535288,
+                  2.6310159963918966
+                ],
+                "b": [
+                  -1.3601898428535288,
+                  0.0
+                ],
+                "w": 0.7071067811865476
+              }
+            },
+            {
+              "conic": {
+                "a": [
+                  -1.3601898428535288,
+                  0.0
+                ],
+                "apex": [
+                  -1.3601898428535288,
+                  -2.6310159963918966
+                ],
+                "b": [
+                  0.0,
+                  -2.6310159963918966
+                ],
+                "w": 0.7071067811865476
+              }
+            }
+          ]
+        ]
+      },
+      "asset": "7e3b28ec9f43db56",
+      "asset_step": false,
+      "b": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B18",
+          "counts": [],
+          "detail": "refused, invalid: kernel: invalid input: revolve axis crosses the profile",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "dips-past-axis",
+      "id": "dips-past-axis-a2a62b8ea2af8c7b",
+      "kind": "rejection",
+      "ops": [
+        {
+          "ms": 11.035341,
+          "op": "make a",
+          "outcome": "refused"
+        }
+      ],
+      "outcome": "pass",
+      "result": "refused-as-required",
+      "step_ms": null,
+      "test": "constructions/revolve-tangent-to-axis",
+      "time_ms": 11.035341
+    }
+  ],
+  "contract": "3.1.1",
+  "environment": {
+    "arch": "x86_64",
+    "cores": 4,
+    "os": "linux",
+    "threads": 1
+  },
+  "format": 1,
+  "kernel": {
+    "configuration": "Compiler benchmark, independent STEP measurements. 1e-7 mm is the judge target. PartUp CLI defaults, internal tolerance unknown. STEP input enabled: false",
+    "name": "Partdown 2 / PartUp CLI / Quiddity",
+    "tolerance": 1E-7,
+    "version": "partup 0.2.5 / Quiddity 0.7.3"
+  },
+  "stand_ins": {
+    "box": "extrude",
+    "cone": "revolve",
+    "sphere": "revolve",
+    "torus": "revolve"
+  },
+  "started_unix": 1798263036,
+  "suite": "3.1.1",
+  "time_limit_ms": 60000.0,
+  "tolerance": 1E-7,
+  "unix": 1798263041,
+  "unsupported": [
+    "box",
+    "sphere",
+    "torus",
+    "cone",
+    "slab",
+    "union_all",
+    "difference_all",
+    "fillet_radii",
+    "fillet_variable",
+    "fillet_conic",
+    "fillet_g2",
+    "fillet_setback",
+    "fillet_setback_g2",
+    "fillet_faces",
+    "full_round",
+    "chamfer_two",
+    "chamfer_distances",
+    "offset",
+    "offset_faces",
+    "delete_faces",
+    "move_faces",
+    "thicken",
+    "draft",
+    "sew",
+    "read_step",
+    "curvature",
+    "distance",
+    "interference",
+    "betti",
+    "section_area",
+    "section",
+    "project",
+    "split",
+    "mesh",
+    "display",
+    "transform",
+    "affine"
+  ],
+  "wall_ms": 5014.089397000001
+}

@@ -1,5 +1,19 @@
 # Handover
 
+## Elliptical axis crossings, 26 December 2026 UTC
+
+Both previously untranslated elliptical crossings passed B18 with
+the explicit axis crossing diagnostic. The [nine pilots](pilots/axis/README.md)
+include seven controls. Only the two new verdicts replace earlier records.
+All 5,217 IDs remain accounted for with 3,575 reviewed passes (68.53%),
+94 PartUp issue IDs and 1,548 B. 284 families pass completely.
+Raw marks are 3,575 passes, 25 failures, 1,532 unsupported and 85
+refused. The 20,177 standalone files cover 3,709 complete and 856
+partial requests. 652 IDs have no file. Mixed versions remain in use.
+No full benchmark, push, CI or new compiler defect. Local root target/axis9.
+Offline verification passed 83 tests with two ignored and reproduced
+20,177 primary files and 27 separate Partdown 3 probes.
+
 ## Clipped profile translations, 26 December 2026 UTC
 
 All three groove pilots and all three additional fillets passed at

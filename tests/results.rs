@@ -44,6 +44,7 @@ fn reviewed_outcomes_match_original_reports() {
             "residual",
             "residual-extra",
             "clipped",
+            "axis",
         ] {
             let retry = dir.join(kind);
             if !retry.join("record.json").exists() {
@@ -87,7 +88,19 @@ fn reviewed_outcomes_match_original_reports() {
             assert_eq!(row.len(), 4);
             assert_eq!(row[0], id);
             if let Some(new) = latest.remove(id) {
-                if row[3] == "clipped/record.json" {
+                if row[3] == "axis/record.json" {
+                    assert_eq!(case["outcome"], "unsupported");
+                    for key in ["a", "b", "test", "family"] {
+                        assert_eq!(case[key], new[key]);
+                    }
+                    assert_eq!(new["result"], "refused-as-required");
+                    assert_eq!(new["checks"][0]["clause"], "B18");
+                    assert_eq!(
+                        new["checks"][0]["detail"],
+                        "refused, invalid: kernel: invalid input: revolve axis crosses the profile"
+                    );
+                    assert_eq!(&row[1..3], &["pass", "Pass"]);
+                } else if row[3] == "clipped/record.json" {
                     assert_eq!(case["outcome"], "unsupported");
                     assert_eq!(case["family"], "fillet-groove-mouth");
                     for key in ["a", "b", "test", "feature"] {
@@ -3625,5 +3638,56 @@ fn clipped_profiles_match_independent_stock_volumes_and_preserve_edits() {
         );
     }
     assert_eq!(counts, [6, 3, 3]);
+    assert!(ids.next().is_none());
+}
+
+#[test]
+fn revolution_refusals_distinguish_axis_crossings_from_tangencies() {
+    let run: serde_json::Value =
+        serde_json::from_str(include_str!("../pilots/axis/record.json")).unwrap();
+    let cases = run["cases"].as_array().unwrap();
+    let mut ids = include_str!("../pilots/axis/selection.ids").lines();
+    assert_eq!(cases.len(), 9);
+    for (i, c) in cases.iter().enumerate() {
+        let id = ids.next().unwrap();
+        assert_eq!(c["id"], id);
+        assert_eq!(c["outcome"], "pass");
+        if i >= 6 {
+            assert_eq!(c["family"], "tangent-to-axis");
+            assert_eq!(c["result"], "1e-7");
+            continue;
+        }
+        assert_eq!(c["result"], "refused-as-required");
+        assert_eq!(c["checks"][0]["clause"], "B18");
+        assert_eq!(c["checks"][0]["ok"], true);
+        assert!(
+            c["checks"][0]["detail"]
+                .as_str()
+                .unwrap()
+                .ends_with("revolve axis crosses the profile")
+        );
+        if i == 1 || i == 2 {
+            let source = fs::read_to_string(format!("suite/cases/{id}/make.part")).unwrap();
+            let profile = &c["a"]["profile"][0];
+            let d = -profile[3]["conic"]["b"][0].as_f64().unwrap();
+            let h = -profile[0]["line"][0][1].as_f64().unwrap();
+            let width = profile[0]["line"][1][0].as_f64().unwrap();
+            assert!(width > d && d > 0. && h > 0.);
+            assert!(source.contains(&format!(
+                "rect({width}, {}, center: [{}, 0]) + ellipse({}, {})",
+                2. * h,
+                width / 2.,
+                2. * d,
+                2. * h
+            )));
+            assert!(source.contains("revolve(plan0_0, axis: y, at: 0)"));
+            let group = if i == 1 {
+                "round128/axis"
+            } else {
+                "pilot128/axis"
+            };
+            assert_eq!(&recorded_cases(group), &[c.clone()]);
+        }
+    }
     assert!(ids.next().is_none());
 }

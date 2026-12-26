@@ -1,5 +1,7 @@
 # Ring intersections, axis crossings and square holes
 
+> The [axis crossing retests](../../pilots/axis/README.md) supersede two of the original conic verdicts. Both passed B18.
+
 The [ring intersections](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/generate/pairs.rs#L1981-L2024)
 use a single length in two cases. Two need [two independent setbacks](../../evidence/solid-edit-gaps.md#chamfer-with-two-unequal-setbacks).
 The [square hole](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/generate/posts.rs#L1736-L1780)
