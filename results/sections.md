@@ -1,9 +1,9 @@
 # Section measurements, 26 December 2026 UTC
 
 The Partdown 2 stock builds use PartUp 0.2.5. The unchanged Springcraft
-3.1.1 B35 judge assessed Quiddity 0.7.3 on 16 IDs. Nine oblique box
-cuts passed at 1e-7. Seven other cuts failed. OCCT 7.8.1 passed those
-seven on the same STEP bytes. They remain under measurement review.
+3.1.1 B35 judge assessed Quiddity 0.7.3 on 30 IDs. Nine oblique box
+cuts and eight torus cuts passed at 1e-7. OCCT 7.8.1 passed all
+13 Quiddity misses on the same STEP bytes. They remain under measurement review.
 The [endpoint audit](section-audit.csv) gives each plane and STEP digest.
 
 | Group | Primary | Second opinion |
@@ -11,11 +11,13 @@ The [endpoint audit](section-audit.csv) gives each plane and STEP digest.
 | [Two boxes and one sphere](pilot116/sections/record.json) | Two pass, sphere fail | [Sphere pass](pilot116/sections/comparison.json) |
 | [Seven remaining oblique boxes](round116/sections/record.json) | Seven pass | No misses |
 | [Three cuts in a face and three axial cuts](pilot120/sections/record.json) | Six fail | [Six pass](pilot120/sections/comparison.json) |
+| [Eight tori and three oblique cylinders](round116/curved/record.json) | Eight pass, cylinders fail | [Three pass](round116/curved/comparison.json) |
+| [Three near-crest spheres](pilot120/curved/record.json) | Three fail | [Three pass](pilot120/curved/comparison.json) |
 
 The [original drawing pilots](../pilots/drawings/README.md) and [mirror
 and section pilots](../pilots/mirror-sections/README.md) overlap these IDs.
-The expansion used only the successfully piloted oblique box operation.
-27 other sections still await measurement review.
+The [curved pilots](../pilots/curved-sections/README.md) added the torus, oblique cylinder and near-crest measurements.
+13 other sections still await measurement review.
 
 ## Diagnosis
 
@@ -71,4 +73,9 @@ for group in pilot116 pilot120; do
 done
 cargo run --release --locked --example section_audit -- target/section-pilot116 target/section-round116 target/section-pilot120
 cargo run --release --locked --example drawing_audit -- target/section-pilot116
+for group in round116 pilot120; do
+  target/release/partdown-corpus run results/$group/curved/selection.ids target/curve-$group --drawings --normals --closest --cylinder
+  target/release/partdown-corpus second-opinion target/curve-$group target/curve-$group-occt
+done
+# Additional audit rows follow the pilot and expansion order in pilots/curved-sections.
 ~~~

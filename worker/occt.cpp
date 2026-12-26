@@ -100,6 +100,13 @@ static void section(const TopoDS_Shape& s, std::istream& in, std::ostream& out) 
             for (int k = 1; k <= intervals.NbParts(); ++k) {
                 double a,b;
                 intervals.Part(k,a,b);
+                // Intersecting two support planes can yield a whole line
+                // outside a bounded planar trim. Check the face domain.
+                if (line->ArcType() == IntPatch_Lin && Precision::IsInfinite(a) &&
+                    Precision::IsInfinite(b) && surface->GetType() == GeomAbs_Plane) {
+                    const BRepClass_FaceClassifier test(face,line->Line().Location(),tolerance);
+                    if (test.State()==TopAbs_OUT) continue;
+                }
                 require(!Precision::IsInfinite(a) && !Precision::IsInfinite(b));
                 // A ledge meeting the plane can give a line *inside* the
                 // section. The closed solid occupies both sides there.

@@ -28,7 +28,7 @@ fn reviewed_outcomes_match_original_reports() {
         };
         let selection = fs::read_to_string(selection).unwrap();
         let mut latest = BTreeMap::new();
-        for kind in ["retest", "sections"] {
+        for kind in ["retest", "sections", "curved"] {
             let retry = dir.join(kind);
             if !retry.join("record.json").exists() {
                 continue;
@@ -2688,7 +2688,7 @@ fn projection_misses_have_independent_marks_on_the_same_bytes() {
 #[test]
 fn section_controls_match_recorded_export_hashes_and_judge_closure() {
     let mut ids = BTreeSet::new();
-    let mut counts = [0; 3];
+    let mut counts = [0; 4];
     for row in include_str!("../results/section-audit.csv").lines().skip(1) {
         let cols: Vec<_> = row.split(',').collect();
         let (id, hash) = (cols[0], cols[1]);
@@ -2703,9 +2703,12 @@ fn section_controls_match_recorded_export_hashes_and_judge_closure() {
             .find(|r| r.split(',').next() == Some(id))
             .unwrap();
         let fields: Vec<_> = case.split(',').collect();
-        let path = fields[5].strip_suffix("sections/record.json").unwrap();
+        let path = fields[5].strip_suffix("record.json").unwrap();
         match cols[5] {
-            "1" => {
+            "1" if cols[7].parse::<f64>().unwrap() > brep_conformance::run::SAME => {
+                counts[3] += 1;
+            }
+            "1" | "2" => {
                 assert_eq!(fields[3], "pass");
                 counts[0] += 1;
                 continue;
@@ -2722,10 +2725,9 @@ fn section_controls_match_recorded_export_hashes_and_judge_closure() {
             _ => panic!("unexpected section {id}"),
         }
         assert_eq!(fields[3], "fail");
-        let pairs: serde_json::Value = serde_json::from_slice(
-            &fs::read(format!("results/{path}sections/comparison.json")).unwrap(),
-        )
-        .unwrap();
+        let pairs: serde_json::Value =
+            serde_json::from_slice(&fs::read(format!("results/{path}comparison.json")).unwrap())
+                .unwrap();
         let pair = pairs["cases"]
             .as_array()
             .unwrap()
@@ -2737,5 +2739,5 @@ fn section_controls_match_recorded_export_hashes_and_judge_closure() {
         assert_eq!(pair["occt"]["result"], "1e-7");
         assert_eq!(pair["marks_differ"], true);
     }
-    assert_eq!(counts, [9, 3, 4]);
+    assert_eq!(counts, [17, 6, 4, 3]);
 }

@@ -35,7 +35,7 @@ fn main() {
                 | "round44/retest/record.json"
         ) {
             "normal queries enabled"
-        } else if record.contains("/sections/") {
+        } else if record.contains("/sections/") || record.contains("/curved/") {
             "section enabled"
         } else if record.contains("116/retest/") {
             "projection enabled"

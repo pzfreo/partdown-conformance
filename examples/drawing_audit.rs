@@ -1,4 +1,4 @@
-//! Cross-check the two spherical measurement misses without supplying a judge response.
+//! Cross-check spherical measurement misses without supplying a judge response.
 use quiddity::kernel::{
     geom::{Surface, dot, sub},
     hlr, read_step,
@@ -18,10 +18,12 @@ fn main() {
         .lines()
         .enumerate()
     {
-        if !matches!(
-            id,
-            "sections-ffb87920189c0f02" | "displays-0632df1ce6ed8959"
-        ) {
+        if !id.starts_with("sections-near-a-crest-")
+            && !matches!(
+                id,
+                "sections-ffb87920189c0f02" | "displays-0632df1ce6ed8959"
+            )
+        {
             continue;
         }
         let case = cases.iter().find(|c| c.id == id).unwrap();

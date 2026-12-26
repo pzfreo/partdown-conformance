@@ -1,5 +1,26 @@
 # Handover
 
+## Curved section follow-up, 26 December 2026 UTC
+
+The [nine pilots](pilots/curved-sections/README.md) and five follow-ups
+added eight verified torus passes. Three cylinder sections strayed off
+the plane and three near-crest spheres returned zero pieces. All six
+passed on the same exports with OCCT after correcting its handling of
+unbounded support lines outside bounded planar faces. Preserve the
+initial OCCT refusals and all primary marks. No PartUp defect established.
+[Thirty reviewed sections](results/sections.md) now include 17 passes
+and 13 reader disagreements. Of 13 still pending, six are sphere cuts,
+three oblique cylinder cuts, three coplanar cuts and one near-crest cut.
+
+Mixed totals 3,413 passes (65.42%), 94 PartUp issues, 1,556 B, 71 pending
+measurements and 83 under review. Raw marks 3,413 passes, 102 failures,
+1,611 unsupported, 85 refused and six timeouts. No full benchmark, CI or
+push. Local inputs are in target/curved-sections and reviewed runs in
+target/curve-round116 and target/curve-pilot120. Next address displays
+in groups of three geometric variants, followed by assembly queries.
+Offline verification passed 69 tests with two ignored and matched the
+primary corpus and all 27 separate Partdown 3 probes.
+
 ## Section reader comparison, 26 December 2026 UTC
 
 [Section review](results/sections.md) covers 16 IDs. Both oblique box
