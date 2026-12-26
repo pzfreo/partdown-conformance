@@ -83,3 +83,7 @@ The [joint](../../../pilots/cylinders/joints/README.md) and
 [bore](../../../pilots/cylinders/bores/README.md) confirmations moved
 170 further cylinders in 110 cases to direct tubes. All passed at 1e-7.
 The historical list now contains 517 IDs.
+
+All [55 range](../../../pilots/cylinders/ranges/README.md) and
+[36 profile](../../../pilots/cylinders/profiles/README.md) confirmations
+passed with 129 more native cylinders. This leaves 426 historical IDs.

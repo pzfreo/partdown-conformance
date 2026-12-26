@@ -61,9 +61,10 @@ detected by the normal-enabled judge on retest.
   use this exception. Springcraft can still supply a companion operand.
   Each index lists replacements per program.
   From round 105, enable [native cylinders](evidence/discovery/syntax-audit/cylinders.md#cylinder-operands-after-round-104)
-  in new cylinder selections. The [110 cylinder pairs](pilots/cylinders/README.md)
-  have also been rechecked with direct tubes. The [next 90](pilots/cylinders/limits/README.md) also passed. The [61 contact retests](pilots/cylinders/contact/README.md) exposed nine export issues. The [60 joint](pilots/cylinders/joints/README.md) and [50 bore](pilots/cylinders/bores/README.md) retests all passed. The remaining 517 archived
-  selections still use Springcraft's extrusion for cylinder operands.
+  in new cylinder selections. Of the 462 archived cases rechecked with
+  direct tubes, 453 passed and nine exposed [contact export issues](pilots/cylinders/contact/README.md).
+  The [remaining 426](evidence/discovery/syntax-audit/legacy-cylinder-inputs.ids)
+  still use Springcraft's extrusion for cylinder operands.
 * A request for a solid offset, a face move, a two-sided split, a draft edit
   or a specialized blend needs that operation. No sketch adjustment, partition,
   multiple simpler edits, limit solid or replacement tool is accepted.

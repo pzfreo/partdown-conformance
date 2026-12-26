@@ -4,9 +4,6 @@ part "Springcraft" {
     loop0_0_0 = path([0, 0], line([0.002, 0]), line([0.008, 0.009000000000000001]), line([0, 0.009000000000000001]))
   }
   solid0 = revolve(plan0_0, axis: y, at: 0)
-  sketch plan1_0 on place(origin: [0, 0, 0.006], z: [0, 0, 1], x: [1, 0, 0]) {
-    loop1_0_0 = circle(r: 0.0035, center: [0, 0])
-  }
-  solid1 = extrude(plan1_0, 0.008)
+  solid1 = tube(along: [[0, 0, 0.006], [0, 0, 0.014]], d: 0.007)
   solid2 = union(solid0, solid1)
 }

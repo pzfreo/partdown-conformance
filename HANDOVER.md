@@ -1,5 +1,25 @@
 # Handover
 
+## Native cylinders across scales and extrusions, 26 December 2026 UTC
+
+All [55 range cases](pilots/cylinders/ranges/README.md) and
+[36 profile cases](pilots/cylinders/profiles/README.md) passed at 1e-7
+on 2e65acf4. Both nine-case pilots repeated. The 91 confirmations replace
+75 passes from 0.2.4 and 16 from tagged 0.2.5. We checked all 728 primary
+sources, 129 native cylinder definitions and the properties of 182
+operands. Tests cover both rod perturbations at all five magnitudes and
+use signed circular segments to measure the original extruded profiles.
+The local archive is target/cylinder-ranges-profiles-recordings.tar.gz.
+Offline verification passed 96 tests with two ignored. All 20,409
+primary programs and 27 separate Partdown 3 probes matched.
+
+Mixed builds retain 3,726 passes (71.42%), nine PartUp issues and 1,482
+B across all 5,217 IDs. Of 462 cylinder retests, 453 pass. The nine
+export limitations remain in [#113](https://github.com/pzfreo/partup/issues/113).
+There are 426 historical cylinder IDs left. Next take three each from
+seams-poles (20 eligible), separated (6) and box-past-cylinder-top (6).
+Maintain the separate Partdown 3 placement hold.
+
 ## Cylinder joints and bores, 26 December 2026 UTC
 
 Two independent rounds each started with nine pilots on 2e65acf4.

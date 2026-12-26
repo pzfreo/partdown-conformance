@@ -4,13 +4,13 @@ Each [case](cases.csv) contributes once to the first table. Retests replace earl
 
 | Family | Partdown | Worker | Selection | IDs | Raw pass | Fail | Refused | Unsupported | Timeout | Reviewed pass | PartUp issue | B | Pending | Harness | Also tried v3 |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| All families | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 1905 | 1573 | 0 | 0 | 332 | 0 | 1573 | 0 | 332 | 0 | 0 | 3 |
+| All families | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 1830 | 1498 | 0 | 0 | 332 | 0 | 1498 | 0 | 332 | 0 | 0 | 3 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | boundary measurements | 13 | 13 | 0 | 0 | 0 | 0 | 13 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | clipped ellipse profiles | 6 | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | display deviation checked | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | display enabled | 24 | 24 | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | elliptical axis crossing | 2 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
-| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 2220 | 1111 | 0 | 0 | 1109 | 0 | 1111 | 0 | 1109 | 0 | 0 | 24 |
+| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 2204 | 1095 | 0 | 0 | 1109 | 0 | 1095 | 0 | 1109 | 0 | 0 | 24 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | interference enabled | 30 | 30 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | inward side offsets | 7 | 7 | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | left-handed axial twist | 3 | 2 | 0 | 0 | 1 | 0 | 2 | 0 | 1 | 0 | 0 | 0 |
@@ -29,7 +29,7 @@ Each [case](cases.csv) contributes once to the first table. Retests replace earl
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | straight section intervals | 9 | 9 | 0 | 0 | 0 | 0 | 9 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | trimmed ray sections | 17 | 17 | 0 | 0 | 0 | 0 | 17 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5+2e65acf4 / Quiddity 0.7.3 | common arc centre | 3 | 3 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
-| All families | 2 | partup 0.2.5+2e65acf4 / Quiddity 0.7.3 | direct cylinder pairs | 371 | 362 | 0 | 3 | 6 | 0 | 362 | 9 | 0 | 0 | 0 | 0 |
+| All families | 2 | partup 0.2.5+2e65acf4 / Quiddity 0.7.3 | direct cylinder pairs | 462 | 453 | 0 | 3 | 6 | 0 | 453 | 9 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5+2e65acf4 / Quiddity 0.7.3 | terminal bends and crossings | 5 | 5 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5+30aa4c30 / Quiddity 0.7.3 | post-release issue retest | 86 | 86 | 0 | 0 | 0 | 0 | 86 | 0 | 0 | 0 | 0 | 0 |
 
@@ -175,9 +175,11 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | drafts | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 24 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 24 | 0 | 0 | 3 |
 | drilled-plates | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 20 | 20 | 0 | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 | 0 |
 | equal-variable-fillet-on-a-closed-chain | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 6 | 0 | 0 | 0 |
-| extrusions | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 40 | 40 | 0 | 0 | 0 | 0 | 40 | 0 | 0 | 0 | 0 | 0 |
+| extrusions | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 19 | 19 | 0 | 0 | 0 | 0 | 19 | 0 | 0 | 0 | 0 | 0 |
+| extrusions | 2 | partup 0.2.5+2e65acf4 / Quiddity 0.7.3 | direct cylinder pairs | 21 | 21 | 0 | 0 | 0 | 0 | 21 | 0 | 0 | 0 | 0 | 0 |
 | faces-past-closing | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 20 | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 20 | 0 | 0 | 0 |
-| far-from-origin | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 30 | 30 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
+| far-from-origin | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 12 | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
+| far-from-origin | 2 | partup 0.2.5+2e65acf4 / Quiddity 0.7.3 | direct cylinder pairs | 18 | 18 | 0 | 0 | 0 | 0 | 18 | 0 | 0 | 0 | 0 | 0 |
 | fillet-across-a-repeated-knot | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
 | fillet-across-part-of-a-holes-mouth | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | fillet-analytic-pairs-off-axis | 2 | partup 0.2.5 / Quiddity 0.7.3 | boundary measurements | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -456,15 +458,17 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | random-chains | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 34 | 34 | 0 | 0 | 0 | 0 | 34 | 0 | 0 | 0 | 0 | 0 |
 | random-chains | 2 | partup 0.2.5 / Quiddity 0.7.3 | oriented membership | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | random-chains | 2 | partup 0.2.5+30aa4c30 / Quiddity 0.7.3 | post-release issue retest | 5 | 5 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 |
-| restarted-extrusions | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 16 | 16 | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 0 | 0 |
+| restarted-extrusions | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 7 | 7 | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
+| restarted-extrusions | 2 | partup 0.2.5+2e65acf4 / Quiddity 0.7.3 | direct cylinder pairs | 9 | 9 | 0 | 0 | 0 | 0 | 9 | 0 | 0 | 0 | 0 | 0 |
 | revolutions | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 17 | 17 | 0 | 0 | 0 | 0 | 17 | 0 | 0 | 0 | 0 | 0 |
 | revolutions | 2 | partup 0.2.5 / Quiddity 0.7.3 | retest | 23 | 23 | 0 | 0 | 0 | 0 | 23 | 0 | 0 | 0 | 0 | 0 |
 | rod-nodes | 2 | partup 0.2.5+2e65acf4 / Quiddity 0.7.3 | direct cylinder pairs | 16 | 16 | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 0 | 0 |
-| rods-a-hair-apart | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 10 | 10 | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 0 | 0 | 0 |
+| rods-a-hair-apart | 2 | partup 0.2.5+2e65acf4 / Quiddity 0.7.3 | direct cylinder pairs | 10 | 10 | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 0 | 0 | 0 |
 | rounded-boxes | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 17 | 17 | 0 | 0 | 0 | 0 | 17 | 0 | 0 | 0 | 0 | 0 |
 | rounded-boxes | 2 | partup 0.2.5 / Quiddity 0.7.3 | normal queries enabled | 3 | 3 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
 | rounded-prisms | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 24 | 24 | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
-| scaled | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 40 | 40 | 0 | 0 | 0 | 0 | 40 | 0 | 0 | 0 | 0 | 0 |
+| scaled | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 13 | 13 | 0 | 0 | 0 | 0 | 13 | 0 | 0 | 0 | 0 | 0 |
+| scaled | 2 | partup 0.2.5+2e65acf4 / Quiddity 0.7.3 | direct cylinder pairs | 27 | 27 | 0 | 0 | 0 | 0 | 27 | 0 | 0 | 0 | 0 | 0 |
 | seams-poles | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 35 | 35 | 0 | 0 | 0 | 0 | 35 | 0 | 0 | 0 | 0 | 0 |
 | sections | 2 | partup 0.2.5 / Quiddity 0.7.3 | section enabled | 17 | 17 | 0 | 0 | 0 | 0 | 17 | 0 | 0 | 0 | 0 | 0 |
 | sections | 2 | partup 0.2.5 / Quiddity 0.7.3 | trimmed ray sections | 13 | 13 | 0 | 0 | 0 | 0 | 13 | 0 | 0 | 0 | 0 | 0 |
@@ -478,7 +482,7 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | self-crossing-curved-profiles | 2 | partup 0.2.5+30aa4c30 / Quiddity 0.7.3 | post-release issue retest | 3 | 3 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
 | separated | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 40 | 40 | 0 | 0 | 0 | 0 | 40 | 0 | 0 | 0 | 0 | 0 |
 | sewing | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 24 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 24 | 0 | 0 | 0 |
-| shaft-off-bore | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
+| shaft-off-bore | 2 | partup 0.2.5+2e65acf4 / Quiddity 0.7.3 | direct cylinder pairs | 6 | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | shell-inside-its-limit | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 8 | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
 | shell-past-its-limit | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 8 | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
 | shell-round-an-inside-corner | 2 | partup 0.2.5+30aa4c30 / Quiddity 0.7.3 | post-release issue retest | 6 | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |

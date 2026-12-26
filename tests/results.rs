@@ -53,6 +53,8 @@ fn reviewed_outcomes_match_original_reports() {
             "main2e65",
             "center",
             "tube",
+            "tube/ranges",
+            "tube/profiles",
         ] {
             let retry = dir.join(kind);
             if !retry.join("record.json").exists() {
@@ -171,7 +173,10 @@ fn reviewed_outcomes_match_original_reports() {
                     assert!(new["why"].as_str().unwrap().contains(
                         "cannot export a retraced planar inner wire at a non-manifold contact"
                     ));
-                } else if row[3] == "tube/record.json" {
+                } else if matches!(
+                    row[3],
+                    "tube/record.json" | "tube/ranges/record.json" | "tube/profiles/record.json"
+                ) {
                     for key in ["a", "b", "family", "test"] {
                         assert_eq!(case[key], new[key]);
                     }
@@ -1504,7 +1509,7 @@ fn refused_shells_after_fillets_and_bores_have_interior_cap_points() {
 fn cylinder_stand_ins_are_confined_to_archived_selections() {
     let archive = include_str!("../evidence/discovery/syntax-audit/legacy-cylinder-inputs.ids");
     let legacy: BTreeSet<_> = archive.lines().collect();
-    assert_eq!(legacy.len(), 517);
+    assert_eq!(legacy.len(), 426);
     for row in include_str!("../suite/inventory.csv").lines().skip(1) {
         let id = row.split_once(',').unwrap().0;
         let index = fs::read_to_string(format!("suite/cases/{id}/index.json")).unwrap();
@@ -1570,6 +1575,18 @@ fn native_tube_operands_preserve_recorded_cylinder_parameters() {
         "round21/tube",
         "pilot39/tube",
         "round39/tube",
+        "pilot2/tube/ranges",
+        "round2/tube/ranges",
+        "pilot15/tube/ranges",
+        "round15/tube/ranges",
+        "pilot40/tube/ranges",
+        "round40/tube/ranges",
+        "pilot4/tube/profiles",
+        "round4/tube/profiles",
+        "pilot33/tube/profiles",
+        "round33/tube/profiles",
+        "pilot84/tube/profiles",
+        "round84/tube/profiles",
     ]
     .into_iter()
     .flat_map(recorded_cases)
@@ -1590,7 +1607,7 @@ fn native_tube_operands_preserve_recorded_cylinder_parameters() {
             assert!(lines.next().is_none());
         }
     }
-    assert_eq!(cylinders, 24 + 220 + 150 + 74 + 120 + 50);
+    assert_eq!(cylinders, 24 + 220 + 150 + 74 + 120 + 50 + 93 + 36);
 }
 
 #[test]
@@ -4419,7 +4436,6 @@ fn check_mixed_cylinder_pairs(
     families: [&str; 3],
     expected: [[usize; 3]; 3],
 ) {
-    use sha2::{Digest, Sha256};
     use std::f64::consts::PI;
     let nine: serde_json::Value = serde_json::from_str(record).unwrap();
     let mut pilots: BTreeMap<_, _> = nine["cases"]
@@ -4454,6 +4470,7 @@ fn check_mixed_cylinder_pairs(
             let c = &case[key];
             let number = |k: &str| c[k].as_f64().unwrap();
             let (volume, area, offset) = match c["kind"].as_str().unwrap() {
+                "extrude" => extrusion_integrals(c),
                 "box" => {
                     let [x, y, z]: [f64; 3] = serde_json::from_value(c["size"].clone()).unwrap();
                     (
@@ -4501,6 +4518,11 @@ fn check_mixed_cylinder_pairs(
     }
     assert!(pilots.is_empty());
     assert_eq!(counts, expected);
+    check_tube_hashes(&sources, audit);
+}
+
+fn check_tube_hashes(sources: &BTreeMap<String, [usize; 2]>, audit: &str) {
+    use sha2::{Digest, Sha256};
     let mut files = BTreeSet::new();
     for row in audit.lines().skip(1) {
         let fields = row.split(',').collect::<Vec<_>>();
@@ -4612,4 +4634,173 @@ fn joint_pilots_repeat_and_centred_steinmetz_solids_match_closed_forms() {
     }
     assert_eq!(counts, [[20, 3], [24, 3], [16, 3]]);
     assert!(pilots.is_empty());
+}
+
+#[test]
+fn native_tubes_preserve_scale_location_and_crossing_rod_perturbations() {
+    use std::f64::consts::PI;
+    let nine: serde_json::Value =
+        serde_json::from_str(include_str!("../pilots/cylinders/ranges/record.json")).unwrap();
+    let mut pilots: BTreeMap<_, _> = nine["cases"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|c| (c["id"].as_str().unwrap(), c))
+        .collect();
+    assert_eq!(pilots.len(), 9);
+    let mut counts = [[0; 2]; 3];
+    let mut variants = BTreeSet::new();
+    let mut sources = BTreeMap::new();
+    for group in [
+        "pilot2", "round2", "pilot15", "round15", "pilot40", "round40",
+    ] {
+        for case in recorded_cases(&format!("{group}/tube/ranges")) {
+            let id = case["id"].as_str().unwrap();
+            let family = match case["family"].as_str().unwrap() {
+                "scaled" => 0,
+                "far-from-origin" => 1,
+                "rods-a-hair-apart" => 2,
+                _ => panic!("{id}"),
+            };
+            counts[family][0] += 1;
+            if let Some(pilot) = pilots.remove(id) {
+                counts[family][1] += 1;
+                for key in ["a", "b", "outcome", "checks", "result"] {
+                    assert_eq!(case[key], pilot[key]);
+                }
+            }
+            assert_eq!(case["result"], "1e-7");
+            let mut tubes = [0; 2];
+            let mut centres = [[0.; 3]; 2];
+            for (i, key) in ["a", "b"].into_iter().enumerate() {
+                let shape = &case[key];
+                let op = &case["ops"][i];
+                assert_eq!(op["op"], key);
+                let h = shape["height"].as_f64().unwrap();
+                let (a, b) = match shape["kind"].as_str().unwrap() {
+                    "cylinder" => {
+                        tubes[i] = 1;
+                        let r = shape["radius"].as_f64().unwrap();
+                        (r, r)
+                    }
+                    "cone" => {
+                        assert_eq!(key, "a");
+                        (
+                            shape["bottom"].as_f64().unwrap(),
+                            shape["top"].as_f64().unwrap(),
+                        )
+                    }
+                    _ => panic!("{id}"),
+                };
+                // Compare mass properties per unit height, including very small parts.
+                let (u, v) = (a / h, b / h);
+                let q = u * u + u * v + v * v;
+                let volume = PI * q / 3.;
+                let area = PI * (u * u + v * v + (u + v) * 1f64.hypot(u - v));
+                let z = h * (u * u + 2. * u * v + 3. * v * v) / (4. * q);
+                assert!(
+                    (op["volume"].as_f64().unwrap() / h.powi(3) / volume - 1.).abs() < 1e-8,
+                    "{id}"
+                );
+                assert!(
+                    (op["area"].as_f64().unwrap() / h.powi(2) / area - 1.).abs() < 1e-8,
+                    "{id}"
+                );
+                for j in 0..3 {
+                    let p = shape["frame"]["origin"][j].as_f64().unwrap()
+                        + z * shape["frame"]["z"][j].as_f64().unwrap();
+                    centres[i][j] = p;
+                    assert!(
+                        (op["centroid"][j].as_f64().unwrap() - p).abs() < 1e-8,
+                        "{id}"
+                    );
+                }
+            }
+            if family == 2 {
+                // The prescribed midpoints are the nearest points of the two axes.
+                let distance = (0..3)
+                    .map(|j| (centres[0][j] - centres[1][j]).powi(2))
+                    .sum::<f64>()
+                    .sqrt();
+                let dr =
+                    case["a"]["radius"].as_f64().unwrap() - case["b"]["radius"].as_f64().unwrap();
+                let change = [5e-8, 1e-7, 2e-7, 1e-6, 1e-4]
+                    .iter()
+                    .position(|v| (dr.max(distance) - v).abs() < 1e-12)
+                    .unwrap();
+                assert!(dr.min(distance).abs() < 1e-12);
+                assert!(variants.insert((dr > distance, change)));
+            }
+            assert!(sources.insert(id.to_owned(), tubes).is_none());
+        }
+    }
+    assert_eq!(variants.len(), 10);
+    assert!(pilots.is_empty());
+    assert_eq!(counts, [[27, 3], [18, 3], [10, 3]]);
+    check_tube_hashes(
+        &sources,
+        include_str!("../pilots/cylinders/ranges/sources.csv"),
+    );
+}
+
+#[test]
+fn extruded_profiles_with_native_cylinders() {
+    check_mixed_cylinder_pairs(
+        include_str!("../pilots/cylinders/profiles/record.json"),
+        include_str!("../pilots/cylinders/profiles/sources.csv"),
+        &[
+            "pilot4/tube/profiles",
+            "round4/tube/profiles",
+            "pilot33/tube/profiles",
+            "round33/tube/profiles",
+            "pilot84/tube/profiles",
+            "round84/tube/profiles",
+        ],
+        ["extrusions", "restarted-extrusions", "shaft-off-bore"],
+        [[21, 0, 0], [9, 0, 0], [6, 0, 0]],
+    );
+}
+
+fn extrusion_integrals(shape: &serde_json::Value) -> (f64, f64, [f64; 3]) {
+    let mut area = 0.;
+    let mut perimeter = 0.;
+    let mut moment = [0.; 2];
+    for boundary in shape["profile"].as_array().unwrap() {
+        for seg in boundary.as_array().unwrap() {
+            let [a, b]: [[f64; 2]; 2] = if let Some(line) = seg.get("line") {
+                let [a, b]: [[f64; 2]; 2] = serde_json::from_value(line.clone()).unwrap();
+                perimeter += (a[0] - b[0]).hypot(a[1] - b[1]);
+                [a, b]
+            } else {
+                let arc = &seg["arc"];
+                let [x, y]: [f64; 2] = serde_json::from_value(arc["center"].clone()).unwrap();
+                let r = arc["radius"].as_f64().unwrap();
+                let t = arc["start"].as_f64().unwrap();
+                let d = arc["sweep"].as_f64().unwrap();
+                // Signed circular segment between arc and chord. Subtract the
+                // triangle from the sector and take moments about the centre.
+                let s = r * r * (d - d.sin()) / 2.;
+                let m = 2. * (r * (d / 2.).sin()).powi(3) / 3.;
+                area += s;
+                moment[0] += s * x + m * (t + d / 2.).cos();
+                moment[1] += s * y + m * (t + d / 2.).sin();
+                perimeter += r * d.abs();
+                [t, t + d].map(|u| [x + r * u.cos(), y + r * u.sin()])
+            };
+            // Triangle with third vertex at the local origin. Signed sums
+            // preserve holes and are invariant to the first edge.
+            let w = (a[0] * b[1] - a[1] * b[0]) / 2.;
+            area += w;
+            for j in 0..2 {
+                moment[j] += w * (a[j] + b[j]) / 3.;
+            }
+        }
+    }
+    assert!(area > 0.);
+    let h = shape["height"].as_f64().unwrap();
+    (
+        area * h,
+        2. * area + perimeter * h,
+        [moment[0] / area, moment[1] / area, h / 2.],
+    )
 }

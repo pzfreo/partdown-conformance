@@ -11,6 +11,10 @@ for group in "$@"; do
         contact) selection=pilots/cylinders/contact/selection.ids;;
         joints) selection=pilots/cylinders/joints/selection.ids;;
         bores) selection=pilots/cylinders/bores/selection.ids;;
+        ranges) selection=pilots/cylinders/ranges/selection.ids;;
+        profiles) selection=pilots/cylinders/profiles/selection.ids;;
+        profiles-pilot4|profiles-round4|profiles-pilot33|profiles-round33|profiles-pilot84|profiles-round84) group=${group#profiles-}; selection=results/$group/tube/profiles/selection.ids;;
+        ranges-pilot2|ranges-round2|ranges-pilot15|ranges-round15|ranges-pilot40|ranges-round40) group=${group#ranges-}; selection=results/$group/tube/ranges/selection.ids;;
         pilot3|round3|pilot4|round4|pilot9|round9|pilot13|round13|pilot15|round15|pilot5|round5|pilot25|round25|pilot33|round33|pilot12|round12|pilot21|round21|pilot39|round39) selection=results/$group/tube/selection.ids;;
         *) exit 2;;
     esac
