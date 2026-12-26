@@ -10,8 +10,9 @@ Each [case](cases.csv) contributes once to the first table. Retests replace earl
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | display deviation checked | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | display enabled | 24 | 24 | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | elliptical axis crossing | 2 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
-| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 2235 | 1123 | 0 | 0 | 1112 | 0 | 1123 | 0 | 1112 | 0 | 0 | 24 |
+| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 2232 | 1123 | 0 | 0 | 1109 | 0 | 1123 | 0 | 1109 | 0 | 0 | 24 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | interference enabled | 30 | 30 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
+| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | left-handed axial twist | 3 | 2 | 0 | 0 | 1 | 0 | 2 | 0 | 1 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | normal queries enabled | 56 | 32 | 24 | 0 | 0 | 0 | 32 | 0 | 24 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | oriented membership | 9 | 9 | 0 | 0 | 0 | 0 | 9 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | placement enabled | 75 | 72 | 0 | 0 | 3 | 0 | 72 | 0 | 3 | 0 | 0 | 0 |
@@ -389,7 +390,7 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | part-brackets-mounting-plate | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | part-fasteners-compression-spring | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 2 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | part-fasteners-lock-washer | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| part-gear-helical-left-30 | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| part-gear-helical-left-30 | 2 | partup 0.2.5 / Quiddity 0.7.3 | left-handed axial twist | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | part-gear-helical-right-15 | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | part-gear-internal | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | part-gear-rack | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -408,8 +409,8 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | part-housings-motor-mount | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | part-housings-pillow-block | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | part-housings-valve-body | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| part-insert-m3 | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
-| part-insert-m5 | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| part-insert-m3 | 2 | partup 0.2.5 / Quiddity 0.7.3 | left-handed axial twist | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| part-insert-m5 | 2 | partup 0.2.5 / Quiddity 0.7.3 | left-handed axial twist | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | part-machined-dovetail-slide | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | part-machined-plate-cam | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | part-machined-pocketed-block | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |

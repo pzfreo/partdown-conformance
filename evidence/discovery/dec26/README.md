@@ -184,3 +184,32 @@ All five earlier licence records were MIT. No design contents were needed.
 | [boodskap/water-can-scale](https://github.com/boodskap/water-can-scale/tree/f2a77055145b2d613dcb85b5babcfff2998804ca) | 04:28:50 |
 
 This search cannot exclude examples in other repositories or file formats.
+
+## Aprilia refresh, 26 December 2026 UTC
+
+GitHub README search for “3D Builds” found the updated
+[Aprilia tree](https://github.com/rjbarbour/aprilia-450/tree/49d116f6f936ff28f05a27ac6d7e150a6590200d)
+at 04:32:55 UTC. Its [licence notice](https://github.com/rjbarbour/aprilia-450/blob/49d116f6f936ff28f05a27ac6d7e150a6590200d/README.md#licence)
+states that no licence has been selected. Read only on 26 December.
+No STEP files were found. No design contents were retained.
+
+Compared with [the earlier snapshot](https://github.com/rjbarbour/aprilia-450/tree/41f70276675b1f35692d03712c137ec335c78a0f),
+121 part or assembly paths under model/source had unfamiliar Git blobs.
+All 121 used Partdown 2. The [metadata screen](aprilia.csv) records URLs,
+verified blob IDs and selected lexical call names after excluding strings
+and line comments. The following observations apply to that revision.
+
+* The [oil pump](https://github.com/rjbarbour/aprilia-450/blob/49d116f6f936ff28f05a27ac6d7e150a6590200d/model/source/oil_pump_inner.part.txt#L10)
+  supplies 14 point pairs to a sketch spline. No degree, knot vector or
+  control interpretation is specified.
+* The [seal](https://github.com/rjbarbour/aprilia-450/blob/49d116f6f936ff28f05a27ac6d7e150a6590200d/model/source/breather_seal.part.txt#L11)
+  and [left case](https://github.com/rjbarbour/aprilia-450/blob/49d116f6f936ff28f05a27ac6d7e150a6590200d/model/source/case_left.part.txt#L40-L42)
+  show region offsets. Neither establishes offsetting an existing solid.
+* The [piston](https://github.com/rjbarbour/aprilia-450/blob/49d116f6f936ff28f05a27ac6d7e150a6590200d/model/source/piston.part.txt#L55-L57)
+  mirrors extrusion features across principal planes. This leaves the
+  separate reflected solid needed by B25 unresolved. The [rod](https://github.com/rjbarbour/aprilia-450/blob/49d116f6f936ff28f05a27ac6d7e150a6590200d/model/source/rod.part.txt#L87)
+  corroborates the principal-plane split call.
+* The [head](https://github.com/rjbarbour/aprilia-450/blob/49d116f6f936ff28f05a27ac6d7e150a6590200d/model/source/head.part.txt#L295-L298)
+  supplies section lists to loft. There is no named continuity control.
+
+These examples corroborate existing syntax and change no case outcome.

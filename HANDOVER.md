@@ -1,5 +1,25 @@
 # Handover
 
+## Opposite-hand knurls and public refresh, 26 December 2026 UTC
+
+Both [heat-set inserts](results/pilot133/README.md#opposite-knurl-winds)
+pass B1, B14 and B15 on tagged PartUp 0.2.5 and Quiddity 0.7.3.
+A negative transverse twist uses hand: left with positive travel.
+The [separate confirmation](results/pilot133/left/record.json) covers
+the full M3 and M5 requests and the left-hand gear. Its 280 elliptic
+flank segments remain B. The 12 insert inputs, STEP hashes and 432 tip
+measurements agree with the nine-case pilot's exports. Its longer
+positive-wind controls are still running in target/left-nine. Keep
+these separate from the three confirmed outcomes.
+
+Current mixed-build ledger has 3,721 passes (71.32%), seven PartUp issue
+IDs and 1,489 B cases. 298 families pass completely. Offline verification
+passed 87 tests with two ignored and regenerated 20,402 Partdown 2 files
+and 27 separate Partdown 3 probes. The [Aprilia screen](evidence/discovery/dec26/README.md#aprilia-refresh-26-december-2026-utc)
+found 121 changed Partdown 2 source blobs, no published STEP and no new
+mapping for these gaps. No design files were copied. Keep the Partdown 3
+placement hold.
+
 ## Oblique splits, 26 December 2026 UTC
 
 All [30 split requests](results/pilot70/README.md#split-in-plane-coordinates)

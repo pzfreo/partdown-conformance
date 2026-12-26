@@ -47,6 +47,7 @@ fn reviewed_outcomes_match_original_reports() {
             "axis",
             "rigid",
             "plane",
+            "left",
             "main30aa",
         ] {
             let retry = dir.join(kind);
@@ -118,6 +119,11 @@ fn reviewed_outcomes_match_original_reports() {
                     } else {
                         assert_eq!(row[2], "PartUp issue");
                         assert_eq!(row[3], "../main30aa.md");
+                    }
+                } else if id.starts_with("part-insert-") || id.starts_with("part-gear-helical-left-") {
+                    assert_eq!(case["outcome"], "unsupported");
+                    for key in ["a", "b", "test", "family"] {
+                        assert_eq!(case[key], new[key]);
                     }
                 } else if case["family"] == "splits" {
                     assert_eq!(case["outcome"], "unsupported");
@@ -3968,4 +3974,43 @@ fn both_spherical_split_volumes_match_the_oriented_cap_formula() {
         count += 1;
     }
     assert_eq!(count, 8);
+}
+
+#[test]
+fn opposing_knurl_winds_match_both_tools_and_finished_inserts() {
+    use sha2::{Digest, Sha256};
+    let mut exports = BTreeMap::new();
+    for row in include_str!("../pilots/left/sources.csv").lines().skip(1) {
+        let fields: Vec<_> = row.split(',').collect();
+        let [id, stem, call, hash, step] = fields[..] else {
+            panic!("{row}")
+        };
+        let source = fs::read_to_string(format!("suite/cases/{id}/{stem}.part")).unwrap();
+        let got: String = Sha256::digest(source.as_bytes())
+            .iter()
+            .map(|x| format!("{x:02x}"))
+            .collect();
+        assert_eq!(got, hash);
+        let upper = matches!(call, "0005" | "0009" | "0011" | "0013");
+        assert_eq!(source.matches("hand: left").count(), usize::from(upper));
+        assert!(exports.insert((id, call), step).is_none());
+    }
+    assert_eq!(exports.len(), 12);
+    let mut seen = BTreeSet::new();
+    for row in include_str!("../pilots/left/knurl.csv").lines().skip(1) {
+        let fields: Vec<_> = row.split(',').collect();
+        let [id, call, hash, band, theta, vertices, correct, reversed] = fields[..] else {
+            panic!("{row}")
+        };
+        assert!(seen.insert((id, call, band)));
+        assert!(matches!(band, "lower" | "upper"));
+        assert_eq!(theta.parse::<f64>().unwrap() < 0., band == "upper");
+        assert_eq!(vertices, "36");
+        assert!(correct.parse::<f64>().unwrap() < 1e-7);
+        assert!(reversed.parse::<f64>().unwrap() > 0.1);
+        if !matches!(call, "0002" | "0004") {
+            assert_eq!(exports[&(id, call)], hash);
+        }
+    }
+    assert_eq!(seen.len(), 12);
 }

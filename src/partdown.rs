@@ -621,7 +621,8 @@ impl Document {
                 profile,
                 path,
                 twist,
-            } if *twist > 0.
+            } if twist.is_finite()
+                && *twist != 0.
                 && path.degree == 3
                 && path.knots == [0., 0., 0., 0., 1., 1., 1., 1.]
                 && path.ctrl.len() == 4
@@ -642,10 +643,11 @@ impl Document {
                 )
                 .unwrap();
                 let plan = self.sketch(profile, frame, false, 0., 0)?;
-                let turns = twist / TAU;
+                let turns = twist.abs() / TAU;
+                let hand = if *twist < 0. { ", hand: left" } else { "" };
                 let pitch = path.ctrl[3][2] / turns;
                 Ok(self.feature(format!(
-                    "sweep({plan}, along: helix(pitch: {pitch}, turns: {turns}, about: {axis}))"
+                    "sweep({plan}, along: helix(pitch: {pitch}, turns: {turns}, about: {axis}{hand}))"
                 )))
             }
             Primitive::Screw {
@@ -1106,6 +1108,15 @@ mod tests {
         assert!(source.contains("sketch plan0_0 on xy(0)"));
         assert!(source.contains("circle(r: 0.5, center: [1.5, 0])"));
         assert!(source.contains("helix(pitch: 3, turns: 4, about: spindle0)"));
+        if let Primitive::SweepPath { twist, .. } = &mut p {
+            *twist = -4. * TAU;
+        }
+        let mut left = Document::default();
+        left.direct(&p).unwrap();
+        assert_eq!(
+            left.finish(),
+            source.replace("about: spindle0)", "about: spindle0, hand: left)")
+        );
         if let Primitive::SweepPath { path, .. } = &mut p {
             path.ctrl[2][0] = 1e-12;
         }

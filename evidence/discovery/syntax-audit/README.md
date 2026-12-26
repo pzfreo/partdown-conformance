@@ -150,8 +150,8 @@ reviews](../../../results/README.md) for the missing arguments and
 operations. Rounds 129–135 add four [sewing requests](../../../results/pilot129/README.md),
 one [plate cam](../../../results/pilot132/README.md) and ten
 [gears or inserts](../../../results/pilot133/README.md). The assessed
-total in B was 1,759 before the 26 December review. All 5,217 IDs have a record, including the 3,766
-with primary programs. The [placement retests](../placements/README.md) resolved 40 and [harness queries](../../../results/measurements.md) account for 131. The [32 mirror joins](../../../results/pilot86/README.md) also passed. This left 1,556 in B. The [clipped profile retests](../../../pilots/clipped/README.md) added six passes and [elliptical axis crossings](../../../pilots/axis/README.md) added two, leaving 1,548. The [standalone placement review](../../../results/pilot86/README.md#standalone-rigid-motions) resolved 27 more, leaving 1,521. [Splits in plane coordinates](../../../results/pilot70/README.md#split-in-plane-coordinates) resolved 30 more, leaving 1,491.
+total in B was 1,759 before the 26 December review. All 5,217 IDs have a record, including the 3,768
+with primary programs. The [placement retests](../placements/README.md) resolved 40 and [harness queries](../../../results/measurements.md) account for 131. The [32 mirror joins](../../../results/pilot86/README.md) also passed. This left 1,556 in B. The [clipped profile retests](../../../pilots/clipped/README.md) added six passes and [elliptical axis crossings](../../../pilots/axis/README.md) added two, leaving 1,548. The [standalone placement review](../../../results/pilot86/README.md#standalone-rigid-motions) resolved 27 more, leaving 1,521. [Splits in plane coordinates](../../../results/pilot70/README.md#split-in-plane-coordinates) resolved 30 more, leaving 1,491. [Opposite knurl winds](../../../results/pilot133/README.md#opposite-knurl-winds) resolved both inserts, leaving 1,489.
 
 
 ## Argument review and version separation, 25 December 2026 UTC
@@ -192,7 +192,7 @@ All links above were accessed on 25 December 2026 UTC.
 
 ## Input requirements after the conic retests, 26 December 2026 UTC
 
-This [466-ID audit](input-requirements.csv) reads operand A from each
+This [467-ID audit](input-requirements.csv) reads operand A from each
 record for profiles and slabs, and the request sequence for offsets.
 It covers the three largest first gaps and every remaining rational
 conic first gap. It includes no expected solids. The parameter column
@@ -204,7 +204,7 @@ offset calls, or number of conic segments in A, as appropriate.
 | [Periodic control splines](../../profile-gaps.md) | 152 | 141 cubic, six linear, three quadratic and two quintic profiles. The [path guide](https://github.com/pzfreo/partup/blob/1c9884b5c9ca3851a5b67282f9b3f691965f129f/docs/guide/partdown-2/reference/paths.md#interpolating-splines) describes interpolated samples. The required inputs are controls, knots and degree. |
 | [Whole-solid offsets](../../solid-edit-gaps.md) | 149 | 129 single offsets and 20 successive pairs. A sketch expansion does not show how the result wraps around the top and bottom of a finite solid. |
 | [Height-field slabs](../../operation-gaps.md) | 121 | 59 single bicubic patches, 52 with simple interior knots and ten with a double interior knot. Even the single patches require coefficients and a planar floor. The [published skin](../dec26/README.md#paired-skin-evidence) uses a different construction. |
-| [Rational conics](../../profile-gaps.md#rational-conics) | 44 | 27 parabolic inputs, ten hyperbolic and seven [gear cases](../../../results/pilot133/README.md) with 252–560 elliptic segments in operand A. Individual tooth flanks require the actual weights and control points. |
+| [Rational conics](../../profile-gaps.md#rational-conics) | 45 | 27 parabolic inputs, ten hyperbolic and eight [gear cases](../../../results/pilot133/README.md) with 252–560 elliptic segments in operand A. Individual tooth flanks require the actual weights and control points. |
 
 The cited Partdown 2 path guide is Apache-2.0, commit
 1c9884b5c9ca3851a5b67282f9b3f691965f129f dated 25 December 2026,

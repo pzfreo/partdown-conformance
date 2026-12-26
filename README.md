@@ -11,8 +11,8 @@ different releases. None of those results carry over.
 
 | Case status | IDs |
 |---|---:|
-| Primary Partdown programs supplied | 3,766 |
-| Partial translation awaiting evidence | 869 |
+| Primary Partdown programs supplied | 3,768 |
+| Partial translation awaiting evidence | 867 |
 | No program supplied | 582 |
 | Total | 5,217 |
 
@@ -20,7 +20,7 @@ All 43 [sections](results/sections.md), 30 [projections](results/projections.md)
 28 [displays](pilots/displays/README.md) and
 30 [assembly cases](pilots/assemblies/README.md) passed.
 
-These are source counts. The 20,394 files include separate operands, Boolean
+These are source counts. The 20,402 files include separate operands, Boolean
 orders, changed placements and intermediate programs. A supplied program can
 still fail, be declined by PartUp, or need unavailable measurements.
 All 163 [STEP import retests](results/partup-025.md) passed on PartUp 0.2.5,
@@ -29,8 +29,8 @@ Another 16 [STEP fixtures](results/pilot129/README.md) passed, including
 two permitted refusals.
 
 [Reviewed outcomes](results/README.md) follow the [case review rules](AGENTS.md#case-outcomes).
-Of the [5,217 assessed cases](results/cases.csv), 3,719 passed review (71.29%), seven
-retain PartUp issues and 1,491 have [insufficient evidence](evidence/discovery/syntax-audit/README.md).
+Of the [5,217 assessed cases](results/cases.csv), 3,721 passed review (71.32%), seven
+retain PartUp issues and 1,489 have [insufficient evidence](evidence/discovery/syntax-audit/README.md).
 The [post-release retest](results/main30aa.md) passed 87 of 94 prior issue IDs.
 The [last 13 measurement retests](pilots/residual/README.md) passed, leaving no pending reader investigations.
 [Family counts](results/families.csv)
@@ -39,6 +39,7 @@ covers 245 previous compiler issues. Rounds 34–135 add 2,672 new cases
 on that release. [Placement retests](results/pilot118/README.md) added 40 passes.
 [Standalone rigid motions](results/pilot86/README.md#standalone-rigid-motions) added 27 more.
 All 30 [oblique splits](results/pilot70/README.md#split-in-plane-coordinates) passed with native split commands in plane coordinates.
+The [two heat-set inserts](results/pilot133/README.md#opposite-knurl-winds) passed with opposite-handed axial sweeps.
 The [32 mirror joins](results/pilot86/README.md) passed using Springcraft’s reflected operands.
 The 24 [lofts with creased joins](results/pilot44/README.md#normal-enabled-retest) were
 detected by the normal-enabled judge on retest.
