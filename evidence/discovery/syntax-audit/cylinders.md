@@ -66,6 +66,11 @@ Keep the original capability flags when reproducing older selections.
 
 The [coaxial, crossing and parallel retests](../../../pilots/cylinders/README.md)
 replace 110 historical IDs with 880 programs using two-station tubes.
-All 110 passed at 1e-7. The remaining 778 archived IDs retain their
+All 110 passed at 1e-7. At this stage 778 archived IDs retained their
 prior inputs and original assessments. A retest records new evidence
 for the same ID. It cannot add a second pass to the ledger.
+
+The [nearly equal, near-tangent and cone-cylinder groups](../../../pilots/cylinders/limits/README.md)
+migrated another 90 cases and 150 cylinder operands. The other 30
+operands preserve Springcraft's cone revolutions. All 90 passed at
+1e-7. This leaves 688 cases in the historical list.

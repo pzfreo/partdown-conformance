@@ -2,8 +2,11 @@
 # Each source must match the corresponding real CLI invocation in order.
 set -euo pipefail
 echo id,program,call,sha256
-for group in pilot3 round3 pilot4 round4 pilot9 round9; do
-    dir=$1/$group
+root=$1
+shift
+if (( !$# )); then set -- pilot3 round3 pilot4 round4 pilot9 round9; fi
+for group in "$@"; do
+    dir=$root/$group
     cmp "$dir/order.ids" "results/$group/tube/selection.ids"
     i=0
     while read -r id; do

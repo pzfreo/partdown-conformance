@@ -1494,7 +1494,7 @@ fn refused_shells_after_fillets_and_bores_have_interior_cap_points() {
 fn cylinder_stand_ins_are_confined_to_archived_selections() {
     let archive = include_str!("../evidence/discovery/syntax-audit/legacy-cylinder-inputs.ids");
     let legacy: BTreeSet<_> = archive.lines().collect();
-    assert_eq!(legacy.len(), 778);
+    assert_eq!(legacy.len(), 688);
     for row in include_str!("../suite/inventory.csv").lines().skip(1) {
         let id = row.split_once(',').unwrap().0;
         let index = fs::read_to_string(format!("suite/cases/{id}/index.json")).unwrap();
@@ -1544,6 +1544,10 @@ fn native_tube_operands_preserve_recorded_cylinder_parameters() {
         "round4/tube",
         "pilot9/tube",
         "round9/tube",
+        "pilot13/tube",
+        "round13/tube",
+        "pilot15/tube",
+        "round15/tube",
     ]
     .into_iter()
     .flat_map(recorded_cases)
@@ -1564,7 +1568,7 @@ fn native_tube_operands_preserve_recorded_cylinder_parameters() {
             assert!(lines.next().is_none());
         }
     }
-    assert_eq!(cylinders, 24 + 220);
+    assert_eq!(cylinders, 24 + 220 + 150);
 }
 
 #[test]
@@ -4284,32 +4288,54 @@ fn direct_cylinder_pair_sources_and_exact_masses() {
     use sha2::{Digest, Sha256};
     use std::f64::consts::PI;
     let mut cases = BTreeSet::new();
-    for group in ["pilot3", "round3", "pilot4", "round4", "pilot9", "round9"] {
+    for group in [
+        "pilot3", "round3", "pilot4", "round4", "pilot9", "round9", "pilot13", "round13",
+        "pilot15", "round15",
+    ] {
         for case in recorded_cases(&format!("{group}/tube")) {
             let id = case["id"].as_str().unwrap().to_owned();
             assert!(cases.insert(id));
             for (i, key) in ["a", "b"].into_iter().enumerate() {
                 let c = &case[key];
-                assert_eq!(c["kind"], "cylinder");
-                let r = c["radius"].as_f64().unwrap();
                 let h = c["height"].as_f64().unwrap();
+                let (r, s) = match c["kind"].as_str() {
+                    Some("cylinder") => {
+                        let radius = c["radius"].as_f64().unwrap();
+                        (radius, radius)
+                    }
+                    Some("cone") => {
+                        assert_eq!(case["family"], "cone-cylinder-coaxial");
+                        assert_eq!(key, "a");
+                        (c["bottom"].as_f64().unwrap(), c["top"].as_f64().unwrap())
+                    }
+                    other => panic!("unexpected operand {other:?}"),
+                };
+                // Integrate the circular section of radius r + (s-r) z/h.
+                // A cylinder is the equal-radius special case.
+                let q = r * r + r * s + s * s;
+                let volume = PI * q * h / 3.;
+                let area = PI * (r * r + s * s + (r + s) * h.hypot(s - r));
+                let z = h * (r * r + 2. * r * s + 3. * s * s) / (4. * q);
                 let op = &case["ops"][i];
                 assert_eq!(op["op"], key);
-                assert!((op["volume"].as_f64().unwrap() - PI * r * r * h).abs() < 1e-8);
-                assert!((op["area"].as_f64().unwrap() - 2. * PI * r * (r + h)).abs() < 1e-8);
+                assert!((op["volume"].as_f64().unwrap() - volume).abs() < 1e-8);
+                assert!((op["area"].as_f64().unwrap() - area).abs() < 1e-8);
                 for j in 0..3 {
                     let p = c["frame"]["origin"][j].as_f64().unwrap()
-                        + 0.5 * h * c["frame"]["z"][j].as_f64().unwrap();
+                        + z * c["frame"]["z"][j].as_f64().unwrap();
                     assert!((op["centroid"][j].as_f64().unwrap() - p).abs() < 1e-8);
                 }
             }
         }
     }
-    assert_eq!(cases.len(), 110);
+    assert_eq!(cases.len(), 200);
     let mut programs = BTreeSet::new();
-    for row in include_str!("../pilots/cylinders/sources.csv")
-        .lines()
-        .skip(1)
+    for row in [
+        include_str!("../pilots/cylinders/sources.csv"),
+        include_str!("../pilots/cylinders/limits/sources.csv"),
+    ]
+    .into_iter()
+    .flat_map(|table| table.lines().skip(1))
     {
         let fields = row.split(',').collect::<Vec<_>>();
         let [id, file, _, sha] = fields[..] else {
@@ -4322,14 +4348,14 @@ fn direct_cylinder_pair_sources_and_exact_masses() {
             .map(|b| format!("{b:02x}"))
             .collect::<String>();
         assert_eq!(digest, sha);
-        assert_eq!(
-            source.matches("tube(along:").count(),
-            if matches!(file, "a.part" | "b.part") {
-                1
-            } else {
-                2
-            }
-        );
+        let operands = if matches!(file, "a.part" | "b.part") {
+            1
+        } else {
+            2
+        };
+        let cones = usize::from(id.starts_with("cone-cylinder-coaxial-") && file != "b.part");
+        assert_eq!(source.matches("revolve(").count(), cones);
+        assert_eq!(source.matches("tube(along:").count(), operands - cones);
     }
-    assert_eq!(programs.len(), 880);
+    assert_eq!(programs.len(), 1600);
 }

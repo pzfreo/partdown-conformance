@@ -82,7 +82,8 @@ The [post-release build](main30aa.md) supersedes 94 tagged assessments, adding 8
 The [next build](main2e65.md) resolved five terminal sweeps.
 All [110 direct cylinder pairs](../pilots/cylinders/README.md) passed on
 2e65acf4, retaining their previous verdicts with native tube inputs.
-The 2,154 earlier IDs outside these retests retain
+The [90 further cylinder retests](../pilots/cylinders/limits/README.md) retained their passes.
+The 2,064 earlier IDs outside these retests retain
 their 0.2.4 assessments. This is a mixed-version ledger.
 
 The original selections use [the pilot toolchain](pilot/README.md).

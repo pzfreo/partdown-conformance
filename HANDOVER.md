@@ -1,5 +1,23 @@
 # Handover
 
+## Cylinder limits, 26 December 2026 UTC
+
+All [90 near-tangent, nearly equal and cone-cylinder cases](pilots/cylinders/limits/README.md)
+passed on 2e65acf4 with native tubes. The nine pilots matched the full
+confirmation checks, all 720 primary files matched the compiler inputs
+and the 30 cone programs were unchanged. Analytical volume, area and
+centroid checks cover all 180 operands. The 688 remaining legacy IDs
+retain earlier inputs. The mixed-build position stays at 3,735 passes
+(71.59%) with 1,482 B. All 91 offline tests passed, two ignored, and
+20,409 primary programs plus 27 separate probes matched. Recordings
+are in target/cylinder-limits-recordings.tar.gz.
+
+Separate provisional contact pilots in target/cylinder-contact/nine
+returned seven passes and two export refusals. The independent
+[PartUp #113](https://github.com/pzfreo/partup/issues/113) control
+isolates a four-wall tangent cavity. Confirm the families before
+updating their marks. Maintain the Partdown 3 placement hold.
+
 ## Direct cylinder pairs, 26 December 2026 UTC
 
 [All 110 cases](pilots/cylinders/README.md) passed at 1e-7 with native

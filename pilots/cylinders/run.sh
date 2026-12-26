@@ -7,7 +7,8 @@ flags=(--cylinder --normals --closest --curvature --step-input --screw --sweep -
 for group in "$@"; do
     case "$group" in
         nine) selection=pilots/cylinders/selection.ids;;
-        pilot3|round3|pilot4|round4|pilot9|round9) selection=results/$group/tube/selection.ids;;
+        limits) selection=pilots/cylinders/limits/selection.ids;;
+        pilot3|round3|pilot4|round4|pilot9|round9|pilot13|round13|pilot15|round15) selection=results/$group/tube/selection.ids;;
         *) exit 2;;
     esac
     jq -cn --args '$ARGS.positional' -- run "$selection" "$root/$group" "${flags[@]}"
