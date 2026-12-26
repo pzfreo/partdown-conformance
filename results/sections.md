@@ -1,6 +1,6 @@
 # Section measurements, 26 December 2026 UTC
 
-All 30 ordinary sections and four near-crest cuts passed. The [trimmed-ray review](../pilots/ray-sections/README.md) added 17 passes, resolving seven earlier reader disagreements and ten pending measurements. Six reader disagreements remain across coincident faces and axial cuts. Three more coincident faces await measurement.
+All 43 sections passed B35. The [trimmed-ray review](../pilots/ray-sections/README.md) added 17 passes for spheres and oblique cylinders. The [straight interval review](../pilots/straight-sections/README.md) added the final nine passes on coincident faces and axial cylinders. Together these resolved 13 earlier reader disagreements and 13 pending measurements.
 
 ## Original Quiddity HLR measurements
 

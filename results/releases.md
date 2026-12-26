@@ -7,13 +7,14 @@ Each [case](cases.csv) contributes once to the first table. Retests replace earl
 | All families | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 2274 | 1932 | 3 | 0 | 339 | 0 | 1932 | 0 | 339 | 3 | 0 | 3 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | display deviation checked | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | display enabled | 24 | 24 | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
-| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 2439 | 1123 | 53 | 56 | 1201 | 6 | 1123 | 65 | 1190 | 58 | 3 | 24 |
+| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 2436 | 1123 | 53 | 56 | 1198 | 6 | 1123 | 65 | 1190 | 58 | 0 | 24 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | interference enabled | 30 | 30 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | normal queries enabled | 56 | 32 | 24 | 0 | 0 | 0 | 32 | 0 | 24 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | placement enabled | 75 | 72 | 0 | 0 | 3 | 0 | 72 | 0 | 3 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | projection enabled | 30 | 21 | 9 | 0 | 0 | 0 | 21 | 0 | 0 | 9 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | retest | 245 | 216 | 0 | 29 | 0 | 0 | 216 | 29 | 0 | 0 | 0 | 0 |
-| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | section enabled | 23 | 17 | 6 | 0 | 0 | 0 | 17 | 0 | 0 | 6 | 0 | 0 |
+| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | section enabled | 17 | 17 | 0 | 0 | 0 | 0 | 17 | 0 | 0 | 0 | 0 | 0 |
+| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | straight section intervals | 9 | 9 | 0 | 0 | 0 | 0 | 9 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | trimmed ray sections | 17 | 17 | 0 | 0 | 0 | 0 | 17 | 0 | 0 | 0 | 0 | 0 |
 
 B means the public evidence leaves the question open. The [review](README.md) explains the loft failures held in B and the compiler issues with raw unsupported marks.
@@ -428,10 +429,9 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | seams-poles | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 35 | 35 | 0 | 0 | 0 | 0 | 35 | 0 | 0 | 0 | 0 | 0 |
 | sections | 2 | partup 0.2.5 / Quiddity 0.7.3 | section enabled | 17 | 17 | 0 | 0 | 0 | 0 | 17 | 0 | 0 | 0 | 0 | 0 |
 | sections | 2 | partup 0.2.5 / Quiddity 0.7.3 | trimmed ray sections | 13 | 13 | 0 | 0 | 0 | 0 | 13 | 0 | 0 | 0 | 0 | 0 |
-| sections-in-a-face | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
-| sections-in-a-face | 2 | partup 0.2.5 / Quiddity 0.7.3 | section enabled | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
+| sections-in-a-face | 2 | partup 0.2.5 / Quiddity 0.7.3 | straight section intervals | 6 | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | sections-near-a-crest | 2 | partup 0.2.5 / Quiddity 0.7.3 | trimmed ray sections | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
-| sections-through-a-cylinders-axis | 2 | partup 0.2.5 / Quiddity 0.7.3 | section enabled | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
+| sections-through-a-cylinders-axis | 2 | partup 0.2.5 / Quiddity 0.7.3 | straight section intervals | 3 | 3 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
 | sectors-sharing-apex | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 15 | 15 | 0 | 0 | 0 | 0 | 15 | 0 | 0 | 0 | 0 | 0 |
 | self-booleans | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 30 | 30 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
 | self-crossing-curved-profiles | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 18 | 0 | 0 | 0 | 18 | 0 | 0 | 6 | 12 | 0 | 0 | 0 |

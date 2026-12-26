@@ -29,7 +29,7 @@ fn reviewed_outcomes_match_original_reports() {
         let selection = fs::read_to_string(selection).unwrap();
         let mut latest = BTreeMap::new();
         for kind in [
-            "retest", "sections", "curved", "assembly", "spheres", "radial",
+            "retest", "sections", "curved", "assembly", "spheres", "radial", "straight",
         ] {
             let retry = dir.join(kind);
             if !retry.join("record.json").exists() {
@@ -43,7 +43,7 @@ fn reviewed_outcomes_match_original_reports() {
             for (id, row) in repeated_ids.lines().zip(repeated_cases) {
                 assert_eq!(id, row["id"]);
                 if let Some(previous) = latest.insert(id.to_string(), row.clone()) {
-                    assert_eq!(kind, "radial");
+                    assert!(matches!(kind, "radial" | "straight"));
                     assert_eq!(previous["a"], row["a"]);
                     assert_eq!(previous["test"], row["test"]);
                     assert_eq!(previous["outcome"], "fail");
@@ -2774,7 +2774,10 @@ fn section_controls_match_recorded_export_hashes_and_judge_closure() {
             }
             _ => panic!("unexpected section {id}"),
         }
-        let path = if let Some(group) = path.strip_suffix("radial/") {
+        let path = if path == "pilot120/straight/" {
+            assert_eq!(fields[3], "pass");
+            "pilot120/sections/".to_string()
+        } else if let Some(group) = path.strip_suffix("radial/") {
             assert_eq!(fields[3], "pass");
             if group == "pilot116/" {
                 format!("{group}sections/")
@@ -3005,4 +3008,67 @@ fn radial_sections_retain_step_identity_and_chord_bound() {
             .map(String::as_str)
             .eq(include_str!("../pilots/ray-sections/expansion.ids").lines())
     );
+}
+
+#[test]
+fn straight_sections_measure_one_closed_outline_with_correct_area_and_length() {
+    use brep_conformance::run::{TOLERANCE, chained};
+    use quiddity::kernel::geom::{add, cross, dist, norm, sub};
+    let audit: serde_json::Value =
+        serde_json::from_str(include_str!("../pilots/straight-sections/intervals.json")).unwrap();
+    let report: serde_json::Value =
+        serde_json::from_str(include_str!("../pilots/straight-sections/record.json")).unwrap();
+    let cases = report["cases"].as_array().unwrap();
+    let ids = include_str!("../pilots/straight-sections/selection.ids");
+    assert_eq!(
+        (
+            ids.lines().count(),
+            cases.len(),
+            audit.as_object().unwrap().len()
+        ),
+        (9, 9, 9)
+    );
+    let mut counts = [0; 3];
+    for (id, c) in ids.lines().zip(cases) {
+        assert_eq!(id, c["id"]);
+        assert_eq!(c["result"], "1e-7");
+        assert_eq!(c["checks"].as_array().unwrap().len(), 3);
+        assert!(
+            c["checks"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .all(|q| q["ok"] == true && q["clause"] == "B35")
+        );
+        let hash = audit[id]["step_sha256"].as_str().unwrap();
+        assert!(
+            include_str!("../results/measurement-inputs.csv")
+                .lines()
+                .any(|r| r.starts_with(&format!("{id},a,")) && r.ends_with(hash))
+        );
+        let lines: Vec<Vec<[f64; 3]>> =
+            serde_json::from_value(audit[id]["section"]["pieces"].clone()).unwrap();
+        assert!(lines.iter().all(|l| l.len() == 2));
+        let loops = chained(lines).unwrap();
+        assert_eq!(loops.len(), 1);
+        let points = &loops[0];
+        let mut perimeter = 0.;
+        let mut twice_area = [0.; 3];
+        for (i, &a) in points.iter().enumerate() {
+            let b = points[(i + 1) % points.len()];
+            perimeter += dist(a, b);
+            twice_area = add(twice_area, cross(sub(a, points[0]), sub(b, points[0])));
+        }
+        // Independent section dimensions from Springcraft's section_in_face.
+        let (group, w, h) = match c["a"]["kind"].as_str().unwrap() {
+            "box" => (0, 10., 20.),
+            "extrude" => (1, 20., 20.),
+            "cylinder" => (2, 10., 10.),
+            _ => panic!("unexpected stock"),
+        };
+        counts[group] += 1;
+        assert!((perimeter - 2. * (w + h)).abs() < TOLERANCE);
+        assert!((norm(twice_area) / 2. - w * h).abs() < TOLERANCE);
+    }
+    assert_eq!(counts, [4, 2, 3]);
 }

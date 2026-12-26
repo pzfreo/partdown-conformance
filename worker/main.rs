@@ -1,5 +1,6 @@
 //! Springcraft calls become complete Partdown documents. The only geometry
 //! builder is the normal PartUp CLI. Quiddity scores builds. OCCT can remeasure saved misses.
+mod linear_sections;
 mod measure;
 mod occt;
 use brep_conformance::{
@@ -828,6 +829,15 @@ impl Kernel for Compiler {
         if let Some((line, audit)) = drawing.radial_section(o, n, t) {
             s.record("_radial_section", audit);
             return Ok(vec![line]);
+        }
+        if let Export::Step { part, .. } = &s.export
+            && let Some(lines) = linear_sections::measure(part, o, n)
+        {
+            s.record(
+                "_straight_section",
+                serde_json::json!({"origin":o,"normal":n,"pieces":lines}),
+            );
+            return Ok(lines);
         }
         drawing.section_lines(o, n)
     }

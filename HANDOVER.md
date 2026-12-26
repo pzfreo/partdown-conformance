@@ -1,5 +1,32 @@
 # Handover
 
+## Straight sections complete, 26 December 2026 UTC
+
+[All nine remaining cuts](pilots/straight-sections/README.md) passed
+B35 on PartUp 0.2.5 and Quiddity 0.7.3. The worker measures crossings
+on exported edges and checks midpoint membership on both sides of each
+straight interval. This skips the internal ledge and counts a generator
+on a cylindrical seam once. All nine repeated in the original groups
+of six and three. The source and STEP hashes and measured endpoints
+matched. Independent perimeter and enclosed-area checks passed.
+Recordings are target/straight-{nine,pilot120,round120}. No full run,
+CI, push, compiler attribution or new language evidence.
+Offline verification passed 74 tests with two ignored and reproduced
+all 20,157 corpus programs and 27 separate Partdown 3 probes.
+
+All 43 sections, 30 assemblies and 28 displays pass. Of the 131
+measurement requests, 122 pass and nine projection reader disagreements
+remain. No IDs are awaiting a first reviewed measurement. Mixed totals
+are 3,497 passes (67.03%), 94 PartUp issues, 1,556 B and 70 under review.
+Raw totals are 3,497 passes, 89 failures, 1,540 unsupported, 85 refused
+and six timeouts. Every case passed in 267 families.
+
+Next inspect the [B38 discrepancies](results/projections.md) on the saved
+exports before a nine-case retest. Three drilled boxes miss hidden
+curves. Two cylinders miss hidden curves only and four miss both
+classes. Check Quiddity visibility endpoints and silhouette measurements.
+Keep the original comparisons, judge and tolerances.
+
 ## Trimmed ray sections, 26 December 2026 UTC
 
 [All 17 section measurements](pilots/ray-sections/README.md) passed B35

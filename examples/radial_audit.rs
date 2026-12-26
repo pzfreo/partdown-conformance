@@ -1,4 +1,4 @@
-//! Audit archived ray settings and source and export identities without invoking a compiler.
+//! Audit archived section measurements and source and export identities without invoking a compiler.
 use sha2::{Digest, Sha256};
 use std::{collections::BTreeMap, env, fs, path::PathBuf};
 fn digest(path: PathBuf) -> String {
@@ -9,7 +9,9 @@ fn digest(path: PathBuf) -> String {
 }
 fn main() {
     let mut rows = BTreeMap::new();
-    for root in env::args_os().skip(1).map(PathBuf::from) {
+    let mut args = env::args_os().skip(1).peekable();
+    let straight = args.next_if(|arg| arg == "--straight").is_some();
+    for root in args.map(PathBuf::from) {
         let ids = fs::read_to_string(root.join("order.ids")).unwrap();
         for (i, id) in ids.lines().enumerate() {
             let sessions: Vec<_> = fs::read_dir(root.join("session-1"))
@@ -31,6 +33,13 @@ fn main() {
             let data: serde_json::Value =
                 serde_json::from_slice(&fs::read(d.join("measurements.json")).unwrap()).unwrap();
             assert_eq!(data["sha256"], step);
+            if straight {
+                let r = &data["quiddity_straight_section"];
+                assert!(r["pieces"].is_array(), "{id}");
+                let row = serde_json::json!({"step_sha256":step,"section":r});
+                assert!(rows.insert(id.to_owned(), row).is_none());
+                continue;
+            }
             let r = &data["quiddity_radial_section"];
             let angle = std::f64::consts::TAU / r["rays"].as_f64().unwrap();
             let limit = r["radius"].as_f64().unwrap() * angle.powi(2)
