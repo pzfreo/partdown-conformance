@@ -1,5 +1,7 @@
 # Post-release PartUp retest, 26 December 2026 UTC
 
+> The [next build](main2e65.md) retested the seven outstanding IDs.
+
 **87 of 94 previous issue cases passed the original Springcraft judge.**
 The [selection](../pilots/main30aa/previous.txt) covers all previously
 attributed IDs. These are targeted retests. The other 5,123 IDs retain

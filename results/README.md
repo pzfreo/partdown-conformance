@@ -21,8 +21,8 @@ with `cargo run --locked --release --example release_review >results/releases.md
 
 | Reviewed outcome | Cases | Evidence |
 |---|---:|---|
-| Pass | 3,728 | Original checks including required and permitted refusals |
-| PartUp issue | 7 | [Post-release retests](main30aa.md) |
+| Pass | 3,733 | Original checks including required and permitted refusals |
+| PartUp issue | 2 | [Arc crossing diagnostics](main2e65.md) |
 | A - Documented language limit | 0 | Requires affirmative evidence excluding the operation |
 | B - No public evidence either way | 1,482 | [Case groups and missing semantics](../evidence/discovery/syntax-audit/README.md) |
 | C - Translator gap | 0 | [99 profile or constructor gaps resolved](../evidence/discovery/syntax-audit/README.md#distinguishing-evidence-from-coverage). After [16 single-bend](pilot77/README.md) and [five terminal sweep translations](pilot81/README.md), the final 15 incomplete translations were reviewed as B. |
@@ -53,15 +53,14 @@ after the case index with `cargo run --locked --release --example reader_review 
 
 | PartUp issue | Affected IDs |
 |---|---:|
-| [#110 Terminal sweep endpoints](https://github.com/pzfreo/partup/issues/110) | 5 |
-| [#103 Curved profile diagnostics](https://github.com/pzfreo/partup/issues/103), [#111 follow-up](https://github.com/pzfreo/partup/issues/111) | 2 |
+| [#112 Nearly coincident arc crossings](https://github.com/pzfreo/partup/issues/112) | 2 |
 
 A, B and C describe reviewed requests. The inventory's `unsupported`
 column records the first serializer obstacle. A missing program alone assigns no label. Raw Springcraft
 verdicts remain archived for both the original and repeated selections.
 
-The latest raw marks are 3,728 passes, 24 failures, zero timeouts, 1,460 unsupported
-and 5 refused. [PartUp 0.2.5](partup-025.md) passed 216 of the 245
+The latest raw marks are 3,733 passes, 24 failures, zero timeouts, 1,460 unsupported
+and zero refused. [PartUp 0.2.5](partup-025.md) passed 216 of the 245
 previous compiler issue cases, including all STEP imports, parallel lofts
 and placed revolutions in those selections. Rounds 34–135 add 2,672 cases on 0.2.5.
 The [normal-enabled retest](pilot44/README.md#normal-enabled-retest) of
@@ -78,7 +77,8 @@ The [pole measurements](../pilots/pole-mass/README.md) resolved 13 previous mass
 [Oriented membership checks](../pilots/membership/README.md) resolved the remaining nine point classification failures.
 The [tight-chain retests](pilot24/README.md) confirmed 26 passes on 0.2.5.
 The [post-release build](main30aa.md) supersedes 94 tagged assessments, adding 87 passes.
-The 2,271 earlier IDs outside these retests retain
+The [next build](main2e65.md) resolved five terminal sweeps.
+The 2,264 earlier IDs outside these retests retain
 their 0.2.4 assessments. This is a mixed-version ledger.
 
 The original selections use [the pilot toolchain](pilot/README.md).

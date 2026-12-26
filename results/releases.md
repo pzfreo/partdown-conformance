@@ -28,7 +28,8 @@ Each [case](cases.csv) contributes once to the first table. Retests replace earl
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | standalone matrix placement | 40 | 27 | 0 | 0 | 13 | 0 | 27 | 0 | 13 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | straight section intervals | 9 | 9 | 0 | 0 | 0 | 0 | 9 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | trimmed ray sections | 17 | 17 | 0 | 0 | 0 | 0 | 17 | 0 | 0 | 0 | 0 | 0 |
-| All families | 2 | partup 0.2.5+30aa4c30 / Quiddity 0.7.3 | post-release issue retest | 94 | 87 | 0 | 5 | 2 | 0 | 87 | 7 | 0 | 0 | 0 | 0 |
+| All families | 2 | partup 0.2.5+2e65acf4 / Quiddity 0.7.3 | terminal bends and crossings | 7 | 5 | 0 | 0 | 2 | 0 | 5 | 2 | 0 | 0 | 0 | 0 |
+| All families | 2 | partup 0.2.5+30aa4c30 / Quiddity 0.7.3 | post-release issue retest | 87 | 87 | 0 | 0 | 0 | 0 | 87 | 0 | 0 | 0 | 0 | 0 |
 
 B means the public evidence leaves the question open. The [review](README.md) explains the loft failures held in B and the compiler issues with raw unsupported marks.
 
@@ -468,7 +469,8 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | sectors-sharing-apex | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 15 | 15 | 0 | 0 | 0 | 0 | 15 | 0 | 0 | 0 | 0 | 0 |
 | self-booleans | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 30 | 30 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
 | self-crossing-curved-profiles | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 12 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 12 | 0 | 0 | 0 |
-| self-crossing-curved-profiles | 2 | partup 0.2.5+30aa4c30 / Quiddity 0.7.3 | post-release issue retest | 6 | 4 | 0 | 0 | 2 | 0 | 4 | 2 | 0 | 0 | 0 | 0 |
+| self-crossing-curved-profiles | 2 | partup 0.2.5+2e65acf4 / Quiddity 0.7.3 | terminal bends and crossings | 2 | 0 | 0 | 0 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| self-crossing-curved-profiles | 2 | partup 0.2.5+30aa4c30 / Quiddity 0.7.3 | post-release issue retest | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | separated | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 40 | 40 | 0 | 0 | 0 | 0 | 40 | 0 | 0 | 0 | 0 | 0 |
 | sewing | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 24 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 24 | 0 | 0 | 0 |
 | shaft-off-bore | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
@@ -511,7 +513,7 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | stepped-shells-leaning-over | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | stretches | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 30 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 30 | 0 | 0 | 0 |
 | sweeps | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 25 | 6 | 0 | 0 | 19 | 0 | 6 | 0 | 19 | 0 | 0 | 0 |
-| sweeps | 2 | partup 0.2.5+30aa4c30 / Quiddity 0.7.3 | post-release issue retest | 5 | 0 | 0 | 5 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 |
+| sweeps | 2 | partup 0.2.5+2e65acf4 / Quiddity 0.7.3 | terminal bends and crossings | 5 | 5 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 |
 | sweeps-past-a-bend | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | sweeps-spline | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 24 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 24 | 0 | 0 | 0 |
 | sweeps-twisted | 2 | partup 0.2.5 / Quiddity 0.7.3 | boundary measurements | 2 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |

@@ -1,5 +1,29 @@
 # Handover
 
+## PartUp 2e65acf4, 26 December 2026 UTC
+
+[Targeted retest](results/main2e65.md) of the seven outstanding compiler
+issue IDs using the existing Actions wheel 17896893084. It reports
+0.2.5 and is distinct from both the tag and 30aa4c30. For these runs
+only set PARTUP to /workspace/scratch/partup-2e65/env/bin/partup.
+Local recordings are under target/retest2e65. All five terminal sweeps
+now pass at 1e-7. The two retraced profiles still return unsupported
+at B18. The earlier transverse example now gets invalid input.
+[PartUp #112](https://github.com/pzfreo/partup/issues/112) gives a fresh
+three-arc reproduction with an exact intersection proof. Recheck both
+profiles and the valid curved controls when a newer wheel addresses it.
+There is no STEP for a second reader on these two refusals.
+
+The nine pilots stayed separate. All 42 primary sources matched, and
+the five repeated pilot IDs agreed on every check. Mixed ledger totals
+are 3,733 passes (71.55%), two PartUp issue IDs and 1,482 B. Of the
+445 families, 298 pass in full. No primary input or judge change.
+The [precision audit](results/main2e65.md#precision-of-the-two-original-inputs)
+shows both serialized profiles cross under binary64. Only 364c5d433fc7b728
+also crosses under exact decimal arithmetic. Retain this caveat for
+Springcraft review. All 89 offline tests passed with two ignored.
+The Partdown 3 placement hold remains in effect.
+
 ## Inward offsets of straight sides, 26 December 2026 UTC
 
 All [seven eligible edits](pilots/offset/README.md) passed on PartUp

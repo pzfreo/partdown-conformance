@@ -1,0 +1,7 @@
+partdown 2
+part "Reverse sector" {
+  sketch plan on xy {
+    boundary = path([5,0], arc([-4,-3], through: [0,4.999999]), arc([-4,3], through: [-5,0]), arc([5,0], through: [0,-4.999999]))
+  }
+  body = extrude(plan,2)
+}

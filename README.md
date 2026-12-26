@@ -29,12 +29,13 @@ Another 16 [STEP fixtures](results/pilot129/README.md) passed, including
 two permitted refusals.
 
 [Reviewed outcomes](results/README.md) follow the [case review rules](AGENTS.md#case-outcomes).
-Of the [5,217 assessed cases](results/cases.csv), 3,728 passed review (71.46%), seven
-retain PartUp issues and 1,482 have [insufficient evidence](evidence/discovery/syntax-audit/README.md).
+Of the [5,217 assessed cases](results/cases.csv), 3,733 passed review (71.55%), two
+retain a [PartUp issue](https://github.com/pzfreo/partup/issues/112) and 1,482 have [insufficient evidence](evidence/discovery/syntax-audit/README.md).
 The [post-release retest](results/main30aa.md) passed 87 of 94 prior issue IDs.
+The [next build](results/main2e65.md) passed five more.
 The [last 13 measurement retests](pilots/residual/README.md) passed, leaving no pending reader investigations.
 [Family counts](results/families.csv)
-combine the latest evidence per ID across 0.2.4, tagged 0.2.5 and build 30aa4c30. The [0.2.5 verification](results/partup-025.md)
+combine the latest evidence per ID across 0.2.4, tagged 0.2.5 and builds 30aa4c30 and 2e65acf4. The [0.2.5 verification](results/partup-025.md)
 covers 245 previous compiler issues. Rounds 34–135 add 2,672 new cases
 on that release. [Placement retests](results/pilot118/README.md) added 40 passes.
 [Standalone rigid motions](results/pilot86/README.md#standalone-rigid-motions) added 27 more.

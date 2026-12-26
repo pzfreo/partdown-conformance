@@ -50,6 +50,7 @@ fn reviewed_outcomes_match_original_reports() {
             "left",
             "side",
             "main30aa",
+            "main2e65",
         ] {
             let retry = dir.join(kind);
             if !retry.join("record.json").exists() {
@@ -63,6 +64,16 @@ fn reviewed_outcomes_match_original_reports() {
             for (id, row) in repeated_ids.lines().zip(repeated_cases) {
                 assert_eq!(id, row["id"]);
                 if let Some(previous) = latest.insert(id.to_string(), row.clone()) {
+                    if kind == "main2e65" {
+                        assert!(matches!(
+                            previous["outcome"].as_str(),
+                            Some("unsupported" | "refused")
+                        ));
+                        for key in ["a", "b", "test", "family", "feature"] {
+                            assert_eq!(previous[key], row[key]);
+                        }
+                        continue;
+                    }
                     if kind == "main30aa" {
                         assert_eq!(previous["outcome"], "refused");
                         assert_eq!(row["outcome"], "pass");
@@ -110,8 +121,18 @@ fn reviewed_outcomes_match_original_reports() {
                     for key in ["a", "b", "test", "family", "feature"] {
                         assert_eq!(case[key], new[key], "{id} {key}");
                     }
+                    let build = if dir.join("main2e65/selection.ids").exists()
+                        && fs::read_to_string(dir.join("main2e65/selection.ids"))
+                            .unwrap()
+                            .lines()
+                            .any(|s| s == id)
+                    {
+                        "main2e65"
+                    } else {
+                        "main30aa"
+                    };
                     if row[1] == "pass" {
-                        assert_eq!(row[3], "main30aa/record.json");
+                        assert_eq!(row[3], format!("{build}/record.json"));
                         assert_eq!(row[2], "Pass");
                         assert!(matches!(
                             new["result"].as_str(),
@@ -119,7 +140,7 @@ fn reviewed_outcomes_match_original_reports() {
                         ));
                     } else {
                         assert_eq!(row[2], "PartUp issue");
-                        assert_eq!(row[3], "../main30aa.md");
+                        assert_eq!(row[3], format!("../{build}.md"));
                     }
                 } else if id.starts_with("part-insert-")
                     || id.starts_with("part-gear-helical-left-")
@@ -3861,20 +3882,46 @@ fn main30aa_retests_only_previously_attributed_issues() {
             .unwrap()
             .split(',')
             .collect::<Vec<_>>();
-        assert_eq!(r[2], "partup 0.2.5+30aa4c30 / Quiddity 0.7.3");
-        assert_eq!(r[5], format!("{batch}/main30aa/record.json"));
+        let earlier = recorded_cases(&format!("{batch}/main30aa"))
+            .into_iter()
+            .find(|c| c["id"] == id)
+            .unwrap();
+        let first = earlier["outcome"].as_str().unwrap();
+        if first == "pass" {
+            assert_eq!(r[2], "partup 0.2.5+30aa4c30 / Quiddity 0.7.3");
+            assert_eq!(r[5], format!("{batch}/main30aa/record.json"));
+            assert_eq!(r[3], first);
+        } else {
+            assert_eq!(r[2], "partup 0.2.5+2e65acf4 / Quiddity 0.7.3");
+            assert_eq!(r[5], format!("{batch}/main2e65/record.json"));
+            assert!(
+                include_str!("../pilots/main2e65/previous.txt")
+                    .lines()
+                    .any(|l| l == line)
+            );
+        }
         assert_eq!(r[8], family);
-        *counts.entry(r[3]).or_insert(0) += 1;
+        *counts.entry(first.to_owned()).or_insert(0) += 1;
     }
     assert_eq!(
         counts,
-        BTreeMap::from([("pass", 87), ("refused", 5), ("unsupported", 2)])
+        BTreeMap::from([
+            ("pass".to_string(), 87),
+            ("refused".to_string(), 5),
+            ("unsupported".to_string(), 2)
+        ])
+    );
+    assert_eq!(
+        include_str!("../pilots/main2e65/previous.txt")
+            .lines()
+            .count(),
+        7
     );
     assert_eq!(
         selected.len(),
         index
             .lines()
-            .filter(|l| l.contains("/main30aa/record.json"))
+            .filter(|l| l.contains("/main30aa/record.json") || l.contains("/main2e65/record.json"))
             .count()
     );
     let comparison: serde_json::Value =
@@ -4084,4 +4131,65 @@ fn inward_side_offsets_remove_one_strip_in_both_frames() {
         assert!(source.contains("within: plan0_0)"));
     }
     assert_eq!(shapes, [2, 5]);
+}
+
+#[test]
+fn terminal_bends_and_crossings_keep_original_programs_and_verdicts() {
+    use sha2::{Digest, Sha256};
+    let pilot: serde_json::Value =
+        serde_json::from_str(include_str!("../pilots/main2e65/record.json")).unwrap();
+    let nine = pilot["cases"].as_array().unwrap();
+    assert_eq!(nine.len(), 9);
+    let mut sources = BTreeSet::new();
+    let mut counts = [0; 3];
+    for group in ["pilot81", "round81", "pilot103", "round103"] {
+        for case in recorded_cases(&format!("{group}/main2e65")) {
+            let id = case["id"].as_str().unwrap();
+            if let Some(first) = nine.iter().find(|c| c["id"] == id) {
+                assert_eq!(first["checks"], case["checks"]);
+                counts[2] += 1;
+            }
+            if case["family"] == "sweeps" {
+                assert_eq!(case["result"], "1e-7");
+                assert_eq!(case["outcome"], "pass");
+                counts[0] += 1;
+            } else {
+                assert_eq!(case["outcome"], "unsupported");
+                assert_eq!(case["checks"][0]["clause"], "B18");
+                assert_eq!(case["checks"][0]["ok"], false);
+                assert!(
+                    case["checks"][0]["detail"]
+                        .as_str()
+                        .unwrap()
+                        .contains("the region crosses itself")
+                );
+                counts[1] += 1;
+            }
+            for f in fs::read_dir(format!("suite/cases/{id}")).unwrap() {
+                let path = f.unwrap().path();
+                if path.extension().is_some_and(|e| e == "part") {
+                    sources.insert(path);
+                }
+            }
+        }
+    }
+    assert_eq!(counts, [5, 2, 5]);
+    assert_eq!(sources.len(), 42);
+    for row in include_str!("../pilots/main2e65/sources.csv")
+        .lines()
+        .skip(1)
+    {
+        let fields = row.split(',').collect::<Vec<_>>();
+        let path = Path::new("suite/cases").join(fields[0]).join(fields[1]);
+        assert!(sources.remove(&path));
+        assert_eq!(
+            Sha256::digest(fs::read(path).unwrap())
+                .iter()
+                .map(|b| format!("{b:02x}"))
+                .collect::<String>(),
+            fields[2]
+        );
+        assert!(fields[3].parse::<usize>().unwrap() > 0);
+    }
+    assert!(sources.is_empty());
 }
