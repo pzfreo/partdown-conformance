@@ -2,7 +2,8 @@
 
 26 December 2026 UTC. All six Springcraft 3.1.1 seed 1 box patterns
 passed B1 and both B28 checks at 1e-7 using [PartUp 0.2.7](../README.md)
-and Quiddity 0.7.3. The other 15 unions and 33 tool collections remain B.
+and Quiddity 0.7.3. The [15 cylinder patterns](../tube-repeat/README.md) passed in a later round.
+All 33 multi-tool differences remain B.
 
 ## Why this is the requested operation
 

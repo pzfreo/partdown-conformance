@@ -201,6 +201,7 @@ fn main() {
         held.iter().all(|id| !retests.contains_key(*id)),
         "review held retest"
     );
+    let mut recovered = BTreeSet::new();
     let mut seen = BTreeSet::new();
     let mut reports = BTreeMap::new();
     let mut counts = [[0usize; 3]; 6];
@@ -231,7 +232,12 @@ fn main() {
                 ("B - No public evidence either way", _, _) => 4,
                 _ => panic!("Review the new category for {id}"),
             };
+            // The later main wheel prints the same CLI version as the tag.
+            // Keep the release evidence tied to the earlier native-cylinder
+            // record, and count the new mark only in the mixed-build ledger.
+            let tagged = on_release && c_version == "partup 0.2.7 / Quiddity 0.7.3";
             let repeat = retests.remove(id);
+            let fixed = path.contains("/main1ce7/") && repeat.is_some();
             if matches!(index, 1..=3) {
                 assert!(
                     repeat.is_some()
@@ -240,16 +246,29 @@ fn main() {
                 );
             }
             if let Some((_, new)) = &repeat {
-                verify_retest(id, &c, new);
+                if fixed {
+                    assert_eq!(index, 0);
+                    assert_eq!(issue(new), "135");
+                    assert_eq!(new["outcome"], "unsupported");
+                    assert!(recovered.insert(id.to_owned()));
+                    let prior = records("results/round43/tube/junctions/record.json").1
+                        .into_iter().find(|p| p["id"] == id).unwrap();
+                    verify_retest(id, &prior, new);
+                    for key in ["a", "b", "family", "test"] {
+                        assert_eq!(prior[key], c[key], "{id} {key}");
+                    }
+                } else {
+                    verify_retest(id, &c, new);
+                }
             }
-            if repeat.is_some() || on_release {
+            if repeat.is_some() || tagged {
                 assert!(!held.contains(id), "held ID in release index: {id}");
                 let ledger = format!("results/{path}");
                 let (kind, source, current) = match &repeat {
                     Some((source, row)) => ("retest", source, row),
                     None => ("ledger", &ledger, &c),
                 };
-                let ticket = if index == 3 { issue(current) } else { "" };
+                let ticket = if index == 3 || fixed { issue(current) } else { "" };
                 let row = release_row(current, kind, &ledger, source, ticket, &mut opinions);
                 assert!(release.insert(id.to_owned(), row).is_none());
             }
@@ -262,6 +281,8 @@ fn main() {
         }
         assert!(entries.is_empty(), "{path}");
     }
+    assert_eq!(recovered, include_str!("../pilots/cylinders/junctions/declined.ids")
+        .lines().map(str::to_owned).collect());
     assert!(held.is_empty() && retests.is_empty());
     assert!(opinions.is_empty());
     if std::env::args().nth(1).as_deref() == Some("--cases") {

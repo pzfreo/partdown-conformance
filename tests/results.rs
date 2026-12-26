@@ -70,6 +70,8 @@ fn reviewed_outcomes_match_original_reports() {
             "polygon",
             "translated",
             "translated/last",
+            "tube-repeat",
+            "tube-repeat/last",
         ] {
             let retry = dir.join(kind);
             if !retry.join("record.json").exists() {
@@ -175,6 +177,35 @@ fn reviewed_outcomes_match_original_reports() {
             assert_eq!(row.len(), 4);
             assert_eq!(row[0], id);
             let prior_review = rods.remove(id);
+            // Keep the prior native-cylinder verdicts independently auditable.
+            let restored;
+            let row = if row[3].starts_with("main1ce7/") {
+                let (rod, _, batch) = prior_review.as_ref().unwrap();
+                assert_eq!(*batch, "tube/junctions");
+                assert_eq!(&row[1..3], &["pass", "Pass"]);
+                let report: serde_json::Value = serde_json::from_slice(
+                    &fs::read(dir.join(row[3])).unwrap()
+                ).unwrap();
+                let fresh = report["cases"].as_array().unwrap().iter()
+                    .find(|c| c["id"] == id).unwrap();
+                for key in ["a", "b", "family", "test"] {
+                    assert_eq!(fresh[key], rod[key], "{id} {key}");
+                }
+                assert_eq!(fresh["steps"], 3);
+                assert_eq!(fresh["result"], "1e-7");
+                assert_eq!(fresh["outcome"], "pass");
+                assert_eq!(fresh["checks"].as_array().unwrap().len(), 4);
+                for (check, clause) in fresh["checks"].as_array().unwrap().iter()
+                    .zip(["B1", "B14", "B15", "B15"]) {
+                    assert_eq!(check["clause"], clause);
+                    assert_eq!(check["ok"], true);
+                }
+                restored = fs::read_to_string(dir.join("main1ce7/previous.csv")).unwrap();
+                restored.lines().find(|line| line.starts_with(&format!("{id},")))
+                    .unwrap().split(',').collect::<Vec<_>>()
+            } else {
+                row
+            };
             let row = if let Some((rod, old, batch)) = prior_review.as_ref() {
                 if *batch == "tube/junctions" && junction_declined(id) {
                     assert_eq!(&row[1..], &["unsupported", "PartUp issue", "../../pilots/cylinders/junctions/README.md"]);
@@ -280,9 +311,12 @@ fn reviewed_outcomes_match_original_reports() {
                     };
                     assert_eq!(new["result"], required);
                     assert_eq!(&row[1..3], &["pass", "Pass"]);
-                } else if matches!(row[3], "side/record.json" | "parabolic/record.json" | "single/record.json" | "single/last/record.json" | "one-wall/record.json" | "one-wall/last/record.json" | "closed-rim/record.json" | "closing/record.json" | "translated/record.json" | "translated/last/record.json") {
+                } else if matches!(row[3], "side/record.json" | "parabolic/record.json" | "single/record.json" | "single/last/record.json" | "one-wall/record.json" | "one-wall/last/record.json" | "closed-rim/record.json" | "closing/record.json" | "translated/record.json" | "translated/last/record.json" | "tube-repeat/record.json" | "tube-repeat/last/record.json") {
                     assert_eq!(case["outcome"], "unsupported");
-                    if row[3].starts_with("translated/") {
+                    if row[3].starts_with("tube-repeat/") {
+                        assert_eq!(case["test"], "booleans/patterns/ring-of-pins-in-one-operation");
+                        assert_eq!(new["checks"][2]["clause"], "B28");
+                    } else if row[3].starts_with("translated/") {
                         assert_eq!(case["test"],"booleans/patterns/boxes-in-one-operation");
                         assert_eq!(new["checks"][2]["clause"],"B28");
                     } else if row[3] == "side/record.json" {
@@ -1645,18 +1679,11 @@ fn refused_shells_after_fillets_and_bores_have_interior_cap_points() {
 }
 
 #[test]
-fn cylinder_stand_ins_are_confined_to_archived_selections() {
-    let archive = include_str!("../evidence/discovery/syntax-audit/legacy-cylinder-inputs.ids");
-    let legacy: BTreeSet<_> = archive.lines().collect();
-    assert_eq!(legacy.len(), 10);
+fn no_cylinder_stand_ins_in_current_inputs() {
     for row in include_str!("../suite/inventory.csv").lines().skip(1) {
         let id = row.split_once(',').unwrap().0;
         let index = fs::read_to_string(format!("suite/cases/{id}/index.json")).unwrap();
-        assert_eq!(
-            legacy.contains(id),
-            index.contains("cylinder -> extrude"),
-            "{id}"
-        );
+        assert!(!index.contains("cylinder -> extrude"), "{id}");
     }
 }
 
@@ -5347,7 +5374,7 @@ fn crossed_cylinder_stocks_and_pipe_tee_diagnostics() {
                 let probe = fs::read_to_string(format!("{dir}/tee/{id}/step-01.part")).unwrap();
                 let primary = fs::read_to_string(format!("suite/cases/{id}/step-01.part")).unwrap();
                 assert_eq!(probe.matches(" = tube(").count(), 2);
-                assert_eq!(primary.matches(" = extrude(").count(), 2);
+                assert_eq!(primary, probe);
                 assert_eq!(primary.lines().rev().nth(1), probe.lines().rev().nth(1));
                 groups[1] += 1;
                 continue;
@@ -6709,4 +6736,38 @@ fn closing_shelves_keep_the_original_step_and_reach_the_lower_level() {
         }
     }
     assert!(hashes.next().is_none());
+}
+
+#[test]
+fn fallback_index_counts_each_attempted_id_once_without_crediting_a_pass() {
+    let mut attempted = BTreeSet::new();
+    for line in include_str!("../pilots/v3/outcomes.csv").lines().skip(1) {
+        assert!(attempted.insert(line.split_once(',').unwrap().0));
+    }
+    assert_eq!(attempted.len(), 27);
+    for id in include_str!("../results/round124/selection.ids").lines() {
+        assert!(attempted.insert(id));
+    }
+    let mut counts = BTreeMap::new();
+    for row in include_str!("../results/cases.csv").lines().skip(1) {
+        let cells: Vec<_> = row.split(',').collect();
+        assert_eq!(attempted.remove(cells[0]), !cells[7].is_empty(), "{}", cells[0]);
+        if cells[7].is_empty() {
+            continue;
+        }
+        assert_eq!(cells[1], "2");
+        assert_eq!(cells[3], "unsupported");
+        assert_eq!(cells[4], "B - No public evidence either way");
+        let result = cells[7].strip_prefix("0.2.5+2e65acf4 ").unwrap();
+        let expected = match cells[9] {
+            "shell" => "canonical shell measured",
+            "chamfer_two" => "expected face group",
+            "draft" => "draft expects a named start or end cap",
+            other => panic!("{other}"),
+        };
+        assert_eq!(result, expected);
+        *counts.entry(cells[9]).or_insert(0) += 1;
+    }
+    assert!(attempted.is_empty());
+    assert_eq!(counts, BTreeMap::from([("chamfer_two", 9), ("draft", 9), ("shell", 14)]));
 }

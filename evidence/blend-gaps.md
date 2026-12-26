@@ -9,7 +9,17 @@ these expressivity findings if further public evidence supplies them.
 Springcraft records unsupported before the edit. Each checked-in program
 covers only the starting solid.
 
+[Planar and curved stock measurements](../pilots/finish-stock/README.md) independently
+cover 286 base programs and 789 witness locations. One spheroid cap
+has no Quiddity mass. OCCT matches the independent integral. These diagnostics
+leave the finish operations open. The [remaining 39 inputs](../pilots/junction-stock/README.md)
+have valid stock and 75 verified points. Across the 325 requests all
+864 original point locations were checked, excluding the passing control.
+
 ## Round 27
+
+See the [per-witness audit](blend-audit/README.md) for all 72 inputs and
+the current finishing guide.
 
 The [three section and selection requests](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/protocol/src/lib.rs#L460-L518)
 are recorded in the [pilot](../results/pilot27/record.json) and
