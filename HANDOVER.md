@@ -1,5 +1,17 @@
 # Handover
 
+## Complete-source Partdown 2 pilots, 26 December 2026 UTC
+
+[Nine targeted retests](pilots/main30aa/complete/README.md) on 30aa4c30
+covered the three B families with all programs present. Six stock
+refusals and three Q7 misses reproduce. Both readers agree on the loft
+marks. Archived and live checks passed. The remaining 31 IDs in these
+families have no new approach to expand. Counts stay at 3,662 passes,
+seven PartUp issue IDs and 1,548 in B. The [public metadata update](evidence/discovery/dec26/README.md#follow-up-on-public-repositories-26-december-2026-utc)
+found no changed design files in five recent GitHub projects.
+Keep the separate placement hold below. Reopen these Partdown 2 pilots
+on evidence for repeated-vertex regions or controlled loft continuity.
+
 ## Measurement audit and separate placement hold, 26 December 2026 UTC
 
 Rechecked the [131 measurement IDs](results/measurements.md) against their

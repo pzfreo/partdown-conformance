@@ -165,3 +165,22 @@ No examples from this search change any evidence label.
 | [open3dbuilds/open3dbuilds](https://github.com/open3dbuilds/open3dbuilds/tree/cde74c439adfec5b2d692657028ffadadcca0cb6) | 04:21:20 | MIT |
 | [nyhxiaoning/open3dbuilds](https://github.com/nyhxiaoning/open3dbuilds/tree/db15ac749b8fa7277362fbc40ec717a7ec9f8a10) | 03:32:32 | MIT |
 | [jp0id/garss](https://github.com/jp0id/garss/tree/6bae069798a5ba2b0b6cf2a2c186456e212e4d5a) | 05:12:17 | None identified |
+
+## Follow-up on public repositories, 26 December 2026 UTC
+
+A GitHub repository search for `"partdown" in:readme is:public pushed:>=2026-12-26T03:00:00Z`
+returned five design projects alongside the two project repositories.
+Compared complete Git trees against [the earlier snapshots](snapshots.csv)
+by path and blob ID. No changes to .part, .asm, .step or .stp files
+(including .txt suffixes), or to names containing licen, copying or copyright.
+All five earlier licence records were MIT. No design contents were needed.
+
+| Revision checked | Commit time UTC on 26 December |
+|---|---|
+| [Nrico/yeti-buddy](https://github.com/Nrico/yeti-buddy/tree/9fa91085cdbd7bc52a5cbc5128479f0614e56d2c) | 03:46:16 |
+| [boodskap/lpg-scale](https://github.com/boodskap/lpg-scale/tree/29941063a995c5e8082f934457663393edfa224f) | 04:28:38 |
+| [boodskap/pantry-scale](https://github.com/boodskap/pantry-scale/tree/6b069b80a5c92f621048051f025d69e7d04bc5ec) | 04:28:40 |
+| [boodskap/pet-bowl](https://github.com/boodskap/pet-bowl/tree/48294275ec600c0c315b59752afbbba3cda37091) | 04:28:40 |
+| [boodskap/water-can-scale](https://github.com/boodskap/water-can-scale/tree/f2a77055145b2d613dcb85b5babcfff2998804ca) | 04:28:50 |
+
+This search cannot exclude examples in other repositories or file formats.
