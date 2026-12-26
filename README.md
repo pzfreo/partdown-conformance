@@ -11,23 +11,23 @@ different releases. None of those results carry over.
 
 | Case status | IDs |
 |---|---:|
-| Primary Partdown programs supplied | 3,405 |
+| Primary Partdown programs supplied | 3,435 |
 | Only stock or an earlier step supplied | 887 |
-| No program supplied | 925 |
+| No program supplied | 895 |
 | Total | 5,217 |
 
-These are source counts. The 17,061 files include separate operands, Boolean
+These are source counts. The 17,233 files include separate operands, Boolean
 orders, changed placements and intermediate programs. A supplied program can
 still fail, be declined by PartUp, or need unavailable measurements.
 All 163 [STEP import cases](results/partup-025.md) passed on PartUp 0.2.5,
 including 33 NIST files. The NIST checks cover import and solid validity.
 
 [Reviewed outcomes](results/README.md) follow the [case review rules](AGENTS.md#case-outcomes).
-Of 3,942 assessed cases, 2,898 passed review, 75 reproduce four
+Of 3,960 assessed cases, 2,916 passed review, 75 reproduce four
 PartUp issues and 937 have [insufficient evidence](evidence/discovery/syntax-audit/README.md). Thirty-two
-remain under investigation and 1,275 are untested. [Family counts](results/families.csv)
+remain under investigation and 1,257 are untested. [Family counts](results/families.csv)
 combine the latest evidence per ID across 0.2.4 and 0.2.5. The [0.2.5 verification](results/partup-025.md)
-covers 245 previous compiler issues. Rounds 34–83 add 1,397 new cases
+covers 245 previous compiler issues. Rounds 34–84 add 1,415 new cases
 on that release. This includes 528 [unsupported requests](evidence/operation-gaps.md)
 and 24 [lofts with creased joins](results/pilot44/README.md) that the
 available judge checks did not detect.
@@ -42,8 +42,9 @@ available judge checks did not detect.
   The [runner](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/run.rs)
   allows box and cylinder inputs as extrusions, and sphere, cone and torus
   inputs as revolutions when those native constructors are absent.
-  The dedicated primitive tests and direct invalid-constructor tests cannot
-  use this exception. Each index lists replacements per program.
+  The primitive under test and direct invalid-constructor requests cannot
+  use this exception. Springcraft can still supply a companion operand.
+  Each index lists replacements per program.
 * A request for a solid offset, a face move, a two-sided split, a draft edit
   or a specialized blend needs that operation. No sketch adjustment, partition,
   multiple simpler edits, limit solid or replacement tool is accepted.
@@ -154,7 +155,9 @@ failures or unsupported cases. Inspect the case outcomes.
   flag also activates optional normal checks in other families. Earlier
   selections omit it. For round 67 use both `--normals` and `--closest`
   to measure nearest points. Round 68 uses the same two flags. Add
-  `--screw` for rounds 69–76. From round 77 also add `--sweep`. Replay checks
+  `--screw` for rounds 69–76. From round 77 also add `--sweep`.
+  From round 85 add `--sweep-path`. Enable `--cylinder` for the
+  [direct cylinder selections](evidence/discovery/syntax-audit/cylinders.md). Replay checks
   that the capability flags match the original report.
 * Quiddity checks exported solids, volume, area, centroid, inertia, bounds,
   ray hits and point classification. The harness aggregates measurements

@@ -9,10 +9,12 @@ work=$(mktemp -d target/check.XXXXXXXX)
 cargo test --locked --release
 cargo run --quiet --locked --release --example status >"$work/families.csv"
 cmp results/families.csv "$work/families.csv"
+cargo run --quiet --locked --release --example input_audit >"$work/input-audit.csv"
+cmp evidence/discovery/syntax-audit/path-and-matrix-inputs.csv "$work/input-audit.csv"
 cargo run --locked --release -- export "$work/suite"
 diff --recursive --brief --no-dereference suite "$work/suite"
 test "$(find suite/cases -name index.json | wc -l)" -eq 5217
-test "$(find suite/cases -name '*.part' | wc -l)" -eq 17061
+test "$(find suite/cases -name '*.part' | wc -l)" -eq 17233
 echo "Matched the pinned Springcraft input set and all checked-in programs."
 cargo run --quiet --locked --release --example pilots_v3 -- "$work/v3" >"$work/pilot.ids"
 diff --recursive --brief --no-dereference pilots/v3/chamfers "$work/v3/chamfers"

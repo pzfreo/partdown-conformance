@@ -97,6 +97,8 @@ struct Compiler {
     closest: bool,
     screw: bool,
     sweep: bool,
+    cylinder: bool,
+    sweep_path: bool,
 }
 
 struct Recording {
@@ -168,6 +170,8 @@ impl Compiler {
         let mut closest = false;
         let mut screw = false;
         let mut sweep = false;
+        let mut cylinder = false;
+        let mut sweep_path = false;
         let mut replay = None;
         let mut secondary = None;
         let mut positions = None;
@@ -190,6 +194,10 @@ impl Compiler {
                 secondary = Some(Rc::new(std::cell::RefCell::new(
                     occt::Reader::start().map_err(|e| format!("OCCT helper: {e}"))?,
                 )));
+            } else if arg == "--cylinder" {
+                cylinder = true;
+            } else if arg == "--sweep-path" {
+                sweep_path = true;
             } else if arg == "--sweep" {
                 sweep = true;
             } else if arg == "--screw" {
@@ -202,7 +210,7 @@ impl Compiler {
                 step_input = true;
             } else {
                 return Err(
-                    "usage: partup-springcraft [--archive DIR] [--replay DIR] [--step-input] [--normals] [--closest] [--screw] [--sweep]"
+                    "usage: partup-springcraft [--archive DIR] [--replay DIR] [--step-input] [--normals] [--closest] [--screw] [--sweep] [--sweep-path] [--cylinder]"
                         .into(),
                 );
             }
@@ -223,11 +231,15 @@ impl Compiler {
             closest = false;
             screw = false;
             sweep = false;
+            cylinder = false;
+            sweep_path = false;
             for flag in lines {
                 match flag {
                     "Normals enabled: true" => normals = true,
                     "Screw enabled: true" => screw = true,
                     "Sweep enabled: true" => sweep = true,
+                    "Cylinder enabled: true" => cylinder = true,
+                    "Sweep path enabled: true" => sweep_path = true,
                     "Closest enabled: true" => closest = true,
                     _ => return Err("unknown recording configuration".into()),
                 }
@@ -263,7 +275,17 @@ impl Compiler {
         fs::write(
             root.join("version.txt"),
             format!(
-                "{version}\n{reader_name}\nSTEP input enabled: {step_input}\n{}{}{}{}",
+                "{version}\n{reader_name}\nSTEP input enabled: {step_input}\n{}{}{}{}{}{}",
+                if cylinder {
+                    "Cylinder enabled: true\n"
+                } else {
+                    ""
+                },
+                if sweep_path {
+                    "Sweep path enabled: true\n"
+                } else {
+                    ""
+                },
                 if sweep { "Sweep enabled: true\n" } else { "" },
                 if screw { "Screw enabled: true\n" } else { "" },
                 if closest {
@@ -294,6 +316,8 @@ impl Compiler {
             closest,
             screw,
             sweep,
+            cylinder,
+            sweep_path,
         })
     }
 
@@ -311,7 +335,13 @@ impl Compiler {
         fs::create_dir_all(&dir).expect("cannot create build directory");
         let mut doc = Document::default();
         let mut input = None;
-        if let Err(reason) = recipe.write(&mut doc, &mut input) {
+        let written =
+            if matches!(&recipe, Source::Make(Primitive::Cylinder { .. })) && !self.cylinder {
+                Err("no direct cylinder constructor".into())
+            } else {
+                recipe.write(&mut doc, &mut input)
+            };
+        if let Err(reason) = written {
             if let Some(record) = &prior {
                 assert_eq!(
                     fs::read_to_string(record.join("unsupported.txt")).unwrap(),
@@ -510,6 +540,12 @@ impl Kernel for Compiler {
     }
     fn supports(&self) -> Vec<String> {
         let mut ops:Vec<String>="extrude revolve loft loft_through union intersection difference fillet chamfer shell volume area check classify centroid inertia bounding_box raycast write_step".split_whitespace().map(str::to_owned).collect();
+        if self.cylinder {
+            ops.push("cylinder".into());
+        }
+        if self.sweep_path {
+            ops.push("sweep_path".into());
+        }
         if self.sweep {
             ops.push("sweep".into());
         }

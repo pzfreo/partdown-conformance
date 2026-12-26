@@ -127,9 +127,11 @@ bring B to 937. These have programs, but the public evidence does not
 settle how a sketch treats material regions meeting at a point.
 [Single-bend sweeps](../../../results/pilot77/README.md) and [terminal
 bends](../../../results/pilot81/README.md) added 21 complete program sets.
-The inventory now has 3,405 IDs with primary programs. Among 1,275
-untested IDs, 360 have primary programs, 282 have partial programs and
-633 still have none. The last two groups need individual triage.
+[Straight twists](paths-and-matrices.md) and [direct cylinders](cylinders.md)
+add eight and 22 complete sets respectively, all in Partdown 2.
+The inventory now has 3,435 IDs with primary programs. Among 1,257
+untested IDs, 372 have primary programs, 282 have partial programs and
+603 still have none. The last two groups need individual triage.
 
 ## Argument review and version separation, 25 December 2026 UTC
 

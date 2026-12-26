@@ -319,6 +319,38 @@ impl Document {
                     "sweep({plan}, along: [{stations}], bend: {radius})"
                 )))
             }
+            Primitive::SweepPath {
+                frame,
+                profile,
+                path,
+                twist,
+            } if *twist > 0.
+                && path.degree == 3
+                && path.knots == [0., 0., 0., 0., 1., 1., 1., 1.]
+                && path.ctrl.len() == 4
+                && path.ctrl[0] == [0.; 3]
+                && path.ctrl.iter().all(|p| p[0] == 0. && p[1] == 0.)
+                && path.ctrl.windows(2).all(|p| p[1][2] > p[0][2]) =>
+            {
+                // A straight spine has a constant transport frame. The
+                // twist therefore rotates the original transverse sketch
+                // about local Z in direct proportion to axial distance.
+                let axis = format!("spindle{}", self.count);
+                writeln!(
+                    self.body,
+                    "  frame {axis} = place(origin: {}, z: {}, x: {})",
+                    vector(frame.origin),
+                    vector(frame.z),
+                    vector(frame.x)
+                )
+                .unwrap();
+                let plan = self.sketch(profile, frame, false, 0., 0)?;
+                let turns = twist / TAU;
+                let pitch = path.ctrl[3][2] / turns;
+                Ok(self.feature(format!(
+                    "sweep({plan}, along: helix(pitch: {pitch}, turns: {turns}, about: {axis}))"
+                )))
+            }
             Primitive::Screw {
                 frame,
                 profile,
@@ -365,6 +397,24 @@ impl Document {
                 top,
                 ..
             } => self.loft(frame, &[(profile, 0.), (top, *height)]),
+            // Direct constructor requests use the two-station tube capability.
+            // Existing stand-in selections keep their recorded capability set.
+            Primitive::Cylinder {
+                frame,
+                radius,
+                height,
+            } if !permit => {
+                if *height < 0. {
+                    return Err("two endpoints cannot preserve negative height".into());
+                }
+                let end = [0, 1, 2].map(|i| frame.origin[i] + height * frame.z[i]);
+                Ok(self.feature(format!(
+                    "tube(along: [{}, {}], d: {})",
+                    vector(frame.origin),
+                    vector(end),
+                    radius * 2.
+                )))
+            }
             Primitive::Box { .. }
             | Primitive::Cylinder { .. }
             | Primitive::Sphere { .. }
@@ -494,6 +544,40 @@ mod tests {
     }
 
     #[test]
+    fn direct_cylinder_uses_axis_endpoints_and_preserves_invalid_sizes() {
+        let mut frame = Frame::at([1., 2., 3.]);
+        frame.z = [0., 1., 0.];
+        frame.y = [0., 0., -1.];
+        for (height, radius, expected) in [
+            (4., 1.5, "[1, 6, 3]], d: 3"),
+            (0., 1.5, "[1, 2, 3]], d: 3"),
+            (4., -2., "[1, 6, 3]], d: -4"),
+        ] {
+            let mut d = Document::default();
+            d.direct(&Primitive::Cylinder {
+                frame,
+                radius,
+                height,
+            })
+            .unwrap();
+            assert!(d.alternatives.is_empty());
+            assert!(
+                d.finish()
+                    .contains(&format!("tube(along: [[1, 2, 3], {expected})"))
+            );
+        }
+        assert!(
+            Document::default()
+                .direct(&Primitive::Cylinder {
+                    frame,
+                    radius: 1.,
+                    height: -4.
+                })
+                .is_err()
+        );
+    }
+
+    #[test]
     fn primitive_is_not_replaced_in_constructor_tests() {
         let frame = Frame::at([0.; 3]);
         for p in [
@@ -502,11 +586,6 @@ mod tests {
                 size: [3., 2., 1.],
             },
             Primitive::Sphere { frame, radius: 2. },
-            Primitive::Cylinder {
-                frame,
-                radius: 2.,
-                height: 3.,
-            },
             Primitive::Torus {
                 frame,
                 major: 3.,
@@ -593,6 +672,33 @@ mod tests {
         }
         assert!(wire(&segments).is_err());
     }
+    #[test]
+    fn transverse_twist_preserves_sketch_and_rejects_a_bowed_spine() {
+        let mut p = Primitive::SweepPath {
+            frame: Frame::at([0.; 3]),
+            profile: Profile {
+                loops: vec![circle([1.5, 0.], 0.5, true)],
+            },
+            path: brep_protocol::path::PathCurve::new(
+                3,
+                vec![0., 0., 0., 0., 1., 1., 1., 1.],
+                vec![[0., 0., 0.], [0., 0., 2.], [0., 0., 6.], [0., 0., 12.]],
+            ),
+            twist: 4. * TAU,
+        };
+        let mut doc = Document::default();
+        doc.direct(&p).unwrap();
+        let source = doc.finish();
+        assert!(source.contains("sketch plan0_0 on xy(0)"));
+        assert!(source.contains("circle(r: 0.5, center: [1.5, 0])"));
+        assert!(source.contains("helix(pitch: 3, turns: 4, about: spindle0)"));
+        if let Primitive::SweepPath { path, .. } = &mut p {
+            path.ctrl[2][0] = 1e-12;
+        }
+        assert!(doc.direct(&p).is_err());
+        assert_eq!(doc.finish(), source);
+    }
+
     #[test]
     fn sweep_corner_uses_world_tangents_and_one_radius() {
         use brep_protocol::model::PathSeg::{Arc, Line};

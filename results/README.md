@@ -2,19 +2,19 @@
 
 ## Current position
 
-**3,942 assessed cases, including 245 complete families, six tangent-to-axis cases and 11 general sweeps.** All cases passed in
-145 families. The [family table](families.csv) accounts for every ID,
-including the 1,275 still untested. Rebuild with
+**3,960 assessed cases, including 248 complete families, six tangent-to-axis cases and 11 general sweeps.** All cases passed in
+148 families. The [family table](families.csv) accounts for every ID,
+including the 1,257 still untested. Rebuild with
 `cargo run --locked --release --example status >results/families.csv`.
 These selections are deliberate and cannot predict the full-suite score.
 
 | Reviewed outcome | Cases | Evidence |
 |---|---:|---|
-| Pass | 2,898 | Original checks including required and permitted refusals |
+| Pass | 2,916 | Original checks including required and permitted refusals |
 | PartUp issue | 75 | Four reproducible limitations |
 | A - Documented language limit | 0 | Requires affirmative evidence excluding the operation |
 | B - No public evidence either way | 937 | [Case groups and missing semantics](../evidence/discovery/syntax-audit/README.md) |
-| C - Translator gap | 0 | [99 profile or constructor gaps resolved](../evidence/discovery/syntax-audit/README.md#distinguishing-evidence-from-coverage). After [16 single-bend](pilot77/README.md) and [five terminal sweep translations](pilot81/README.md), 915 incomplete translations await triage. |
+| C - Translator gap | 0 | [99 profile or constructor gaps resolved](../evidence/discovery/syntax-audit/README.md#distinguishing-evidence-from-coverage). After [16 single-bend](pilot77/README.md) and [five terminal sweep translations](pilot81/README.md), 885 incomplete translations await triage. |
 | Under review | 32 | Two near-coincident boxes, 17 classification disagreements, seven unresolved revolutions, four volume timeouts, one ray disagreement and one tangent void |
 
 | PartUp issue | Affected IDs |
@@ -29,10 +29,10 @@ column records the first serializer obstacle. Some requests there are
 still untested. A missing program alone assigns no label. Raw Springcraft
 verdicts remain unchanged, including the 24 raw loft passes reviewed as B.
 
-The latest raw marks are 2,922 passes, 28 failures, four timeouts, 913 unsupported
+The latest raw marks are 2,940 passes, 28 failures, four timeouts, 913 unsupported
 and 75 refused. [PartUp 0.2.5](partup-025.md) passed 216 of the 245
 previous compiler issue cases, including all STEP imports, parallel lofts
-and placed revolutions in those selections. Rounds 34–83 add 1,397 cases on 0.2.5.
+and placed revolutions in those selections. Rounds 34–84 add 1,415 cases on 0.2.5.
 Of the raw passes, 24 [smooth lofts](pilot44/README.md) have measurable
 creases at interior sections. Q11 was skipped. These cases remain in
 group B pending evidence for smooth interpolation.
@@ -146,6 +146,7 @@ presuming the cause. Timings are incidental and vary across machines.
 | [Pilot 81](pilot81/README.md) and [expansion](round81/selection.ids) | Tori and terminal sweeps | 9 + 12 |
 | [Pilot 82](pilot82/README.md) and [expansion](round82/selection.ids) | Point contact and tangent cavities | 9 + 16 |
 | [Pilot 83](pilot83/README.md) and [expansion](round83/selection.ids) | Frustum shells and repeated bores | 9 + 9 |
+| [Pilot 84](pilot84/README.md) and [expansion](round84/selection.ids) | Box crossings, repeated holes and shaft clearances | 9 + 9 |
 
 Round 44 corrected a [loop-order translation error](pilot44/README.md).
 All eight holed sections passed after correction. Rounds 45–65 document

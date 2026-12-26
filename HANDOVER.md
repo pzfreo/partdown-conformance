@@ -1,5 +1,33 @@
 # Handover
 
+## Rounds 84 onward, 26 December 2026 UTC
+
+Through round 84, 3,960 assessed with 2,916 passes, 75 compiler issues,
+937 B, 32 pending and 1,257 untested. Mixed PartUp 0.2.4 and 0.2.5.
+No full run, CI or push.
+
+[Round 84](results/pilot84/README.md) passed all 18 cases at 1e-7.
+All 144 sources matched. The [path review](evidence/discovery/syntax-audit/paths-and-matrices.md)
+adds eight Partdown 2 twisted sweeps. Its [control](evidence/discovery/syntax-audit/spindle.part) confirms
+the transverse section mapping. Keep control results outside the judge ledger.
+
+The [two-station tube](evidence/discovery/syntax-audit/cylinders.md)
+passed its independent control. The 12 direct cylinders and 10 invalid
+cylinders now have primary programs. Use --cylinder for those selections.
+The nine round 85 pilots are in progress. Keep these and the cylinder
+programs outside the assessed totals until reviewed.
+Offline verification matched 17,233 Partdown 2 files and 18 separate
+Partdown 3 probes. The first 64-turn case took about eight minutes.
+Wait for the original selection to finish before expanding.
+
+Next groups are transforms, stretches and mirror joins, then boxes,
+cones and tori, then patterns, dense holes and spheres. See the
+[path and matrix audit](evidence/discovery/syntax-audit/paths-and-matrices.md)
+and [constructor review](evidence/discovery/syntax-audit/constructors-and-batches.md).
+For the cylinder pilots split valid cylinders, invalid cylinder inputs and
+zero-height extrusions. Keep the remaining 15 invalid sizes separate.
+
+
 ## Rounds 79–83, 26 December 2026 UTC
 
 The [ledger](results/README.md) covers 3,942 IDs with 2,898 reviewed

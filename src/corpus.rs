@@ -70,9 +70,19 @@ impl Entry {
         if !permit {
             self.request = c.family.into();
         }
+        // The direct-constructor gate checks A. In the cylinder selection
+        // Springcraft still sends its own extrusion for a companion box.
+        let stand_in = |s: &Shape| {
+            permit
+                || (c.family == "cylinders"
+                    && matches!(
+                        s,
+                        Shape::Prim(brep_conformance::model::Primitive::Box { .. })
+                    ))
+        };
         for (name, s) in [("a", &c.a), ("b", &c.b)] {
             let mut d = Document::default();
-            d.shape(s, permit)?;
+            d.shape(s, stand_in(s))?;
             self.add(name, d);
         }
         for (name, op, x, y) in [
@@ -89,8 +99,8 @@ impl Entry {
             ),
         ] {
             let mut doc = Document::default();
-            let a = doc.shape(x, permit)?;
-            let b = doc.shape(y, permit)?;
+            let a = doc.shape(x, stand_in(x))?;
+            let b = doc.shape(y, stand_in(y))?;
             doc.boolean(op, &a, &b);
             self.add(name, doc);
         }

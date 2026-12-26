@@ -83,12 +83,16 @@ fn run_cli(ids: &str, dir: &Path, opts: &[String]) -> ResultBox<()> {
     let mut closest = false;
     let mut screw = false;
     let mut sweep = false;
+    let mut cylinder = false;
+    let mut sweep_path = false;
     let mut replay = None;
     let mut args = opts.iter();
     while let Some(arg) = args.next() {
         match arg.as_str() {
             "--screw" => screw = true,
             "--sweep" => sweep = true,
+            "--cylinder" => cylinder = true,
+            "--sweep-path" => sweep_path = true,
             "--closest" => closest = true,
             "--normals" => normals = true,
             "--step-input" => step = true,
@@ -121,6 +125,8 @@ fn run_cli(ids: &str, dir: &Path, opts: &[String]) -> ResultBox<()> {
         for (op, enabled, flag) in [
             ("screw", screw, "--screw"),
             ("sweep", sweep, "--sweep"),
+            ("cylinder", cylinder, "--cylinder"),
+            ("sweep_path", sweep_path, "--sweep-path"),
             ("closest", closest, "--closest"),
             ("normal", normals, "--normals"),
             ("read_step", step, "--step-input"),
@@ -147,6 +153,12 @@ fn run_cli(ids: &str, dir: &Path, opts: &[String]) -> ResultBox<()> {
             "--archive".into(),
             dir.join(&label).display().to_string(),
         ];
+        if cylinder {
+            cmd.push("--cylinder".into());
+        }
+        if sweep_path {
+            cmd.push("--sweep-path".into());
+        }
         if sweep {
             cmd.push("--sweep".into());
         }
@@ -192,7 +204,7 @@ fn run_request(args: &[String]) -> ResultBox<()> {
         }
         [mode, ids, dir, opts @ ..] if mode == "run" => run_cli(ids, Path::new(dir), opts),
         _ => Err(concat!(
-            "expected run IDS NEW_DIR [--replay DIR] [--step-input] [--normals] [--closest] [--screw] [--sweep] ",
+            "expected run IDS NEW_DIR [--replay DIR] [--step-input] [--normals] [--closest] [--screw] [--sweep] [--sweep-path] [--cylinder] ",
             "or second-opinion RECORDED_DIR NEW_DIR"
         )
         .into()),
