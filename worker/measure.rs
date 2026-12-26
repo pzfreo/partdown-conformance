@@ -436,13 +436,41 @@ impl Drawing<'_> {
     pub fn display_mesh(&self, t: f64) -> R<Display> {
         let mut result = Display::default();
         for (i, mesh) in self.0.mesh(t, 0.15).into_iter().enumerate() {
-            // A closed single face has no shared boundary to coordinate. Use
-            // Quiddity’s singularity-aware sampling when refinement stalls.
-            let mesh = if self.0.faces.len() == 1 && mesh.as_ref().is_ok_and(|m| !m.converged) {
-                self.0.triangulate_for_deviation(i, t, 0.15)
-            } else {
-                mesh
-            };
+            // A closed single face has no shared boundary to coordinate.
+            // Convergence can still leave a triangle's interior too far
+            // from the surface. Check the reader's sampled deviation too.
+            let mut mesh = mesh;
+            if self.0.faces.len() == 1 {
+                use quiddity::kernel::geom::{cross, dot, sub};
+                // A valid winding points towards the outward surface normals
+                // at all three corners. Reject the whole mesh on a reversal.
+                for attempt in 0..=2 {
+                    if mesh.as_ref().is_ok_and(|m| {
+                        m.converged
+                            && self.0.mesh_deviation(i, m).is_ok_and(|d| d.max() <= t)
+                            && m.triangles.iter().all(|tri| {
+                                let [x, y, z] = tri.map(|j| m.points[j]);
+                                let n = cross(sub(y, x), sub(z, x));
+                                tri.iter().all(|&j| {
+                                    let (u, v) = m.uv[j];
+                                    self.0
+                                        .face_normal(i, u, v)
+                                        .is_some_and(|normal| dot(n, normal) > 0.)
+                                })
+                            })
+                    }) {
+                        break;
+                    }
+                    if attempt == 2 {
+                        return Err(Refusal::failed(
+                            "no converged mesh within display tolerance",
+                        ));
+                    }
+                    mesh = self
+                        .0
+                        .triangulate_for_deviation(i, t / 2f64.powi(attempt + 1), 0.15);
+                }
+            }
             let m = mesh.map_err(|_| Refusal::failed("failed face mesh"))?;
             if !m.converged {
                 return Err(Refusal::failed("mesh did not converge"));

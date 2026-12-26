@@ -1,6 +1,6 @@
 # Display data, sewing and face thickening
 
-**Display review** — [24 nonspherical cases](../../pilots/displays/README.md) passed B42. Four sphere displays remain pending.
+**Display review** — [All 28 displays](../../pilots/displays/README.md) passed B42.
 
 **Update, 26 December** — [Harness measurements pending](../measurements.md) supersedes the original evidence diagnosis for sections, projections, assemblies and displays below.
 

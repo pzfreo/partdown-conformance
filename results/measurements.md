@@ -1,6 +1,6 @@
 # Harness measurements
 
-[Projection](projections.md), [section](sections.md), [display](../pilots/displays/README.md) and [assembly](../pilots/assemblies/README.md) retests account for 92 primary passes and 22 reader disagreements. The 17 pending measurements cover 13 sections and four sphere displays. Use `--drawings` for drawings and displays and `--interference` for assemblies. The table counts stock builds only. The assembly worker also built 462 intersections.
+[Projection](projections.md), [section](sections.md), [display](../pilots/displays/README.md) and [assembly](../pilots/assemblies/README.md) retests account for 96 primary passes and 22 reader disagreements. All 13 pending measurements are sections. Use `--drawings` for drawings and displays and `--interference` for assemblies. The table counts stock builds only. The assembly worker also built 462 intersections.
 
 On 26 December 2026 UTC we checked all 131 requests against the
 [Springcraft 3.1.1 judge](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/run.rs#L3126-L3185).
@@ -34,9 +34,9 @@ the original judge for subsequent measurements.
 | Sections | 17 | 13 | 13 |
 | Projections | 21 | 9 | 0 |
 | Assemblies | 30 | 0 | 0 |
-| Displays | 24 | 0 | 4 |
-| Total | 92 | 22 | 17 |
+| Displays | 28 | 0 | 0 |
+| Total | 96 | 22 | 13 |
 
 The 22 disagreements retain both reader marks. An OCCT pass alone does
-not change a Quiddity miss. For the 17 open measurements we retain
+not change a Quiddity miss. For the 13 open measurements we retain
 the original judge mark until the full request is verified.

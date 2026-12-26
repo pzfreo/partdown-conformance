@@ -16,7 +16,7 @@ different releases. None of those results carry over.
 | No program supplied | 666 |
 | Total | 5,217 |
 
-The primary sets include 13 section and four display cases awaiting
+The primary sets include 13 section cases awaiting
 measurement review. All 30 [assembly cases](pilots/assemblies/README.md) passed.
 
 These are source counts. The 20,157 files include separate operands, Boolean
@@ -28,8 +28,8 @@ Another 16 [STEP fixtures](results/pilot129/README.md) passed, including
 two permitted refusals.
 
 [Reviewed outcomes](results/README.md) follow the [case review rules](AGENTS.md#case-outcomes).
-Of the [5,217 assessed cases](results/cases.csv), 3,467 passed review, 94 reproduce seven
-PartUp issues and 1,556 have [insufficient evidence](evidence/discovery/syntax-audit/README.md). Another 17 await
+Of the [5,217 assessed cases](results/cases.csv), 3,471 passed review, 94 reproduce seven
+PartUp issues and 1,556 have [insufficient evidence](evidence/discovery/syntax-audit/README.md). Another 13 await
 [harness measurements](results/measurements.md). Eighty-three
 remain under investigation, including [nine projection disagreements](results/projections.md) and [24 spheroid and cap misses](results/pilot90/mass.md).
 [Family counts](results/families.csv)

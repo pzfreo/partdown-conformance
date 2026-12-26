@@ -28,7 +28,7 @@ fn reviewed_outcomes_match_original_reports() {
         };
         let selection = fs::read_to_string(selection).unwrap();
         let mut latest = BTreeMap::new();
-        for kind in ["retest", "sections", "curved", "assembly"] {
+        for kind in ["retest", "sections", "curved", "assembly", "spheres"] {
             let retry = dir.join(kind);
             if !retry.join("record.json").exists() {
                 continue;
@@ -2876,4 +2876,54 @@ fn assembly_pilot_and_expansion_cover_all_sizes() {
         assert!(ids.is_empty());
     }
     assert!(sizes.is_empty());
+}
+
+#[test]
+fn sphere_display_retests_check_convergence_and_sampled_deflection() {
+    let mut verified = BTreeSet::new();
+    for batch in ["pilot117", "round117"] {
+        let report: serde_json::Value = serde_json::from_slice(
+            &fs::read(format!("results/{batch}/spheres/record.json")).unwrap(),
+        )
+        .unwrap();
+        for c in report["cases"].as_array().unwrap() {
+            assert_eq!(c["test"], "queries/display-of-a-sphere");
+            assert_eq!(c["result"], "1e-7");
+            let checks = c["checks"].as_array().unwrap();
+            assert!(
+                !checks.is_empty()
+                    && checks
+                        .iter()
+                        .all(|q| q["clause"] == "B42" && q["ok"] == true)
+            );
+            assert!(verified.insert(c["id"].as_str().unwrap().to_owned()));
+        }
+    }
+    assert_eq!(verified.len(), 4);
+    let mut retry = BTreeMap::new();
+    let mut repeats = 0;
+    for row in include_str!("../pilots/displays/spheres/meshes.csv")
+        .lines()
+        .skip(1)
+    {
+        let f: Vec<_> = row.split(',').collect();
+        assert!(
+            include_str!("../results/measurement-inputs.csv")
+                .lines()
+                .any(|s| s.starts_with(f[0]) && s.ends_with(f[1]))
+        );
+        assert_eq!(f[3], "0.15");
+        assert!(verified.contains(f[0]));
+        let previous = retry.remove(f[0]).unwrap_or(0usize);
+        assert_eq!(f[2], ["0.01", "0.005", "0.0025"][previous]);
+        if f[5] == "true" && f[6].parse::<f64>().unwrap() <= 0.01 && f[7] == "0" {
+            assert!(verified.remove(f[0]));
+        } else {
+            assert!(previous < 2);
+            retry.insert(f[0], previous + 1);
+            repeats += 1;
+        }
+    }
+    assert!(verified.is_empty() && retry.is_empty());
+    assert_eq!(repeats, 3);
 }

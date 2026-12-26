@@ -13,9 +13,48 @@ The final standalone programs and STEP exports matched the
 | Plain, drilled and split boxes | [Nine passes](boxes/record.json) | [Three passes](boxes/expansion.json) |
 | Cylinders, filleted boxes and cones | [Six passes and three cone refusals](round/record.json), [nine passes on replay](round/apex.json) | [Two passes](round/expansion.json), last cone passed in the dedicated retest |
 
-The [earlier sphere pilot](../drawings/README.md) stalled in mesh
-refinement. All four sphere requests remain pending. The two earlier
-passes overlap the table above.
+## Sphere displays
+
+All four sphere requests passed in the [first batch](../../results/pilot117/spheres/record.json)
+and [second batch](../../results/round117/spheres/record.json) combined.
+Together with the 24 above, all 28 displays pass. The [nine pilots](spheres/record.json)
+cover the first, middle and last sorted IDs for spheres, cylinders and
+cones. The latter two groups provide regression controls. The dedicated
+retests repeated the three spheres and added displays-4d3282c90adee5ff.
+Only the dedicated results count.
+
+The [earlier sphere pilot](../drawings/README.md) stalled in refinement.
+The worker now checks isolated faces for convergence, sampled deviation
+within the original 0.01 mm and outward triangle orientation. For vertices
+a, b and c in mesh order, (b − a) × (c − a) must have positive dot product
+with the STEP surface normal at each corner. A failed check discards the
+whole mesh. Quiddity can retry at half and then quarter chord error while
+keeping the angular setting at 0.15 rad. The adapter passes the first
+qualifying mesh through unchanged. It never moves vertices, flips triangles
+or consults a judge result to choose a mesh.
+
+* displays-0632df1ce6ed8959 converged at 0.005 mm after an unconverged
+  13,900-triangle mesh at 0.01 mm.
+* displays-7cabe616b1cf4f43 passed the [initial judge run](spheres/initial.json),
+  but Quiddity sampled a deviation of 0.0102275 mm. At 0.005 mm the
+  deviation fell to 0.0050862 mm while [B42 found six opposing vertex
+  normals](spheres/deflection.json). At 0.0025 mm all 58,720 triangles
+  agreed with their normals and the sampled maximum was 0.0024992 mm.
+* The two remaining spheres passed all checks at the first setting.
+
+The [mesh audit](spheres/meshes.csv) records every attempt on the final
+STEP exports. Sampled maxima are diagnostics. They do not bound the global error.
+The original judge independently scores all B42 checks.
+
+~~~sh
+cargo build --release --locked --bins --example sphere_mesh_audit
+target/release/partdown-corpus run pilots/displays/spheres/selection.ids target/nine-displays --drawings --normals --closest --cylinder
+for g in pilot117 round117; do
+  target/release/partdown-corpus run results/$g/spheres/selection.ids target/check-$g --drawings --normals --closest --cylinder
+done
+target/release/examples/sphere_mesh_audit target/check-pilot117 target/check-round117 >target/meshes.csv
+cmp pilots/displays/spheres/meshes.csv target/meshes.csv
+~~~
 
 ## Cone tip normals
 

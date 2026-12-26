@@ -1,5 +1,27 @@
 # Handover
 
+## Sphere display completion, 26 December 2026 UTC
+
+All 28 displays now pass B42. The [sphere audit](pilots/displays/README.md#sphere-displays)
+preserves the original refusal, the intermediate failure with six opposing
+normals and the final results. On an isolated face the worker requests a
+finer Quiddity mesh if convergence, deviation or orientation checks fail.
+The first acceptable mesh goes to the judge unchanged. The nine pilots
+passed, then four fresh sphere builds passed with matching input and STEP
+hashes. Recordings are in target/spheres-{a,b,c} and target/spheres-c-{pilot117,round117}.
+
+Mixed totals on PartUp 0.2.4 and 0.2.5 are 3,471 passes (66.53%),
+94 PartUp issues, 1,556 B, 13 pending measurements and 83 under review.
+Raw totals are 3,471 passes, 102 failures, 1,553 unsupported, 85 refused
+and six timeouts. Every case passed in 263 families.
+Of the 131 former measurement gaps, 96 pass and 22 have conflicting
+reader marks. The remaining 13 are sections. Check the saved section
+controls for missing sphere curves, oblique cylinder plane residuals
+and coincident faces before expanding. Quiddity 0.7.3 remains the latest
+published crate checked. No full run, CI or push.
+Offline verification passed 72 tests with two ignored and reproduced
+all 20,157 standalone files and 27 separate Partdown 3 probes.
+
 ## Assembly measurements, 26 December 2026 UTC
 
 [All 30 assemblies](pilots/assemblies/README.md) passed B27 at 1e-7.

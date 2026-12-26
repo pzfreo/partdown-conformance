@@ -39,6 +39,8 @@ fn main() {
             "interference enabled"
         } else if record.contains("/sections/") || record.contains("/curved/") {
             "section enabled"
+        } else if record.contains("117/spheres/") {
+            "display deviation checked"
         } else if record.contains("117/retest/") {
             "display enabled"
         } else if record.contains("116/retest/") {
