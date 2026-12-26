@@ -8,9 +8,12 @@ A negative transverse twist uses hand: left with positive travel.
 The [separate confirmation](results/pilot133/left/record.json) covers
 the full M3 and M5 requests and the left-hand gear. Its 280 elliptic
 flank segments remain B. The 12 insert inputs, STEP hashes and 432 tip
-measurements agree with the nine-case pilot's exports. Its longer
-positive-wind controls are still running in target/left-nine. Keep
-these separate from the three confirmed outcomes.
+measurements agree with the [nine-case pilot](pilots/left/record.json).
+Both 64-turn controls and the 16-turn control passed. All three
+curved spline controls remained unsupported. The three confirmation
+records match the pilot checks exactly. Only the two newly resolved
+inserts increase coverage. Local recordings are in target/left-nine
+and target/left-three.
 
 Current mixed-build ledger has 3,721 passes (71.32%), seven PartUp issue
 IDs and 1,489 B cases. 298 families pass completely. Offline verification

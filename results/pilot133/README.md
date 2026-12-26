@@ -45,6 +45,12 @@ base is θz/h. Use |θ|/(2π) turns, positive pitch 2πh/|θ| and left hand
 when θ is negative. This preserves the section, including the inner circle.
 A change of rigid frame alone would preserve handedness.
 
+The [nine-case pilot](../../pilots/left/record.json) includes the three
+affected programs and the first, middle and last sorted IDs from both
+sweeps-twisted and sweeps-spline. Both 64-turn controls and the 16-turn
+control passed. All three curved paths remain unsupported. The controls
+retain their original round 85 records in the case index.
+
 The [confirmation](left/record.json) gives both M3 and M5 passes on B1,
 B14 and B15 with Quiddity 0.7.3. The largest absolute volume difference
 was below 2.6 × 10⁻¹¹ mm³ and neither insert misplaced any of its 4,096
