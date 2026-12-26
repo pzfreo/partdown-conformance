@@ -8,7 +8,7 @@ Each row uses the [current primary record](cases.csv) and its paired replay. The
 | B - No public evidence either way | fail | fail | None | 23 |
 | PartUp issue | fail | fail | Reason | 1 |
 | Under review | fail | fail | Reason | 13 |
-| Under review | fail | pass | Mark | 19 |
+| Under review | fail | pass | Mark | 10 |
 | Under review | fail | timeout | Mark | 10 |
 | Under review | timeout | timeout | Reason | 6 |
 
@@ -19,8 +19,6 @@ Difference lists the first discrepancy in mark, headline reason or check verdict
 | [ball-beside-rod-35dc7ca3082505ce](pilot40/../pilot40/README.md) | Under review | fail | pass | Mark | [Both reasons and hashes](pilot40/comparison.json) |
 | [ball-beside-rod-aac6c3c7be12ce8f](round40/../pilot40/README.md) | Under review | fail | pass | Mark | [Both reasons and hashes](round40/comparison.json) |
 | [chamfer-analytic-pairs-ring-ring-28972a50a0fcc67f](round128/../pilot130/ring-points.md) | Under review | fail | timeout | Mark | [Both reasons and hashes](round128/comparison.json) |
-| [chamfer-spheroid-cap-rim-1414e1e5c71fdae3](pilot90/../pilot90/mass.md) | Under review | fail | pass | Mark | [Both reasons and hashes](pilot90/comparison.json) |
-| [chamfer-spheroid-cap-rim-2bd348c868ec114e](round90/../pilot90/mass.md) | Under review | fail | pass | Mark | [Both reasons and hashes](round90/comparison.json) |
 | [clear-inside-the-box-d3971312fb012d5d](round40/../chain-points.md) | Under review | fail | pass | Mark | [Both reasons and hashes](round40/comparison.json) |
 | [clear-inside-the-box-eadc16d7a17acb02](pilot40/../chain-points.md) | Under review | fail | pass | Mark | [Both reasons and hashes](pilot40/comparison.json) |
 | [fillet-analytic-pairs-off-axis-1ccdd89578ac67a8](round74/../pilot74/README.md) | Under review | timeout | timeout | Reason | [Both reasons and hashes](round74/comparison.json) |
@@ -41,9 +39,6 @@ Difference lists the first discrepancy in mark, headline reason or check verdict
 | [fillet-rim-takes-the-whole-end-8f278d41c78335d6](pilot37/../pilot37/README.md) | Under review | fail | fail | Reason | [Both reasons and hashes](pilot37/comparison.json) |
 | [fillet-rim-takes-the-whole-end-b88486fc29762cee](round37/../pilot37/README.md) | Under review | fail | fail | Reason | [Both reasons and hashes](round37/comparison.json) |
 | [fillet-rim-takes-the-whole-end-fa613568de7ee3a1](pilot37/../pilot37/README.md) | Under review | fail | fail | Reason | [Both reasons and hashes](pilot37/comparison.json) |
-| [fillet-spheroid-cap-rim-18d455c7feda70ad](pilot90/../pilot90/mass.md) | Under review | fail | pass | Mark | [Both reasons and hashes](pilot90/comparison.json) |
-| [fillet-spheroid-cap-rim-93d82ce2bac75c52](round90/../pilot90/mass.md) | Under review | fail | pass | Mark | [Both reasons and hashes](round90/comparison.json) |
-| [fillet-spheroid-cap-rim-f7f68756a67ebd20](pilot90/../pilot90/mass.md) | Under review | fail | pass | Mark | [Both reasons and hashes](pilot90/comparison.json) |
 | [horn-tori-2be847034ea1a56e](round81/../pilot81/README.md) | Under review | fail | timeout | Mark | [Both reasons and hashes](round81/comparison.json) |
 | [lemons-and-apples-0874ded2127e8faa](round66/../pilot66/README.md) | Under review | fail | timeout | Mark | [Both reasons and hashes](round66/comparison.json) |
 | [lemons-and-apples-095fa40569f1ca79](round66/../pilot66/README.md) | Under review | fail | timeout | Mark | [Both reasons and hashes](round66/comparison.json) |
@@ -80,11 +75,7 @@ Difference lists the first discrepancy in mark, headline reason or check verdict
 | [near-coincident-boxes-e35f8199cf77a812](round2/boxes.md) | Under review | fail | fail | Reason | [Both reasons and hashes](round2/comparison.json) |
 | [random-chains-0e59080274b93a96](round8/../chain-points.md) | Under review | fail | pass | Mark | [Both reasons and hashes](round8/comparison.json) |
 | [spheroids-2046dd0e32e52398](round90/../pilot90/mass.md) | Under review | fail | fail | Reason | [Both reasons and hashes](round90/comparison.json) |
-| [spheroids-4830992dd20b2515](round90/../pilot90/mass.md) | Under review | fail | pass | Mark | [Both reasons and hashes](round90/comparison.json) |
-| [spheroids-723265c918c3d1ef](round90/../pilot90/mass.md) | Under review | fail | pass | Mark | [Both reasons and hashes](round90/comparison.json) |
-| [spheroids-85628b412fc588c3](round90/../pilot90/mass.md) | Under review | fail | pass | Mark | [Both reasons and hashes](round90/comparison.json) |
 | [spheroids-a02fa00c033cfef6](round90/../pilot90/mass.md) | Under review | fail | fail | Reason | [Both reasons and hashes](round90/comparison.json) |
-| [spheroids-f5fd4aea28711c41](round90/../pilot90/mass.md) | Under review | fail | pass | Mark | [Both reasons and hashes](round90/comparison.json) |
 | [sweeps-twisted-45d01cd83ce270d5](round85/../pilot85/README.md) | Under review | timeout | timeout | Reason | [Both reasons and hashes](round85/comparison.json) |
 | [sweeps-twisted-b9dd1be5123dbfad](round85/../pilot85/README.md) | Under review | timeout | timeout | Reason | [Both reasons and hashes](round85/comparison.json) |
 | [tangent-to-axis-f8e291e1f4a22a21](pilot71/README.md) | Under review | fail | pass | Mark | [Both reasons and hashes](pilot71/comparison.json) |

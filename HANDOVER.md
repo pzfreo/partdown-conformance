@@ -1,5 +1,40 @@
 # Handover
 
+## Nine point retests verified, 26 December 2026 UTC
+
+All [nine point cases](pilots/pole-points/README.md) passed the original
+judge at 1e-7 on PartUp 0.2.5 and Quiddity 0.7.3. The final runs are
+target/pt2-{pilot90,round90}. All 113 paired export hashes matched,
+as did the 24 previously absent volume and area pairs. The two thin
+caps remain under review. No compiler defect was established.
+Offline verification passed 78 tests with two ignored and matched all
+20,157 standalone programs and 27 separate Partdown 3 pilots.
+No full benchmark, CI or push.
+
+Mixed 0.2.4 and 0.2.5 results across 5,217 IDs are 3,528 passes
+(67.63%), 94 PartUp issues, 1,556 B and 39 pending (33 reader
+faults and six timeouts). Raw marks are 3,528 passes, 58 failures,
+1,540 unsupported, 85 refusals and six timeouts. All cases pass in
+269 families.
+
+Next compare saved point witnesses for fillet-rim-takes-the-whole-end,
+fillet-corner-radius-equals-round and lemons-and-apples (six, four
+and seven outstanding). Use target/cli025/{p37,exp37,p66,exp66} with
+their paired export hashes. Inspect the actual trims and confirm
+independent controls before selecting three per family. The new
+pole reader requires two full-turn bands with a collapsed end.
+Do not presume that it applies to other trims.
+
+## Pole membership pilots, 26 December 2026 UTC
+
+All 81,920 [control points](pilots/pole-points/README.md) matched the
+independent membership tests. The first grouped run in target/pt-{pilot90,round90}
+gave six provisional passes and three missing-inertia refusals on two
+chamfers and a clipped spheroid. All 113 previously paired exports
+matched by SHA-256. The companion-band quadrature now produces moments
+for all affected mass controls. Keep the earlier marks until the fresh
+judge runs finish.
+
 ## Pole measurements, 26 December 2026 UTC
 
 [Thirteen mass-only cases](pilots/pole-mass/README.md) passed at 1e-7.

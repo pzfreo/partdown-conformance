@@ -46,7 +46,7 @@ fn integrate(s: &NurbsSurface, lo: f64, hi: f64, n: usize) -> [f64; 2] {
     sum
 }
 
-fn limits(p: &Part, i: usize) -> Option<(&NurbsSurface, f64, f64)> {
+pub(super) fn limits(p: &Part, i: usize) -> Option<(&NurbsSurface, f64, f64)> {
     let face = &p.faces[i];
     let Surface::Freeform {
         kind: "REVOLUTION",
@@ -171,8 +171,19 @@ fn face_integrals(p: &Part, i: usize, origin: V3, n: usize) -> Option<Terms> {
             }
             return Some(totals);
         }
-        Surface::Freeform { .. } => {
-            let (s, lo, hi) = limits(p, i)?;
+        Surface::Freeform { surface: s, .. } => {
+            let (lo, hi) = if let Some((_, lo, hi)) = limits(p, i) {
+                (lo, hi)
+            } else {
+                // Only a validated full-turn companion band with native area.
+                super::pole_points::Sections::read(p)?;
+                p.face_mass(i)?;
+                if p.integration_refused(i) || p.net_refusal(i).is_some() {
+                    return None;
+                }
+                let (_, _, lo, hi) = p.uv_bounds(i)?;
+                (lo, hi)
+            };
             let (a, b, _, _) = s.domain();
             (
                 nodes(&s.knots_u, s.degree_u, a, b, n),

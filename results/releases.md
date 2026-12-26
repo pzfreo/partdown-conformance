@@ -7,11 +7,12 @@ Each [case](cases.csv) contributes once to the first table. Retests replace earl
 | All families | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 2274 | 1932 | 3 | 0 | 339 | 0 | 1932 | 0 | 339 | 3 | 0 | 3 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | display deviation checked | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | display enabled | 24 | 24 | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
-| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 2423 | 1123 | 40 | 56 | 1198 | 6 | 1123 | 65 | 1190 | 45 | 0 | 24 |
+| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 2414 | 1123 | 31 | 56 | 1198 | 6 | 1123 | 65 | 1190 | 36 | 0 | 24 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | interference enabled | 30 | 30 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | normal queries enabled | 56 | 32 | 24 | 0 | 0 | 0 | 32 | 0 | 24 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | placement enabled | 75 | 72 | 0 | 0 | 3 | 0 | 72 | 0 | 3 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | pole quadrature | 13 | 13 | 0 | 0 | 0 | 0 | 13 | 0 | 0 | 0 | 0 | 0 |
+| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | pole quadrature and membership | 9 | 9 | 0 | 0 | 0 | 0 | 9 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | projection enabled | 18 | 18 | 0 | 0 | 0 | 0 | 18 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | retest | 245 | 216 | 0 | 29 | 0 | 0 | 216 | 29 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | rim visibility measured | 12 | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
@@ -98,7 +99,8 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | chamfer-removes-a-hole-in-its-wedge | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | chamfer-rim-takes-the-whole-end | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 3 | 3 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
 | chamfer-rims | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 30 | 30 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
-| chamfer-spheroid-cap-rim | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 1 | 2 | 0 | 3 | 0 | 1 | 0 | 3 | 2 | 0 | 0 |
+| chamfer-spheroid-cap-rim | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 1 | 0 | 0 | 3 | 0 | 1 | 0 | 3 | 0 | 0 | 0 |
+| chamfer-spheroid-cap-rim | 2 | partup 0.2.5 / Quiddity 0.7.3 | pole quadrature and membership | 2 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | chamfer-spline-against-spline | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
 | chamfer-spline-prism-rim | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 6 | 0 | 0 | 0 |
 | chamfer-spline-walls-at-a-sharp-corner | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
@@ -257,8 +259,9 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | fillet-slight-corners-of-a-top-loop | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 8 | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
 | fillet-slight-kinks-between-arcs | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 28 | 28 | 0 | 0 | 0 | 0 | 28 | 0 | 0 | 0 | 0 | 0 |
 | fillet-sloped-rim | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 12 | 8 | 0 | 0 | 4 | 0 | 8 | 0 | 4 | 0 | 0 | 0 |
-| fillet-spheroid-cap-rim | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 5 | 2 | 3 | 0 | 0 | 0 | 2 | 0 | 0 | 3 | 0 | 0 |
+| fillet-spheroid-cap-rim | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 2 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | fillet-spheroid-cap-rim | 2 | partup 0.2.5 / Quiddity 0.7.3 | pole quadrature | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| fillet-spheroid-cap-rim | 2 | partup 0.2.5 / Quiddity 0.7.3 | pole quadrature and membership | 3 | 3 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
 | fillet-spline-against-spline | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 6 | 0 | 0 | 0 |
 | fillet-spline-prism-rim | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
 | fillet-spline-walls-at-a-sharp-corner | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
@@ -460,8 +463,9 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | spheres | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 12 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 12 | 0 | 0 | 0 |
 | spheres-nearly-touching | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 40 | 40 | 0 | 0 | 0 | 0 | 40 | 0 | 0 | 0 | 0 | 0 |
 | spheres-touching | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 20 | 20 | 0 | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 | 0 |
-| spheroids | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 12 | 6 | 6 | 0 | 0 | 0 | 6 | 0 | 0 | 6 | 0 | 0 |
+| spheroids | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 8 | 6 | 2 | 0 | 0 | 0 | 6 | 0 | 0 | 2 | 0 | 0 |
 | spheroids | 2 | partup 0.2.5 / Quiddity 0.7.3 | pole quadrature | 12 | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
+| spheroids | 2 | partup 0.2.5 / Quiddity 0.7.3 | pole quadrature and membership | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | spline-prisms | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 60 | 0 | 0 | 0 | 60 | 0 | 0 | 0 | 60 | 0 | 0 | 0 |
 | spline-prisms-low-degree | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 9 | 0 | 0 | 0 | 9 | 0 | 0 | 0 | 9 | 0 | 0 | 0 |
 | splits | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 30 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 30 | 0 | 0 | 0 |

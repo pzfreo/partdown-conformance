@@ -262,14 +262,17 @@ impl Export {
             return Ok(vec![Side::Out; points.len()]);
         };
         let classifier = Classifier::new(part);
+        let sections = pole_points::Sections::read(part);
         points
             .iter()
-            .map(|&p| match classifier.classify(p) {
-                State::In => Ok(Side::In),
-                State::Out => Ok(Side::Out),
-                State::On => Ok(Side::On),
-                _ => Err(Refusal::failed("ambiguous STEP point")),
-            })
+            .map(
+                |&p| match pole_points::measured(sections.as_ref(), p, classifier.classify(p)) {
+                    State::In => Ok(Side::In),
+                    State::Out => Ok(Side::Out),
+                    State::On => Ok(Side::On),
+                    _ => Err(Refusal::failed("ambiguous STEP point")),
+                },
+            )
             .collect()
     }
     pub fn hits(&self, rays: &[(Point, Point)]) -> R<Vec<Vec<f64>>> {
@@ -314,6 +317,8 @@ impl Export {
 }
 #[path = "pole_mass.rs"]
 mod pole_mass;
+#[path = "pole_points.rs"]
+mod pole_points;
 
 fn mass(s: &Part) -> R<(f64, f64)> {
     let mut volume = 0.;

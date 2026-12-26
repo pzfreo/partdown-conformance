@@ -1,5 +1,8 @@
 #[path = "../worker/pole_mass.rs"]
 mod pole_mass;
+#[path = "../worker/pole_points.rs"]
+#[allow(dead_code)]
+mod pole_points;
 use quiddity::kernel::read_step;
 use sha2::{Digest, Sha256};
 use std::{collections::BTreeMap, env, fs, path::PathBuf};
@@ -73,6 +76,13 @@ fn main() {
         for i in 0..p.solids.len() {
             let m = p.solid_mass(i).or_else(|| pole_mass::fallback(&p, i));
             total = total.zip(m).map(|((v, a), (w, b))| (v + w, a + b));
+        }
+        if retest && f[9] == "point failure" {
+            for i in 0..p.solids.len() {
+                if p.solid_mass(i).is_none() {
+                    assert!(pole_mass::moments(&p, i).is_some(), "{} {}", f[0], f[2]);
+                }
+            }
         }
         let mut errors = ",".to_owned();
         if matches!(f[1], "a" | "b") && f[0].starts_with("spheroids-") {

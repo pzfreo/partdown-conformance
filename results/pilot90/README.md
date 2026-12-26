@@ -1,6 +1,6 @@
 # Spheroids and cap finishes
 
-**Retest** — [Twelve spheroid cases and one cap fillet](../../pilots/pole-mass/README.md) now pass. This brings the three families to 22 passes, 11 under review and three with insufficient language evidence. The table below records the earlier runs.
+**Retests** — [Thirteen mass-only cases](../../pilots/pole-mass/README.md) and [nine point classification cases](../../pilots/pole-points/README.md) now pass. These families have 31 passes, two thin caps under review and three cases with insufficient language evidence. The table below records the earlier runs.
 
 The [profile proof and controls](../../evidence/discovery/meridians/README.md)
 explain the elliptical meridian and its circular special case. All

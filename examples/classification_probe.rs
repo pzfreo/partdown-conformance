@@ -1,5 +1,10 @@
 //! Read-only checks for individual Springcraft point classification misses.
 //! This is separate from the Springcraft judge and assigns no score.
+#[path = "../worker/pole_mass.rs"]
+#[allow(dead_code)]
+mod pole_mass;
+#[path = "../worker/pole_points.rs"]
+mod pole_points;
 use quiddity::kernel::{classify::Classifier, read_step};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
@@ -11,6 +16,11 @@ use std::{
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut args = env::args().skip(1).collect::<Vec<_>>();
+    if let [mode, pilot, round] = args.as_slice()
+        && mode == "--sections"
+    {
+        return audit(pilot, round);
+    }
     let near = args.last().is_some_and(|v| v == "--near-cap");
     if near {
         args.pop();
@@ -219,7 +229,12 @@ fn intersection_samples(case: &Value) -> Vec<Sample> {
 // No compiler invocation. Keep the oracle on the review side of the boundary.
 fn b9_samples(id: &str) -> Vec<Sample> {
     use brep_conformance::{generate, oracle};
-    let case = generate::cases(1).into_iter().find(|c| c.id == id).unwrap();
+    static CASES: std::sync::OnceLock<Vec<generate::Case>> = std::sync::OnceLock::new();
+    let case = CASES
+        .get_or_init(|| generate::cases(1))
+        .iter()
+        .find(|c| c.id == id)
+        .unwrap();
     let bounds = oracle::overlap(
         oracle::bounds(&case.a).unwrap(),
         oracle::bounds(&case.b).unwrap(),
@@ -238,7 +253,12 @@ fn b9_samples(id: &str) -> Vec<Sample> {
 // change membership in the required axisymmetric result.
 fn cap_samples(id: &str, size: Option<f64>) -> Vec<Sample> {
     use brep_conformance::{generate, oracle};
-    let case = generate::cases(1).into_iter().find(|c| c.id == id).unwrap();
+    static CASES: std::sync::OnceLock<Vec<generate::Case>> = std::sync::OnceLock::new();
+    let case = CASES
+        .get_or_init(|| generate::cases(1))
+        .iter()
+        .find(|c| c.id == id)
+        .unwrap();
     assert!(case.exact.truth.is_none());
     let a = oracle::bounds(&case.a).unwrap();
     let b = oracle::bounds(&case.b).unwrap();
@@ -270,4 +290,56 @@ fn cap_samples(id: &str, size: Option<f64>) -> Vec<Sample> {
             (p, if inside { "In" } else { "Out" })
         })
         .collect()
+}
+
+fn audit(pilot: &str, round: &str) -> Result<(), Box<dyn std::error::Error>> {
+    println!("id,call,sha256,points,misses");
+    for (group, root) in [("pilot90", pilot), ("round90", round)] {
+        let ids = fs::read_to_string(format!("{root}/order.ids"))?;
+        let report: Value =
+            serde_json::from_slice(&fs::read(format!("results/{group}/record.json"))?)?;
+        let sessions = fs::read_dir(format!("{root}/session-1"))?
+            .map(|e| e.unwrap().path())
+            .collect::<Vec<_>>();
+        assert_eq!(sessions.len(), 1);
+        for name in ["points", "near"] {
+            let data: Value =
+                serde_json::from_slice(&fs::read(format!("results/pilot90/{name}.json"))?)?;
+            for item in data.as_array().unwrap() {
+                let id = item["id"].as_str().unwrap();
+                let Some(index) = ids.lines().position(|v| v == id) else {
+                    continue;
+                };
+                let case = &report["cases"][index];
+                assert_eq!(case["id"], id);
+                let call = item["call"].as_str().unwrap_or("0005");
+                let bytes = fs::read(sessions[0].join(format!("{index:05}/{call}/output.step")))?;
+                let hash: String = Sha256::digest(&bytes)
+                    .iter()
+                    .map(|b| format!("{b:02x}"))
+                    .collect();
+                assert_eq!(hash, item["sha256"]);
+                let p = read_step(&bytes).unwrap();
+                let c = Classifier::new(&p);
+                let s = pole_points::Sections::read(&p).unwrap_or_else(|| panic!("{id} {call}"));
+                let samples = if id.starts_with("spheroids-") {
+                    b9_samples(id)
+                } else {
+                    cap_samples(
+                        id,
+                        (name == "near").then(|| case["feature"]["size"].as_f64().unwrap()),
+                    )
+                };
+                let misses = samples
+                    .iter()
+                    .filter(|&&(point, expected)| {
+                        let state = pole_points::measured(Some(&s), point, c.classify(point));
+                        format!("{state:?}") != expected
+                    })
+                    .count();
+                println!("{id},{call},{hash},{},{misses}", samples.len());
+            }
+        }
+    }
+    Ok(())
 }

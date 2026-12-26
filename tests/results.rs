@@ -38,6 +38,7 @@ fn reviewed_outcomes_match_original_reports() {
             "straight",
             "visibility",
             "pole",
+            "point-retest",
         ] {
             let retry = dir.join(kind);
             if !retry.join("record.json").exists() {
@@ -87,7 +88,15 @@ fn reviewed_outcomes_match_original_reports() {
                         assert_eq!(case[key], new[key]);
                     }
                     assert_eq!(new["result"], "1e-7");
-                    assert_eq!(row[3], "pole/record.json");
+                    let source = if include_str!("../pilots/pole-points/selection.ids")
+                        .lines()
+                        .any(|s| s == id)
+                    {
+                        "point-retest/record.json"
+                    } else {
+                        "pole/record.json"
+                    };
+                    assert_eq!(row[3], source);
                 } else if dir.ends_with("round8") {
                     assert_eq!(case["outcome"], "unsupported");
                 } else if dir.join("outcomes-before-drawings.csv").is_file() {
@@ -1407,6 +1416,9 @@ fn spheroid_diagnostics_preserve_both_marks() {
             if group == "mass only" {
                 assert_eq!(&fields[3..5], &["pass", "Pass"]);
                 assert!(fields[5].ends_with("/pole/record.json"));
+            } else if group == "point failure" {
+                assert_eq!(&fields[3..5], &["pass", "Pass"]);
+                assert!(fields[5].ends_with("/point-retest/record.json"));
             } else {
                 assert_eq!(&fields[3..5], &["fail", "Under review"]);
             }
@@ -3221,5 +3233,42 @@ fn pole_pilots_preserve_the_inertia_refusals_and_repeat_all_mass_only_ids() {
     assert!(
         all.into_iter()
             .eq(include_str!("../pilots/pole-mass/expansion.ids").lines())
+    );
+}
+
+#[test]
+fn pole_sections_match_all_archived_witness_sets() {
+    let mut expected = BTreeMap::new();
+    for input in [
+        include_str!("../results/pilot90/points.json"),
+        include_str!("../results/pilot90/near.json"),
+    ] {
+        let rows: Vec<serde_json::Value> = serde_json::from_str(input).unwrap();
+        for row in rows {
+            let id = row["id"].as_str().unwrap().to_owned();
+            let call = row["call"].as_str().unwrap_or("0005").to_owned();
+            assert_eq!(row["occt_misses"], 0);
+            assert_eq!(row["points"], 4096);
+            assert!(expected.insert((id, call), row["sha256"].clone()).is_none());
+        }
+    }
+    assert_eq!(expected.len(), 20);
+    let mut ids = BTreeSet::new();
+    for row in include_str!("../pilots/pole-points/controls.csv")
+        .lines()
+        .skip(1)
+    {
+        let fields = row.split(',').collect::<Vec<_>>();
+        let [id, call, hash, "4096", "0"] = fields[..] else {
+            panic!("{row}")
+        };
+        assert_eq!(expected.remove(&(id.into(), call.into())).unwrap(), hash);
+        ids.insert(id);
+    }
+    assert!(expected.is_empty());
+    assert_eq!(ids.len(), 9);
+    assert!(
+        ids.into_iter()
+            .eq(include_str!("../pilots/pole-points/selection.ids").lines())
     );
 }
