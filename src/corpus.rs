@@ -271,8 +271,24 @@ impl Entry {
                 return Ok(());
             }
         }
-        if x.split.is_some() {
-            return self.unsupported("split");
+        if let Some((origin, normal)) = x.split {
+            self.request = "split".into();
+            self.shape(&mut d, &c.a, true)?;
+            self.add("base", d);
+            let plane = brep_conformance::model::Frame::along(origin, normal);
+            for (side, positive) in [("positive", true), ("negative", false)] {
+                let mut local = Document::default();
+                local.split_input(&plane, positive);
+                self.add(&format!("{side}-local"), local);
+                self.round_trip
+                    .insert(format!("{side}-local.part"), "base.part".into());
+                let mut world = Document::default();
+                world.placed_input(Document::to_world(&plane))?;
+                self.add(side, world);
+                self.round_trip
+                    .insert(format!("{side}.part"), format!("{side}-local.part"));
+            }
+            return Ok(());
         }
         if let Some(a) = &x.assembly {
             self.request = "assembly".into();

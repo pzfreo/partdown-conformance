@@ -34,6 +34,7 @@ enum Source {
     Boolean(Op, Rc<Source>, Rc<Source>),
     Edit(Rc<Source>, Feature),
     Import(String),
+    Split(String, Frame, bool),
     Placed(String, [[f64; 4]; 3]),
     // Keep the actual standalone recipe even when its previous build was empty.
     KnownEmpty(Rc<Source>),
@@ -67,6 +68,12 @@ impl Source {
             Self::Edit(s, f) => {
                 let stock = s.write(doc, input)?;
                 doc.edit(&stock, f)
+            }
+            Self::Split(text, plane, positive) => {
+                if input.replace(text).is_some() {
+                    return Err("multiple STEP inputs in a single document".into());
+                }
+                Ok(doc.split_input(plane, *positive))
             }
             Self::Import(text) | Self::Placed(text, _) => {
                 if input.is_some() {
@@ -721,6 +728,7 @@ impl Kernel for Compiler {
         if self.step_input {
             ops.push("read_step".into());
             ops.push("transform".into());
+            ops.push("split".into());
         }
         ops
     }
@@ -785,6 +793,18 @@ impl Kernel for Compiler {
             Export::Empty => Err(Refusal::unsupported("no STEP for empty set")),
             Export::Step { text, .. } | Export::Occt { text, .. } => Ok(text.clone()),
         }
+    }
+    fn split(&mut self, s: &Solid, origin: Point, normal: Point) -> R<(Solid, Solid)> {
+        if !self.step_input {
+            return Err(Refusal::unsupported("STEP placement disabled"));
+        }
+        let plane = Frame::along(origin, normal);
+        let stock = self.write_step(s)?;
+        let mut piece = |positive| {
+            let local = self.compile(Source::Split(stock.clone(), plane.clone(), positive))?;
+            self.transform(&local, Document::to_world(&plane))
+        };
+        Ok((piece(true)?, piece(false)?))
     }
     fn transform(&mut self, s: &Solid, matrix: [[f64; 4]; 3]) -> R<Solid> {
         if !self.step_input {

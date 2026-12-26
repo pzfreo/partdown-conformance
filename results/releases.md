@@ -10,7 +10,7 @@ Each [case](cases.csv) contributes once to the first table. Retests replace earl
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | display deviation checked | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | display enabled | 24 | 24 | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | elliptical axis crossing | 2 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
-| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 2265 | 1123 | 0 | 0 | 1142 | 0 | 1123 | 0 | 1142 | 0 | 0 | 24 |
+| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 2235 | 1123 | 0 | 0 | 1112 | 0 | 1123 | 0 | 1112 | 0 | 0 | 24 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | interference enabled | 30 | 30 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | normal queries enabled | 56 | 32 | 24 | 0 | 0 | 0 | 32 | 0 | 24 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | oriented membership | 9 | 9 | 0 | 0 | 0 | 0 | 9 | 0 | 0 | 0 | 0 | 0 |
@@ -22,6 +22,7 @@ Each [case](cases.csv) contributes once to the first table. Retests replace earl
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | rim visibility measured | 12 | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | section enabled | 17 | 17 | 0 | 0 | 0 | 0 | 17 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | spindle membership | 17 | 17 | 0 | 0 | 0 | 0 | 17 | 0 | 0 | 0 | 0 | 0 |
+| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | split in plane coordinates | 30 | 30 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | standalone matrix placement | 40 | 27 | 0 | 0 | 13 | 0 | 27 | 0 | 13 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | straight section intervals | 9 | 9 | 0 | 0 | 0 | 0 | 9 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | trimmed ray sections | 17 | 17 | 0 | 0 | 0 | 0 | 17 | 0 | 0 | 0 | 0 | 0 |
@@ -494,7 +495,7 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | spheroids | 2 | partup 0.2.5 / Quiddity 0.7.3 | pole quadrature and membership | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | spline-prisms | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 60 | 0 | 0 | 0 | 60 | 0 | 0 | 0 | 60 | 0 | 0 | 0 |
 | spline-prisms-low-degree | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 9 | 0 | 0 | 0 | 9 | 0 | 0 | 0 | 9 | 0 | 0 | 0 |
-| splits | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 30 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 30 | 0 | 0 | 0 |
+| splits | 2 | partup 0.2.5 / Quiddity 0.7.3 | split in plane coordinates | 30 | 30 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
 | stacked-boxes | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 20 | 20 | 0 | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 | 0 |
 | steinmetz | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 20 | 20 | 0 | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 | 0 |
 | step-corpus | 2 | partup 0.2.5 / Quiddity 0.7.3 | retest | 30 | 30 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |

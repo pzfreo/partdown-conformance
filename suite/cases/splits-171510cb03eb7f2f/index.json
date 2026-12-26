@@ -2,7 +2,15 @@
   "external_input": null,
   "family": "splits",
   "id": "splits-171510cb03eb7f2f",
-  "programs_and_springcraft_alternatives": {},
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "cone -> revolve"
+    ],
+    "negative-local.part": [],
+    "negative.part": [],
+    "positive-local.part": [],
+    "positive.part": []
+  },
   "request": "split",
   "requested_plane": {
     "normal": [
@@ -16,7 +24,12 @@
       -3.087239943026026
     ]
   },
-  "round_trip": {},
+  "round_trip": {
+    "negative-local.part": "base.part",
+    "negative.part": "negative-local.part",
+    "positive-local.part": "base.part",
+    "positive.part": "positive-local.part"
+  },
   "test": "queries/split-by-a-plane",
-  "unsupported": "no direct split mapping"
+  "unsupported": null
 }

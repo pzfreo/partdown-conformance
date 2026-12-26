@@ -37,6 +37,8 @@ fn main() {
             "normal queries enabled"
         } else if record.contains("/assembly/") {
             "interference enabled"
+        } else if record.contains("/plane/") {
+            "split in plane coordinates"
         } else if record.contains("/rigid/") {
             "standalone matrix placement"
         } else if record.contains("/main30aa/") {

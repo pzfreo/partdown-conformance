@@ -46,6 +46,7 @@ fn reviewed_outcomes_match_original_reports() {
             "clipped",
             "axis",
             "rigid",
+            "plane",
             "main30aa",
         ] {
             let retry = dir.join(kind);
@@ -117,6 +118,11 @@ fn reviewed_outcomes_match_original_reports() {
                     } else {
                         assert_eq!(row[2], "PartUp issue");
                         assert_eq!(row[3], "../main30aa.md");
+                    }
+                } else if case["family"] == "splits" {
+                    assert_eq!(case["outcome"], "unsupported");
+                    for key in ["a", "b", "test", "family"] {
+                        assert_eq!(case[key], new[key]);
                     }
                 } else if row[3] == "axis/record.json" {
                     assert_eq!(case["outcome"], "unsupported");
@@ -1157,23 +1163,81 @@ fn historical_translation_groups_have_direct_programs() {
 
 #[test]
 fn oblique_split_probes_stay_out_of_standard_programs() {
+    use sha2::{Digest, Sha256};
+    let mut files = BTreeSet::new();
+    for line in include_str!("../pilots/split/sources.csv").lines().skip(1) {
+        let fields: Vec<_> = line.split(',').collect();
+        let [id, stem, part, step] = fields[..] else {
+            panic!("{line}")
+        };
+        let bytes = fs::read(format!("suite/cases/{id}/{stem}.part")).unwrap();
+        let hash: String = Sha256::digest(bytes)
+            .iter()
+            .map(|x| format!("{x:02x}"))
+            .collect();
+        assert_eq!(hash, part);
+        assert_eq!(step.len(), 64);
+        assert!(step.bytes().all(|x| x.is_ascii_hexdigit()));
+        assert!(files.insert((id.to_owned(), stem.to_owned())));
+    }
+    let mut pilots = recorded_cases("../pilots/split");
+    assert_eq!(pilots.len(), 9);
     let mut count = 0;
-    for row in fs::read_to_string("suite/inventory.csv").unwrap().lines() {
-        let mut fields = row.split(',');
-        let id = fields.next().unwrap();
-        if fields.next() != Some("splits") {
-            continue;
-        }
+    for row in ["pilot70/plane", "round70/plane"]
+        .into_iter()
+        .flat_map(recorded_cases)
+    {
+        let id = row["id"].as_str().unwrap();
         let path = Path::new("suite/cases").join(id);
         let index: serde_json::Value =
             serde_json::from_slice(&fs::read(path.join("index.json")).unwrap()).unwrap();
-        let n: [f64; 3] =
-            serde_json::from_value(index["requested_plane"]["normal"].clone()).unwrap();
+        let plane = &index["requested_plane"];
+        let n: [f64; 3] = serde_json::from_value(plane["normal"].clone()).unwrap();
         assert!(n.iter().filter(|&&x| x != 0.).count() > 1);
-        assert_eq!(fs::read_dir(path).unwrap().count(), 1);
+        let vector = |v: &serde_json::Value| {
+            let xyz: [f64; 3] = serde_json::from_value(v.clone()).unwrap();
+            format!("[{}]", xyz.map(|x| x.to_string()).join(", "))
+        };
+        let frame = format!(
+            "place(origin: {}, z: {}, x:",
+            vector(&plane["origin"]),
+            vector(&plane["normal"])
+        );
+        assert!(files.remove(&(id.to_owned(), "base".into())));
+        assert_eq!(fs::read_dir(&path).unwrap().count(), 6);
+        for (side, half) in [("positive", 1), ("negative", 0)] {
+            let local = format!("{side}-local");
+            assert!(files.remove(&(id.to_owned(), local.clone())));
+            assert!(files.remove(&(id.to_owned(), side.to_owned())));
+            let part = fs::read_to_string(path.join(format!("{local}.part"))).unwrap();
+            assert!(part.contains(&frame), "{id}");
+            assert!(part.contains(&format!("split(by: xy(0), half: {half})")));
+            assert!(!part.contains("split(by: place"));
+            assert_eq!(index["round_trip"][format!("{local}.part")], "base.part");
+            assert_eq!(
+                index["round_trip"][format!("{side}.part")],
+                format!("{local}.part")
+            );
+        }
+        assert_eq!(row["outcome"], "pass");
+        assert_eq!(row["result"], "1e-7");
+        let checks = row["checks"].as_array().unwrap();
+        assert_eq!(checks.len(), 3);
+        assert!(
+            checks
+                .iter()
+                .all(|v| v["ok"] == true && v["clause"] == "B34")
+        );
+        for side in &checks[1..] {
+            assert_eq!(side["counts"][0]["got"], 0);
+        }
+        if let Some(i) = pilots.iter().position(|p| p["id"] == id) {
+            assert_eq!(pilots.swap_remove(i)["checks"], row["checks"]);
+        }
         count += 1;
     }
     assert_eq!(count, 30);
+    assert!(pilots.is_empty() && files.is_empty());
 }
 
 #[test]
@@ -3872,4 +3936,36 @@ fn standalone_motions_keep_the_stock_and_require_both_b25_checks() {
     }
     assert_eq!(counts, [27, 5, 8]);
     assert!(sources.is_empty() && pilot.is_empty());
+}
+
+#[test]
+fn both_spherical_split_volumes_match_the_oriented_cap_formula() {
+    let mut count = 0;
+    for row in ["pilot70/plane", "round70/plane"].into_iter().flat_map(recorded_cases) {
+        if row["a"]["kind"] != "sphere" {
+            continue;
+        }
+        let id = row["id"].as_str().unwrap();
+        let file = format!("suite/cases/{id}/index.json");
+        let index: serde_json::Value = serde_json::from_slice(&fs::read(file).unwrap()).unwrap();
+        let plane = &index["requested_plane"];
+        let point = |v: &serde_json::Value| serde_json::from_value::<[f64; 3]>(v.clone()).unwrap();
+        let center = point(&row["a"]["frame"]["origin"]);
+        let origin = point(&plane["origin"]);
+        let normal = point(&plane["normal"]);
+        let r = row["a"]["radius"].as_f64().unwrap();
+        let d: f64 = (0..3).map(|k| (center[k] - origin[k]) * normal[k]).sum();
+        assert!(d.abs() < r);
+        let detail = row["checks"][0]["detail"].as_str().unwrap();
+        let words: Vec<_> = detail.split_whitespace().collect();
+        assert_eq!((words[0], words[2], words[4]), ("pieces", "and", "of"));
+        for (word, height) in [(words[1], r + d), (words[3], r - d)] {
+            let cap = std::f64::consts::PI * height.powi(2) * (r - height / 3.);
+            let measured = word.parse::<f64>().unwrap();
+            // B34 prints the two volumes to nine decimal places in mm³.
+            assert!((cap - measured).abs() < 1e-9, "{id} {cap} {measured}");
+        }
+        count += 1;
+    }
+    assert_eq!(count, 8);
 }

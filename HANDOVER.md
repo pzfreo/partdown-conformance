@@ -1,5 +1,26 @@
 # Handover
 
+## Oblique splits, 26 December 2026 UTC
+
+All [30 split requests](results/pilot70/README.md#split-in-plane-coordinates)
+now pass on tagged PartUp 0.2.5 and Quiddity 0.7.3. Springcraft's
+Frame::along supplies the basis for two native splits on the original
+stock in plane coordinates. The worker uses placement on STEP import to
+return each piece to world coordinates. Enable --step-input and --cylinder.
+The rejected direct plane argument remains isolated. Nine pilots and
+the two original round 70 groups agree, with 150 matched inputs and
+exports, 120 exact STEP handoffs and zero misplaced points. The extra
+analytic test confirmed both cap volumes on all eight spheres.
+
+The mixed-build ledger now has 3,719 passes (71.29%), seven PartUp issue
+IDs and 1,491 B cases across 149 families. All cases passed in 296
+families. There are 20,394 primary files, including partial inputs.
+Offline verification matched both batches and all 27 separate Partdown 3
+probes. 85 tests passed plus the new cap check, with two ignored. Use
+VERIFY_IN_BATCHES=1 bash verify.sh for small filesystems. Next check
+whether any outstanding B cases depend on a coordinate restriction for
+an otherwise evidenced operation. Keep the separate Partdown 3 hold below.
+
 ## Standalone rigid motions, 26 December 2026 UTC
 
 The static exporter had rejected all 40 transformations as one group.

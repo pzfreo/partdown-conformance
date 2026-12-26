@@ -1,5 +1,8 @@
 # Edge selections and oblique splits
 
+> All 30 splits now pass. See [split in plane coordinates](#split-in-plane-coordinates).
+> The original results and the rejected syntax probes remain below.
+
 The standard pilot uses three IDs each from chamfering a post foot on a
 ball, filleting every edge of a convex polyhedron and splitting by a
 plane. The two edge groups use the supplied points. The split group
@@ -58,3 +61,62 @@ are unsupported on the standard path and carry label B.
 limits PartUp splits to principal planes with an optional signed offset.
 That resolves the implementation question. A general Partdown 2 language
 restriction remains unestablished, so retain B for these 30 requests.
+
+## Split in plane coordinates
+
+26 December 2026 UTC. All 30 splits pass on tagged PartUp 0.2.5 and
+Quiddity 0.7.3. The earlier tests attempted a frame directly inside
+`split`. The [Partdown 2 reference](https://github.com/pzfreo/partup/blob/1c9884b5c9ca3851a5b67282f9b3f691965f129f/docs/guide/partdown-2/reference/features.md#L202-L216)
+(25 December 2026, Apache-2.0, rechecked 26 December) defines half 1 as
+positive and half 0 as negative on a principal plane. The [import
+evidence](../../evidence/discovery/placements/README.md) independently
+establishes how to express the stock in a different coordinate frame.
+
+Springcraft supplies a point o, unit normal n and the
+[Frame::along](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/protocol/src/model.rs#L120-L139)
+basis F with third column n. Partdown imports the stock in that frame.
+For any point p the local coordinates are q = Fᵀ(p − o). Its local height
+is exactly n · (p − o). Splitting at local xy(0) therefore uses the requested
+plane and sign. The last import of each branch maps back by p = Fq + o.
+The compiler performs both coordinate changes and the actual split.
+There is no constructed cutting tool or alteration of the judge's samples.
+
+| Program | STEP input | Operation |
+|---|---|---|
+| base.part | None | Build the original stock |
+| positive-local.part | base | Import in plane coordinates and split with half 1 |
+| positive.part | positive-local | Restore world coordinates |
+| negative-local.part | base | Import in the same frame and split with half 0 |
+| negative.part | negative-local | Restore world coordinates |
+
+The [nine pilots](../../pilots/split/record.json) were the first, middle
+and last sorted IDs for spheres, cylinders and tori. The [first three](plane/record.json)
+and [remaining 27](../round70/plane/record.json) follow the earlier batch
+boundaries for accounting. They cover eight spheres, seven cylinders,
+four tori, seven cones and four boxes. The [original B34 judge](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/run.rs#L3029-L3091)
+found zero misplaced points in 245,760 checks across both sides.
+Maximum absolute volume imbalance was below 1.71 × 10⁻¹³ mm³.
+All [150 sources and exports](../../pilots/split/sources.csv) are pinned,
+including byte comparisons for 120 STEP handoffs. This establishes these
+30 nonempty pairs only. Empty pieces need their own evidence.
+
+~~~sh
+cargo build --release --locked --bins
+work=$(mktemp -d)
+flags=(--step-input --cylinder --normals --closest)
+target/release/partdown-corpus run pilots/split/selection.ids "$work/nine" "${flags[@]}"
+for batch in pilot70 round70; do
+  target/release/partdown-corpus run "results/$batch/plane/selection.ids" "$work/run-$batch" "${flags[@]}"
+done
+bash pilots/split/check.sh "$work/run" | cmp - pilots/split/sources.csv
+python3 build.py splits-04ba9c05c1e9786f positive.part "$work/positive"
+cmp "$work/positive/output.step" "$work"/run-pilot70/session-1/*/00000/0003/output.step
+~~~
+
+An additional offline check derives both volumes independently for the
+eight sphere cases. For sphere centre c and radius r, set d = n · (c − o).
+The heights are r + d for the positive cap and r − d for the negative cap.
+Integrating circular areas π(r² − z²) from r − h to r gives
+πh²(r − h/3). All 16 values agree to within 10⁻⁹ mm³ with the nine-decimal
+volumes in B34. Run `cargo test --release --locked --test results both_spherical_split`.
+This checks the sign convention in addition to the sum.

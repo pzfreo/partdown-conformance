@@ -42,6 +42,7 @@ fn main() {
             "clipped/record.json",
             "axis/record.json",
             "rigid/record.json",
+            "plane/record.json",
             "main30aa/record.json",
         ] {
             if !dir.join(file).exists() {

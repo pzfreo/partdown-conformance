@@ -479,6 +479,22 @@ impl Document {
         )))
     }
 
+    /// Use Springcraft's plane basis for both the STEP import and its inverse.
+    /// Local height is dot(p - origin, normal), so half 1 is returned first.
+    pub fn split_input(&mut self, plane: &Frame, positive: bool) -> String {
+        self.feature(format!(
+            "import(\"input.step\", origin: place(origin: {}, z: {}, x: {}))",
+            vector(plane.origin),
+            vector(plane.z),
+            vector(plane.x)
+        ));
+        self.feature(format!("split(by: xy(0), half: {})", u8::from(positive)))
+    }
+
+    pub fn to_world(plane: &Frame) -> [[f64; 4]; 3] {
+        [0, 1, 2].map(|i| [plane.x[i], plane.y[i], plane.z[i], plane.origin[i]])
+    }
+
     fn sketch(
         &mut self,
         profile: &Profile,
