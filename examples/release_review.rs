@@ -29,7 +29,10 @@ fn main() {
         assert!(ids.insert(id));
         let selection = if matches!(
             record,
-            "pilot44/retest/record.json" | "round44/retest/record.json"
+            "pilot24/retest/record.json"
+                | "round24/retest/record.json"
+                | "pilot44/retest/record.json"
+                | "round44/retest/record.json"
         ) {
             "normal queries enabled"
         } else if record.contains("/retest/") {

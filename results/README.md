@@ -79,7 +79,8 @@ and placed revolutions in those selections. Rounds 34–135 add 2,672 cases on 0
 The [normal-enabled retest](pilot44/README.md#normal-enabled-retest) of
 30 cases supersedes 24 original passes with Q7 failures and confirms six
 equal-section passes. The varying lofts remain B pending language evidence.
-The 2,300 earlier IDs outside the retest retain
+The [tight-chain retests](pilot24/README.md) confirmed 26 passes on 0.2.5.
+The 2,274 earlier IDs outside these retests retain
 their 0.2.4 assessments. This is a mixed-version ledger.
 
 The original selections use [the pilot toolchain](pilot/README.md).
@@ -129,7 +130,7 @@ presuming the cause. Timings are incidental and vary across machines.
 | [Pilot 21](pilot21/selection.ids) and [expansion](round21/selection.ids) | Drilled plates, flush bores and islands | 9 + 51 |
 | [Pilot 22](pilot22/selection.ids) and [expansion](round22/selection.ids) | Combined calls, top loops after corners and chamfer edges | 9 + 51 |
 | [Pilot 23](pilot23/selection.ids) and [expansion](round23/selection.ids) | Cuts through fillets, adjacent chamfers and L-shaped unions | 9 + 51 |
-| [Pilot 24](pilot24/selection.ids) and [expansion](round24/selection.ids) | Mixed corners, tight fillet chains and rounded boxes | 9 + 51 |
+| [Pilot 24](pilot24/selection.ids) and [expansion](round24/selection.ids) | [Mixed corners, tight fillet chains and rounded boxes](pilot24/README.md) | 9 + 51 |
 | [Pilot 25](pilot25/selection.ids) and [expansion](round25/selection.ids) | Steinmetz intersections, near intersections and sphere clusters | 9 + 55 |
 | [Pilot 26](pilot26/selection.ids) and [expansion](round26/selection.ids) | Opened L prisms, pattern rims and limiting fillet radii | 9 + 51 |
 | [Pilot 27](pilot27/selection.ids) and [expansion](round27/selection.ids) | [Conic, face and G2 blends](../evidence/blend-gaps.md#round-27) | 9 + 63 |

@@ -1,5 +1,14 @@
 # Handover
 
+## Normal-enabled tight fillet chains, 26 December 2026 UTC
+
+All [nine pilots and 17 follow-ups](results/pilot24/README.md) passed.
+All 20 tight chains now have positive Q11 and Q13 results. Six controls
+also passed. The release split is 2,274 on 0.2.4 and 2,943 on 0.2.5.
+The original assessments remain archived. Offline verification passed
+64 tests with two ignored and matched the full source inventory and
+18 separate version 3 probes. No change to reviewed or raw totals.
+
 ## Offline verification workspace, 26 December 2026 UTC
 
 The filesystem exhausted its file entries while regenerating the suite.

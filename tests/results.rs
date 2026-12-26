@@ -55,11 +55,12 @@ fn reviewed_outcomes_match_original_reports() {
             if let Some(new) = latest.remove(id) {
                 if dir.ends_with("round8") {
                     assert_eq!(case["outcome"], "unsupported");
-                } else if dir.ends_with("pilot44") || dir.ends_with("round44") {
+                } else if dir.join("outcomes-before-normals.csv").is_file() {
                     assert_eq!(case["outcome"], "pass");
                     assert_eq!(case["family"], new["family"]);
                     assert_eq!(case["a"], new["a"]);
                     assert_eq!(case["b"], new["b"]);
+                    assert_eq!(case["feature"], new["feature"]);
                     let prior =
                         fs::read_to_string(dir.join("outcomes-before-normals.csv")).unwrap();
                     assert!(
@@ -2394,4 +2395,79 @@ fn loft_retests_check_every_original_outline_on_the_same_exports() {
     }
     assert!(outlines.is_empty());
     assert_eq!(counts, [6, 408, 11, 13]);
+}
+
+#[test]
+fn normal_retests_complete_the_tight_chain_scans() {
+    use sha2::{Digest, Sha256};
+    let mut inputs = BTreeSet::new();
+    for line in include_str!("../results/pilot24/sources.csv")
+        .lines()
+        .skip(1)
+    {
+        let fields: Vec<_> = line.split(',').collect();
+        let [id, call, file, hash, step] = fields[..] else {
+            panic!("{line}")
+        };
+        assert!(matches!(
+            (call, file),
+            ("0001", "base.part") | ("0002", "edit.part")
+        ));
+        let source = fs::read(format!("suite/cases/{id}/{file}")).unwrap();
+        let actual: String = Sha256::digest(&source)
+            .iter()
+            .map(|b| format!("{b:02x}"))
+            .collect();
+        assert_eq!(hash, actual);
+        assert!(step.len() == 64 && step.bytes().all(|c| c.is_ascii_hexdigit()));
+        assert!(inputs.insert((id.to_owned(), file)));
+    }
+    let mut counts = [0usize; 4];
+    for batch in ["pilot24", "round24"] {
+        let original = recorded_cases(batch);
+        for case in recorded_cases(&format!("{batch}/retest")) {
+            let id = case["id"].as_str().unwrap();
+            let old = original.iter().find(|c| c["id"] == id).unwrap();
+            assert_eq!(case["result"], "1e-7");
+            for name in ["base.part", "edit.part"] {
+                assert!(inputs.remove(&(id.to_owned(), name)));
+            }
+            if case["family"] != "fillet-chains-tight" {
+                counts[0] += 1;
+                continue;
+            }
+            counts[1] += 1;
+            let mut points = 0;
+            for clause in ["Q11", "Q13"] {
+                let check = |c: &serde_json::Value| {
+                    c["checks"]
+                        .as_array()
+                        .unwrap()
+                        .iter()
+                        .find(|v| v["clause"] == clause)
+                        .unwrap()
+                        .clone()
+                };
+                assert_eq!(check(old)["ran"], false);
+                let current = check(&case);
+                assert_eq!(current["ok"], true);
+                let words: Vec<_> = current["detail"]
+                    .as_str()
+                    .unwrap()
+                    .split_whitespace()
+                    .collect();
+                assert_eq!(words[0], "0");
+                if clause == "Q11" {
+                    counts[2] += words[3].parse::<usize>().unwrap();
+                    assert_eq!(words[5], "0");
+                    points = words[7].parse::<usize>().unwrap();
+                } else {
+                    assert_eq!(points, words[2].parse::<usize>().unwrap());
+                    counts[3] += points;
+                }
+            }
+        }
+    }
+    assert_eq!(counts, [6, 20, 78493, 12446]);
+    assert!(inputs.is_empty());
 }

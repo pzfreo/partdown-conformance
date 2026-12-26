@@ -4,9 +4,9 @@ Each [case](cases.csv) contributes once to the first table. Retests replace earl
 
 | Family | Partdown | Worker | Selection | IDs | Raw pass | Fail | Refused | Unsupported | Timeout | Reviewed pass | PartUp issue | B | Pending | Also tried v3 |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| All families | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 2300 | 1958 | 3 | 0 | 339 | 0 | 1958 | 0 | 339 | 3 | 3 |
+| All families | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 2274 | 1932 | 3 | 0 | 339 | 0 | 1932 | 0 | 339 | 3 | 3 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 2642 | 1123 | 53 | 56 | 1404 | 6 | 1123 | 65 | 1396 | 58 | 15 |
-| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | normal queries enabled | 30 | 6 | 24 | 0 | 0 | 0 | 6 | 0 | 24 | 0 | 0 |
+| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | normal queries enabled | 56 | 32 | 24 | 0 | 0 | 0 | 32 | 0 | 24 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | retest | 245 | 216 | 0 | 29 | 0 | 0 | 216 | 29 | 0 | 0 | 0 |
 
 B means the public evidence leaves the question open. The [review](README.md) explains the loft failures held in B and the compiler issues with raw unsupported marks.
@@ -150,7 +150,7 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | fillet-analytic-pairs-ring-ring | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 2 | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 0 |
 | fillet-analytic-pairs-sphere-sphere | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
 | fillet-chains | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 24 | 24 | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
-| fillet-chains-tight | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 20 | 20 | 0 | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 |
+| fillet-chains-tight | 2 | partup 0.2.5 / Quiddity 0.7.3 | normal queries enabled | 20 | 20 | 0 | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 |
 | fillet-conic | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 24 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 24 | 0 | 0 |
 | fillet-convexity-flips-along-an-edge | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 4 | 0 | 0 |
 | fillet-corner-radius-equals-round | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 12 | 8 | 4 | 0 | 0 | 0 | 8 | 0 | 0 | 4 | 0 |
@@ -194,7 +194,8 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | fillet-lens-tip-edges-alone | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 8 | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 |
 | fillet-limits | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 20 | 20 | 0 | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 |
 | fillet-loft-caps | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 4 | 0 | 0 |
-| fillet-mixed-corners | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 20 | 20 | 0 | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 |
+| fillet-mixed-corners | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 17 | 17 | 0 | 0 | 0 | 0 | 17 | 0 | 0 | 0 | 0 |
+| fillet-mixed-corners | 2 | partup 0.2.5 / Quiddity 0.7.3 | normal queries enabled | 3 | 3 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
 | fillet-onto-an-earlier-round-prism | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 12 | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 0 |
 | fillet-onto-an-earlier-round-short-side | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 12 | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 0 |
 | fillet-onto-an-earlier-round-turned | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 12 | 11 | 1 | 0 | 0 | 0 | 11 | 0 | 0 | 1 | 0 |
@@ -409,7 +410,8 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | revolutions | 2 | partup 0.2.5 / Quiddity 0.7.3 | retest | 23 | 23 | 0 | 0 | 0 | 0 | 23 | 0 | 0 | 0 | 0 |
 | rod-nodes | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 16 | 16 | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 0 |
 | rods-a-hair-apart | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 10 | 10 | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 0 | 0 |
-| rounded-boxes | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 20 | 20 | 0 | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 |
+| rounded-boxes | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 17 | 17 | 0 | 0 | 0 | 0 | 17 | 0 | 0 | 0 | 0 |
+| rounded-boxes | 2 | partup 0.2.5 / Quiddity 0.7.3 | normal queries enabled | 3 | 3 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
 | rounded-prisms | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 24 | 24 | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
 | scaled | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 40 | 40 | 0 | 0 | 0 | 0 | 40 | 0 | 0 | 0 | 0 |
 | seams-poles | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 35 | 35 | 0 | 0 | 0 | 0 | 35 | 0 | 0 | 0 | 0 |
