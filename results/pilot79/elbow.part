@@ -1,0 +1,8 @@
+partdown 2
+part "Elbow tray" {
+  sketch plan on xy {
+    outline = path([0, 0], line([30, 0]), line([30, 10]), line([15, 10]), arc([10, 15], through: [12, 11]), line([10, 30]), line([0, 30]))
+  }
+  stock = extrude(plan, 8)
+  tray = shell(open: stock.near([5, 5, 8]), wall: 1)
+}

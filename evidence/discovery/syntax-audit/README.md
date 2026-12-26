@@ -122,10 +122,14 @@ earlier C cases and 42 later C profiles are distinct IDs. They supplied
 89 complete program sets and ten additional stocks. There is no
 confirmed A in this review.
 
-The remaining 936 untested IDs with an incomplete or missing translation
-still need individual triage. These are outside the counts above. The
-source inventory reports 3,384 IDs with primary programs. This is a
-source availability figure, not a language expressivity percentage.
+Through round 83, [16 repeated-vertex cases](../../../results/pilot82/README.md)
+bring B to 937. These have programs, but the public evidence does not
+settle how a sketch treats material regions meeting at a point.
+[Single-bend sweeps](../../../results/pilot77/README.md) and [terminal
+bends](../../../results/pilot81/README.md) added 21 complete program sets.
+The inventory now has 3,405 IDs with primary programs. Among 1,275
+untested IDs, 360 have primary programs, 282 have partial programs and
+633 still have none. The last two groups need individual triage.
 
 ## Argument review and version separation, 25 December 2026 UTC
 

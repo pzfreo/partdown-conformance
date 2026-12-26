@@ -1,5 +1,30 @@
 # Handover
 
+## Rounds 79–83, 26 December 2026 UTC
+
+The [ledger](results/README.md) covers 3,942 IDs with 2,898 reviewed
+passes, 75 compiler issues, 937 B and 32 pending. Of 1,275 untested,
+360 have primary programs, 282 have partial programs and 633 have none.
+Mixed PartUp 0.2.4 and 0.2.5. No full run, CI or push.
+
+* [Shell limits](results/pilot79/README.md) and [frustums](results/pilot83/README.md)
+  added 18 planar opening refusals to PartUp #101 with original controls.
+* [Invalid requests](results/pilot80/README.md) passed all 24 required
+  refusals after correcting a narrow loft diagnostic mapping. Preserve
+  the initial nine separately.
+* [Terminal sweeps](results/pilot81/README.md) supplied 40 programs for
+  five more IDs. Both independent controls failed on 0.2.5. Filed
+  [PartUp #102](https://github.com/pzfreo/partup/issues/102). Nineteen
+  general sweeps still have multiple bends. The horn B26 mark stays a
+  failure despite the confirmed extra Quiddity hit on the saved union.
+* [Point contacts](results/pilot82/README.md) add 16 B cases pending
+  evidence about repeated vertices. The tangent cylinder cavity remains
+  under review. Both readers raise issues on the same STEP.
+
+Next use the remaining translated groups, including box-past-cylinder-top,
+shaft-off-bore and many-holes. Investigate the 19 multi-bend requests
+against evidence for varying radii. Preserve both version ledgers.
+
 ## Through round 78, 26 December 2026 UTC
 
 [Round 78](results/pilot78/README.md) adds 14 passes and 23 refusals

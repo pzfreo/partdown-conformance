@@ -2,25 +2,26 @@
 
 ## Current position
 
-**3,832 assessed cases, including 231 complete families, six tangent-to-axis cases and six general sweeps.** All cases passed in
-138 families. The [family table](families.csv) accounts for every ID,
-including the 1,385 still untested. Rebuild with
+**3,942 assessed cases, including 245 complete families, six tangent-to-axis cases and 11 general sweeps.** All cases passed in
+145 families. The [family table](families.csv) accounts for every ID,
+including the 1,275 still untested. Rebuild with
 `cargo run --locked --release --example status >results/families.csv`.
 These selections are deliberate and cannot predict the full-suite score.
 
 | Reviewed outcome | Cases | Evidence |
 |---|---:|---|
-| Pass | 2,829 | Original checks including required and permitted refusals |
-| PartUp issue | 52 | Three reproducible limitations |
+| Pass | 2,898 | Original checks including required and permitted refusals |
+| PartUp issue | 75 | Four reproducible limitations |
 | A - Documented language limit | 0 | Requires affirmative evidence excluding the operation |
-| B - No public evidence either way | 921 | [Case groups and missing semantics](../evidence/discovery/syntax-audit/README.md) |
-| C - Translator gap | 0 | [99 profile or constructor gaps resolved](../evidence/discovery/syntax-audit/README.md#distinguishing-evidence-from-coverage). After [16 sweep translations](pilot77/README.md), 920 incomplete translations await triage. |
-| Under review | 30 | Two near-coincident boxes, 17 classification disagreements, seven unresolved revolutions and four volume timeouts |
+| B - No public evidence either way | 937 | [Case groups and missing semantics](../evidence/discovery/syntax-audit/README.md) |
+| C - Translator gap | 0 | [99 profile or constructor gaps resolved](../evidence/discovery/syntax-audit/README.md#distinguishing-evidence-from-coverage). After [16 single-bend](pilot77/README.md) and [five terminal sweep translations](pilot81/README.md), 915 incomplete translations await triage. |
+| Under review | 32 | Two near-coincident boxes, 17 classification disagreements, seven unresolved revolutions, four volume timeouts, one ray disagreement and one tangent void |
 
 | PartUp issue | Affected IDs |
 |---|---:|
 | [#97 Shell opening](https://github.com/pzfreo/partup/issues/97) | 24 |
-| [#101 Bored and filleted caps](https://github.com/pzfreo/partup/issues/101) | 23 |
+| [#101 Planar shell openings](https://github.com/pzfreo/partup/issues/101) | 41 |
+| [#102 Terminal bends](https://github.com/pzfreo/partup/issues/102) | 5 |
 | [#96 Empty intermediate Booleans](https://github.com/pzfreo/partup/issues/96) | 5 |
 
 A, B and C describe reviewed requests. The inventory's `unsupported`
@@ -28,10 +29,10 @@ column records the first serializer obstacle. Some requests there are
 still untested. A missing program alone assigns no label. Raw Springcraft
 verdicts remain unchanged, including the 24 raw loft passes reviewed as B.
 
-The latest raw marks are 2,853 passes, 26 failures, four timeouts, 897 unsupported
-and 52 refused. [PartUp 0.2.5](partup-025.md) passed 216 of the 245
+The latest raw marks are 2,922 passes, 28 failures, four timeouts, 913 unsupported
+and 75 refused. [PartUp 0.2.5](partup-025.md) passed 216 of the 245
 previous compiler issue cases, including all STEP imports, parallel lofts
-and placed revolutions in those selections. Rounds 34–78 add 1,287 cases on 0.2.5.
+and placed revolutions in those selections. Rounds 34–83 add 1,397 cases on 0.2.5.
 Of the raw passes, 24 [smooth lofts](pilot44/README.md) have measurable
 creases at interior sections. Q11 was skipped. These cases remain in
 group B pending evidence for smooth interpolation.
@@ -140,6 +141,11 @@ presuming the cause. Timings are incidental and vary across machines.
 | [Pilot 76](pilot76/selection.ids) and [expansion](round76/selection.ids) | Valley walls, leaning cylinders and bores | 9 + 9 |
 | [Pilot 77](pilot77/README.md) and [expansion](round77/selection.ids) | Single-bend sweeps and bend limits | 9 + 7 |
 | [Pilot 78](pilot78/README.md) and [expansion](round78/selection.ids) | Shells after fillets, multiple openings and steps | 9 + 28 |
+| [Pilot 79](pilot79/README.md) and [expansion](round79/selection.ids) | Shell limits and inside corners | 9 + 13 |
+| [Pilot 80](pilot80/README.md) and [expansion](round80/selection.ids) | Excessive fillets and reversed loft sections | 9 + 15 |
+| [Pilot 81](pilot81/README.md) and [expansion](round81/selection.ids) | Tori and terminal sweeps | 9 + 12 |
+| [Pilot 82](pilot82/README.md) and [expansion](round82/selection.ids) | Point contact and tangent cavities | 9 + 16 |
+| [Pilot 83](pilot83/README.md) and [expansion](round83/selection.ids) | Frustum shells and repeated bores | 9 + 9 |
 
 Round 44 corrected a [loop-order translation error](pilot44/README.md).
 All eight holed sections passed after correction. Rounds 45–65 document

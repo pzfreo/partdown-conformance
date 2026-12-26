@@ -1,0 +1,5 @@
+partdown 2
+part "Tangent end" {
+  sketch plan on xy { profile = circle(r: 1) }
+  stock = sweep(plan, along: [[0, 0, 0], [0, 0, 15], [5, 0, 15]], bend: 5)
+}

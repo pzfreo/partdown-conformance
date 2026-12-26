@@ -1,0 +1,7 @@
+partdown 2
+part "Point contact" {
+  sketch plan on xy {
+    outline = path([0, 0], line([4, 0]), line([4, 4]), line([8, 4]), line([8, 8]), line([4, 8]), line([4, 4]), line([0, 4]))
+  }
+  stock = extrude(plan, 4)
+}

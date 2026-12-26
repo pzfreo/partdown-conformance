@@ -1,0 +1,5165 @@
+{
+  "calibration_ms": 162.624373,
+  "cases": [
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          7.602037465696432,
+          16.929780093403938,
+          4.207112793190916
+        ]
+      },
+      "asset": "1ca6d5e9672b1d52",
+      "asset_step": true,
+      "b": {
+        "a": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            7.602037465696432,
+            16.929780093403938,
+            4.207112793190916
+          ]
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              3.632151007929348,
+              3.632151007929348,
+              3.632151007929348
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            0.3377354498377354,
+            9.665478077545242,
+            1.5749617852615678
+          ]
+        },
+        "kind": "boolean",
+        "op": "difference"
+      },
+      "checks": [
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B14",
+          "counts": [],
+          "detail": "volume off by 0.000e0 of 9.402e-4 mm³ allowed; area off by 1.137e-13 of 4.753e-4 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.0009402197560763136,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.00047532182311446375,
+              "error": 1.1368683772161603e-13,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B15",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "0 of 4096 sample points against the blended solid; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B15",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "near the blend: 0 of 4096 sample points placed differently; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B41",
+          "counts": [
+            {
+              "count": "boundary points held at no tier",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "0 of 32 points of the boundary not on it, 0 of them held at no tier; 0 boundary points held at no tier, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B16",
+          "counts": [],
+          "detail": "moved; volume 539.581986430 against 539.581986430, off by 3.411e-13 of 9.402e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0009402197560763136,
+              "error": 3.410605131648481e-13,
+              "got": 539.5819864298189,
+              "measure": "volume",
+              "unit": "mm³",
+              "want": 539.5819864298186
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B16",
+          "counts": [],
+          "detail": "moved moments; first moment off by 2.183e-11 of 7.646e-2 mm⁴ allowed; second moment off by 9.313e-10 of 6.218e0 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.076458682217404,
+              "error": 2.1827872842550278e-11,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 6.217620985564018,
+              "error": 9.313225746154785e-10,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B44",
+          "counts": [],
+          "detail": "on a fresh solid: volumes 539.5819864298186 and 539.5819864298186, areas 475.32082311446385 and 475.32082311446385",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B7",
+          "counts": [],
+          "detail": "the base's volume after the blend; volume 541.458877070 against 541.458877070, off by 1.137e-13 of 9.402e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0009402197560763136,
+              "error": 1.1368683772161603e-13,
+              "got": 541.4588770697873,
+              "measure": "volume",
+              "unit": "mm³",
+              "want": 541.4588770697871
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": true,
+      "family": "shell-inside-its-limit",
+      "feature": {
+        "act": "shell",
+        "points": [
+          [
+            3.801018732848216,
+            8.464890046701969,
+            4.207112793190916
+          ]
+        ],
+        "size": 3.632151007929348
+      },
+      "id": "shell-inside-its-limit-27e408513c11c7ae",
+      "kind": "exact",
+      "ops": [
+        {
+          "area": 475.32082311446385,
+          "ms": 13.346134000000001,
+          "op": "shell",
+          "outcome": "done",
+          "volume": 539.5819864298186
+        },
+        {
+          "area": 475.3208231144639,
+          "ms": 27.16563,
+          "op": "moved",
+          "outcome": "done",
+          "volume": 539.5819864298189
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "test": "modify/shell-at-its-limit",
+      "time_ms": 40.511764
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          13.230580066519416,
+          7.291028655187674,
+          3.9907041809546655
+        ]
+      },
+      "asset": "5341b47bc5797788",
+      "asset_step": true,
+      "b": {
+        "a": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            13.230580066519416,
+            7.291028655187674,
+            3.9907041809546655
+          ]
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              3.599715257810564,
+              3.599715257810564,
+              3.599715257810564
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            6.031149550898288,
+            0.09159813956654617,
+            1.3909889231441017
+          ]
+        },
+        "kind": "boolean",
+        "op": "difference"
+      },
+      "checks": [
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B14",
+          "counts": [],
+          "detail": "volume off by -5.684e-14 of 7.190e-4 mm³ allowed; area off by 0.000e0 of 3.615e-4 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.0007189983923884745,
+              "error": -5.684341886080802e-14,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.00036150926928311597,
+              "error": 0.0,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B15",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "0 of 4096 sample points against the blended solid; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B15",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "near the blend: 0 of 4096 sample points placed differently; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B41",
+          "counts": [
+            {
+              "count": "boundary points held at no tier",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "0 of 4 points of the boundary not on it, 0 of them held at no tier; 0 boundary points held at no tier, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B16",
+          "counts": [],
+          "detail": "moved; volume 384.745437933 against 384.745437933, off by -1.705e-13 of 7.190e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0007189983923884745,
+              "error": -1.7053025658242404e-13,
+              "got": 384.7454379325307,
+              "measure": "volume",
+              "unit": "mm³",
+              "want": 384.7454379325309
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B16",
+          "counts": [],
+          "detail": "moved moments; first moment off by 3.638e-12 of 4.379e-2 mm⁴ allowed; second moment off by 8.731e-11 of 2.667e0 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.043792630505934516,
+              "error": 3.637978807091713e-12,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 2.6673140120084198,
+              "error": 8.731149137020111e-11,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B44",
+          "counts": [],
+          "detail": "on a fresh solid: volumes 384.7454379325309 and 384.7454379325309, areas 361.50826928311596 and 361.50826928311596",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B7",
+          "counts": [],
+          "detail": "the base's volume after the blend; volume 384.961436666 against 384.961436666, off by 5.684e-14 of 7.190e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0007189983923884745,
+              "error": 5.684341886080802e-14,
+              "got": 384.96143666582884,
+              "measure": "volume",
+              "unit": "mm³",
+              "want": 384.9614366658288
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "shell-inside-its-limit",
+      "feature": {
+        "act": "shell",
+        "points": [
+          [
+            6.615290033259708,
+            3.645514327593837,
+            3.9907041809546655
+          ]
+        ],
+        "size": 3.599715257810564
+      },
+      "id": "shell-inside-its-limit-47f7405cc28e6cf9",
+      "kind": "exact",
+      "ops": [
+        {
+          "area": 361.50826928311596,
+          "ms": 12.228239,
+          "op": "shell",
+          "outcome": "done",
+          "volume": 384.7454379325309
+        },
+        {
+          "area": 361.508269283116,
+          "ms": 20.255326,
+          "op": "moved",
+          "outcome": "done",
+          "volume": 384.7454379325307
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "test": "modify/shell-at-its-limit",
+      "time_ms": 32.483565
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          15.073893912236112,
+          16.632427796414003,
+          2.6940560340004023
+        ]
+      },
+      "asset": "b2bcc15b49e224c8",
+      "asset_step": true,
+      "b": {
+        "a": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            15.073893912236112,
+            16.632427796414003,
+            2.6940560340004023
+          ]
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              2.690265064273596,
+              2.690265064273596,
+              2.690265064273596
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            9.69336378368892,
+            11.25189766786681,
+            1.0037909697268064
+          ]
+        },
+        "kind": "boolean",
+        "op": "difference"
+      },
+      "checks": [
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B14",
+          "counts": [],
+          "detail": "volume off by -1.137e-13 of 1.346e-3 mm³ allowed; area off by 2.274e-13 of 6.724e-4 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.0013460455128658855,
+              "error": -1.1368683772161603e-13,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.0006724279245466028,
+              "error": 2.2737367544323206e-13,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B15",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "0 of 4096 sample points against the blended solid; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B15",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "near the blend: 0 of 4096 sample points placed differently; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B41",
+          "counts": [
+            {
+              "count": "boundary points held at no tier",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "0 of 12 points of the boundary not on it, 0 of them held at no tier; 0 boundary points held at no tier, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B16",
+          "counts": [],
+          "detail": "moved; volume 675.028000282 against 675.028000282, off by 2.501e-12 of 1.346e-3 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0013460455128658855,
+              "error": 2.5011104298755527e-12,
+              "got": 675.0280002820634,
+              "measure": "volume",
+              "unit": "mm³",
+              "want": 675.0280002820609
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B16",
+          "counts": [],
+          "detail": "moved moments; first moment off by 1.528e-10 of 1.417e-1 mm⁴ allowed; second moment off by 9.313e-9 of 1.492e1 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.1416932879698953,
+              "error": 1.5279510989785194e-10,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 14.915534180544508,
+              "error": 9.313225746154785e-9,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B44",
+          "counts": [],
+          "detail": "on a fresh solid: volumes 675.0280002820609 and 675.0280002820609, areas 672.426924546603 and 672.426924546603",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B7",
+          "counts": [],
+          "detail": "the base's volume after the blend; volume 675.441476564 against 675.441476564, off by 0.000e0 of 1.346e-3 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0013460455128658855,
+              "error": 0.0,
+              "got": 675.4414765635015,
+              "measure": "volume",
+              "unit": "mm³",
+              "want": 675.4414765635015
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "shell-inside-its-limit",
+      "feature": {
+        "act": "shell",
+        "points": [
+          [
+            7.536946956118056,
+            8.316213898207002,
+            2.6940560340004023
+          ]
+        ],
+        "size": 2.690265064273596
+      },
+      "id": "shell-inside-its-limit-a8a6eb241ce5dbb5",
+      "kind": "exact",
+      "ops": [
+        {
+          "area": 672.426924546603,
+          "ms": 11.740713999999999,
+          "op": "shell",
+          "outcome": "done",
+          "volume": 675.0280002820609
+        },
+        {
+          "area": 672.4269245466029,
+          "ms": 21.964983,
+          "op": "moved",
+          "outcome": "done",
+          "volume": 675.0280002820634
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "test": "modify/shell-at-its-limit",
+      "time_ms": 33.705697
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          19.110572241043418,
+          6.813211039228898,
+          9.991352997274493
+        ]
+      },
+      "asset": "b002dda5ca7af4d6",
+      "asset_step": true,
+      "b": {
+        "a": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            19.110572241043418,
+            6.813211039228898,
+            9.991352997274493
+          ]
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              3.1710166917136395,
+              3.1710166917136395,
+              3.1710166917136395
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            12.76853885761614,
+            0.4711776558016192,
+            7.820336305560854
+          ]
+        },
+        "kind": "boolean",
+        "op": "difference"
+      },
+      "checks": [
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B14",
+          "counts": [],
+          "detail": "volume off by -4.547e-13 of 1.740e-3 mm³ allowed; area off by 1.137e-13 of 9.590e-4 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.0017400315672009212,
+              "error": -4.547473508864641e-13,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.0009590357014969966,
+              "error": 1.1368683772161603e-13,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B15",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "0 of 4096 sample points against the blended solid; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B15",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "near the blend: 0 of 4096 sample points placed differently; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B41",
+          "counts": [
+            {
+              "count": "boundary points held at no tier",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "0 of 64 points of the boundary not on it, 0 of them held at no tier; 0 boundary points held at no tier, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B16",
+          "counts": [],
+          "detail": "moved; volume 1259.884890406 against 1259.884890406, off by -2.274e-13 of 1.740e-3 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0017400315672009212,
+              "error": -2.2737367544323206e-13,
+              "got": 1259.8848904058286,
+              "measure": "volume",
+              "unit": "mm³",
+              "want": 1259.8848904058289
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B16",
+          "counts": [],
+          "detail": "moved moments; first moment off by 7.276e-12 of 1.712e-1 mm⁴ allowed; second moment off by 4.657e-10 of 1.684e1 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.1711977911266897,
+              "error": 7.275957614183426e-12,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 16.8437655035217,
+              "error": 4.656612873077393e-10,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B44",
+          "counts": [],
+          "detail": "on a fresh solid: volumes 1259.8848904058289 and 1259.8848904058289, areas 959.0347014969967 and 959.0347014969967",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B7",
+          "counts": [],
+          "detail": "the base's volume after the blend; volume 1300.917740116 against 1300.917740116, off by 0.000e0 of 1.740e-3 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0017400315672009212,
+              "error": 0.0,
+              "got": 1300.9177401155837,
+              "measure": "volume",
+              "unit": "mm³",
+              "want": 1300.9177401155837
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "shell-inside-its-limit",
+      "feature": {
+        "act": "shell",
+        "points": [
+          [
+            9.555286120521709,
+            3.406605519614449,
+            9.991352997274493
+          ]
+        ],
+        "size": 3.1710166917136395
+      },
+      "id": "shell-inside-its-limit-c0004e0e900eba48",
+      "kind": "exact",
+      "ops": [
+        {
+          "area": 959.0347014969967,
+          "ms": 14.197177,
+          "op": "shell",
+          "outcome": "done",
+          "volume": 1259.8848904058289
+        },
+        {
+          "area": 959.0347014969968,
+          "ms": 19.495960999999998,
+          "op": "moved",
+          "outcome": "done",
+          "volume": 1259.8848904058286
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "test": "modify/shell-at-its-limit",
+      "time_ms": 33.693138
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          12.63800252208929,
+          6.159794218261091,
+          3.2858823751525623
+        ]
+      },
+      "asset": "a33250b47dc3520e",
+      "asset_step": true,
+      "b": {
+        "a": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            12.63800252208929,
+            6.159794218261091,
+            3.2858823751525623
+          ]
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              3.07497028657798,
+              3.07497028657798,
+              3.07497028657798
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            6.48806194893333,
+            0.00985364510513076,
+            1.2109120885745823
+          ]
+        },
+        "kind": "boolean",
+        "op": "difference"
+      },
+      "checks": [
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B14",
+          "counts": [],
+          "detail": "volume off by 8.527e-14 of 5.617e-4 mm³ allowed; area off by -5.684e-14 of 2.820e-4 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.0005617119353044751,
+              "error": 8.526512829121202e-14,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.00028197166563214456,
+              "error": -5.684341886080802e-14,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B15",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "0 of 4096 sample points against the blended solid; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B15",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "near the blend: 0 of 4096 sample points placed differently; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B16",
+          "counts": [],
+          "detail": "moved; volume 255.784227496 against 255.784227496, off by -2.274e-13 of 5.617e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0005617119353044751,
+              "error": -2.2737367544323206e-13,
+              "got": 255.78422749639336,
+              "measure": "volume",
+              "unit": "mm³",
+              "want": 255.78422749639358
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B16",
+          "counts": [],
+          "detail": "moved moments; first moment off by 1.091e-11 of 4.667e-2 mm⁴ allowed; second moment off by 6.985e-10 of 3.877e0 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.04666567303759999,
+              "error": 1.0913936421275139e-11,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 3.876871583424296,
+              "error": 6.984919309616089e-10,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B44",
+          "counts": [],
+          "detail": "on a fresh solid: volumes 255.78422749639358 and 255.78422749639358, areas 281.9706656321445 and 281.9706656321445",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B7",
+          "counts": [],
+          "detail": "the base's volume after the blend; volume 255.797711330 against 255.797711330, off by 5.684e-14 of 5.617e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0005617119353044751,
+              "error": 5.684341886080802e-14,
+              "got": 255.79771132975443,
+              "measure": "volume",
+              "unit": "mm³",
+              "want": 255.79771132975438
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "shell-inside-its-limit",
+      "feature": {
+        "act": "shell",
+        "points": [
+          [
+            6.319001261044645,
+            3.0798971091305454,
+            3.2858823751525623
+          ]
+        ],
+        "size": 3.07497028657798
+      },
+      "id": "shell-inside-its-limit-cec4b24e3a373c26",
+      "kind": "exact",
+      "ops": [
+        {
+          "area": 281.9706656321445,
+          "ms": 11.527292999999998,
+          "op": "shell",
+          "outcome": "done",
+          "volume": 255.78422749639358
+        },
+        {
+          "area": 281.9706656321446,
+          "ms": 22.127508,
+          "op": "moved",
+          "outcome": "done",
+          "volume": 255.78422749639336
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "test": "modify/shell-at-its-limit",
+      "time_ms": 33.654801
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          13.572174161814148,
+          10.784748174009192,
+          4.454370198858005
+        ]
+      },
+      "asset": "e6fc949b559fbc5e",
+      "asset_step": false,
+      "b": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          13.572174161814148,
+          10.784748174009192,
+          4.454370198858005
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B18",
+          "counts": [],
+          "detail": "refused, invalid: kernel: invalid input: faces moved through each other: nothing of the solid is left",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "shell-past-its-limit",
+      "feature": {
+        "act": "shell",
+        "points": [
+          [
+            6.786087080907074,
+            5.392374087004596,
+            4.454370198858005
+          ]
+        ],
+        "size": 4.454555457630339
+      },
+      "id": "shell-past-its-limit-13a47c578a53563d",
+      "kind": "rejection",
+      "ops": [
+        {
+          "ms": 5.186126,
+          "op": "shell",
+          "outcome": "refused"
+        }
+      ],
+      "outcome": "pass",
+      "result": "refused-as-required",
+      "step_ms": null,
+      "test": "modify/shell-at-its-limit",
+      "time_ms": 5.186126
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          17.423576156692487,
+          10.722015564727851,
+          3.923980196606232
+        ]
+      },
+      "asset": "c001523b08ae0408",
+      "asset_step": false,
+      "b": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          17.423576156692487,
+          10.722015564727851,
+          3.923980196606232
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B18",
+          "counts": [],
+          "detail": "refused, invalid: kernel: invalid input: faces moved through each other: nothing of the solid is left",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "shell-past-its-limit",
+      "feature": {
+        "act": "shell",
+        "points": [
+          [
+            8.711788078346244,
+            5.3610077823639255,
+            3.923980196606232
+          ]
+        ],
+        "size": 3.9240226089576478
+      },
+      "id": "shell-past-its-limit-2814aae41e83f8d5",
+      "kind": "rejection",
+      "ops": [
+        {
+          "ms": 5.188845,
+          "op": "shell",
+          "outcome": "refused"
+        }
+      ],
+      "outcome": "pass",
+      "result": "refused-as-required",
+      "step_ms": null,
+      "test": "modify/shell-at-its-limit",
+      "time_ms": 5.188845
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          14.599393951963423,
+          12.763158134019466,
+          5.072532888468275
+        ]
+      },
+      "asset": "0edac945cabba9be",
+      "asset_step": false,
+      "b": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          14.599393951963423,
+          12.763158134019466,
+          5.072532888468275
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B18",
+          "counts": [],
+          "detail": "refused, invalid: kernel: invalid input: faces moved through each other: nothing of the solid is left",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "shell-past-its-limit",
+      "feature": {
+        "act": "shell",
+        "points": [
+          [
+            7.299696975981711,
+            6.381579067009733,
+            5.072532888468275
+          ]
+        ],
+        "size": 5.083027229346175
+      },
+      "id": "shell-past-its-limit-29fea84bcee100f9",
+      "kind": "rejection",
+      "ops": [
+        {
+          "ms": 8.288381,
+          "op": "shell",
+          "outcome": "refused"
+        }
+      ],
+      "outcome": "pass",
+      "result": "refused-as-required",
+      "step_ms": null,
+      "test": "modify/shell-at-its-limit",
+      "time_ms": 8.288381
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          15.318622459460986,
+          16.356205095569365,
+          5.546642537965051
+        ]
+      },
+      "asset": "fd8cd452fe6522f3",
+      "asset_step": false,
+      "b": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          15.318622459460986,
+          16.356205095569365,
+          5.546642537965051
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B18",
+          "counts": [],
+          "detail": "refused, invalid: kernel: invalid input: faces moved through each other: nothing of the solid is left",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "shell-past-its-limit",
+      "feature": {
+        "act": "shell",
+        "points": [
+          [
+            7.659311229730493,
+            8.178102547784682,
+            5.546642537965051
+          ]
+        ],
+        "size": 5.5476961086277425
+      },
+      "id": "shell-past-its-limit-70acf16164308ab8",
+      "kind": "rejection",
+      "ops": [
+        {
+          "ms": 5.514200000000001,
+          "op": "shell",
+          "outcome": "refused"
+        }
+      ],
+      "outcome": "pass",
+      "result": "refused-as-required",
+      "step_ms": null,
+      "test": "modify/shell-at-its-limit",
+      "time_ms": 5.514200000000001
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          15.153905691872597,
+          13.491120567694825,
+          8.896954644337287
+        ]
+      },
+      "asset": "9058913cde67a619",
+      "asset_step": false,
+      "b": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          15.153905691872597,
+          13.491120567694825,
+          8.896954644337287
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B18",
+          "counts": [],
+          "detail": "refused, invalid: kernel: invalid input: faces moved through each other: nothing of the solid is left",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "shell-past-its-limit",
+      "feature": {
+        "act": "shell",
+        "points": [
+          [
+            7.576952845936298,
+            6.7455602838474125,
+            8.896954644337287
+          ]
+        ],
+        "size": 6.747976310288792
+      },
+      "id": "shell-past-its-limit-a0c5fda6d6feaa04",
+      "kind": "rejection",
+      "ops": [
+        {
+          "ms": 4.368865,
+          "op": "shell",
+          "outcome": "refused"
+        }
+      ],
+      "outcome": "pass",
+      "result": "refused-as-required",
+      "step_ms": null,
+      "test": "modify/shell-at-its-limit",
+      "time_ms": 4.368865
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "height": 13.929874866386568,
+        "kind": "extrude",
+        "profile": [
+          [
+            {
+              "arc": {
+                "center": [
+                  3.810671232727953,
+                  3.8106712327279526
+                ],
+                "radius": 3.810671232727953,
+                "start": 3.141592653589793,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  3.8106712327279526,
+                  0.0
+                ],
+                [
+                  25.233577914533715,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  25.233577914533715,
+                  3.810671232727953
+                ],
+                "radius": 3.810671232727953,
+                "start": -1.5707963267948966,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  29.044249147261667,
+                  3.8106712327279526
+                ],
+                [
+                  29.044249147261667,
+                  9.330295962491082
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  25.233577914533715,
+                  9.330295962491082
+                ],
+                "radius": 3.810671232727953,
+                "start": 0.0,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  25.233577914533715,
+                  13.140967195219034
+                ],
+                [
+                  18.680495898354437,
+                  13.140967195219034
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  18.680495898354437,
+                  16.512467333070074
+                ],
+                "radius": 3.3715001378510396,
+                "start": -1.5707963267948966,
+                "sweep": -1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  15.308995760503397,
+                  16.512467333070074
+                ],
+                [
+                  15.308995760503397,
+                  28.397904394472516
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  11.498324527775443,
+                  28.397904394472516
+                ],
+                "radius": 3.810671232727953,
+                "start": 0.0,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  11.498324527775445,
+                  32.20857562720047
+                ],
+                [
+                  3.8106712327279526,
+                  32.20857562720047
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  3.8106712327279526,
+                  28.397904394472516
+                ],
+                "radius": 3.810671232727953,
+                "start": 1.5707963267948966,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  0.0,
+                  28.397904394472516
+                ],
+                [
+                  0.0,
+                  3.8106712327279526
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "asset": "32c42ed414c04c7c",
+      "asset_step": true,
+      "b": {
+        "a": {
+          "a": {
+            "a": {
+              "a": {
+                "a": {
+                  "a": {
+                    "a": {
+                      "a": {
+                        "a": {
+                          "a": {
+                            "a": {
+                              "a": {
+                                "a": {
+                                  "frame": {
+                                    "origin": [
+                                      0.0,
+                                      0.0,
+                                      0.0
+                                    ],
+                                    "x": [
+                                      1.0,
+                                      0.0,
+                                      0.0
+                                    ],
+                                    "y": [
+                                      0.0,
+                                      1.0,
+                                      0.0
+                                    ],
+                                    "z": [
+                                      0.0,
+                                      0.0,
+                                      1.0
+                                    ]
+                                  },
+                                  "height": 13.929874866386568,
+                                  "kind": "extrude",
+                                  "profile": [
+                                    [
+                                      {
+                                        "arc": {
+                                          "center": [
+                                            3.810671232727953,
+                                            3.8106712327279526
+                                          ],
+                                          "radius": 3.810671232727953,
+                                          "start": 3.141592653589793,
+                                          "sweep": 1.5707963267948966
+                                        }
+                                      },
+                                      {
+                                        "line": [
+                                          [
+                                            3.8106712327279526,
+                                            0.0
+                                          ],
+                                          [
+                                            25.233577914533715,
+                                            0.0
+                                          ]
+                                        ]
+                                      },
+                                      {
+                                        "arc": {
+                                          "center": [
+                                            25.233577914533715,
+                                            3.810671232727953
+                                          ],
+                                          "radius": 3.810671232727953,
+                                          "start": -1.5707963267948966,
+                                          "sweep": 1.5707963267948966
+                                        }
+                                      },
+                                      {
+                                        "line": [
+                                          [
+                                            29.044249147261667,
+                                            3.8106712327279526
+                                          ],
+                                          [
+                                            29.044249147261667,
+                                            9.330295962491082
+                                          ]
+                                        ]
+                                      },
+                                      {
+                                        "arc": {
+                                          "center": [
+                                            25.233577914533715,
+                                            9.330295962491082
+                                          ],
+                                          "radius": 3.810671232727953,
+                                          "start": 0.0,
+                                          "sweep": 1.5707963267948966
+                                        }
+                                      },
+                                      {
+                                        "line": [
+                                          [
+                                            25.233577914533715,
+                                            13.140967195219034
+                                          ],
+                                          [
+                                            18.680495898354437,
+                                            13.140967195219034
+                                          ]
+                                        ]
+                                      },
+                                      {
+                                        "arc": {
+                                          "center": [
+                                            18.680495898354437,
+                                            16.512467333070074
+                                          ],
+                                          "radius": 3.3715001378510396,
+                                          "start": -1.5707963267948966,
+                                          "sweep": -1.5707963267948966
+                                        }
+                                      },
+                                      {
+                                        "line": [
+                                          [
+                                            15.308995760503397,
+                                            16.512467333070074
+                                          ],
+                                          [
+                                            15.308995760503397,
+                                            28.397904394472516
+                                          ]
+                                        ]
+                                      },
+                                      {
+                                        "arc": {
+                                          "center": [
+                                            11.498324527775443,
+                                            28.397904394472516
+                                          ],
+                                          "radius": 3.810671232727953,
+                                          "start": 0.0,
+                                          "sweep": 1.5707963267948966
+                                        }
+                                      },
+                                      {
+                                        "line": [
+                                          [
+                                            11.498324527775445,
+                                            32.20857562720047
+                                          ],
+                                          [
+                                            3.8106712327279526,
+                                            32.20857562720047
+                                          ]
+                                        ]
+                                      },
+                                      {
+                                        "arc": {
+                                          "center": [
+                                            3.8106712327279526,
+                                            28.397904394472516
+                                          ],
+                                          "radius": 3.810671232727953,
+                                          "start": 1.5707963267948966,
+                                          "sweep": 1.5707963267948966
+                                        }
+                                      },
+                                      {
+                                        "line": [
+                                          [
+                                            0.0,
+                                            28.397904394472516
+                                          ],
+                                          [
+                                            0.0,
+                                            3.8106712327279526
+                                          ]
+                                        ]
+                                      }
+                                    ]
+                                  ]
+                                },
+                                "b": {
+                                  "angle": 1.5707963267948966,
+                                  "frame": {
+                                    "origin": [
+                                      3.810671232727953,
+                                      3.8106712327279526,
+                                      0.0
+                                    ],
+                                    "x": [
+                                      -1.0,
+                                      1.2246467991473532e-16,
+                                      0.0
+                                    ],
+                                    "y": [
+                                      -1.2246467991473532e-16,
+                                      -1.0,
+                                      0.0
+                                    ],
+                                    "z": [
+                                      0.0,
+                                      0.0,
+                                      1.0
+                                    ]
+                                  },
+                                  "kind": "revolve",
+                                  "profile": [
+                                    [
+                                      {
+                                        "line": [
+                                          [
+                                            0.9652988445396913,
+                                            0.0
+                                          ],
+                                          [
+                                            3.810671232727953,
+                                            0.0
+                                          ]
+                                        ]
+                                      },
+                                      {
+                                        "line": [
+                                          [
+                                            3.810671232727953,
+                                            0.0
+                                          ],
+                                          [
+                                            3.810671232727953,
+                                            2.8453723881882618
+                                          ]
+                                        ]
+                                      },
+                                      {
+                                        "arc": {
+                                          "center": [
+                                            0.9652988445396913,
+                                            2.8453723881882618
+                                          ],
+                                          "radius": 2.8453723881882618,
+                                          "start": 0.0,
+                                          "sweep": -1.5707963267948966
+                                        }
+                                      }
+                                    ]
+                                  ]
+                                },
+                                "kind": "boolean",
+                                "op": "difference"
+                              },
+                              "b": {
+                                "a": {
+                                  "frame": {
+                                    "origin": [
+                                      3.8106712327279526,
+                                      0.0,
+                                      0.0
+                                    ],
+                                    "x": [
+                                      1.0,
+                                      0.0,
+                                      0.0
+                                    ],
+                                    "y": [
+                                      -0.0,
+                                      1.0,
+                                      0.0
+                                    ],
+                                    "z": [
+                                      0.0,
+                                      0.0,
+                                      1.0
+                                    ]
+                                  },
+                                  "kind": "box",
+                                  "size": [
+                                    21.422906681805763,
+                                    2.8453723881882618,
+                                    2.8453723881882618
+                                  ]
+                                },
+                                "b": {
+                                  "frame": {
+                                    "origin": [
+                                      2.8106712327279526,
+                                      2.8453723881882618,
+                                      2.8453723881882618
+                                    ],
+                                    "x": [
+                                      0.0,
+                                      1.0,
+                                      0.0
+                                    ],
+                                    "y": [
+                                      0.0,
+                                      0.0,
+                                      1.0
+                                    ],
+                                    "z": [
+                                      1.0,
+                                      0.0,
+                                      0.0
+                                    ]
+                                  },
+                                  "height": 23.422906681805763,
+                                  "kind": "cylinder",
+                                  "radius": 2.8453723881882618
+                                },
+                                "kind": "boolean",
+                                "op": "difference"
+                              },
+                              "kind": "boolean",
+                              "op": "difference"
+                            },
+                            "b": {
+                              "angle": 1.5707963267948966,
+                              "frame": {
+                                "origin": [
+                                  25.233577914533715,
+                                  3.810671232727953,
+                                  0.0
+                                ],
+                                "x": [
+                                  6.123233995736766e-17,
+                                  -1.0,
+                                  0.0
+                                ],
+                                "y": [
+                                  1.0,
+                                  6.123233995736766e-17,
+                                  0.0
+                                ],
+                                "z": [
+                                  0.0,
+                                  0.0,
+                                  1.0
+                                ]
+                              },
+                              "kind": "revolve",
+                              "profile": [
+                                [
+                                  {
+                                    "line": [
+                                      [
+                                        0.9652988445396913,
+                                        0.0
+                                      ],
+                                      [
+                                        3.810671232727953,
+                                        0.0
+                                      ]
+                                    ]
+                                  },
+                                  {
+                                    "line": [
+                                      [
+                                        3.810671232727953,
+                                        0.0
+                                      ],
+                                      [
+                                        3.810671232727953,
+                                        2.8453723881882618
+                                      ]
+                                    ]
+                                  },
+                                  {
+                                    "arc": {
+                                      "center": [
+                                        0.9652988445396913,
+                                        2.8453723881882618
+                                      ],
+                                      "radius": 2.8453723881882618,
+                                      "start": 0.0,
+                                      "sweep": -1.5707963267948966
+                                    }
+                                  }
+                                ]
+                              ]
+                            },
+                            "kind": "boolean",
+                            "op": "difference"
+                          },
+                          "b": {
+                            "a": {
+                              "frame": {
+                                "origin": [
+                                  29.044249147261667,
+                                  3.8106712327279526,
+                                  0.0
+                                ],
+                                "x": [
+                                  0.0,
+                                  1.0,
+                                  0.0
+                                ],
+                                "y": [
+                                  -1.0,
+                                  0.0,
+                                  0.0
+                                ],
+                                "z": [
+                                  0.0,
+                                  0.0,
+                                  1.0
+                                ]
+                              },
+                              "kind": "box",
+                              "size": [
+                                5.519624729763129,
+                                2.8453723881882618,
+                                2.8453723881882618
+                              ]
+                            },
+                            "b": {
+                              "frame": {
+                                "origin": [
+                                  26.198876759073404,
+                                  2.8106712327279526,
+                                  2.8453723881882618
+                                ],
+                                "x": [
+                                  1.0,
+                                  0.0,
+                                  0.0
+                                ],
+                                "y": [
+                                  0.0,
+                                  0.0,
+                                  -1.0
+                                ],
+                                "z": [
+                                  0.0,
+                                  1.0,
+                                  0.0
+                                ]
+                              },
+                              "height": 7.519624729763129,
+                              "kind": "cylinder",
+                              "radius": 2.8453723881882618
+                            },
+                            "kind": "boolean",
+                            "op": "difference"
+                          },
+                          "kind": "boolean",
+                          "op": "difference"
+                        },
+                        "b": {
+                          "angle": 1.5707963267948966,
+                          "frame": {
+                            "origin": [
+                              25.233577914533715,
+                              9.330295962491082,
+                              0.0
+                            ],
+                            "x": [
+                              1.0,
+                              0.0,
+                              0.0
+                            ],
+                            "y": [
+                              -0.0,
+                              1.0,
+                              0.0
+                            ],
+                            "z": [
+                              0.0,
+                              0.0,
+                              1.0
+                            ]
+                          },
+                          "kind": "revolve",
+                          "profile": [
+                            [
+                              {
+                                "line": [
+                                  [
+                                    0.9652988445396913,
+                                    0.0
+                                  ],
+                                  [
+                                    3.810671232727953,
+                                    0.0
+                                  ]
+                                ]
+                              },
+                              {
+                                "line": [
+                                  [
+                                    3.810671232727953,
+                                    0.0
+                                  ],
+                                  [
+                                    3.810671232727953,
+                                    2.8453723881882618
+                                  ]
+                                ]
+                              },
+                              {
+                                "arc": {
+                                  "center": [
+                                    0.9652988445396913,
+                                    2.8453723881882618
+                                  ],
+                                  "radius": 2.8453723881882618,
+                                  "start": 0.0,
+                                  "sweep": -1.5707963267948966
+                                }
+                              }
+                            ]
+                          ]
+                        },
+                        "kind": "boolean",
+                        "op": "difference"
+                      },
+                      "b": {
+                        "a": {
+                          "frame": {
+                            "origin": [
+                              25.233577914533715,
+                              13.140967195219034,
+                              0.0
+                            ],
+                            "x": [
+                              -1.0,
+                              0.0,
+                              0.0
+                            ],
+                            "y": [
+                              -0.0,
+                              -1.0,
+                              0.0
+                            ],
+                            "z": [
+                              0.0,
+                              0.0,
+                              1.0
+                            ]
+                          },
+                          "kind": "box",
+                          "size": [
+                            6.553082016179278,
+                            2.8453723881882618,
+                            2.8453723881882618
+                          ]
+                        },
+                        "b": {
+                          "frame": {
+                            "origin": [
+                              26.233577914533715,
+                              10.295594807030772,
+                              2.8453723881882618
+                            ],
+                            "x": [
+                              0.0,
+                              1.0,
+                              0.0
+                            ],
+                            "y": [
+                              0.0,
+                              0.0,
+                              -1.0
+                            ],
+                            "z": [
+                              -1.0,
+                              0.0,
+                              0.0
+                            ]
+                          },
+                          "height": 8.553082016179278,
+                          "kind": "cylinder",
+                          "radius": 2.8453723881882618
+                        },
+                        "kind": "boolean",
+                        "op": "difference"
+                      },
+                      "kind": "boolean",
+                      "op": "difference"
+                    },
+                    "b": {
+                      "angle": 1.5707963267948966,
+                      "frame": {
+                        "origin": [
+                          18.680495898354437,
+                          16.512467333070074,
+                          0.0
+                        ],
+                        "x": [
+                          -1.0,
+                          -1.2246467991473532e-16,
+                          0.0
+                        ],
+                        "y": [
+                          1.2246467991473532e-16,
+                          -1.0,
+                          0.0
+                        ],
+                        "z": [
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      },
+                      "kind": "revolve",
+                      "profile": [
+                        [
+                          {
+                            "line": [
+                              [
+                                3.3715001378510396,
+                                0.0
+                              ],
+                              [
+                                6.216872526039301,
+                                0.0
+                              ]
+                            ]
+                          },
+                          {
+                            "arc": {
+                              "center": [
+                                6.216872526039301,
+                                2.8453723881882618
+                              ],
+                              "radius": 2.8453723881882618,
+                              "start": -1.5707963267948966,
+                              "sweep": -1.5707963267948966
+                            }
+                          },
+                          {
+                            "line": [
+                              [
+                                3.3715001378510396,
+                                2.8453723881882618
+                              ],
+                              [
+                                3.3715001378510396,
+                                0.0
+                              ]
+                            ]
+                          }
+                        ]
+                      ]
+                    },
+                    "kind": "boolean",
+                    "op": "difference"
+                  },
+                  "b": {
+                    "a": {
+                      "frame": {
+                        "origin": [
+                          15.308995760503397,
+                          16.512467333070074,
+                          0.0
+                        ],
+                        "x": [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        "y": [
+                          -1.0,
+                          0.0,
+                          0.0
+                        ],
+                        "z": [
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      },
+                      "kind": "box",
+                      "size": [
+                        11.885437061402442,
+                        2.8453723881882618,
+                        2.8453723881882618
+                      ]
+                    },
+                    "b": {
+                      "frame": {
+                        "origin": [
+                          12.463623372315135,
+                          15.512467333070074,
+                          2.8453723881882618
+                        ],
+                        "x": [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        "y": [
+                          0.0,
+                          0.0,
+                          -1.0
+                        ],
+                        "z": [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      },
+                      "height": 13.885437061402442,
+                      "kind": "cylinder",
+                      "radius": 2.8453723881882618
+                    },
+                    "kind": "boolean",
+                    "op": "difference"
+                  },
+                  "kind": "boolean",
+                  "op": "difference"
+                },
+                "b": {
+                  "angle": 1.5707963267948966,
+                  "frame": {
+                    "origin": [
+                      11.498324527775443,
+                      28.397904394472516,
+                      0.0
+                    ],
+                    "x": [
+                      1.0,
+                      0.0,
+                      0.0
+                    ],
+                    "y": [
+                      -0.0,
+                      1.0,
+                      0.0
+                    ],
+                    "z": [
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  },
+                  "kind": "revolve",
+                  "profile": [
+                    [
+                      {
+                        "line": [
+                          [
+                            0.9652988445396913,
+                            0.0
+                          ],
+                          [
+                            3.810671232727953,
+                            0.0
+                          ]
+                        ]
+                      },
+                      {
+                        "line": [
+                          [
+                            3.810671232727953,
+                            0.0
+                          ],
+                          [
+                            3.810671232727953,
+                            2.8453723881882618
+                          ]
+                        ]
+                      },
+                      {
+                        "arc": {
+                          "center": [
+                            0.9652988445396913,
+                            2.8453723881882618
+                          ],
+                          "radius": 2.8453723881882618,
+                          "start": 0.0,
+                          "sweep": -1.5707963267948966
+                        }
+                      }
+                    ]
+                  ]
+                },
+                "kind": "boolean",
+                "op": "difference"
+              },
+              "b": {
+                "a": {
+                  "frame": {
+                    "origin": [
+                      11.498324527775445,
+                      32.20857562720047,
+                      0.0
+                    ],
+                    "x": [
+                      -1.0,
+                      0.0,
+                      0.0
+                    ],
+                    "y": [
+                      -0.0,
+                      -1.0,
+                      0.0
+                    ],
+                    "z": [
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  },
+                  "kind": "box",
+                  "size": [
+                    7.687653295047492,
+                    2.8453723881882618,
+                    2.8453723881882618
+                  ]
+                },
+                "b": {
+                  "frame": {
+                    "origin": [
+                      12.498324527775445,
+                      29.363203239012204,
+                      2.8453723881882618
+                    ],
+                    "x": [
+                      0.0,
+                      1.0,
+                      0.0
+                    ],
+                    "y": [
+                      0.0,
+                      0.0,
+                      -1.0
+                    ],
+                    "z": [
+                      -1.0,
+                      0.0,
+                      0.0
+                    ]
+                  },
+                  "height": 9.687653295047493,
+                  "kind": "cylinder",
+                  "radius": 2.8453723881882618
+                },
+                "kind": "boolean",
+                "op": "difference"
+              },
+              "kind": "boolean",
+              "op": "difference"
+            },
+            "b": {
+              "angle": 1.5707963267948966,
+              "frame": {
+                "origin": [
+                  3.8106712327279526,
+                  28.397904394472516,
+                  0.0
+                ],
+                "x": [
+                  6.123233995736766e-17,
+                  1.0,
+                  0.0
+                ],
+                "y": [
+                  -1.0,
+                  6.123233995736766e-17,
+                  0.0
+                ],
+                "z": [
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "kind": "revolve",
+              "profile": [
+                [
+                  {
+                    "line": [
+                      [
+                        0.9652988445396913,
+                        0.0
+                      ],
+                      [
+                        3.810671232727953,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "line": [
+                      [
+                        3.810671232727953,
+                        0.0
+                      ],
+                      [
+                        3.810671232727953,
+                        2.8453723881882618
+                      ]
+                    ]
+                  },
+                  {
+                    "arc": {
+                      "center": [
+                        0.9652988445396913,
+                        2.8453723881882618
+                      ],
+                      "radius": 2.8453723881882618,
+                      "start": 0.0,
+                      "sweep": -1.5707963267948966
+                    }
+                  }
+                ]
+              ]
+            },
+            "kind": "boolean",
+            "op": "difference"
+          },
+          "b": {
+            "a": {
+              "frame": {
+                "origin": [
+                  0.0,
+                  28.397904394472516,
+                  0.0
+                ],
+                "x": [
+                  0.0,
+                  -1.0,
+                  0.0
+                ],
+                "y": [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                "z": [
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "kind": "box",
+              "size": [
+                24.587233161744564,
+                2.8453723881882618,
+                2.8453723881882618
+              ]
+            },
+            "b": {
+              "frame": {
+                "origin": [
+                  2.8453723881882618,
+                  29.397904394472516,
+                  2.8453723881882618
+                ],
+                "x": [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                "y": [
+                  -0.0,
+                  0.0,
+                  1.0
+                ],
+                "z": [
+                  0.0,
+                  -1.0,
+                  0.0
+                ]
+              },
+              "height": 26.587233161744564,
+              "kind": "cylinder",
+              "radius": 2.8453723881882618
+            },
+            "kind": "boolean",
+            "op": "difference"
+          },
+          "kind": "boolean",
+          "op": "difference"
+        },
+        "b": {
+          "a": {
+            "a": {
+              "a": {
+                "a": {
+                  "a": {
+                    "a": {
+                      "a": {
+                        "a": {
+                          "a": {
+                            "a": {
+                              "a": {
+                                "a": {
+                                  "frame": {
+                                    "origin": [
+                                      0.0,
+                                      0.0,
+                                      1.6101007847951982
+                                    ],
+                                    "x": [
+                                      1.0,
+                                      0.0,
+                                      0.0
+                                    ],
+                                    "y": [
+                                      0.0,
+                                      1.0,
+                                      0.0
+                                    ],
+                                    "z": [
+                                      0.0,
+                                      0.0,
+                                      1.0
+                                    ]
+                                  },
+                                  "height": 13.319774081591369,
+                                  "kind": "extrude",
+                                  "profile": [
+                                    [
+                                      {
+                                        "arc": {
+                                          "center": [
+                                            3.810671232727953,
+                                            3.8106712327279526
+                                          ],
+                                          "radius": 2.200570447932755,
+                                          "start": 3.141592653589793,
+                                          "sweep": 1.5707963267948966
+                                        }
+                                      },
+                                      {
+                                        "line": [
+                                          [
+                                            3.8106712327279526,
+                                            1.6101007847951982
+                                          ],
+                                          [
+                                            25.233577914533715,
+                                            1.6101007847951982
+                                          ]
+                                        ]
+                                      },
+                                      {
+                                        "arc": {
+                                          "center": [
+                                            25.233577914533715,
+                                            3.810671232727953
+                                          ],
+                                          "radius": 2.200570447932755,
+                                          "start": -1.5707963267948966,
+                                          "sweep": 1.5707963267948966
+                                        }
+                                      },
+                                      {
+                                        "line": [
+                                          [
+                                            27.43414836246647,
+                                            3.8106712327279526
+                                          ],
+                                          [
+                                            27.43414836246647,
+                                            9.33029596249108
+                                          ]
+                                        ]
+                                      },
+                                      {
+                                        "arc": {
+                                          "center": [
+                                            25.233577914533715,
+                                            9.33029596249108
+                                          ],
+                                          "radius": 2.200570447932755,
+                                          "start": 0.0,
+                                          "sweep": 1.5707963267948966
+                                        }
+                                      },
+                                      {
+                                        "line": [
+                                          [
+                                            25.233577914533715,
+                                            11.530866410423835
+                                          ],
+                                          [
+                                            18.680495898354437,
+                                            11.530866410423835
+                                          ]
+                                        ]
+                                      },
+                                      {
+                                        "arc": {
+                                          "center": [
+                                            18.680495898354437,
+                                            16.512467333070074
+                                          ],
+                                          "radius": 4.981600922646238,
+                                          "start": -1.5707963267948966,
+                                          "sweep": -1.5707963267948966
+                                        }
+                                      },
+                                      {
+                                        "line": [
+                                          [
+                                            13.698894975708198,
+                                            16.51246733307007
+                                          ],
+                                          [
+                                            13.698894975708198,
+                                            28.397904394472516
+                                          ]
+                                        ]
+                                      },
+                                      {
+                                        "arc": {
+                                          "center": [
+                                            11.498324527775443,
+                                            28.397904394472516
+                                          ],
+                                          "radius": 2.200570447932755,
+                                          "start": 0.0,
+                                          "sweep": 1.5707963267948966
+                                        }
+                                      },
+                                      {
+                                        "line": [
+                                          [
+                                            11.498324527775443,
+                                            30.59847484240527
+                                          ],
+                                          [
+                                            3.8106712327279526,
+                                            30.59847484240527
+                                          ]
+                                        ]
+                                      },
+                                      {
+                                        "arc": {
+                                          "center": [
+                                            3.8106712327279526,
+                                            28.397904394472516
+                                          ],
+                                          "radius": 2.200570447932755,
+                                          "start": 1.5707963267948966,
+                                          "sweep": 1.5707963267948966
+                                        }
+                                      },
+                                      {
+                                        "line": [
+                                          [
+                                            1.6101007847951982,
+                                            28.397904394472516
+                                          ],
+                                          [
+                                            1.6101007847951982,
+                                            3.8106712327279526
+                                          ]
+                                        ]
+                                      }
+                                    ]
+                                  ]
+                                },
+                                "b": {
+                                  "angle": 1.5707963267948966,
+                                  "frame": {
+                                    "origin": [
+                                      3.810671232727953,
+                                      3.8106712327279526,
+                                      1.6101007847951982
+                                    ],
+                                    "x": [
+                                      -1.0,
+                                      1.2246467991473532e-16,
+                                      0.0
+                                    ],
+                                    "y": [
+                                      -1.2246467991473532e-16,
+                                      -1.0,
+                                      0.0
+                                    ],
+                                    "z": [
+                                      0.0,
+                                      0.0,
+                                      1.0
+                                    ]
+                                  },
+                                  "kind": "revolve",
+                                  "profile": [
+                                    [
+                                      {
+                                        "line": [
+                                          [
+                                            0.9652988445396913,
+                                            0.0
+                                          ],
+                                          [
+                                            2.200570447932755,
+                                            0.0
+                                          ]
+                                        ]
+                                      },
+                                      {
+                                        "line": [
+                                          [
+                                            2.200570447932755,
+                                            0.0
+                                          ],
+                                          [
+                                            2.200570447932755,
+                                            1.2352716033930635
+                                          ]
+                                        ]
+                                      },
+                                      {
+                                        "arc": {
+                                          "center": [
+                                            0.9652988445396913,
+                                            1.2352716033930635
+                                          ],
+                                          "radius": 1.2352716033930635,
+                                          "start": 0.0,
+                                          "sweep": -1.5707963267948966
+                                        }
+                                      }
+                                    ]
+                                  ]
+                                },
+                                "kind": "boolean",
+                                "op": "difference"
+                              },
+                              "b": {
+                                "a": {
+                                  "frame": {
+                                    "origin": [
+                                      3.8106712327279526,
+                                      1.6101007847951982,
+                                      1.6101007847951982
+                                    ],
+                                    "x": [
+                                      1.0,
+                                      0.0,
+                                      0.0
+                                    ],
+                                    "y": [
+                                      -0.0,
+                                      1.0,
+                                      0.0
+                                    ],
+                                    "z": [
+                                      0.0,
+                                      0.0,
+                                      1.0
+                                    ]
+                                  },
+                                  "kind": "box",
+                                  "size": [
+                                    21.422906681805763,
+                                    1.2352716033930635,
+                                    1.2352716033930635
+                                  ]
+                                },
+                                "b": {
+                                  "frame": {
+                                    "origin": [
+                                      2.8106712327279526,
+                                      2.8453723881882618,
+                                      2.8453723881882618
+                                    ],
+                                    "x": [
+                                      0.0,
+                                      1.0,
+                                      0.0
+                                    ],
+                                    "y": [
+                                      0.0,
+                                      0.0,
+                                      1.0
+                                    ],
+                                    "z": [
+                                      1.0,
+                                      0.0,
+                                      0.0
+                                    ]
+                                  },
+                                  "height": 23.422906681805763,
+                                  "kind": "cylinder",
+                                  "radius": 1.2352716033930635
+                                },
+                                "kind": "boolean",
+                                "op": "difference"
+                              },
+                              "kind": "boolean",
+                              "op": "difference"
+                            },
+                            "b": {
+                              "angle": 1.5707963267948966,
+                              "frame": {
+                                "origin": [
+                                  25.233577914533715,
+                                  3.810671232727953,
+                                  1.6101007847951982
+                                ],
+                                "x": [
+                                  6.123233995736766e-17,
+                                  -1.0,
+                                  0.0
+                                ],
+                                "y": [
+                                  1.0,
+                                  6.123233995736766e-17,
+                                  0.0
+                                ],
+                                "z": [
+                                  0.0,
+                                  0.0,
+                                  1.0
+                                ]
+                              },
+                              "kind": "revolve",
+                              "profile": [
+                                [
+                                  {
+                                    "line": [
+                                      [
+                                        0.9652988445396913,
+                                        0.0
+                                      ],
+                                      [
+                                        2.200570447932755,
+                                        0.0
+                                      ]
+                                    ]
+                                  },
+                                  {
+                                    "line": [
+                                      [
+                                        2.200570447932755,
+                                        0.0
+                                      ],
+                                      [
+                                        2.200570447932755,
+                                        1.2352716033930635
+                                      ]
+                                    ]
+                                  },
+                                  {
+                                    "arc": {
+                                      "center": [
+                                        0.9652988445396913,
+                                        1.2352716033930635
+                                      ],
+                                      "radius": 1.2352716033930635,
+                                      "start": 0.0,
+                                      "sweep": -1.5707963267948966
+                                    }
+                                  }
+                                ]
+                              ]
+                            },
+                            "kind": "boolean",
+                            "op": "difference"
+                          },
+                          "b": {
+                            "a": {
+                              "frame": {
+                                "origin": [
+                                  27.43414836246647,
+                                  3.8106712327279526,
+                                  1.6101007847951982
+                                ],
+                                "x": [
+                                  0.0,
+                                  1.0,
+                                  0.0
+                                ],
+                                "y": [
+                                  -1.0,
+                                  0.0,
+                                  0.0
+                                ],
+                                "z": [
+                                  0.0,
+                                  0.0,
+                                  1.0
+                                ]
+                              },
+                              "kind": "box",
+                              "size": [
+                                5.519624729763128,
+                                1.2352716033930635,
+                                1.2352716033930635
+                              ]
+                            },
+                            "b": {
+                              "frame": {
+                                "origin": [
+                                  26.198876759073407,
+                                  2.8106712327279526,
+                                  2.8453723881882618
+                                ],
+                                "x": [
+                                  1.0,
+                                  0.0,
+                                  0.0
+                                ],
+                                "y": [
+                                  0.0,
+                                  0.0,
+                                  -1.0
+                                ],
+                                "z": [
+                                  0.0,
+                                  1.0,
+                                  0.0
+                                ]
+                              },
+                              "height": 7.519624729763128,
+                              "kind": "cylinder",
+                              "radius": 1.2352716033930635
+                            },
+                            "kind": "boolean",
+                            "op": "difference"
+                          },
+                          "kind": "boolean",
+                          "op": "difference"
+                        },
+                        "b": {
+                          "angle": 1.5707963267948966,
+                          "frame": {
+                            "origin": [
+                              25.233577914533715,
+                              9.33029596249108,
+                              1.6101007847951982
+                            ],
+                            "x": [
+                              1.0,
+                              0.0,
+                              0.0
+                            ],
+                            "y": [
+                              -0.0,
+                              1.0,
+                              0.0
+                            ],
+                            "z": [
+                              0.0,
+                              0.0,
+                              1.0
+                            ]
+                          },
+                          "kind": "revolve",
+                          "profile": [
+                            [
+                              {
+                                "line": [
+                                  [
+                                    0.9652988445396913,
+                                    0.0
+                                  ],
+                                  [
+                                    2.200570447932755,
+                                    0.0
+                                  ]
+                                ]
+                              },
+                              {
+                                "line": [
+                                  [
+                                    2.200570447932755,
+                                    0.0
+                                  ],
+                                  [
+                                    2.200570447932755,
+                                    1.2352716033930635
+                                  ]
+                                ]
+                              },
+                              {
+                                "arc": {
+                                  "center": [
+                                    0.9652988445396913,
+                                    1.2352716033930635
+                                  ],
+                                  "radius": 1.2352716033930635,
+                                  "start": 0.0,
+                                  "sweep": -1.5707963267948966
+                                }
+                              }
+                            ]
+                          ]
+                        },
+                        "kind": "boolean",
+                        "op": "difference"
+                      },
+                      "b": {
+                        "a": {
+                          "frame": {
+                            "origin": [
+                              25.233577914533715,
+                              11.530866410423835,
+                              1.6101007847951982
+                            ],
+                            "x": [
+                              -1.0,
+                              0.0,
+                              0.0
+                            ],
+                            "y": [
+                              -0.0,
+                              -1.0,
+                              0.0
+                            ],
+                            "z": [
+                              0.0,
+                              0.0,
+                              1.0
+                            ]
+                          },
+                          "kind": "box",
+                          "size": [
+                            6.553082016179278,
+                            1.2352716033930635,
+                            1.2352716033930635
+                          ]
+                        },
+                        "b": {
+                          "frame": {
+                            "origin": [
+                              26.233577914533715,
+                              10.29559480703077,
+                              2.8453723881882618
+                            ],
+                            "x": [
+                              0.0,
+                              1.0,
+                              0.0
+                            ],
+                            "y": [
+                              0.0,
+                              0.0,
+                              -1.0
+                            ],
+                            "z": [
+                              -1.0,
+                              0.0,
+                              0.0
+                            ]
+                          },
+                          "height": 8.553082016179278,
+                          "kind": "cylinder",
+                          "radius": 1.2352716033930635
+                        },
+                        "kind": "boolean",
+                        "op": "difference"
+                      },
+                      "kind": "boolean",
+                      "op": "difference"
+                    },
+                    "b": {
+                      "angle": 1.5707963267948966,
+                      "frame": {
+                        "origin": [
+                          18.680495898354437,
+                          16.512467333070074,
+                          1.6101007847951982
+                        ],
+                        "x": [
+                          -1.0,
+                          -1.2246467991473532e-16,
+                          0.0
+                        ],
+                        "y": [
+                          1.2246467991473532e-16,
+                          -1.0,
+                          0.0
+                        ],
+                        "z": [
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      },
+                      "kind": "revolve",
+                      "profile": [
+                        [
+                          {
+                            "line": [
+                              [
+                                4.981600922646238,
+                                0.0
+                              ],
+                              [
+                                6.216872526039301,
+                                0.0
+                              ]
+                            ]
+                          },
+                          {
+                            "arc": {
+                              "center": [
+                                6.216872526039301,
+                                1.2352716033930635
+                              ],
+                              "radius": 1.2352716033930635,
+                              "start": -1.5707963267948966,
+                              "sweep": -1.5707963267948966
+                            }
+                          },
+                          {
+                            "line": [
+                              [
+                                4.981600922646238,
+                                1.2352716033930635
+                              ],
+                              [
+                                4.981600922646238,
+                                0.0
+                              ]
+                            ]
+                          }
+                        ]
+                      ]
+                    },
+                    "kind": "boolean",
+                    "op": "difference"
+                  },
+                  "b": {
+                    "a": {
+                      "frame": {
+                        "origin": [
+                          13.698894975708198,
+                          16.51246733307007,
+                          1.6101007847951982
+                        ],
+                        "x": [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        "y": [
+                          -1.0,
+                          0.0,
+                          0.0
+                        ],
+                        "z": [
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      },
+                      "kind": "box",
+                      "size": [
+                        11.885437061402445,
+                        1.2352716033930635,
+                        1.2352716033930635
+                      ]
+                    },
+                    "b": {
+                      "frame": {
+                        "origin": [
+                          12.463623372315134,
+                          15.51246733307007,
+                          2.8453723881882618
+                        ],
+                        "x": [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        "y": [
+                          0.0,
+                          0.0,
+                          -1.0
+                        ],
+                        "z": [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      },
+                      "height": 13.885437061402445,
+                      "kind": "cylinder",
+                      "radius": 1.2352716033930635
+                    },
+                    "kind": "boolean",
+                    "op": "difference"
+                  },
+                  "kind": "boolean",
+                  "op": "difference"
+                },
+                "b": {
+                  "angle": 1.5707963267948966,
+                  "frame": {
+                    "origin": [
+                      11.498324527775443,
+                      28.397904394472516,
+                      1.6101007847951982
+                    ],
+                    "x": [
+                      1.0,
+                      0.0,
+                      0.0
+                    ],
+                    "y": [
+                      -0.0,
+                      1.0,
+                      0.0
+                    ],
+                    "z": [
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  },
+                  "kind": "revolve",
+                  "profile": [
+                    [
+                      {
+                        "line": [
+                          [
+                            0.9652988445396913,
+                            0.0
+                          ],
+                          [
+                            2.200570447932755,
+                            0.0
+                          ]
+                        ]
+                      },
+                      {
+                        "line": [
+                          [
+                            2.200570447932755,
+                            0.0
+                          ],
+                          [
+                            2.200570447932755,
+                            1.2352716033930635
+                          ]
+                        ]
+                      },
+                      {
+                        "arc": {
+                          "center": [
+                            0.9652988445396913,
+                            1.2352716033930635
+                          ],
+                          "radius": 1.2352716033930635,
+                          "start": 0.0,
+                          "sweep": -1.5707963267948966
+                        }
+                      }
+                    ]
+                  ]
+                },
+                "kind": "boolean",
+                "op": "difference"
+              },
+              "b": {
+                "a": {
+                  "frame": {
+                    "origin": [
+                      11.498324527775443,
+                      30.59847484240527,
+                      1.6101007847951982
+                    ],
+                    "x": [
+                      -1.0,
+                      0.0,
+                      0.0
+                    ],
+                    "y": [
+                      -0.0,
+                      -1.0,
+                      0.0
+                    ],
+                    "z": [
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  },
+                  "kind": "box",
+                  "size": [
+                    7.6876532950474905,
+                    1.2352716033930635,
+                    1.2352716033930635
+                  ]
+                },
+                "b": {
+                  "frame": {
+                    "origin": [
+                      12.498324527775443,
+                      29.363203239012208,
+                      2.8453723881882618
+                    ],
+                    "x": [
+                      0.0,
+                      1.0,
+                      0.0
+                    ],
+                    "y": [
+                      0.0,
+                      0.0,
+                      -1.0
+                    ],
+                    "z": [
+                      -1.0,
+                      0.0,
+                      0.0
+                    ]
+                  },
+                  "height": 9.68765329504749,
+                  "kind": "cylinder",
+                  "radius": 1.2352716033930635
+                },
+                "kind": "boolean",
+                "op": "difference"
+              },
+              "kind": "boolean",
+              "op": "difference"
+            },
+            "b": {
+              "angle": 1.5707963267948966,
+              "frame": {
+                "origin": [
+                  3.8106712327279526,
+                  28.397904394472516,
+                  1.6101007847951982
+                ],
+                "x": [
+                  6.123233995736766e-17,
+                  1.0,
+                  0.0
+                ],
+                "y": [
+                  -1.0,
+                  6.123233995736766e-17,
+                  0.0
+                ],
+                "z": [
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "kind": "revolve",
+              "profile": [
+                [
+                  {
+                    "line": [
+                      [
+                        0.9652988445396913,
+                        0.0
+                      ],
+                      [
+                        2.200570447932755,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "line": [
+                      [
+                        2.200570447932755,
+                        0.0
+                      ],
+                      [
+                        2.200570447932755,
+                        1.2352716033930635
+                      ]
+                    ]
+                  },
+                  {
+                    "arc": {
+                      "center": [
+                        0.9652988445396913,
+                        1.2352716033930635
+                      ],
+                      "radius": 1.2352716033930635,
+                      "start": 0.0,
+                      "sweep": -1.5707963267948966
+                    }
+                  }
+                ]
+              ]
+            },
+            "kind": "boolean",
+            "op": "difference"
+          },
+          "b": {
+            "a": {
+              "frame": {
+                "origin": [
+                  1.6101007847951982,
+                  28.397904394472516,
+                  1.6101007847951982
+                ],
+                "x": [
+                  0.0,
+                  -1.0,
+                  0.0
+                ],
+                "y": [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                "z": [
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "kind": "box",
+              "size": [
+                24.587233161744564,
+                1.2352716033930635,
+                1.2352716033930635
+              ]
+            },
+            "b": {
+              "frame": {
+                "origin": [
+                  2.8453723881882618,
+                  29.397904394472516,
+                  2.8453723881882618
+                ],
+                "x": [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                "y": [
+                  -0.0,
+                  0.0,
+                  1.0
+                ],
+                "z": [
+                  0.0,
+                  -1.0,
+                  0.0
+                ]
+              },
+              "height": 26.587233161744564,
+              "kind": "cylinder",
+              "radius": 1.2352716033930635
+            },
+            "kind": "boolean",
+            "op": "difference"
+          },
+          "kind": "boolean",
+          "op": "difference"
+        },
+        "kind": "boolean",
+        "op": "difference"
+      },
+      "checks": [],
+      "cold": false,
+      "family": "shell-round-an-inside-corner",
+      "id": "shell-round-an-inside-corner-222935afa9464033",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 12.015277,
+          "op": "base",
+          "outcome": "done"
+        },
+        {
+          "ms": 30.889613999999998,
+          "op": "1 fillet",
+          "outcome": "done"
+        },
+        {
+          "error": "failed: kernel: missing planar shell opening at witness",
+          "ms": 8.598768999999999,
+          "op": "2 shell",
+          "outcome": "refused"
+        }
+      ],
+      "outcome": "refused",
+      "result": "refused",
+      "step_ms": null,
+      "test": "modify/shell-round-an-inside-corner",
+      "time_ms": 51.503659999999996,
+      "why": "2 shell: failed: kernel: missing planar shell opening at witness"
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "height": 16.345765440114597,
+        "kind": "extrude",
+        "profile": [
+          [
+            {
+              "arc": {
+                "center": [
+                  4.337788137151294,
+                  4.337788137151293
+                ],
+                "radius": 4.337788137151294,
+                "start": 3.141592653589793,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  4.337788137151293,
+                  0.0
+                ],
+                [
+                  32.029010934791486,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  32.029010934791486,
+                  4.337788137151294
+                ],
+                "radius": 4.337788137151294,
+                "start": -1.5707963267948966,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  36.36679907194278,
+                  4.337788137151293
+                ],
+                [
+                  36.36679907194278,
+                  9.667193622961175
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  32.029010934791486,
+                  9.667193622961175
+                ],
+                "radius": 4.337788137151294,
+                "start": 0.0,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  32.029010934791486,
+                  14.004981760112468
+                ],
+                [
+                  21.55984432276305,
+                  14.004981760112468
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  21.55984432276305,
+                  19.57901030767094
+                ],
+                "radius": 5.574028547558475,
+                "start": -1.5707963267948966,
+                "sweep": -1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  15.985815775204575,
+                  19.57901030767094
+                ],
+                [
+                  15.985815775204575,
+                  29.46818977026303
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  11.648027638053282,
+                  29.46818977026303
+                ],
+                "radius": 4.337788137151294,
+                "start": 0.0,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  11.648027638053282,
+                  33.805977907414324
+                ],
+                [
+                  4.337788137151293,
+                  33.805977907414324
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  4.337788137151293,
+                  29.46818977026303
+                ],
+                "radius": 4.337788137151294,
+                "start": 1.5707963267948966,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  0.0,
+                  29.46818977026303
+                ],
+                [
+                  0.0,
+                  4.337788137151293
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "asset": "1510db47881216d2",
+      "asset_step": true,
+      "b": {
+        "a": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "height": 16.345765440114597,
+          "kind": "extrude",
+          "profile": [
+            [
+              {
+                "arc": {
+                  "center": [
+                    4.337788137151294,
+                    4.337788137151293
+                  ],
+                  "radius": 4.337788137151294,
+                  "start": 3.141592653589793,
+                  "sweep": 1.5707963267948966
+                }
+              },
+              {
+                "line": [
+                  [
+                    4.337788137151293,
+                    0.0
+                  ],
+                  [
+                    32.029010934791486,
+                    0.0
+                  ]
+                ]
+              },
+              {
+                "arc": {
+                  "center": [
+                    32.029010934791486,
+                    4.337788137151294
+                  ],
+                  "radius": 4.337788137151294,
+                  "start": -1.5707963267948966,
+                  "sweep": 1.5707963267948966
+                }
+              },
+              {
+                "line": [
+                  [
+                    36.36679907194278,
+                    4.337788137151293
+                  ],
+                  [
+                    36.36679907194278,
+                    9.667193622961175
+                  ]
+                ]
+              },
+              {
+                "arc": {
+                  "center": [
+                    32.029010934791486,
+                    9.667193622961175
+                  ],
+                  "radius": 4.337788137151294,
+                  "start": 0.0,
+                  "sweep": 1.5707963267948966
+                }
+              },
+              {
+                "line": [
+                  [
+                    32.029010934791486,
+                    14.004981760112468
+                  ],
+                  [
+                    21.55984432276305,
+                    14.004981760112468
+                  ]
+                ]
+              },
+              {
+                "arc": {
+                  "center": [
+                    21.55984432276305,
+                    19.57901030767094
+                  ],
+                  "radius": 5.574028547558475,
+                  "start": -1.5707963267948966,
+                  "sweep": -1.5707963267948966
+                }
+              },
+              {
+                "line": [
+                  [
+                    15.985815775204575,
+                    19.57901030767094
+                  ],
+                  [
+                    15.985815775204575,
+                    29.46818977026303
+                  ]
+                ]
+              },
+              {
+                "arc": {
+                  "center": [
+                    11.648027638053282,
+                    29.46818977026303
+                  ],
+                  "radius": 4.337788137151294,
+                  "start": 0.0,
+                  "sweep": 1.5707963267948966
+                }
+              },
+              {
+                "line": [
+                  [
+                    11.648027638053282,
+                    33.805977907414324
+                  ],
+                  [
+                    4.337788137151293,
+                    33.805977907414324
+                  ]
+                ]
+              },
+              {
+                "arc": {
+                  "center": [
+                    4.337788137151293,
+                    29.46818977026303
+                  ],
+                  "radius": 4.337788137151294,
+                  "start": 1.5707963267948966,
+                  "sweep": 1.5707963267948966
+                }
+              },
+              {
+                "line": [
+                  [
+                    0.0,
+                    29.46818977026303
+                  ],
+                  [
+                    0.0,
+                    4.337788137151293
+                  ]
+                ]
+              }
+            ]
+          ]
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              1.1269770409609814
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "height": 16.218788399153617,
+          "kind": "extrude",
+          "profile": [
+            [
+              {
+                "arc": {
+                  "center": [
+                    4.337788137151294,
+                    4.337788137151293
+                  ],
+                  "radius": 3.2108110961903122,
+                  "start": 3.141592653589793,
+                  "sweep": 1.5707963267948966
+                }
+              },
+              {
+                "line": [
+                  [
+                    4.337788137151293,
+                    1.1269770409609814
+                  ],
+                  [
+                    32.029010934791486,
+                    1.1269770409609814
+                  ]
+                ]
+              },
+              {
+                "arc": {
+                  "center": [
+                    32.029010934791486,
+                    4.337788137151294
+                  ],
+                  "radius": 3.2108110961903122,
+                  "start": -1.5707963267948966,
+                  "sweep": 1.5707963267948966
+                }
+              },
+              {
+                "line": [
+                  [
+                    35.2398220309818,
+                    4.337788137151293
+                  ],
+                  [
+                    35.2398220309818,
+                    9.667193622961175
+                  ]
+                ]
+              },
+              {
+                "arc": {
+                  "center": [
+                    32.029010934791486,
+                    9.667193622961175
+                  ],
+                  "radius": 3.2108110961903122,
+                  "start": 0.0,
+                  "sweep": 1.5707963267948966
+                }
+              },
+              {
+                "line": [
+                  [
+                    32.029010934791486,
+                    12.878004719151487
+                  ],
+                  [
+                    21.55984432276305,
+                    12.878004719151487
+                  ]
+                ]
+              },
+              {
+                "arc": {
+                  "center": [
+                    21.55984432276305,
+                    19.579010307670945
+                  ],
+                  "radius": 6.701005588519457,
+                  "start": -1.5707963267948966,
+                  "sweep": -1.5707963267948966
+                }
+              },
+              {
+                "line": [
+                  [
+                    14.858838734243594,
+                    19.57901030767094
+                  ],
+                  [
+                    14.858838734243594,
+                    29.46818977026303
+                  ]
+                ]
+              },
+              {
+                "arc": {
+                  "center": [
+                    11.648027638053282,
+                    29.46818977026303
+                  ],
+                  "radius": 3.2108110961903122,
+                  "start": 0.0,
+                  "sweep": 1.5707963267948966
+                }
+              },
+              {
+                "line": [
+                  [
+                    11.648027638053282,
+                    32.67900086645334
+                  ],
+                  [
+                    4.337788137151293,
+                    32.67900086645334
+                  ]
+                ]
+              },
+              {
+                "arc": {
+                  "center": [
+                    4.337788137151293,
+                    29.46818977026303
+                  ],
+                  "radius": 3.2108110961903122,
+                  "start": 1.5707963267948966,
+                  "sweep": 1.5707963267948966
+                }
+              },
+              {
+                "line": [
+                  [
+                    1.1269770409609814,
+                    29.46818977026303
+                  ],
+                  [
+                    1.1269770409609814,
+                    4.337788137151293
+                  ]
+                ]
+              }
+            ]
+          ]
+        },
+        "kind": "boolean",
+        "op": "difference"
+      },
+      "checks": [],
+      "cold": false,
+      "family": "shell-round-an-inside-corner",
+      "id": "shell-round-an-inside-corner-8945245f39fee809",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 13.789612,
+          "op": "base",
+          "outcome": "done"
+        },
+        {
+          "error": "failed: kernel: missing planar shell opening at witness",
+          "ms": 5.346026999999999,
+          "op": "1 shell",
+          "outcome": "refused"
+        }
+      ],
+      "outcome": "refused",
+      "result": "refused",
+      "step_ms": null,
+      "test": "modify/shell-round-an-inside-corner",
+      "time_ms": 19.135638999999998,
+      "why": "1 shell: failed: kernel: missing planar shell opening at witness"
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "height": 16.95421237472077,
+        "kind": "extrude",
+        "profile": [
+          [
+            {
+              "arc": {
+                "center": [
+                  3.8807751231555385,
+                  3.880775123155538
+                ],
+                "radius": 3.8807751231555385,
+                "start": 3.141592653589793,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  3.880775123155538,
+                  0.0
+                ],
+                [
+                  32.49554609758566,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  32.49554609758566,
+                  3.8807751231555385
+                ],
+                "radius": 3.8807751231555385,
+                "start": -1.5707963267948966,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  36.3763212207412,
+                  3.880775123155538
+                ],
+                [
+                  36.3763212207412,
+                  8.973313010548218
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  32.49554609758566,
+                  8.973313010548218
+                ],
+                "radius": 3.8807751231555385,
+                "start": 0.0,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  32.49554609758566,
+                  12.854088133703755
+                ],
+                [
+                  20.064379208988278,
+                  12.854088133703755
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  20.064379208988278,
+                  18.254441153348314
+                ],
+                "radius": 5.400353019644559,
+                "start": -1.5707963267948966,
+                "sweep": -1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  14.66402618934372,
+                  18.254441153348314
+                ],
+                [
+                  14.66402618934372,
+                  25.130395810012732
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  10.78325106618818,
+                  25.130395810012732
+                ],
+                "radius": 3.8807751231555385,
+                "start": 0.0,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  10.783251066188182,
+                  29.01117093316827
+                ],
+                [
+                  3.880775123155538,
+                  29.01117093316827
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  3.880775123155538,
+                  25.130395810012732
+                ],
+                "radius": 3.8807751231555385,
+                "start": 1.5707963267948966,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  0.0,
+                  25.130395810012732
+                ],
+                [
+                  0.0,
+                  3.880775123155538
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "asset": "e34f63c2674052e5",
+      "asset_step": true,
+      "b": {
+        "a": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "height": 16.95421237472077,
+          "kind": "extrude",
+          "profile": [
+            [
+              {
+                "arc": {
+                  "center": [
+                    3.8807751231555385,
+                    3.880775123155538
+                  ],
+                  "radius": 3.8807751231555385,
+                  "start": 3.141592653589793,
+                  "sweep": 1.5707963267948966
+                }
+              },
+              {
+                "line": [
+                  [
+                    3.880775123155538,
+                    0.0
+                  ],
+                  [
+                    32.49554609758566,
+                    0.0
+                  ]
+                ]
+              },
+              {
+                "arc": {
+                  "center": [
+                    32.49554609758566,
+                    3.8807751231555385
+                  ],
+                  "radius": 3.8807751231555385,
+                  "start": -1.5707963267948966,
+                  "sweep": 1.5707963267948966
+                }
+              },
+              {
+                "line": [
+                  [
+                    36.3763212207412,
+                    3.880775123155538
+                  ],
+                  [
+                    36.3763212207412,
+                    8.973313010548218
+                  ]
+                ]
+              },
+              {
+                "arc": {
+                  "center": [
+                    32.49554609758566,
+                    8.973313010548218
+                  ],
+                  "radius": 3.8807751231555385,
+                  "start": 0.0,
+                  "sweep": 1.5707963267948966
+                }
+              },
+              {
+                "line": [
+                  [
+                    32.49554609758566,
+                    12.854088133703755
+                  ],
+                  [
+                    20.064379208988278,
+                    12.854088133703755
+                  ]
+                ]
+              },
+              {
+                "arc": {
+                  "center": [
+                    20.064379208988278,
+                    18.254441153348314
+                  ],
+                  "radius": 5.400353019644559,
+                  "start": -1.5707963267948966,
+                  "sweep": -1.5707963267948966
+                }
+              },
+              {
+                "line": [
+                  [
+                    14.66402618934372,
+                    18.254441153348314
+                  ],
+                  [
+                    14.66402618934372,
+                    25.130395810012732
+                  ]
+                ]
+              },
+              {
+                "arc": {
+                  "center": [
+                    10.78325106618818,
+                    25.130395810012732
+                  ],
+                  "radius": 3.8807751231555385,
+                  "start": 0.0,
+                  "sweep": 1.5707963267948966
+                }
+              },
+              {
+                "line": [
+                  [
+                    10.783251066188182,
+                    29.01117093316827
+                  ],
+                  [
+                    3.880775123155538,
+                    29.01117093316827
+                  ]
+                ]
+              },
+              {
+                "arc": {
+                  "center": [
+                    3.880775123155538,
+                    25.130395810012732
+                  ],
+                  "radius": 3.8807751231555385,
+                  "start": 1.5707963267948966,
+                  "sweep": 1.5707963267948966
+                }
+              },
+              {
+                "line": [
+                  [
+                    0.0,
+                    25.130395810012732
+                  ],
+                  [
+                    0.0,
+                    3.880775123155538
+                  ]
+                ]
+              }
+            ]
+          ]
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              1.9857130749713987
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "height": 15.96849929974937,
+          "kind": "extrude",
+          "profile": [
+            [
+              {
+                "arc": {
+                  "center": [
+                    3.8807751231555385,
+                    3.880775123155538
+                  ],
+                  "radius": 1.8950620481841398,
+                  "start": 3.141592653589793,
+                  "sweep": 1.5707963267948966
+                }
+              },
+              {
+                "line": [
+                  [
+                    3.880775123155538,
+                    1.9857130749713987
+                  ],
+                  [
+                    32.49554609758566,
+                    1.9857130749713987
+                  ]
+                ]
+              },
+              {
+                "arc": {
+                  "center": [
+                    32.49554609758566,
+                    3.8807751231555385
+                  ],
+                  "radius": 1.8950620481841398,
+                  "start": -1.5707963267948966,
+                  "sweep": 1.5707963267948966
+                }
+              },
+              {
+                "line": [
+                  [
+                    34.3906081457698,
+                    3.880775123155538
+                  ],
+                  [
+                    34.3906081457698,
+                    8.973313010548218
+                  ]
+                ]
+              },
+              {
+                "arc": {
+                  "center": [
+                    32.49554609758566,
+                    8.973313010548218
+                  ],
+                  "radius": 1.8950620481841398,
+                  "start": 0.0,
+                  "sweep": 1.5707963267948966
+                }
+              },
+              {
+                "line": [
+                  [
+                    32.49554609758566,
+                    10.868375058732356
+                  ],
+                  [
+                    20.064379208988278,
+                    10.868375058732356
+                  ]
+                ]
+              },
+              {
+                "arc": {
+                  "center": [
+                    20.064379208988278,
+                    18.254441153348314
+                  ],
+                  "radius": 7.386066094615957,
+                  "start": -1.5707963267948966,
+                  "sweep": -1.5707963267948966
+                }
+              },
+              {
+                "line": [
+                  [
+                    12.67831311437232,
+                    18.254441153348314
+                  ],
+                  [
+                    12.67831311437232,
+                    25.13039581001273
+                  ]
+                ]
+              },
+              {
+                "arc": {
+                  "center": [
+                    10.78325106618818,
+                    25.13039581001273
+                  ],
+                  "radius": 1.8950620481841398,
+                  "start": 0.0,
+                  "sweep": 1.5707963267948966
+                }
+              },
+              {
+                "line": [
+                  [
+                    10.783251066188182,
+                    27.02545785819687
+                  ],
+                  [
+                    3.880775123155538,
+                    27.02545785819687
+                  ]
+                ]
+              },
+              {
+                "arc": {
+                  "center": [
+                    3.880775123155538,
+                    25.13039581001273
+                  ],
+                  "radius": 1.8950620481841398,
+                  "start": 1.5707963267948966,
+                  "sweep": 1.5707963267948966
+                }
+              },
+              {
+                "line": [
+                  [
+                    1.9857130749713987,
+                    25.13039581001273
+                  ],
+                  [
+                    1.9857130749713987,
+                    3.880775123155538
+                  ]
+                ]
+              }
+            ]
+          ]
+        },
+        "kind": "boolean",
+        "op": "difference"
+      },
+      "checks": [],
+      "cold": false,
+      "family": "shell-round-an-inside-corner",
+      "id": "shell-round-an-inside-corner-c2fa32254bc02e38",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 11.984772,
+          "op": "base",
+          "outcome": "done"
+        },
+        {
+          "error": "failed: kernel: missing planar shell opening at witness",
+          "ms": 5.219677,
+          "op": "1 shell",
+          "outcome": "refused"
+        }
+      ],
+      "outcome": "refused",
+      "result": "refused",
+      "step_ms": null,
+      "test": "modify/shell-round-an-inside-corner",
+      "time_ms": 17.204449,
+      "why": "1 shell: failed: kernel: missing planar shell opening at witness"
+    }
+  ],
+  "contract": "3.1.1",
+  "environment": {
+    "arch": "x86_64",
+    "cores": 4,
+    "os": "linux",
+    "threads": 1
+  },
+  "format": 1,
+  "kernel": {
+    "configuration": "Compiler benchmark, independent STEP measurements. 1e-7 mm is the judge target. PartUp CLI defaults, internal tolerance unknown. STEP input enabled: false",
+    "name": "Partdown 2 / PartUp CLI / Quiddity",
+    "tolerance": 1e-7,
+    "version": "partup 0.2.5 / Quiddity 0.7.3"
+  },
+  "stand_ins": {
+    "box": "extrude",
+    "cone": "revolve",
+    "cylinder": "extrude",
+    "sphere": "revolve",
+    "torus": "revolve"
+  },
+  "started_unix": 1798243706,
+  "suite": "3.1.1",
+  "time_limit_ms": 60000.0,
+  "tolerance": 1e-7,
+  "unix": 1798243709,
+  "unsupported": [
+    "box",
+    "cylinder",
+    "sphere",
+    "torus",
+    "cone",
+    "sweep_path",
+    "slab",
+    "union_all",
+    "difference_all",
+    "fillet_radii",
+    "fillet_variable",
+    "fillet_conic",
+    "fillet_g2",
+    "fillet_setback",
+    "fillet_setback_g2",
+    "fillet_faces",
+    "full_round",
+    "chamfer_two",
+    "chamfer_distances",
+    "offset",
+    "offset_faces",
+    "delete_faces",
+    "move_faces",
+    "thicken",
+    "draft",
+    "sew",
+    "read_step",
+    "curvature",
+    "distance",
+    "interference",
+    "betti",
+    "section_area",
+    "section",
+    "project",
+    "split",
+    "mesh",
+    "display",
+    "transform",
+    "affine"
+  ],
+  "wall_ms": 3529.5104899999997
+}

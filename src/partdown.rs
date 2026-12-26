@@ -294,20 +294,16 @@ impl Document {
                     PathSeg::{Arc, Line},
                     add, scale,
                 };
-                let [
-                    Line { length: a },
-                    Arc { radius, angle },
-                    Line { length: b },
-                ] = path.as_slice()
-                else {
-                    return Err("sweep needs a single bend between straight legs".into());
+                let [Line { length: a }, Arc { radius, angle }, rest @ ..] = path.as_slice() else {
+                    return Err("sweep needs an initial line and circular bend".into());
                 };
-                if !(*angle > 0.
-                    && *angle < std::f64::consts::PI
-                    && *a > 0.
-                    && *b > 0.
-                    && *radius > 0.)
-                {
+                // An arc ending at its tangent point has no trailing line.
+                let b = match rest {
+                    [] => 0.,
+                    [Line { length }] if *length > 0. => *length,
+                    _ => return Err("sweep needs separate bend radii".into()),
+                };
+                if !(*angle > 0. && *angle < std::f64::consts::PI && *a > 0. && *radius > 0.) {
                     return Err("unsupported sweep bend dimensions".into());
                 }
                 // Partdown takes the intersection of the two tangents.

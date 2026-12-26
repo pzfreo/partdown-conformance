@@ -452,6 +452,14 @@ fn refusal(source: &Source, file: &Path, error: &str) -> R<Export> {
             return Ok(Export::Empty);
         }
     }
+    // The loft_through contract requires rising station heights.
+    if msg == "loft sections must advance monotonically"
+        && let Source::Loft(_, profiles, heights) = source
+        && profiles.len() == heights.len()
+        && heights.windows(2).any(|pair| pair[1] < pair[0])
+    {
+        return Err(Refusal::invalid(msg));
+    }
     // PartUp validates finish dimensions before calling the kernel.
     // Match only the exact diagnostic naming the rejected final edit.
     if let Source::Edit(_, edit) = source
@@ -623,6 +631,30 @@ mod tests {
         assert_eq!(input, Some("opaque"));
         assert_eq!(d.finish().matches("import(").count(), 1);
         assert!(d.finish().contains("difference(solid0, solid0)"));
+    }
+
+    #[test]
+    fn reversed_loft_needs_both_the_diagnostic_and_a_decrease() {
+        let message = "loft sections must advance monotonically";
+        for (end, diagnostic, expected) in [
+            (1., message, Kind::Invalid),
+            (2., message, Kind::Unsupported),
+            (3., message, Kind::Unsupported),
+            (1., "unknown loft", Kind::Unsupported),
+        ] {
+            let src = Source::Loft(
+                Frame::at([0.; 3]),
+                vec![Profile { loops: vec![] }; 3],
+                vec![0., 2., end],
+            );
+            assert_eq!(
+                refusal(&src, Path::new("input.part"), diagnostic)
+                    .err()
+                    .unwrap()
+                    .kind,
+                expected
+            );
+        }
     }
 
     #[test]

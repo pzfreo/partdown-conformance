@@ -1,0 +1,75 @@
+{
+  "cases": [
+    {
+      "exports": {
+        "0001": {
+          "occt": [
+            983.9167043582357,
+            534.7023981220649
+          ],
+          "occt_issues": [],
+          "occt_moments_available": true,
+          "quiddity": [
+            983.9167043582378,
+            534.7023981220652
+          ],
+          "quiddity_issues": [],
+          "sha256": "d17179a308f007494e14cedaf944c22b7ce4f370a0283e809350da5c69189fe1"
+        },
+        "0002": {
+          "occt": [
+            208.64629402215633,
+            224.8087398320699
+          ],
+          "occt_issues": [],
+          "occt_moments_available": true,
+          "quiddity": [
+            208.64629402215678,
+            224.8087398320699
+          ],
+          "quiddity_issues": [],
+          "sha256": "0e85b6647e9bbf4ff8a24dc28f9e45ef30aee1a40850bdf190b8d9adaac88591"
+        },
+        "0003": {
+          "occt": [
+            1041.5989711210566,
+            579.7156215033085
+          ],
+          "occt_issues": [],
+          "occt_moments_available": true,
+          "quiddity": [
+            1041.5989711231125,
+            579.7156215508556
+          ],
+          "quiddity_issues": [],
+          "sha256": "c8f099a00d9e8d7ee63197bf17d54e4134ec64d25522e47998c787d5b589398f"
+        }
+      },
+      "id": "horn-tori-2be847034ea1a56e",
+      "marks_differ": true,
+      "occt": {
+        "outcome": "timeout",
+        "result": "timeout",
+        "why": "a ∩ b: \"intersection\" took longer than 60s"
+      },
+      "quiddity": {
+        "outcome": "fail",
+        "result": "fail",
+        "why": "B26: 3 crossings against 2, off by up to inf, along [-9.238782206049514, -26.37047344658316, -24.98086935840155] + t [0.2994524206366138, 0.7116063780905106, 0.635566369811822]; distance off by inf of 1.075e-6 mm allowed"
+      },
+      "reasons_differ": true
+    }
+  ],
+  "primary": {
+    "configuration": "Compiler benchmark, independent STEP measurements. 1e-7 mm is the judge target. PartUp CLI defaults, internal tolerance unknown. STEP input enabled: false",
+    "name": "Partdown 2 / PartUp CLI / Quiddity",
+    "tolerance": 1e-7,
+    "version": "partup 0.2.5 / Quiddity 0.7.3"
+  },
+  "secondary": {
+    "configuration": "Compiler benchmark, independent STEP measurements. 1e-7 mm is the judge target. PartUp CLI defaults, internal tolerance unknown. STEP input enabled: false",
+    "name": "Partdown 2 / PartUp CLI / OCCT second opinion",
+    "tolerance": 1e-7,
+    "version": "partup 0.2.5 / OCCT 7.8.1 (Gauss-Kronrod)"
+  }
+}
