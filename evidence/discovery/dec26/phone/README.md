@@ -1,8 +1,9 @@
 ## Partdown 3 rim selection after a pocket cut
 
-**Pending independent review.** This public pair concerns a topic on the
-[evidence hold](../../../holds/RAVEN.md). Keep the observations separate
-from language rules, implementation and scores. [PartUp #180](https://github.com/pzfreo/partup/issues/180#issuecomment-8103830359) records this restriction.
+Paul lifted the phone review hold on 26 December 2026.
+[PartUp #180](https://github.com/pzfreo/partup/issues/180#issuecomment-8106171819)
+records the decision. Both publisher file hashes and the eight vertex checks
+were verified again. The [RAVEN exclusion](../../../holds/RAVEN.md) remains in force.
 
 [2zwegi/thinnest-phone](https://github.com/2zwegi/thinnest-phone/tree/2233233674196148edc52ba51e1aa43ef67f337b),
 commit 2233233674196148edc52ba51e1aa43ef67f337b, 26 December 2026 UTC,

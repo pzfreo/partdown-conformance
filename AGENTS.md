@@ -5,6 +5,44 @@
 > PartUp #84, #85 and #133. Do not implement flange from them. Preserve all
 > records. See the [hold register](evidence/holds/RAVEN.md) before any reuse.
 
+## Paul’s approved workflow (supersedes older process notes)
+
+Pin PartUp 0.2.9 until Paul names a successor. Record commit and executable
+SHA-256. On each release run every complete non-pass and a fixed sample
+of 200 passes across families. Expand any broken sample to its full family.
+Prefer v2, count v3 where v2 lacks a form. Combinations of individually
+public constructs are allowed. Mark them inferred and cite each source.
+Report disjoint v2, v3 and inferred passes and a deduplicated provisional
+total with build per ID. Never publish a mixed total. Run all 5,217 once
+on one release only when unblocked work finishes or Paul requests a score.
+
+Group misses by missing operation, largest first. Translate five evidenced
+groups together, starting with two-distance chamfers, existing-face drafts,
+closed shells, scaling and mirroring. After 15 minutes without public syntax
+block a group until new public evidence appears. Never invent keywords or
+arguments, use directEdit, precisionSweep or readStep, or decompose an operation.
+Exclude all 33 sequential drill batches and separate per-edge finish edits.
+Paul lifted the closed-shell placement and phone (#180) holds. Count
+closed-shell passes as inferred. Apply evidence exclusions to their sources
+and derived claims only. Shared case IDs never block independent work.
+Do not read HANDOVER-history.md.
+
+Smoke-test three per group within ten minutes total. Compare generated files
+and run only changed cases, or all users of changed worker/measurement code.
+Carry other results forward. Use the second reader once per loop on failures
+only. Rule out translator, worker and reader faults and reproduce on the
+pinned release. Search pzfreo/partup issues first. Update matching issues or
+file one per cause for wrong geometry, valid refusals, crashes, timeouts,
+bad STEP or misleading errors. Include minimal .part, command, version,
+affected IDs, actual and mathematical expectation, and inference with links.
+Do not fix PartUp or wait for fixes.
+
+One commit per loop, one results CSV, one evidence table by operation,
+short handover. No new pilots, per-case notes or other Markdown files.
+Report gains, regressions, issues and provisional counts each loop. Continue
+until only blocked or PartUp-dependent groups remain. List their counts
+and open issues ranked by affected IDs.
+
 ## Purpose and publication
 
 Build a reproducible benchmark we can publish with Springcraft to show
@@ -40,7 +78,7 @@ Read unlicensed public designs only for evidence. Never copy them. Skip restrict
 - Keep answers, checks, comparison tolerances and the original judge intact. Use independent geometry and public language evidence. Keep experimental features and pilot scores separate.
 - Do not open partdown-compatibility, its private reports, run artifacts, associated scratch directories or prior validation conversations.
 - Keep private comparison work in a dedicated compatibility session. If exposed, stop affected work and follow the exposure procedure in CLEAN_ROOM.md.
-- Record decisions, remaining problems and next steps here in HANDOVER.md at each significant milestone. Review staged files for unrelated work and restricted data.
+- Maintain HANDOVER.md under 40 lines. Review staged files for unrelated work and restricted data.
 
 ## Independent second opinions
 
@@ -57,7 +95,7 @@ fault is a diagnosis, never an automatic pass or a fourth final outcome.
 
 ## Springcraft operation boundary
 
-Use the requested Partdown 2 operation directly when supported. The only
+Use the requested Partdown operation directly when supported. The only
 constructor alternatives are the ones Springcraft itself supplies and
 permits. Never synthesize a missing operation, modify a witness or
 reconstruct geometry in a harness. Python may stage inputs, invoke PartUp

@@ -679,6 +679,8 @@ fn wire(segs: &[Seg]) -> Result<String> {
 
 #[derive(Default, Clone)]
 pub struct Document {
+    v3: bool,
+    extrusion: Option<(String, Frame, f64)>,
     body: String,
     count: usize,
     pub alternatives: Vec<String>,
@@ -686,7 +688,8 @@ pub struct Document {
 
 impl Document {
     pub fn finish(&self) -> String {
-        format!("partdown 2\npart \"Springcraft\" {{\n{}}}\n", self.body)
+        let version = if self.v3 { 3 } else { 2 };
+        format!("partdown {version}\npart \"Springcraft\" {{\n{}}}\n", self.body)
     }
 
     fn feature(&mut self, expr: String) -> String {
@@ -886,7 +889,9 @@ impl Document {
                 height,
             } => {
                 let plan = self.sketch(profile, frame, false, 0., 0)?;
-                Ok(self.feature(format!("extrude({plan}, {height})")))
+                let name = self.feature(format!("extrude({plan}, {height})"));
+                self.extrusion = Some((name.clone(), *frame, *height));
+                Ok(name)
             }
             Primitive::Sweep {
                 frame,
@@ -1190,7 +1195,56 @@ impl Document {
         )))
     }
 
+    // Identify an extrusion cap only if both witnesses lie on its plane.
+    // Project in the stock frame so the selector survives a rigid motion.
+    fn along(&self, base: &str, edge: [f64; 3], face: [f64; 3]) -> String {
+        if let Some((name, frame, height)) = &self.extrusion
+            && name == base
+        {
+            let on = |point: [f64; 3], h: f64| {
+                let z: f64 = (0..3).map(|i| (point[i] - frame.origin[i]) * frame.z[i]).sum();
+                let scale = point.iter().chain(&frame.origin).fold(h.abs().max(1.), |a, b| a.max(b.abs()));
+                (z - h).abs() <= 32. * f64::EPSILON * scale
+            };
+            for (cap, h) in [("start", 0.), ("end", *height)] {
+                if on(edge, h) && on(face, h) {
+                    return format!("{base}.{cap}");
+                }
+            }
+        }
+        format!("{base}.near({})", vector(face))
+    }
+
     pub fn edit(&mut self, base: &str, f: &Feature) -> Result<String> {
+        // Evidence and inference boundaries are in evidence/operations.csv.
+        // A moved request has its own stock and witnesses, never a moved result.
+        if cfg!(feature = "inferred") {
+            let expr = match (f.act, f.points.as_slice(), f.radii.as_slice()) {
+                (Act::Shell, [], []) => format!("shell(wall: {} mm)", f.size),
+                (Act::ChamferTwo, [edge, face], [d2]) => format!(
+                    "chamfer(edges(near: {}), [{} mm, {d2} mm], along: {})",
+                    vector(*edge), f.size, self.along(base, *edge, *face)
+                ),
+                (Act::Draft, points, []) if !points.is_empty() => {
+                    let (origin, pull) = f.pull.ok_or("missing draft plane")?;
+                    let plane = if pull == [0., 0., 1.] {
+                        format!("xy({} mm)", origin[2])
+                    } else {
+                        format!("place(origin: {}, z: {})", vector(origin), vector(pull))
+                    };
+                    let faces = points.iter().map(|p| format!("{base}.near({})", vector(*p)))
+                        .collect::<Vec<_>>().join(" + ");
+                    format!("draft({faces}, angle: {} deg, from: {plane})", f.size.to_degrees())
+                }
+                _ => return self.edit_v2(base, f),
+            };
+            self.v3 = true;
+            return Ok(self.feature(expr));
+        }
+        self.edit_v2(base, f)
+    }
+
+    fn edit_v2(&mut self, base: &str, f: &Feature) -> Result<String> {
         // A single selected chain has one radius. Springcraft applies a
         // setback only where three named edges meet (generate/posts.rs).
         let single_radius = match (f.act, f.radii.as_slice()) {
@@ -1326,6 +1380,61 @@ mod tests {
     }
 
     use super::*;
+    #[cfg(feature = "inferred")]
+    #[test]
+    fn closed_shell_keeps_the_moved_stock_and_open_shell_stays_v2() {
+        let stock = Primitive::Cylinder {
+            frame: Frame::along([4., 2., 1.], [1., 0., 0.]),
+            radius: 3.,
+            height: 7.,
+        };
+        let mut doc = Document::default();
+        let base = doc.direct(&stock).unwrap();
+        let mut open = doc.clone();
+        let mut f = Feature {
+            act: Act::Shell,
+            size: 0.5,
+            points: vec![],
+            pull: None,
+            radii: vec![],
+            matrix: None,
+        };
+        doc.edit(&base, &f).unwrap();
+        assert!(doc.finish().starts_with("partdown 3\n"));
+        assert!(doc.body.starts_with(&open.body));
+        assert!(doc.body.contains("[11, 2, 1]"));
+        assert!(doc.body.ends_with("shell(wall: 0.5 mm)\n"));
+        f.points.push([11., 2., 1.]);
+        open.edit(&base, &f).unwrap();
+        assert!(open.finish().starts_with("partdown 2\n"));
+    }
+
+    #[cfg(feature = "inferred")]
+    #[test]
+    fn inferred_edits_preserve_face_order_and_pull() {
+        let mut d = Document::default();
+        d.extrusion = Some(("stock".into(), Frame::along([1., 0., 0.], [1., 0., 0.]), 5.));
+        let mut f = Feature {
+            act: Act::ChamferTwo,
+            points: vec![[6., 1., 0.], [6., 0., 0.]],
+            size: 1.,
+            radii: vec![2.],
+            matrix: None,
+            pull: None,
+        };
+        d.edit("stock", &f).unwrap();
+        assert!(d.body.contains("[1 mm, 2 mm], along: stock.end"));
+        f.points[1] = [3., 1., 0.];
+        d.edit("stock", &f).unwrap();
+        assert!(d.body.contains("along: stock.near([3, 1, 0])"));
+        f.act = Act::Draft;
+        f.radii.clear();
+        f.size = 15_f64.to_radians();
+        f.pull = Some(([1., 2., 3.], [1., 0., 0.]));
+        d.edit("stock", &f).unwrap();
+        assert!(d.body.contains("draft(stock.near([6, 1, 0]) + stock.near([3, 1, 0])"));
+        assert!(d.body.contains("from: place(origin: [1, 2, 3], z: [1, 0, 0])"));
+    }
     use brep_conformance::profile::circle;
 
     #[test]

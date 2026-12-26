@@ -17,7 +17,8 @@ pub fn compare(old: &Path, dir: &Path) -> ResultBox<()> {
     if report["environment"]["threads"].as_u64().is_some_and(|n| n > 1) {
         return Err("second opinion requires a single-thread case order".into());
     }
-    if report["kernel"]["name"] != "Partdown 2 / PartUp CLI / Quiddity" {
+    let language = if cfg!(feature = "inferred") { "2+3" } else { "2" };
+    if report["kernel"]["name"] != format!("Partdown {language} / PartUp CLI / Quiddity") {
         return Err("expected the primary Quiddity report".into());
     }
     let original = report["cases"].as_array().ok_or("missing cases")?;
@@ -92,7 +93,7 @@ pub fn compare(old: &Path, dir: &Path) -> ResultBox<()> {
         || other["contract"] != report["contract"]
         || other["cases"].as_array().map(Vec::len) != Some(misses.len())
         || other["tolerance"] != report["tolerance"]
-        || other["kernel"]["name"] != "Partdown 2 / PartUp CLI / OCCT second opinion"
+        || other["kernel"]["name"] != format!("Partdown {language} / PartUp CLI / OCCT second opinion")
     {
         return Err("incompatible second report".into());
     }

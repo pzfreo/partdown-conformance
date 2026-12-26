@@ -1,0 +1,164 @@
+"""Select the fixed release sample and complete frozen misses, then merge judge records."""
+import csv
+import gzip
+import hashlib
+import io
+import json
+import re
+import subprocess
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+raw = gzip.decompress(Path('results/frozen/report.json.gz').read_bytes())
+assert hashlib.sha256(raw).hexdigest() == '9ae6d3e645e62cab89e661136bd839d63104b439480dd3c33fe8260bcb298f24'
+frozen = json.loads(raw)['cases']
+del raw
+follow = {r['id']: r for r in csv.DictReader(io.StringIO(subprocess.check_output(
+    ['node','results/frozen/unsupported/progress.mjs','--csv'], text=True)))}
+inventory = {r['id']: r for r in csv.DictReader(open('suite/inventory.csv'))}
+assert len(frozen) == len(inventory) == 5217
+
+def rank(row):
+    return hashlib.sha256(row['id'].encode()).digest()
+
+# Round robin over test categories, one fixed representative per family.
+groups = defaultdict(list)
+seen = set()
+for row in sorted(frozen, key=rank):
+    if row['outcome'] == 'pass' and row['family'] not in seen:
+        seen.add(row['family'])
+        groups[row['test'].split('/')[0]].append(row)
+sample = [row['id'] for i in range(max(map(len, groups.values())))
+          for name, group in sorted(groups.items()) for row in group[i:i+1]][:200]
+assert len(set(sample)) == 200
+required = set(sample) | {r['id'] for r in frozen if r['outcome'] in ('fail','refused')}
+required.update(k for k,r in follow.items() if r['disposition'] in ('miss','changed source','pass'))
+assert len(required) == 399
+if __name__ == '__main__' and len(sys.argv) == 1:
+    print(*sorted(required), sep='\n')
+
+
+def changed(old, new):
+    """Compare standalone program bytes, including added and removed files."""
+    def files(root, key):
+        return {p.name: p.read_bytes() for p in (root/'cases'/key).glob('*.part')}
+
+    with (new/'inventory.csv').open() as source:
+        for row in csv.DictReader(source):
+            key = row['id']
+            if files(old, key) != files(new, key):
+                yield key
+
+
+def read_run(folder):
+    report = json.loads((folder/'report.json').read_bytes())
+    assert report['suite'] == report['contract'] == '3.1.1'
+    assert report['kernel']['version'] == 'partup 0.2.9 / Quiddity 0.7.3'
+    assert report['kernel']['name'].endswith(' / PartUp CLI / Quiddity')
+    assert report['tolerance'] == 1e-7 and report['time_limit_ms'] == 60000
+    assert 'difference_all' in report['unsupported']
+    assert 'STEP input enabled: true' in report['kernel']['configuration']
+    assert 'cylinder' not in report['unsupported']
+    assert [r['id'] for r in report['cases']] == (folder/'order.ids').read_text().splitlines()
+    return {r['id']:r for r in report['cases']}
+
+
+def expansion(run):
+    broken = {run[k]['family'] for k in sample if run[k]['outcome'] != 'pass'}
+    return {r['id'] for r in frozen if r['family'] in broken} - set(run)
+
+
+def issue_for(row, reason):
+    key = row['id']
+    if 'expected face group' in reason:
+        return 99
+    if 'draft expects a named start or end cap' in reason:
+        return 109
+    if row['family'] == 'lofts-equal-sections':
+        return 149
+    if row['family'] == 'lofts-smooth':
+        return 114
+    if 'retraced planar inner wire' in reason:
+        return 113
+    lead = follow.get(key, {})
+    why = lead.get('blocker_or_diagnostic', '') + ' ' + lead.get('follow_up', '')
+    match = re.search(r'PartUp #(113|169|170|171|173|174|178)\b', why)
+    return match[1] if match else ''
+
+
+def detail(row):
+    errors = [op['error'] for op in row.get('ops', []) if op.get('error')]
+    errors.extend(c['detail'] for c in row.get('checks', []) if c.get('ok') is False and 'detail' in c)
+    return str(next(iter(errors), row.get('error') or row.get('why') or row.get('result', '')))
+
+
+def merge(folders, inferred, secondary):
+    # Supply original reports in chronological order. Only a later judge
+    # mark for the same ID supersedes an earlier mark, including losses.
+    runs = {}
+    for folder in folders:
+        for key, row in read_run(folder).items():
+            runs[key] = (folder.name, row)
+    assert required <= runs.keys() and inferred <= runs.keys()
+    assert not expansion({key: row for key, (_, row) in runs.items()})
+    rows = []
+    for old in frozen:
+        key = old['id']
+        source, row = runs.get(key, ('frozen', old))
+        verdict = row['outcome']
+        group = 'inferred' if key in inferred else 'v2'
+        reason = ''
+        issue = ''
+        if verdict != 'pass':
+            if key in runs:
+                reason = detail(row)
+                issue = issue_for(row, reason)
+            else:
+                info = follow[key]
+                reason = info['blocker_or_diagnostic']
+                if inventory[key]['unsupported'] == 'no direct offset mapping':
+                    reason = 'No direct whole-solid offset mapping'
+                if info['disposition'] == 'provisional':
+                    reason = 'Separate drill cuts excluded'
+        rows.append(dict(id=key, family=old['family'], request=inventory[key]['request'],
+                         sample=int(key in sample), frozen=old['outcome'], run=source,
+                         build='0.2.9' if key in runs else '0.2.7',
+                         language='v3' if key in inferred else 'v2', category=group,
+                         outcome=verdict, result=row.get('result', ''),
+                         issue=issue, detail=reason,
+                         **secondary.get(key, dict(replay_of='', occt='', occt_detail='', step_sha256=''))))
+    with open('results/provisional.csv', 'w') as out:
+        writer = csv.DictWriter(out, fieldnames=list(rows[0]), lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(rows)
+    print('Provisional', Counter(r['category'] for r in rows if r['outcome']=='pass'))
+    print('Gained', sum(r['frozen']!='pass' and r['outcome']=='pass' for r in rows))
+    print('Lost', [r['id'] for r in rows if r['frozen']=='pass' and r['outcome']!='pass'])
+    print('Issues', Counter(r['issue'] for r in rows if r['issue']))
+
+
+if __name__ == '__main__' and len(sys.argv) > 1:
+    mode, *args = sys.argv[1:]
+    if mode == 'changed':
+        for key in changed(*map(Path, args)):
+            print(key)
+    elif mode == 'expand':
+        for key in sorted(expansion(read_run(Path(args[0])))):
+            print(key)
+    elif mode == 'merge':
+        ids, *folders = map(Path, args)
+        secondary = {}
+        for folder in folders:
+            path = folder.with_name(folder.name + '-occt')/'comparison.json'
+            if path.exists():
+                for row in json.loads(path.read_bytes())['cases']:
+                    assert row['quiddity']['outcome'] in ('fail', 'timeout')
+                    hashes = ' '.join(k + '=' + v['sha256'] for k, v in row['exports'].items())
+                    mark = row['occt']
+                    secondary[row['id']] = dict(replay_of=folder.name,
+                        occt=mark['outcome'] + '/' + str(mark['result']),
+                        occt_detail=mark['why'], step_sha256=hashes)
+        merge(folders, set(ids.read_text().splitlines()), secondary)
+    else:
+        raise SystemExit('expected changed OLD NEW, expand RUN or merge INFERRED_IDS RUN...')

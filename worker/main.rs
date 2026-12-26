@@ -847,7 +847,8 @@ impl Kernel for Compiler {
     type Solid = Solid;
     fn name(&self) -> String {
         format!(
-            "Partdown 2 / PartUp CLI / {}",
+            "Partdown {} / PartUp CLI / {}",
+            if cfg!(feature = "inferred") { "2+3" } else { "2" },
             if self.secondary.is_some() {
                 "OCCT second opinion"
             } else {
@@ -869,6 +870,9 @@ impl Kernel for Compiler {
     }
     fn supports(&self) -> Vec<String> {
         let mut ops:Vec<String>="extrude revolve loft loft_through union union_all intersection difference fillet fillet_radii fillet_setback chamfer shell offset_faces volume area check classify centroid inertia bounding_box raycast write_step".split_whitespace().map(str::to_owned).collect();
+        if cfg!(feature = "inferred") {
+            ops.extend(["chamfer_two", "draft"].map(String::from));
+        }
         if self.cylinder {
             ops.push("cylinder".into());
             if self.batch_drill { ops.push("difference_all".into()); }
@@ -1027,6 +1031,28 @@ impl Kernel for Compiler {
             matrix: None,
         };
         self.compile(Source::Edit(s.source.clone(), f))
+    }
+    #[cfg(feature = "inferred")]
+    fn chamfer_two(&mut self, s: &Solid, edge: Point, face: Point, d1: f64, d2: f64) -> R<Solid> {
+        self.compile(Source::Edit(s.source.clone(), Feature {
+            act: Act::ChamferTwo,
+            points: vec![edge, face],
+            size: d1,
+            radii: vec![d2],
+            pull: None,
+            matrix: None,
+        }))
+    }
+    #[cfg(feature = "inferred")]
+    fn draft(&mut self, s: &Solid, faces: &[Point], origin: Point, pull: Point, angle: f64) -> R<Solid> {
+        self.compile(Source::Edit(s.source.clone(), Feature {
+            act: Act::Draft,
+            points: faces.to_vec(),
+            size: angle,
+            radii: vec![],
+            pull: Some((origin, pull)),
+            matrix: None,
+        }))
     }
     fn chamfer(&mut self, s: &Solid, e: &[Point], r: f64) -> R<Solid> {
         self.edit(Act::Chamfer, s, e, r)
