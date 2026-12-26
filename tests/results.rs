@@ -1158,3 +1158,53 @@ fn cylinder_stand_ins_are_confined_to_archived_selections() {
         );
     }
 }
+
+#[test]
+fn native_tube_operands_preserve_recorded_cylinder_parameters() {
+    use serde_json::Value;
+    fn check(shape: &Value, lines: &mut impl Iterator<Item = String>) -> usize {
+        match shape["kind"].as_str() {
+            Some("boolean") => check(&shape["a"], lines) + check(&shape["b"], lines),
+            Some("cylinder") => {
+                let line = lines.next().expect("missing tube");
+                let (path, diameter) = line.strip_suffix(')').unwrap().split_once(", d: ").unwrap();
+                let [start, end]: [[f64; 3]; 2] = serde_json::from_str(path).unwrap();
+                let frame = &shape["frame"];
+                let h = shape["height"].as_f64().unwrap();
+                assert_eq!(
+                    diameter.parse::<f64>().unwrap(),
+                    2. * shape["radius"].as_f64().unwrap()
+                );
+                for i in 0..3 {
+                    let origin = frame["origin"][i].as_f64().unwrap();
+                    assert_eq!(start[i], origin);
+                    assert_eq!(end[i], origin + h * frame["z"][i].as_f64().unwrap());
+                }
+                1
+            }
+            _ => 0,
+        }
+    }
+    let mut cylinders = 0;
+    for case in ["pilot105", "round105", "pilot106", "round106"]
+        .into_iter()
+        .flat_map(recorded_cases)
+    {
+        let folder = Path::new("suite/cases").join(case["id"].as_str().unwrap());
+        let operands = if folder.join("base.part").exists() {
+            vec![("base", &case["a"])]
+        } else {
+            vec![("a", &case["a"]), ("b", &case["b"])]
+        };
+        for (file, shape) in operands {
+            let source = fs::read_to_string(folder.join(format!("{file}.part"))).unwrap();
+            let mut lines = source.lines().filter_map(|line| {
+                line.split_once(" = tube(along: ")
+                    .map(|(_, s)| s.to_owned())
+            });
+            cylinders += check(shape, &mut lines);
+            assert!(lines.next().is_none());
+        }
+    }
+    assert_eq!(cylinders, 24);
+}

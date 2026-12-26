@@ -1,5 +1,33 @@
 # Handover
 
+## Rounds 105–111, 26 December 2026 UTC
+
+[Reviewed cases](results/README.md) now cover 4,595 IDs in 314 complete
+families and six tangent-to-axis cases. PartUp 0.2.4 and 0.2.5 combined
+have 3,195 passes, 90 confirmed compiler issues, 1,250 B and 60 awaiting
+investigation. Of 622 untested IDs, 113 have complete programs, 258 have
+partial programs and 251 have none.
+
+* Seven nine-case rounds plus 39 follow-ups added 76 passes, including
+  three required refusals on oversized rounds. The [offline checks](tests/results.rs)
+  compare 24 cylinder diameters and both endpoints against recorded
+  operands in rounds 105 and 106. Run new cylinder cases with
+  `--cylinder`. Earlier selections keep their recorded flags.
+* [Five open cylinders](results/pilot110/README.md) failed on the planar cap.
+  Added an original cup with two interior points and exact measures to
+  [#101](https://github.com/pzfreo/partup/issues/101#issuecomment-8081160664).
+  The post-0.2.5 fix remains unverified.
+* [Round 111](results/pilot111/README.md) adds 21 B. The 13 closed shells
+  are candidates for the version 3 preview after verifying wall direction.
+  No version 3 mark is included. The [selector summary](evidence/discovery/syntax-audit/README.md#edges-first)
+  now separates three existing round 79 shell issues from untested IDs.
+  Those three fillets succeeded before the later shell failed.
+* Next prioritise complete-program subsets of fillet-surface-pair-matrix,
+  chamfer-surface-pair-matrix and chamfer-half-cylinder-straight-distances.
+  Keep the unequal setbacks separate. No full benchmark, CI or push.
+* Offline verification passed 46 tests and reproduced 17,476 Partdown 2
+  programs and 18 separate Partdown 3 probes. Two optional CLI controls
+  were skipped by verify.sh.
 ## Native cylinder operands, 26 December 2026 UTC
 
 The [static migration](evidence/discovery/syntax-audit/cylinders.md#cylinder-operands-after-round-104)
