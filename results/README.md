@@ -3,7 +3,7 @@
 ## Current position
 
 **All 5,217 cases assessed across 445 families.** All cases passed in
-298 families. Rebuild the [family table](families.csv) with
+296 families. Rebuild the [family table](families.csv) with
 `cargo run --locked --release --example status >results/families.csv`.
 The [case index](cases.csv) joins each inventory row to its latest
 judge record, worker release and review evidence. Paths start in
@@ -21,8 +21,8 @@ with `cargo run --locked --release --example release_review >results/releases.md
 
 | Reviewed outcome | Cases | Evidence |
 |---|---:|---|
-| Pass | 3,735 | Original checks including required and permitted refusals |
-| PartUp issue | 0 | [Shared arc centres](../pilots/center/README.md) resolved both remaining IDs |
+| Pass | 3,726 | Original checks including required and permitted refusals |
+| PartUp issue | 9 | [Tangent contact exports](../pilots/cylinders/contact/README.md) |
 | A - Documented language limit | 0 | Requires affirmative evidence excluding the operation |
 | B - No public evidence either way | 1,482 | [Case groups and missing semantics](../evidence/discovery/syntax-audit/README.md) |
 | C - Translator gap | 0 | [99 profile or constructor gaps resolved](../evidence/discovery/syntax-audit/README.md#distinguishing-evidence-from-coverage). After [16 single-bend](pilot77/README.md) and [five terminal sweep translations](pilot81/README.md), the final 15 incomplete translations were reviewed as B. |
@@ -51,7 +51,7 @@ after the case index with `cargo run --locked --release --example reader_review 
 
 ### Compiler issue history
 
-No ID currently carries a confirmed compiler issue. The [two previous
+[PartUp #113](https://github.com/pzfreo/partup/issues/113) covers six differences and three unions. The [two previous
 arc diagnostics](main2e65.md) used a three-point representation.
 The [centre form](../pilots/center/README.md) preserves the shared
 circle and both cases now pass B18. [PartUp #112](https://github.com/pzfreo/partup/issues/112)
@@ -61,8 +61,8 @@ A, B and C describe reviewed requests. The inventory's `unsupported`
 column records the first serializer obstacle. A missing program alone assigns no label. Raw Springcraft
 verdicts remain archived for both the original and repeated selections.
 
-The latest raw marks are 3,735 passes, 24 failures, zero timeouts, 1,458 unsupported
-and zero refused. [PartUp 0.2.5](partup-025.md) passed 216 of the 245
+The latest raw marks are 3,726 passes, 24 failures, zero timeouts, 1,464 unsupported
+and three refused. [PartUp 0.2.5](partup-025.md) passed 216 of the 245
 previous compiler issue cases, including all STEP imports, parallel lofts
 and placed revolutions in those selections. Rounds 34–135 add 2,672 cases on 0.2.5.
 The [normal-enabled retest](pilot44/README.md#normal-enabled-retest) of
@@ -83,7 +83,8 @@ The [next build](main2e65.md) resolved five terminal sweeps.
 All [110 direct cylinder pairs](../pilots/cylinders/README.md) passed on
 2e65acf4, retaining their previous verdicts with native tube inputs.
 The [90 further cylinder retests](../pilots/cylinders/limits/README.md) retained their passes.
-The 2,064 earlier IDs outside these retests retain
+The [61 contact retests](../pilots/cylinders/contact/README.md) passed 52 and exposed nine export issues.
+The 2,003 earlier IDs outside these retests retain
 their 0.2.4 assessments. This is a mixed-version ledger.
 
 The original selections use [the pilot toolchain](pilot/README.md).

@@ -1,0 +1,9 @@
+partdown 2
+part "Resting cylinder" {
+  sketch base on xy {
+    plate = rect(8,6)
+  }
+  block = extrude(base,2)
+  roller = tube(along: [[-3,0,4],[3,0,4]], d: 2)
+  joined = union(block,roller)
+}

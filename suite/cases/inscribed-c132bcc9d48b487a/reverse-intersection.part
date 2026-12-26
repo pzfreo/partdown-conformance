@@ -4,9 +4,6 @@ part "Springcraft" {
     loop0_0_0 = path([0, -4.697929924728902], arc([0, 4.697929924728902], through: [4.697929924728902, 0]))
   }
   solid0 = revolve(plan0_0, axis: y, at: 0)
-  sketch plan1_0 on xy(0) {
-    loop1_0_0 = circle(r: 4.697929924728902, center: [0, 0])
-  }
-  solid1 = extrude(plan1_0, 17.231369335569607)
+  solid1 = tube(along: [[0, 0, 0], [0, 0, 17.231369335569607]], d: 9.395859849457803)
   solid2 = intersection(solid0, solid1)
 }

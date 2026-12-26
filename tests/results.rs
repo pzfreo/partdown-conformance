@@ -161,6 +161,16 @@ fn reviewed_outcomes_match_original_reports() {
                     for key in ["a", "b", "test", "family"] {
                         assert_eq!(case[key], new[key]);
                     }
+                } else if row[3] == "../../pilots/cylinders/contact/README.md" {
+                    for key in ["a", "b", "family", "test"] {
+                        assert_eq!(case[key], new[key]);
+                    }
+                    assert_eq!(case["outcome"], "pass");
+                    assert_eq!(row[2], "PartUp issue");
+                    assert!(matches!(row[1], "unsupported" | "refused"));
+                    assert!(new["why"].as_str().unwrap().contains(
+                        "cannot export a retraced planar inner wire at a non-manifold contact"
+                    ));
                 } else if row[3] == "tube/record.json" {
                     for key in ["a", "b", "family", "test"] {
                         assert_eq!(case[key], new[key]);
@@ -1494,7 +1504,7 @@ fn refused_shells_after_fillets_and_bores_have_interior_cap_points() {
 fn cylinder_stand_ins_are_confined_to_archived_selections() {
     let archive = include_str!("../evidence/discovery/syntax-audit/legacy-cylinder-inputs.ids");
     let legacy: BTreeSet<_> = archive.lines().collect();
-    assert_eq!(legacy.len(), 688);
+    assert_eq!(legacy.len(), 627);
     for row in include_str!("../suite/inventory.csv").lines().skip(1) {
         let id = row.split_once(',').unwrap().0;
         let index = fs::read_to_string(format!("suite/cases/{id}/index.json")).unwrap();
@@ -1548,6 +1558,8 @@ fn native_tube_operands_preserve_recorded_cylinder_parameters() {
         "round13/tube",
         "pilot15/tube",
         "round15/tube",
+        "pilot5/tube",
+        "round5/tube",
     ]
     .into_iter()
     .flat_map(recorded_cases)
@@ -1568,7 +1580,7 @@ fn native_tube_operands_preserve_recorded_cylinder_parameters() {
             assert!(lines.next().is_none());
         }
     }
-    assert_eq!(cylinders, 24 + 220 + 150);
+    assert_eq!(cylinders, 24 + 220 + 150 + 74);
 }
 
 #[test]
@@ -4358,4 +4370,128 @@ fn direct_cylinder_pair_sources_and_exact_masses() {
         assert_eq!(source.matches("tube(along:").count(), operands - cones);
     }
     assert_eq!(programs.len(), 1600);
+}
+
+#[test]
+fn contact_sources_and_operand_properties() {
+    use sha2::{Digest, Sha256};
+    use std::f64::consts::PI;
+    let nine: serde_json::Value =
+        serde_json::from_str(include_str!("../pilots/cylinders/contact/record.json")).unwrap();
+    let mut pilots: BTreeMap<_, _> = nine["cases"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|c| (c["id"].as_str().unwrap(), c))
+        .collect();
+    assert_eq!(pilots.len(), 9);
+    let mut counts = [[0; 3]; 3];
+    let mut sources = BTreeMap::new();
+    for case in ["pilot5/tube", "round5/tube"]
+        .into_iter()
+        .flat_map(recorded_cases)
+    {
+        let id = case["id"].as_str().unwrap();
+        if let Some(pilot) = pilots.remove(id) {
+            for key in ["outcome", "checks", "why"] {
+                assert_eq!(case[key], pilot[key]);
+            }
+        }
+        let family = match case["family"].as_str().unwrap() {
+            "circle-contact" => 0,
+            "inscribed" => 1,
+            "line-contact" => 2,
+            _ => panic!("{id}"),
+        };
+        let mark = match case["outcome"].as_str().unwrap() {
+            "pass" => {
+                assert_eq!(case["result"], "1e-7");
+                0
+            }
+            "unsupported" => 1,
+            "refused" => 2,
+            _ => panic!("{id}"),
+        };
+        counts[family][mark] += 1;
+        let mut tubes = [0; 2];
+        for (i, key) in ["a", "b"].into_iter().enumerate() {
+            let c = &case[key];
+            let number = |k: &str| c[k].as_f64().unwrap();
+            let (volume, area, offset) = match c["kind"].as_str().unwrap() {
+                "box" => {
+                    let [x, y, z]: [f64; 3] = serde_json::from_value(c["size"].clone()).unwrap();
+                    (
+                        x * y * z,
+                        2. * (x * y + y * z + z * x),
+                        [x / 2., y / 2., z / 2.],
+                    )
+                }
+                "cylinder" => {
+                    tubes[i] = 1;
+                    let (r, h) = (number("radius"), number("height"));
+                    (PI * r * r * h, 2. * PI * r * (r + h), [0., 0., h / 2.])
+                }
+                "torus" => {
+                    let (a, b) = (number("major"), number("minor"));
+                    (2. * PI * PI * a * b * b, 4. * PI * PI * a * b, [0.; 3])
+                }
+                "sphere" => {
+                    let r = number("radius");
+                    (4. * PI * r * r * r / 3., 4. * PI * r * r, [0.; 3])
+                }
+                _ => panic!("{id}"),
+            };
+            let op = &case["ops"][i];
+            assert_eq!(op["op"], key);
+            for (field, value) in [("area", area), ("volume", volume)] {
+                assert!(
+                    (op[field].as_f64().unwrap() - value).abs() < 1e-8,
+                    "{id} {field}"
+                );
+            }
+            for j in 0..3 {
+                let axis = |k: &str| c["frame"][k][j].as_f64().unwrap();
+                let p = axis("origin")
+                    + axis("x") * offset[0]
+                    + axis("y") * offset[1]
+                    + axis("z") * offset[2];
+                assert!(
+                    (op["centroid"][j].as_f64().unwrap() - p).abs() < 1e-8,
+                    "{id}"
+                );
+            }
+        }
+        assert!(sources.insert(id.to_owned(), tubes).is_none());
+    }
+    assert!(pilots.is_empty());
+    assert_eq!(counts, [[24, 0, 0], [9, 6, 0], [19, 0, 3]]);
+    let mut files = BTreeSet::new();
+    for row in include_str!("../pilots/cylinders/contact/sources.csv")
+        .lines()
+        .skip(1)
+    {
+        let fields = row.split(',').collect::<Vec<_>>();
+        let [id, file, _, hash] = fields[..] else {
+            panic!("{row}")
+        };
+        assert!(files.insert((id, file)));
+        let [a, b] = sources[id];
+        let source = fs::read_to_string(format!("suite/cases/{id}/{file}")).unwrap();
+        assert_eq!(
+            source.matches("tube(along:").count(),
+            match file {
+                "a.part" => a,
+                "b.part" => b,
+                _ => a + b,
+            }
+        );
+        assert_eq!(
+            Sha256::digest(source.as_bytes())
+                .iter()
+                .map(|b| format!("{b:02x}"))
+                .collect::<String>(),
+            hash
+        );
+    }
+    assert_eq!(files.len(), 488);
 }

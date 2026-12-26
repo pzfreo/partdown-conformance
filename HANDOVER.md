@@ -1,5 +1,28 @@
 # Handover
 
+## Contact exports, 26 December 2026 UTC
+
+The [nine pilots and 61 confirmations](pilots/cylinders/contact/README.md)
+used native Partdown 2 tubes on 2e65acf4. All nine pilot marks repeated.
+The 52 passes and nine export failures replace 61 earlier passes using
+Springcraft alternatives on 0.2.4. [PartUp #113](https://github.com/pzfreo/partup/issues/113)
+covers six inscribed differences and three tangent unions. The judge's
+unsupported and refused marks remain unchanged. The failing calls
+produce no STEP. The tagged diagnostic's reader disagreement is separate.
+
+Mixed builds now give 3,726 passes (71.42%), nine PartUp issues and
+1,482 B across 5,217 cases. 296 of 445 families pass completely.
+All 131 [measurement requests](results/measurements.md) still pass.
+All 488 contact sources matched compiler inputs and analytical checks
+cover 122 operands. Local recordings are in
+target/cylinder-contact-recordings.tar.gz.
+Offline verification passed 92 tests with two ignored and matched all
+20,409 primary programs and 27 separate Partdown 3 probes.
+
+627 historical cylinder substitutions remain. Next take three pilots
+each from steinmetz, near-steinmetz and rod-nodes (60 eligible IDs in
+pilot25, round25, pilot33 and round33). Maintain the Partdown 3 placement hold.
+
 ## Cylinder limits, 26 December 2026 UTC
 
 All [90 near-tangent, nearly equal and cone-cylinder cases](pilots/cylinders/limits/README.md)

@@ -29,12 +29,12 @@ Another 16 [STEP fixtures](results/pilot129/README.md) passed, including
 two permitted refusals.
 
 [Reviewed outcomes](results/README.md) follow the [case review rules](AGENTS.md#case-outcomes).
-Of the [5,217 assessed cases](results/cases.csv), 3,735 passed review (71.59%)
+Of the [5,217 assessed cases](results/cases.csv), 3,726 passed review (71.42%), nine have [PartUp export issues](pilots/cylinders/contact/README.md)
 and 1,482 have [insufficient evidence](evidence/discovery/syntax-audit/README.md).
 The [post-release retest](results/main30aa.md) passed 87 of 94 prior issue IDs.
 The [next build](results/main2e65.md) passed five more. Preserving
 [shared arc centres](pilots/center/README.md) resolved the remaining
-two. No assessed ID currently carries a confirmed compiler issue.
+two from that selection.
 The [last 13 measurement retests](pilots/residual/README.md) passed, leaving no pending reader investigations.
 [Family counts](results/families.csv)
 combine the latest evidence per ID across 0.2.4, tagged 0.2.5 and builds 30aa4c30 and 2e65acf4. The [0.2.5 verification](results/partup-025.md)
@@ -62,7 +62,7 @@ detected by the normal-enabled judge on retest.
   Each index lists replacements per program.
   From round 105, enable [native cylinders](evidence/discovery/syntax-audit/cylinders.md#cylinder-operands-after-round-104)
   in new cylinder selections. The [110 cylinder pairs](pilots/cylinders/README.md)
-  have also been rechecked with direct tubes. The [next 90](pilots/cylinders/limits/README.md) also passed. The remaining 688 archived
+  have also been rechecked with direct tubes. The [next 90](pilots/cylinders/limits/README.md) also passed. The [61 contact retests](pilots/cylinders/contact/README.md) exposed nine export issues. The remaining 627 archived
   selections still use Springcraft's extrusion for cylinder operands.
 * A request for a solid offset, a face move, a two-sided split, a draft edit
   or a specialized blend needs that operation. No sketch adjustment, partition,

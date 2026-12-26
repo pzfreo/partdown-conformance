@@ -74,3 +74,7 @@ The [nearly equal, near-tangent and cone-cylinder groups](../../../pilots/cylind
 migrated another 90 cases and 150 cylinder operands. The other 30
 operands preserve Springcraft's cone revolutions. All 90 passed at
 1e-7. This leaves 688 cases in the historical list.
+
+The [contact expansion](../../../pilots/cylinders/contact/README.md)
+replaced 74 cylinders in 61 more cases. There are 627 historical IDs
+left. Nine tangent exports stopped in PartUp before measurement.

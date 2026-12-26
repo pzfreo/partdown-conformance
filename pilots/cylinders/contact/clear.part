@@ -1,0 +1,9 @@
+partdown 2
+part "Four tangent walls" {
+  sketch base on xy {
+    square = rect(6,6)
+  }
+  block = extrude(base,5)
+  tool = tube(along: [[0,0,1],[0,0,4]], d: 5)
+  cutout = difference(block,tool)
+}
