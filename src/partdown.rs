@@ -1195,24 +1195,36 @@ impl Document {
         )))
     }
 
-    // Identify an extrusion cap only if both witnesses lie on its plane.
-    // Project in the stock frame so the selector survives a rigid motion.
-    fn along(&self, base: &str, edge: [f64; 3], face: [f64; 3]) -> String {
+    // Resolve the original witnesses in the extrusion frame. On a rim,
+    // exactly one adjacent face is a cap. Springcraft names the d1 face,
+    // whereas the preview accepts the cap as its reference face. When
+    // the witness names the wall, d2 belongs to the cap and d1 to the wall.
+    fn setbacks(&self, base: &str, edge: [f64; 3], face: [f64; 3], d1: f64, d2: f64)
+        -> (String, f64, f64)
+    {
         if let Some((name, frame, height)) = &self.extrusion
             && name == base
         {
+            let axial = |point: [f64; 3]| -> f64 {
+                (0..3).map(|i| (point[i] - frame.origin[i]) * frame.z[i]).sum()
+            };
             let on = |point: [f64; 3], h: f64| {
-                let z: f64 = (0..3).map(|i| (point[i] - frame.origin[i]) * frame.z[i]).sum();
+                let z = axial(point);
                 let scale = point.iter().chain(&frame.origin).fold(h.abs().max(1.), |a, b| a.max(b.abs()));
                 (z - h).abs() <= 32. * f64::EPSILON * scale
             };
             for (cap, h) in [("start", 0.), ("end", *height)] {
-                if on(edge, h) && on(face, h) {
-                    return format!("{base}.{cap}");
+                if on(edge, h) {
+                    if on(face, h) {
+                        return (format!("{base}.{cap}"), d1, d2);
+                    }
+                    if !on(face, 0.) && !on(face, *height) && axial(face) > 0. && axial(face) < *height {
+                        return (format!("{base}.{cap}"), d2, d1);
+                    }
                 }
             }
         }
-        format!("{base}.near({})", vector(face))
+        (format!("{base}.near({})", vector(face)), d1, d2)
     }
 
     pub fn edit(&mut self, base: &str, f: &Feature) -> Result<String> {
@@ -1221,10 +1233,13 @@ impl Document {
         if cfg!(feature = "inferred") {
             let expr = match (f.act, f.points.as_slice(), f.radii.as_slice()) {
                 (Act::Shell, [], []) => format!("shell(wall: {} mm)", f.size),
-                (Act::ChamferTwo, [edge, face], [d2]) => format!(
-                    "chamfer(edges(near: {}), [{} mm, {d2} mm], along: {})",
-                    vector(*edge), f.size, self.along(base, *edge, *face)
-                ),
+                (Act::ChamferTwo, [edge, face], [d2]) => {
+                    let (along, first, second) = self.setbacks(base, *edge, *face, f.size, *d2);
+                    format!(
+                        "chamfer(edges(near: {}), [{first} mm, {second} mm], along: {along})",
+                        vector(*edge)
+                    )
+                }
                 (Act::Draft, points, []) if !points.is_empty() => {
                     let (origin, pull) = f.pull.ok_or("missing draft plane")?;
                     let plane = if pull == [0., 0., 1.] {
@@ -1426,7 +1441,9 @@ mod tests {
         assert!(d.body.contains("[1 mm, 2 mm], along: stock.end"));
         f.points[1] = [3., 1., 0.];
         d.edit("stock", &f).unwrap();
-        assert!(d.body.contains("along: stock.near([3, 1, 0])"));
+        assert!(d.body.contains("[2 mm, 1 mm], along: stock.end"));
+        assert_eq!(d.setbacks("stock", [2., 1., 0.], f.points[1], 1., 2.),
+                   ("stock.near([3, 1, 0])".into(), 1., 2.));
         f.act = Act::Draft;
         f.radii.clear();
         f.size = 15_f64.to_radians();

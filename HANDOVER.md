@@ -4,7 +4,7 @@ Commit faf429f934e9eb31b754502378f3c8036a895d45
 Executable SHA-256 e009f9d5babd4ea5831d47f2c18e804052572f01de37ba2d00e4cf0241c56381
 Upstream a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269, seed 1, NIST included, Quiddity 0.7.3.
 Frozen 0.2.7 remains 3,770/5,217. Keep that archive intact.
-Provisional loop 2 · 3870 passes (3827 v2, 0 v3, 43 inferred), 27 fail, 1 refused, 1319 unsupported.
+Provisional loop 3 · 3878 passes (3827 v2, 0 v3, 51 inferred), 27 fail, 1 refused, 1311 unsupported.
 See results/provisional.csv for each build and evidence/operations.csv for the operation review.
 Paul cleared phone #180 and closed-shell placement. Count closed shells as inferred.
 All other exclusions in AGENTS.md continue. Never enable --pilot-batch-drill.
@@ -19,3 +19,4 @@ Merge judge directories oldest first with python3 results/release.py merge INFER
 OCCT diagnoses failures only. Its marks never replace Quiddity results.
 Loop 1 added 37 shells and 6 two-distance chamfers. See #99 and #109 for point selectors.
 Loop 2 measured empty-intersection polyhedral gaps and trimmed revolution membership. Six gap and two B15 gains.
+Loop 3 assigned wall-first rim setbacks to the correct sides using cap-first syntax. Eight additional passes.
