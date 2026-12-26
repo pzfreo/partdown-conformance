@@ -1,4 +1,4 @@
-# Point classification near a fully rounded cylinder end
+# Point classification on rounded cylinder ends and rounded profiles
 
 ## Reproduction for reader maintainers
 
@@ -61,3 +61,65 @@ The raw B15 failures remain open. These diagnostic points were chosen
 independently of the judge's points, so the control alone cannot identify
 the cause of every judge discrepancy. The corner-radius cases use
 different shapes and are outside this control.
+
+## B15 on the original ten failed edits
+
+The [direct replay](../../examples/fillet_points.rs) covers the four
+rounded profiles and six cylinder ends. [Grouped results](fillet-points.json)
+give the count and first zero-based index and point for each combination
+of sample group, expected side and reader answers. The probe checks each
+0002 export against the archived hash, the standalone edit.part and
+the repeated exports with that hash. It verifies that each circular
+corner or cylinder has an outer spindle surface with major radius R−F
+and minor radius F. See both the [pilot](comparison.json) and
+[expansion](../round37/comparison.json) for the original marks.
+
+For the rounded profiles, let D be the distance in the xy plane to the
+filled convex polygon whose vertices are the centres of the corner arcs.
+D is zero inside and the minimum point-to-segment distance outside.
+For the cylinders D is the distance to the axis. The sharp stock is
+the region D ≤ R between the end planes. Above H−F the top round
+reduces the section radius to R−F + sqrt(F²−(z−H+F)²). Thus the same
+cylinder formula above applies with D in place of ρ. The
+[section calculation](../../examples/support/fillet.rs) and Springcraft
+agreed at all 81,920 samples. The smallest margin in the base-plane
+and round tests exceeded 0.000020 mm.
+
+For the input as sent, replay Springcraft's [global and near samples](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/run.rs#L1657-L1797)
+with 4,096 points per group. This diagnostic continues after unknown
+answers. It does not score the permitted limit alternative or change
+the judge's allowance for misplaced points.
+
+| Case suffix | Quiddity unknown | Quiddity wrong side | OCCT wrong side |
+|---|---:|---:|---:|
+| a2592faf1b3bca98 | 281 | 463 | 3 |
+| 3c01a965877b59c4 | 4 | 0 | 597 |
+| 8f278d41c78335d6 | 6 | 0 | 609 |
+| fa613568de7ee3a1 | 7 | 0 | 640 |
+| 422480fc7ec5d950 | 216 | 537 | 0 |
+| 6988d1d73009ec2c | 181 | 374 | 1 |
+| cd6248faba746ad2 | 244 | 417 | 4 |
+| 6d7dd2370451c697 | 436 | 1354 | 165 |
+| 746e5d5e4bbfa4a2 | 94 | 2204 | 140 |
+| b88486fc29762cee | 407 | 1327 | 126 |
+| Total | 1,876 | 6,676 | 2,285 |
+
+Every Quiddity unknown or wrong side had the correct OCCT answer and
+vice versa. Each case had at least one Quiddity unknown. Keep ten
+primary failures and two passes and eight failures from the second
+reader. The evidence supports a classification fault and does not
+certify the entire exported solid.
+
+Use the original pilot and expansion session directories, in that
+order. With the OCCT helper built and the recordings retained, run
+
+~~~sh
+cargo run --release --locked --example fillet_points -- \
+  target/cli025/p37/session-1/* target/cli025/exp37/session-1/* >target/fillet37.json
+diff -u results/pilot37/fillet-points.json target/fillet37.json
+~~~
+
+To recreate missing recordings, use the repository's normal run command
+with [pilot IDs](selection.ids) and [expansion IDs](../round37/selection.ids)
+in their original order and use new recording directories. The probe
+requires matching hashes for the PartUp 0.2.5 exports.

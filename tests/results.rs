@@ -1791,3 +1791,66 @@ fn half_apple_disputes_match_the_cut_and_the_generating_arc() {
     assert_eq!(ids.len(), 7);
     assert_eq!(counts, [20, 26, 7]);
 }
+
+#[path = "../examples/support/fillet.rs"]
+mod fillet;
+
+#[test]
+fn fillet_b15_witnesses_match_export_hashes_and_input_sections() {
+    use serde_json::Value;
+    let rows: Vec<Value> =
+        serde_json::from_slice(&fs::read("results/pilot37/fillet-points.json").unwrap()).unwrap();
+    let mut totals = [0u64; 3];
+    let mut seen = BTreeSet::new();
+    for batch in ["pilot37", "round37"] {
+        let cases = recorded_cases(batch);
+        let comparison: Value =
+            serde_json::from_slice(&fs::read(format!("results/{batch}/comparison.json")).unwrap())
+                .unwrap();
+        for pair in comparison["cases"].as_array().unwrap() {
+            let id = pair["id"].as_str().unwrap();
+            assert!(seen.insert(id.to_owned()));
+            let row = rows.iter().find(|r| r["id"] == id).unwrap();
+            let c = cases.iter().find(|c| c["id"] == id).unwrap();
+            assert!(c["why"].as_str().unwrap().contains("ambiguous STEP point"));
+            assert_eq!(row["per_group"], 4096);
+            assert!(row["min_margin"].as_f64().unwrap() > 2e-5);
+            assert_eq!(row["calls"][0], "0002");
+            for call in row["calls"].as_array().unwrap() {
+                assert_eq!(
+                    pair["exports"][call.as_str().unwrap()]["sha256"],
+                    row["sha256"]
+                );
+            }
+            let (r, poly) = fillet::section(&c["a"]);
+            let f = c["feature"]["size"].as_f64().unwrap();
+            let h = c["a"]["height"].as_f64().unwrap();
+            let before = totals[0];
+            for d in row["disputes"].as_array().unwrap() {
+                assert!(matches!(d["group"].as_str(), Some("near" | "global")));
+                assert!(d["first_index"].as_u64().unwrap() < 4096);
+                let [x, y, z]: [f64; 3] = serde_json::from_value(d["point"].clone()).unwrap();
+                // Horizontal slice radius above the start of the round.
+                let dz = (z - h + f).max(0.);
+                let reach = r - f + (f * f - dz * dz).max(0.).sqrt();
+                let inside = z > 0. && z < h && fillet::distance(&poly, x, y) < reach;
+                assert_eq!(d["expected"], if inside { "In" } else { "Out" });
+                let q = d["quiddity"] != d["expected"];
+                let o = d["occt"] != d["expected"];
+                assert_ne!(q, o);
+                let k = if o {
+                    2
+                } else if d["quiddity"] == "Unknown" {
+                    0
+                } else {
+                    1
+                };
+                totals[k] += d["count"].as_u64().unwrap();
+            }
+            assert!(totals[0] > before);
+        }
+    }
+    assert_eq!(rows.len(), 10);
+    assert_eq!(seen.len(), 10);
+    assert_eq!(totals, [1876, 6676, 2285]);
+}

@@ -6,12 +6,9 @@ use quiddity::kernel::{
 };
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
-use std::{
-    env, fs,
-    io::Write,
-    path::Path,
-    process::{Command, Stdio},
-};
+use std::{env, fs, path::Path};
+#[path = "support/occt.rs"]
+mod occt;
 type Point = [f64; 3];
 fn vec3(value: &Value) -> Point {
     serde_json::from_value(value.clone()).unwrap()
@@ -69,32 +66,7 @@ fn main() {
         )
         .unwrap();
         let points = oracle::samples(bounds, 4096);
-        let mut child = Command::new(
-            env::current_exe()
-                .unwrap()
-                .parent()
-                .unwrap()
-                .parent()
-                .unwrap()
-                .join("occt-measure"),
-        )
-        .stdin(Stdio::piped())
-        .stdout(Stdio::piped())
-        .spawn()
-        .unwrap();
-        let mut pipe = child.stdin.take().unwrap();
-        write!(pipe, "{}\nclassify 1e-7 {}", path.display(), points.len()).unwrap();
-        for [x, y, z] in &points {
-            write!(pipe, " {x} {y} {z}").unwrap();
-        }
-        writeln!(pipe).unwrap();
-        drop(pipe);
-        let out = child.wait_with_output().unwrap();
-        assert!(out.status.success());
-        let mut lines = std::str::from_utf8(&out.stdout).unwrap().lines();
-        let version = lines.next().unwrap();
-        let states: Vec<i8> = serde_json::from_str(lines.next().unwrap()).unwrap();
-        assert_eq!(states.len(), points.len());
+        let (version, states) = occt::classify(&path, &points);
         let frame = &input["a"]["frame"];
         let origin = vec3(&frame["origin"]);
         let axes = ["x", "y", "z"].map(|k| vec3(&frame[k]));

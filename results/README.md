@@ -22,7 +22,7 @@ These targeted runs span two releases and do not give a single-release score.
 | A - Documented language limit | 0 | Requires affirmative evidence excluding the operation |
 | B - No public evidence either way | 1,759 | [Case groups and missing semantics](../evidence/discovery/syntax-audit/README.md) |
 | C - Translator gap | 0 | [99 profile or constructor gaps resolved](../evidence/discovery/syntax-audit/README.md#distinguishing-evidence-from-coverage). After [16 single-bend](pilot77/README.md) and [five terminal sweep translations](pilot81/README.md), the final 15 incomplete translations were reviewed as B. |
-| Under review | 62 | [Two ring finishes with reader faults](pilot130/ring-points.md), [two wider crease rounds with reader faults](pilot99/crease.md), [24 spheroids and caps with reader faults](pilot90/mass.md), two near-coincident boxes, 17 classification disagreements, [seven revolutions with reader faults](pilot66/README.md), six volume timeouts, one ray disagreement and one tangent void |
+| Under review | 62 | [Two ring finishes with reader faults](pilot130/ring-points.md), [two wider crease rounds with reader faults](pilot99/crease.md), [24 spheroids and caps with reader faults](pilot90/mass.md), two near-coincident boxes, [ten fillet classification faults](pilot37/README.md), seven other classification disagreements, [seven revolutions with reader faults](pilot66/README.md), six volume timeouts, one ray disagreement and one tangent void |
 
 | PartUp issue | Affected IDs |
 |---|---:|
@@ -382,7 +382,7 @@ under review. The raw counts above use only Quiddity.
 | Cases | Quiddity failures | OCCT passes among those failures | Paired reports |
 |---|---:|---:|---|
 | Fillet on earlier turned round | 1 | 1 | [Expansion 34](round34/comparison.json) |
-| Equal corner radius | 4 | 2 | [Pilot 37](pilot37/comparison.json) and [expansion](round37/comparison.json) |
+| Equal corner radius | 4 | 2 | [B15 replay](pilot37/README.md) |
 | Nearly complete end rounding | 6 | 0 | [Cylinder control](pilot37/README.md) |
 | Ball beside rod | 2 | 2 | [Intersection control](pilot40/README.md) |
 | Clear inside box | 2 | 2 | [Pilot 40](pilot40/comparison.json) and [expansion](round40/comparison.json) |

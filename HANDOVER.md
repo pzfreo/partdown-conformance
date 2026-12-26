@@ -1,5 +1,18 @@
 # Handover
 
+## Ten fillet B15 diagnostics, 26 December 2026 UTC
+
+[Round 37](results/pilot37/README.md) now includes the as-sent judge
+samples for six cylinder ends and four rounded extrusions. The analytic
+section and Springcraft agreed at all 81,920 points. Quiddity had 1,876
+unknowns and 6,676 wrong sides. OCCT had 2,285 wrong sides on other
+points. Both the new replay and the round 66 replay reproduced their
+JSON exactly after extracting the shared OCCT query helper. Preserve
+all ten primary failures and both secondary outcomes by ID. Retest
+after reader fixes. Counts remain 3,303 passes, 93 confirmed PartUp
+cases, 1,759 evidence gaps and 62 pending. Next examine the random
+chain B9 ambiguity in round 8 and the turned fillet B15 in round 34.
+
 ## Half-apple B9 diagnostics, 26 December 2026 UTC
 
 [Round 66](results/pilot66/README.md) now traces the seven ambiguous
