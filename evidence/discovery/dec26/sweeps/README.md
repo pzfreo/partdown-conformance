@@ -82,3 +82,42 @@ These checks do not generate geometry or change judge tolerances.
 d=evidence/discovery/dec26/sweeps
 node "$d/check.mjs" | cmp - "$d/paths.csv"
 ~~~
+
+## Why four-point interpolation does not transfer directly to a hose
+
+Checked 26 December 2026 UTC. The [public source and STEP pairs](../../hoses/issue.md)
+are Partdown 3, with no root licence found. See the [pinned register](../../hoses/files.csv)
+and [PartUp #90](https://github.com/pzfreo/partup/issues/90#issuecomment-8096699935).
+The planar [four-point method](../../../../pilots/parabolic/tips/README.md)
+depends on a global cubic interpolant. A spatial tube needs its own check.
+
+For each STEP patch, the mean of the three unit-weight rows at 120°
+spacing gives the centreline. Check the radius and centre at the start
+and midpoint of every longitudinal span. Compare the centre to a cubic
+through the supplied stations by a numerical distance search over each
+source interval. Use h = chord length raised to 0, ½ or 1. Solve for
+second derivatives with either natural ends or not-a-knot ends.
+
+Maximum sampled distance in mm, rounded. The numerical search is a
+diagnostic and does not certify a global minimum.
+
+| STEP face surface | Spans | Uniform, not-a-knot | Uniform, natural | Centripetal, not-a-knot | Centripetal, natural | Chord, not-a-knot | Chord, natural |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Glue #820 | 22 | 3.456 | 3.426 | 3.017 | 1.588 | 2.394 | <2e-12 |
+| Near #40713 | 21 | 3.067 | 2.611 | 2.240 | 1.714 | 0.873 | <2e-12 |
+| Far #42866 | 24 | 3.094 | 2.895 | 1.953 | 1.782 | 0.752 | <2e-12 |
+
+A natural end with regular tangent has curvature zero. For the supplied
+clamped cubics let k₄ and k₅ be knots at zero-based indices 4 and 5.
+With P₀ at zero and P₁ on positive Z the starting speed is 3z₁/k₄.
+The transverse acceleration is 6(x₂,y₂)/(k₄ k₅). Dividing its norm by
+speed squared gives curvature 2 k₄ hypot(x₂,y₂)/(3 k₅ z₁²). The eleven
+cap inputs start at 2√5/75 per mm. Across all 35 the minimum exceeds
+0.029 per mm. Changing interpolation stations cannot correct this endpoint
+condition. No program is issued for this route. Other language forms
+remain open, including Partdown 2, for which these pairs supply no rule.
+
+Run `node evidence/discovery/dec26/sweeps/hose.mjs` for the frozen input
+check. To repeat the public comparison, supply a directory containing
+the two assemblies and three hose sources under the Git blob names in
+the register as the optional argument. No third-party files are bundled.

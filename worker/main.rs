@@ -31,6 +31,7 @@ type Matrix = [Point; 3];
 enum Source {
     Make(Primitive),
     TranslatedUnion(Vec<Primitive>),
+    BatchDrill(Rc<Source>, Vec<Primitive>),
     Loft(Frame, Vec<Profile>, Vec<f64>),
     Boolean(Op, Rc<Source>, Rc<Source>),
     Edit(Rc<Source>, Feature),
@@ -51,6 +52,10 @@ impl Source {
             Self::KnownEmpty(recipe) => recipe.write(doc, input),
             Self::Make(p) => doc.direct(p),
             Self::TranslatedUnion(tools) => doc.translated_union(tools),
+            Self::BatchDrill(stock, tools) => {
+                stock.write(doc, input)?;
+                doc.batch_drill(tools)
+            }
             Self::Loft(frame, profiles, heights) => {
                 let sections = profiles
                     .iter()
@@ -104,17 +109,28 @@ impl Source {
 
 struct Solid {
     source: Rc<Source>,
-    export: Export,
+    export: std::cell::OnceCell<Export>,
     dir: PathBuf,
     log: std::cell::RefCell<serde_json::Value>,
     logged_mass: std::cell::Cell<bool>,
 }
 
 impl Solid {
+    // The protocol retains every handle until reset. Keep the STEP archive as
+    // backing storage for long pilot difference chains. Each build still goes
+    // through the regular parse on receipt. Verify bytes before any re-read.
+    fn export(&self) -> &Export {
+        self.export.get_or_init(|| {
+            let bytes = fs::read(self.dir.join("output.step")).expect("missing stock export");
+            assert_eq!(export_record(&bytes, None)["sha256"], self.log.borrow()["sha256"]);
+            Export::parse(bytes)
+        })
+    }
+
     // Persist only queries that actually returned. A worker killed by a
     // timeout leaves the previous complete JSON record in place.
     fn record(&self, suffix: &str, value: serde_json::Value) {
-        let reader = match &self.export {
+        let reader = match self.export() {
             Export::Empty => return,
             Export::Occt { .. } => "occt",
             Export::Step { .. } => "quiddity",
@@ -127,7 +143,7 @@ impl Solid {
     }
 
     fn mass(&self) -> R<(f64, f64)> {
-        let value = self.export.mass();
+        let value = self.export().mass();
         if !self.logged_mass.replace(true) {
             self.record("", serde_json::json!(value.as_ref().ok()));
         }
@@ -172,6 +188,7 @@ struct Compiler {
     screw: bool,
     sweep: bool,
     cylinder: bool,
+    batch_drill: bool,
     curvature: bool,
     raw_profiles: bool,
     sweep_path: bool,
@@ -212,6 +229,7 @@ impl Compiler {
         let mut screw = false;
         let mut sweep = false;
         let mut cylinder = false;
+        let mut batch_drill = false;
         let mut curvature = false;
         let mut raw_profiles = false;
         let mut sweep_path = false;
@@ -237,6 +255,8 @@ impl Compiler {
                 secondary = Some(Rc::new(std::cell::RefCell::new(
                     occt::Reader::start().map_err(|e| format!("OCCT helper: {e}"))?,
                 )));
+            } else if arg == "--pilot-batch-drill" {
+                batch_drill = true;
             } else if arg == "--cylinder" {
                 cylinder = true;
             } else if arg == "--raw-profiles" {
@@ -261,7 +281,7 @@ impl Compiler {
                 step_input = true;
             } else {
                 return Err(
-                    "usage: partup-springcraft [--archive DIR] [--replay DIR] [--step-input] [--normals] [--closest] [--drawings] [--interference] [--screw] [--sweep] [--sweep-path] [--cylinder] [--curvature] [--raw-profiles]"
+                    "usage: partup-springcraft [--archive DIR] [--replay DIR] [--step-input] [--normals] [--closest] [--drawings] [--interference] [--screw] [--sweep] [--sweep-path] [--cylinder] [--pilot-batch-drill] [--curvature] [--raw-profiles]"
                         .into(),
                 );
             }
@@ -286,6 +306,7 @@ impl Compiler {
             screw = false;
             sweep = false;
             cylinder = false;
+            batch_drill = false;
             curvature = false;
             sweep_path = false;
             for flag in lines {
@@ -294,6 +315,7 @@ impl Compiler {
                     "Screw enabled: true" => screw = true,
                     "Sweep enabled: true" => sweep = true,
                     "Cylinder enabled: true" => cylinder = true,
+                    "Pilot batch drill: true" => batch_drill = true,
                     "Curvature enabled: true" => curvature = true,
                     "Raw profiles: true" => (), // Parsed above, shared with primary replay.
                     "Sweep path enabled: true" => sweep_path = true,
@@ -358,7 +380,9 @@ impl Compiler {
                 } else {
                     ""
                 },
-                if cylinder {
+                if batch_drill && cylinder {
+                    "Cylinder enabled: true\nPilot batch drill: true\n"
+                } else if cylinder {
                     "Cylinder enabled: true\n"
                 } else {
                     ""
@@ -401,6 +425,7 @@ impl Compiler {
             screw,
             sweep,
             cylinder,
+            batch_drill,
             curvature,
             raw_profiles,
             sweep_path,
@@ -527,9 +552,11 @@ impl Compiler {
         if matches!(export, Export::Empty) {
             source = Rc::new(Source::KnownEmpty(source));
         }
+        let archived = self.batch_drill && matches!(&*source, Source::Boolean(Op::Difference, _, _))
+            && matches!(&export, Export::Step { .. });
         Ok(Solid {
             source,
-            export,
+            export: if archived { std::cell::OnceCell::new() } else { export.into() },
             dir,
             log: log.into(),
             logged_mass: false.into(),
@@ -604,6 +631,25 @@ fn rejected_step(msg: &str) -> bool {
         .is_some_and(id)
 }
 
+// A located profile rejection has the same meaning as its unlocated
+// counterpart. Accept only a complete diagnostic on the direct constructor.
+fn invalid_loop(reason: &str) -> bool {
+    if reason == "kernel: invalid input: a profile loop encloses no area" {
+        return true;
+    }
+    let Some((segments, point)) = reason
+        .strip_prefix("kernel: invalid input: profile segments curve_")
+        .and_then(|s| s.strip_suffix(')'))
+        .and_then(|s| s.split_once(" meet at ("))
+    else {
+        return false;
+    };
+    let Some((a, b)) = segments.split_once(" and curve_") else { return false };
+    let Some((x, y)) = point.split_once(", ") else { return false };
+    [a, b].iter().all(|s| s.bytes().all(|b| b.is_ascii_digit()) && s.parse::<usize>().is_ok())
+        && [x, y].iter().all(|v| v.parse::<f64>().is_ok_and(f64::is_finite))
+}
+
 fn refusal(source: &Source, file: &Path, error: &str) -> R<Export> {
     let msg = error
         .trim()
@@ -626,13 +672,27 @@ fn refusal(source: &Source, file: &Path, error: &str) -> R<Export> {
         .unwrap_or(msg);
     // Newer builds identify the actual failing binding. A named empty
     // result is conclusive only when it belongs to the requested final operation.
-    if matches!(
-        source,
-        Source::Boolean(Op::Intersection | Op::Difference, _, _)
-    ) && let Ok(name) = source.write(&mut Document::default(), &mut None)
-        && specific == format!("kernel: {name}: boolean removed all material")
+    if let Source::Boolean(op @ (Op::Intersection | Op::Difference), _, _) = source
+        && specific.ends_with(": boolean removed all material")
     {
-        return Ok(Export::Empty);
+        let mut doc = Document::default();
+        if let Ok(name) = source.write(&mut doc, &mut None) {
+            if specific == format!("kernel: {name}: boolean removed all material") {
+                return Ok(Export::Empty);
+            }
+            // PartUp 0.2.8 omits "kernel:" on the located signal. Require
+            // the exact file, line and column of the final Boolean binding.
+            let prefix = format!("{name} = {}(", op.word());
+            if specific == format!("{name}: boolean removed all material")
+                && let Some((index, line)) = doc.finish().lines().enumerate()
+                    .find(|(_, line)| line.trim_start().starts_with(&prefix))
+            {
+                let column = 1 + line.len() - line.trim_start().len();
+                if error.trim() == format!("error: {}:{}:{column}: {specific}", file.display(), index + 1) {
+                    return Ok(Export::Empty);
+                }
+            }
+        }
     }
     if msg == "kernel: boolean removed all material"
         && let Source::Boolean(Op::Difference | Op::Intersection, left, right) = source
@@ -702,8 +762,33 @@ fn refusal(source: &Source, file: &Path, error: &str) -> R<Export> {
     // operation. A selector miss must report the actual final binding
     // and the original witness, including all three coordinates.
     if specific != msg {
+        if matches!(source, Source::Make(Primitive::Extrude { .. } | Primitive::Revolve { .. }))
+            && invalid_loop(specific)
+        {
+            return Err(Refusal::invalid(msg));
+        }
         if matches!(source, Source::Import(_)) && rejected_step(specific) {
             return Err(Refusal::failed(msg));
+        }
+        // This is a modelling failure, not a parser or capability diagnostic.
+        // A prior fillet in the same program must not answer for the final edit.
+        if specific == "kernel: fillet consumes support"
+            && let Source::Edit(_, edit) = source
+            && edit.act == Act::Fillet
+        {
+            let mut document = Document::default();
+            if let Ok(binding) = source.write(&mut document, &mut None) {
+                let text = document.finish();
+                let prefix = format!("{binding} = fillet(");
+                if let Some((index, line)) = text.lines().enumerate()
+                    .find(|(_, s)| s.trim_start().starts_with(&prefix))
+                {
+                    let column = line.len() - line.trim_start().len() + 1;
+                    if msg == format!("{}:{column}: {specific}", index + 1) {
+                        return Err(Refusal::failed(msg));
+                    }
+                }
+            }
         }
         let invalid = match source {
             Source::Make(Primitive::Revolve { .. }) =>
@@ -722,10 +807,11 @@ fn refusal(source: &Source, file: &Path, error: &str) -> R<Export> {
             Source::Edit(_, edit) if edit.act == Act::Shell =>
                 specific == "kernel: invalid input: faces moved through each other: nothing of the solid is left",
             Source::Edit(stock, edit) if matches!(edit.act, Act::Chamfer | Act::Fillet) => {
-                if let [point] = edit.points.as_slice()
-                    && let Ok(name) = source.write(&mut Document::default(), &mut None)
-                    && (specific == format!("kernel: {name}: no edge at {point:?}")
-                        || specific == format!("kernel: {name}: ambiguous edge at {point:?}"))
+                if let Ok(name) = source.write(&mut Document::default(), &mut None)
+                    && edit.points.iter().any(|point| {
+                        specific == format!("kernel: {name}: no edge at {point:?}")
+                            || specific == format!("kernel: {name}: ambiguous edge at {point:?}")
+                    })
                 {
                     return Err(Refusal::failed(msg));
                 }
@@ -785,6 +871,7 @@ impl Kernel for Compiler {
         let mut ops:Vec<String>="extrude revolve loft loft_through union union_all intersection difference fillet fillet_radii fillet_setback chamfer shell offset_faces volume area check classify centroid inertia bounding_box raycast write_step".split_whitespace().map(str::to_owned).collect();
         if self.cylinder {
             ops.push("cylinder".into());
+            if self.batch_drill { ops.push("difference_all".into()); }
             ops.push("fillet_variable".into());
         }
         if self.curvature {
@@ -830,6 +917,18 @@ impl Kernel for Compiler {
         }
         self.compile(Source::Loft(*f, p.to_vec(), h.to_vec()))
     }
+    fn difference_all(&mut self, target: &Solid, solids: &[&Solid]) -> R<Solid> {
+        if !self.batch_drill || !self.cylinder
+            || !matches!(target.source.as_ref(), Source::Make(Primitive::Extrude { .. }))
+        {
+            return Err(Refusal::unsupported("pilot batch drill unavailable"));
+        }
+        let tools = solids.iter().map(|s| match s.source.as_ref() {
+            Source::Make(p @ Primitive::Cylinder { .. }) => Ok(p.clone()),
+            _ => Err(Refusal::unsupported("expected native cylinder tool")),
+        }).collect::<R<Vec<_>>>()?;
+        self.compile(Source::BatchDrill(target.source.clone(), tools))
+    }
     fn union_all(&mut self, solids: &[&Solid]) -> R<Solid> {
         let tools = solids.iter().map(|s| match s.source.as_ref() {
             Source::Make(p) => Ok(p.clone()),
@@ -844,11 +943,11 @@ impl Kernel for Compiler {
         if !self.interference || self.secondary.is_some() {
             return Err(Refusal::unsupported("interference unavailable"));
         }
-        if !a.export.issues().is_empty() || !b.export.issues().is_empty() {
+        if !a.export().issues().is_empty() || !b.export().issues().is_empty() {
             return Err(Refusal::failed("invalid interference operand"));
         }
         let key = format!("_pair_{}", b.dir.file_name().unwrap().to_str().unwrap());
-        if let Some((lower, gap)) = a.export.separation(&b.export) {
+        if let Some((lower, gap)) = a.export().separation(b.export()) {
             a.record(
                 &key,
                 serde_json::json!({"projected_lower":lower,"ray_upper":gap}),
@@ -856,11 +955,11 @@ impl Kernel for Compiler {
             return Ok(brep_protocol::Meeting { volume: 0., gap });
         }
         let common = self.intersection(a, b)?;
-        if !common.export.issues().is_empty() {
+        if !common.export().issues().is_empty() {
             return Err(Refusal::failed("invalid common volume"));
         }
-        if matches!(common.export, Export::Empty)
-            && let Some((origin, axis, left, right)) = a.export.contact_bound(&b.export)
+        if matches!(common.export(), Export::Empty)
+            && let Some((origin, axis, left, right)) = a.export().contact_bound(b.export())
         {
             let gap = (left - right).abs();
             a.record(
@@ -945,7 +1044,7 @@ impl Kernel for Compiler {
         self.edit(Act::Shell, s, f, t)
     }
     fn write_step(&mut self, s: &Solid) -> R<String> {
-        match &s.export {
+        match s.export() {
             Export::Empty => Err(Refusal::unsupported("no STEP for empty set")),
             Export::Step { text, .. } | Export::Occt { text, .. } => Ok(text.clone()),
         }
@@ -984,8 +1083,8 @@ impl Kernel for Compiler {
         Ok(s.mass()?.1)
     }
     fn check(&mut self, s: &Solid) -> R<Vec<String>> {
-        let issues = s.export.issues();
-        if let Export::Step { part, .. } = &s.export {
+        let issues = s.export().issues();
+        if let Export::Step { part, .. } = s.export() {
             let flagged: Vec<_> = (0..part.solids.len())
                 .filter(|&i| !part.solid_is_geometrically_valid(i))
                 .map(|i| (i, part.bad_faces(i)))
@@ -998,20 +1097,20 @@ impl Kernel for Compiler {
         Ok(issues)
     }
     fn centroid(&mut self, s: &Solid) -> R<Option<Point>> {
-        Ok(s.export.moments()?.0)
+        Ok(s.export().moments()?.0)
     }
     fn inertia(&mut self, s: &Solid) -> R<Matrix> {
-        Ok(s.export.moments()?.1)
+        Ok(s.export().moments()?.1)
     }
     fn curvature(&mut self, s: &Solid, p: &[Point]) -> R<Vec<Option<[f64; 2]>>> {
         if !self.curvature {
             return Err(Refusal::unsupported("curvature disabled"));
         }
-        s.export.curvature(p)
+        s.export().curvature(p)
     }
     fn section(&mut self, s: &Solid, o: Point, n: Point, t: f64) -> R<Vec<Vec<Point>>> {
         if self.drawings
-            && let Export::Occt { file, .. } = &s.export
+            && let Export::Occt { file, .. } = s.export()
         {
             let [x, y, z] = o;
             let [u, v, w] = n;
@@ -1020,12 +1119,12 @@ impl Kernel for Compiler {
                 t / 10.0
             ));
         }
-        let drawing = s.export.drawing(self.drawings, t)?;
+        let drawing = s.export().drawing(self.drawings, t)?;
         if let Some((line, audit)) = drawing.radial_section(o, n, t) {
             s.record("_radial_section", audit);
             return Ok(vec![line]);
         }
-        if let Export::Step { part, .. } = &s.export
+        if let Export::Step { part, .. } = s.export()
             && let Some(lines) = linear_sections::measure(part, o, n)
         {
             s.record(
@@ -1038,7 +1137,7 @@ impl Kernel for Compiler {
     }
     fn project(&mut self, s: &Solid, d: Point, t: f64) -> R<brep_protocol::Projection> {
         if self.drawings
-            && let Export::Occt { file, .. } = &s.export
+            && let Export::Occt { file, .. } = s.export()
         {
             let [x, y, z] = d.map(|v| -v);
             let ([u, v, w], _) = brep_protocol::view_axes(d);
@@ -1046,38 +1145,38 @@ impl Kernel for Compiler {
                 file.query(&format!("project {x} {y} {z} {u} {v} {w} {}", t / 10.0))?;
             return Ok(brep_protocol::Projection::new(visible, hidden));
         }
-        let (projection, audit) = s.export.drawing(self.drawings, t)?.projection_lines(d)?;
+        let (projection, audit) = s.export().drawing(self.drawings, t)?.projection_lines(d)?;
         if let Some(data) = audit {
             s.record("_rim_visibility", data);
         }
         Ok(projection)
     }
     fn display(&mut self, s: &Solid, t: f64) -> R<brep_protocol::Display> {
-        s.export.drawing(self.drawings, t)?.display_mesh(t)
+        s.export().drawing(self.drawings, t)?.display_mesh(t)
     }
     fn closest(&mut self, s: &Solid, p: &[Point]) -> R<Vec<Point>> {
         if !self.closest {
             return Err(Refusal::unsupported("closest disabled"));
         }
-        s.export.closest(p)
+        s.export().closest(p)
     }
     fn normal(&mut self, s: &Solid, p: &[Point]) -> R<Vec<Option<Point>>> {
         if !self.normals {
             return Err(Refusal::unsupported("normal disabled"));
         }
-        s.export.normal(p)
+        s.export().normal(p)
     }
     fn classify(&mut self, s: &Solid, p: &[Point]) -> R<Vec<Side>> {
-        s.export.classify(p)
+        s.export().classify(p)
     }
     fn bounding_box(&mut self, s: &Solid) -> R<[Point; 2]> {
-        s.export.bounds()
+        s.export().bounds()
     }
     fn raycast(&mut self, s: &Solid, o: Point, d: Point) -> R<Vec<f64>> {
-        Ok(s.export.hits(&[(o, d)])?.pop().unwrap())
+        Ok(s.export().hits(&[(o, d)])?.pop().unwrap())
     }
     fn raycasts(&mut self, s: &Solid, rays: &[(Point, Point)]) -> R<Vec<Vec<f64>>> {
-        s.export.hits(rays)
+        s.export().hits(rays)
     }
     fn reset(&mut self) {
         self.case += 1;
@@ -1172,6 +1271,24 @@ mod tests {
         .err()
         .unwrap()
         .kind
+    }
+
+    #[test]
+    fn located_profile_diagnostic_requires_direct_input_and_complete_reason() {
+        let src = Source::Make(Primitive::Extrude {
+            frame: Frame::at([0.; 3]),
+            profile: Profile { loops: vec![] },
+            height: 3.,
+        });
+        let meeting = "kernel: invalid input: profile segments curve_0 and curve_12 meet at (1, -0.5)";
+        for message in [meeting, "kernel: invalid input: a profile loop encloses no area"] {
+            assert_eq!(located_kind(&src, message), Kind::Invalid);
+            assert_eq!(located_kind(&Source::Import("input.step".into()), message), Kind::Unsupported);
+            assert_eq!(located_kind(&src, &message.replace("invalid input", "unsupported")), Kind::Unsupported);
+            assert_eq!(located_kind(&src, &format!("{message} extra")), Kind::Unsupported);
+        }
+        assert_eq!(located_kind(&src, &meeting.replace("-0.5", "NaN")), Kind::Unsupported);
+        assert_eq!(located_kind(&src, &meeting.replace("curve_0", "line_0")), Kind::Unsupported);
     }
 
     #[test]
@@ -1317,6 +1434,61 @@ mod tests {
     }
 
     #[test]
+    fn consumed_support_requires_the_final_fillet_location() {
+        let edit = |act| Source::Edit(Rc::new(Source::Import("stock".into())), Feature {
+            act,
+            size: 2.,
+            points: vec![[1., 0., 0.], [1., 0., 3.]],
+            pull: None,
+            radii: vec![],
+            matrix: None,
+        });
+        let fillet = edit(Act::Fillet);
+        let chamfer = edit(Act::Chamfer);
+        let kind = |source: &Source, message: &str| {
+            refusal(source, Path::new("input.part"), message).err().unwrap().kind
+        };
+        let diagnostic = "error: input.part:4:3: kernel: fillet consumes support";
+        assert_eq!(kind(&fillet, diagnostic), Kind::Failed);
+        // The older, unlocated kernel form already uses the same protocol kind.
+        assert_eq!(kind(&fillet, &diagnostic.replace("4:3: ", "")), Kind::Failed);
+        assert_eq!(kind(&chamfer, diagnostic), Kind::Unsupported);
+        for wrong in [
+            diagnostic.replace("input.part", "other.part"),
+            diagnostic.replace("4:3", "3:3"),
+            diagnostic.replace("4:3", "4:4"),
+            diagnostic.replace("4:3: ", "bad location: "),
+            diagnostic.replace("kernel:", "unsupported:"),
+            format!("{diagnostic} extra"),
+        ] {
+            assert_eq!(kind(&fillet, &wrong), Kind::Unsupported, "{wrong}");
+        }
+    }
+
+    #[test]
+    fn frozen_plate_refusals_match_the_direct_final_fillet() {
+        use brep_protocol::model::Shape;
+        let mut count = 0;
+        for c in brep_conformance::generate::cases(1) {
+            if c.family != "fillet-plate-past-half-thickness" {
+                continue;
+            }
+            let Shape::Prim(stock) = c.a else { panic!("{}", c.id) };
+            let edit = c.feature.unwrap();
+            let Primitive::Extrude { height, .. } = &stock else { panic!("{}", c.id) };
+            assert!(edit.size - height / 2. > 10. * TOLERANCE);
+            let source = Source::Edit(Rc::new(Source::Make(stock)), edit);
+            let mut doc = Document::default();
+            source.write(&mut doc, &mut None).unwrap();
+            let path = format!("suite/cases/{}/edit.part", c.id);
+            assert_eq!(doc.finish(), fs::read_to_string(path).unwrap());
+            assert_eq!(located_kind(&source, "kernel: fillet consumes support"), Kind::Failed);
+            count += 1;
+        }
+        assert_eq!(count, 8);
+    }
+
+    #[test]
     fn parallel_fillet_checks_stock_radius_and_face_names() {
         let stock = Source::Make(Primitive::Extrude {
             frame: Frame::at([0.; 3]),
@@ -1358,6 +1530,14 @@ mod tests {
         let whole = "kernel: invalid input: a blend that takes a whole face";
         let hollow = "kernel: invalid input: faces moved through each other: nothing of the solid is left";
         assert_eq!(located_kind(&blend, miss), Kind::Failed);
+        let mut pair = edit(Act::Chamfer);
+        if let Source::Edit(_, feature) = &mut pair {
+            feature.points.push([2.5, 3.5, 5.5]);
+        }
+        assert_eq!(located_kind(&pair, miss), Kind::Failed);
+        assert_eq!(located_kind(&pair, &miss.replace("4.5", "5.5")), Kind::Failed);
+        assert_eq!(located_kind(&pair, &miss.replace("4.5", "6.5")), Kind::Unsupported);
+        assert_eq!(located_kind(&pair, &miss.replace("solid1", "solid0")), Kind::Unsupported);
         let ambiguous = miss.replace("no edge", "ambiguous edge");
         assert_eq!(located_kind(&blend, &ambiguous), Kind::Failed);
         assert_eq!(located_kind(&shell, &ambiguous), Kind::Unsupported);
@@ -1398,6 +1578,21 @@ mod tests {
             )
             .is_err()
         );
+        let current = "error: input.part:4:3: solid1: boolean removed all material\n";
+        assert!(matches!(refusal(&source, file, current), Ok(Export::Empty)));
+        for bad in [
+            current.replace("4:3", "3:3"),
+            current.replace("4:3", "4:2"),
+            current.replace("solid1", "solid0"),
+            current.replace("input.part", "other.part"),
+            current.replace("4:3: ", ""),
+            format!("{current}another diagnostic"),
+        ] {
+            assert!(refusal(&source, file, &bad).is_err());
+        }
+        assert!(refusal(&stock, file, current).is_err());
+        let union = Source::Boolean(Op::Union, stock.clone(), stock.clone());
+        assert!(refusal(&union, file, current).is_err());
         let located = format!("error: input.part:8:3: {named}\n");
         assert!(matches!(refusal(&source, file, &located), Ok(Export::Empty)));
         for bad in [

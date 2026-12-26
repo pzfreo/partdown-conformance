@@ -1,0 +1,7 @@
+partdown 2
+part "Asymmetric parabolic section" {
+  sketch plan on xy {
+    outline = path([0, 0], spline([[1.9800846457997672,0.49009190056649865],[4.445381015270807,2.470176546366264],[8,8]]), line([0, 8]))
+  }
+  stock = extrude(plan, 3)
+}

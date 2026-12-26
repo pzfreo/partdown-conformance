@@ -1,0 +1,9 @@
+partdown 2
+part "Four cyclic stations" {
+  let xs = [3, 0, -3, 0]
+  let ys = [0, 3, 0, -3]
+  sketch section on xy {
+    ring = spline(plot(i, from: 0, to: 3, count: 4, at: [xs[i], ys[i]]))
+  }
+  stock = extrude(section, 2)
+}

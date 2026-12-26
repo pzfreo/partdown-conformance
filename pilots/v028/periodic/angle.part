@@ -1,0 +1,7 @@
+partdown 2
+part "Periodic eight stations" {
+  sketch section on xy {
+    ring = spline(plot(a, from: 0, to: 315, count: 8, at: [3 * cos(a * 1 deg), 3 * sin(a * 1 deg)]))
+  }
+  stock = extrude(section, 2)
+}

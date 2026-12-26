@@ -28,6 +28,22 @@ and declined builds. It does not by itself establish a language limit.
 [old mixed-build results](results/README.md) are historical only.
 This is a compiler and reader benchmark awaiting Springcraft review.
 
+Separate follow-ups on the same compiler produced [eight required refusals](results/frozen/unsupported/README.md),
+[nine low-degree prism passes](pilots/low-degree/README.md) and
+[six paraboloid failures](pilots/parabolic/tips/README.md).
+[Cubic profiles](pilots/cubic/README.md) added five required refusal passes,
+69 failures and 44 refusals. [PartUp 0.2.8](pilots/v028/README.md) passed three corrected revolutions.
+Two prior rejection passes used a straight closing chord and are historical only.
+The [four-point spline fix](pilots/fix160/README.md) recovered 89 more cases.
+Of the original 1,395, 112 have passed with the current sources, 33 remain
+misses, two await verification and 1,248 lack complete standard
+translations. Within that last group, [33 opt-in drill batches](pilots/batch-drill/README.md)
+passed at 1e-7 pending Springcraft review of the finite-tool representation.
+[46 matrix cases](pilots/matrix-stock/README.md) now have verified starting solids. Their edits remain open.
+[130 second operands](pilots/companions/README.md) are verified separately. The first operand remains unavailable in each case.
+The [frozen inventory](results/frozen/inventory.csv.gz) preserves the original gaps.
+Run `node results/frozen/unsupported/progress.mjs` to reconcile all 1,395 IDs.
+
 ## What gets compiled
 
 * Prefer the exact Partdown command. The [serializer](src/partdown.rs)
@@ -56,6 +72,7 @@ This is a compiler and reader benchmark awaiting Springcraft review.
 * The [exporter](src/corpus.rs) reads the pinned Springcraft inputs offline.
   It uses Springcraft's own moved operands, arc parameterization and STEP
   fixtures. Placement and unit conversion only translate input form.
+  [Sewing indexes](pilots/sewing/README.md) preserve the requested joining tolerance separately from the opaque STEP file.
   No compiler feedback selects a different program. In a chain, each program
   replays the prior history before the requested operation.
 * [build.py](build.py) stages files and calls the supplied executable. It never

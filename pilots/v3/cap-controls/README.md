@@ -20,12 +20,12 @@ do not imply the same operation.
   edit loses the assignment. A sequence loses the simultaneous corner.
 * [chamfer_two](../../../upstream/doc/api.md#chamfer_two) has 102 unequal
   pairs, with one edge point and one reference face point. The first
-  setback runs on that face. 29 still have a stock gap. Of the other
+  setback runs on that face. 29 had a stock gap at the time. [23 later stock checks](../../fix160/references/README.md) leave six. Of the original
   73, four have an XY extrusion with both points exactly at the top height.
   The plane check is deliberately narrow and does not identify faces on
   arbitrary solids. The four are [elliptical drums](../../../upstream/suite/src/generate/rims.rs#L435-L481)
   with ID suffixes 6591b873e12f5667, 8935a74d20294572, aad87f16f17f5c2a
-  and b3fd3cf4ae4230be. Their reference is (0,0,8). Two other top-plane
+  and b3fd3cf4ae4230be. Their reference is (0,0,8). At the time two other top-plane
   candidates lack a periodic spline translation.
 
 The [Partdown 2 guide](https://github.com/pzfreo/partup/blob/cc5c22ea7521b9539d808fca3e27b3fb13b7aa52/docs/guide/partdown-2/reference/finishes.md)

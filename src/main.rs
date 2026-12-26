@@ -92,6 +92,7 @@ fn run_cli(ids: &str, dir: &Path, opts: &[String]) -> ResultBox<()> {
     let mut screw = false;
     let mut sweep = false;
     let mut cylinder = false;
+    let mut batch_drill = false;
     let mut curvature = false;
     let mut raw_profiles = false;
     let mut sweep_path = false;
@@ -103,6 +104,7 @@ fn run_cli(ids: &str, dir: &Path, opts: &[String]) -> ResultBox<()> {
             "--screw" => screw = true,
             "--sweep" => sweep = true,
             "--cylinder" => cylinder = true,
+            "--pilot-batch-drill" => batch_drill = true,
             "--curvature" => curvature = true,
             "--raw-profiles" => raw_profiles = true,
             "--sweep-path" => sweep_path = true,
@@ -114,6 +116,9 @@ fn run_cli(ids: &str, dir: &Path, opts: &[String]) -> ResultBox<()> {
             "--replay" => replay = Some(Path::new(args.next().ok_or("missing previous run")?)),
             _ => return Err(format!("unexpected argument {arg}").into()),
         }
+    }
+    if batch_drill && !cylinder {
+        return Err("--pilot-batch-drill requires --cylinder".into());
     }
     if threads == 0 || (threads != 1 && replay.is_some()) {
         return Err("use a positive thread count and one thread for replay".into());
@@ -155,6 +160,7 @@ fn run_cli(ids: &str, dir: &Path, opts: &[String]) -> ResultBox<()> {
             ("screw", screw, "--screw"),
             ("sweep", sweep, "--sweep"),
             ("cylinder", cylinder, "--cylinder"),
+            ("difference_all", batch_drill, "--pilot-batch-drill"),
             ("curvature", curvature, "--curvature"),
             ("sweep_path", sweep_path, "--sweep-path"),
             ("closest", closest, "--closest"),
@@ -187,6 +193,9 @@ fn run_cli(ids: &str, dir: &Path, opts: &[String]) -> ResultBox<()> {
         ];
         if cylinder {
             cmd.push("--cylinder".into());
+        }
+        if batch_drill {
+            cmd.push("--pilot-batch-drill".into());
         }
         if raw_profiles {
             cmd.push("--raw-profiles".into());
@@ -248,7 +257,7 @@ fn run_request(args: &[String]) -> ResultBox<()> {
         }
         [mode, ids, dir, opts @ ..] if mode == "run" => run_cli(ids, Path::new(dir), opts),
         _ => Err(concat!(
-            "expected run IDS NEW_DIR [--threads N] [--replay DIR] [--step-input] [--normals] [--closest] [--drawings] [--interference] [--screw] [--sweep] [--sweep-path] [--cylinder] [--curvature] [--raw-profiles] ",
+            "expected run IDS NEW_DIR [--threads N] [--replay DIR] [--step-input] [--normals] [--closest] [--drawings] [--interference] [--screw] [--sweep] [--sweep-path] [--cylinder] [--pilot-batch-drill] [--curvature] [--raw-profiles] ",
             "or second-opinion RECORDED_DIR NEW_DIR"
         )
         .into()),

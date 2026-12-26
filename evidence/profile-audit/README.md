@@ -75,3 +75,42 @@ for the recorded inputs. Node 24.22.3 was used.
 set -euo pipefail
 node evidence/profile-audit/check.mjs | cmp - evidence/profile-audit/sections.csv
 ~~~
+
+## Can the periodic plots in PartUp 0.2.8 cover the last two splines?
+
+26 December 2026 UTC. No finite path of cubic interpolants can preserve
+either of these [Springcraft profiles](../../upstream/protocol/src/profile.rs#L26).
+This includes the periodic cubic interpretation supported by the
+[public lamp and its STEP](../discovery/dec26/lamp/README.md) and used in
+[three successful turns](../../pilots/v028/README.md). Both remain B.
+We still need evidence for an exact degree-five path or equivalent.
+
+| Frozen ID | Quintic spans | Spans excluding lower-degree rational segments |
+|---|---:|---:|
+| fillet-surface-pair-matrix-09c377f2ba621343 | 7 | 7 |
+| fillet-surface-pair-matrix-5abbb4a875584fcb | 10 | 10 |
+
+Run `node evidence/profile-audit/quintic.mjs` from the repository root.
+It reads the first operand of each request and checks the unit-spaced
+knots and repeated controls. For uniform unit knots the derivative
+control polygon consists of successive differences, since the degree
+divided by the corresponding knot interval equals one. After four
+derivatives we have a linear spline. On each local interval [0,1] the
+fourth derivative runs from the fourth difference U to its successor V.
+The degree-four and degree-five coefficients of the original span are
+therefore U/24 and (V−U)/120. The checker proves det(U,V) is nonzero
+using integer arithmetic on the recorded binary64 inputs.
+
+This rules out even a change of parameter. Choose independent linear
+coordinates X,Y so that X has degree five and Y cancels the fifth
+coefficient and has degree four. The monomials XⁱYʲ with i+j ≤ 4 have
+distinct degrees 5i+4j. Equality for two pairs would require a nonzero
+difference of at least five in j. Thus no nonzero polynomial of total
+degree at most four vanishes on even an open part of this span.
+
+A planar rational segment of degree at most four lies on an implicit
+curve of degree at most four. Indeed a generic line meets the image in
+at most four points, by substitution into the line equation and clearing
+the common denominator. Each such segment can therefore meet a requested
+span at only finitely many points. Adding more cubic segments, arcs or
+sample stations cannot give an exact translation.

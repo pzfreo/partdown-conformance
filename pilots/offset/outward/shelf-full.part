@@ -1,0 +1,9 @@
+partdown 2
+part "shelf full" {
+  sketch plan on xy {
+    border = path([0,0], line([10,0]), line([10,3]), line([4,3]), line([4,6]), line([0,6]))
+  }
+  body = extrude(plan, 4)
+  sketch zone on xy { patch = rect(30, 20, center: [5, 3]) }
+  edit = offset(body.side(border.seg[2]).near([7,3,2]), by: 3, within: zone)
+}

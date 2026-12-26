@@ -2,7 +2,7 @@
 
 26 December 2026 UTC. The [95 requests](../../results/face-offsets.csv)
 include seven [inward walls](README.md) and five [lowered shelves](closing/README.md)
-that passed. The other 83 remain B. The descriptions below identify what
+that passed. The other 83 remain B. [Nine outward controls](outward/README.md) verify how the mask affects three groups. The descriptions below identify what
 would justify another pilot. They do not establish language exclusions.
 
 [Springcraft](../../upstream/doc/api.md#offset_faces) moves the selected

@@ -402,7 +402,132 @@ fn clipped_ellipse(segs: &[Seg]) -> Option<String> {
         _ => None,
     }
 }
+// A quarter parabola with equal run and rise up to rotation/reflection.
+// For Q(t) = (t,t²), choose stations so the square roots of the
+// successive chord lengths are proportional to the parameter intervals.
+// The four-point centripetal interpolant is then Q itself. See
+// pilots/parabolic/tips for the equations and the independent check.
+fn quarter_parabola(seg: &Seg) -> bool {
+    let Seg::Conic { a, apex, b, w } = seg else { return false };
+    let dx = b[0] - a[0];
+    let dy = b[1] - a[1];
+    *w == 1. && dx != 0. && dx.abs() == dy.abs()
+        && ((apex[1] == a[1] && apex[0] - a[0] == dx / 2.)
+            || (apex[0] == a[0] && apex[1] - a[1] == dy / 2.))
+}
+
+const QUARTER_STATIONS: [f64; 2] = [0.2475105807249709, 0.5556726269088509];
+
+// Convert one cubic polynomial to four interpolation sites. For the
+// public open path form, normalized square-root chords must equal the
+// parameter intervals. Evaluate only the supplied Springcraft curve.
+fn cubic_sites(s: &brep_protocol::model::Spline, lo: f64, hi: f64) -> Option<[[f64; 2]; 3]> {
+    let at = |t: f64| s.eval(lo + (hi - lo) * t).0;
+    let (a, b) = (at(0.), at(1.));
+    let h = |p: [f64; 2], q: [f64; 2]| (p[0] - q[0]).hypot(p[1] - q[1]).sqrt();
+    let (mut u, mut v) = (1. / 3., 2. / 3.);
+    for _ in 0..96 {
+        let (p, q) = (at(u), at(v));
+        let (x, y, z) = (h(a, p), h(p, q), h(q, b));
+        let sum = x + y + z;
+        let (next_u, next_v) = (x / sum, (x + y) / sum);
+        if !(0. < next_u && next_u < next_v && next_v < 1.) {
+            return None;
+        }
+        if (next_u - u).abs().max((next_v - v).abs()) <= 16. * f64::EPSILON {
+            return Some([p, q, b]);
+        }
+        (u, v) = (next_u, next_v);
+    }
+    None
+}
+
+// Springcraft contract, "Translating form": preserve one closed profile.
+fn periodic_loop(s: &brep_protocol::model::Spline) -> Option<String> {
+    let d = s.degree;
+    let n = s.ctrl.len().checked_sub(d)?;
+    let k = &s.knots;
+    if !(1..=3).contains(&d)
+        || n < 3
+        || k.len() != n + 2 * d + 1
+        || s.ctrl[n..] != s.ctrl[..d]
+        || !s.ctrl.iter().flatten().all(|x| x.is_finite())
+        || !k.iter().all(|x| x.is_finite())
+        || !k.windows(2).all(|w| w[0] < w[1])
+        || !(0..2 * d).all(|i| k[i + 1] - k[i] == k[i + n + 1] - k[i + n])
+        || s.ctrl.windows(2).any(|p| p[0] == p[1])
+    {
+        return None;
+    }
+    if d == 1 {
+        // On every nonempty span the two basis functions are 1-u and u.
+        // Preserve every vertex, including the seam, in the supplied order.
+        let points = s.ctrl[..n].iter().copied().map(vector).collect::<Vec<_>>();
+        return Some(format!("polygon([\n      {}\n    ])", points.join(",\n      ")));
+    }
+    // Both higher-degree representations below require uniform knots.
+    if !k.windows(2).all(|w| w[1] - w[0] == k[1] - k[0]) {
+        return None;
+    }
+    if d == 3 {
+        if n < 4 {
+            return None;
+        }
+        let knots: Vec<_> = k[d..=d + n].iter().map(|&t| s.eval(t).0).collect();
+        let mut chords = knots.windows(2).map(|w| {
+            (w[1][0] - w[0][0]).hypot(w[1][1] - w[0][1])
+        });
+        let first = chords.next()?;
+        // Uniform centripetal sites give the original periodic cubic
+        // when the successive knot chords are equal to roundoff.
+        if first > 0. && chords.all(|c| (c - first).abs() <= 16. * f64::EPSILON * first) {
+            // Only plotted stations have periodic closure. The plot index
+            // runs through integers. Exactly one weight is 1 and all other
+            // weights vanish there, preserving the supplied site verbatim.
+            let coordinate = |axis: usize| {
+                knots[..n].iter().enumerate().map(|(j, p)| {
+                    format!("max(0, 1 - abs(i - {j})) * ({})", p[axis])
+                }).collect::<Vec<_>>().join(" +\n      ")
+            };
+            return Some(format!(
+                "spline(plot(i, from: 0, to: {}, count: {n}, at: [\n      {},\n      {}\n    ]))",
+                n - 1, coordinate(0), coordinate(1)
+            ));
+        }
+        let mut items = vec![vector(knots[0])];
+        for w in k[d..=d + n].windows(2) {
+            let points = cubic_sites(s, w[0], w[1])?.map(vector);
+            items.push(format!("spline([{}])", points.join(", ")));
+        }
+        return Some(format!("path(\n      {}\n    )", items.join(",\n      ")));
+    }
+    // A uniform quadratic span over equilateral control edges is a
+    // symmetric parabola. Never snap or average the legs.
+    let scale = s.ctrl.iter().flatten().fold(0_f64, |m, x| m.max(x.abs()));
+    let mut lengths = s.ctrl.windows(2).map(|p| {
+        (p[0][0] - p[1][0]).hypot(p[0][1] - p[1][1])
+    });
+    let first = lengths.next()?;
+    if first <= scale * f64::EPSILON * 16.
+        || lengths.any(|h| (h - first).abs() > scale * f64::EPSILON * 16.)
+    {
+        return None;
+    }
+    // Use the upstream curve evaluator at each knot and half knot.
+    // The middle station goes into a spline, never a line segment.
+    let mut items = vec![vector(s.eval(k[d]).0)];
+    for span in k[d..=d+n].windows(2) {
+        let mid = s.eval(span[0].midpoint(span[1])).0;
+        let end = s.eval(span[1]).0;
+        items.push(format!("spline([{}, {}])", vector(mid), vector(end)));
+    }
+    Some(format!("path(\n      {}\n    )", items.join(",\n      ")))
+}
+
 fn wire(segs: &[Seg]) -> Result<String> {
+    if let [Seg::Spline(s)] = segs {
+        return periodic_loop(s).ok_or_else(|| "periodic control spline".into());
+    }
     if let Some(ellipse) = ellipse_meridian(segs)
         .or_else(|| cardinal_ellipse(segs))
         .or_else(|| clipped_ellipse(segs))
@@ -441,6 +566,7 @@ fn wire(segs: &[Seg]) -> Result<String> {
             {
                 ()
             }
+            Seg::Conic { .. } if quarter_parabola(s) => (),
             Seg::Conic { .. } => return Err("rational conic".into()),
             Seg::Spline(_) => return Err("periodic control spline".into()),
             _ => return Err("unknown curve".into()),
@@ -506,6 +632,15 @@ fn wire(segs: &[Seg]) -> Result<String> {
                 items.push(format!("line({})", vector(*b)))
             }
             Seg::Line { .. } => (),
+            Seg::Conic { b, .. } if quarter_parabola(seg) => {
+                let [u, v] = QUARTER_STATIONS;
+                items.push(format!(
+                    "spline([{}, {}, {}])",
+                    vector(seg.eval(u).0),
+                    vector(seg.eval(v).0),
+                    vector(*b)
+                ));
+            }
             Seg::Conic { b, .. } => {
                 // The first station is the path's current point. Pass
                 // the exact midpoint of the quadratic, never its pole.
@@ -672,6 +807,37 @@ impl Document {
             names.push(self.sketch(profile, frame, false, *h, i)?);
         }
         Ok(self.feature(format!("loft([{}])", names.join(", "))))
+    }
+
+    // Opt-in diagnostic. One native finite batch cut, never a tool union.
+    // Each station is the complete original cylinder in the entry frame.
+    pub fn batch_drill(&mut self, tools: &[Primitive]) -> Result<String> {
+        let err = "batch drill needs identical upright finite cylinders on one plane";
+        let Some(Primitive::Cylinder { frame, radius, height }) = tools.first() else {
+            return Err(err.into());
+        };
+        if self.count == 0 || !(*height > 0. && *radius > 0.) {
+            return Err(err.into());
+        }
+        let z = frame.origin[2];
+        let mut positions = Vec::new();
+        for tool in tools {
+            let [x, y, _] = tool.frame().origin;
+            let expected = Primitive::Cylinder {
+                frame: Frame::at([x, y, z]),
+                radius: *radius,
+                height: *height,
+            };
+            if *tool != expected {
+                return Err(err.into());
+            }
+            positions.push(format!("    [{x}, 0 - ({y})]"));
+        }
+        writeln!(self.body, "  frame entry = place(origin: [0, 0, {z}], z: [0, 0, -1], x: [1, 0, 0])").unwrap();
+        Ok(self.feature(format!(
+            "hole(entry, at: [\n{}\n  ], d: {}, depth: {height})",
+            positions.join(",\n"), 2. * radius
+        )))
     }
 
     // Springcraft names a translated pattern as a union_all. Use a single
@@ -1069,6 +1235,81 @@ impl Document {
 #[cfg(test)]
 mod tests {
     #[test]
+    fn cubic_loop_uses_interpolation_sites_and_rejects_nonuniform_knots() {
+        let mut s = brep_protocol::model::Spline::new(
+            3,
+            (0..11).map(f64::from).collect(),
+            vec![[0.,0.],[3.,0.],[3.,3.],[0.,3.],[0.,0.],[3.,0.],[3.,3.]],
+        );
+        let closed = periodic_loop(&s).unwrap();
+        assert!(closed.starts_with("spline(plot(i, from: 0, to: 3, count: 4,"));
+        assert!(closed.contains("abs(i - 0)) * (2.5)"));
+        assert!(closed.contains("abs(i - 0)) * (0.5)"));
+        s.ctrl[3] = [-2., 3.];
+        let path = periodic_loop(&s).unwrap();
+        assert_eq!(path.matches("spline(").count(), 4);
+        assert!(path.starts_with("path("));
+        s.knots[4] = 4.1;
+        assert!(periodic_loop(&s).is_none());
+        s.degree = 5;
+        assert!(periodic_loop(&s).is_none());
+    }
+
+    #[test]
+    fn low_degree_translation_preserves_period_and_parabolic_spans() {
+        use brep_protocol::model::Spline;
+        let mut p = Spline::new(
+            1,
+            vec![0., 1., 3., 4., 6., 7., 9.],
+            vec![[0., 0.], [4., 0.], [4., 4.], [0., 4.], [0., 0.]],
+        );
+        let poly = periodic_loop(&p).unwrap();
+        assert_eq!(poly.lines().nth(1).unwrap().trim(), "[0, 0],");
+        assert_eq!(poly.lines().nth(4).unwrap().trim(), "[0, 4]");
+        p.knots[6] = 10.;
+        assert!(periodic_loop(&p).is_none());
+        p.degree = 2;
+        p.ctrl.push([4., 0.]);
+        p.knots = (0..9).map(f64::from).collect();
+        let path = periodic_loop(&p).unwrap();
+        assert_eq!(path.matches("spline(").count(), 4);
+        assert!(path.contains("spline([[3.5, 0.5], [4, 2]])"));
+        assert!(path.contains("spline([[0.5, 0.5], [2, 0]])"));
+        p.ctrl[2][1] = 5.;
+        assert!(periodic_loop(&p).is_none());
+        p.ctrl[2][1] = 4.;
+        p.ctrl.pop();
+        assert!(periodic_loop(&p).is_none());
+        p.ctrl.push([5., 0.]);
+        assert!(periodic_loop(&p).is_none());
+        p.ctrl[5] = [4., 0.];
+        p.knots[4] = 3.;
+        assert!(periodic_loop(&p).is_none());
+        p.knots[4] = 4.5;
+        assert!(periodic_loop(&p).is_none());
+    }
+
+    #[test]
+    fn asymmetric_quadratic_has_centripetal_stations() {
+        let [u, v] = QUARTER_STATIONS;
+        let ratios = [0., u, v, 1.].windows(2).map(|ts| {
+            (ts[1] - ts[0]).hypot(ts[1].powi(2) - ts[0].powi(2)).sqrt() / (ts[1] - ts[0])
+        }).collect::<Vec<_>>();
+        assert!(ratios.iter().all(|r| (r - ratios[0]).abs() < 2e-15));
+        let a = [2., 3.];
+        let b = [-4., 9.];
+        let curve = |apex, w| Seg::Conic { a, apex, b, w };
+        for apex in [[-1., 3.], [2., 6.]] {
+            let s = curve(apex, 1.);
+            assert!(quarter_parabola(&s));
+            let path = wire(&[s, Seg::Line { a: b, b: a }]).unwrap();
+            assert_eq!(path.matches("], [").count(), 2);
+            assert!(!quarter_parabola(&curve(apex, 1f64.next_up())));
+        }
+        assert!(!quarter_parabola(&curve([-1., 3.1], 1.)));
+    }
+
+    #[test]
     fn symmetric_parabola_uses_the_curve_midpoint() {
         let profile = |apex, w| {
             let a = [-3., 2.];
@@ -1332,6 +1573,36 @@ mod tests {
         let text = doc.finish();
         assert!(text.contains("repeat(solid0, at: [[0, 0, 0], [4, 0, 0], [-4, 0, 0]])"));
         assert!(!text.contains("union("));
+    }
+
+    #[test]
+    fn finite_batch_preserves_tool_order_depth_and_off_plate_origin() {
+        let cylinder = |x, y, z, radius, height| Primitive::Cylinder {
+            frame: Frame::at([x, y, z]),
+            radius,
+            height,
+        };
+        let first = cylinder(2., 3., -1., 1., 3.);
+        let second = cylinder(8., 4., -1., 1., 3.);
+        let mut doc = Document::default();
+        assert!(doc.batch_drill(std::slice::from_ref(&first)).is_err());
+        doc.feature("extrude(plan, 5)".into());
+        let before = doc.finish();
+        assert!(doc.batch_drill(&[]).is_err());
+        for other in [
+            cylinder(8., 4., 0., 1., 3.),
+            cylinder(8., 4., -1., 1., 2.),
+            cylinder(8., 4., -1., 2., 3.),
+            Primitive::Box { frame: Frame::at([0.; 3]), size: [2.; 3] },
+        ] {
+            assert!(doc.batch_drill(&[first.clone(), other]).is_err());
+        }
+        assert_eq!(doc.finish(), before);
+        doc.batch_drill(&[first, second]).unwrap();
+        let text = doc.finish();
+        assert!(text.contains("origin: [0, 0, -1], z: [0, 0, -1], x: [1, 0, 0]"));
+        assert!(text.contains("[2, 0 - (3)],\n    [8, 0 - (4)]\n  ], d: 2, depth: 3)"));
+        assert_eq!(text.matches("hole(").count(), 1);
     }
 
     #[test]

@@ -5,6 +5,8 @@ Springcraft marks. Twelve of those overlap the original 891. The 15 others exten
 the investigation to different sections. Do not add them to Partdown 2
 counts. Compare by Springcraft ID and language version.
 
+[23 further original-stock shells](closed-stock/README.md) on 1ce74656 complete the 37 closed-shell diagnostics. Moved-stock placement remains on hold.
+
 ## Latest per-case evidence
 
 The [case index](../../results/cases.csv) now shows one Partdown 3

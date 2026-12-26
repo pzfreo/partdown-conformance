@@ -1,0 +1,10 @@
+partdown 3
+// Planar stations adapted from Youngermaster, CC BY 4.0. See README.md.
+part "Flat rib 220" {
+  sketch rib on xy {
+    outline = path([0, 0], line([66 mm, 0]), line([66 mm, 6 mm]),
+      spline([[56 mm, 13 mm], [47 mm, 23 mm], [39.5 mm, 36 mm], [33.5 mm, 56 mm], [30 mm, 80 mm], [28 mm, 110 mm], [30 mm, 140 mm], [33.5 mm, 164 mm], [39.5 mm, 184 mm], [47 mm, 197 mm], [56 mm, 207 mm], [66 mm, 214 mm]]),
+      line([0, 214 mm]))
+  }
+  panel = extrude(rib, 2 mm)
+}

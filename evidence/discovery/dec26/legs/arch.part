@@ -1,0 +1,9 @@
+partdown 3
+part "Uneven arch" {
+  sketch panel on xy {
+    outline = path([0, 0], line([24 mm, 0]), line([24 mm, 3 mm]),
+      spline([[22 mm, 6 mm], [17 mm, 7 mm], [14 mm, 9 mm], [11 mm, 10 mm],
+              [8 mm, 8 mm], [5 mm, 7 mm], [1 mm, 6 mm], [0, 4 mm]]))
+  }
+  rib = extrude(panel, 2 mm)
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Springcraft" {
+  sketch plan on xy {
+    outline = path([0 mm, 0 mm],
+      line([3.928653258002529 mm, 0 mm]),
+      line([3.928653258002529 mm, 6.479653633129891 mm]),
+      line([0 mm, 6.479653633129891 mm]))
+  }
+  stock = extrude(plan, 5.731916765224302 mm)
+  hollow = shell(wall: 0.463452102337639 mm)
+}

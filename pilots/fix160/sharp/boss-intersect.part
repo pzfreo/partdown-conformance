@@ -1,0 +1,18 @@
+partdown 2
+part "Lens" {
+  sketch plate on xy(-8) {
+    border = rect(20,16)
+  }
+  block = extrude(plate,8)
+  sketch upper on xy(-1) {
+    north = path([6,-1.1], spline([[0,2.5],[-6,-1.1]]), line([-6,-6]), line([6,-6]))
+  }
+  first = extrude(upper,5)
+  sketch lower on xy(-1) {
+    south = path([-6,1.1], spline([[0,-2.5],[6,1.1]]), line([6,6]), line([-6,6]))
+  }
+  second = extrude(lower,5)
+  lens = intersection(first,second)
+  stock = union(block,lens)
+  finish = fillet(edges(near: [0,2.5,4]) + edges(near: [0,-2.5,4]), 1)
+}
