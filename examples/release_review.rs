@@ -37,6 +37,8 @@ fn main() {
             "normal queries enabled"
         } else if record.contains("/assembly/") {
             "interference enabled"
+        } else if record.contains("/clipped/") {
+            "clipped ellipse profiles"
         } else if record.contains("/residual/") || record.contains("/residual-extra/") {
             "boundary measurements"
         } else if record.contains("/membership/") {

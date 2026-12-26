@@ -6,9 +6,10 @@ Each [case](cases.csv) contributes once to the first table. Retests replace earl
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | All families | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 2271 | 1932 | 0 | 0 | 339 | 0 | 1932 | 0 | 339 | 0 | 0 | 3 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | boundary measurements | 13 | 13 | 0 | 0 | 0 | 0 | 13 | 0 | 0 | 0 | 0 | 0 |
+| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | clipped ellipse profiles | 6 | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | display deviation checked | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | display enabled | 24 | 24 | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
-| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 2378 | 1123 | 1 | 56 | 1198 | 0 | 1123 | 65 | 1190 | 0 | 0 | 24 |
+| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 2372 | 1123 | 1 | 56 | 1192 | 0 | 1123 | 65 | 1184 | 0 | 0 | 24 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | interference enabled | 30 | 30 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | normal queries enabled | 56 | 32 | 24 | 0 | 0 | 0 | 32 | 0 | 24 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | oriented membership | 9 | 9 | 0 | 0 | 0 | 0 | 9 | 0 | 0 | 0 | 0 | 0 |
@@ -212,7 +213,7 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | fillet-foot-into-end-walls-through-a-valley-round | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | fillet-foot-through-a-valley-round | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 8 | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
 | fillet-g2 | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 24 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 24 | 0 | 0 | 0 |
-| fillet-groove-mouth | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 6 | 0 | 0 | 0 |
+| fillet-groove-mouth | 2 | partup 0.2.5 / Quiddity 0.7.3 | clipped ellipse profiles | 6 | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | fillet-hole-rims-in-a-ball-past-their-limit | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 8 | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
 | fillet-inside-corner-of-a-notch | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | fillet-knife-edge-at-zero-degrees | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |

@@ -1,5 +1,27 @@
 # Handover
 
+## Clipped profile translations, 26 December 2026 UTC
+
+All three groove pilots and all three additional fillets passed at
+1e-7 with the requested edges and radii. The [nine pilots](pilots/clipped/README.md)
+also cover three half balls and three truncated elliptical prisms.
+The six stocks build and agree with analytic volumes. Springcraft
+declined the missing face deletion operation before any compiler call.
+Those six remain B. All 12 input programs previously stopped at conics.
+The new recognition checks complete region encodings exactly.
+Recordings are in target/clip9 and target/clip3.
+Offline verification passed 82 tests with two ignored and reproduced
+20,175 primary files plus 27 separate Partdown 3 probes.
+
+3,573 passes (68.49%), 94 PartUp issues and 1,550 B across 5,217 IDs.
+284 families pass completely. The 20,175 programs cover 3,707 complete
+requests and 856 partial requests. 654 have no program. Versions remain
+mixed. No new compiler issue, full benchmark, push or CI.
+
+Next apply the documented rectangle plus ellipse profile to the two
+elliptical dips past the revolution axis. Verify an actual crossing
+diagnostic before accepting any required refusal.
+
 ## Boundary measurement retests verified, 26 December 2026 UTC
 
 All [nine pilots and four expansions](pilots/residual/README.md)

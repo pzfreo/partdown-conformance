@@ -43,6 +43,7 @@ fn reviewed_outcomes_match_original_reports() {
             "membership",
             "residual",
             "residual-extra",
+            "clipped",
         ] {
             let retry = dir.join(kind);
             if !retry.join("record.json").exists() {
@@ -86,7 +87,16 @@ fn reviewed_outcomes_match_original_reports() {
             assert_eq!(row.len(), 4);
             assert_eq!(row[0], id);
             if let Some(new) = latest.remove(id) {
-                if matches!(
+                if row[3] == "clipped/record.json" {
+                    assert_eq!(case["outcome"], "unsupported");
+                    assert_eq!(case["family"], "fillet-groove-mouth");
+                    for key in ["a", "b", "test", "feature"] {
+                        assert_eq!(case[key], new[key]);
+                    }
+                    assert_eq!(new["result"], "1e-7");
+                    assert_eq!(new["ops"][0]["op"], "fillet");
+                    assert_eq!(&row[1..3], &["pass", "Pass"]);
+                } else if matches!(
                     row[3],
                     "residual/record.json" | "residual-extra/record.json"
                 ) {
@@ -3561,4 +3571,59 @@ fn boundary_controls_match_original_exports_and_independent_invariants() {
             .unwrap();
         assert!(row.contains(",pass,Pass,") && row.contains("/residual"));
     }
+}
+
+#[test]
+fn clipped_profiles_match_independent_stock_volumes_and_preserve_edits() {
+    use std::f64::consts::PI;
+    let pilots: serde_json::Value =
+        serde_json::from_str(include_str!("../pilots/clipped/record.json")).unwrap();
+    let mut ids = include_str!("../pilots/clipped/selection.ids")
+        .lines()
+        .chain(include_str!("../pilots/clipped/expansion.ids").lines());
+    let mut seen = BTreeSet::new();
+    let mut counts = [0; 3];
+    let mut cases = pilots["cases"].as_array().unwrap().clone();
+    assert_eq!(cases.len(), 9);
+    assert_eq!(&cases[6..], recorded_cases("pilot123/clipped"));
+    cases.extend(recorded_cases("round123/clipped"));
+    let records = include_str!("../pilots/clipped/controls.csv");
+    assert_eq!(records.lines().count(), 13);
+    assert_eq!(cases.len(), 12);
+    for (case, row) in cases.iter().zip(records.lines().skip(1)) {
+        let fields: Vec<_> = row.split(',').collect();
+        let id = fields[0];
+        assert!(seen.insert(id));
+        assert_eq!(ids.next(), Some(id));
+        assert_eq!(case["id"], id);
+        assert_eq!(fields[1].len(), 64);
+        let stock = fs::read_to_string(format!("suite/cases/{id}/base.part")).unwrap();
+        let expected = if id.starts_with("fillet-groove") {
+            counts[0] += 1;
+            assert!(stock.contains("rect(6, 12, center: [3, 6]) - ellipse(6, 3, center: [6, 6])"));
+            let edit = fs::read_to_string(format!("suite/cases/{id}/edit.part")).unwrap();
+            assert!(edit.contains("fillet(edges(near:"));
+            assert_eq!(case["result"], "1e-7");
+            450. * PI - 27. * PI * PI
+        } else {
+            assert_eq!(case["outcome"], "unsupported");
+            assert!(case["ops"].as_array().unwrap().is_empty());
+            assert!(include_str!("../suite/inventory.csv").lines().any(|l| l
+                == format!("{id},delete-closing,delete_faces,1,no direct delete_faces mapping")));
+            if stock.contains("ellipse(10, 6) * rect(10, 8, center: [-1, 0])") {
+                counts[1] += 1;
+                90. * (PI - 0.8_f64.acos() + 0.48)
+            } else {
+                assert!(stock.contains("arc([4, 0]") && stock.contains("revolve("));
+                counts[2] += 1;
+                128. * PI / 3.
+            }
+        };
+        assert!(
+            (fields[2].parse::<f64>().unwrap() - expected).abs() < 1e-7,
+            "{id}"
+        );
+    }
+    assert_eq!(counts, [6, 3, 3]);
+    assert!(ids.next().is_none());
 }

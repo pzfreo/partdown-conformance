@@ -1,23 +1,23 @@
 # Cases awaiting public language evidence
 
-1556 IDs across 151 families remain in B. The public evidence leaves a faithful translation unresolved. This is an open question about each request. A missing mapping in the [inventory](../suite/inventory.csv) alone cannot establish a language restriction.
+1550 IDs across 150 families remain in B. The public evidence leaves a faithful translation unresolved. This is an open question about each request. A missing mapping in the [inventory](../suite/inventory.csv) alone cannot establish a language restriction.
 
 The first three counts partition the [case index](cases.csv) by source availability. Partial cases have some programs, such as stock before a requested edit. The two rows with full programs still have a review gap. The [Partdown 3 probes](../pilots/v3/README.md) overlap those primary IDs and add no passes. A case may need more operations after the first gap is resolved.
 
 | First inventory gap or review question | None | Partial | Full | Total | Also tried v3 |
 |---|---:|---:|---:|---:|---:|
-| **All B** | 666 | 850 | 40 | 1556 | 27 |
+| **All B** | 654 | 856 | 40 | 1550 | 27 |
 | periodic control spline | 152 | 0 | 0 | 152 | 0 |
 | no direct offset mapping | 0 | 149 | 0 | 149 | 0 |
 | no direct slab constructor | 121 | 0 | 0 | 121 | 0 |
 | no direct offset_faces mapping | 0 | 95 | 0 | 95 | 0 |
+| no direct delete_faces mapping | 0 | 78 | 0 | 78 | 0 |
 | no direct chamfer_two mapping | 0 | 73 | 0 | 73 | 9 |
-| no direct delete_faces mapping | 0 | 72 | 0 | 72 | 0 |
 | no direct draft mapping | 0 | 64 | 0 | 64 | 9 |
-| rational conic | 58 | 0 | 0 | 58 | 0 |
 | no direct move_faces mapping | 0 | 56 | 0 | 56 | 0 |
 | no direct transform mapping | 56 | 0 | 0 | 56 | 0 |
 | no direct fillet_variable mapping | 0 | 53 | 0 | 53 | 0 |
+| rational conic | 46 | 0 | 0 | 46 | 0 |
 | no direct fillet_radii mapping | 0 | 45 | 0 | 45 | 0 |
 | no direct sweep_path constructor | 36 | 2 | 0 | 38 | 0 |
 | shell without a selector | 0 | 37 | 0 | 37 | 9 |

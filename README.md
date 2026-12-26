@@ -11,16 +11,16 @@ different releases. None of those results carry over.
 
 | Case status | IDs |
 |---|---:|
-| Primary Partdown programs supplied | 3,701 |
-| Partial translation awaiting evidence | 850 |
-| No program supplied | 666 |
+| Primary Partdown programs supplied | 3,707 |
+| Partial translation awaiting evidence | 856 |
+| No program supplied | 654 |
 | Total | 5,217 |
 
 All 43 [sections](results/sections.md), 30 [projections](results/projections.md),
 28 [displays](pilots/displays/README.md) and
 30 [assembly cases](pilots/assemblies/README.md) passed.
 
-These are source counts. The 20,157 files include separate operands, Boolean
+These are source counts. The 20,175 files include separate operands, Boolean
 orders, changed placements and intermediate programs. A supplied program can
 still fail, be declined by PartUp, or need unavailable measurements.
 All 163 [STEP import retests](results/partup-025.md) passed on PartUp 0.2.5,
@@ -29,8 +29,8 @@ Another 16 [STEP fixtures](results/pilot129/README.md) passed, including
 two permitted refusals.
 
 [Reviewed outcomes](results/README.md) follow the [case review rules](AGENTS.md#case-outcomes).
-Of the [5,217 assessed cases](results/cases.csv), 3,567 passed review (68.37%), 94 reproduce seven
-PartUp issues and 1,556 have [insufficient evidence](evidence/discovery/syntax-audit/README.md).
+Of the [5,217 assessed cases](results/cases.csv), 3,573 passed review (68.49%), 94 reproduce seven
+PartUp issues and 1,550 have [insufficient evidence](evidence/discovery/syntax-audit/README.md).
 The [last 13 measurement retests](pilots/residual/README.md) passed, leaving no pending reader investigations.
 [Family counts](results/families.csv)
 combine the latest evidence per ID across 0.2.4 and 0.2.5. The [0.2.5 verification](results/partup-025.md)

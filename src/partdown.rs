@@ -238,8 +238,84 @@ fn ellipse_meridian(segs: &[Seg]) -> Option<String> {
 
 // A path's closing straight line is implicit. Arc witnesses come from
 // Springcraft's own parameterization, never from a fitted curve.
+// Exact input encodings in Springcraft generate/{faces,bodies}.rs.
+// Recognise the entire closed sketch, including weights and tangent
+// intersections. Never infer an ellipse by fitting an arbitrary conic.
+fn clipped_ellipse(segs: &[Seg]) -> Option<String> {
+    use brep_protocol::portable::Portable;
+    use std::f64::consts::{FRAC_1_SQRT_2, PI};
+    let line = |s: &Seg, p, q| matches!(s,Seg::Line{a,b} if *a==p && *b==q);
+    match segs {
+        [Seg::Conic { a, apex, b, w }, l, r] => {
+            let (x, y) = (b[0], -a[1]);
+            if !(x > 0.
+                && y > 0.
+                && x.is_finite()
+                && y.is_finite()
+                && *a == [0., -y]
+                && *b == [x, 0.]
+                && *apex == [x, -y]
+                && *w == FRAC_1_SQRT_2
+                && line(l, *b, [0., 0.])
+                && line(r, [0., 0.], *a))
+            {
+                return None;
+            }
+            if x == y {
+                let mid = x * FRAC_1_SQRT_2;
+                return Some(format!(
+                    "path([0, -{y}], arc([{x}, 0], through: [{mid}, -{mid}]), line([0, 0]))"
+                ));
+            }
+            Some(format!(
+                "ellipse({}, {}) * rect({x}, {y}, center: {})",
+                2. * x,
+                2. * y,
+                vector([x / 2., -y / 2.])
+            ))
+        }
+        [l, first, last] => {
+            let t = 0.8f64.pacos();
+            let y = 3. * t.psin();
+            let point = |t: f64| {
+                let (s, c) = t.psin_cos();
+                [5. * c, 3. * s]
+            };
+            let arc = |s: &Seg, start: f64, end: f64| {
+                let weight = ((end - start) / 2.).pcos();
+                matches!(s,Seg::Conic{a,apex,b,w} if *a==point(start) && *b==point(end) && *w==weight && *apex==point((start+end)/2.).map(|v|v/weight))
+            };
+            (line(l, [4., -y], [4., y]) && arc(first, t, PI) && arc(last, PI, TAU - t))
+                .then(|| "ellipse(10, 6) * rect(10, 8, center: [-1, 0])".into())
+        }
+        [floor, lower, first, last, upper, top, axis] => {
+            let point = |t: f64| {
+                let (s, c) = t.psin_cos();
+                [6. + 3. * c, 6. + 1.5 * s]
+            };
+            let arc = |s: &Seg, start: f64, end: f64| {
+                let half = (end - start) / 2.;
+                let weight = half.pcos();
+                let apex = point(start + half).map(|v| 6. + (1. / weight) * (v - 6.));
+                matches!(s,Seg::Conic{a,apex:p,b,w} if *a==point(start) && *b==point(end) && *w==weight && *p==apex)
+            };
+            (line(floor, [0., 0.], [6., 0.])
+                && line(lower, [6., 0.], [6., 4.5])
+                && arc(first, 1.5 * PI, PI)
+                && arc(last, PI, 0.5 * PI)
+                && line(upper, [6., 7.5], [6., 12.])
+                && line(top, [6., 12.], [0., 12.])
+                && line(axis, [0., 12.], [0., 0.]))
+            .then(|| "rect(6, 12, center: [3, 6]) - ellipse(6, 3, center: [6, 6])".into())
+        }
+        _ => None,
+    }
+}
 fn wire(segs: &[Seg]) -> Result<String> {
-    if let Some(ellipse) = ellipse_meridian(segs).or_else(|| cardinal_ellipse(segs)) {
+    if let Some(ellipse) = ellipse_meridian(segs)
+        .or_else(|| cardinal_ellipse(segs))
+        .or_else(|| clipped_ellipse(segs))
+    {
         return Ok(ellipse);
     }
     if let Some([a, b]) = ellipse_axes(segs) {

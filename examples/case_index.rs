@@ -39,6 +39,7 @@ fn main() {
             "membership/record.json",
             "residual/record.json",
             "residual-extra/record.json",
+            "clipped/record.json",
         ] {
             if !dir.join(file).exists() {
                 continue;
