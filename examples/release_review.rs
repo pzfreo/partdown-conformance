@@ -37,6 +37,8 @@ fn main() {
             "normal queries enabled"
         } else if record.contains("/assembly/") {
             "interference enabled"
+        } else if record.contains("/pole/") {
+            "pole quadrature"
         } else if record.contains("/visibility/") {
             "rim visibility measured"
         } else if record.contains("/straight/") {

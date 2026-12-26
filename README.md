@@ -29,9 +29,9 @@ Another 16 [STEP fixtures](results/pilot129/README.md) passed, including
 two permitted refusals.
 
 [Reviewed outcomes](results/README.md) follow the [case review rules](AGENTS.md#case-outcomes).
-Of the [5,217 assessed cases](results/cases.csv), 3,506 passed review, 94 reproduce seven
+Of the [5,217 assessed cases](results/cases.csv), 3,519 passed review, 94 reproduce seven
 PartUp issues and 1,556 have [insufficient evidence](evidence/discovery/syntax-audit/README.md).
-Sixty-one remain under investigation, including [24 spheroid and cap misses](results/pilot90/mass.md).
+Forty-eight remain under investigation, including [11 spheroid and cap misses](results/pilot90/mass.md).
 [Family counts](results/families.csv)
 combine the latest evidence per ID across 0.2.4 and 0.2.5. The [0.2.5 verification](results/partup-025.md)
 covers 245 previous compiler issues. Rounds 34–135 add 2,672 new cases
@@ -173,7 +173,7 @@ failures or unsupported cases. Inspect the case outcomes.
   that the capability flags match the original report.
 * Quiddity checks exported solids, volume, area, centroid, inertia, bounds,
   ray hits, [principal curvatures](results/pilot93/README.md) and point classification. The harness aggregates measurements
-  across solids. Only an explicit empty Boolean diagnostic can represent
+  across solids. For [missing pole integrals](pilots/pole-mass/README.md) it uses quadrature on Quiddity’s exported-face measurements. Only an explicit empty Boolean diagnostic can represent
   the empty set without an export. Parser limitations do not earn credit
   for invalid inputs. No compiler-specific CAD API is needed.
 

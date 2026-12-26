@@ -1,5 +1,9 @@
 # Missing mass on spheroids and cap finishes
 
+**Retest** — [All 13 mass-only cases](../../pilots/pole-mass/README.md) passed after integrating missing face measurements and inertia on the exported STEP. Nine point discrepancies and two thin-cap cases remain under review. The original evidence below is preserved.
+
+## Original assessment
+
 The [call table](mass.csv) covers **68 explicit mass failures in
 24 IDs** from the [nine pilots](record.json) and [expansion](../round90/record.json).
 On 26 December 2026 UTC the read-only probe rechecked each saved

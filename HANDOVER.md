@@ -1,5 +1,31 @@
 # Handover
 
+## Pole measurements, 26 December 2026 UTC
+
+[Thirteen mass-only cases](pilots/pole-mass/README.md) passed at 1e-7.
+The worker integrates missing full-turn pole faces using derivative
+samples from Quiddity. Native measurements remain preferred. The
+read-only controls covered 68 previously missing calls and independently
+checked 19 whole-body inertia tensors. Scalar-only pilots were refused
+for missing inertia. All nine then passed and all 13 passed fresh runs
+in the original batches. All 129 recorded STEP hashes matched, and 39
+previously absent scalar pairs matched the independent audit. Local
+recordings are target/pole-{pilot,inertia,pilot90,round90}. The original
+roots are target/cli025/{p90,exp90}. No full run, CI or push.
+Offline verification passed 77 tests with two ignored and reproduced
+all 20,157 corpus files and the 27 separate Partdown 3 probes.
+
+Mixed totals across PartUp 0.2.4 and 0.2.5 are 3,519 passes (67.45%),
+94 PartUp issues, 1,556 B and 48 under review. Raw totals are 3,519
+passes, 67 failures, 1,540 unsupported, 85 refusals and six timeouts.
+268 families pass every case.
+
+Next use the saved point witnesses on the nine spheroid and cap cases
+with classification discrepancies. Check Quiddity's actual trimmed
+crossings against its own classifier and independent controls. Keep
+the two thin caps separate. Avoid inferring point membership from
+requested dimensions. Keep OCCT diagnostic only.
+
 ## Projection completion, 26 December 2026 UTC
 
 All 131 former measurement gaps now pass the original judge. The

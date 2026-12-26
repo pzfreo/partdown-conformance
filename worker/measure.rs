@@ -312,12 +312,16 @@ impl Export {
         Ok([lo, hi])
     }
 }
+#[path = "pole_mass.rs"]
+mod pole_mass;
+
 fn mass(s: &Part) -> R<(f64, f64)> {
     let mut volume = 0.;
     let mut area = 0.;
     for i in 0..s.solids.len() {
         let (v, a) = s
             .solid_mass(i)
+            .or_else(|| pole_mass::fallback(s, i))
             .ok_or_else(|| Refusal::failed("STEP mass unavailable"))?;
         if !v.is_finite() || !a.is_finite() || v <= 0. || a <= 0. {
             return Err(Refusal::failed("invalid STEP mass"));
@@ -332,27 +336,28 @@ fn moments(s: &Part) -> R<(Point, Matrix)> {
     let mut volume = 0.;
     let mut parts = vec![];
     for i in 0..s.solids.len() {
-        let m = s
+        let (v, c, tensor) = s
             .solid_inertia(i)
+            .map(|m| (m.volume, m.centroid, m.tensor))
+            .or_else(|| pole_mass::moments(s, i))
             .ok_or_else(|| Refusal::failed("no STEP inertia"))?;
-        volume += m.volume;
-        for (v, c) in center.iter_mut().zip(m.centroid) {
-            *v += m.volume * c
+        volume += v;
+        for (x, y) in center.iter_mut().zip(c) {
+            *x += v * y;
         }
-        parts.push(m);
+        parts.push((v, c, tensor));
     }
     if volume <= 0. || !volume.is_finite() {
         return Err(Refusal::failed("bad inertia volume"));
     }
     center = center.map(|v| v / volume);
     let mut tensor = [[0.; 3]; 3];
-    for m in parts {
-        let d: Point = std::array::from_fn(|i| m.centroid[i] - center[i]);
+    for (v, c, local) in parts {
+        let d: Point = std::array::from_fn(|i| c[i] - center[i]);
         let r2 = d.iter().map(|x| x * x).sum::<f64>();
         for i in 0..3 {
             for j in 0..3 {
-                tensor[i][j] +=
-                    m.tensor[i][j] + m.volume * ((if i == j { r2 } else { 0. }) - d[i] * d[j]);
+                tensor[i][j] += local[i][j] + v * ((if i == j { r2 } else { 0. }) - d[i] * d[j]);
             }
         }
     }

@@ -37,6 +37,7 @@ fn reviewed_outcomes_match_original_reports() {
             "radial",
             "straight",
             "visibility",
+            "pole",
         ] {
             let retry = dir.join(kind);
             if !retry.join("record.json").exists() {
@@ -80,7 +81,14 @@ fn reviewed_outcomes_match_original_reports() {
             assert_eq!(row.len(), 4);
             assert_eq!(row[0], id);
             if let Some(new) = latest.remove(id) {
-                if dir.ends_with("round8") {
+                if dir.join("pole/selection.ids").is_file() {
+                    assert_eq!(case["outcome"], "fail");
+                    for key in ["a", "b", "test", "family", "feature"] {
+                        assert_eq!(case[key], new[key]);
+                    }
+                    assert_eq!(new["result"], "1e-7");
+                    assert_eq!(row[3], "pole/record.json");
+                } else if dir.ends_with("round8") {
                     assert_eq!(case["outcome"], "unsupported");
                 } else if dir.join("outcomes-before-drawings.csv").is_file() {
                     assert_eq!(case["outcome"], "unsupported");
@@ -1396,7 +1404,12 @@ fn spheroid_diagnostics_preserve_both_marks() {
     for row in include_str!("../results/cases.csv").lines().skip(1) {
         let fields: Vec<_> = row.split(',').collect();
         if let Some(group) = groups.remove(fields[0]) {
-            assert_eq!(&fields[3..5], &["fail", "Under review"]);
+            if group == "mass only" {
+                assert_eq!(&fields[3..5], &["pass", "Pass"]);
+                assert!(fields[5].ends_with("/pole/record.json"));
+            } else {
+                assert_eq!(&fields[3..5], &["fail", "Under review"]);
+            }
             *counts.entry(group).or_insert(0) += 1;
         }
     }
@@ -3140,4 +3153,73 @@ fn projection_visibility_transitions_match_independent_ellipse_checks() {
         assert!(cross[0] * cross[1] < 0.);
     }
     assert_eq!(counts, [3, 6, 3]);
+}
+
+#[test]
+fn pole_quadrature_matches_archived_formulas_and_export_hashes() {
+    let expected = include_str!("../results/pilot90/mass.csv");
+    let measured = include_str!("../pilots/pole-mass/controls.csv");
+    assert_eq!(measured.lines().count(), 69);
+    let mut moments = 0;
+    for (x, y) in expected.lines().skip(1).zip(measured.lines().skip(1)) {
+        let a: Vec<_> = x.split(',').collect();
+        let b: Vec<_> = y.split(',').collect();
+        assert_eq!([a[0], a[2], a[3]], b[..3]);
+        for (reference, got, delta) in [(5, 3, 5), (7, 4, 6)] {
+            let diff = b[got].parse::<f64>().unwrap() - a[reference].parse::<f64>().unwrap();
+            assert_eq!(diff, b[delta].parse::<f64>().unwrap());
+            assert!(diff.abs() < 1e-8);
+        }
+        if matches!(a[1], "a" | "b") && a[0].starts_with("spheroids-") {
+            moments += 1;
+            assert!(b[7].parse::<f64>().unwrap() < 1e-10);
+            assert!(b[8].parse::<f64>().unwrap() < 1e-9);
+        } else {
+            assert_eq!(&b[7..], &["", ""]);
+        }
+    }
+    assert_eq!(moments, 19);
+}
+
+#[test]
+fn pole_pilots_preserve_the_inertia_refusals_and_repeat_all_mass_only_ids() {
+    let before: serde_json::Value =
+        serde_json::from_str(include_str!("../pilots/pole-mass/scalars-only.json")).unwrap();
+    let after: serde_json::Value =
+        serde_json::from_str(include_str!("../pilots/pole-mass/record.json")).unwrap();
+    let ids = include_str!("../pilots/pole-mass/selection.ids");
+    let mut all: BTreeSet<_> = include_str!("../results/pilot90/mass.csv")
+        .lines()
+        .filter(|r| r.ends_with(",mass only"))
+        .map(|r| r.split(',').next().unwrap())
+        .collect();
+    assert_eq!(all.len(), 13);
+    assert_eq!(ids.lines().count(), 9);
+    for (i, id) in ids.lines().enumerate() {
+        let original = &before["cases"][i];
+        let fixed = &after["cases"][i];
+        assert_eq!(original["id"], id);
+        assert_eq!(fixed["id"], id);
+        assert_eq!(original["outcome"], "refused");
+        assert!(
+            original["ops"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .any(|op| op["mass_error"] == "failed: no STEP inertia")
+        );
+        assert_eq!(fixed["result"], "1e-7");
+        assert!(
+            fixed["ops"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .all(|op| op["mass_error"].is_null())
+        );
+        assert!(all.remove(id));
+    }
+    assert!(
+        all.into_iter()
+            .eq(include_str!("../pilots/pole-mass/expansion.ids").lines())
+    );
 }
