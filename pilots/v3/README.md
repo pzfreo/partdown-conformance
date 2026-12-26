@@ -73,3 +73,26 @@ and the [sphere control](control/ball.part). An inward millimetre on
 a sphere of radius 5 mm gives a cavity of radius 4 mm, volume of
 material 244π/3 mm³ and area 164π mm². Verify both radii before
 expansion. The other 23 missing closed shells involve different stocks.
+
+## Preview after 0.2.5
+
+The [release notes in the repository](https://github.com/pzfreo/partup/blob/de126d200b919e148648ec82ab6e59f0f071a851/README.md)
+and linked guide below are pinned to the same commit, dated and accessed
+26 December 2026 UTC, Apache-2.0. They describe PartUp's intended behaviour.
+The archived 0.2.5 results above still stand.
+
+* The [two-distance guide](https://github.com/pzfreo/partup/blob/de126d200b919e148648ec82ab6e59f0f071a851/docs/guide/partdown-3/index.md#two-distance-chamfers)
+  pairs a point-selected edge with a named cap. On the 20 × 14 × 9 mm
+  block a 1 mm cap setback on all sides leaves 18 × 12 mm at the top.
+  The 4 mm wall setback leaves 5 mm of straight wall. Check both dimensions
+  because volume alone cannot distinguish the ordering on a straight edge.
+  The guide explicitly leaves the order open to independent confirmation.
+  A point-selected reference face in place of the named cap still needs a test.
+* The [closed-shell guide](https://github.com/pzfreo/partup/blob/de126d200b919e148648ec82ab6e59f0f071a851/docs/guide/partdown-3/index.md#closed-shells)
+  assumes an inward wall. On the 12 × 10 × 8 mm box, a 1 mm wall should
+  preserve the outside dimensions and leave a 10 × 8 × 6 mm cavity.
+  That gives 480 mm³ of material. Verify the cavity as well as the volume.
+
+Neither preview establishes a universal prohibition in version 2 or supplies
+an independent dimensional reference for version 3. Keep these probes separate
+from reviewed cases until verified.

@@ -1,5 +1,26 @@
 # Handover
 
+## Rounds 95–101 and version 3 preview, 26 December 2026 UTC
+
+[Reviewed results](results/README.md) cover 4,427 IDs across PartUp 0.2.4
+and 0.2.5. There are 3,086 passes, 79 confirmed compiler issues, 1,202
+with insufficient public evidence and 60 under investigation. Of 790
+untested IDs, 233 have complete primary programs, 282 partial and 275 none.
+
+* Seven nine-case pilots and 23 follow-ups added 80 passes, four
+  [cone opening failures](results/pilot101/README.md) and two
+  [unresolved wider crease cases](results/pilot99/README.md).
+  Each crease comparison matched seven STEP files. OCCT passed the Q10
+  miss. Both readers missed Q11 for different reasons.
+* The independent [cone control](results/pilot101/cone.part) builds before
+  shelling. The valid disk centre is rejected on 0.2.5. Added the derivation
+  to [closed issue #101](https://github.com/pzfreo/partup/issues/101#issuecomment-8080820822).
+  Check the next release before drawing conclusions about the fix.
+* The [post-0.2.5 preview](pilots/v3/README.md#preview-after-025) documents
+  two-distance bevels and sealed shells. Check the cap and wall dimensions
+  and cavity direction on the next release. Keep all 18 probes unscored
+  and version 2 primary. No full benchmark, CI or push.
+
 ## Curvature and completed spheroid comparisons, 26 December 2026 UTC
 
 The [ledger](results/README.md) covers 4,341 IDs including 3,006 passes,

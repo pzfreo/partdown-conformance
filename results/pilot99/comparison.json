@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "exports": {
+        "0001": {
+          "occt": null,
+          "quiddity": null,
+          "sha256": "cb7743a848c7affa6a8937264225e93f3ad2698f81d24ebc70b4b0e6701d8738"
+        },
+        "0002": {
+          "occt": null,
+          "quiddity": null,
+          "sha256": "995a23d97f9d82072c332768a37530e2f69298c6cee68c504c5f52e17977e84e"
+        },
+        "0003": {
+          "occt": null,
+          "quiddity": null,
+          "sha256": "cb51eb3cf5cc59b0d416fe5830d9ab4b884cfcf4a6bf5a0c80544b3541eddacb"
+        },
+        "0004": {
+          "occt": null,
+          "quiddity": null,
+          "sha256": "f76c81dd75cdc1075b1fe13a8be7ea19093ce89af0ee09fe32316fbddcb1e57c"
+        },
+        "0005": {
+          "occt": [
+            4108.350722653185,
+            2453.865384025135
+          ],
+          "occt_issues": [],
+          "quiddity": [
+            4108.3507226531865,
+            2453.8653840251354
+          ],
+          "quiddity_issues": [],
+          "sha256": "7750971f5160edf09f1f47fc78e4071281344ce77b8b1475f812e2cee37cb5d2"
+        },
+        "0006": {
+          "occt": null,
+          "quiddity": null,
+          "sha256": "163a96d654602599503b66f39750ee9bca19eaf4dba710225274340214d2862a"
+        },
+        "0007": {
+          "occt": [
+            3708.4388458285193,
+            2595.4843033120796
+          ],
+          "quiddity": [
+            3708.438846794551,
+            2595.4843032585068
+          ],
+          "sha256": "715b6eb84f2cb7473b9c59f95b92b4500ebc95fa125414dd84a8904d593e4b39"
+        }
+      },
+      "id": "fillet-down-the-crease-wider-0b5d404494fde704",
+      "marks_differ": true,
+      "occt": {
+        "outcome": "pass",
+        "result": "1e-7",
+        "why": null
+      },
+      "quiddity": {
+        "outcome": "fail",
+        "result": "fail",
+        "why": "Q10: failed: ambiguous STEP point"
+      },
+      "reasons_differ": true
+    }
+  ],
+  "primary": {
+    "configuration": "Compiler benchmark, independent STEP measurements. 1e-7 mm is the judge target. PartUp CLI defaults, internal tolerance unknown. STEP input enabled: false",
+    "name": "Partdown 2 / PartUp CLI / Quiddity",
+    "tolerance": 1e-7,
+    "version": "partup 0.2.5 / Quiddity 0.7.3"
+  },
+  "secondary": {
+    "configuration": "Compiler benchmark, independent STEP measurements. 1e-7 mm is the judge target. PartUp CLI defaults, internal tolerance unknown. STEP input enabled: false",
+    "name": "Partdown 2 / PartUp CLI / OCCT second opinion",
+    "tolerance": 1e-7,
+    "version": "partup 0.2.5 / OCCT 7.8.1 (Gauss-Kronrod)"
+  }
+}

@@ -21,11 +21,11 @@ request still requires a test, and an untested ID has no judge verdict.
 
 ## Edges first
 
-| Historical reason | Direct selector present | Verified passes through round 92 | Timeouts | Awaiting test |
-|---|---:|---:|---:|---:|
-| Need aligned arms | 187 | 119 | 1 | 67 |
-| Edge selection on a composite | 142 | 86 | 3 | 53 |
-| Nonpolygonal edge selection | 124 | 106 | 0 | 18 |
+| Historical reason | Direct selector present | Verified passes through round 101 | Timeouts | Failures under review | Awaiting test |
+|---|---:|---:|---:|---:|---:|
+| Need aligned arms | 187 | 135 | 1 | 0 | 51 |
+| Edge selection on a composite | 142 | 98 | 3 | 2 | 39 |
+| Nonpolygonal edge selection | 124 | 114 | 0 | 0 | 10 |
 
 Each of the 453 IDs has a file with `edges(near: …)`. The current body
 determines the selected edge. The point comes from Springcraft. No
@@ -34,8 +34,8 @@ history lookup is required. A sum of selections passes multiple witnesses
 to one finish. [Round 68](../../../results/pilot68/README.md) verified
 all 26 cases of three families. [Round 70](../../../results/pilot70/README.md)
 added 17 passes for a total of 227. Rounds 73–76 bring the total to
-307 passes. Round 92 brings this to 311 passes, four volume timeouts
-and 138 untested. The [argument audit](../../../tests/selectors.rs)
+307 passes. Round 92 brings this to 311 passes. Through round 101 there are 347 passes, four volume timeouts,
+two unresolved crease failures and 100 untested. The [argument audit](../../../tests/selectors.rs)
 checked all 1,000 points and 548 sizes exactly, including 179 multiple-edge
 edits. A selector alone cannot specify an
 independent second setback, a varying radius or the surface of a G2 blend.
@@ -109,7 +109,7 @@ design. No third-party content is redistributed.
 A second encoding uses exact cardinal coordinates. The [42 affected
 IDs](ellipses.csv) were outside the 891. These are C for the profile
 translation at 91f7889ff. All 42 now have direct ellipse profiles.
-Fifty-eight gained complete primary programs. Ten still need two
+Sixty gained complete primary programs. Ten still need two
 independent bevel setbacks, even though their stock is now represented.
 See [the exact identity and pilot](../../../results/pilot71/README.md).
 The profile label is separate from the current whole-case review.
@@ -136,8 +136,8 @@ The [paths and matrices](paths-and-matrices.md) account for 145 further B
 requests and [constructors and batches](constructors-and-batches.md)
 account for 117. Three [cap chamfers](../../../results/pilot90/README.md)
 need two distances and a reference face. The assessed total in B is 1,202.
-The inventory now has 3,498 IDs with primary programs. Among 876
-IDs outside the assessed ledger, 319 have primary programs, 282 have partial programs and
+The inventory now has 3,498 IDs with primary programs. Among 790
+IDs outside the assessed ledger, 233 have primary programs, 282 have partial programs and
 275 still have none. The last two groups need individual triage.
 
 ## Argument review and version separation, 25 December 2026 UTC

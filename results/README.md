@@ -2,25 +2,25 @@
 
 ## Current position
 
-**4,341 assessed cases, including 269 complete families and six tangent-to-axis cases.** All cases passed in
-153 families. The [family table](families.csv) accounts for every ID,
-including 876 untested cases. Rebuild with
+**4,427 assessed cases, including 290 complete families and six tangent-to-axis cases.** All cases passed in
+172 families. The [family table](families.csv) accounts for every ID,
+including 790 untested cases. Rebuild with
 `cargo run --locked --release --example status >results/families.csv`.
 These selections are deliberate and cannot predict the full-suite score.
 
 | Reviewed outcome | Cases | Evidence |
 |---|---:|---|
-| Pass | 3,006 | Original checks including required and permitted refusals |
-| PartUp issue | 75 | Four reproducible limitations |
+| Pass | 3,086 | Original checks including required and permitted refusals |
+| PartUp issue | 79 | Four reproducible limitations |
 | A - Documented language limit | 0 | Requires affirmative evidence excluding the operation |
 | B - No public evidence either way | 1,202 | [Case groups and missing semantics](../evidence/discovery/syntax-audit/README.md) |
 | C - Translator gap | 0 | [99 profile or constructor gaps resolved](../evidence/discovery/syntax-audit/README.md#distinguishing-evidence-from-coverage). After [16 single-bend](pilot77/README.md) and [five terminal sweep translations](pilot81/README.md), 557 incomplete translations await triage. |
-| Under review | 58 | [24 spheroids and caps](pilot90/README.md), two near-coincident boxes, 17 classification disagreements, seven unresolved revolutions, six volume timeouts, one ray disagreement and one tangent void |
+| Under review | 60 | [Two wider crease rounds](pilot99/README.md), [24 spheroids and caps](pilot90/README.md), two near-coincident boxes, 17 classification disagreements, seven unresolved revolutions, six volume timeouts, one ray disagreement and one tangent void |
 
 | PartUp issue | Affected IDs |
 |---|---:|
 | [#97 Shell opening](https://github.com/pzfreo/partup/issues/97) | 24 |
-| [#101 Planar shell openings](https://github.com/pzfreo/partup/issues/101) | 41 |
+| [#101 Planar shell openings](https://github.com/pzfreo/partup/issues/101) | 45 |
 | [#102 Terminal bends](https://github.com/pzfreo/partup/issues/102) | 5 |
 | [#96 Empty intermediate Booleans](https://github.com/pzfreo/partup/issues/96) | 5 |
 
@@ -29,10 +29,10 @@ column records the first serializer obstacle. Some requests there are
 still untested. A missing program alone assigns no label. Raw Springcraft
 verdicts remain unchanged, including the 24 raw loft passes reviewed as B.
 
-The latest raw marks are 3,030 passes, 52 failures, six timeouts, 1,178 unsupported
-and 75 refused. [PartUp 0.2.5](partup-025.md) passed 216 of the 245
+The latest raw marks are 3,110 passes, 54 failures, six timeouts, 1,178 unsupported
+and 79 refused. [PartUp 0.2.5](partup-025.md) passed 216 of the 245
 previous compiler issue cases, including all STEP imports, parallel lofts
-and placed revolutions in those selections. Rounds 34–94 add 1,796 cases on 0.2.5.
+and placed revolutions in those selections. Rounds 34–101 add 1,882 cases on 0.2.5.
 Of the raw passes, 24 [smooth lofts](pilot44/README.md) have measurable
 creases at interior sections. Q11 was skipped. These cases remain in
 group B pending evidence for smooth interpolation.
@@ -157,6 +157,13 @@ presuming the cause. Timings are incidental and vary across machines.
 | [Pilot 92](pilot92/README.md) and [expansion](round92/selection.ids) | Sharp corners, top loops and drafted L sections | 9 + 9 |
 | [Pilot 93](pilot93/README.md) and [expansion](round93/selection.ids) | Curvature on boxes, cylinders and bores | 9 + 6 |
 | [Pilot 94](pilot94/README.md) and [expansion](round94/selection.ids) | Curvature on cones, spheres and ring tori | 9 + 6 |
+| [Pilot 95](pilot95/README.md) and [expansion](round95/selection.ids) | Eaves and leaning walls | 9 + 3 |
+| [Pilot 96](pilot96/README.md) and [expansion](round96/selection.ids) | Inner corners and tight pocket floors | 9 + 3 |
+| [Pilot 97](pilot97/README.md) and [expansion](round97/selection.ids) | Knife edges and cusps | 9 + 3 |
+| [Pilot 98](pilot98/README.md) and [expansion](round98/selection.ids) | Interacting rounds | 9 + 5 |
+| [Pilot 99](pilot99/README.md) and [expansion](round99/selection.ids) | Tight turns and wider crease rounds | 9 + 3 |
+| [Pilot 100](pilot100/README.md) and [expansion](round100/selection.ids) | Sphere pairs and tangent continuation | 9 + 3 |
+| [Pilot 101](pilot101/README.md) and [expansion](round101/selection.ids) | Stepped shells and conical openings | 9 + 3 |
 
 Round 44 corrected a [loop-order translation error](pilot44/README.md).
 All eight holed sections passed after correction. Rounds 45–65 document
