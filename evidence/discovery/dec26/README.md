@@ -151,3 +151,17 @@ cargo run --release --locked --example public_walls -- \
   "$work/drip_pan.part.txt" "$work/pot.part.txt" "$work/stand.step" >"$work/walls.csv"
 diff -u evidence/discovery/dec26/walls.csv "$work/walls.csv"
 ~~~
+
+## Follow-up at 05:23 UTC
+
+On 26 December 2026, a public GitHub README search for “Claude 3D
+Builds” with pushes since 02:40:36 UTC returned three repositories.
+Their complete recursive tree listings contained no .part, .asm, .step
+or .stp paths, including .txt suffixes. These were metadata checks only.
+No examples from this search change any evidence label.
+
+| Revision | Commit time UTC on 26 December | GitHub repository licence |
+|---|---|---|
+| [open3dbuilds/open3dbuilds](https://github.com/open3dbuilds/open3dbuilds/tree/cde74c439adfec5b2d692657028ffadadcca0cb6) | 04:21:20 | MIT |
+| [nyhxiaoning/open3dbuilds](https://github.com/nyhxiaoning/open3dbuilds/tree/db15ac749b8fa7277362fbc40ec717a7ec9f8a10) | 03:32:32 | MIT |
+| [jp0id/garss](https://github.com/jp0id/garss/tree/6bae069798a5ba2b0b6cf2a2c186456e212e4d5a) | 05:12:17 | None identified |

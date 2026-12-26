@@ -8,18 +8,19 @@ All 97 archived export hashes matched. The 17 read-only controls replayed
 exactly. Of 132 CLI input calls, 102 match a per-ID standalone file
 byte for byte. The other 30 are intermediate operand builds, including
 separately placed operands. The original OCCT comparisons and earlier
-primary reports remain archived. No new compiler defect, full run, CI
+primary reports remain archived. No new compiler defect, full run, CI or push.
 Offline verification passed 81 tests with two ignored and reproduced
 20,157 primary programs and 27 separate Partdown 3 probes.
-or push. Recordings are in target/final-nine and target/final-groups.
+Recordings are in target/final-nine and target/final-groups.
 
 Mixed 0.2.4 and 0.2.5 review now has 3,567 passes (68.37%),
 94 PartUp issue IDs, 1,556 B, zero under review and zero harness
 measurements pending. 283 of 445 families pass completely. The 131
 section, projection, assembly and display cases are included once.
 Raw totals are 3,567 passes, 25 failures, 85 refusals and 1,540
-unsupported. Both readers failed all 25 current raw failures.
-2,271 IDs retain 0.2.4 results.
+unsupported. Both readers failed all 25 current raw failures. 2,271 IDs retain 0.2.4 results.
+
+The [05:23 UTC public tree search](evidence/discovery/dec26/README.md#follow-up-at-0523-utc) yielded no new Partdown or STEP paths.
 
 Next review [evidence gaps](results/evidence-gaps.md) against public
 sources for exact semantics. Prioritise periodic control splines (152),
