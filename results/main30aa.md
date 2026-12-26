@@ -1,5 +1,9 @@
 # Post-release PartUp retest, 26 December 2026 UTC
 
+> Historical three-point inputs. Reproduce these programs at revision
+> `81117efc0`. The [shared-centre retests](../pilots/center/README.md)
+> supersede the three retraced arc profiles.
+
 > The [next build](main2e65.md) retested the seven outstanding IDs.
 
 **87 of 94 previous issue cases passed the original Springcraft judge.**

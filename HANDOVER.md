@@ -1,5 +1,30 @@
 # Handover
 
+## Common arc centres, 26 December 2026 UTC
+
+The [centre and direction form](pilots/center/README.md) preserves
+Springcraft's supplied centre on loops reversing along a single circle.
+All three retraced profiles now pass B18 for an invalid crossing on
+2e65acf4. All six valid controls in the nine pilots also passed.
+Independent major and minor sector volumes agree within 3e-14 mm³.
+Both extrusion verdicts improve. The revolution already passed.
+The three confirmations matched every pilot check and the checked-in
+programs exactly. Recordings are in target/center-nine, target/center-pilot103
+and target/center-round103. Use the isolated 2e65acf4 executable below.
+The earlier three-point inputs are archived in pilots/center/previous
+and reproducible at 81117efc0. PartUp #112 still reproduces independently
+but no longer determines any Springcraft outcome.
+
+The mixed-build ledger has 3,735 passes (71.59%), zero IDs assigned
+to PartUp issues and 1,482 open evidence gaps in 147 families. The
+24 failed loft continuity checks remain in B. The remainder in B
+have raw unsupported marks. The separate Partdown 3 placement hold
+remains active.
+Offline verification passed 90 tests with two ignored and regenerated all
+20,409 primary files and 27 separate probes. The [guide review](evidence/operation-gaps.md#retest-of-the-three-largest-open-groups)
+found no faithful mapping yet for the 422 periodic spline, solid offset
+and slab requests.
+
 ## PartUp 2e65acf4, 26 December 2026 UTC
 
 [Targeted retest](results/main2e65.md) of the seven outstanding compiler

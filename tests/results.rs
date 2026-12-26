@@ -51,6 +51,7 @@ fn reviewed_outcomes_match_original_reports() {
             "side",
             "main30aa",
             "main2e65",
+            "center",
         ] {
             let retry = dir.join(kind);
             if !retry.join("record.json").exists() {
@@ -64,6 +65,18 @@ fn reviewed_outcomes_match_original_reports() {
             for (id, row) in repeated_ids.lines().zip(repeated_cases) {
                 assert_eq!(id, row["id"]);
                 if let Some(previous) = latest.insert(id.to_string(), row.clone()) {
+                    if kind == "center" {
+                        assert_eq!(previous["a"], row["a"]);
+                        assert_eq!(previous["test"], row["test"]);
+                        assert_eq!(row["family"], "self-crossing-curved-profiles");
+                        assert_eq!(row["outcome"], "pass");
+                        assert_eq!(row["result"], "refused-as-required");
+                        assert_eq!(row["checks"][0]["clause"], "B18");
+                        assert!(row["checks"][0]["detail"].as_str().unwrap().starts_with(
+                            "refused, invalid: invalid input: the region crosses itself"
+                        ));
+                        continue;
+                    }
                     if kind == "main2e65" {
                         assert!(matches!(
                             previous["outcome"].as_str(),
@@ -121,16 +134,14 @@ fn reviewed_outcomes_match_original_reports() {
                     for key in ["a", "b", "test", "family", "feature"] {
                         assert_eq!(case[key], new[key], "{id} {key}");
                     }
-                    let build = if dir.join("main2e65/selection.ids").exists()
-                        && fs::read_to_string(dir.join("main2e65/selection.ids"))
-                            .unwrap()
-                            .lines()
-                            .any(|s| s == id)
-                    {
-                        "main2e65"
-                    } else {
-                        "main30aa"
-                    };
+                    let build = ["center", "main2e65", "main30aa"]
+                        .into_iter()
+                        .find(|kind| {
+                            let ids = dir.join(kind).join("selection.ids");
+                            ids.exists()
+                                && fs::read_to_string(ids).unwrap().lines().any(|s| s == id)
+                        })
+                        .unwrap();
                     if row[1] == "pass" {
                         assert_eq!(row[3], format!("{build}/record.json"));
                         assert_eq!(row[2], "Pass");
@@ -3887,13 +3898,22 @@ fn main30aa_retests_only_previously_attributed_issues() {
             .find(|c| c["id"] == id)
             .unwrap();
         let first = earlier["outcome"].as_str().unwrap();
-        if first == "pass" {
+        let centered = Path::new("pilots/center/previous")
+            .join(format!("{id}.part"))
+            .exists();
+        if centered {
+            assert_eq!(r[2], "partup 0.2.5+2e65acf4 / Quiddity 0.7.3");
+            assert_eq!(r[5], format!("{batch}/center/record.json"));
+            assert_eq!(r[3], "pass");
+        } else if first == "pass" {
             assert_eq!(r[2], "partup 0.2.5+30aa4c30 / Quiddity 0.7.3");
             assert_eq!(r[5], format!("{batch}/main30aa/record.json"));
             assert_eq!(r[3], first);
         } else {
             assert_eq!(r[2], "partup 0.2.5+2e65acf4 / Quiddity 0.7.3");
             assert_eq!(r[5], format!("{batch}/main2e65/record.json"));
+        }
+        if first != "pass" {
             assert!(
                 include_str!("../pilots/main2e65/previous.txt")
                     .lines()
@@ -3921,7 +3941,9 @@ fn main30aa_retests_only_previously_attributed_issues() {
         selected.len(),
         index
             .lines()
-            .filter(|l| l.contains("/main30aa/record.json") || l.contains("/main2e65/record.json"))
+            .filter(|l| l.contains("/main30aa/record.json")
+                || l.contains("/main2e65/record.json")
+                || l.contains("/center/record.json"))
             .count()
     );
     let comparison: serde_json::Value =
@@ -4182,8 +4204,14 @@ fn terminal_bends_and_crossings_keep_original_programs_and_verdicts() {
         let fields = row.split(',').collect::<Vec<_>>();
         let path = Path::new("suite/cases").join(fields[0]).join(fields[1]);
         assert!(sources.remove(&path));
+        let archived = Path::new("pilots/center/previous").join(format!("{}.part", fields[0]));
+        let input = if fields[1] == "make.part" {
+            archived
+        } else {
+            path
+        };
         assert_eq!(
-            Sha256::digest(fs::read(path).unwrap())
+            Sha256::digest(fs::read(input).unwrap())
                 .iter()
                 .map(|b| format!("{b:02x}"))
                 .collect::<String>(),
@@ -4192,4 +4220,42 @@ fn terminal_bends_and_crossings_keep_original_programs_and_verdicts() {
         assert!(fields[3].parse::<usize>().unwrap() > 0);
     }
     assert!(sources.is_empty());
+}
+
+#[test]
+fn retraced_arcs_preserve_centres_directions_and_each_endpoint() {
+    let mut count = 0;
+    for case in ["pilot103/center", "round103/center"]
+        .into_iter()
+        .flat_map(recorded_cases)
+    {
+        let id = case["id"].as_str().unwrap();
+        let old = fs::read_to_string(format!("pilots/center/previous/{id}.part")).unwrap();
+        let new = fs::read_to_string(format!("suite/cases/{id}/make.part")).unwrap();
+        let arcs = case["a"]["profile"][0].as_array().unwrap();
+        assert_eq!(arcs.len(), 3);
+        let mut expected = old;
+        for arc in arcs {
+            let arc = &arc["arc"];
+            let center = &arc["center"];
+            let direction = if arc["sweep"].as_f64().unwrap() > 0. {
+                "ccw"
+            } else {
+                "cw"
+            };
+            let start = expected.find("through: [").unwrap();
+            let end = start + expected[start..].find(']').unwrap() + 1;
+            expected.replace_range(
+                start..end,
+                &format!(
+                    "center: [{}, {}], way: {direction}",
+                    center[0].as_f64().unwrap(),
+                    center[1].as_f64().unwrap()
+                ),
+            );
+        }
+        assert_eq!(new, expected);
+        count += 1;
+    }
+    assert_eq!(count, 3);
 }

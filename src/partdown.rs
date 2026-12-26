@@ -391,6 +391,23 @@ fn wire(segs: &[Seg]) -> Result<String> {
         }
     }
     let first = segs.first().ok_or("empty loop")?;
+    // A reversal on the same circle must keep the common centre. Fitting
+    // each arc through a rounded midpoint can split a retraced sector.
+    let shared_circle = if let Seg::Arc {
+        center,
+        radius,
+        sweep,
+        ..
+    } = first
+    {
+        segs.iter()
+            .all(|s| matches!(s, Seg::Arc {center:c, radius:r, ..} if c==center && r==radius))
+            && segs
+                .iter()
+                .any(|s| matches!(s, Seg::Arc {sweep:d,..} if d.signum()!=sweep.signum()))
+    } else {
+        false
+    };
     let start = match first {
         Seg::Line { a, .. } => *a,
         _ => match segs.last() {
@@ -405,12 +422,21 @@ fn wire(segs: &[Seg]) -> Result<String> {
                 items.push(format!("line({})", vector(*b)))
             }
             Seg::Line { .. } => (),
-            Seg::Arc { .. } => {
+            Seg::Arc { center, sweep, .. } => {
                 let end = match segs.get(i + 1) {
                     Some(Seg::Line { a, .. }) => *a,
                     None => start,
                     _ => seg.eval(1.).0,
                 };
+                if shared_circle {
+                    let way = if *sweep > 0. { "ccw" } else { "cw" };
+                    items.push(format!(
+                        "arc({}, center: {}, way: {way})",
+                        vector(end),
+                        vector(*center)
+                    ));
+                    continue;
+                }
                 items.push(format!(
                     "arc({}, through: {})",
                     vector(end),

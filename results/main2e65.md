@@ -1,5 +1,9 @@
 # Terminal bends and self-crossing arcs, 26 December 2026 UTC
 
+> Historical three-point inputs. Reproduce these programs at revision
+> `81117efc0`. The [shared-centre retests](../pilots/center/README.md)
+> supersede the three retraced arc profiles.
+
 Five additional passes at 1e-7. Two profiles still get unsupported at
 B18. These targeted runs replace the [seven outstanding marks](../pilots/main2e65/previous.txt)
 from [30aa4c30](main30aa.md) only. They use the same Partdown 2

@@ -45,6 +45,8 @@ fn main() {
             "split in plane coordinates"
         } else if record.contains("/rigid/") {
             "standalone matrix placement"
+        } else if record.contains("/center/") {
+            "common arc centre"
         } else if record.contains("/main2e65/") {
             "terminal bends and crossings"
         } else if record.contains("/main30aa/") {
