@@ -46,3 +46,5 @@ and compares the two readings with each saved witness.
 Two further B9 cases in this selection involve small clearances inside
 a box. Quiddity returned an ambiguous classification and OCCT passed
 both. The sphere calculation does not apply to these cases.
+
+The [annulus replay](../chain-points.md) independently checks both box cases.

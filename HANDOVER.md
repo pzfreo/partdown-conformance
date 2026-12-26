@@ -1,5 +1,24 @@
 # Handover
 
+## Boolean, fillet and annulus classification, 26 December 2026 UTC
+
+[Direct replay](results/chain-points.md) covers the remaining four
+unexplained classification failures from rounds 8, 34 and 40. On
+20,480 original points the independent tests, Springcraft and OCCT
+agreed. Quiddity returned 266 unknowns and 2,247 wrong sides. Neither
+annulus had an interior sample. Keep the original marks. The case index
+also now links the earlier round 40 ball and rod and pilot 71 tangent
+ellipse witnesses. No compiler change or new language evidence follows
+from these measurements.
+
+The 62 pending cases now include 52 with documented reader faults.
+The other ten comprise two nearly coincident boxes, six timeouts,
+one horn torus and one tangent void. Next check the bounds, signed
+volumes and topology of both box differences in round 2 against the
+supplied translations. Retain the 1e-7 tolerance even when the input
+separations are smaller. The mixed-version total stays at 3,303 passes,
+93 PartUp cases and 1,759 evidence gaps alongside those 62 pending.
+
 ## Ten fillet B15 diagnostics, 26 December 2026 UTC
 
 [Round 37](results/pilot37/README.md) now includes the as-sent judge

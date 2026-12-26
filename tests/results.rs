@@ -1854,3 +1854,87 @@ fn fillet_b15_witnesses_match_export_hashes_and_input_sections() {
     assert_eq!(seen.len(), 10);
     assert_eq!(totals, [1876, 6676, 2285]);
 }
+
+#[path = "../examples/support/chain_sections.rs"]
+mod chain_sections;
+
+#[test]
+fn chain_and_clearance_witnesses_match_the_paired_steps_and_section_signs() {
+    use serde_json::Value;
+    let rows: Vec<Value> =
+        serde_json::from_slice(&fs::read("results/chain-points.json").unwrap()).unwrap();
+    assert_eq!(rows.len(), 4);
+    for ((batch, counts), row) in [
+        ("round8", vec![(74, 123)]),
+        ("round34", vec![(79, 1430), (21, 694)]),
+        ("pilot40", vec![(63, 0)]),
+        ("round40", vec![(29, 0)]),
+    ]
+    .into_iter()
+    .zip(rows)
+    {
+        let c = recorded_cases(batch)
+            .into_iter()
+            .find(|c| c["id"] == row["id"])
+            .unwrap();
+        assert!(c["why"].as_str().unwrap().contains("ambiguous STEP point"));
+        let comparison: Value =
+            serde_json::from_slice(&fs::read(format!("results/{batch}/comparison.json")).unwrap())
+                .unwrap();
+        let pair = comparison["cases"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|p| p["id"] == row["id"])
+            .unwrap();
+        assert_eq!(pair["occt"]["result"], "1e-7");
+        let calls = row["calls"].as_array().unwrap();
+        assert!(!calls.is_empty());
+        for call in calls {
+            assert_eq!(
+                pair["exports"][call.as_str().unwrap()]["sha256"],
+                row["sha256"]
+            );
+        }
+        if batch.ends_with("40") {
+            let (a, b) = (&c["a"], &c["b"]);
+            assert_eq!(a["height"], 8.);
+            assert_eq!(b["height"], 12.);
+            assert_eq!(b["radius"], 2.0001);
+            assert_eq!(a["profile"][1][0]["arc"]["radius"], 2.);
+            assert_eq!(a["frame"]["z"], b["frame"]["z"]);
+            for i in 0..3 {
+                let offset = a["frame"]["origin"][i].as_f64().unwrap()
+                    - b["frame"]["origin"][i].as_f64().unwrap();
+                assert!((offset - 2. * a["frame"]["z"][i].as_f64().unwrap()).abs() < 1e-12);
+            }
+        }
+        let groups = row["samples"].as_array().unwrap();
+        assert_eq!(groups.len(), counts.len());
+        for (sample, expected) in groups.iter().zip(counts) {
+            assert_eq!(sample["points"], 4096);
+            assert!(sample["min_margin"].as_f64().unwrap() > 0.0002);
+            let mut tally = (0u64, 0u64);
+            for d in sample["disputed"].as_array().unwrap() {
+                assert!(d["first_index"].as_u64().unwrap() < 4096);
+                let p = serde_json::from_value(d["point"].clone()).unwrap();
+                let gap = match batch {
+                    "round8" => chain_sections::chain(&c, p),
+                    "round34" => chain_sections::turned(&c, p),
+                    _ => chain_sections::clearance(&c, p),
+                };
+                assert!((gap - d["signed_margin"].as_f64().unwrap()).abs() < 1e-12);
+                assert_eq!(d["expected"], if gap > 0. { "In" } else { "Out" });
+                assert_eq!(d["occt"], d["expected"]);
+                assert_ne!(d["quiddity"], d["expected"]);
+                let n = d["count"].as_u64().unwrap();
+                if d["quiddity"] == "Unknown" {
+                    tally.0 += n
+                } else {
+                    tally.1 += n
+                }
+            }
+            assert_eq!(tally, expected);
+        }
+    }
+}
