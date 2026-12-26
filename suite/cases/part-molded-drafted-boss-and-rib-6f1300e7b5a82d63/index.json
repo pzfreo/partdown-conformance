@@ -1,40 +1,26 @@
 {
-  "case": "part-molded-drafted-boss-and-rib-6f1300e7b5a82d63",
-  "steps": [
-    {
-      "request": "f2e82e32eba12cf0e768e792b4fb7bb1b4cb8bac8e97a8b469c3301fa6f2c770",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "257959df14d6b8e15bfaa142c7c7e69ead8385f53003310eef264269472e275b",
-      "op": "cone",
-      "file": "02-cone.part"
-    },
-    {
-      "request": "5dbf1017ae8759610ece5f7470f32ec78f2ce076e4fd6a8e89836516fd542d9c",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "f4de1e06b67f6759745e9d053c8f8390ba5fc1717c6a0ec3658d4c861ab26a76",
-      "op": "extrude",
-      "file": "04-extrude.part"
-    },
-    {
-      "request": "7ddb5e6f8fe65d034c5e96cb21ac30f4fd8b6af7736051ee61da3483c5610baf",
-      "op": "union",
-      "file": "05-union.part"
-    },
-    {
-      "request": "57ec894525113a0f4745c905271d6699c9df94891408c3bf723768ecd196b511",
-      "op": "cylinder",
-      "file": "06-cylinder.part"
-    },
-    {
-      "request": "3e7f31799d206d525bc32ec962c27354275a743a1d607ce50e9f61e28baf9e1f",
-      "op": "difference",
-      "file": "07-difference.part"
-    }
-  ]
+  "external_input": null,
+  "family": "part-molded-drafted-boss-and-rib",
+  "id": "part-molded-drafted-boss-and-rib-6f1300e7b5a82d63",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude"
+    ],
+    "step-01.part": [
+      "box -> extrude",
+      "cone -> revolve"
+    ],
+    "step-02.part": [
+      "box -> extrude",
+      "cone -> revolve"
+    ],
+    "step-03.part": [
+      "box -> extrude",
+      "cone -> revolve"
+    ]
+  },
+  "request": "union + union + difference",
+  "round_trip": {},
+  "test": "parts/molded/drafted-boss-and-rib",
+  "unsupported": null
 }

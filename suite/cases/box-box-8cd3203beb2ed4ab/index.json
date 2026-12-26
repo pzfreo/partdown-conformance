@@ -1,85 +1,41 @@
 {
-  "case": "box-box-8cd3203beb2ed4ab",
-  "steps": [
-    {
-      "request": "f994cf21ea3d7ad02250156886c68946f5e60b9a34ecd6d99bf7bc03b42c82bc",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "13e5a5654b6fc70129d81265ed124bd180fb16e0b81db74043ac4deef07441e1",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "af0227f6e8e7bb7ae56d0de8cdb40e264864126776dbd7fc6b08c79d41361af4",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "5c1de351f2692bce2831d941a8c348837fb189d3878af7f7440a5d7bf0a61f4f",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "dd9bb869a31492f786fd626d350715c6e09289cb6fb9801a00b66658d7331174",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "e5e3051963e7ed23cf8cc244c95f1658ef966a31d51cbe2b4d51e08f5aced2fe",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "f03deefe62dc359a4f9546de236c2dea1eba30a9c27ee2c0dd90e4d89eed44d7",
-      "op": "difference",
-      "file": "07-difference.part"
-    },
-    {
-      "request": "a295872bb70cad3758ae1a62966b3b43c35fa3f418ab721fd0a7c6bcaafb82d9",
-      "op": "box",
-      "file": "08-box.part"
-    },
-    {
-      "request": "88ccfe4cb97f8462914ffd5be4e23a8c6465e311250b82c2b23ea977683bd4dd",
-      "op": "box",
-      "file": "09-box.part"
-    },
-    {
-      "request": "268f16009167387428c75e0eb2ddfe77285fc7ae74ac89d181d89676144be160",
-      "op": "intersection",
-      "file": "10-intersection.part"
-    },
-    {
-      "request": "5c1de351f2692bce2831d941a8c348837fb189d3878af7f7440a5d7bf0a61f4f",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "af0227f6e8e7bb7ae56d0de8cdb40e264864126776dbd7fc6b08c79d41361af4",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "5c1de351f2692bce2831d941a8c348837fb189d3878af7f7440a5d7bf0a61f4f",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "a295872bb70cad3758ae1a62966b3b43c35fa3f418ab721fd0a7c6bcaafb82d9",
-      "op": "box",
-      "file": "08-box.part"
-    },
-    {
-      "request": "88ccfe4cb97f8462914ffd5be4e23a8c6465e311250b82c2b23ea977683bd4dd",
-      "op": "box",
-      "file": "09-box.part"
-    },
-    {
-      "request": "5c1de351f2692bce2831d941a8c348837fb189d3878af7f7440a5d7bf0a61f4f",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    }
-  ]
+  "external_input": null,
+  "family": "box-box",
+  "id": "box-box-8cd3203beb2ed4ab",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "box -> extrude"
+    ],
+    "b.part": [
+      "box -> extrude"
+    ],
+    "difference.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "intersection.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "moved-intersection.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "reverse-difference.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "reverse-intersection.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "union.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "booleans/overlap/boxes",
+  "unsupported": null
 }

@@ -1,0 +1,7 @@
+partdown 2
+part "Springcraft" {
+  solid0 = tube(along: [[0, 0, 0], [0, 0, 9]], d: 16)
+  solid1 = tube(along: [[-12, 0, 3.25], [12, 0, 3.25]], d: 5)
+  solid2 = union(solid0, solid1)
+  solid3 = fillet(edges(near: [0.18893648499277454, 7.997768626600708, 0]), 1.5)
+}

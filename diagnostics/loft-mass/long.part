@@ -1,7 +1,0 @@
-partdown 2
-part "Unequal" {
-  sketch blank on xy(0) { base = rect(8,8,center:[4,4]) }
-  block = extrude(blank,9.1)
-  use tool = part("long-tool.part")
-  keep = cut(import: tool, origin: place(origin:[0,0,0],z:[0,0,1],x:[1,0,0]))
-}

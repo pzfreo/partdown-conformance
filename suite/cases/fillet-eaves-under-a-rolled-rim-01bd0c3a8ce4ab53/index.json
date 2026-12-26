@@ -1,35 +1,23 @@
 {
-  "case": "fillet-eaves-under-a-rolled-rim-01bd0c3a8ce4ab53",
-  "steps": [
-    {
-      "request": "299d4cabec17e00fd1ff44298b8ce28115a2ddc48a0df75663eadde4973a4e65",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "86ffd20e0a2ae07b6e9c8e17cb5059ea08470a0fcab75cc7ac392e8883fdd670",
-      "op": "extrude",
-      "file": "02-extrude.part"
-    },
-    {
-      "request": "e0a94ebf5548b6d8644b91e743fac337348722c86c63d0bd0858b9d0332961d8",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "17bd3875c4572ffa163213784dee70bca2807175cd6a7c6f555ca47fee7f29db",
-      "op": "fillet",
-      "file": "04-fillet.part"
-    },
-    {
-      "request": "1f0939bfd7004c1607e7224bb782e8f4bbc1ff4f326dba38695f9b3ad0679795",
-      "op": "fillet",
-      "file": "05-fillet.part"
-    },
-    {
-      "request": "bf38ac84a17c1af1cb36e53f103c10ec90ba9badd058cfcb78a92c1903349026",
-      "op": "fillet",
-      "file": "06-fillet.part"
-    }
-  ]
+  "external_input": null,
+  "family": "fillet-eaves-under-a-rolled-rim",
+  "id": "fillet-eaves-under-a-rolled-rim-01bd0c3a8ce4ab53",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude"
+    ],
+    "step-01.part": [
+      "box -> extrude"
+    ],
+    "step-02.part": [
+      "box -> extrude"
+    ],
+    "step-03.part": [
+      "box -> extrude"
+    ]
+  },
+  "request": "fillet + fillet + fillet",
+  "round_trip": {},
+  "test": "fillets/onto-an-earlier-round/prism",
+  "unsupported": null
 }

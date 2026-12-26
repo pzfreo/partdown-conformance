@@ -1,8 +1,0 @@
-partdown 2
-part "Twisting slot" {
-  frame spindle = place(origin:[0,0,0],z:[0,0,1],x:[1,0,0])
-  sketch plan on xy(0) {
-    mouth = rect(4,2,center:[5,0])
-  }
-  tool = sweep(plan,along:helix(pitch:24,turns:0.125,about:spindle))
-}

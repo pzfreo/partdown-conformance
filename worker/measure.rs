@@ -1,0 +1,380 @@
+//! Measurements of the compiler export only. No constructor inputs here.
+use super::{Matrix, Point, R};
+use brep_protocol::{Refusal, model::Side};
+use quiddity::kernel::{
+    Part,
+    classify::{Classifier, State},
+    read_step,
+};
+use std::cell::OnceCell;
+
+pub enum Export {
+    Empty,
+    Occt {
+        text: String,
+        file: Box<super::occt::File>,
+    },
+    Step {
+        text: String,
+        part: Box<Part>,
+        values: OnceCell<R<(f64, f64)>>,
+        moments: OnceCell<R<(Point, Matrix)>>,
+    },
+}
+
+impl Export {
+    pub fn parse(bytes: Vec<u8>) -> Self {
+        // An unreadable export is an infrastructure/transport failure, never
+        // evidence for a successful invalid-input rejection.
+        let part = read_step(&bytes).expect("Quiddity could not read PartUp output");
+        Self::Step {
+            text: String::from_utf8(bytes).expect("non-UTF8 export"),
+            part: Box::new(part),
+            values: OnceCell::new(),
+            moments: OnceCell::new(),
+        }
+    }
+    pub fn mass(&self) -> R<(f64, f64)> {
+        match self {
+            Self::Empty => Ok((0., 0.)),
+            Self::Occt { file, .. } => file.mass(),
+            Self::Step { part, values, .. } => values.get_or_init(|| mass(part)).clone(),
+        }
+    }
+    pub fn moments(&self) -> R<(Option<Point>, Matrix)> {
+        match self {
+            Self::Empty => Ok((None, [[0.; 3]; 3])),
+            Self::Occt { file, .. } => file.moments(),
+            Self::Step {
+                part,
+                moments: cache,
+                ..
+            } => cache
+                .get_or_init(|| moments(part))
+                .clone()
+                .map(|(c, m)| (Some(c), m)),
+        }
+    }
+    pub fn issues(&self) -> Vec<String> {
+        if let Self::Occt { file, .. } = self {
+            return file
+                .query("check")
+                .unwrap_or_else(|_| vec!["OCCT check unavailable".into()]);
+        }
+        let Self::Step { part, .. } = self else {
+            return vec![];
+        };
+        let mut issues = vec![];
+        if part.solids.is_empty() || !part.unresolved_faces().is_empty() {
+            issues.push("empty or unresolved STEP".into());
+        }
+        for i in 0..part.solids.len() {
+            if !part.solid_is_geometrically_valid(i) {
+                issues.push(format!("invalid solid {i}"));
+            }
+        }
+        issues
+    }
+    // A minimum on a closed trimmed face occurs in the interior, on a
+    // bounding curve or at a vertex. Ask Quiddity for each projection.
+    // No input dimensions or expected distances are available here.
+    pub fn closest(&self, points: &[Point]) -> R<Vec<Point>> {
+        if let Self::Occt { file, .. } = self {
+            return file.closest(points);
+        }
+        let Self::Step { part, .. } = self else {
+            return Err(Refusal::failed("empty solid"));
+        };
+        let sides = self.classify(points)?;
+        points
+            .iter()
+            .zip(sides)
+            .map(|(&p, side)| {
+                if !matches!(side, Side::Out) {
+                    return Ok(p);
+                }
+                Self::boundary_point(part, p)
+            })
+            .collect()
+    }
+    fn boundary_point(part: &Part, p: Point) -> R<Point> {
+        use quiddity::kernel::geom::{Curve, Surface, dist};
+        let mut best = None;
+        let mut distance = f64::INFINITY;
+        let mut consider = |q| {
+            let d = dist(q, p);
+            if d < distance {
+                distance = d;
+                best = Some(q);
+            }
+        };
+        for (i, face) in part.faces.iter().enumerate() {
+            if matches!(
+                face.surface,
+                Surface::Freeform { .. } | Surface::Other { .. }
+            ) {
+                return Err(Refusal::failed("unverified nearest surface projection"));
+            }
+            let (u, v) = face
+                .surface
+                .parameters(p, None)
+                .ok_or_else(|| Refusal::failed("surface projection"))?;
+            if part.domain(i).is_some_and(|d| d.contains(u, v)) {
+                consider(face.surface.value(u, v));
+            }
+        }
+        for edge in &part.edges {
+            consider(edge.start);
+            consider(edge.end);
+            let curve = &edge.curve;
+            if matches!(curve, Curve::Nurbs(_)) {
+                return Err(Refusal::failed("unverified nearest curve projection"));
+            }
+            if let Some(q) = edge_projection(edge, p) {
+                consider(q);
+            }
+        }
+        best.ok_or_else(|| Refusal::failed("no closest point"))
+    }
+    // Domain parity may exclude a point on a trim. Check the bounded
+    // edge itself, including endpoints, before rejecting that point.
+    fn on_face(part: &Part, i: usize, u: f64, v: f64, p: Point) -> bool {
+        use super::TOLERANCE;
+        use quiddity::kernel::geom::dist;
+        part.domain(i).is_some_and(|d| d.contains(u, v))
+            || part.face_edges(i).into_iter().any(|e| {
+                let edge = &part.edges[e];
+                if dist(edge.start, p) <= TOLERANCE || dist(edge.end, p) <= TOLERANCE {
+                    return true;
+                }
+                edge_projection(edge, p).is_some_and(|q| dist(q, p) <= TOLERANCE)
+            })
+    }
+    pub fn curvature(&self, points: &[Point]) -> R<Vec<Option<[f64; 2]>>> {
+        use super::TOLERANCE;
+        use quiddity::kernel::geom::{Surface, dist};
+        if let Self::Occt { file, .. } = self {
+            return file.curvature(points);
+        }
+        let Self::Step { part, .. } = self else {
+            return Err(Refusal::failed("empty solid"));
+        };
+        points
+            .iter()
+            .map(|&p| {
+                let q = Self::boundary_point(part, p)?;
+                // A trim edge can be a seam. Require a unique outward normal
+                // across all incident faces before using either curvature.
+                let Some(n) = self.normal(&[q])?[0] else {
+                    return Ok(None);
+                };
+                let mut value = None;
+                for (i, face) in part.faces.iter().enumerate() {
+                    let Some((u, v)) = face.surface.parameters(q, None) else {
+                        continue;
+                    };
+                    if dist(face.surface.value(u, v), q) > TOLERANCE
+                        || !Self::on_face(part, i, u, v, q)
+                    {
+                        continue;
+                    }
+                    let Some(natural) = face.surface.normal(u, v) else {
+                        return Ok(None);
+                    };
+                    let orientation = if dist(n, natural) < TOLERANCE {
+                        1.
+                    } else {
+                        -1.
+                    };
+                    // Principal rates of rotation of the normal per unit
+                    // surface distance in the parallel and meridian directions.
+                    let mut pair = match face.surface {
+                        Surface::Plane { .. } => [0., 0.],
+                        Surface::Cylinder { radius, .. } => [1. / radius, 0.],
+                        Surface::Sphere { radius, .. } => [1. / radius; 2],
+                        Surface::Cone {
+                            radius, semi_angle, ..
+                        } => {
+                            let rho = radius + v * semi_angle.sin();
+                            if rho <= 0. {
+                                return Ok(None);
+                            }
+                            [semi_angle.cos() / rho, 0.]
+                        }
+                        Surface::Torus { major, minor, .. } if major > minor => {
+                            [v.cos() / (major + minor * v.cos()), 1. / minor]
+                        }
+                        _ => return Err(Refusal::failed("unverified principal curvatures")),
+                    }
+                    .map(|k| k * orientation);
+                    if !pair.iter().all(|k| k.is_finite()) {
+                        return Err(Refusal::failed("nonfinite curvature"));
+                    }
+                    pair.sort_by(|a, b| b.total_cmp(a));
+                    if value.is_some_and(|prior| prior != pair) {
+                        return Ok(None);
+                    }
+                    value = Some(pair);
+                }
+                Ok(value)
+            })
+            .collect()
+    }
+
+    pub fn normal(&self, points: &[Point]) -> R<Vec<Option<Point>>> {
+        use super::TOLERANCE;
+        use quiddity::kernel::geom::dist;
+        if let Self::Occt { file, .. } = self {
+            return file.normal(points);
+        }
+        let Self::Step { part, .. } = self else {
+            return Ok(vec![None; points.len()]);
+        };
+        Ok(points
+            .iter()
+            .map(|&p| {
+                let mut normal = None;
+                for (i, face) in part.faces.iter().enumerate() {
+                    let Some((u, v)) = face.surface.parameters(p, None) else {
+                        continue;
+                    };
+                    if dist(face.surface.value(u, v), p) > TOLERANCE {
+                        continue;
+                    }
+                    if !Self::on_face(part, i, u, v, p) {
+                        continue;
+                    }
+                    let n = part.face_normal(i, u, v)?;
+                    if normal.is_some_and(|prev| dist(prev, n) > TOLERANCE) {
+                        return None;
+                    }
+                    normal = Some(n);
+                }
+                normal
+            })
+            .collect())
+    }
+    pub fn classify(&self, points: &[Point]) -> R<Vec<Side>> {
+        if let Self::Occt { file, .. } = self {
+            return file.classify(points);
+        }
+        let Self::Step { part, .. } = self else {
+            return Ok(vec![Side::Out; points.len()]);
+        };
+        let classifier = Classifier::new(part);
+        points
+            .iter()
+            .map(|&p| match classifier.classify(p) {
+                State::In => Ok(Side::In),
+                State::Out => Ok(Side::Out),
+                State::On => Ok(Side::On),
+                _ => Err(Refusal::failed("ambiguous STEP point")),
+            })
+            .collect()
+    }
+    pub fn hits(&self, rays: &[(Point, Point)]) -> R<Vec<Vec<f64>>> {
+        if let Self::Occt { file, .. } = self {
+            return file.hits(rays);
+        }
+        let Self::Step { part, .. } = self else {
+            return Ok(vec![vec![]; rays.len()]);
+        };
+        let classifier = Classifier::new(part);
+        rays.iter()
+            .map(|&(o, d)| {
+                let hits = classifier
+                    .rays()
+                    .trimmed_hits(o, d, f64::INFINITY)
+                    .ok_or_else(|| Refusal::failed("ray unavailable"))?;
+                Ok(hits.into_iter().map(|h| h.t).collect())
+            })
+            .collect()
+    }
+    pub fn bounds(&self) -> R<[Point; 2]> {
+        if let Self::Occt { file, .. } = self {
+            return file.query("bounds");
+        }
+        let Self::Step { part, .. } = self else {
+            return Err(Refusal::failed("empty solid has no bounds"));
+        };
+        let mut lo = [f64::INFINITY; 3];
+        let mut hi = [f64::NEG_INFINITY; 3];
+        for i in 0..part.solids.len() {
+            let bounds = part.solid_bounds(i);
+            for k in 0..3 {
+                lo[k] = lo[k].min(bounds.min[k]);
+                hi[k] = hi[k].max(bounds.max[k]);
+            }
+        }
+        if !lo.iter().chain(&hi).all(|x| x.is_finite()) {
+            return Err(Refusal::failed("no finite STEP bounds"));
+        }
+        Ok([lo, hi])
+    }
+}
+fn mass(s: &Part) -> R<(f64, f64)> {
+    let mut volume = 0.;
+    let mut area = 0.;
+    for i in 0..s.solids.len() {
+        let (v, a) = s
+            .solid_mass(i)
+            .ok_or_else(|| Refusal::failed("STEP mass unavailable"))?;
+        if !v.is_finite() || !a.is_finite() || v <= 0. || a <= 0. {
+            return Err(Refusal::failed("invalid STEP mass"));
+        }
+        volume += v;
+        area += a;
+    }
+    Ok((volume, area))
+}
+fn moments(s: &Part) -> R<(Point, Matrix)> {
+    let mut center = [0.; 3];
+    let mut volume = 0.;
+    let mut parts = vec![];
+    for i in 0..s.solids.len() {
+        let m = s
+            .solid_inertia(i)
+            .ok_or_else(|| Refusal::failed("no STEP inertia"))?;
+        volume += m.volume;
+        for (v, c) in center.iter_mut().zip(m.centroid) {
+            *v += m.volume * c
+        }
+        parts.push(m);
+    }
+    if volume <= 0. || !volume.is_finite() {
+        return Err(Refusal::failed("bad inertia volume"));
+    }
+    center = center.map(|v| v / volume);
+    let mut tensor = [[0.; 3]; 3];
+    for m in parts {
+        let d: Point = std::array::from_fn(|i| m.centroid[i] - center[i]);
+        let r2 = d.iter().map(|x| x * x).sum::<f64>();
+        for i in 0..3 {
+            for j in 0..3 {
+                tensor[i][j] +=
+                    m.tensor[i][j] + m.volume * ((if i == j { r2 } else { 0. }) - d[i] * d[j]);
+            }
+        }
+    }
+    Ok((center, tensor))
+}
+
+// A periodic trim may cross parameter zero in either orientation.
+// Endpoints are considered separately by both callers.
+fn edge_projection(edge: &quiddity::kernel::brep::Edge, p: Point) -> Option<Point> {
+    use quiddity::kernel::sampling::edge_interval;
+    let curve = &edge.curve;
+    let (a, b) = edge_interval(
+        curve,
+        edge.start,
+        edge.end,
+        edge.same_sense,
+        edge.vertices.0 == edge.vertices.1,
+    );
+    let lo = a.min(b);
+    let t = curve.parameter(p);
+    let t = curve
+        .period()
+        .map_or(t, |period| lo + (t - lo).rem_euclid(period));
+    (lo..=a.max(b)).contains(&t).then(|| curve.value(t))
+}

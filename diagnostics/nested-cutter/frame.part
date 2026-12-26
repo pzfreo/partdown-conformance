@@ -1,7 +1,0 @@
-partdown 2
-part "Retaining ring" {
-  sketch blank on xy(0) { base = rect(16,16,center:[0,0]) }
-  stock = extrude(blank,3)
-  use ports = part("window.part")
-  bore = cut(import: ports, origin: place(origin:[0,0,0],z:[0,0,1],x:[1,0,0]))
-}

@@ -1,90 +1,41 @@
 {
-  "case": "spheres-touching-e42bbea7c26e6c31",
-  "steps": [
-    {
-      "request": "7233b07828c7c53a6a74bdaf0fc2432fe23f6a21c5f435ad9e96e9fbfdad98d4",
-      "op": "sphere",
-      "file": "01-sphere.part"
-    },
-    {
-      "request": "fe72de7a655f2d56e13ed164515f532a1e9fa215eaebd3f756c4c3b3f87fc040",
-      "op": "sphere",
-      "file": "02-sphere.part"
-    },
-    {
-      "request": "605de5e2f09aad7d984274c7af35ebf04fa545d1e5e04ab46592576b454c2717",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "68c3eb6ebc1b63bbd930a918d4f3131b642be66d81935048fdcfd2e66b9c52eb",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "26469ed476cf391bd3a7adf0adc2c8971d2eee260692c0ea56b74dc5462077ad",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "343f8f28f0d519927574284142c497363273381f36dd7a14f394c9df19bed2ef",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "8dca30e890fe0f572127b1f2bda6abb7d05cfbfed7d0080279820fbfc32a68d0",
-      "op": "difference",
-      "file": "07-difference.part"
-    },
-    {
-      "request": "daa7c8c696fc745bf5c7dd0496e382d0c1162dddb7fb8576f7f362ad20720f6c",
-      "op": "sphere",
-      "file": "08-sphere.part"
-    },
-    {
-      "request": "45fa61ba8c0b39af1a534e39961e7c988ca4c8082eb8b80aa479a729c08bf91b",
-      "op": "sphere",
-      "file": "09-sphere.part"
-    },
-    {
-      "request": "34a177958475ebfbcea88b5d1a82bcd7a42ffc82b4227de45b4e5946544d07df",
-      "op": "intersection",
-      "file": "10-intersection.part"
-    },
-    {
-      "request": "68c3eb6ebc1b63bbd930a918d4f3131b642be66d81935048fdcfd2e66b9c52eb",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "605de5e2f09aad7d984274c7af35ebf04fa545d1e5e04ab46592576b454c2717",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "605de5e2f09aad7d984274c7af35ebf04fa545d1e5e04ab46592576b454c2717",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "68c3eb6ebc1b63bbd930a918d4f3131b642be66d81935048fdcfd2e66b9c52eb",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "daa7c8c696fc745bf5c7dd0496e382d0c1162dddb7fb8576f7f362ad20720f6c",
-      "op": "sphere",
-      "file": "08-sphere.part"
-    },
-    {
-      "request": "45fa61ba8c0b39af1a534e39961e7c988ca4c8082eb8b80aa479a729c08bf91b",
-      "op": "sphere",
-      "file": "09-sphere.part"
-    },
-    {
-      "request": "68c3eb6ebc1b63bbd930a918d4f3131b642be66d81935048fdcfd2e66b9c52eb",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    }
-  ]
+  "external_input": null,
+  "family": "spheres-touching",
+  "id": "spheres-touching-e42bbea7c26e6c31",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "sphere -> revolve"
+    ],
+    "b.part": [
+      "sphere -> revolve"
+    ],
+    "difference.part": [
+      "sphere -> revolve",
+      "sphere -> revolve"
+    ],
+    "intersection.part": [
+      "sphere -> revolve",
+      "sphere -> revolve"
+    ],
+    "moved-intersection.part": [
+      "sphere -> revolve",
+      "sphere -> revolve"
+    ],
+    "reverse-difference.part": [
+      "sphere -> revolve",
+      "sphere -> revolve"
+    ],
+    "reverse-intersection.part": [
+      "sphere -> revolve",
+      "sphere -> revolve"
+    ],
+    "union.part": [
+      "sphere -> revolve",
+      "sphere -> revolve"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "booleans/touching/spheres-at-a-point",
+  "unsupported": null
 }

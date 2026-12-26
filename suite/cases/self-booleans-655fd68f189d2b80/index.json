@@ -1,25 +1,23 @@
 {
-  "case": "self-booleans-655fd68f189d2b80",
-  "steps": [
-    {
-      "request": "e44e6f36412e63030e1402118c42f3906a59f387ef3c389d97e6398dc0f87c61",
-      "op": "sphere",
-      "file": "01-sphere.part"
-    },
-    {
-      "request": "c69872a73c99802ec32779164c7d808319b2ac795620273df695e9d4381308dc",
-      "op": "union",
-      "file": "02-union.part"
-    },
-    {
-      "request": "656122a09f087ff917c006f4a8452cee886407607219c25ba6d8299204cb9814",
-      "op": "intersection",
-      "file": "03-intersection.part"
-    },
-    {
-      "request": "acafa73ebd44b5e9ceb0a4dd8904d019e925bd62e3a6c24604a7f52525bedc85",
-      "op": "difference",
-      "file": "04-difference.part"
-    }
-  ]
+  "external_input": null,
+  "family": "self-booleans",
+  "id": "self-booleans-655fd68f189d2b80",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "sphere -> revolve"
+    ],
+    "difference.part": [
+      "sphere -> revolve"
+    ],
+    "intersection.part": [
+      "sphere -> revolve"
+    ],
+    "union.part": [
+      "sphere -> revolve"
+    ]
+  },
+  "request": "self booleans",
+  "round_trip": {},
+  "test": "booleans/a-solid-with-itself",
+  "unsupported": null
 }

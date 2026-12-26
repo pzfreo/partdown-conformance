@@ -1,8 +1,0 @@
-partdown 2
-part "Round groove lip" {
-  sketch section on xz(0) { half = rect(8,16,center:[4,8]) }
-  drum = revolve(section,axis:y,at:0)
-  sketch groove on xz(0) { oval = ellipse(8,4,center:[8,8]) }
-  slot = cut(groove,axis:y,at:0)
-  lip = fillet(edges(near: [8,0,6]),1)
-}

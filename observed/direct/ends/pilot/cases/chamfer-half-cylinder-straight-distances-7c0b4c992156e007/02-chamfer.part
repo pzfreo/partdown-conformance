@@ -1,8 +1,0 @@
-partdown 2
-part "Benchmark" {
-  sketch plan0 on place(origin:[0.0,0.0,0.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
-    r0_0 = path([10.0,0],arc([-10.0,0.0000000000000012246467991473533],through:[0.0000000000000006123233995736766,10.0]))
-  }
-  body0 = extrude(plan0,20.0)
-  finish = chamfer(edges(near: [10.0,0.0,10.0]) + edges(near: [-10.0,0.0,10.0]),3.0)
-}

@@ -1,35 +1,26 @@
 {
-  "case": "fillet-down-the-crease-by-a-leaning-wall-9e114a769658df5a",
-  "steps": [
-    {
-      "request": "8d2e7bd04ebfc30060c1c05115426c6cc9661660398bf2cd431b76d9f6cb3c16",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "c9b7d36dfb7ea39e8c8a8cd9d4c290648cbc2984f20db635212c5e8606b17e70",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "63969a3b300649ca98ba891a11aa3727b8cc152a908dcc5bf82c73874940c606",
-      "op": "box",
-      "file": "03-box.part"
-    },
-    {
-      "request": "9a5bfd96542d5dab251989e57ec4fbfc086b1bdf9cf3836f3b1f1a56c18b3736",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "ce5686ae851b16edbb9e658ce55548f06edf09fcce780fa581036150b4f92d4a",
-      "op": "difference",
-      "file": "05-difference.part"
-    },
-    {
-      "request": "5bf67faf3b13aceab7d403cf7a4d46b894328a3ed471b5809913c46dda3c570d",
-      "op": "fillet",
-      "unsupported": "edge selection on a composite"
-    }
-  ]
+  "external_input": null,
+  "family": "fillet-down-the-crease-by-a-leaning-wall",
+  "id": "fillet-down-the-crease-by-a-leaning-wall-9e114a769658df5a",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "step-01.part": [
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "step-02.part": [
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude"
+    ]
+  },
+  "request": "fillet + fillet",
+  "round_trip": {},
+  "test": "fillets/down-the-crease-of-two-earlier-rounds",
+  "unsupported": null
 }

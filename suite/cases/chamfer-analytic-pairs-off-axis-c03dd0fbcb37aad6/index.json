@@ -1,25 +1,14 @@
 {
-  "case": "chamfer-analytic-pairs-off-axis-c03dd0fbcb37aad6",
-  "steps": [
-    {
-      "request": "2a70cf2679a40960529e9f44a9fd7c28f49853257ef2a54a9078ba60ddeaaa1c",
-      "op": "sphere",
-      "file": "01-sphere.part"
-    },
-    {
-      "request": "3a48ef18c9306a2337ad53642d7caa6abe92568ec1bec381f7a0ebafb7c9881e",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "e7b594c2725abf178688003f2472243589442164c7a3f99598eab19285bc1de1",
-      "op": "difference",
-      "file": "03-difference.part"
-    },
-    {
-      "request": "cde7c827133e348faeb1b6ac759d105d22b081e7315fd2c395f6af1e0a841014",
-      "op": "chamfer_two",
-      "unsupported": "need one straight-sided prism"
-    }
-  ]
+  "external_input": null,
+  "family": "chamfer-analytic-pairs-off-axis",
+  "id": "chamfer-analytic-pairs-off-axis-c03dd0fbcb37aad6",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "sphere -> revolve"
+    ]
+  },
+  "request": "chamfer_two",
+  "round_trip": {},
+  "test": "chamfers/analytic-pairs-off-axis",
+  "unsupported": "no direct chamfer_two mapping"
 }

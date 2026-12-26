@@ -1,95 +1,41 @@
 {
-  "case": "sphere-shaved-bbed313fcc055359",
-  "steps": [
-    {
-      "request": "ae5a7202e281b126d69f05f1be8819f86256f5ce4bd4b8e300ea59ccefdb34f0",
-      "op": "sphere",
-      "file": "01-sphere.part"
-    },
-    {
-      "request": "9abcebc726c73edc7e93e3f96d3496119fee4370ce18ec85023fd41d6f73be45",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "29cce4780cd8b3f13ed5cdbbec22653320484b9fd95f6268e2c2a2963fc405f3",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "2ad079df01187b8c7ce6ee4e6c3a83b010497006fe8ae5bb77c6fa9a9f9ee5d2",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "9d69929fa021df4c603dfb9edc899ffdc90137df50594e1ea771b9db6ebbc08b",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "de46600436b5b4e7ebecfd3b5ee4033b3732b9919fb21992fc686d1b7dcf10ac",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "08d9a0fb4c2391b1abf71bd657d1b9bae287a9f080110bd417d91c2bbb2ce4ad",
-      "op": "difference",
-      "file": "07-difference.part"
-    },
-    {
-      "request": "3ef5026ec20c840f0c2b8879f21d63da48ff3e350eb3a41687096ed7f89d92d3",
-      "op": "sphere",
-      "file": "08-sphere.part"
-    },
-    {
-      "request": "8187408d6c705ca041619eef61cbcbc4df6a07413dcd55c477a22e82058d7b4b",
-      "op": "box",
-      "file": "09-box.part"
-    },
-    {
-      "request": "efba0e500f17eac1df7ee6bb0b56d5f6ef03ed16e7d4122406b553b5a4b7e94a",
-      "op": "intersection",
-      "file": "10-intersection.part"
-    },
-    {
-      "request": "2ad079df01187b8c7ce6ee4e6c3a83b010497006fe8ae5bb77c6fa9a9f9ee5d2",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "29cce4780cd8b3f13ed5cdbbec22653320484b9fd95f6268e2c2a2963fc405f3",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "2ad079df01187b8c7ce6ee4e6c3a83b010497006fe8ae5bb77c6fa9a9f9ee5d2",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "2ad079df01187b8c7ce6ee4e6c3a83b010497006fe8ae5bb77c6fa9a9f9ee5d2",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "2ad079df01187b8c7ce6ee4e6c3a83b010497006fe8ae5bb77c6fa9a9f9ee5d2",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "3ef5026ec20c840f0c2b8879f21d63da48ff3e350eb3a41687096ed7f89d92d3",
-      "op": "sphere",
-      "file": "08-sphere.part"
-    },
-    {
-      "request": "8187408d6c705ca041619eef61cbcbc4df6a07413dcd55c477a22e82058d7b4b",
-      "op": "box",
-      "file": "09-box.part"
-    },
-    {
-      "request": "2ad079df01187b8c7ce6ee4e6c3a83b010497006fe8ae5bb77c6fa9a9f9ee5d2",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    }
-  ]
+  "external_input": null,
+  "family": "sphere-shaved",
+  "id": "sphere-shaved-bbed313fcc055359",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "sphere -> revolve"
+    ],
+    "b.part": [
+      "box -> extrude"
+    ],
+    "difference.part": [
+      "sphere -> revolve",
+      "box -> extrude"
+    ],
+    "intersection.part": [
+      "sphere -> revolve",
+      "box -> extrude"
+    ],
+    "moved-intersection.part": [
+      "sphere -> revolve",
+      "box -> extrude"
+    ],
+    "reverse-difference.part": [
+      "box -> extrude",
+      "sphere -> revolve"
+    ],
+    "reverse-intersection.part": [
+      "box -> extrude",
+      "sphere -> revolve"
+    ],
+    "union.part": [
+      "sphere -> revolve",
+      "box -> extrude"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "booleans/tolerance/sphere-shaved-by-a-hair",
+  "unsupported": null
 }

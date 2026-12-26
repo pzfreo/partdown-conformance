@@ -1,95 +1,41 @@
 {
-  "case": "flush-bores-51ea21c713d24e1f",
-  "steps": [
-    {
-      "request": "32ef5e18073947a6fc342319bbf9bd3c8d3487133e85d494e3af73e7425341fd",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "e52c7d333188c7832f22ae47a38a47f0747f950865701897662e43bc1ede9081",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "fdb1b816ca5f16a60434ad441dbb20fd95f3874092efa1405598105a3163db06",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "7582dca64b3c5228c72dae7a934b2a5be67e5bb591e3ee5cb00ddc172cb3e612",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "f51e3558bf09b71966b80b4d18cfc7afaba78376a0e984c5f2ad24285f3d6a6d",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "d4d3482b0ce9c5bbbc51990baf5516cc1afb980392ebde7b626310ff58651e51",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "60e7449d4c1a0f4484108aade490a6907adf583f982c6974dbaea0b7eaeecb56",
-      "op": "difference",
-      "file": "07-difference.part"
-    },
-    {
-      "request": "cde001820dc51be12e9d7d00a264357cb4f953e683b49829f56bc7587243906a",
-      "op": "box",
-      "file": "08-box.part"
-    },
-    {
-      "request": "4cc6bc493b619414c8bcf7f72f30af5f0631375bbca793ba759dc44d0d6402eb",
-      "op": "cylinder",
-      "file": "09-cylinder.part"
-    },
-    {
-      "request": "f494f6f53f721be60d871d260cbf0b845d2af533c100affee598f43089524504",
-      "op": "intersection",
-      "file": "10-intersection.part"
-    },
-    {
-      "request": "7582dca64b3c5228c72dae7a934b2a5be67e5bb591e3ee5cb00ddc172cb3e612",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "fdb1b816ca5f16a60434ad441dbb20fd95f3874092efa1405598105a3163db06",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "fdb1b816ca5f16a60434ad441dbb20fd95f3874092efa1405598105a3163db06",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "d4d3482b0ce9c5bbbc51990baf5516cc1afb980392ebde7b626310ff58651e51",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "7582dca64b3c5228c72dae7a934b2a5be67e5bb591e3ee5cb00ddc172cb3e612",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "cde001820dc51be12e9d7d00a264357cb4f953e683b49829f56bc7587243906a",
-      "op": "box",
-      "file": "08-box.part"
-    },
-    {
-      "request": "4cc6bc493b619414c8bcf7f72f30af5f0631375bbca793ba759dc44d0d6402eb",
-      "op": "cylinder",
-      "file": "09-cylinder.part"
-    },
-    {
-      "request": "7582dca64b3c5228c72dae7a934b2a5be67e5bb591e3ee5cb00ddc172cb3e612",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    }
-  ]
+  "external_input": null,
+  "family": "flush-bores",
+  "id": "flush-bores-51ea21c713d24e1f",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "box -> extrude"
+    ],
+    "b.part": [
+      "cylinder -> extrude"
+    ],
+    "difference.part": [
+      "box -> extrude",
+      "cylinder -> extrude"
+    ],
+    "intersection.part": [
+      "box -> extrude",
+      "cylinder -> extrude"
+    ],
+    "moved-intersection.part": [
+      "box -> extrude",
+      "cylinder -> extrude"
+    ],
+    "reverse-difference.part": [
+      "cylinder -> extrude",
+      "box -> extrude"
+    ],
+    "reverse-intersection.part": [
+      "cylinder -> extrude",
+      "box -> extrude"
+    ],
+    "union.part": [
+      "box -> extrude",
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "booleans/touching/bore-flush-with-a-face",
+  "unsupported": null
 }

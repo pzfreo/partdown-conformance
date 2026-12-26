@@ -1,0 +1,327 @@
+{
+  "calibration_ms": 365.880115,
+  "cases": [
+    {
+      "a": {
+        "a": {
+          "frame": {
+            "origin": [
+              -4.0,
+              -4.0,
+              -4.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            24.0,
+            24.0,
+            14.0
+          ]
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            24.0,
+            24.0,
+            14.0
+          ]
+        },
+        "kind": "boolean",
+        "op": "difference"
+      },
+      "asset": "1507623b15103c23",
+      "asset_step": true,
+      "b": {
+        "a": {
+          "frame": {
+            "origin": [
+              -4.0,
+              -4.0,
+              -4.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            24.0,
+            24.0,
+            14.0
+          ]
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            24.0,
+            24.0,
+            14.0
+          ]
+        },
+        "kind": "boolean",
+        "op": "difference"
+      },
+      "checks": [
+        {
+          "clause": "Q1",
+          "counts": [],
+          "detail": "",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "Q2",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "Q4",
+          "counts": [],
+          "detail": "outside the corner 3708.438845829 against 3708.438846795; volume 3708.438845829 against 3708.438846795, off by -9.660e-7 of 4.912e-3 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.004911839838339883,
+              "error": -9.660311661718879e-7,
+              "got": 3708.4388458285193,
+              "measure": "volume",
+              "unit": "mm³",
+              "want": 3708.4388467945505
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "Q6",
+          "counts": [
+            {
+              "count": "places off",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "0 of 6 contacts off; 0 places off, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "Q9",
+          "counts": [
+            {
+              "count": "points held that must not be",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "0 of 3 points held; 0 points held that must not be, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "Q10",
+          "counts": [],
+          "detail": "0 of 8144 points on the wrong side",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "Q11",
+          "counts": [],
+          "detail": "0 creases by 408 rays, 0 of 408 points without an answer",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "Q5",
+          "counts": [],
+          "detail": "volume 4108.350722653 against [4100.732033021, 4109.070289613]",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": true,
+      "family": "fillet-down-the-crease-wider",
+      "feature": {
+        "act": "fillet",
+        "points": [
+          [
+            0.0,
+            0.0,
+            4.763966249791327
+          ]
+        ],
+        "size": 2.311728635720634
+      },
+      "id": "fillet-down-the-crease-wider-0b5d404494fde704",
+      "kind": "sound",
+      "ops": [
+        {
+          "area": 2453.865384025135,
+          "ms": 2.7595889999999996,
+          "op": "fillet",
+          "outcome": "done",
+          "volume": 4108.350722653185
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "sound": true,
+      "step_ms": null,
+      "test": "fillets/down-the-crease-of-two-earlier-rounds",
+      "time_ms": 2.7595889999999996
+    }
+  ],
+  "contract": "3.1.1",
+  "environment": {
+    "arch": "x86_64",
+    "cores": 4,
+    "os": "linux",
+    "threads": 1
+  },
+  "format": 1,
+  "kernel": {
+    "configuration": "Compiler benchmark, independent STEP measurements. 1e-7 mm is the judge target. PartUp CLI defaults, internal tolerance unknown. STEP input enabled: false",
+    "name": "Partdown 2 / PartUp CLI / OCCT second opinion",
+    "tolerance": 1e-7,
+    "version": "partup 0.2.5 / OCCT 7.8.1 (Gauss-Kronrod)"
+  },
+  "stand_ins": {
+    "box": "extrude",
+    "cone": "revolve",
+    "cylinder": "extrude",
+    "sphere": "revolve",
+    "torus": "revolve"
+  },
+  "started_unix": 1798246865,
+  "suite": "3.1.1",
+  "time_limit_ms": 60000.0,
+  "tolerance": 1e-7,
+  "unix": 1798246872,
+  "unsupported": [
+    "box",
+    "cylinder",
+    "sphere",
+    "torus",
+    "cone",
+    "slab",
+    "union_all",
+    "difference_all",
+    "fillet_radii",
+    "fillet_variable",
+    "fillet_conic",
+    "fillet_g2",
+    "fillet_setback",
+    "fillet_setback_g2",
+    "fillet_faces",
+    "full_round",
+    "chamfer_two",
+    "chamfer_distances",
+    "offset",
+    "offset_faces",
+    "delete_faces",
+    "move_faces",
+    "thicken",
+    "draft",
+    "sew",
+    "read_step",
+    "curvature",
+    "distance",
+    "interference",
+    "betti",
+    "section_area",
+    "section",
+    "project",
+    "split",
+    "mesh",
+    "display",
+    "transform",
+    "affine"
+  ],
+  "wall_ms": 6680.899128
+}

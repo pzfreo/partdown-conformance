@@ -1,0 +1,6 @@
+partdown 2
+part "Bisector" {
+  sketch p on xy { face0 = rect(4,4) }
+  base = extrude(p,4)
+  piece = split(by: xy(2), half: 1)
+}

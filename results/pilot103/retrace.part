@@ -1,0 +1,7 @@
+partdown 2
+part "Retraced quadrant" {
+  sketch plan on xy(0) {
+    outline = path([5,0], arc([-5,0], through: [0,5]), arc([0,5], through: [-3,4]), arc([5,0], through: [-5,0]))
+  }
+  body = extrude(plan,3)
+}

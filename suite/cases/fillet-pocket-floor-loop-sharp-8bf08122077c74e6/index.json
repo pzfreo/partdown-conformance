@@ -1,35 +1,21 @@
 {
-  "case": "fillet-pocket-floor-loop-sharp-8bf08122077c74e6",
-  "steps": [
-    {
-      "request": "54f3ac2099b11b6633c9cfed9f87c3aed4498879bd5fb1c4d93473a2be14b862",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "bdc6afe5d0df1e0fa7167bdb1dce99de66e35376f59dd8f4ee1a9c1d0ff2f992",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "901920f60621698df43b361d40919f2b2338c8838f5b68fbf777519296c025a8",
-      "op": "difference",
-      "file": "03-difference.part"
-    },
-    {
-      "request": "8f619e0c61e2510c14e9eebf0cb494fca893b731750547149dcc3e5278be0ae3",
-      "op": "box",
-      "file": "04-box.part"
-    },
-    {
-      "request": "11f37eb44cbd018160e8a80a65f7791cf8fd6f8cc522990882cb0531f15e309f",
-      "op": "difference",
-      "file": "05-difference.part"
-    },
-    {
-      "request": "d2e3be47db2ddf138243eb5639105e532d4245542f697ec72bd28c9330e47582",
-      "op": "fillet",
-      "unsupported": "edge selection on a composite"
-    }
-  ]
+  "external_input": null,
+  "family": "fillet-pocket-floor-loop-sharp",
+  "id": "fillet-pocket-floor-loop-sharp-8bf08122077c74e6",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "step-01.part": [
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude"
+    ]
+  },
+  "request": "fillet",
+  "round_trip": {},
+  "test": "fillets/pocket-floor-loop",
+  "unsupported": null
 }

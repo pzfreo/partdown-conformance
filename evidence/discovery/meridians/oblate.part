@@ -1,0 +1,7 @@
+partdown 2
+part "Oblate" {
+  sketch plan on xz {
+    meridian = ellipse(10, 6) * rect(5, 6, center: [2.5, 0])
+  }
+  body = revolve(plan, axis: y, at: 0)
+}

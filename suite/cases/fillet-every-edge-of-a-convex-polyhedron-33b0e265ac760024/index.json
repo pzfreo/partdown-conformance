@@ -1,85 +1,31 @@
 {
-  "case": "fillet-every-edge-of-a-convex-polyhedron-33b0e265ac760024",
-  "steps": [
-    {
-      "request": "f7e580222ac93bb4fefd42b33d24c66b6ebbaf5380b73cd30373c9cc3c0c46fc",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "8b01aad00dd751bc37a671e103a9871a9b5554fc5bc54590d96d5958d098bae4",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "5e49ea74a408a24175200dd5a9429ddf67d5135ec19093652eb5038a63cd895b",
-      "op": "intersection",
-      "file": "03-intersection.part"
-    },
-    {
-      "request": "e16c5df2be4b86ab1c75cde07eaeb46ca15faf0bf3c5d1b0355d5622a849169a",
-      "op": "box",
-      "file": "04-box.part"
-    },
-    {
-      "request": "a615069dad5ee8b5590f6938516de9fae54847b152a301849a1db4208bc6f0a1",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "567433a0c0393abde4f89cecf7340671f5a6d052379b53c5654d5f275f98ef74",
-      "op": "box",
-      "file": "06-box.part"
-    },
-    {
-      "request": "5b1dfcf12e420f342c0377e8aa5fd394312e667457bde14f1a0d81b9691be17b",
-      "op": "intersection",
-      "file": "07-intersection.part"
-    },
-    {
-      "request": "385cb9926faf626fa9dae8bdb457a4b66a60151cee3b8befe887223f81af510a",
-      "op": "box",
-      "file": "08-box.part"
-    },
-    {
-      "request": "55ed29c3e361511b3ba09ec08eb0e350d56950def042a90d24447ab7939adfdd",
-      "op": "intersection",
-      "file": "09-intersection.part"
-    },
-    {
-      "request": "0ccfaeda2a0e5b86a1d7a0e356f541aeeb409d2bb95169e1f94e5bf51282b636",
-      "op": "box",
-      "file": "10-box.part"
-    },
-    {
-      "request": "f014a4bf397dac85834846a97067c5a3664b2e591d098adabc4a88e12018538c",
-      "op": "intersection",
-      "file": "11-intersection.part"
-    },
-    {
-      "request": "772ee992f55e7b9f8833b7d796c5954a4309ce06f32c774b178fe61e5cdcaabb",
-      "op": "box",
-      "file": "12-box.part"
-    },
-    {
-      "request": "0e668c517f5eac3436de83dc8a6196fa1ac1bd9e999724e761d79086841d5d40",
-      "op": "intersection",
-      "file": "13-intersection.part"
-    },
-    {
-      "request": "07a0f8b7644cc7c16e9e4b743a1b01b286e0c79cbbd49fa7cf857387ec12c254",
-      "op": "box",
-      "file": "14-box.part"
-    },
-    {
-      "request": "5fb5ab2e8fe9a5e90aac8f5a47ba05338497bbd1e7aba595f023745337aede77",
-      "op": "intersection",
-      "file": "15-intersection.part"
-    },
-    {
-      "request": "b3983880e7421fab1269c42256139ece48828b18edb0c25028a81e6432c81c4c",
-      "op": "fillet",
-      "file": "16-fillet.part"
-    }
-  ]
+  "external_input": null,
+  "family": "fillet-every-edge-of-a-convex-polyhedron",
+  "id": "fillet-every-edge-of-a-convex-polyhedron-33b0e265ac760024",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "step-01.part": [
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude"
+    ]
+  },
+  "request": "fillet",
+  "round_trip": {},
+  "test": "fillets/every-edge-of-a-convex-polyhedron",
+  "unsupported": null
 }

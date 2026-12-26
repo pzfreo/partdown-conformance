@@ -1,0 +1,7 @@
+partdown 2
+part "Crossing arch" {
+  sketch plan on xy(0) {
+    outline = path([0,0], line([2,4]), line([4,0]), arc([0,0], through: [2,2]))
+  }
+  body = extrude(plan,3)
+}

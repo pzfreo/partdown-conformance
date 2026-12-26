@@ -1,25 +1,23 @@
 {
-  "case": "fillet-down-the-crease-of-two-earlier-rounds-d1137d4c1b817ddc",
-  "steps": [
-    {
-      "request": "8d2e7bd04ebfc30060c1c05115426c6cc9661660398bf2cd431b76d9f6cb3c16",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "fc9603a12173abb426ade1092f9435e48ffa6ebd4eac167c764b4dadca5975c5",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "50a5f8f4128feedc8db0f548b9b20bf694f7ef84b0051eeab6e8b2d19fc4cb82",
-      "op": "difference",
-      "file": "03-difference.part"
-    },
-    {
-      "request": "945287da9f382c0d85c898a9678ae893eb09bb0c34b15785b733f0dc7c64951a",
-      "op": "fillet",
-      "unsupported": "edge selection on a composite"
-    }
-  ]
+  "external_input": null,
+  "family": "fillet-down-the-crease-of-two-earlier-rounds",
+  "id": "fillet-down-the-crease-of-two-earlier-rounds-d1137d4c1b817ddc",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "step-01.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "step-02.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ]
+  },
+  "request": "fillet + fillet",
+  "round_trip": {},
+  "test": "fillets/down-the-crease-of-two-earlier-rounds",
+  "unsupported": null
 }

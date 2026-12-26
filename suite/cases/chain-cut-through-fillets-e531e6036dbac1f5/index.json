@@ -1,25 +1,16 @@
 {
-  "case": "chain-cut-through-fillets-e531e6036dbac1f5",
-  "steps": [
-    {
-      "request": "a8400ba26c22dbef5516a3ab7c4229d23b743983b3b5c3c547fcf3fb3ed75838",
-      "op": "extrude",
-      "file": "01-extrude.part"
-    },
-    {
-      "request": "18604f5810b6f581087d7e6a8066b63fc87b66526825ea2c946128d16c1e1f7a",
-      "op": "fillet",
-      "file": "02-fillet.part"
-    },
-    {
-      "request": "155dfd186639d5a664d8e013f5bbefd1f85583077dc9f1d52c2683a91c8c78c3",
-      "op": "box",
-      "file": "03-box.part"
-    },
-    {
-      "request": "a4411a652ce3d364fcd81be5c1b63fd25c797389ec2f40a7f83d6bc3f5550af2",
-      "op": "difference",
-      "file": "04-difference.part"
-    }
-  ]
+  "external_input": null,
+  "family": "chain-cut-through-fillets",
+  "id": "chain-cut-through-fillets-e531e6036dbac1f5",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [],
+    "step-01.part": [],
+    "step-02.part": [
+      "box -> extrude"
+    ]
+  },
+  "request": "fillet + difference",
+  "round_trip": {},
+  "test": "booleans/sequences/cut-through-fillets",
+  "unsupported": null
 }

@@ -1,0 +1,22 @@
+partdown 2
+part "Springcraft" {
+  sketch plan0_0 on place(origin: [-20, -20, 0.707116073842279], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop0_0_0 = path([0, 0], line([40, 0]), line([40, 40]), line([0, 40]))
+  }
+  solid0 = extrude(plan0_0, 19.29288392615772)
+  sketch plan1_0 on place(origin: [0, 0, 0], z: [-0, -1, -0], x: [1, 0, 0]) {
+    loop1_0_0 = path([0, -4.046916796603642], arc([0, 4.046916796603642], through: [4.046916796603642, 0]))
+  }
+  solid1 = revolve(plan1_0, axis: y, at: 0)
+  sketch plan2_0 on place(origin: [4.983985708969588, 1.475087682536449, 4.950344561996339], z: [-0, -1, -0], x: [1, 0, 0]) {
+    loop2_0_0 = path([0, -4.156453860750741], arc([0, 4.156453860750741], through: [4.156453860750741, 0]))
+  }
+  solid2 = revolve(plan2_0, axis: y, at: 0)
+  solid3 = union(solid1, solid2)
+  sketch plan4_0 on place(origin: [-1.9746232051431338, -1.559178571325407, 1.682378743454871], z: [-0, -1, -0], x: [1, 0, 0]) {
+    loop4_0_0 = path([0, -3.319446179282888], arc([0, 3.319446179282888], through: [3.319446179282888, 0]))
+  }
+  solid4 = revolve(plan4_0, axis: y, at: 0)
+  solid5 = union(solid3, solid4)
+  solid6 = intersection(solid0, solid5)
+}

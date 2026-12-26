@@ -1,0 +1,8 @@
+partdown 2
+part "Springcraft" {
+  sketch plan0_0 on place(origin: [0, 0, 0], z: [-0, -1, -0], x: [1, 0, 0]) {
+    loop0_0_0 = path([0, 0], line([10.4510930664694, 0]), arc([0, 10.4510930664694], through: [7.390038778112223, 7.390038778112222]))
+  }
+  solid0 = revolve(plan0_0, axis: y, at: 0)
+  solid1 = chamfer(edges(near: [1.1534666073108142, -10.38724511455389, 0]), 0.84868808104105)
+}

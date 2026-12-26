@@ -1,40 +1,14 @@
 {
-  "case": "move-faces-inside-their-limit-95c1e47b3e4a7599",
-  "steps": [
-    {
-      "request": "5e8be753c10a759f9d5dc7a7c2071990c68856e9473e6bd67c0f6920629dca7f",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "7128ddb9f36dc3de3b4218470c7a6ef9b7925f73121b4f06433c060560d6ee76",
-      "op": "move_faces",
-      "file": "02-move_faces.part"
-    },
-    {
-      "request": "11617130e3feba764a1f10db0cae43521a083f186b5f8ee78d75f52af449b0ba",
-      "op": "box",
-      "file": "03-box.part"
-    },
-    {
-      "request": "054135428a164978a2460836ef81088769d3f3418a129bde68f15927841cedd9",
-      "op": "move_faces",
-      "unsupported": "need pure translation"
-    },
-    {
-      "request": "7128ddb9f36dc3de3b4218470c7a6ef9b7925f73121b4f06433c060560d6ee76",
-      "op": "move_faces",
-      "file": "02-move_faces.part"
-    },
-    {
-      "request": "5e8be753c10a759f9d5dc7a7c2071990c68856e9473e6bd67c0f6920629dca7f",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "7128ddb9f36dc3de3b4218470c7a6ef9b7925f73121b4f06433c060560d6ee76",
-      "op": "move_faces",
-      "file": "02-move_faces.part"
-    }
-  ]
+  "external_input": null,
+  "family": "move-faces-inside-their-limit",
+  "id": "move-faces-inside-their-limit-95c1e47b3e4a7599",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude"
+    ]
+  },
+  "request": "move_faces",
+  "round_trip": {},
+  "test": "modify/move-faces-at-their-limit",
+  "unsupported": "no direct move_faces mapping"
 }

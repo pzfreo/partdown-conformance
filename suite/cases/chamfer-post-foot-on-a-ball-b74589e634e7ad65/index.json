@@ -1,25 +1,19 @@
 {
-  "case": "chamfer-post-foot-on-a-ball-b74589e634e7ad65",
-  "steps": [
-    {
-      "request": "5346da143fe3c3b2d6381f6d7dbd9fecef1db1a973c3a7cc772be8293ef8227c",
-      "op": "sphere",
-      "file": "01-sphere.part"
-    },
-    {
-      "request": "33ea36c6ef4064a6bb4870995eed79aef066c42e9d4181d1e1e9cb964ca4ab51",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "5b85ae3dc774ee97a24b7068f91549d61c84de57806c187f38cf12ce1c1864da",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "2b4ae5a52e73e621b89c6b8186497702a8e632996d8ce598a81b8f68dc87ebf6",
-      "op": "chamfer",
-      "unsupported": "need aligned arms"
-    }
-  ]
+  "external_input": null,
+  "family": "chamfer-post-foot-on-a-ball",
+  "id": "chamfer-post-foot-on-a-ball-b74589e634e7ad65",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "sphere -> revolve",
+      "box -> extrude"
+    ],
+    "step-01.part": [
+      "sphere -> revolve",
+      "box -> extrude"
+    ]
+  },
+  "request": "chamfer",
+  "round_trip": {},
+  "test": "chamfers/posts-on-a-ball",
+  "unsupported": null
 }

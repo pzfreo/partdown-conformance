@@ -1,15 +1,33 @@
 {
-  "case": "tangent-to-axis-cb0284aa689a3c06",
-  "steps": [
-    {
-      "request": "0ec784bfd0835334b24018917047829e8e3bf64c888eb434eb680ea1fdbc1312",
-      "op": "revolve",
-      "unsupported": "Partial revolution (R079)"
-    },
-    {
-      "request": "819c0af57b6544e1a66b35971825f01b8a3192900245999cf1951af00ac8d36e",
-      "op": "box",
-      "file": "01-box.part"
-    }
-  ]
+  "external_input": null,
+  "family": "tangent-to-axis",
+  "id": "tangent-to-axis-cb0284aa689a3c06",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [],
+    "b.part": [
+      "box -> extrude"
+    ],
+    "difference.part": [
+      "box -> extrude"
+    ],
+    "intersection.part": [
+      "box -> extrude"
+    ],
+    "moved-intersection.part": [
+      "box -> extrude"
+    ],
+    "reverse-difference.part": [
+      "box -> extrude"
+    ],
+    "reverse-intersection.part": [
+      "box -> extrude"
+    ],
+    "union.part": [
+      "box -> extrude"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "constructions/revolve-tangent-to-axis",
+  "unsupported": null
 }

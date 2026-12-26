@@ -1,0 +1,6 @@
+partdown 3
+part "Unequal top bevel" {
+  sketch plan on xy { outline = rect(24 mm, 18 mm) }
+  stock = extrude(plan, 10 mm)
+  bevel = chamfer(edges(stock.top, stock.sides), [2 mm, 3 mm], along: stock.top)
+}

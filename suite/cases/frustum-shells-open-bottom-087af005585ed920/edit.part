@@ -1,0 +1,8 @@
+partdown 2
+part "Springcraft" {
+  sketch plan0_0 on place(origin: [0, 0, 0], z: [-0, -1, -0], x: [1, 0, 0]) {
+    loop0_0_0 = path([0, 0], line([5.346930395464543, 0]), line([3.2748519865855443, 8.746292608943328]), line([0, 8.746292608943328]))
+  }
+  solid0 = revolve(plan0_0, axis: y, at: 0)
+  solid1 = shell(open: solid0.near([0, 0, 0]), wall: 0.29901495598350325)
+}

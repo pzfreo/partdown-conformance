@@ -1,85 +1,41 @@
 {
-  "case": "hole-near-breaking-46a857d53ff03e4e",
-  "steps": [
-    {
-      "request": "89601d0caab69446747da4020b9e5bacd1a677357852b9ad2d703be1431085b3",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "45435c4a4269fd73802da266041b6b229a8e6bb25d78d9516dba4439720424d6",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "cfa07960b5855449dd593cbb1a9bee7663ec1cd69536c73238a7b6737c2a7c13",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "c992bae678d779800b79ce59cc26b65fa7011e87275b97428e47ab8f36aa333c",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "a135cb447a51dc879951528a62a3cb8094d1bd645be99ae1c9ca6bcad8c2078f",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "d7e8b8d83fc6614ca71245ce9d50df9c51a2f1b3a38c1cf3c2983efbcb27efb6",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "2139039e1bf7873f0339c961e2b288d492b7c79beed8ac111fc930135f6a8cf8",
-      "op": "difference",
-      "file": "07-difference.part"
-    },
-    {
-      "request": "37dfa0b5bc6070e1b46153f3a634e34a16799894ed9800b99b3e53813015de8e",
-      "op": "box",
-      "file": "08-box.part"
-    },
-    {
-      "request": "221cb003d28363656e4aaa5f7ed7689575d071c11b3d10d0843c7fcc8cfd3a34",
-      "op": "cylinder",
-      "file": "09-cylinder.part"
-    },
-    {
-      "request": "6f2736619d2855676d6b858e6a88c170ec2ee4ba9f087fe0e6cedde561acec85",
-      "op": "intersection",
-      "file": "10-intersection.part"
-    },
-    {
-      "request": "c992bae678d779800b79ce59cc26b65fa7011e87275b97428e47ab8f36aa333c",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "cfa07960b5855449dd593cbb1a9bee7663ec1cd69536c73238a7b6737c2a7c13",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "c992bae678d779800b79ce59cc26b65fa7011e87275b97428e47ab8f36aa333c",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "37dfa0b5bc6070e1b46153f3a634e34a16799894ed9800b99b3e53813015de8e",
-      "op": "box",
-      "file": "08-box.part"
-    },
-    {
-      "request": "221cb003d28363656e4aaa5f7ed7689575d071c11b3d10d0843c7fcc8cfd3a34",
-      "op": "cylinder",
-      "file": "09-cylinder.part"
-    },
-    {
-      "request": "c992bae678d779800b79ce59cc26b65fa7011e87275b97428e47ab8f36aa333c",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    }
-  ]
+  "external_input": null,
+  "family": "hole-near-breaking",
+  "id": "hole-near-breaking-46a857d53ff03e4e",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "box -> extrude"
+    ],
+    "b.part": [
+      "cylinder -> extrude"
+    ],
+    "difference.part": [
+      "box -> extrude",
+      "cylinder -> extrude"
+    ],
+    "intersection.part": [
+      "box -> extrude",
+      "cylinder -> extrude"
+    ],
+    "moved-intersection.part": [
+      "box -> extrude",
+      "cylinder -> extrude"
+    ],
+    "reverse-difference.part": [
+      "cylinder -> extrude",
+      "box -> extrude"
+    ],
+    "reverse-intersection.part": [
+      "cylinder -> extrude",
+      "box -> extrude"
+    ],
+    "union.part": [
+      "box -> extrude",
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "booleans/tolerance/hole-a-hair-from-breaking-through",
+  "unsupported": null
 }

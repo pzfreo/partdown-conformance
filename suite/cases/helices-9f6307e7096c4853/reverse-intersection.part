@@ -1,0 +1,13 @@
+partdown 2
+part "Springcraft" {
+  sketch plan0_0 on place(origin: [0, 0, -1], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop0_0_0 = circle(r: 3.823625869400961, center: [0, 0])
+  }
+  solid0 = extrude(plan0_0, 4.805483009416748)
+  frame spindle1 = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  sketch plan1_0 on place(origin: [0, 0, 0], z: [-0, -1, -0], x: [1, 0, 0]) {
+    loop1_0_0 = circle(r: 0.517546917117663, center: [3.8853618730989012, 0.517546917117663])
+  }
+  solid1 = sweep(plan1_0, along: helix(pitch: 3.0365238806462544, turns: 0.5830315336774612, about: spindle1))
+  solid2 = intersection(solid0, solid1)
+}

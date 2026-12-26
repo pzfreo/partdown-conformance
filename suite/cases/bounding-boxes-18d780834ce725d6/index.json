@@ -1,20 +1,15 @@
 {
-  "case": "bounding-boxes-18d780834ce725d6",
-  "steps": [
-    {
-      "request": "76954d3794c66ea9004b1ba0984d7268561cde290e191802f7d26c604fe895e4",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "b2a85199a2f0b260b6438eb9a4877513b905123ce9d5f9d4ff7ee5acd927d439",
-      "op": "cone",
-      "file": "02-cone.part"
-    },
-    {
-      "request": "5191d18a74d668d3012e412b35dc7cced5aece00b73314ef0278df6811099d61",
-      "op": "union",
-      "file": "03-union.part"
-    }
-  ]
+  "external_input": null,
+  "family": "bounding-boxes",
+  "id": "bounding-boxes-18d780834ce725d6",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "box -> extrude",
+      "cone -> revolve"
+    ]
+  },
+  "request": "bounding_box",
+  "round_trip": {},
+  "test": "queries/bounding-box",
+  "unsupported": null
 }

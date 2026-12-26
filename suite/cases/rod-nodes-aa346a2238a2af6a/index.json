@@ -1,90 +1,41 @@
 {
-  "case": "rod-nodes-aa346a2238a2af6a",
-  "steps": [
-    {
-      "request": "0c051e726de5a02069b431c9bc9bbf93374ed653b81f6d1ce3d92fd4e32471a5",
-      "op": "cylinder",
-      "file": "01-cylinder.part"
-    },
-    {
-      "request": "cf3251047f81e70d28f68107ab8d8b560f9a761d51f0303d3afd0857dd791ffd",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "09718e05cbe2ea96cda1ecff5b2811a22b64282493959f3f2e599cfd0564e886",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "16d48d0d2ad187b61c599c2fadf1a23e350bb8cc621dc8a1339d651edff7878e",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "2b9d6ba080260625d5afec83e43cc8ec7e789b9a24320fdbdddbee55a7103771",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "7be54b581c38f9dce0f188427b353115f2312b34486ce03cf91272c74123beef",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "4ab5f9a50382a80d506439914bbfe229b3dfce6337eac5ba221cd81aa62699ea",
-      "op": "difference",
-      "file": "07-difference.part"
-    },
-    {
-      "request": "87c669baebb7f6890b5d478b714ef836df74839e912b87eb6996ae2375ca41cc",
-      "op": "cylinder",
-      "file": "08-cylinder.part"
-    },
-    {
-      "request": "0cb5d9f003462b5aa7d56afc819034ed2a13757e8b3e185060486c86fb16005d",
-      "op": "cylinder",
-      "file": "09-cylinder.part"
-    },
-    {
-      "request": "7210ba14aeaa4e55baf7251d553f405e422f70b6da58cbfc5e7a83675c891296",
-      "op": "intersection",
-      "file": "10-intersection.part"
-    },
-    {
-      "request": "16d48d0d2ad187b61c599c2fadf1a23e350bb8cc621dc8a1339d651edff7878e",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "09718e05cbe2ea96cda1ecff5b2811a22b64282493959f3f2e599cfd0564e886",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "09718e05cbe2ea96cda1ecff5b2811a22b64282493959f3f2e599cfd0564e886",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "16d48d0d2ad187b61c599c2fadf1a23e350bb8cc621dc8a1339d651edff7878e",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "87c669baebb7f6890b5d478b714ef836df74839e912b87eb6996ae2375ca41cc",
-      "op": "cylinder",
-      "file": "08-cylinder.part"
-    },
-    {
-      "request": "0cb5d9f003462b5aa7d56afc819034ed2a13757e8b3e185060486c86fb16005d",
-      "op": "cylinder",
-      "file": "09-cylinder.part"
-    },
-    {
-      "request": "16d48d0d2ad187b61c599c2fadf1a23e350bb8cc621dc8a1339d651edff7878e",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    }
-  ]
+  "external_input": null,
+  "family": "rod-nodes",
+  "id": "rod-nodes-aa346a2238a2af6a",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "cylinder -> extrude"
+    ],
+    "b.part": [
+      "cylinder -> extrude"
+    ],
+    "difference.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ],
+    "intersection.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ],
+    "moved-intersection.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ],
+    "reverse-difference.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ],
+    "reverse-intersection.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ],
+    "union.part": [
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "booleans/degenerate/rod-crossing-a-wider-rod-touching-it-inside",
+  "unsupported": null
 }

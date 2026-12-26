@@ -1,0 +1,12 @@
+partdown 2
+part "Tangent cavity" {
+  sketch base on xy(0) {
+    outline = path([0, 0], line([8, 0]), line([8, 8]), line([0, 8]))
+  }
+  block = extrude(base, 8)
+  sketch bore on xy(2) {
+    disk = circle(r: 1, center: [1, 4])
+  }
+  tool = extrude(bore, 4)
+  result = difference(block, tool)
+}

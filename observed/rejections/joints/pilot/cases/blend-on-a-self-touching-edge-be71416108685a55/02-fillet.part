@@ -1,8 +1,0 @@
-partdown 2
-part "Boundary contact" {
-  sketch lower on xy(0) { lowerSquare = rect(7.711938647412913,7.711938647412913,center:[3.8559693237064563,3.8559693237064563]) }
-  lowerBlock = extrude(lower,7.711938647412913)
-  sketch upper on xy(0) { upperSquare = rect(7.711938647412913,7.711938647412913,center:[11.567907971119368,11.567907971119368]) }
-  upperBlock = extrude(upper,7.711938647412913)
-  edit = fillet(edges(near: [7.711938647412913,7.711938647412913,4.7608764643789865]),1.8229265131945345)
-}

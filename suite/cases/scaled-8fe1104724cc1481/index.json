@@ -1,80 +1,41 @@
 {
-  "case": "scaled-8fe1104724cc1481",
-  "steps": [
-    {
-      "request": "dc3352f1b925e0a954073b29c3a8c88a8ca4959cb12e2005b3c67dbd668cf301",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "3e31aefd3d1869d65984cfec1a2ee467a4b52a636ba064abe76466a3c909de6e",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "7211b17620f4eea37be334a4b62b715fd945a16fe99973996aecbef1522afd1b",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "7b4e16290dec8764ae2f90f504ae06d64fc6a2040f7f25404428894ab0be4108",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "60631bdb06b2028345e2e2fafc8d9df2a11540e6bd6c4b8755f0f2958dac5702",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "6fdf2141ccf13908d8b429fa742c5fb601ab1f1a71ce673da16c6af9a8fed998",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "b863d860da3d7ac9d4b08ac78c2092eb852194b0fca3bba8b2273fd23b37326a",
-      "op": "difference",
-      "file": "07-difference.part"
-    },
-    {
-      "request": "5b920f2971223ea680a3dfb8f678b6ac8e5cda3a64a93020a77657dac9031b2b",
-      "op": "box",
-      "file": "08-box.part"
-    },
-    {
-      "request": "fe1de183c0a42c492a4bb54ea2ebc38aa95cc447b3b214d68acd46304116dc74",
-      "op": "box",
-      "file": "09-box.part"
-    },
-    {
-      "request": "5411853b7d61f0c21d0193955f9962697356e4d1339c33af2fa206e398a68ff4",
-      "op": "intersection",
-      "file": "10-intersection.part"
-    },
-    {
-      "request": "7b4e16290dec8764ae2f90f504ae06d64fc6a2040f7f25404428894ab0be4108",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "7211b17620f4eea37be334a4b62b715fd945a16fe99973996aecbef1522afd1b",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "7b4e16290dec8764ae2f90f504ae06d64fc6a2040f7f25404428894ab0be4108",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "5b920f2971223ea680a3dfb8f678b6ac8e5cda3a64a93020a77657dac9031b2b",
-      "op": "box",
-      "file": "08-box.part"
-    },
-    {
-      "request": "fe1de183c0a42c492a4bb54ea2ebc38aa95cc447b3b214d68acd46304116dc74",
-      "op": "box",
-      "file": "09-box.part"
-    }
-  ]
+  "external_input": null,
+  "family": "scaled",
+  "id": "scaled-8fe1104724cc1481",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "box -> extrude"
+    ],
+    "b.part": [
+      "box -> extrude"
+    ],
+    "difference.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "intersection.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "moved-intersection.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "reverse-difference.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "reverse-intersection.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "union.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "booleans/scale/microns-to-metres-boxes",
+  "unsupported": null
 }

@@ -1,20 +1,21 @@
 {
-  "case": "normals-f107790ae4498dc8",
-  "steps": [
-    {
-      "request": "46b92368eb29135ca5f04c36a36c0f47bf799f321d842786a4bbc52a2b2e2698",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "57b470039f2e0bb385902783347348f9990a7560d8f527ebd760a9f56621b38a",
-      "op": "sphere",
-      "file": "02-sphere.part"
-    },
-    {
-      "request": "289580f425f85a101b384bffe0742b03f16b4d0c322d012d30d9ed8756520b44",
-      "op": "difference",
-      "file": "03-difference.part"
-    }
-  ]
+  "external_input": null,
+  "family": "normals",
+  "id": "normals-f107790ae4498dc8",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "box -> extrude"
+    ],
+    "b.part": [
+      "sphere -> revolve"
+    ],
+    "solid.part": [
+      "box -> extrude",
+      "sphere -> revolve"
+    ]
+  },
+  "request": "normal",
+  "round_trip": {},
+  "test": "queries/normals-and-creases",
+  "unsupported": null
 }

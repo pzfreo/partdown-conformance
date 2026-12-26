@@ -1,129 +1,230 @@
-# Partdown Conformance
+# Partdown conformance
 
-Use [PartUp](https://github.com/pzfreo/partup) through the `PARTUP` executable setting and `partup-driver`. See the [0.2.4 wheel and controls](diagnostics/release024/README.md) and [pinned 0.2.3 build](diagnostics/release023/README.md).
+The scored suite uses Partdown 2. [Partdown 3 fallback pilots](pilots/v3/README.md)
+are tracked separately where the Partdown 2 evidence leaves a gap.
 
-[Direct operation variants](observed/direct/README.md) exercise fillet, chamfer, shell, sketch offset and extrusion draft under the same Springcraft judge. See the [command inventory](observed/direct/catalog/variants.csv) for individual cases.
+The [case inventory](suite/inventory.csv) covers all **5,217 Springcraft 3.1.1 IDs**.
+Each directory in [suite/cases](suite/cases) records the requested operation, any
+standalone programs and any missing capability. **There is no full-run score yet.**
+The previous percentage combined geometry reconstructions and results from
+different releases. None of those results carry over.
 
-A shared set of Partdown 2 files for testing CAD compilers. Run any implementation against the same designs and check its STEP exports against independently calculated answers. No reference compiler is required.
+| Case status | IDs |
+|---|---:|
+| Primary Partdown programs supplied | 3,498 |
+| Only stock or an earlier step supplied | 890 |
+| No program supplied | 829 |
+| Total | 5,217 |
 
-Public Partdown files and the matching STEP files published with them may inform compiler and conformance work. Record links, commit, access date and licence under the [public evidence policy](CLEAN_ROOM.md#public-evidence). Keep private test results and our own ShapeKit runs out of language evidence. PartUp outputs are allowed for implementation checks against independently derived expectations. Record provenance for [public language evidence](evidence/discovery). Keep private comparisons isolated.
+These are source counts. The 17,476 files include separate operands, Boolean
+orders, changed placements and intermediate programs. A supplied program can
+still fail, be declined by PartUp, or need unavailable measurements.
+All 163 [STEP import retests](results/partup-025.md) passed on PartUp 0.2.5,
+including 33 NIST files. The NIST checks cover import and solid validity.
+Another 16 [STEP fixtures](results/pilot129/README.md) passed, including
+two permitted refusals.
 
-[Learn Partdown 2](PARTDOWN.md) with a drilled plate, a bevelled bushing and a worked example from the test suite.
+[Reviewed outcomes](results/README.md) follow the [case review rules](AGENTS.md#case-outcomes).
+Of the [5,217 assessed cases](results/cases.csv), 3,303 passed review, 94 reproduce seven
+PartUp issues and 1,759 have [insufficient evidence](evidence/discovery/syntax-audit/README.md). Sixty-one
+remain under investigation, including [24 spheroid and cap misses](results/pilot90/mass.md).
+[Family counts](results/families.csv)
+combine the latest evidence per ID across 0.2.4 and 0.2.5. The [0.2.5 verification](results/partup-025.md)
+covers 245 previous compiler issues. Rounds 34–135 add 2,672 new cases
+on that release. This includes 528 [unsupported requests](evidence/operation-gaps.md)
+and 24 [lofts with creased joins](results/pilot44/README.md) that the
+available judge checks did not detect.
 
-[Compare another producer’s STEP exports](SHARED.md) against the same 387 inputs and an PartUp baseline. The shared input files do not use PartUp’s point selector.
+## What gets compiled
 
-[Run the standalone Springcraft suite](suite/README.md) with any Partdown compiler. Each [case](suite/cases) contains numbered, self-contained programs and an ordered request index. The runner uses Springcraft’s own judge. Only the driver needs to know how to call your compiler. See a [worked case](suite/cases/box-box-e228192c31259d78/index.json). The [earlier native PartUp replay](results/standalone) matched all 5,217 original outcomes and results. The suite contains 32,899 standalone files across 3,875 cases.
+* Prefer the exact Partdown command. The [serializer](src/partdown.rs)
+  writes the supplied frame, profiles, section order, parameters and point
+  selectors. It does not solve for or generate the result of an edit.
+* When a primitive constructor is absent, the only accepted replacement is
+  [Springcraft's own stand_in](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/protocol/src/model.rs).
+  The [runner](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/run.rs)
+  allows box and cylinder inputs as extrusions, and sphere, cone and torus
+  inputs as revolutions when those native constructors are absent.
+  The primitive under test and direct invalid-constructor requests cannot
+  use this exception. Springcraft can still supply a companion operand.
+  Each index lists replacements per program.
+  From round 105, enable [native cylinders](evidence/discovery/syntax-audit/cylinders.md#cylinder-operands-after-round-104)
+  in new cylinder selections. Earlier results keep the original inputs.
+* A request for a solid offset, a face move, a two-sided split, a draft edit
+  or a specialized blend needs that operation. No sketch adjustment, partition,
+  multiple simpler edits, limit solid or replacement tool is accepted.
+  Unsupported entries remain in the denominator.
+* The [exporter](src/corpus.rs) reads the pinned Springcraft inputs offline.
+  It uses Springcraft's own moved operands, arc parameterization and STEP
+  fixtures. Placement and unit conversion only translate input form.
+  No compiler feedback selects a different program. In a chain, each program
+  replays the prior history before the requested operation.
+* [build.py](build.py) stages files and calls the supplied executable. It never
+  interprets STEP, translates geometry or assigns a verdict. STEP round trips
+  pass the previous build's actual file unchanged to the next program.
 
-Start with [examples/](examples), the 387 shared programs rewritten using only rules observed in public Partdown designs. CI compares every file and the manifest with the [OBSERVED archive](evidence/README.md). The original [cases/](cases) remain frozen for historical comparisons.
+## Build one program
 
-[experimental/](experimental/README.md) holds the proposed PartUp syntax, separate examples and trial results. Those trials are excluded from standard Partdown scores.
+With PARTUP set to the supplied executable, choose a new output directory.
+No Rust installation is needed for a checked-in example.
 
-The [original Springcraft judge](results/combined) passed **3,011 of 5,217 cases (57.72%)** with native PartUp and syntax observed in public designs. That includes 2,999 strict geometry passes and 12 permitted refusals. A full case can require several builds, measurements and transformations. The separate program scores below measure individual files.
+~~~sh
+python3 build.py fillet-rims-07f7419440703a54 edit.part target/rim
+~~~
 
-These cumulative counts measure Partdown programs against the Springcraft judge. Some programs construct the requested geometry from several operations. The [upstream one-call rule](upstream/doc/contract.md#what-an-adapter-may-do) applies to official kernel comparisons.
-
-Across separate runs, **4,470 distinct modelling IDs** have strict geometry passes. These comprise 2,999 from the full run, 1,459 [additional cases](observed/families/coverage/README.md) and [solid alternatives for all 12 permitted refusals](observed/formed/README.md). The runs used different compiler builds.
-
-The full run retained all 2,793 prior passes and added 218, including all 180 wins from the first three [family trials](observed/families). The [case lookup](observed/families/coverage/cases.csv) lists all 5,217 published outcomes alongside the latest isolated recordings. [Follow-up tests](observed/families/coverage) have passed 1,459 additional cases at 1e-7 in isolation, including 1,412 previously unsupported cases, 14 refusals and 33 failures. The published full-run score is unchanged.
-
-[Supplemental tests](observed/supplements.csv) cover 334 of the 428 published exclusions. The [STEP adapter](observed/exchange/README.md) passed 110 generated inputs, 14 handwritten fixtures and 20 fillet chain round trips at 1e-7. That brings the cumulative strict total to **4,614 of 5,217 (88.44%)** including adapter tests. [Native STEP import](evidence/discovery/edits/README.md) remains open in PartUp. Separately, [186 invalid inputs](observed/rejections/README.md) earned required-rejection passes. Four NIST files passed the separate Q1 and Q2 validity checks. The [remaining 94 exclusions](observed/open_supplements.csv) comprise 31 exchange and 63 rejection cases.
-
-Run `python3 -B observed/position.py` to reconcile the 5,217 IDs under their respective judging rules and report how many open cases are needed for 95% and 100%.
-
-## Individual program results
-
-[PartUp 85ce4ef](https://github.com/pzfreo/partup/tree/85ce4ef50994bc92f1e9a5620a1ab2d2f37db845) passed **5,440 of 5,452 programs** on the [rebuilt inputs](results/expanded.tar.gz). All 5,393 positive programs exported STEP. The reader confirmed 5,381 of them. The compiler also rejected all 59 invalid inputs as expected. [Results and reproduction instructions](results/README.md) explain the 32 recoveries and compare the native SpringRep run.
-
-The [language evidence split](evidence/README.md) separates programs that rely on observed Partdown rules from those that still need inferred behaviour. On these inputs PartUp 3077983 passed **5,452 of 5,452** using native Rust export, including 65 inferred originals. No Open Cascade installation is needed. The overlapping shared comparison passed **387 of 387** using observed rules. [Download the rewritten suites](evidence/programs.tar.gz) or [inspect the remaining cases](evidence/scores/unrewritten.csv).
-
-The benchmark is evolving. [The v1 kit](benchmark/v1/README.md) preserves the earlier 5,383-pass run for comparison. Use the same inputs and reader for both producers. No ShapeKit result has been recorded.
-
-## Who scores PartUp?
-
-**Springcraft scores the live tests.** Suppose a design calls for a through hole. Springcraft knows the centre should be empty. PartUp writes a STEP file. Our adapter uses Quiddity to read that file and tell Springcraft whether the centre contains material. Springcraft compares the answer with its own calculation.
-
-If the reader cannot answer, the check fails. The result alone cannot tell us whether the exporter made the wrong part or the reader struggled to measure it. [The diagnostic run](EDGES.md#checking-the-same-points-with-a-second-reader) keeps the same judge and changes only the point reader.
-
-## Earlier Springcraft adapter
-
-[The live adapter](ORIGINAL.md) runs Springcraft’s own judge on 4,848 original IDs. It builds Partdown with PartUp and measures the exported STEP with Quiddity. The judge can request repeat builds, swap the operands and move the parts. Results distinguish correct geometry, expected rejections, failed checks, refusals and unsupported operations.
-
-[Earlier live PartUp results](RESULTS.md) and [every original ID](springcraft.csv) · 1,524 cases passed the strictest geometry tier, 73 passed by refusal and 21 failed. A further 558 were refused, 2,672 were unsupported and 369 were excluded.
-
-[Investigation of the 21 failures](INVESTIGATION.md) · [Separate edge and Boolean trial](EDGES.md) — 947 strict passes across 965 previously unsupported IDs, including 124 already counted in the shared score.
-
-## Frozen benchmark and experimental inventory
-
-[Combined coverage](experimental/coverage.tsv) includes experimental proposals and maps all **5,217 Springcraft IDs** in brep-conformance 3.1.1, seed 1, to 10,934 programs. The [frozen inventory](coverage.tsv) maps 2,067 IDs to 5,452 files. The [supplement](experimental/README.md) fills the remaining 3,150 gaps with 5,482 files. A single ID can require multiple files and further live checks. These counts group IDs by upstream category, including invalid inputs in their original category.
-
-| Source group | Frozen IDs | Supplement IDs | Source IDs |
-|---|---:|---:|---:|
-| Booleans | 1,460 | 34 | 1,494 |
-| Constructions | 227 | 362 | 589 |
-| Fillets | 161 | 1,187 | 1,348 |
-| Modify | 94 | 678 | 772 |
-| Queries | 60 | 299 | 359 |
-| Chamfers | 42 | 378 | 420 |
-| Engineering parts | 23 | 33 | 56 |
-| STEP reading | 0 | 179 | 179 |
-| **Total** | **2,067** | **3,150** | **5,217** |
-
-Extract [the published programs](results/expanded.tar.gz) with `tar -xzf results/expanded.tar.gz` or download **partdown-expanded** from a successful [Actions run](https://github.com/pzfreo/partdown-conformance/actions/workflows/partdown-cases.yml) and extract it into `expanded/`. Alternatively, generate the programs locally with the pinned upstream checkout described below.
-
-```sh
-sh tools/generate.sh upstream expanded
-cargo build --release --locked
-python3 tools/check_partdown_cases.py expanded steps --report results.json --jobs 4
-```
-
-For the last command, supply a directory of STEP exports with the same stems as the input files. Add `--build --compiler partup` to create that directory using PartUp. Reports separate individual program results from source IDs passing all translated checks. See [how scoring works](SCORING.md) before comparing producers.
-
-## Original intersection set
-
-The first collection contains **387 intersections across 23 families**. Try [two overlapping boxes](cases/case-0000.part). Their common solid should measure 1 × 2 × 1 mm, with volume 2 mm³ and surface area 10 mm². Harder cases include almost tangent cylinders, very thin solids and large coordinate offsets.
-
-## Check an implementation
-
-Use Python 3.10+ and stable Rust with edition 2024 support. Build the independent Quiddity STEP reader once.
-
-```sh
-cargo build --release --locked
-python3 tools/test_cases.py
-```
-
-Compile each file in [cases](cases) using your own tool. Keep the filename stem, for example `steps/case-0000.step`. Use a fresh directory for each producer. Grade the exports from the project root.
-
-```sh
-python3 tools/check_partdown_cases.py cases steps --report results.json
-```
-
-For PartUp, the runner can also create a new output directory and invoke the CLI for each input.
-
-```sh
-python3 tools/check_partdown_cases.py cases steps --build --compiler partup --report results-partup.json
-```
-
-The command exits nonzero on any failure. Missing files count against the total. The report records source IDs, expected and actual values, limits and diagnostic information. Keep compiler versions, corpus revision and command lines with any published results. An unsupported Partdown construct is useful evidence in its own right. Record it separately from geometry errors.
-
-## What a pass means
-
-For the original intersection collection, each export must contain at least one solid, with resolved faces, valid geometry and positive finite mass properties. The reader totals volume and surface area across solids. The [manifest](cases/manifest.json) specifies absolute limits in mm³ and mm². All 387 cases check volume and 301 also check area. These checks cannot prove identical placement or boundaries.
-
-The original 387 cases translate the positive-volume box and cylinder intersections with known volumes in seed 1 of [Springcraft brep-conformance 3.1.1](https://github.com/springcraft-ai/brep-conformance/tree/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269). The translator preserves local axes and origins, offsets rectangle centres from box corners, and expresses intersection as an extrusion followed by a finite outside cut. The limits follow the B2 formulas at 10⁻⁷ mm using analytic operand properties. This is an independent Partdown benchmark. It covers one operation per selected case and cannot establish a full upstream kernel score.
-
-One particularly small overlap, `rod-nodes-f2fd66a2d6a392cb`, lies within the upstream contact tolerance where an empty intersection is acceptable. Here an empty result cannot supply a solid STEP file, so it remains visible as a failed export.
+Or invoke a compiler on the [program](suite/cases/fillet-rims-07f7419440703a54/edit.part)
+directly. The [box intersection](suite/cases/box-box-02fad487a9843fd9/intersection.part)
+and [its index](suite/cases/box-box-02fad487a9843fd9/index.json) illustrate
+the two Springcraft-provided operand substitutions. For external NIST inputs,
+fetch the archive below first. The wrapper stages the exact file as input.step.
 
 ## Reproduce the inputs
 
-The checked-in files are ready to use. To regenerate them in a disposable checkout, run the following from this repository.
+Use a recent stable Rust toolchain, Git, Bash and Python 3. The pinned
+Springcraft tree lives in the ignored upstream directory. Its fetch script
+checks the source archive's SHA-256. The National Institute of Standards and
+Technology is the source of the NIST inputs. See [terms](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/nist/NOTICE).
 
-```sh
-git clone https://github.com/springcraft-ai/brep-conformance upstream
+~~~sh
+git clone https://github.com/springcraft-ai/brep-conformance.git upstream
 git -C upstream checkout --detach a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269
-mkdir -p upstream/suite/examples
-cp tools/partdown_cases.rs upstream/suite/examples/
-cargo run --release --locked --manifest-path upstream/Cargo.toml -p brep-conformance --example partdown_cases -- regenerated
-diff -ru cases regenerated
-```
+python3 upstream/nist/fetch.py
+bash verify.sh
+~~~
 
-Original project code uses the [MIT licence](LICENSE). See [NOTICE](NOTICE) for the provenance of the translated cases and adapted STEP checks and [LICENSE-APACHE](LICENSE-APACHE) for their Apache 2.0 terms.
+Verification regenerates the corpus into a new directory, checks all files
+byte for byte and runs serializer tests. It does not run the benchmark.
+
+## Run the compiler benchmark
+
+Our goal is to publish a reproducible benchmark with Springcraft showing
+both what Partdown can express and what PartUp builds correctly. The
+[worker](worker/main.rs) lives in this repository. Each modelling request
+produces a standalone Partdown 2 program and invokes the normal
+`partup build input.part -o output.step` command. The [measurement
+module](worker/measure.rs) uses Quiddity 0.7.3 on that export alone.
+The unmodified Springcraft 3.1.1 runner awards the verdicts.
+
+After preparing the pinned upstream tree and NIST inputs above, set
+`PARTUP` to the executable and use fresh run directories.
+
+~~~sh
+cargo build --release --locked --bins
+cargo test --release --locked --test cli normal_cli_and_independent_reader -- --ignored
+target/release/partdown-corpus run pilot.ids target/record
+target/release/partdown-corpus run pilot.ids target/replay --replay target/record
+~~~
+
+To run multiple selections in one process, send one JSON argument array
+per line. Only the input catalogue is reused. Each selection gets its own
+calibration, worker and report. Wait for `Selection complete.` and inspect
+the pilot report before sending an expansion. The command stops on an
+invalid request. This example runs two previously reviewed pilot sets.
+
+~~~sh
+printf '%s\n' '["run","pilot.ids","target/first"]' \
+  '["run","results/pilot2/selection.ids","target/second"]' |
+  target/release/partdown-corpus series
+~~~
+
+The [nine pilots](results/pilot/README.md) include three box pairs, three
+rim fillets and three lofts. For other selections use one exact case ID per
+line. The runner records the sorted order in order.ids. Each run writes a
+new report.json with all original checks. A completed run can contain
+failures or unsupported cases. Inspect the case outcomes.
+
+* The checked-in programs cover primary calls. Springcraft also requests
+  other operands, placements and checks. The worker uses the same source
+  formatter on the actual requests. It receives no expected answers or IDs.
+  Springcraft supplies its allowed constructor alternatives automatically.
+  An unsupported shape, profile or edit gets no substitute.
+* Each run separates calibration from the selected cases. In a normal
+  uninterrupted session, session-1 contains one worker directory. Its
+  zero-based case directories follow order.ids. Inside each, numbered calls
+  preserve input.part, any required input.step, output.step when produced,
+  stdout and stderr. A missing translation gets unsupported.txt.
+  The judge enforces a 60-second call limit. A worker restart can separate
+  a session into multiple directories. Replay checks that the worker configurations agree and that each
+  recorded case index identifies exactly one folder.
+* Replay checks the selection and each requested program against the
+  archived bytes, recompiles the saved inputs in a new directory and
+  compares every case outcome and result. It never uses a saved STEP
+  result as the answer. Reproduce an individual operation by running
+  PartUp on its saved input.part with the sibling input.step left in place.
+* PartUp 0.2.5 supports direct STEP imports. To enable read_step, pass
+  `--step-input` on both runs. This passes the supplied file unchanged
+  to Partdown's import command. There is no fallback STEP translator.
+* Use `--normals` for round 66 and its replay. Quiddity measures the
+  outward normal on the exported STEP, including incident faces at edges.
+  A crease or an off-boundary point has no unique outward normal. The
+  flag also activates optional normal checks in other families. Earlier
+  selections omit it. For round 67 use both `--normals` and `--closest`
+  to measure nearest points. Round 68 uses the same two flags. Add
+  `--screw` for rounds 69–76. From round 77 also add `--sweep`.
+  From round 85 add `--sweep-path`. Enable `--cylinder` for [round 89](results/pilot89/README.md).
+  For rounds 93 and 94 add both `--cylinder` and `--curvature`.
+  For [round 104](results/pilot104/README.md) use `--raw-profiles` to preserve
+  the distinction between raw boundaries and region subtraction. Replay checks
+  that the capability flags match the original report.
+* Quiddity checks exported solids, volume, area, centroid, inertia, bounds,
+  ray hits, [principal curvatures](results/pilot93/README.md) and point classification. The harness aggregates measurements
+  across solids. Only an explicit empty Boolean diagnostic can represent
+  the empty set without an export. Parser limitations do not earn credit
+  for invalid inputs. No compiler-specific CAD API is needed.
+
+These are **Partdown compiler results with independent STEP measurement**.
+Springcraft's [kernel contract](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/doc/contract.md#what-an-adapter-may-do)
+expects a kernel's own queries. Agree the publication category and measurement
+method with Springcraft before making any official comparison. The judge
+target is 1e-7 mm. The CLI uses default settings and does not declare its
+internal tolerance.
+
+## Second opinion on recorded misses
+
+Quiddity is the primary reader. A separate, optional Open CASCADE
+[measurement helper](worker/occt.cpp) reads the same exported STEP bytes.
+It provides diagnostic evidence only. OCCT volume alone cannot decide
+a 1e-7 result. Curved surfaces and very thin solids require particular
+care. Keep both marks and establish an independent basis for attributing
+a measuring fault. See the [review policy](AGENTS.md#independent-second-opinions).
+
+On Linux install a C++17 compiler and the OCCT development headers and
+libraries (Debian `libocct-data-exchange-dev` and its dependencies).
+Tested with OCCT 7.8.1. Build the Rust binaries as above. For a recording
+with failures, for example the [second expansion](results/round2/selection.ids),
+use the original local archive and a fresh output directory.
+
+~~~sh
+bash build-occt.sh
+target/release/partdown-corpus second-opinion target/recording target/second
+~~~
+
+The command requires a uniquely indexed Quiddity recording including
+calibration, case order, judge report, inputs, diagnostics and exports.
+A report alone cannot reproduce a measurement. It selects only raw
+`fail` and `timeout` verdicts, rechecks the standalone source and any STEP input against
+the requested operation, and reuses each saved output without launching
+PartUp. It runs the pinned judge with its existing limits. The second
+reader never creates, edits or re-exports test geometry. STEP loading uses
+the standard OCCT reader defaults. No separate repair pass is requested.
+
+* `report.json` contains the secondary judge report. The primary report
+  remains in the original archive.
+* `comparison.json` records both outcomes, result tiers, reasons, separate
+  disagreement flags and measurements keyed by call. Each export includes
+  its SHA-256 and both readers' [volume in mm³, area in mm²] pairs. Null
+  means unavailable or unqueried. New recordings store each reader’s
+  own returned measurements. Historical recordings can lack the primary
+  values. Replay never repeats Quiddity inside the timed OCCT call.
+  These hashes identify the measured bytes within this
+  recording. New exports may include different timestamps.
+* OCCT uses adaptive Gauss–Kronrod volume integration, adaptive surface
+  integration, a relative integration target of 1e-10 and the original
+  Springcraft distance tolerance for classifications and ray queries.
+  Negative diagonal inertia is rejected. Internal numerical settings
+  provide no guarantee of 1e-7 measurement accuracy.
+* Run `cargo test --release --locked --test cli -- --ignored` with PartUp
+  and the OCCT helper available for analytic cylinder controls.
+
+See [language evidence](evidence/README.md), [clean-room rules](CLEAN_ROOM.md)
+and [handover](HANDOVER.md).

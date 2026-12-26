@@ -1,8 +1,18 @@
 [package]
-name = "partdown-measure"
-version = "0.1.0"
+name = "partdown-corpus"
+version = "1.0.0"
 edition = "2024"
 publish = false
+default-run = "partdown-corpus"
 
 [dependencies]
+brep-conformance = { path = "upstream/suite" }
+brep-protocol = { path = "upstream/protocol" }
+serde = "1"
+sha2 = "0.11"
+serde_json = { version = "1", features = ["float_roundtrip"] }
 quiddity = { version = "=0.7.3", default-features = false, features = ["json"] }
+
+[[bin]]
+name = "partup-springcraft"
+path = "worker/main.rs"

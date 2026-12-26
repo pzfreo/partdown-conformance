@@ -1,90 +1,41 @@
 {
-  "case": "thin-solids-ae7fbd8179fbb278",
-  "steps": [
-    {
-      "request": "722c74a9faae75a748e48c391917bc2e0f28527d1213ec9f302b865584f44288",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "412fe84c344b772f8943b23873fd028df64c5f9c47019694a87f4108f469a2a7",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "5138f9e1dc24598dd007daa62104bcec837392745794b3076cbc61b24e6c2d27",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "2a9c167c3be837349e2228328541520fbaba07ba8790ad506b52f0905154b4d1",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "a83b28976c2b7e04351c2bff9becea9c564b8f791ca56d16e811c67136443e4b",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "5060996e56baffa8b8508cad4e35ba439fd623064ae52762c36237522007acff",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "1208e6792c729445c8f11e06003d18d73e572b85ab6f80695f6b36552e4fb8f7",
-      "op": "difference",
-      "file": "07-difference.part"
-    },
-    {
-      "request": "a86100c49418354b2ae9c4b2e6c9bbca977b5d73aa9196bd856c632ea5141a05",
-      "op": "box",
-      "file": "08-box.part"
-    },
-    {
-      "request": "2fdf96d1a3eab4a52eb0d71b49e29b0eee99c374a5a46a5ac98bb996383eb0c7",
-      "op": "cylinder",
-      "file": "09-cylinder.part"
-    },
-    {
-      "request": "81109457c77ed2c1e66f2c70d2a9db387e8515cda801c8522811c8676355fa7f",
-      "op": "intersection",
-      "file": "10-intersection.part"
-    },
-    {
-      "request": "2a9c167c3be837349e2228328541520fbaba07ba8790ad506b52f0905154b4d1",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "5138f9e1dc24598dd007daa62104bcec837392745794b3076cbc61b24e6c2d27",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "1208e6792c729445c8f11e06003d18d73e572b85ab6f80695f6b36552e4fb8f7",
-      "op": "difference",
-      "file": "07-difference.part"
-    },
-    {
-      "request": "2a9c167c3be837349e2228328541520fbaba07ba8790ad506b52f0905154b4d1",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "a86100c49418354b2ae9c4b2e6c9bbca977b5d73aa9196bd856c632ea5141a05",
-      "op": "box",
-      "file": "08-box.part"
-    },
-    {
-      "request": "2fdf96d1a3eab4a52eb0d71b49e29b0eee99c374a5a46a5ac98bb996383eb0c7",
-      "op": "cylinder",
-      "file": "09-cylinder.part"
-    },
-    {
-      "request": "2a9c167c3be837349e2228328541520fbaba07ba8790ad506b52f0905154b4d1",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    }
-  ]
+  "external_input": null,
+  "family": "thin-solids",
+  "id": "thin-solids-ae7fbd8179fbb278",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "box -> extrude"
+    ],
+    "b.part": [
+      "cylinder -> extrude"
+    ],
+    "difference.part": [
+      "box -> extrude",
+      "cylinder -> extrude"
+    ],
+    "intersection.part": [
+      "box -> extrude",
+      "cylinder -> extrude"
+    ],
+    "moved-intersection.part": [
+      "box -> extrude",
+      "cylinder -> extrude"
+    ],
+    "reverse-difference.part": [
+      "cylinder -> extrude",
+      "box -> extrude"
+    ],
+    "reverse-intersection.part": [
+      "cylinder -> extrude",
+      "box -> extrude"
+    ],
+    "union.part": [
+      "box -> extrude",
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "booleans/tolerance/thin-walls",
+  "unsupported": null
 }

@@ -1,115 +1,41 @@
 {
-  "case": "plane-along-tilted-hole-4c3461375f3e57d5",
-  "steps": [
-    {
-      "request": "131fcd1797b448c7ca5296426ec3e67010dc461e6a83dbeb65fa21c4d7337124",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "b22789f7fed7179c9f24a6bde5dd7e69fe9df93225e3af00fac132168bce4681",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "49ac89c3754e6dbd4f9508008642d489787b366324869036cce8cf243ed6bc69",
-      "op": "difference",
-      "file": "03-difference.part"
-    },
-    {
-      "request": "317ef89eefbd36b1dba8b08241367e81b77f50908d04f15e45d8be6d5ba9fbe3",
-      "op": "box",
-      "file": "04-box.part"
-    },
-    {
-      "request": "2dbf89980e460652d957f3f66295fc6fdc022be125b6d6958b83f88998330cb1",
-      "op": "union",
-      "file": "05-union.part"
-    },
-    {
-      "request": "cf7a1c0d91cf9897191989ac64e90f239dc77faa7274636752d69260031e0201",
-      "op": "intersection",
-      "file": "06-intersection.part"
-    },
-    {
-      "request": "42373819c64786521012c04e3b9f5f1f408cf75a062e8586a8c821bd0eb2665f",
-      "op": "intersection",
-      "file": "07-intersection.part"
-    },
-    {
-      "request": "729b5ea985e0086f7a87c5ab016bfdcde3b4fc9fb3e3e5245537d98aba92f284",
-      "op": "difference",
-      "file": "08-difference.part"
-    },
-    {
-      "request": "a5a915599bede0980acaa23edddc46a91d7aa0fcba5d1df90626196d897efe94",
-      "op": "difference",
-      "file": "09-difference.part"
-    },
-    {
-      "request": "4aacef06ac613d2438ee20c2ac272429fc6b6bc4586c1cc23c389e478e10c871",
-      "op": "box",
-      "file": "10-box.part"
-    },
-    {
-      "request": "4a09938930a146e526476ce8cfc28dd62584d2d7b12f59b1b3d485f3b620af7e",
-      "op": "cylinder",
-      "file": "11-cylinder.part"
-    },
-    {
-      "request": "bae435dae24f4a843794456710f4b89a5711525c599f06eb1a1abaa84d633a2e",
-      "op": "difference",
-      "file": "12-difference.part"
-    },
-    {
-      "request": "241373c19d4932d58764c326c3d598ce5d4867ea08fbbfa374c380f53cd0f4a7",
-      "op": "box",
-      "file": "13-box.part"
-    },
-    {
-      "request": "804808675edc85c9da8ba60bb5123a4f58179dfd13e356c8b70300edc981645a",
-      "op": "intersection",
-      "file": "14-intersection.part"
-    },
-    {
-      "request": "cf7a1c0d91cf9897191989ac64e90f239dc77faa7274636752d69260031e0201",
-      "op": "intersection",
-      "file": "06-intersection.part"
-    },
-    {
-      "request": "2dbf89980e460652d957f3f66295fc6fdc022be125b6d6958b83f88998330cb1",
-      "op": "union",
-      "file": "05-union.part"
-    },
-    {
-      "request": "cf7a1c0d91cf9897191989ac64e90f239dc77faa7274636752d69260031e0201",
-      "op": "intersection",
-      "file": "06-intersection.part"
-    },
-    {
-      "request": "4aacef06ac613d2438ee20c2ac272429fc6b6bc4586c1cc23c389e478e10c871",
-      "op": "box",
-      "file": "10-box.part"
-    },
-    {
-      "request": "4a09938930a146e526476ce8cfc28dd62584d2d7b12f59b1b3d485f3b620af7e",
-      "op": "cylinder",
-      "file": "11-cylinder.part"
-    },
-    {
-      "request": "bae435dae24f4a843794456710f4b89a5711525c599f06eb1a1abaa84d633a2e",
-      "op": "difference",
-      "file": "12-difference.part"
-    },
-    {
-      "request": "241373c19d4932d58764c326c3d598ce5d4867ea08fbbfa374c380f53cd0f4a7",
-      "op": "box",
-      "file": "13-box.part"
-    },
-    {
-      "request": "cf7a1c0d91cf9897191989ac64e90f239dc77faa7274636752d69260031e0201",
-      "op": "intersection",
-      "file": "06-intersection.part"
-    }
-  ]
+  "external_input": null,
+  "family": "plane-along-tilted-hole",
+  "id": "plane-along-tilted-hole-4c3461375f3e57d5",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "box -> extrude"
+    ],
+    "b.part": [
+      "box -> extrude"
+    ],
+    "difference.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "intersection.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "moved-intersection.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "reverse-difference.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "reverse-intersection.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "union.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "booleans/tolerance/plane-along-a-nearly-parallel-hole",
+  "unsupported": null
 }

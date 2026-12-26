@@ -1,90 +1,41 @@
 {
-  "case": "ball-in-ring-tube-8711eddeb6e00fd4",
-  "steps": [
-    {
-      "request": "94060ffaec9cd5441121157bc422c7d9f98962716773e718fb52dc12dcd5375e",
-      "op": "torus",
-      "file": "01-torus.part"
-    },
-    {
-      "request": "c6aee4a798ba3ee2dae43b08096604cf8522ef9aa2f79b674051653580b6c99a",
-      "op": "sphere",
-      "file": "02-sphere.part"
-    },
-    {
-      "request": "e16552ce31081133fc0804b2a31e4e8985e3bc466bb73a0c4185e7c11045c0de",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "e1516c9482f4f2a019bb0d30b7671ac234a1a8a5ff96ac5952abdeb6a79aa7a6",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "40022ad88d501fbc0e90f63696c039fa79f87fad09d91597db17b9ec44a2be89",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "748c245b474fd099bd9cc1d5e1a1b362c96a74280cda381d2f8319685bb85071",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "fa863c6f54642efa20fb1ba7cdb366c6f014644ca9ed96f999d50077b4497e6e",
-      "op": "difference",
-      "file": "07-difference.part"
-    },
-    {
-      "request": "20aedb546217aa2df279fa929d134f57915a3a28646e737e38e5e8c62bb313f7",
-      "op": "torus",
-      "file": "08-torus.part"
-    },
-    {
-      "request": "11149a27305ae58845d4fab000d2248934705b84399549b35e7b18df32f26d74",
-      "op": "sphere",
-      "file": "09-sphere.part"
-    },
-    {
-      "request": "085d447a1e156aad638aae1aece8f3a51ff2eeb2d5af7f0540369243fe77a18d",
-      "op": "intersection",
-      "file": "10-intersection.part"
-    },
-    {
-      "request": "e1516c9482f4f2a019bb0d30b7671ac234a1a8a5ff96ac5952abdeb6a79aa7a6",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "e16552ce31081133fc0804b2a31e4e8985e3bc466bb73a0c4185e7c11045c0de",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "e16552ce31081133fc0804b2a31e4e8985e3bc466bb73a0c4185e7c11045c0de",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "e1516c9482f4f2a019bb0d30b7671ac234a1a8a5ff96ac5952abdeb6a79aa7a6",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "20aedb546217aa2df279fa929d134f57915a3a28646e737e38e5e8c62bb313f7",
-      "op": "torus",
-      "file": "08-torus.part"
-    },
-    {
-      "request": "11149a27305ae58845d4fab000d2248934705b84399549b35e7b18df32f26d74",
-      "op": "sphere",
-      "file": "09-sphere.part"
-    },
-    {
-      "request": "e1516c9482f4f2a019bb0d30b7671ac234a1a8a5ff96ac5952abdeb6a79aa7a6",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    }
-  ]
+  "external_input": null,
+  "family": "ball-in-ring-tube",
+  "id": "ball-in-ring-tube-8711eddeb6e00fd4",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "torus -> revolve"
+    ],
+    "b.part": [
+      "sphere -> revolve"
+    ],
+    "difference.part": [
+      "torus -> revolve",
+      "sphere -> revolve"
+    ],
+    "intersection.part": [
+      "torus -> revolve",
+      "sphere -> revolve"
+    ],
+    "moved-intersection.part": [
+      "torus -> revolve",
+      "sphere -> revolve"
+    ],
+    "reverse-difference.part": [
+      "sphere -> revolve",
+      "torus -> revolve"
+    ],
+    "reverse-intersection.part": [
+      "sphere -> revolve",
+      "torus -> revolve"
+    ],
+    "union.part": [
+      "torus -> revolve",
+      "sphere -> revolve"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "booleans/touching/ball-in-a-ring-tube-along-a-meridian",
+  "unsupported": null
 }

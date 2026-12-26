@@ -1,65 +1,35 @@
 {
-  "case": "fillet-drafted-box-rims-at-the-corner-radius-10568c2c196b8f3c",
-  "steps": [
-    {
-      "request": "c580299e206697dae4ac4d7f573a98b61666c4a5d5001e8ea8f342f52fd67c88",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "9cf8dc4c06887d6cbe2b4790d220a3dcbb5d2ae3e3183921f0da1aa33e9bffcb",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "af692cf752e1eba8537a0938ad2c59fb8602efd81ed4c8498f88829a7885ccb0",
-      "op": "intersection",
-      "file": "03-intersection.part"
-    },
-    {
-      "request": "ec9f32e062218edd9c89777852241c33e6f3186e0467ed8903acb68892d67cd6",
-      "op": "box",
-      "file": "04-box.part"
-    },
-    {
-      "request": "aaf07ba63037b32ab88e19bede87f6966ae12f3362242c3e68d9046d76ece4d9",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "a257282acab026ffa3de618b7638279e4f5b85563a2db2da26da68797e201a94",
-      "op": "box",
-      "file": "06-box.part"
-    },
-    {
-      "request": "3ffb002f0e33e3aed681be2ec95b0bdc8d004fcbb7def508b2ff29d89835afb2",
-      "op": "intersection",
-      "file": "07-intersection.part"
-    },
-    {
-      "request": "936ddd1ebcd1547b242319c5c7c8f16f5e84be2ec19032d5ddbeeb46464e1615",
-      "op": "box",
-      "file": "08-box.part"
-    },
-    {
-      "request": "d9e1a90f49ac00bcfe4527389867ad51d0e3a2ef1aa0255850ff84f1f26f5e7e",
-      "op": "intersection",
-      "file": "09-intersection.part"
-    },
-    {
-      "request": "0fb49546dec908943ff41bdc70cee7126ebc9ac3af69f8deae4791260b53345f",
-      "op": "box",
-      "file": "10-box.part"
-    },
-    {
-      "request": "04f84584d233258169f2401e897c0d3abb786eea812800ab8d464c1f995df68c",
-      "op": "intersection",
-      "file": "11-intersection.part"
-    },
-    {
-      "request": "430ee236c03fd3a1d2c5186dfcb0c3a7194b242c70e2566c3c6506657219d44b",
-      "op": "fillet",
-      "unsupported": "edge selection on a composite"
-    }
-  ]
+  "external_input": null,
+  "family": "fillet-drafted-box-rims-at-the-corner-radius",
+  "id": "fillet-drafted-box-rims-at-the-corner-radius-10568c2c196b8f3c",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "step-01.part": [
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "step-02.part": [
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude"
+    ]
+  },
+  "request": "fillet + fillet",
+  "round_trip": {},
+  "test": "fillets/corner-radius-equals-round",
+  "unsupported": null
 }

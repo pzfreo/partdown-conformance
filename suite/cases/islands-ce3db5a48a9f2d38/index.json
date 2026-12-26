@@ -1,125 +1,48 @@
 {
-  "case": "islands-ce3db5a48a9f2d38",
-  "steps": [
-    {
-      "request": "6abc828f08689c4d3361e7d384961c361c72c22522eaf34a051705ca8742d623",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "e2a349a818f32241f6eb1e22aea93afe3e041795a27ab27f53fbfb025690d13d",
-      "op": "sphere",
-      "file": "02-sphere.part"
-    },
-    {
-      "request": "1225ea5f9f123d206d04c487e8061a30209e31581d84ff6de184f12679227639",
-      "op": "difference",
-      "file": "03-difference.part"
-    },
-    {
-      "request": "b92f6f8511b4204347ccf1d0c21088a9e327677d5f35162691b38673447ed7d2",
-      "op": "sphere",
-      "file": "04-sphere.part"
-    },
-    {
-      "request": "e436d9abd889c07ab92f417a79a3c1522be07b3e94aabea76e66543727d78fba",
-      "op": "union",
-      "file": "05-union.part"
-    },
-    {
-      "request": "87b8426311ec5f0ab7398d796b112b8817714efa08ce8e4e7e10a5c1e16ce638",
-      "op": "intersection",
-      "file": "06-intersection.part"
-    },
-    {
-      "request": "e8631a42be0abf305be44461a5e1862d51fff3728cfc868da32d6fc2ad5c3c2f",
-      "op": "intersection",
-      "file": "07-intersection.part"
-    },
-    {
-      "request": "da1c12bb469ece210af89b5dc860dc624088ee5b3e8becec1c3f80ef10601f9f",
-      "op": "difference",
-      "file": "08-difference.part"
-    },
-    {
-      "request": "5865e30b73540d9a3900b3a93c8994aa732947a844772dd2577b899ef41f9051",
-      "op": "difference",
-      "file": "09-difference.part"
-    },
-    {
-      "request": "5b831d993094a2cbf1a01c22289221c84108d09b1ddbf71914a57b21213ecbad",
-      "op": "box",
-      "file": "10-box.part"
-    },
-    {
-      "request": "e89fcadff46b972285ce372cf4d62da892f102e16d807ca947e7768748212edd",
-      "op": "sphere",
-      "file": "11-sphere.part"
-    },
-    {
-      "request": "630f808eff39f8b338d0140b065cbcfd0cfd8bd3a782f167d31dc1824f02e8a9",
-      "op": "difference",
-      "file": "12-difference.part"
-    },
-    {
-      "request": "56e0a2f3e32737ab93cd6aeabc5ac7a63d4ae27fb0be22f0ba444fbeb333283a",
-      "op": "sphere",
-      "file": "13-sphere.part"
-    },
-    {
-      "request": "a147390b4261a0494c87fcbf58cb4cb803facec7675a8d4c659faeb52c236a9a",
-      "op": "intersection",
-      "file": "14-intersection.part"
-    },
-    {
-      "request": "87b8426311ec5f0ab7398d796b112b8817714efa08ce8e4e7e10a5c1e16ce638",
-      "op": "intersection",
-      "file": "06-intersection.part"
-    },
-    {
-      "request": "e436d9abd889c07ab92f417a79a3c1522be07b3e94aabea76e66543727d78fba",
-      "op": "union",
-      "file": "05-union.part"
-    },
-    {
-      "request": "e436d9abd889c07ab92f417a79a3c1522be07b3e94aabea76e66543727d78fba",
-      "op": "union",
-      "file": "05-union.part"
-    },
-    {
-      "request": "da1c12bb469ece210af89b5dc860dc624088ee5b3e8becec1c3f80ef10601f9f",
-      "op": "difference",
-      "file": "08-difference.part"
-    },
-    {
-      "request": "87b8426311ec5f0ab7398d796b112b8817714efa08ce8e4e7e10a5c1e16ce638",
-      "op": "intersection",
-      "file": "06-intersection.part"
-    },
-    {
-      "request": "5b831d993094a2cbf1a01c22289221c84108d09b1ddbf71914a57b21213ecbad",
-      "op": "box",
-      "file": "10-box.part"
-    },
-    {
-      "request": "e89fcadff46b972285ce372cf4d62da892f102e16d807ca947e7768748212edd",
-      "op": "sphere",
-      "file": "11-sphere.part"
-    },
-    {
-      "request": "630f808eff39f8b338d0140b065cbcfd0cfd8bd3a782f167d31dc1824f02e8a9",
-      "op": "difference",
-      "file": "12-difference.part"
-    },
-    {
-      "request": "56e0a2f3e32737ab93cd6aeabc5ac7a63d4ae27fb0be22f0ba444fbeb333283a",
-      "op": "sphere",
-      "file": "13-sphere.part"
-    },
-    {
-      "request": "87b8426311ec5f0ab7398d796b112b8817714efa08ce8e4e7e10a5c1e16ce638",
-      "op": "intersection",
-      "file": "06-intersection.part"
-    }
-  ]
+  "external_input": null,
+  "family": "islands",
+  "id": "islands-ce3db5a48a9f2d38",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "box -> extrude",
+      "sphere -> revolve"
+    ],
+    "b.part": [
+      "sphere -> revolve"
+    ],
+    "difference.part": [
+      "box -> extrude",
+      "sphere -> revolve",
+      "sphere -> revolve"
+    ],
+    "intersection.part": [
+      "box -> extrude",
+      "sphere -> revolve",
+      "sphere -> revolve"
+    ],
+    "moved-intersection.part": [
+      "box -> extrude",
+      "sphere -> revolve",
+      "sphere -> revolve"
+    ],
+    "reverse-difference.part": [
+      "sphere -> revolve",
+      "box -> extrude",
+      "sphere -> revolve"
+    ],
+    "reverse-intersection.part": [
+      "sphere -> revolve",
+      "box -> extrude",
+      "sphere -> revolve"
+    ],
+    "union.part": [
+      "box -> extrude",
+      "sphere -> revolve",
+      "sphere -> revolve"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "booleans/sequences/separate-islands",
+  "unsupported": null
 }

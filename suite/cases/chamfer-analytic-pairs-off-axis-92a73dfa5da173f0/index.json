@@ -1,25 +1,17 @@
 {
-  "case": "chamfer-analytic-pairs-off-axis-92a73dfa5da173f0",
-  "steps": [
-    {
-      "request": "2a70cf2679a40960529e9f44a9fd7c28f49853257ef2a54a9078ba60ddeaaa1c",
-      "op": "sphere",
-      "file": "01-sphere.part"
-    },
-    {
-      "request": "3a48ef18c9306a2337ad53642d7caa6abe92568ec1bec381f7a0ebafb7c9881e",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "23be3f9a8f3242c1abdc16be9d3d16a02fc4b44f1cd53f1dd575c4462efa810a",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "6137f5da879a21bae7c9631c39ea775aefcd22620db74bd9563a2bb8536637b1",
-      "op": "chamfer",
-      "unsupported": "need aligned arms"
-    }
-  ]
+  "external_input": null,
+  "family": "chamfer-analytic-pairs-off-axis",
+  "id": "chamfer-analytic-pairs-off-axis-92a73dfa5da173f0",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "sphere -> revolve"
+    ],
+    "step-01.part": [
+      "sphere -> revolve"
+    ]
+  },
+  "request": "chamfer",
+  "round_trip": {},
+  "test": "chamfers/analytic-pairs-off-axis",
+  "unsupported": null
 }

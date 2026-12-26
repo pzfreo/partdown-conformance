@@ -1,8 +1,0 @@
-partdown 2
-part "Twisted guide" {
-  frame spindle = place(origin:[0,0,0],z:[0,0,1],x:[1,0,0])
-  sketch disk on xy(0) {
-    region = circle(r:0.25,center:[1,0])
-  }
-  guide = sweep(disk,along:helix(pitch:1,turns:101,about:spindle))
-}

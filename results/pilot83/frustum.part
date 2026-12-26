@@ -1,0 +1,8 @@
+partdown 2
+part "Tapered cup" {
+  sketch section on xz {
+    profile = path([0, 0], line([8, 0]), line([5, 4]), line([0, 4]))
+  }
+  body = revolve(section, axis: y)
+  cup = shell(open: body.near([0, 0, 4]), wall: 1)
+}

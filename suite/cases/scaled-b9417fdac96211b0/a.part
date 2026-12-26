@@ -1,0 +1,7 @@
+partdown 2
+part "Springcraft" {
+  sketch plan0_0 on place(origin: [10000, 20000, 70000], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop0_0_0 = path([0, 0], line([50000, 0]), line([50000, 65000]), line([0, 65000]))
+  }
+  solid0 = extrude(plan0_0, 20000)
+}

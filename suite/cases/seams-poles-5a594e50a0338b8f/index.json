@@ -1,95 +1,41 @@
 {
-  "case": "seams-poles-5a594e50a0338b8f",
-  "steps": [
-    {
-      "request": "dc53353e2e1581b87d8db9fb8b557fe7c12c1b0e4bf313849fc340f79c87c2c2",
-      "op": "cylinder",
-      "file": "01-cylinder.part"
-    },
-    {
-      "request": "e83bf88e424d2ffda21f43da2d3016ca788def1e9f1cf098926daf5c19745461",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "2a013184330e3be1f17ab8b25d66013be9f579bab0c0832029d31826d5a729bc",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "1579e126e7ba60bbdff014ca2872bc1b56b46389c44a9233d567d234d8ef46cc",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "b3599b221b38804974d732541bf8928ad0a20ad529fb80f95059a33fcfa9600e",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "dc3e85dfd0e28edd4342167b4d0db06a47916dd8e57aabc0283f8822eabdb2c2",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "25a68eb45f143789970de8db06794633085225100cc6679267b32c2aab7c078c",
-      "op": "difference",
-      "file": "07-difference.part"
-    },
-    {
-      "request": "0348d56f29ba1bf976647bf1a218a1d45c0b3ea47d061865abab739e5f011d00",
-      "op": "cylinder",
-      "file": "08-cylinder.part"
-    },
-    {
-      "request": "449e020b7046abd8a87021a5d7eab200a0ac62cc3d08c3309c68d3ee8701e877",
-      "op": "box",
-      "file": "09-box.part"
-    },
-    {
-      "request": "3ffc2ec95806bcc9a4281791ba22af85ec642b126aad7ef52573cfe2525e68dc",
-      "op": "intersection",
-      "file": "10-intersection.part"
-    },
-    {
-      "request": "1579e126e7ba60bbdff014ca2872bc1b56b46389c44a9233d567d234d8ef46cc",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "2a013184330e3be1f17ab8b25d66013be9f579bab0c0832029d31826d5a729bc",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "1579e126e7ba60bbdff014ca2872bc1b56b46389c44a9233d567d234d8ef46cc",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "1579e126e7ba60bbdff014ca2872bc1b56b46389c44a9233d567d234d8ef46cc",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "1579e126e7ba60bbdff014ca2872bc1b56b46389c44a9233d567d234d8ef46cc",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "0348d56f29ba1bf976647bf1a218a1d45c0b3ea47d061865abab739e5f011d00",
-      "op": "cylinder",
-      "file": "08-cylinder.part"
-    },
-    {
-      "request": "449e020b7046abd8a87021a5d7eab200a0ac62cc3d08c3309c68d3ee8701e877",
-      "op": "box",
-      "file": "09-box.part"
-    },
-    {
-      "request": "1579e126e7ba60bbdff014ca2872bc1b56b46389c44a9233d567d234d8ef46cc",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    }
-  ]
+  "external_input": null,
+  "family": "seams-poles",
+  "id": "seams-poles-5a594e50a0338b8f",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "cylinder -> extrude"
+    ],
+    "b.part": [
+      "box -> extrude"
+    ],
+    "difference.part": [
+      "cylinder -> extrude",
+      "box -> extrude"
+    ],
+    "intersection.part": [
+      "cylinder -> extrude",
+      "box -> extrude"
+    ],
+    "moved-intersection.part": [
+      "cylinder -> extrude",
+      "box -> extrude"
+    ],
+    "reverse-difference.part": [
+      "box -> extrude",
+      "cylinder -> extrude"
+    ],
+    "reverse-intersection.part": [
+      "box -> extrude",
+      "cylinder -> extrude"
+    ],
+    "union.part": [
+      "cylinder -> extrude",
+      "box -> extrude"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "booleans/degenerate/cylinder-shaved-at-its-seam",
+  "unsupported": null
 }

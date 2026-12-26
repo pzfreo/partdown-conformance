@@ -1,0 +1,12 @@
+partdown 2
+part "Springcraft" {
+  sketch plan0_0 on place(origin: [0, 0, 5.761352441404494], z: [-0, -1, -0], x: [1, 0, 0]) {
+    loop0_0_0 = path([0, -1.5436236474393943], arc([0, 1.5436236474393943], through: [1.5436236474393943, 0]))
+  }
+  solid0 = revolve(plan0_0, axis: y, at: 0)
+  sketch plan1_0 on place(origin: [0, 0, 0], z: [-0, -1, -0], x: [1, 0, 0]) {
+    loop1_0_0 = path([0, 0], line([2.36112082384667, 8.49034842325794]), line([0, 8.49034842325794]))
+  }
+  solid1 = revolve(plan1_0, axis: y, at: 0)
+  solid2 = difference(solid0, solid1)
+}

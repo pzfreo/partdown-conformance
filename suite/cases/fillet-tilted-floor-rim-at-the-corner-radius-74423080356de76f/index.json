@@ -1,65 +1,35 @@
 {
-  "case": "fillet-tilted-floor-rim-at-the-corner-radius-74423080356de76f",
-  "steps": [
-    {
-      "request": "9d3d2219bc5466e7f83a5bf82eca5197084a7a944e0a9087d6aecd929f8751ae",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "05629f6b14c33b74848d58781c032047b721c9dc7603623cfbb324fe2cafc8c2",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "e4e3ac6cc8ac995cc5774401f43020d151a985d4caa8f910433b93dc973967a1",
-      "op": "intersection",
-      "file": "03-intersection.part"
-    },
-    {
-      "request": "07da6811724d4677d0063179f7674e7660a0bde5488ad02d8405fcb985b09b73",
-      "op": "box",
-      "file": "04-box.part"
-    },
-    {
-      "request": "327b2cc87fbc7965daf454aec214d0ea2f07fc3ff68ef1340c1a56c3821952fd",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "8f02b6cd9d565ee927736fd7838bc060a969d59c122dab0257640959e4714094",
-      "op": "box",
-      "file": "06-box.part"
-    },
-    {
-      "request": "9ad089e89f27b09f7e96d12ba972d73ecc4cacffac2d65e82b487f7f03e79e7d",
-      "op": "intersection",
-      "file": "07-intersection.part"
-    },
-    {
-      "request": "f132bc0d48b8de8d389621f02f2afeade5a9b8616d813e6472c556807f9a1e66",
-      "op": "box",
-      "file": "08-box.part"
-    },
-    {
-      "request": "4df5849daab60823696a44fcd4863387568effcb9e7a153fa4b095e6b07813b8",
-      "op": "intersection",
-      "file": "09-intersection.part"
-    },
-    {
-      "request": "42ba3d9388a986144b4e18984332e95fb8726380d6806cb028b3307a51336107",
-      "op": "box",
-      "file": "10-box.part"
-    },
-    {
-      "request": "4b78114806af5a7de7b393434beca4b8ce5d820b6476ea1b00fab9d2a0e18b63",
-      "op": "intersection",
-      "file": "11-intersection.part"
-    },
-    {
-      "request": "984075ab2692ba96f574821c5c57942a620c3105f3433b973a0694a4d9123f70",
-      "op": "fillet",
-      "unsupported": "edge selection on a composite"
-    }
-  ]
+  "external_input": null,
+  "family": "fillet-tilted-floor-rim-at-the-corner-radius",
+  "id": "fillet-tilted-floor-rim-at-the-corner-radius-74423080356de76f",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "step-01.part": [
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "step-02.part": [
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude"
+    ]
+  },
+  "request": "fillet + fillet",
+  "round_trip": {},
+  "test": "fillets/corner-radius-equals-round",
+  "unsupported": null
 }

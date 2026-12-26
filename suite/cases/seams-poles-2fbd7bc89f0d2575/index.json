@@ -1,85 +1,41 @@
 {
-  "case": "seams-poles-2fbd7bc89f0d2575",
-  "steps": [
-    {
-      "request": "02215ef9abeb3d223cc26cdf83a5965b1c1d545d3c0afe60f8278bbdbdda17a6",
-      "op": "cone",
-      "file": "01-cone.part"
-    },
-    {
-      "request": "55615848a0749b322d3af8ed60250cbaaed49ff8888c6cecafe4ae8f615b584b",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "3447761ddeac35477fe5c124b9074458c6eb5d271fa0691df1564bf4011d8382",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "a404fb416286ba59b4b6a4df731992d9e2c618c76550484dfd3b296bd0667603",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "e0cf30e96bda5bc813f9c1509363e624b9d89b1e7732b7488c59773e20275576",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "684fef5c1627c1a7d38b4c8295f48959b370d49c077617a7306baae474faeb76",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "ef449338674ba103afb07a2b9bfb4ff4c22be29bcfddc1a979d3b010098a927f",
-      "op": "difference",
-      "file": "07-difference.part"
-    },
-    {
-      "request": "94b784bd18608cfbfe6ea8ae52b9b0cb68781333ee4427857cf7a1c098927293",
-      "op": "cone",
-      "file": "08-cone.part"
-    },
-    {
-      "request": "a53819651262c1b8f88d8f797b944fa244b2fc43f483dbb932d2f300a5db5dc8",
-      "op": "cylinder",
-      "file": "09-cylinder.part"
-    },
-    {
-      "request": "4c0be6c90492ec35b0c9e1bec6824baf5429d45539921f51ad6867ab994ddb65",
-      "op": "intersection",
-      "file": "10-intersection.part"
-    },
-    {
-      "request": "a404fb416286ba59b4b6a4df731992d9e2c618c76550484dfd3b296bd0667603",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "3447761ddeac35477fe5c124b9074458c6eb5d271fa0691df1564bf4011d8382",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "a404fb416286ba59b4b6a4df731992d9e2c618c76550484dfd3b296bd0667603",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "94b784bd18608cfbfe6ea8ae52b9b0cb68781333ee4427857cf7a1c098927293",
-      "op": "cone",
-      "file": "08-cone.part"
-    },
-    {
-      "request": "a53819651262c1b8f88d8f797b944fa244b2fc43f483dbb932d2f300a5db5dc8",
-      "op": "cylinder",
-      "file": "09-cylinder.part"
-    },
-    {
-      "request": "a404fb416286ba59b4b6a4df731992d9e2c618c76550484dfd3b296bd0667603",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    }
-  ]
+  "external_input": null,
+  "family": "seams-poles",
+  "id": "seams-poles-2fbd7bc89f0d2575",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "cone -> revolve"
+    ],
+    "b.part": [
+      "cylinder -> extrude"
+    ],
+    "difference.part": [
+      "cone -> revolve",
+      "cylinder -> extrude"
+    ],
+    "intersection.part": [
+      "cone -> revolve",
+      "cylinder -> extrude"
+    ],
+    "moved-intersection.part": [
+      "cone -> revolve",
+      "cylinder -> extrude"
+    ],
+    "reverse-difference.part": [
+      "cylinder -> extrude",
+      "cone -> revolve"
+    ],
+    "reverse-intersection.part": [
+      "cylinder -> extrude",
+      "cone -> revolve"
+    ],
+    "union.part": [
+      "cone -> revolve",
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "booleans/degenerate/rod-through-a-cone-apex",
+  "unsupported": null
 }

@@ -1,110 +1,55 @@
 {
-  "case": "random-chains-1dddf8f5a6b24b86",
-  "steps": [
-    {
-      "request": "d4f7d4d29187caba0fe113a0331c37635b01f6a820a7b5fa013d4fcef107195b",
-      "op": "torus",
-      "file": "01-torus.part"
-    },
-    {
-      "request": "a67ba9348b4d768a5e044c65436e76c4d0323baa6186e08d72cbd2ff0dc8209c",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "c872a213bd3667378fe065f291d181704c16dfe17b0bce473b86271bc48591c5",
-      "op": "intersection",
-      "file": "03-intersection.part"
-    },
-    {
-      "request": "e8ba2e8c4d95911347262a583af02a91ce9e273d42a0742092ac44088dd72a50",
-      "op": "cone",
-      "file": "04-cone.part"
-    },
-    {
-      "request": "3b9bb7addbf834f6d9829d8b16d5c13b3e8b2830756e04008a219f3bfa420e39",
-      "op": "difference",
-      "file": "05-difference.part"
-    },
-    {
-      "request": "417f82269b4eb5c7cc711ddc8075d9f613b62d8c14ea63ec016902df99428271",
-      "op": "sphere",
-      "file": "06-sphere.part"
-    },
-    {
-      "request": "c04bb85303b20a5c01b8e4c837a4c7f52e84ba42b07ee3203cad074d074e0539",
-      "op": "union",
-      "file": "07-union.part"
-    },
-    {
-      "request": "505eba96c79bcd4b6eb8a2d1750379730de257a39eb1a3af4ea7336d5b4651cd",
-      "op": "intersection",
-      "file": "08-intersection.part"
-    },
-    {
-      "request": "59947b51ddb5ab2bb75596e768f04e84eef6687f006aae3dbaaa461f4febc435",
-      "op": "intersection",
-      "file": "09-intersection.part"
-    },
-    {
-      "request": "904ae75c186a3afe65f0e68f516e4835932c2ff44c10b890769ff25f1d91daf4",
-      "op": "difference",
-      "file": "10-difference.part"
-    },
-    {
-      "request": "a530100fdfba29924a047e17165f501e23528d606d93b7a257bc88a98e8baf5c",
-      "op": "difference",
-      "file": "11-difference.part"
-    },
-    {
-      "request": "21c8f5b71f6ae8276584884dd21c821bd7a7a3ff66cb5015d373b4bd46159352",
-      "op": "torus",
-      "file": "12-torus.part"
-    },
-    {
-      "request": "7c119239784b42ab58facc5537dfb17d458b3e8958024bd0056aee65e9ea2d20",
-      "op": "box",
-      "file": "13-box.part"
-    },
-    {
-      "request": "20a9a37a846edd60ceb7abf0c848c9e5d5f47d4c201691d6584d97f0ac73dc1e",
-      "op": "intersection",
-      "file": "14-intersection.part"
-    },
-    {
-      "request": "d6bfb0fbab2de393734394d191e168b5662715e373c56a04dd40e8ffde6873b4",
-      "op": "cone",
-      "file": "15-cone.part"
-    },
-    {
-      "request": "3b660e31dc405b2ca0e35923c2b9c593033d84c856f05706ddaf7e4552ffec08",
-      "op": "difference",
-      "file": "16-difference.part"
-    },
-    {
-      "request": "4b48d7e7caac0bedd5c8c7d2f36f5abba6f59f6b8ac16fa7afb73986c69b20c5",
-      "op": "sphere",
-      "file": "17-sphere.part"
-    },
-    {
-      "request": "6bfda558eab1d69a588beda25c43cdc019473f123afe0b1ffe19dd36b54b8b6a",
-      "op": "intersection",
-      "file": "18-intersection.part"
-    },
-    {
-      "request": "505eba96c79bcd4b6eb8a2d1750379730de257a39eb1a3af4ea7336d5b4651cd",
-      "op": "intersection",
-      "file": "08-intersection.part"
-    },
-    {
-      "request": "c04bb85303b20a5c01b8e4c837a4c7f52e84ba42b07ee3203cad074d074e0539",
-      "op": "union",
-      "file": "07-union.part"
-    },
-    {
-      "request": "505eba96c79bcd4b6eb8a2d1750379730de257a39eb1a3af4ea7336d5b4651cd",
-      "op": "intersection",
-      "file": "08-intersection.part"
-    }
-  ]
+  "external_input": null,
+  "family": "random-chains",
+  "id": "random-chains-1dddf8f5a6b24b86",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "torus -> revolve",
+      "box -> extrude",
+      "cone -> revolve"
+    ],
+    "b.part": [
+      "sphere -> revolve"
+    ],
+    "difference.part": [
+      "torus -> revolve",
+      "box -> extrude",
+      "cone -> revolve",
+      "sphere -> revolve"
+    ],
+    "intersection.part": [
+      "torus -> revolve",
+      "box -> extrude",
+      "cone -> revolve",
+      "sphere -> revolve"
+    ],
+    "moved-intersection.part": [
+      "torus -> revolve",
+      "box -> extrude",
+      "cone -> revolve",
+      "sphere -> revolve"
+    ],
+    "reverse-difference.part": [
+      "sphere -> revolve",
+      "torus -> revolve",
+      "box -> extrude",
+      "cone -> revolve"
+    ],
+    "reverse-intersection.part": [
+      "sphere -> revolve",
+      "torus -> revolve",
+      "box -> extrude",
+      "cone -> revolve"
+    ],
+    "union.part": [
+      "torus -> revolve",
+      "box -> extrude",
+      "cone -> revolve",
+      "sphere -> revolve"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "booleans/sequences/random-chains",
+  "unsupported": null
 }

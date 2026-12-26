@@ -1,110 +1,31 @@
 {
-  "case": "part-brackets-mounting-plate-ae4041ed36540793",
-  "steps": [
-    {
-      "request": "dfcd46ac6d6e47618de7113ecd8d509027d2e9de0f331c28a623ebfd23983974",
-      "op": "extrude",
-      "file": "01-extrude.part"
-    },
-    {
-      "request": "0962009f29aba0296244a3afc69c48686c7429e007d9a9e28369a6a216334a15",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "6434f66854c3253c104fb2a29fbf574093e4ae65dd453352f1889fa7fc9467c0",
-      "op": "cylinder",
-      "file": "03-cylinder.part"
-    },
-    {
-      "request": "c525fe6c423155c42bf612305c3d91e6dad2b9bebc5d989dc444dc2a1f773b30",
-      "op": "union",
-      "file": "04-union.part"
-    },
-    {
-      "request": "395d3fa06791d5240798c8eef839e818a96cf6e6262f727f15beeb364a99aef8",
-      "op": "cylinder",
-      "file": "05-cylinder.part"
-    },
-    {
-      "request": "6c80367043d273b614a99c41e24550e4e55fda27695cbaddf90186fb758e75f0",
-      "op": "union",
-      "file": "06-union.part"
-    },
-    {
-      "request": "67cd0f6e8d500321f3f6d814b3a0d133afb534ea20b1480c1a0ec56848092744",
-      "op": "cylinder",
-      "file": "07-cylinder.part"
-    },
-    {
-      "request": "063985472f7377c2148e852f163a921ed27be2289c61be3e84ade3cfb49ce881",
-      "op": "union",
-      "file": "08-union.part"
-    },
-    {
-      "request": "6615f96212b1b1f49ad3033106aabcfa672e3cc7a2e2705e6821116c0d2d3199",
-      "op": "difference",
-      "file": "09-difference.part"
-    },
-    {
-      "request": "a5fb32bc1ce603e584be40f0cb2d03f7575b724a4450e8301558f5ca6b631734",
-      "op": "cone",
-      "file": "10-cone.part"
-    },
-    {
-      "request": "0d1ef326a96661fac8b882d7af929c422e6646825e1741d1ec1e3f4cfe0eb593",
-      "op": "cone",
-      "file": "11-cone.part"
-    },
-    {
-      "request": "5dd3e5ff0d56105109f118039b1281e73dbf8c5428a1c0f42e11ddfb7748e74e",
-      "op": "union",
-      "file": "12-union.part"
-    },
-    {
-      "request": "af3df9e6b9c2a8890c097a500083d4b04bea63289c4e752eeba1bc1f84ab3837",
-      "op": "cone",
-      "file": "13-cone.part"
-    },
-    {
-      "request": "05693bfe21d8bda735774d10feafaf4ea501a231ca43aa444873ce2a6bb5e858",
-      "op": "union",
-      "file": "14-union.part"
-    },
-    {
-      "request": "dfe7b4003125d4e741e018986420fb8ceebcb478955432139023c56717c9148f",
-      "op": "cone",
-      "file": "15-cone.part"
-    },
-    {
-      "request": "ae35ef3af918bd056b20dee233e712de6a1fc4902be163d177cc0e4f442f51a7",
-      "op": "union",
-      "file": "16-union.part"
-    },
-    {
-      "request": "1b6b506ba47d47187749ec6595a958fab4edc356119fb19477fa68f30f782ca3",
-      "op": "difference",
-      "file": "17-difference.part"
-    },
-    {
-      "request": "7a77c5c708d7c7cd4aefc5bb5a56a02dd294bb290e72c2167071ccb8d86b357d",
-      "op": "cylinder",
-      "file": "18-cylinder.part"
-    },
-    {
-      "request": "5d6374f711be0480cdf1eefc107ab925937861bfc703811021bd4171ca80cde6",
-      "op": "difference",
-      "file": "19-difference.part"
-    },
-    {
-      "request": "ee12f4eb712ea0ae64ec4f115e5482ac1192873f10c9bcf59a655c25ba4e784d",
-      "op": "cylinder",
-      "file": "20-cylinder.part"
-    },
-    {
-      "request": "e21f1219f7dc98819f0fb2cf4647ef9f1b30e76620433442786286c2e12493ec",
-      "op": "difference",
-      "file": "21-difference.part"
-    }
-  ]
+  "external_input": null,
+  "family": "part-brackets-mounting-plate",
+  "id": "part-brackets-mounting-plate-ae4041ed36540793",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [],
+    "step-01.part": [],
+    "step-02.part": [
+      "cone -> revolve",
+      "cone -> revolve",
+      "cone -> revolve",
+      "cone -> revolve"
+    ],
+    "step-03.part": [
+      "cone -> revolve",
+      "cone -> revolve",
+      "cone -> revolve",
+      "cone -> revolve"
+    ],
+    "step-04.part": [
+      "cone -> revolve",
+      "cone -> revolve",
+      "cone -> revolve",
+      "cone -> revolve"
+    ]
+  },
+  "request": "difference + difference + difference + difference",
+  "round_trip": {},
+  "test": "parts/brackets/mounting-plate",
+  "unsupported": null
 }

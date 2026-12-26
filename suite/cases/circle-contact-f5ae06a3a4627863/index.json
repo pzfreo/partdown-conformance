@@ -1,85 +1,41 @@
 {
-  "case": "circle-contact-f5ae06a3a4627863",
-  "steps": [
-    {
-      "request": "16943ec7efaffed05d0ef30f0489aa1b22809c84a86ec1f49d78fb81a5967f94",
-      "op": "cylinder",
-      "file": "01-cylinder.part"
-    },
-    {
-      "request": "a989afaf58cf1a1e35e08066935552bdbbafc8c25eaaca37975462db4111e388",
-      "op": "sphere",
-      "file": "02-sphere.part"
-    },
-    {
-      "request": "44e9278b03c104b0051b9157aa3076795cadace41cac3f0ecbcbc8c313ab3697",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "b03adf68ffe3729ededcd5ed8b1aa4bc2c0edd8bf49ea7a9c0dc08739f9e3003",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "ad7ba8ab93099db1d467bc90a0724df26c4989a86e9e09b82c0292a30e63dd27",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "ef03ec06051ad572418761de5633f832d3f5534e7a8a330a261c17ac4dc3692d",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "cf6821de0a1b454e431f2442dac26c76e5a2e0894de89dcb422c4836d34e9395",
-      "op": "difference",
-      "file": "07-difference.part"
-    },
-    {
-      "request": "c470db510be53266eab18b6d9fa175109defe369a0c6f38d130ae905386f3134",
-      "op": "cylinder",
-      "file": "08-cylinder.part"
-    },
-    {
-      "request": "b0b66819f3952f81a99da0148926bde91f22c2215313387e294365791783284b",
-      "op": "sphere",
-      "file": "09-sphere.part"
-    },
-    {
-      "request": "e808c61e1fd82fa327b1ea4765b81cc189742effb05c0b1b813074017460286a",
-      "op": "intersection",
-      "file": "10-intersection.part"
-    },
-    {
-      "request": "b03adf68ffe3729ededcd5ed8b1aa4bc2c0edd8bf49ea7a9c0dc08739f9e3003",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "44e9278b03c104b0051b9157aa3076795cadace41cac3f0ecbcbc8c313ab3697",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "b03adf68ffe3729ededcd5ed8b1aa4bc2c0edd8bf49ea7a9c0dc08739f9e3003",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "c470db510be53266eab18b6d9fa175109defe369a0c6f38d130ae905386f3134",
-      "op": "cylinder",
-      "file": "08-cylinder.part"
-    },
-    {
-      "request": "b0b66819f3952f81a99da0148926bde91f22c2215313387e294365791783284b",
-      "op": "sphere",
-      "file": "09-sphere.part"
-    },
-    {
-      "request": "b03adf68ffe3729ededcd5ed8b1aa4bc2c0edd8bf49ea7a9c0dc08739f9e3003",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    }
-  ]
+  "external_input": null,
+  "family": "circle-contact",
+  "id": "circle-contact-f5ae06a3a4627863",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "cylinder -> extrude"
+    ],
+    "b.part": [
+      "sphere -> revolve"
+    ],
+    "difference.part": [
+      "cylinder -> extrude",
+      "sphere -> revolve"
+    ],
+    "intersection.part": [
+      "cylinder -> extrude",
+      "sphere -> revolve"
+    ],
+    "moved-intersection.part": [
+      "cylinder -> extrude",
+      "sphere -> revolve"
+    ],
+    "reverse-difference.part": [
+      "sphere -> revolve",
+      "cylinder -> extrude"
+    ],
+    "reverse-intersection.part": [
+      "sphere -> revolve",
+      "cylinder -> extrude"
+    ],
+    "union.part": [
+      "cylinder -> extrude",
+      "sphere -> revolve"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "booleans/touching/sphere-in-a-cylinder",
+  "unsupported": null
 }

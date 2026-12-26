@@ -1,95 +1,41 @@
 {
-  "case": "post-on-a-ball-e507cdb0dc6458dd",
-  "steps": [
-    {
-      "request": "05987b60bb336d6f606698d4469954a5212fc9874008c54216a7c0531a701701",
-      "op": "sphere",
-      "file": "01-sphere.part"
-    },
-    {
-      "request": "a86bda70b5060590b0ac0e391c97639b9bd79937d128ab5ff66b99bc7cdcae38",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "b08826e4e82d216540f761f806109db008c12af6179fdcb7a7020afc3fa9f0b3",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "c8867058945a14bc28659b6bc419d7102bdd9e98ae11b931e116ecb74acab119",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "11b4590af4ec50c2064868833bd605cc06b84e0a5ea532e3a61aa5fe9c95d47a",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "6dc27cff0b7798e0a3af148f737b5f7f52cd046bea4f582061852d62d2a2622f",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "416bfc8a0f85526bfbf85d41b6f88719b56ffd19f3fbddea0a64144af3be268d",
-      "op": "difference",
-      "file": "07-difference.part"
-    },
-    {
-      "request": "5f3f052c08fabd19ab3db76c6c902ba9ed19d257eb829a4f989167ce5c2e14b6",
-      "op": "sphere",
-      "file": "08-sphere.part"
-    },
-    {
-      "request": "6a94942ad51cb370112657d3518e2fa3840b79713fa7b35240ed02421355d899",
-      "op": "box",
-      "file": "09-box.part"
-    },
-    {
-      "request": "ace915820b915c932727e8c6dff81c9bf51513170682e2a55e61d5a270d0814b",
-      "op": "intersection",
-      "file": "10-intersection.part"
-    },
-    {
-      "request": "c8867058945a14bc28659b6bc419d7102bdd9e98ae11b931e116ecb74acab119",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "b08826e4e82d216540f761f806109db008c12af6179fdcb7a7020afc3fa9f0b3",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "b08826e4e82d216540f761f806109db008c12af6179fdcb7a7020afc3fa9f0b3",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "6dc27cff0b7798e0a3af148f737b5f7f52cd046bea4f582061852d62d2a2622f",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "c8867058945a14bc28659b6bc419d7102bdd9e98ae11b931e116ecb74acab119",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "5f3f052c08fabd19ab3db76c6c902ba9ed19d257eb829a4f989167ce5c2e14b6",
-      "op": "sphere",
-      "file": "08-sphere.part"
-    },
-    {
-      "request": "6a94942ad51cb370112657d3518e2fa3840b79713fa7b35240ed02421355d899",
-      "op": "box",
-      "file": "09-box.part"
-    },
-    {
-      "request": "c8867058945a14bc28659b6bc419d7102bdd9e98ae11b931e116ecb74acab119",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    }
-  ]
+  "external_input": null,
+  "family": "post-on-a-ball",
+  "id": "post-on-a-ball-e507cdb0dc6458dd",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "sphere -> revolve"
+    ],
+    "b.part": [
+      "box -> extrude"
+    ],
+    "difference.part": [
+      "sphere -> revolve",
+      "box -> extrude"
+    ],
+    "intersection.part": [
+      "sphere -> revolve",
+      "box -> extrude"
+    ],
+    "moved-intersection.part": [
+      "sphere -> revolve",
+      "box -> extrude"
+    ],
+    "reverse-difference.part": [
+      "box -> extrude",
+      "sphere -> revolve"
+    ],
+    "reverse-intersection.part": [
+      "box -> extrude",
+      "sphere -> revolve"
+    ],
+    "union.part": [
+      "sphere -> revolve",
+      "box -> extrude"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "booleans/overlap/post-on-a-ball",
+  "unsupported": null
 }

@@ -1,25 +1,15 @@
 {
-  "case": "chain-offset-after-cut-e06d06a13352066f",
-  "steps": [
-    {
-      "request": "449dd5b49eca14c945ee2cba81cce8cb5087b930497ca8138390454b6394eb21",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "e16af67c3aa6c070651e54914c77dc3e0b96ba901ad226bbddd3a4b3a64a0a85",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "5d9a1c7e4e200c717fe2dd96aacb51f0f3c53c67c23af7ac81f75f4663c0497f",
-      "op": "difference",
-      "file": "03-difference.part"
-    },
-    {
-      "request": "55c88d72c2ee39fed5efcc129ccbf7107cfec79668170d5e8613476cd6cbb7a2",
-      "op": "offset",
-      "file": "04-offset.part"
-    }
-  ]
+  "external_input": null,
+  "family": "chain-offset-after-cut",
+  "id": "chain-offset-after-cut-e06d06a13352066f",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude",
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "offset",
+  "round_trip": {},
+  "test": "modify/offset-after-a-cut",
+  "unsupported": "no direct offset mapping"
 }

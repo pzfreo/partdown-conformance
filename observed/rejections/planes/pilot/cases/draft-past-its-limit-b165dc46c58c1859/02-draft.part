@@ -1,7 +1,0 @@
-partdown 2
-part "Plane limit" {
-  sketch bottom on xy(0) { base = rect(46.92376761289852,82.74820522565278,center:[23.46188380644926,3.0605105518544216]) }
-  drawn = extrude(bottom,4.42559937485059,draft:90.27429185149936 deg)
-  sketch limits on xy(0) { border = rect(8.61017555192655,6.121021103708843,center:[4.305087775963275,3.0605105518544216]) }
-  stock = cut(limits,outside:true)
-}

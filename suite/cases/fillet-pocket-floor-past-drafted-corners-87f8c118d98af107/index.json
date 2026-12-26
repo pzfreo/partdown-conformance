@@ -1,65 +1,37 @@
 {
-  "case": "fillet-pocket-floor-past-drafted-corners-87f8c118d98af107",
-  "steps": [
-    {
-      "request": "60627a723435f8481cf0a896a21e4c477778a8e216c6f7cee5bf1f4660c1b4f8",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "c147400a42c6aa00a28b0ad8e87cdcc41bd364d8250a993b57f28a7bfd9362fa",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "24c6cc9c8e04bad9dc291d2f6ededa670d6051a7c97973fbf7a1c807c128b42a",
-      "op": "box",
-      "file": "03-box.part"
-    },
-    {
-      "request": "ba9da4be91949238dc8bd04f33c810065d46daefae68b47369b4ee9f8bd1f5a8",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "dd32ee5fa0786f17d24d59c8284cbb0c03955a32d80c3dfbbb43dd54683073ae",
-      "op": "box",
-      "file": "05-box.part"
-    },
-    {
-      "request": "e24c9f50d366d5087d1cfc1a6387546928ef34862fe95a933c6a7c28373de562",
-      "op": "intersection",
-      "file": "06-intersection.part"
-    },
-    {
-      "request": "e0722472ad37665c920d84d5a6ea56985f18f98bd1502abb416ff6545e78947a",
-      "op": "box",
-      "file": "07-box.part"
-    },
-    {
-      "request": "f5f166d6a22366fc08ab2efa29c3e1dd7f53c3e379cc30aaed6d359f58400a20",
-      "op": "box",
-      "file": "08-box.part"
-    },
-    {
-      "request": "b8f2efd368d5eec00e7ef23366c5af84c2e01ddcabe8173b071c7134e2b59bf5",
-      "op": "intersection",
-      "file": "09-intersection.part"
-    },
-    {
-      "request": "90094b8469f8dbd199e0676b3fa24215b145119c2a8a9345befd60762b1abc37",
-      "op": "box",
-      "file": "10-box.part"
-    },
-    {
-      "request": "ae00a37ab6f64df0c5ec398795d14970f8c10a2e707010836171c8e73940fb54",
-      "op": "intersection",
-      "file": "11-intersection.part"
-    },
-    {
-      "request": "733f1bb2cac2e9a3318ad241d059e2336f07313feeae5c68fef5d94245bf3045",
-      "op": "union",
-      "unsupported": "composite right operand"
-    }
-  ]
+  "external_input": null,
+  "family": "fillet-pocket-floor-past-drafted-corners",
+  "id": "fillet-pocket-floor-past-drafted-corners-87f8c118d98af107",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "cone -> revolve",
+      "cone -> revolve",
+      "cone -> revolve",
+      "cone -> revolve"
+    ],
+    "step-01.part": [
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "cone -> revolve",
+      "cone -> revolve",
+      "cone -> revolve",
+      "cone -> revolve"
+    ]
+  },
+  "request": "fillet",
+  "round_trip": {},
+  "test": "fillets/pocket-floor-loop",
+  "unsupported": null
 }

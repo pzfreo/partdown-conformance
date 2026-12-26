@@ -1,25 +1,23 @@
 {
-  "case": "fillet-crowned-bar-on-a-hub-in-two-calls-f6ed108961be0866",
-  "steps": [
-    {
-      "request": "12ed87e8411fa74c75c0761d6a927148518700ebc00e0413f14cf3703bf13397",
-      "op": "extrude",
-      "file": "01-extrude.part"
-    },
-    {
-      "request": "c58b311cc937994c140a943ffe2888ba3d35352c73f5d543534e89c19f6b9c5b",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "a8b4df77d2686a827ad9d764028ac951aca6b8f0e868a23bc666dc15550aed52",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "6333c9a4a73bd6d0420b7b656e37d0799e846b596def6a7566422ef4cf4a59c8",
-      "op": "fillet",
-      "unsupported": "need aligned arms"
-    }
-  ]
+  "external_input": null,
+  "family": "fillet-crowned-bar-on-a-hub-in-two-calls",
+  "id": "fillet-crowned-bar-on-a-hub-in-two-calls-f6ed108961be0866",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "cylinder -> extrude"
+    ],
+    "step-01.part": [
+      "cylinder -> extrude"
+    ],
+    "step-02.part": [
+      "cylinder -> extrude"
+    ],
+    "step-03.part": [
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "fillet + fillet + fillet",
+  "round_trip": {},
+  "test": "fillets/crowned-bar-on-a-hub",
+  "unsupported": null
 }

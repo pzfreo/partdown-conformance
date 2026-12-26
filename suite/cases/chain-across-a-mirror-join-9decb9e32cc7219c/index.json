@@ -1,25 +1,14 @@
 {
-  "case": "chain-across-a-mirror-join-9decb9e32cc7219c",
-  "steps": [
-    {
-      "request": "e3fbb104cdfc3eca869fd6bc47a6c6e913dffbf846637eff7b6300e94c75d064",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "367943640bbc45e50098a40f667fcb5ae205acdef7c28f8bfd35f64000237ddc",
-      "op": "transform",
-      "file": "02-transform.part"
-    },
-    {
-      "request": "36029276016dd0d5cfb54a8586c7fc3870e473294c050f27966bab7a7b557ed6",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "1b2ff1c448fa9479a6f09fe422bd03f9177265a9dde1cf18331ea03c56ca5bfc",
-      "op": "fillet",
-      "file": "04-fillet.part"
-    }
-  ]
+  "external_input": null,
+  "family": "chain-across-a-mirror-join",
+  "id": "chain-across-a-mirror-join-9decb9e32cc7219c",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude"
+    ]
+  },
+  "request": "mirror_join + fillet",
+  "round_trip": {},
+  "test": "fillets/across-a-mirror-join",
+  "unsupported": "mirror join"
 }

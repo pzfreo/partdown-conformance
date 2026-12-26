@@ -1,35 +1,19 @@
 {
-  "case": "fillet-rides-a-leaning-hole-rim-b470e73da83b57ca",
-  "steps": [
-    {
-      "request": "9f3cc04db71578c0017f70a805767be399c2ef5cb3f7717da35b57a5b1fc3eae",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "f987e577cb71fb3d97b58a6360f66dfadaf21e3b2aca9a54548c9c25cee8ae07",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "53facc43af43ce3528f66ca621bc618f462fbf5027762d4e14951282e304275c",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "b27f54093ba7874a6afe73b04fcd63740e44efa4649ce94e9de270880de9b452",
-      "op": "cylinder",
-      "file": "04-cylinder.part"
-    },
-    {
-      "request": "c140801f115786c9dc8da6b3b1c3a1ab9f54a4517979713bbf1d0f6fc01cd0af",
-      "op": "difference",
-      "file": "05-difference.part"
-    },
-    {
-      "request": "15f71d2db68ddd1584e0cd0da6621276bdaf9aa722e6723c2993d6bb1220eae4",
-      "op": "fillet",
-      "unsupported": "edge selection on a composite"
-    }
-  ]
+  "external_input": null,
+  "family": "fillet-rides-a-leaning-hole-rim",
+  "id": "fillet-rides-a-leaning-hole-rim-b470e73da83b57ca",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "step-01.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ]
+  },
+  "request": "fillet",
+  "round_trip": {},
+  "test": "fillets/rides-a-hole-rim",
+  "unsupported": null
 }

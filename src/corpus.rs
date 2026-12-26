@@ -1,0 +1,372 @@
+//! Static inputs only. Case routing follows Springcraft 3.1.1 run_case.
+//! The upstream runner alone handles scoring, retries at limits and queries.
+use crate::partdown::{Document, Result};
+use brep_conformance::{
+    generate::{CONSTRUCTORS, Case, ReadAs, Step, StepAs},
+    model::{Op, Shape},
+    step,
+};
+use serde_json::{Value, json};
+use std::{collections::BTreeMap, fs, path::Path};
+
+#[derive(Default)]
+pub struct Entry {
+    // Static export only. Preserve the exact Springcraft alternatives used
+    // in archived selections. The worker never receives case identifiers.
+    legacy_cylinders: bool,
+    pub files: BTreeMap<String, String>,
+    pub request: String,
+    pub programs: BTreeMap<String, Vec<String>>,
+    pub round_trip: BTreeMap<String, String>,
+    pub source: Option<String>,
+}
+
+impl Entry {
+    fn shape(&self, doc: &mut Document, shape: &Shape, permit: bool) -> Result<String> {
+        if self.legacy_cylinders {
+            doc.shape_with_cylinders(shape, permit, false)
+        } else {
+            doc.shape(shape, permit)
+        }
+    }
+
+    fn add(&mut self, name: &str, doc: Document) {
+        let file = format!("{name}.part");
+        assert!(self.files.insert(file.clone(), doc.finish()).is_none());
+        self.programs.insert(file, doc.alternatives);
+    }
+
+    fn read_step(&mut self, c: &Case) -> Result<()> {
+        self.request = "read_step".into();
+        let mut doc = Document::default();
+        let base = doc.input();
+        if let Some(f) = &c.nist {
+            self.source = Some(format!("upstream/nist/{}", f.name));
+        } else if let Some(f) = &c.exact.fixture {
+            self.files.insert("input.step".into(), f.text.into());
+            if matches!(f.read, ReadAs::Sewn(_) | ReadAs::Unsewn(_)) {
+                return self.unsupported("sew");
+            }
+            if let Some(edit) = &f.feature {
+                self.add("read", doc.clone());
+                self.request.push_str(&format!(" + {}", edit.act.word()));
+                doc.edit(&base, edit)?;
+                self.add("edit", doc);
+                return Ok(());
+            }
+        } else {
+            let Shape::Prim(p) = &c.a else {
+                panic!("unexpected STEP input")
+            };
+            let text = match c.exact.step_as {
+                None => step::write(p),
+                Some(StepAs::Schema(s)) => step::write(p).map(|t| s.apply(&t)),
+                Some(StepAs::Tessellated) => step::tessellated(p),
+            }
+            .expect("upstream STEP fixture");
+            self.files.insert("input.step".into(), text);
+        }
+        self.add("read", doc);
+        Ok(())
+    }
+
+    fn unsupported(&mut self, op: &str) -> Result<()> {
+        self.request = op.into();
+        Err(format!("no direct {op} mapping"))
+    }
+
+    fn booleans(&mut self, c: &Case) -> Result<()> {
+        self.request = "booleans".into();
+        let permit = !CONSTRUCTORS.contains(&c.family);
+        if !permit {
+            self.request = c.family.into();
+        }
+        // The direct-constructor gate checks A. In the cylinder selection
+        // Springcraft still sends its own extrusion for a companion box.
+        let stand_in = |s: &Shape| {
+            permit
+                || (c.family == "cylinders"
+                    && matches!(
+                        s,
+                        Shape::Prim(brep_conformance::model::Primitive::Box { .. })
+                    ))
+        };
+        for (name, s) in [("a", &c.a), ("b", &c.b)] {
+            let mut d = Document::default();
+            self.shape(&mut d, s, stand_in(s))?;
+            self.add(name, d);
+        }
+        for (name, op, x, y) in [
+            ("union", Op::Union, &c.a, &c.b),
+            ("intersection", Op::Intersection, &c.a, &c.b),
+            ("reverse-intersection", Op::Intersection, &c.b, &c.a),
+            ("difference", Op::Difference, &c.a, &c.b),
+            ("reverse-difference", Op::Difference, &c.b, &c.a),
+            (
+                "moved-intersection",
+                Op::Intersection,
+                &c.a.moved(&c.motion),
+                &c.b.moved(&c.motion),
+            ),
+        ] {
+            let mut doc = Document::default();
+            let a = self.shape(&mut doc, x, stand_in(x))?;
+            let b = self.shape(&mut doc, y, stand_in(y))?;
+            doc.boolean(op, &a, &b);
+            self.add(name, doc);
+        }
+        Ok(())
+    }
+
+    fn chain(&mut self, c: &Case, steps: &[Step]) -> Result<()> {
+        self.request = steps
+            .iter()
+            .map(|s| match s {
+                Step::Act(f) => f.act.word(),
+                Step::Cut(_) => "difference",
+                Step::Join(_) => "union",
+                Step::Move(_) => "transform",
+                Step::MirrorJoin(_) => "mirror_join",
+                Step::StepRoundTrip => "step_roundtrip",
+            })
+            .collect::<Vec<_>>()
+            .join(" + ");
+        if steps.is_empty() {
+            self.request = "base".into();
+        }
+        let mut d = Document::default();
+        let mut base = self.shape(&mut d, &c.a, true)?;
+        self.add("base", d.clone());
+        for (i, s) in steps.iter().enumerate() {
+            base = match s {
+                Step::Act(f) => d.edit(&base, f)?,
+                Step::Cut(tool) | Step::Join(tool) => {
+                    let right = self.shape(&mut d, tool, true)?;
+                    let op = if matches!(s, Step::Cut(_)) {
+                        Op::Difference
+                    } else {
+                        Op::Union
+                    };
+                    d.boolean(op, &base, &right)
+                }
+                Step::Move(_) => return Err("transform".into()),
+                Step::MirrorJoin(_) => return Err("mirror join".into()),
+                Step::StepRoundTrip => {
+                    // Only the STEP output of the preceding PartUp call may
+                    // be read. Never recreate the stock in this program.
+                    if i + 1 != steps.len() {
+                        return Err("mid-chain STEP handoff".into());
+                    }
+                    let before = if i == 0 {
+                        "base.part".into()
+                    } else {
+                        format!("step-{i:02}.part")
+                    };
+                    self.round_trip
+                        .insert(format!("step-{:02}.part", i + 1), before);
+                    d = Document::default();
+                    d.input()
+                }
+            };
+            self.add(&format!("step-{:02}", i + 1), d.clone());
+        }
+        Ok(())
+    }
+
+    fn render(&mut self, c: &Case) -> Result<()> {
+        let x = &c.exact;
+        let mut d = Document::default();
+        if x.fixture.is_some() {
+            return self.read_step(c);
+        }
+        if x.itself {
+            self.request = "self booleans".into();
+            let a = self.shape(&mut d, &c.a, true)?;
+            self.add("a", d.clone());
+            for op in [Op::Union, Op::Intersection, Op::Difference] {
+                let mut one = d.clone();
+                one.boolean(op, &a, &a);
+                self.add(op.word(), one);
+            }
+            return Ok(());
+        }
+        if let Some(sew) = &x.sew {
+            let Shape::Prim(p) = &c.a else {
+                panic!("expected sewing input")
+            };
+            let text = step::loose(p, &sew.gaps, &sew.flipped).expect("upstream sewing fixture");
+            self.files.insert("input.step".into(), text);
+            return self.unsupported("sew");
+        }
+        // Springcraft builds operand A only, then queries the exported solid.
+        // The point list and expected bounds stay exclusively in the judge.
+        if x.curvature.is_some() {
+            self.request = "curvature".into();
+            self.shape(&mut d, &c.a, true)?;
+            self.add("a", d);
+            return Ok(());
+        }
+        if !x.closest.is_empty() || x.bbox.is_some() || !x.sides.is_empty() {
+            self.request = if !x.closest.is_empty() {
+                "closest"
+            } else if x.bbox.is_some() {
+                "bounding_box"
+            } else {
+                "classify"
+            }
+            .into();
+            self.shape(&mut d, &c.a, true)?;
+            self.add("a", d);
+            return Ok(());
+        }
+        for (active, op) in [
+            (x.split.is_some(), "split"),
+            (x.section.is_some(), "section"),
+            (x.drawing.is_some(), "project"),
+            (x.display.is_some(), "display"),
+        ] {
+            if active {
+                return self.unsupported(op);
+            }
+        }
+        if let Some(steps) = &x.chain {
+            return self.chain(c, steps);
+        }
+        if let Some(f) = &c.feature {
+            self.request = f.act.word().into();
+            let base = self.shape(&mut d, &c.a, true)?;
+            self.add("base", d.clone());
+            d.edit(&base, f)?;
+            self.add("edit", d);
+            return Ok(());
+        }
+        if x.assembly.is_some() {
+            return self.unsupported("assembly");
+        }
+        if let Some(m) = &x.many {
+            return self.unsupported(if m.target.is_some() {
+                "difference_all"
+            } else {
+                "union_all"
+            });
+        }
+        if x.mirror.is_some() {
+            return self.unsupported("mirror join");
+        }
+        if let Some(n) = &x.normals {
+            self.request = "normal".into();
+            let a = self.shape(&mut d, &c.a, true)?;
+            if let Some(op) = n.op {
+                self.add("a", d.clone());
+                let mut right = Document::default();
+                self.shape(&mut right, &c.b, true)?;
+                self.add("b", right);
+                let b = self.shape(&mut d, &c.b, true)?;
+                d.boolean(op, &a, &b);
+            }
+            self.add("solid", d);
+            return Ok(());
+        }
+        if let Some(l) = &x.loft {
+            self.request = "loft_through".into();
+            assert_eq!(l.profiles.len(), l.heights.len());
+            let sections = l
+                .profiles
+                .iter()
+                .zip(l.heights.iter().copied())
+                .collect::<Vec<_>>();
+            d.loft(&l.frame, &sections)?;
+            self.add("loft", d);
+            return Ok(());
+        }
+        if c.nist.is_some() || c.step {
+            return self.read_step(c);
+        }
+        if c.matrix.is_some() {
+            return self.unsupported(if c.family == "stretches" {
+                "affine"
+            } else {
+                "transform"
+            });
+        }
+        if c.refuse {
+            self.request = "make".into();
+            if let Shape::Prim(p) = &c.a {
+                crate::partdown::check_raw_profile(p)?;
+            }
+            self.shape(&mut d, &c.a, false)?;
+            self.add("make", d);
+            return Ok(());
+        }
+        self.booleans(c)
+    }
+
+    pub fn make(c: &Case) -> (Self, Value) {
+        static LEGACY: std::sync::OnceLock<std::collections::BTreeSet<&str>> =
+            std::sync::OnceLock::new();
+        let legacy = LEGACY.get_or_init(|| {
+            include_str!("../evidence/discovery/syntax-audit/legacy-cylinder-inputs.ids")
+                .lines()
+                .collect()
+        });
+        let mut e = Self {
+            legacy_cylinders: legacy.contains(c.id.as_str()),
+            ..Self::default()
+        };
+        let error = e.render(c).err();
+        assert!(!e.request.is_empty());
+        let mut info = json!({"id":c.id,"family":c.family,"test":c.test,"request":e.request,"round_trip":e.round_trip,
+            "unsupported":error,"programs_and_springcraft_alternatives":e.programs,"external_input":e.source});
+        if let Some((origin, normal)) = c.exact.split {
+            info["requested_plane"] = json!({"origin":origin,"normal":normal});
+        }
+        e.files.insert(
+            "index.json".into(),
+            serde_json::to_string_pretty(&info).unwrap() + "\n",
+        );
+        (e, info)
+    }
+}
+
+pub fn export(cases: &[Case], root: &Path) -> std::io::Result<()> {
+    fs::create_dir(root)?;
+    let mut manifest = String::from("id,family,request,programs,unsupported\n");
+    let mut covered = 0;
+    let mut programs = 0;
+    let mut reasons = BTreeMap::new();
+    for c in cases {
+        let (entry, meta) = Entry::make(c);
+        let folder = root.join("cases").join(&c.id);
+        fs::create_dir_all(&folder)?;
+        let reason = meta["unsupported"].as_str().unwrap_or("");
+        if reason.is_empty() {
+            assert!(!entry.programs.is_empty());
+            covered += 1;
+        } else {
+            *reasons.entry(reason.to_owned()).or_insert(0usize) += 1;
+        }
+        programs += entry.programs.len();
+        for (name, text) in entry.files {
+            fs::write(folder.join(name), text)?;
+        }
+        let row = format!(
+            "{},{},{},{},{}\n",
+            c.id,
+            c.family,
+            entry.request,
+            entry.programs.len(),
+            reason
+        );
+        assert_eq!(row.matches(',').count(), 4);
+        manifest.push_str(&row);
+    }
+    fs::write(root.join("inventory.csv"), manifest)?;
+    println!(
+        "{} IDs, {covered} with primary programs, {programs} files including partial inputs",
+        cases.len()
+    );
+    for (reason, count) in reasons {
+        println!("{count:4} {reason}");
+    }
+    Ok(())
+}

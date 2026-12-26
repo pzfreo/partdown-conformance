@@ -1,0 +1,132 @@
+partdown 2
+part "Springcraft" {
+  sketch plan0_0 on place(origin: [-7.986481964272128, 0.2611703130342605, 29.545322037936284], z: [-0.4655660553943006, 0.88394531632347, 0.043461774174457624], x: [0.8850131344023042, 0.4650043237865801, 0.02286330674234052]) {
+    loop0_0_0 = path([0, 0], line([40, 0]), line([40, 40]), line([0, 40]))
+  }
+  solid0 = extrude(plan0_0, 40)
+  sketch plan1_0 on xy(0) {
+    loop1_0_0 = path([0, 0], line([20, 0]), line([20, 20]), line([0, 20]))
+  }
+  solid1 = extrude(plan1_0, 20)
+  sketch plan2_0 on place(origin: [16.244546725791967, 8.57603634965982, 10.10899272690624], z: [-0, -1, -0], x: [1, 0, 0]) {
+    loop2_0_0 = path([0, -1.6897102630248917], arc([0, 1.6897102630248917], through: [1.6897102630248917, 0]))
+  }
+  solid2 = revolve(plan2_0, axis: y, at: 0)
+  solid3 = difference(solid1, solid2)
+  sketch plan4_0 on place(origin: [9.946775488219314, 10.701689927124733, 1.1084707008691952], z: [-0, -1, -0], x: [1, 0, 0]) {
+    loop4_0_0 = path([0, -2.474691086504094], arc([0, 2.474691086504094], through: [2.474691086504094, 0]))
+  }
+  solid4 = revolve(plan4_0, axis: y, at: 0)
+  solid5 = difference(solid3, solid4)
+  sketch plan6_0 on place(origin: [15.240894368863495, 1.3425744998047495, 6.799042384117633], z: [-0, -1, -0], x: [1, 0, 0]) {
+    loop6_0_0 = path([0, -1.6938148792420868], arc([0, 1.6938148792420868], through: [1.6938148792420868, 0]))
+  }
+  solid6 = revolve(plan6_0, axis: y, at: 0)
+  solid7 = difference(solid5, solid6)
+  sketch plan8_0 on place(origin: [-0.5842128569417226, 6.708000265769345, 6.045515321046407], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop8_0_0 = path([0, 0], line([2.7146141983812004, 0]), line([2.7146141983812004, 2.7146141983811996]), line([0, 2.7146141983811996]))
+  }
+  solid8 = extrude(plan8_0, 2.7146141983812004)
+  solid9 = difference(solid7, solid8)
+  sketch plan10_0 on place(origin: [11.81353630149406, 2.6935173927106106, 5.0051147083978105], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop10_0_0 = path([0, 0], line([2.240706542583382, 0]), line([2.240706542583382, 2.240706542583381]), line([0, 2.240706542583381]))
+  }
+  solid10 = extrude(plan10_0, 2.2407065425833803)
+  solid11 = union(solid9, solid10)
+  sketch plan12_0 on place(origin: [13.66297806817192, 3.2908470714312332, 15.389889267789798], z: [-0, -1, -0], x: [1, 0, 0]) {
+    loop12_0_0 = path([0, -0.706399276403249], arc([0, 0.706399276403249], through: [0.706399276403249, 0]))
+  }
+  solid12 = revolve(plan12_0, axis: y, at: 0)
+  solid13 = union(solid11, solid12)
+  sketch plan14_0 on place(origin: [6.553150563907368, 18.64159745316215, 14.272658705539413], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop14_0_0 = circle(r: 1.3693724232879094, center: [0, 0])
+  }
+  solid14 = extrude(plan14_0, 2.738744846575819)
+  solid15 = difference(solid13, solid14)
+  sketch plan16_0 on place(origin: [11.651827687683742, 17.466280289722146, 6.268248961512208], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop16_0_0 = path([0, 0], line([2.2588790762556243, 0]), line([2.2588790762556243, 2.2588790762556243]), line([0, 2.2588790762556243]))
+  }
+  solid16 = extrude(plan16_0, 2.2588790762556243)
+  solid17 = difference(solid15, solid16)
+  sketch plan18_0 on place(origin: [7.196395526140073, 8.969047108131537, 6.217791576951658], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop18_0_0 = path([0, 0], line([3.2291677936798777, 0]), line([3.2291677936798777, 3.2291677936798777]), line([0, 3.2291677936798777]))
+  }
+  solid18 = extrude(plan18_0, 3.2291677936798777)
+  solid19 = union(solid17, solid18)
+  sketch plan20_0 on place(origin: [2.702029153610257, 1.7215180615648706, 14.429517888068267], z: [-0, -1, -0], x: [1, 0, 0]) {
+    loop20_0_0 = path([0, -2.204829913226126], arc([0, 2.204829913226126], through: [2.204829913226126, 0]))
+  }
+  solid20 = revolve(plan20_0, axis: y, at: 0)
+  solid21 = union(solid19, solid20)
+  sketch plan22_0 on place(origin: [12.256651495315165, 2.4002746082514843, 12.700473553468656], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop22_0_0 = path([0, 0], line([4.0537049274239685, 0]), line([4.0537049274239685, 4.0537049274239685]), line([0, 4.0537049274239685]))
+  }
+  solid22 = extrude(plan22_0, 4.05370492742397)
+  solid23 = difference(solid21, solid22)
+  sketch plan24_0 on place(origin: [11.606957244762306, -0.2748442715139561, 2.690911183162071], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop24_0_0 = path([0, 0], line([2.740375980802124, 0]), line([2.740375980802124, 2.7403759808021224]), line([0, 2.7403759808021224]))
+  }
+  solid24 = extrude(plan24_0, 2.7403759808021224)
+  solid25 = union(solid23, solid24)
+  sketch plan26_0 on place(origin: [5.404572307622129, 17.324104917106304, 18.115690721317332], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop26_0_0 = circle(r: 2.31322631911024, center: [0, 0])
+  }
+  solid26 = extrude(plan26_0, 4.62645263822048)
+  solid27 = difference(solid25, solid26)
+  sketch plan28_0 on place(origin: [9.67753969522292, 6.907106980473983, 10.363631824308916], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop28_0_0 = circle(r: 1.8150134309061785, center: [0, 0])
+  }
+  solid28 = extrude(plan28_0, 3.630026861812357)
+  solid29 = difference(solid27, solid28)
+  sketch plan30_0 on place(origin: [16.663453275185375, 2.112708056513515, 9.83788784095361], z: [-0, -1, -0], x: [1, 0, 0]) {
+    loop30_0_0 = path([0, -0.8990219384114042], arc([0, 0.8990219384114042], through: [0.8990219384114042, 0]))
+  }
+  solid30 = revolve(plan30_0, axis: y, at: 0)
+  solid31 = difference(solid29, solid30)
+  sketch plan32_0 on place(origin: [10.964481323667199, 6.583784898814276, 10.758869418618762], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop32_0_0 = path([0, 0], line([4.563443934652405, 0]), line([4.563443934652405, 4.563443934652405]), line([0, 4.563443934652405]))
+  }
+  solid32 = extrude(plan32_0, 4.563443934652405)
+  solid33 = difference(solid31, solid32)
+  sketch plan34_0 on place(origin: [10.33379596797775, 12.391700854051301, 2.1274546635564393], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop34_0_0 = path([0, 0], line([4.160671333652619, 0]), line([4.160671333652619, 4.160671333652623]), line([0, 4.160671333652623]))
+  }
+  solid34 = extrude(plan34_0, 4.160671333652621)
+  solid35 = difference(solid33, solid34)
+  sketch plan36_0 on place(origin: [1.0307223047625835, 16.42248622778969, 9.178758451043247], z: [-0, -1, -0], x: [1, 0, 0]) {
+    loop36_0_0 = path([0, -2.4759155918417575], arc([0, 2.4759155918417575], through: [2.4759155918417575, 0]))
+  }
+  solid36 = revolve(plan36_0, axis: y, at: 0)
+  solid37 = union(solid35, solid36)
+  sketch plan38_0 on place(origin: [1.979531902799021, 13.113908011798092, 4.213657820326073], z: [-0, -1, -0], x: [1, 0, 0]) {
+    loop38_0_0 = path([0, -0.9067047890840378], arc([0, 0.9067047890840378], through: [0.9067047890840378, 0]))
+  }
+  solid38 = revolve(plan38_0, axis: y, at: 0)
+  solid39 = union(solid37, solid38)
+  sketch plan40_0 on place(origin: [9.130824201697102, 14.390896159139539, 10.82579618657559], z: [-0, -1, -0], x: [1, 0, 0]) {
+    loop40_0_0 = path([0, -2.168327782627191], arc([0, 2.168327782627191], through: [2.168327782627191, 0]))
+  }
+  solid40 = revolve(plan40_0, axis: y, at: 0)
+  solid41 = difference(solid39, solid40)
+  sketch plan42_0 on place(origin: [18.251938592373552, 16.144269686966194, 12.918801611573434], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop42_0_0 = circle(r: 0.9203340603025711, center: [0, 0])
+  }
+  solid42 = extrude(plan42_0, 1.8406681206051423)
+  solid43 = union(solid41, solid42)
+  sketch plan44_0 on place(origin: [17.24937915869545, 3.19333159936112, 6.474837664062861], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop44_0_0 = circle(r: 1.818693017036686, center: [0, 0])
+  }
+  solid44 = extrude(plan44_0, 3.637386034073372)
+  solid45 = union(solid43, solid44)
+  sketch plan46_0 on place(origin: [15.63016067245292, 19.842859421111076, 17.51334745338181], z: [-0, -1, -0], x: [1, 0, 0]) {
+    loop46_0_0 = path([0, -1.619960424846888], arc([0, 1.619960424846888], through: [1.619960424846888, 0]))
+  }
+  solid46 = revolve(plan46_0, axis: y, at: 0)
+  solid47 = union(solid45, solid46)
+  sketch plan48_0 on place(origin: [0.4685845891157059, 3.789941358875461, 17.585497960560865], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop48_0_0 = path([0, 0], line([3.8747323923902903, 0]), line([3.8747323923902903, 3.8747323923902894]), line([0, 3.8747323923902894]))
+  }
+  solid48 = extrude(plan48_0, 3.8747323923902925)
+  solid49 = difference(solid47, solid48)
+  solid50 = intersection(solid0, solid49)
+}

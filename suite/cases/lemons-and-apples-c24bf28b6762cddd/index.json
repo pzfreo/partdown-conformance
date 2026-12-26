@@ -1,85 +1,33 @@
 {
-  "case": "lemons-and-apples-c24bf28b6762cddd",
-  "steps": [
-    {
-      "request": "3fb6e7542bb26754f7574668eea2f7045725d8b3ad2bbc4d30239bfb63a710ed",
-      "op": "revolve",
-      "file": "01-revolve.part"
-    },
-    {
-      "request": "0ef101df4ba457510afab593232cba478094a577916a650560349bf429d74c96",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "e5a90cda35c16912ed481815307fdea0e93f7fee9b0294a14bee226dc7371339",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "4db1a689de655ea5c68e399f3a8821902b343a6eec428e6a4b213d8a36baaf84",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "0145c33a31bf42998827a4f74042be3b7c5bc486a19a88e00aebe222604a3444",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "b523548248a03e4a578d5a534909b50fa82f900c2bacc188ed312fbb86698903",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "1dacd91277072713536cb3f52763f9bc80e37b02365a97911cf532566483c903",
-      "op": "difference",
-      "file": "07-difference.part"
-    },
-    {
-      "request": "b40da38b09eb48428d8fce295e7260c13bbcabbcb2fa2cc4175b335bfa1fdd2b",
-      "op": "revolve",
-      "file": "08-revolve.part"
-    },
-    {
-      "request": "2ba21f7cf88fbca7d4d6843fc51484545b9f685ce92faf660771b5861b565dec",
-      "op": "box",
-      "file": "09-box.part"
-    },
-    {
-      "request": "bd8d31d1163b8496ea107fe66fe700cb8f30e3053adb9a74f0398bc6ca9c6292",
-      "op": "intersection",
-      "file": "10-intersection.part"
-    },
-    {
-      "request": "4db1a689de655ea5c68e399f3a8821902b343a6eec428e6a4b213d8a36baaf84",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "e5a90cda35c16912ed481815307fdea0e93f7fee9b0294a14bee226dc7371339",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "4db1a689de655ea5c68e399f3a8821902b343a6eec428e6a4b213d8a36baaf84",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "b40da38b09eb48428d8fce295e7260c13bbcabbcb2fa2cc4175b335bfa1fdd2b",
-      "op": "revolve",
-      "file": "08-revolve.part"
-    },
-    {
-      "request": "2ba21f7cf88fbca7d4d6843fc51484545b9f685ce92faf660771b5861b565dec",
-      "op": "box",
-      "file": "09-box.part"
-    },
-    {
-      "request": "4db1a689de655ea5c68e399f3a8821902b343a6eec428e6a4b213d8a36baaf84",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    }
-  ]
+  "external_input": null,
+  "family": "lemons-and-apples",
+  "id": "lemons-and-apples-c24bf28b6762cddd",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [],
+    "b.part": [
+      "box -> extrude"
+    ],
+    "difference.part": [
+      "box -> extrude"
+    ],
+    "intersection.part": [
+      "box -> extrude"
+    ],
+    "moved-intersection.part": [
+      "box -> extrude"
+    ],
+    "reverse-difference.part": [
+      "box -> extrude"
+    ],
+    "reverse-intersection.part": [
+      "box -> extrude"
+    ],
+    "union.part": [
+      "box -> extrude"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "booleans/lemon-and-apple",
+  "unsupported": null
 }

@@ -1,0 +1,8 @@
+partdown 2
+part "Bored tray" {
+  sketch plan on xy {
+    plate = rect(16, 12) - circle(r: 2)
+  }
+  body = extrude(plan, 6)
+  tray = shell(open: body.near([5, 0, 6]), wall: 1)
+}

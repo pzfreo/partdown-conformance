@@ -1,85 +1,33 @@
 {
-  "case": "shaft-off-bore-559caea5666131f3",
-  "steps": [
-    {
-      "request": "adc613716895a815ce26f9c7eca08b2abafda58808b6cbce49ae3a754280dffb",
-      "op": "extrude",
-      "file": "01-extrude.part"
-    },
-    {
-      "request": "b594a9b0a6f64559352d319463bb033089c96f0a6c2db7c552515b717c32381b",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "5ae43bb1f3760ad8b6e3f2072895d8ded7c2c3f5ff2109d04583c2e91c1364c9",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "3b3b39f5159c1c6bdd7f06a85d572599d5e64731de05c0b67a148590cca49f60",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "bf3c657a8a0f7b718ca00e3c089902fa7d44535d827470e49d8665d2e2706c43",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "0461de981768915c1c1b00fc22ae32187827a041c1ab022c8949bb8c4b4405d7",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "e52e23a2367bda742f89d9b478a9358dad5f94e35c9ed1631d2f83780e119bf8",
-      "op": "difference",
-      "file": "07-difference.part"
-    },
-    {
-      "request": "42da836d3d766599ef6e4e7b9efa374a0262484186750718b4d62b4197548ad9",
-      "op": "extrude",
-      "file": "08-extrude.part"
-    },
-    {
-      "request": "d27e0eab4495b1babcbc8291552afc67eb1b49d033052cd19221c355dbaee354",
-      "op": "cylinder",
-      "file": "09-cylinder.part"
-    },
-    {
-      "request": "4997a4b576c92cca55fd9050604bc795664c4ff92a0ef3b4ae5c746c32da5129",
-      "op": "intersection",
-      "file": "10-intersection.part"
-    },
-    {
-      "request": "3b3b39f5159c1c6bdd7f06a85d572599d5e64731de05c0b67a148590cca49f60",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "5ae43bb1f3760ad8b6e3f2072895d8ded7c2c3f5ff2109d04583c2e91c1364c9",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "3b3b39f5159c1c6bdd7f06a85d572599d5e64731de05c0b67a148590cca49f60",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "42da836d3d766599ef6e4e7b9efa374a0262484186750718b4d62b4197548ad9",
-      "op": "extrude",
-      "file": "08-extrude.part"
-    },
-    {
-      "request": "d27e0eab4495b1babcbc8291552afc67eb1b49d033052cd19221c355dbaee354",
-      "op": "cylinder",
-      "file": "09-cylinder.part"
-    },
-    {
-      "request": "3b3b39f5159c1c6bdd7f06a85d572599d5e64731de05c0b67a148590cca49f60",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    }
-  ]
+  "external_input": null,
+  "family": "shaft-off-bore",
+  "id": "shaft-off-bore-559caea5666131f3",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [],
+    "b.part": [
+      "cylinder -> extrude"
+    ],
+    "difference.part": [
+      "cylinder -> extrude"
+    ],
+    "intersection.part": [
+      "cylinder -> extrude"
+    ],
+    "moved-intersection.part": [
+      "cylinder -> extrude"
+    ],
+    "reverse-difference.part": [
+      "cylinder -> extrude"
+    ],
+    "reverse-intersection.part": [
+      "cylinder -> extrude"
+    ],
+    "union.part": [
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "booleans/tolerance/shaft-a-hair-off-its-bore-axis",
+  "unsupported": null
 }

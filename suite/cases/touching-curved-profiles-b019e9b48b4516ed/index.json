@@ -1,85 +1,33 @@
 {
-  "case": "touching-curved-profiles-b019e9b48b4516ed",
-  "steps": [
-    {
-      "request": "bbba8ed434523790957783b798560f64a805c198650d5aba0efeaaac5ae510b5",
-      "op": "extrude",
-      "file": "01-extrude.part"
-    },
-    {
-      "request": "eb6ce83e4745d46ebae5d0c6748bcd89afe49fd1a53a8c865d7f0368efcd37fc",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "99d48cc2f8de14b17a90edb1fa085d26b70ef49f9668a83dfc17085991272d43",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "400d15babec2cd418a62ff03d53eb0a1c9ac0eb055a77f43974ee46b375ed4fa",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "113bf8e089f8c1a321ed885019ef9a6768c74ca39196a508ea7587c0cb875fb4",
-      "op": "intersection",
-      "file": "05-intersection.part"
-    },
-    {
-      "request": "918087abbb452d32ddf4ad26d2bcbf34e1af852c00301722032c77e834f81ba1",
-      "op": "difference",
-      "file": "06-difference.part"
-    },
-    {
-      "request": "d546b87882369f49f8ea3a8732913943aa7cad69d059b7f7953e193916927aa7",
-      "op": "difference",
-      "file": "07-difference.part"
-    },
-    {
-      "request": "9afbda2d6edf9d0154c019006dffaba88adb209c36797339a350dd303eaf7cab",
-      "op": "extrude",
-      "file": "08-extrude.part"
-    },
-    {
-      "request": "6756a76dbc4e2af8e1ff3381bdf3b8b9e0c846df86000eb053fae22b388875d6",
-      "op": "cylinder",
-      "file": "09-cylinder.part"
-    },
-    {
-      "request": "25d088b1cbe02d434ddbe637ce38249682d00f96c0e749cd26fdfbb0034a14d7",
-      "op": "intersection",
-      "file": "10-intersection.part"
-    },
-    {
-      "request": "400d15babec2cd418a62ff03d53eb0a1c9ac0eb055a77f43974ee46b375ed4fa",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "99d48cc2f8de14b17a90edb1fa085d26b70ef49f9668a83dfc17085991272d43",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "400d15babec2cd418a62ff03d53eb0a1c9ac0eb055a77f43974ee46b375ed4fa",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "9afbda2d6edf9d0154c019006dffaba88adb209c36797339a350dd303eaf7cab",
-      "op": "extrude",
-      "file": "08-extrude.part"
-    },
-    {
-      "request": "6756a76dbc4e2af8e1ff3381bdf3b8b9e0c846df86000eb053fae22b388875d6",
-      "op": "cylinder",
-      "file": "09-cylinder.part"
-    },
-    {
-      "request": "400d15babec2cd418a62ff03d53eb0a1c9ac0eb055a77f43974ee46b375ed4fa",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    }
-  ]
+  "external_input": null,
+  "family": "touching-curved-profiles",
+  "id": "touching-curved-profiles-b019e9b48b4516ed",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [],
+    "b.part": [
+      "cylinder -> extrude"
+    ],
+    "difference.part": [
+      "cylinder -> extrude"
+    ],
+    "intersection.part": [
+      "cylinder -> extrude"
+    ],
+    "moved-intersection.part": [
+      "cylinder -> extrude"
+    ],
+    "reverse-difference.part": [
+      "cylinder -> extrude"
+    ],
+    "reverse-intersection.part": [
+      "cylinder -> extrude"
+    ],
+    "union.part": [
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "constructions/curved-profile-touching-itself",
+  "unsupported": null
 }

@@ -1,25 +1,19 @@
 {
-  "case": "fillet-square-hole-rim-in-a-ball-62bf789e61390f11",
-  "steps": [
-    {
-      "request": "866010cc65b60fa6fefee8ca1a8a45a5f9051ceb2cc22921fd06830197e99be1",
-      "op": "sphere",
-      "file": "01-sphere.part"
-    },
-    {
-      "request": "254a9cc2cf814588afa9b7549ef2414287793eceda8398df82553d6d85ca0cd4",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "d51d15e3abd8dd762a152a997c67f91d161506c8c73f569a8cccabf69f4483d7",
-      "op": "difference",
-      "file": "03-difference.part"
-    },
-    {
-      "request": "62151904d51a313db002ff72b885a8462143f52bca71721e1b174814eafa9ba1",
-      "op": "fillet",
-      "unsupported": "edge selection on a composite"
-    }
-  ]
+  "external_input": null,
+  "family": "fillet-square-hole-rim-in-a-ball",
+  "id": "fillet-square-hole-rim-in-a-ball-62bf789e61390f11",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "sphere -> revolve",
+      "box -> extrude"
+    ],
+    "step-01.part": [
+      "sphere -> revolve",
+      "box -> extrude"
+    ]
+  },
+  "request": "fillet",
+  "round_trip": {},
+  "test": "fillets/posts-on-a-ball",
+  "unsupported": null
 }

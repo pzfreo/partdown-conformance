@@ -1,0 +1,369 @@
+{
+  "calibration_ms": 429.107591,
+  "cases": [
+    {
+      "a": {
+        "angle": 6.283185307179586,
+        "frame": {
+          "origin": [
+            0.2798517431118057,
+            -0.5005429113229543,
+            -0.3180222339294194
+          ],
+          "x": [
+            0.9991134885669715,
+            0.04168842261786997,
+            0.005857677284572932
+          ],
+          "y": [
+            0.0,
+            0.1391440199891319,
+            -0.9902721553700601
+          ],
+          "z": [
+            -0.04209794488495055,
+            0.9893942677825145,
+            0.13902066722457396
+          ]
+        },
+        "kind": "revolve",
+        "profile": [
+          [
+            {
+              "arc": {
+                "center": [
+                  3.6802404769975348,
+                  0.0
+                ],
+                "radius": 3.6802404769975348,
+                "start": 0.0,
+                "sweep": 6.283185307179586
+              }
+            }
+          ]
+        ]
+      },
+      "asset": "0657d3d5971a77bd",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            2.348758044415203,
+            0.6143454225649935,
+            8.843189145657886
+          ],
+          "x": [
+            0.9995168058319325,
+            0.003064107365430225,
+            -0.030931635999154435
+          ],
+          "y": [
+            0.0,
+            -0.9951293136335086,
+            -0.09857813726837185
+          ],
+          "z": [
+            -0.031083031697874488,
+            0.09853050488734481,
+            -0.9946484729526879
+          ]
+        },
+        "height": 14.720961907990139,
+        "kind": "cylinder",
+        "radius": 2.1240381201940877
+      },
+      "checks": [
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a ∪ b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "a; volume off by -1.705e-12 of 7.607e-4 mm³ allowed; area off by -3.411e-13 of 5.347e-4 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.0007607037009525152,
+              "error": -1.7053025658242404e-12,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.0005347033981220652,
+              "error": -3.410605131648481e-13,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "b; volume off by -4.547e-13 of 7.607e-4 mm³ allowed; area off by 8.527e-14 of 2.248e-4 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.0007607037009525152,
+              "error": -4.547473508864641e-13,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.0002248097398320698,
+              "error": 8.526512829121202e-14,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B10",
+          "counts": [],
+          "detail": "a moments; first moment off by 2.802e-11 of 9.539e-3 mm⁴ allowed; second moment off by 4.115e-10 of 1.196e-1 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.009538510847544528,
+              "error": 2.802380549837835e-11,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.11960397862505467,
+              "error": 4.1154635255225003e-10,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B10",
+          "counts": [],
+          "detail": "b moments; first moment off by 7.958e-13 of 9.539e-3 mm⁴ allowed; second moment off by 3.638e-12 of 1.196e-1 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.009538510847544528,
+              "error": 7.958078640513122e-13,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 0.11960397862505467,
+              "error": 3.637978807091713e-12,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": true,
+      "family": "horn-tori",
+      "id": "horn-tori-2be847034ea1a56e",
+      "interop": null,
+      "kind": "exact",
+      "ops": [
+        {
+          "area": 534.7023981220649,
+          "centroid": [
+            0.2798517431117782,
+            -0.5005429113229543,
+            -0.3180222339294193
+          ],
+          "ms": 1.6981089999999999,
+          "op": "a",
+          "outcome": "done",
+          "volume": 983.9167043582357
+        },
+        {
+          "area": 224.8087398320699,
+          "centroid": [
+            2.119971981610573,
+            1.3395773271758131,
+            1.5220980045693469
+          ],
+          "ms": 2.5548900000000003,
+          "op": "b",
+          "outcome": "done",
+          "volume": 208.64629402215633
+        },
+        {
+          "area": 579.7156215033085,
+          "centroid": [
+            0.38605501541439263,
+            -0.38504920667838666,
+            -0.010494474585416238
+          ],
+          "ms": 1327.815905,
+          "op": "a ∪ b",
+          "outcome": "done",
+          "volume": 1041.5989711210566
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 60002.873302,
+          "op": "a ∩ b",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.13684600000000002,
+          "op": "b ∩ a",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.005929,
+          "op": "a ∖ b",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.005499,
+          "op": "b ∖ a",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.455437,
+          "op": "moved a ∩ moved b",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.005879,
+          "op": "a ∩ b again",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "op": "raycast",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.008653,
+          "op": "classify a ∩ b",
+          "outcome": "timeout"
+        }
+      ],
+      "outcome": "timeout",
+      "result": "timeout",
+      "step_ms": null,
+      "test": "constructions/horn-torus-by-revolve",
+      "time_ms": 61335.56044899999,
+      "why": "a ∩ b: \"intersection\" took longer than 60s"
+    }
+  ],
+  "contract": "3.1.1",
+  "environment": {
+    "arch": "x86_64",
+    "cores": 4,
+    "os": "linux",
+    "threads": 1
+  },
+  "format": 1,
+  "kernel": {
+    "configuration": "Compiler benchmark, independent STEP measurements. 1e-7 mm is the judge target. PartUp CLI defaults, internal tolerance unknown. STEP input enabled: false",
+    "name": "Partdown 2 / PartUp CLI / OCCT second opinion",
+    "tolerance": 1e-7,
+    "version": "partup 0.2.5 / OCCT 7.8.1 (Gauss-Kronrod)"
+  },
+  "stand_ins": {
+    "box": "extrude",
+    "cone": "revolve",
+    "cylinder": "extrude",
+    "sphere": "revolve",
+    "torus": "revolve"
+  },
+  "started_unix": 1798243864,
+  "suite": "3.1.1",
+  "time_limit_ms": 60000.0,
+  "tolerance": 1e-7,
+  "unix": 1798243932,
+  "unsupported": [
+    "box",
+    "cylinder",
+    "sphere",
+    "torus",
+    "cone",
+    "sweep_path",
+    "slab",
+    "union_all",
+    "difference_all",
+    "fillet_radii",
+    "fillet_variable",
+    "fillet_conic",
+    "fillet_g2",
+    "fillet_setback",
+    "fillet_setback_g2",
+    "fillet_faces",
+    "full_round",
+    "chamfer_two",
+    "chamfer_distances",
+    "offset",
+    "offset_faces",
+    "delete_faces",
+    "move_faces",
+    "thicken",
+    "draft",
+    "sew",
+    "read_step",
+    "curvature",
+    "distance",
+    "interference",
+    "betti",
+    "section_area",
+    "section",
+    "project",
+    "split",
+    "mesh",
+    "display",
+    "transform",
+    "affine"
+  ],
+  "wall_ms": 68197.527372
+}

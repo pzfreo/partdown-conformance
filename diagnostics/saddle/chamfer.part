@@ -1,9 +1,0 @@
-partdown 2
-part "Change in slope" {
-  sketch low on yz(0) { a = polygon([[-6,0],[6,0],[6,8],[-6,8]]) }
-  sketch high on yz(10) { b = polygon([[-6,0],[6,0],[6,10],[-6,6]]) }
-  wedge = loft([low,high])
-  sketch far on yz(-10) { profile = rect(12,8,center:[0,4]) }
-  base = extrude(far,10)
-  finish = chamfer(edges(near: [0,-4,8]),1)
-}

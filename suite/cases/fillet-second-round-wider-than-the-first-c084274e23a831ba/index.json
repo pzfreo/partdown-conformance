@@ -1,15 +1,20 @@
 {
-  "case": "fillet-second-round-wider-than-the-first-c084274e23a831ba",
-  "steps": [
-    {
-      "request": "e07344e26bfad295de5565d1d8543d405c867087193947c085838496c2188edd",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "a219639956b769f35eac47a92b7b074d964a78a7a3de0121422d985062cf6102",
-      "op": "fillet",
-      "unsupported": "no vertical edges"
-    }
-  ]
+  "external_input": null,
+  "family": "fillet-second-round-wider-than-the-first",
+  "id": "fillet-second-round-wider-than-the-first-c084274e23a831ba",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude"
+    ],
+    "step-01.part": [
+      "box -> extrude"
+    ],
+    "step-02.part": [
+      "box -> extrude"
+    ]
+  },
+  "request": "fillet + fillet",
+  "round_trip": {},
+  "test": "fillets/two-calls-at-a-sharp-corner",
+  "unsupported": null
 }

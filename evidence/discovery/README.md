@@ -4,6 +4,8 @@ See also the [December edit and STEP import evidence](edits/README.md).
 
 [25 December follow-up](dec25/README.md)
 
+[26 December public sources and paired skin measurements](dec26/README.md)
+
 [Repository snapshots](snapshots.csv) · [Added paths](additions.csv) ·
 [Partdown 2 leads](candidates.csv) · [Three published pairs](pairs.csv)
 
@@ -94,7 +96,7 @@ No official Partdown 3 release date was located in the public search.
 
 ## Follow-up on planar profiles
 
-The [ellipse diagnostic](../../diagnostics/ellipse/issue.md) records
+The ellipse diagnostic (archive `842f41482:diagnostics/ellipse/issue.md`) records
 independent use of a centred extrusion and a dimensioned ring. The
 ring's specified axial clearance and band width support full width and
 height arguments. This still leaves weighted partial arcs open.
@@ -105,7 +107,7 @@ identifier-plus-colon arguments inside balanced `spline(...)` calls
 found only `smooth:` (22 occurrences). There was no explicit knot
 vector, degree, weight or control-point keyword. This lexical check
 cannot determine what a positional point list means. The
-[original path test](../../diagnostics/spline-path/issue.md) isolates
+original path test (archive `842f41482:diagnostics/spline-path/issue.md`) isolates
 the parser failure without choosing a basis for curved segments.
 The two examples in each diagnostic link to the precise source lines
 and include snapshot dates and repository licence information. Neither
@@ -119,12 +121,12 @@ named interpolation argument was present. In 27 files, 50 sweep
 calls included a bend argument and four included a helix. None
 specified twist. A single bend radius does not establish a way to
 control two different radii on adjoining turns. See the independent
-[waist control](../../diagnostics/loft/README.md) for the separate
+waist control (archive `842f41482:diagnostics/loft/README.md`) for the separate
 question of smoothness through circular sections.
 
 A review of the 176 fillet candidates located explicit feature pairs
 with a concavity filter in mounting hardware and an unfiltered pair
-of port cuts in a cylinder head. The [pedestal reproduction](../../diagnostics/feature-pair/issue.md)
+of port cuts in a cylinder head. The pedestal reproduction (archive `842f41482:diagnostics/feature-pair/issue.md`)
 contains the three links and their provenance. These designs select
 edges by feature identity. No coordinate selector is inferred.
 

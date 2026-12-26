@@ -1,110 +1,23 @@
 {
-  "case": "part-machined-t-slot-plate-ffb671d042460da4",
-  "steps": [
-    {
-      "request": "4ce00bbbe6b2beab3ec4270e1c14834a35160fcc70095687f14f16b0ee5565bd",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "0529b99367b9dd2c9cb1652e13211b3c12e26c1a22d586b21d5cd9c2accddf1e",
-      "op": "extrude",
-      "file": "02-extrude.part"
-    },
-    {
-      "request": "82f9e32cd7dd1dbf318bdd2ab67218c21255a5dae535ebdddcee8ed3d46aa2a0",
-      "op": "extrude",
-      "file": "03-extrude.part"
-    },
-    {
-      "request": "2dbecda2a8740d4b6af95fd08d69e0ef71a402bd632a476933f548bb7be60719",
-      "op": "union",
-      "file": "04-union.part"
-    },
-    {
-      "request": "1325ece757afed1551a883a7ce8c45d07f6f09be174bf21011778104239cbf2a",
-      "op": "difference",
-      "file": "05-difference.part"
-    },
-    {
-      "request": "28cbe7f0bd5f26754dfb1e9fec906ba63afb405d97a0bd9dbd008cbb228afc7d",
-      "op": "cylinder",
-      "file": "06-cylinder.part"
-    },
-    {
-      "request": "6ef8e5edd456067676e40b515d9658f11f5efb9d77e48daf8e8390f62660f66d",
-      "op": "cylinder",
-      "file": "07-cylinder.part"
-    },
-    {
-      "request": "c34c74a56ea8fb12a1486f9547006e27d734c2c15085b5a543bbf366085cee8c",
-      "op": "union",
-      "file": "08-union.part"
-    },
-    {
-      "request": "50b249338a3675895a7ff83c5ed87b9f33a4647d15acf74a13b76ed447474108",
-      "op": "cylinder",
-      "file": "09-cylinder.part"
-    },
-    {
-      "request": "5ed99231bb8c13163ae4662fafcbfab1982c59471b4ed4fc6bb30305b330907d",
-      "op": "union",
-      "file": "10-union.part"
-    },
-    {
-      "request": "3262f4660550afb170aa9683150e73799a4bd5363861dcd4c5042c99eae302c9",
-      "op": "cylinder",
-      "file": "11-cylinder.part"
-    },
-    {
-      "request": "8e7a539ab437c24f8eaedaa8d3c385d46332faeb6c89474edf9fb587bb6cde71",
-      "op": "union",
-      "file": "12-union.part"
-    },
-    {
-      "request": "1d02678fa829ac380ef6491f45e0c5164d2ae397aa147af4e0da7a1ed7dc8f1e",
-      "op": "difference",
-      "file": "13-difference.part"
-    },
-    {
-      "request": "7ae2dda8b240ed94a3fe5abd85e33af24d3167b566961e2bd0a81b767e5d2201",
-      "op": "cylinder",
-      "file": "14-cylinder.part"
-    },
-    {
-      "request": "0101ecb4fe7832b3f9730ab10265772ce7521681784030c708b801aa26000b4f",
-      "op": "cylinder",
-      "file": "15-cylinder.part"
-    },
-    {
-      "request": "bcc0ad93a97d6dd46ed2a23a9f22788a6457f6e37ea8f250c6b738bcdd2bc077",
-      "op": "union",
-      "file": "16-union.part"
-    },
-    {
-      "request": "ba26fd96c88ca6e1c0ce5a0555729e6e4532676dbf41953fb81501e6052031a2",
-      "op": "cylinder",
-      "file": "17-cylinder.part"
-    },
-    {
-      "request": "ed998e4dee1e98f8992d880a1d652beea904313d2eb9f2fea6a67c3e4d6e7777",
-      "op": "union",
-      "file": "18-union.part"
-    },
-    {
-      "request": "85c539f712da35f014f855c0ec04d564705f75ef299cba23054c3ff0f1705012",
-      "op": "cylinder",
-      "file": "19-cylinder.part"
-    },
-    {
-      "request": "6ef436847091e822f26027e7b7f0a15ee65a576d5446faefd23627f0d9a32e36",
-      "op": "union",
-      "file": "20-union.part"
-    },
-    {
-      "request": "6854efbc0671353fa8fa135596d1a75446e7b6dd1789a590da77c1166b8e6473",
-      "op": "difference",
-      "file": "21-difference.part"
-    }
-  ]
+  "external_input": null,
+  "family": "part-machined-t-slot-plate",
+  "id": "part-machined-t-slot-plate-ffb671d042460da4",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude"
+    ],
+    "step-01.part": [
+      "box -> extrude"
+    ],
+    "step-02.part": [
+      "box -> extrude"
+    ],
+    "step-03.part": [
+      "box -> extrude"
+    ]
+  },
+  "request": "difference + difference + difference",
+  "round_trip": {},
+  "test": "parts/machined/t-slot-plate",
+  "unsupported": null
 }

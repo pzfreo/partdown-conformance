@@ -1,12 +1,10 @@
 Partdown Conformance
 
-Cases and reference measurements translated from Springcraft's brep-conformance
-3.1.1 (MIT OR Apache-2.0), using the Apache-2.0 option. The translation
-maps supported operations to Partdown and derives additional checks from the
-source geometry and mathematical identities. The generator tracks unsupported
-operations separately. No original kernel results are used as expected answers.
+Case identifiers, generated inputs and STEP fixtures derive from Springcraft
+brep-conformance 3.1.1, MIT OR Apache-2.0, under the Apache-2.0 option.
 https://github.com/springcraft-ai/brep-conformance/tree/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269
+Inputs are serialized to Partdown 2 where directly expressible.
+The original Springcraft judge and contract are used without modifications.
 
-The independent STEP reader checks adapt the Apache-2.0 verifier from
-https://github.com/pzfreo/partup/tree/81d9c95876c685d38d56127f9c7ae8906a2676e9/verify
-to report total volume and area separately from the compiler.
+NIST PMI STEP files are provided separately by the National Institute of
+Standards and Technology. See upstream/nist/NOTICE for attribution and terms.

@@ -1,0 +1,9 @@
+partdown 2
+part "Cross drilled boss" {
+  plate = tube(along: [[0,0,-5],[0,0,0]], d: 32)
+  boss = tube(along: [[0,0,0],[0,0,12]], d: 20)
+  blank = union(plate,boss)
+  drill = tube(along: [[-14,0,4],[14,0,4]], d: 6)
+  bored = difference(blank,drill)
+  foot = fillet(edges(near: [0,10,0]), 2)
+}

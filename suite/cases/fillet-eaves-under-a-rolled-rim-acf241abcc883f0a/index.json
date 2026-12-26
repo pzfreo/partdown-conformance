@@ -1,30 +1,23 @@
 {
-  "case": "fillet-eaves-under-a-rolled-rim-acf241abcc883f0a",
-  "steps": [
-    {
-      "request": "20e60b4c457c497ae86eed0313faea4712199b488e07c436e6ac375605620b03",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "13bd2aa0c789c471a5848fd5b00eaa90946afd9ceec79f22b91fef522cfc7ff4",
-      "op": "extrude",
-      "file": "02-extrude.part"
-    },
-    {
-      "request": "edc267bf55b39ef0bb02d44b6d676d50a5c412e577ccf81d39eae1508ac897c0",
-      "op": "union",
-      "file": "03-union.part"
-    },
-    {
-      "request": "4726838c88955114992135c3f0a49948b422c0030cfad4d84d93d1eb7244dfef",
-      "op": "fillet",
-      "file": "04-fillet.part"
-    },
-    {
-      "request": "d99479797ea5fb45749c2920c9c9aee6a79694b0a6a8d137e21bafe68d9ff509",
-      "op": "fillet",
-      "unsupported": "mixed blend sizes"
-    }
-  ]
+  "external_input": null,
+  "family": "fillet-eaves-under-a-rolled-rim",
+  "id": "fillet-eaves-under-a-rolled-rim-acf241abcc883f0a",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude"
+    ],
+    "step-01.part": [
+      "box -> extrude"
+    ],
+    "step-02.part": [
+      "box -> extrude"
+    ],
+    "step-03.part": [
+      "box -> extrude"
+    ]
+  },
+  "request": "fillet + fillet + fillet",
+  "round_trip": {},
+  "test": "fillets/onto-an-earlier-round/prism",
+  "unsupported": null
 }

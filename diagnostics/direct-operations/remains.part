@@ -1,8 +1,0 @@
-partdown 2
-part "Clipped corner survives" {
-  sketch base on xy(1) {
-    clipped = path([0,0],line([10,0]),line([10,6]),line([8,8]),line([0,8]))
-    inset = offset(clipped,-1)
-  }
-  body = extrude(base,4)
-}

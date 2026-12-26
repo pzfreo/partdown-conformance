@@ -1,0 +1,32 @@
+partdown 2
+part "Springcraft" {
+  sketch plan0_0 on place(origin: [0, 0, -4], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop0_0_0 = path([5.773502691896258, 0], line([2.8867513459481295, 5]), line([-2.8867513459481278, 5.000000000000001]), line([-5.773502691896258, 0.000000000000000707050159149938]), line([-2.8867513459481318, -4.999999999999999]), line([2.886751345948125, -5.000000000000003]))
+  }
+  solid0 = extrude(plan0_0, 3.5)
+  sketch plan1_0 on place(origin: [0, 0, 0], z: [-0, -1, -0], x: [1, 0, 0]) {
+    loop1_0_0 = path([4.153589838486225, -4.2], line([6.773502691896258, -4.2]), line([6.773502691896258, -2.687392608830357]))
+  }
+  solid1 = revolve(plan1_0, axis: y, at: 0)
+  solid2 = difference(solid0, solid1)
+  solid3 = tube(along: [[0, 0, -0.5], [0, 0, 0]], d: 8.9)
+  solid4 = union(solid2, solid3)
+  sketch plan5_0 on place(origin: [0, 0, 0], z: [-0, -1, -0], x: [1, 0, 0]) {
+    loop5_0_0 = path([0, 0], line([3.6, 0]), arc([3, 0.6000000000000001], through: [3.1757359312880715, 0.17573593128807147]), line([3, 0.5]), line([2.458734122634726, 3]), line([2.458734122634726, 15.8]), line([2.258734122634726, 16]), line([0, 16]))
+  }
+  solid5 = revolve(plan5_0, axis: y, at: 0)
+  solid6 = union(solid4, solid5)
+  frame spindle7 = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  sketch plan7_0 on place(origin: [0, 0, 0], z: [-0, -1, -0], x: [1, 0, 0]) {
+    loop7_0_0 = path([2.358734122634726, -0.9327350269189625], line([3, -0.5625]), line([3, -0.4375]), line([2.358734122634726, -0.06726497308103746]))
+  }
+  solid7 = sweep(plan7_0, along: helix(pitch: 1, turns: 17.5, about: spindle7))
+  solid8 = tube(along: [[0, 0, 0.5], [0, 0, 16]], d: 8)
+  solid9 = intersection(solid7, solid8)
+  sketch plan10_0 on place(origin: [0, 0, 0], z: [-0, -1, -0], x: [1, 0, 0]) {
+    loop10_0_0 = path([0, -0.5], line([4, -0.5]), line([4, 14.258734122634726]), line([2.258734122634726, 16]), line([0, 16]))
+  }
+  solid10 = revolve(plan10_0, axis: y, at: 0)
+  solid11 = intersection(solid9, solid10)
+  solid12 = union(solid6, solid11)
+}

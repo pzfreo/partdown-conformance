@@ -1,55 +1,25 @@
 {
-  "case": "chain-rims-of-a-pattern-6c4e3109a7f4598e",
-  "steps": [
-    {
-      "request": "78b559ac0e73f94cf420d651fe399558d06f5a52332a62da89cc053ae6459ae2",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "62697c6c4ef31e76bd02773bb2d3681b777f60e14beec1246deaccae87464c96",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "18ecad8aabdb9843c7311b4a8269a2b6e04128abd4ca8d97f1b1d451c1fa557e",
-      "op": "difference",
-      "file": "03-difference.part"
-    },
-    {
-      "request": "2f054935d968b3fe73955fa997ee84899bdf45fae6a6458a735f018333393a37",
-      "op": "cylinder",
-      "file": "04-cylinder.part"
-    },
-    {
-      "request": "c18a4fcb06b350e4edf7a8f5cfd69dd61d3802a79f679c1b36f6a60651f13db5",
-      "op": "difference",
-      "file": "05-difference.part"
-    },
-    {
-      "request": "4b4962ab22110c66a7751678b9016a9cb90af60209ab1586c2a9758d7b2b7c5b",
-      "op": "cylinder",
-      "file": "06-cylinder.part"
-    },
-    {
-      "request": "fac30cf8eb5798d27c05721c841d11c1e2fcc2454a997226d21edec00853aed2",
-      "op": "difference",
-      "file": "07-difference.part"
-    },
-    {
-      "request": "aa149c3917d520b248c14e4d6921014aa89c50fa2e207ce1a7ed5cd26bb080da",
-      "op": "cylinder",
-      "file": "08-cylinder.part"
-    },
-    {
-      "request": "5d1d0d4a131fb0a94a4174df2f72383b34fe07f0f7ab6b512164ec3cadc8dc98",
-      "op": "difference",
-      "file": "09-difference.part"
-    },
-    {
-      "request": "342e25c748202472c7f0b5cab277904f77649c950d871af358fc19267adb80c3",
-      "op": "fillet",
-      "file": "10-fillet.part"
-    }
-  ]
+  "external_input": null,
+  "family": "chain-rims-of-a-pattern",
+  "id": "chain-rims-of-a-pattern-6c4e3109a7f4598e",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude",
+      "cylinder -> extrude",
+      "cylinder -> extrude",
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ],
+    "step-01.part": [
+      "box -> extrude",
+      "cylinder -> extrude",
+      "cylinder -> extrude",
+      "cylinder -> extrude",
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "fillet",
+  "round_trip": {},
+  "test": "fillets/rims-of-a-hole-pattern",
+  "unsupported": null
 }

@@ -1,20 +1,15 @@
 {
-  "case": "nearest-in-holes-193c29b3d6b566f0",
-  "steps": [
-    {
-      "request": "29687af342693165fffc9b05d01f098a05cce79652f72f41c3f782290455d543",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "cb988070f29237bec1a64aede74a302cc6b8ab0ecc8c2388a090ceb615f3f426",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "b44c08df57ea4023ce6eb9c8e38d3651f482104ffbd5cc41f4dd11aa76bb3338",
-      "op": "difference",
-      "file": "03-difference.part"
-    }
-  ]
+  "external_input": null,
+  "family": "nearest-in-holes",
+  "id": "nearest-in-holes-193c29b3d6b566f0",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "box -> extrude",
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "closest",
+  "round_trip": {},
+  "test": "queries/closest-point-in-a-hole",
+  "unsupported": null
 }

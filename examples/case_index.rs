@@ -1,0 +1,84 @@
+//! Join the latest recorded judge marks to reviews and separate fallback probes.
+use std::{collections::BTreeMap, fs};
+
+fn main() {
+    let probes = fs::read_to_string("pilots/v3/outcomes.csv").unwrap();
+    let mut fallback = BTreeMap::new();
+    for line in probes.lines().skip(1) {
+        let mut fields = line.split(',');
+        let id = fields.next().unwrap();
+        assert_eq!(fields.next(), Some("3"));
+        let compiler = fields.next().unwrap();
+        let stage = fields.next().unwrap();
+        let exit = fields.next().unwrap();
+        assert!(fallback
+            .insert(id, format!("{compiler} {stage} exit {exit}"))
+            .is_none());
+    }
+    let mut rows = BTreeMap::new();
+    for entry in fs::read_dir("results").unwrap() {
+        let dir = entry.unwrap().path();
+        if !dir.is_dir() {
+            continue;
+        }
+        let group = dir.strip_prefix("results").unwrap().display();
+        let mut marks = BTreeMap::new();
+        for file in ["record.json", "retest/record.json"] {
+            if !dir.join(file).exists() {
+                continue;
+            }
+            let data: serde_json::Value =
+                serde_json::from_slice(&fs::read(dir.join(file)).unwrap()).unwrap();
+            let version = data["kernel"]["version"].as_str().unwrap();
+            assert!(data["kernel"]["name"]
+                .as_str()
+                .unwrap()
+                .contains("Partdown 2"));
+            for case in data["cases"].as_array().unwrap() {
+                let id = case["id"].as_str().unwrap();
+                let old = marks.insert(
+                    id.to_owned(),
+                    (
+                        version.to_owned(),
+                        file,
+                        case["outcome"].as_str().unwrap().to_owned(),
+                    ),
+                );
+                assert_eq!(old.is_some(), file.starts_with("retest/"), "{id}");
+            }
+        }
+        let reviews = fs::read_to_string(dir.join("outcomes.csv")).unwrap();
+        for line in reviews.lines().skip(1) {
+            let fields: Vec<_> = line.split(',').collect();
+            let [id, judge, review, evidence] = fields[..] else {
+                panic!("{line}")
+            };
+            let (version, file, mark) = marks.remove(id).unwrap();
+            assert_eq!(judge, mark);
+            assert!(dir.join(evidence).is_file());
+            let review = if review.is_empty() {
+                "Under review"
+            } else {
+                review
+            };
+            let probe = fallback.remove(id).unwrap_or_default();
+            let row = format!(
+                "{id},2,{version},{judge},{review},{group}/{file},{group}/{evidence},{probe}"
+            );
+            assert_eq!(row.split(',').count(), 8);
+            assert!(rows.insert(id.to_owned(), row).is_none());
+        }
+        assert!(marks.is_empty());
+    }
+    assert!(fallback.is_empty());
+    println!("id,primary_language,worker,judge,review,record,evidence,v3_probe,family,request,programs,translation_gap");
+    for line in fs::read_to_string("suite/inventory.csv")
+        .unwrap()
+        .lines()
+        .skip(1)
+    {
+        let (id, details) = line.split_once(',').unwrap();
+        println!("{},{details}", rows.remove(id).unwrap());
+    }
+    assert!(rows.is_empty());
+}

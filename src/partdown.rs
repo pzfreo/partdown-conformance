@@ -1,0 +1,1015 @@
+//! Format the input of one Springcraft call at a time. No solver or STEP reader.
+use brep_conformance::{
+    generate::{Act, Feature},
+    model::{Frame, Op, Primitive, Shape},
+    profile::{Profile, Seg},
+};
+use std::f64::consts::TAU;
+use std::fmt::Write;
+
+pub type Result<T> = std::result::Result<T, String>;
+
+/// Raw constructor requests must preserve each boundary. Region
+/// subtraction can clip a protruding wire or discard an outside one.
+pub fn check_raw_profile(p: &Primitive) -> Result<()> {
+    if matches!(p, Primitive::Extrude { profile, .. } | Primitive::Revolve { profile, .. }
+        if profile.loops.len() > 1)
+    {
+        return Err("raw multi-loop constructor input".into());
+    }
+    Ok(())
+}
+
+fn vector<const N: usize>(v: [f64; N]) -> String {
+    format!("[{}]", v.map(|x| x.to_string()).join(", "))
+}
+
+// Recognise the complete analytic ellipse encoding used by Springcraft.
+// Check all four rational quarters bit for bit with the protocol's own
+// portable functions, including cyclic choices of the first quadrant.
+// No fit, tolerance or substitution for an individual conic segment.
+fn ellipse_axes(segs: &[Seg]) -> Option<[f64; 2]> {
+    use brep_protocol::portable::Portable;
+    use std::f64::consts::FRAC_PI_2;
+    if segs.len() != 4 {
+        return None;
+    }
+    let mut axes = [0.0_f64; 2];
+    for seg in segs {
+        let Seg::Conic { a, .. } = seg else {
+            return None;
+        };
+        for i in 0..2 {
+            axes[i] = axes[i].max(a[i].abs());
+        }
+    }
+    if axes.iter().any(|v| !v.is_finite() || *v <= 0.) {
+        return None;
+    }
+    let point = |t: f64| {
+        let (s, c) = t.psin_cos();
+        [axes[0] * c, axes[1] * s]
+    };
+    (0..4)
+        .any(|k| {
+            let first = FRAC_PI_2 * k as f64;
+            segs.iter().enumerate().all(|(i, seg)| {
+                let Seg::Conic { a, b, apex, w } = seg else {
+                    return false;
+                };
+                let t = first + FRAC_PI_2 * i as f64;
+                let end = t + FRAC_PI_2;
+                let weight = (0.5 * (end - t)).pcos();
+                *a == point(t)
+                    && *b == point(end)
+                    && *w == weight
+                    && *apex == point(0.5 * (t + end)).map(|x| x / weight)
+            })
+        })
+        .then_some(axes)
+}
+
+// Some inputs supply the cardinal points directly, with no trigonometric
+// roundoff. A quarter of an ellipse has tangent intersection at the
+// bounding rectangle corner and middle weight 1/sqrt(2).
+fn cardinal_ellipse(segs: &[Seg]) -> Option<String> {
+    use std::f64::consts::FRAC_1_SQRT_2;
+    if segs.len() != 4 {
+        return None;
+    }
+    for start in 0..4 {
+        let get = |i: usize| &segs[(start + i) % 4];
+        let [
+            Seg::Conic { a: [right, y], .. },
+            Seg::Conic { a: [x, top], .. },
+            Seg::Conic { a: [left, _], .. },
+            Seg::Conic { a: [_, bottom], .. },
+        ] = [get(0), get(1), get(2), get(3)]
+        else {
+            return None;
+        };
+        if !(left < x
+            && x < right
+            && bottom < y
+            && y < top
+            && right - x == x - left
+            && top - y == y - bottom)
+        {
+            continue;
+        }
+        let ends = [[*right, *y], [*x, *top], [*left, *y], [*x, *bottom]];
+        let corners = [
+            [*right, *top],
+            [*left, *top],
+            [*left, *bottom],
+            [*right, *bottom],
+        ];
+        if (0..4).all(|i| {
+            let Seg::Conic { a, b, apex, w } = get(i) else {
+                return false;
+            };
+            *a == ends[i] && *b == ends[(i + 1) % 4] && *apex == corners[i] && *w == FRAC_1_SQRT_2
+        }) {
+            return Some(format!(
+                "ellipse({}, {}, center: {})",
+                right - left,
+                top - bottom,
+                vector([*x, *y])
+            ));
+        }
+    }
+    None
+}
+
+// Two exact encodings used for Springcraft meridians. The rectangle
+// encodes the straight edges of the input sketch, never a solid edit.
+fn ellipse_meridian(segs: &[Seg]) -> Option<String> {
+    use brep_protocol::portable::Portable;
+    use std::f64::consts::{FRAC_1_SQRT_2, FRAC_PI_2, FRAC_PI_6};
+    let (a, c, low) = match segs {
+        [
+            Seg::Conic {
+                a: start,
+                apex: p,
+                b: equator,
+                w: u,
+            },
+            Seg::Conic {
+                a: next,
+                apex: q,
+                b: top,
+                w: v,
+            },
+            Seg::Line { a: end, b: base },
+        ] => {
+            let (a, c) = (equator[0], top[1]);
+            if *start != [0., -c]
+                || *p != [a, -c]
+                || *equator != [a, 0.]
+                || next != equator
+                || *q != [a, c]
+                || *top != [0., c]
+                || end != top
+                || base != start
+                || *u != FRAC_1_SQRT_2
+                || v != u
+            {
+                return None;
+            }
+            (a, c, -c)
+        }
+        [
+            Seg::Line { a: base, b: rim },
+            Seg::Conic {
+                a: start,
+                apex,
+                b: tip,
+                w,
+            },
+            Seg::Line { a: top, b: end },
+        ] => {
+            // Cap from latitude pi/6 to the pole. Recheck every conic
+            // parameter with the same portable functions as the request.
+            let c = top[1];
+            let middle = (FRAC_PI_6 + FRAC_PI_2) / 2.;
+            let weight = ((FRAC_PI_2 - FRAC_PI_6) / 2.).pcos();
+            // Recover the same scale from either the rim or tangent
+            // intersection. Division can lose the last bit. Only accept
+            // a candidate which reproduces every supplied value exactly.
+            let a = [
+                rim[0] / FRAC_PI_6.psin_cos().1,
+                apex[0] / (middle.pcos() / weight),
+            ]
+            .into_iter()
+            .find(|a| {
+                let point = |t: f64| {
+                    let (s, k) = t.psin_cos();
+                    [a * k, c * s]
+                };
+                *rim == point(FRAC_PI_6)
+                    && *tip == point(FRAC_PI_2)
+                    && *apex == point(middle).map(|x| x / weight)
+            })?;
+            if *base != [0., c / 2.]
+                || start != rim
+                || *w != weight
+                || *top != [0., c]
+                || end != base
+            {
+                return None;
+            }
+            (a, c, base[1])
+        }
+        _ => return None,
+    };
+    if !(a > 0. && c > 0. && a.is_finite() && c.is_finite()) {
+        return None;
+    }
+    if a == c {
+        // A circular meridian uses the usual three-point arcs. Retain
+        // both quarters and use the axis endpoints from the line.
+        let first = if low < 0. {
+            format!(
+                "arc({}, through: {})",
+                vector([a, 0.]),
+                vector(segs[0].eval(0.5).0)
+            )
+        } else {
+            let Seg::Line { b, .. } = segs[0] else {
+                return None;
+            };
+            format!("line({})", vector(b))
+        };
+        return Some(format!(
+            "path({}, {first}, arc({}, through: {}))",
+            vector([0., low]),
+            vector([0., c]),
+            vector(segs[1].eval(0.5).0)
+        ));
+    }
+    Some(format!(
+        "ellipse({}, {}) * rect({a}, {}, center: {})",
+        2. * a,
+        2. * c,
+        c - low,
+        vector([a / 2., (low + c) / 2.])
+    ))
+}
+
+// A path's closing straight line is implicit. Arc witnesses come from
+// Springcraft's own parameterization, never from a fitted curve.
+fn wire(segs: &[Seg]) -> Result<String> {
+    if let Some(ellipse) = ellipse_meridian(segs).or_else(|| cardinal_ellipse(segs)) {
+        return Ok(ellipse);
+    }
+    if let Some([a, b]) = ellipse_axes(segs) {
+        return Ok(format!("ellipse({}, {})", 2. * a, 2. * b));
+    }
+    if let [
+        Seg::Arc {
+            center,
+            radius,
+            sweep,
+            ..
+        },
+    ] = segs
+        && sweep.abs() == TAU
+    {
+        return Ok(format!("circle(r: {radius}, center: {})", vector(*center)));
+    }
+    for s in segs {
+        match s {
+            Seg::Line { .. } => (),
+            Seg::Arc { sweep, .. } if sweep.abs() < TAU && *sweep != 0. => (),
+            Seg::Arc { .. } => return Err("arc sweep cannot be preserved".into()),
+            Seg::Gn { .. } => return Err("Gn curve".into()),
+            Seg::Conic { .. } => return Err("rational conic".into()),
+            Seg::Spline(_) => return Err("periodic control spline".into()),
+            _ => return Err("unknown curve".into()),
+        }
+    }
+    let first = segs.first().ok_or("empty loop")?;
+    let start = match first {
+        Seg::Line { a, .. } => *a,
+        _ => match segs.last() {
+            Some(Seg::Line { b, .. }) => *b,
+            _ => first.eval(0.).0,
+        },
+    };
+    let mut items = vec![vector(start)];
+    for (i, seg) in segs.iter().enumerate() {
+        match seg {
+            Seg::Line { b, .. } if i + 1 < segs.len() => {
+                items.push(format!("line({})", vector(*b)))
+            }
+            Seg::Line { .. } => (),
+            Seg::Arc { .. } => {
+                let end = match segs.get(i + 1) {
+                    Some(Seg::Line { a, .. }) => *a,
+                    None => start,
+                    _ => seg.eval(1.).0,
+                };
+                items.push(format!(
+                    "arc({}, through: {})",
+                    vector(end),
+                    vector(seg.eval(0.5).0)
+                ));
+            }
+            _ => unreachable!(),
+        }
+    }
+    Ok(format!("path({})", items.join(", ")))
+}
+
+#[derive(Default, Clone)]
+pub struct Document {
+    body: String,
+    count: usize,
+    pub alternatives: Vec<String>,
+}
+
+impl Document {
+    pub fn finish(&self) -> String {
+        format!("partdown 2\npart \"Springcraft\" {{\n{}}}\n", self.body)
+    }
+
+    fn feature(&mut self, expr: String) -> String {
+        let name = format!("solid{}", self.count);
+        writeln!(self.body, "  {name} = {expr}").unwrap();
+        self.count += 1;
+        name
+    }
+
+    pub fn input(&mut self) -> String {
+        self.feature("import(\"input.step\")".into())
+    }
+
+    fn sketch(
+        &mut self,
+        profile: &Profile,
+        frame: &Frame,
+        turn: bool,
+        h: f64,
+        index: usize,
+    ) -> Result<String> {
+        let name = format!("plan{}_{}", self.count, index);
+        // Springcraft meridians have local axes X,Z. For lofts leave the
+        // section translation as a Partdown expression, in the given frame.
+        let z = if turn { frame.y.map(|x| -x) } else { frame.z };
+        let origin = if h == 0. {
+            vector(frame.origin)
+        } else {
+            let coords =
+                [0, 1, 2].map(|i| format!("{} + ({h}) * ({})", frame.origin[i], frame.z[i]));
+            format!("[{}]", coords.join(", "))
+        };
+        let plane = if !turn && *frame == Frame::at([0.; 3]) {
+            format!("xy({h})")
+        } else {
+            format!(
+                "place(origin: {origin}, z: {}, x: {})",
+                vector(z),
+                vector(frame.x)
+            )
+        };
+        writeln!(self.body, "  sketch {name} on {plane} {{").unwrap();
+        if profile.loops.is_empty() {
+            return Err("empty sketch".into());
+        }
+        let mut names = Vec::new();
+        for (i, segments) in profile.loops.iter().enumerate() {
+            let id = format!("loop{}_{}_{}", self.count, index, i);
+            writeln!(self.body, "    {id} = {}", wire(segments)?).unwrap();
+            names.push(id);
+        }
+        if names.len() > 1 {
+            // Springcraft may list clockwise circular holes before the
+            // outer wire in loft sections. Move only the minuend in the
+            // expression, preserving every sketch and the order of holes.
+            let outer = profile
+                .loops
+                .iter()
+                .position(
+                    |wire| !matches!(wire.as_slice(), [Seg::Arc { sweep, .. }] if *sweep == -TAU),
+                )
+                .ok_or("no outer loop for circular holes")?;
+            names[..=outer].rotate_right(1);
+            writeln!(
+                self.body,
+                "    region{}_{} = {}",
+                self.count,
+                index,
+                names.join(" - ")
+            )
+            .unwrap();
+        }
+        self.body.push_str("  }\n");
+        Ok(name)
+    }
+
+    pub fn loft(&mut self, frame: &Frame, sections: &[(&Profile, f64)]) -> Result<String> {
+        let mut names = vec![];
+        for (i, (profile, h)) in sections.iter().enumerate() {
+            names.push(self.sketch(profile, frame, false, *h, i)?);
+        }
+        Ok(self.feature(format!("loft([{}])", names.join(", "))))
+    }
+
+    pub fn direct(&mut self, p: &Primitive) -> Result<String> {
+        self.primitive(p, false)
+    }
+
+    fn primitive(&mut self, p: &Primitive, permit: bool) -> Result<String> {
+        // A direct arm always wins, including when its input cannot be
+        // serialized or a compiler later refuses it. Never retry.
+        match p {
+            Primitive::Extrude {
+                frame,
+                profile,
+                height,
+            } => {
+                let plan = self.sketch(profile, frame, false, 0., 0)?;
+                Ok(self.feature(format!("extrude({plan}, {height})")))
+            }
+            Primitive::Sweep {
+                frame,
+                profile,
+                path,
+            } => {
+                use brep_protocol::model::{
+                    PathSeg::{Arc, Line},
+                    add, scale,
+                };
+                let [Line { length: a }, Arc { radius, angle }, rest @ ..] = path.as_slice() else {
+                    return Err("sweep needs an initial line and circular bend".into());
+                };
+                // An arc ending at its tangent point has no trailing line.
+                let b = match rest {
+                    [] => 0.,
+                    [Line { length }] if *length > 0. => *length,
+                    _ => return Err("sweep needs separate bend radii".into()),
+                };
+                if !(*angle > 0. && *angle < std::f64::consts::PI && *a > 0. && *radius > 0.) {
+                    return Err("unsupported sweep bend dimensions".into());
+                }
+                // Partdown takes the intersection of the two tangents.
+                // Each tangent point is R tan(angle/2) from this corner.
+                let (sin, cos) = angle.sin_cos();
+                let setback = radius * (angle / 2.).tan();
+                let corner = add(frame.origin, scale(frame.z, a + setback));
+                let outgoing = add(scale(frame.x, sin), scale(frame.z, cos));
+                let end = add(corner, scale(outgoing, b + setback));
+                let plan = self.sketch(profile, frame, false, 0., 0)?;
+                let stations = [frame.origin, corner, end].map(vector).join(", ");
+                Ok(self.feature(format!(
+                    "sweep({plan}, along: [{stations}], bend: {radius})"
+                )))
+            }
+            Primitive::SweepPath {
+                frame,
+                profile,
+                path,
+                twist,
+            } if *twist > 0.
+                && path.degree == 3
+                && path.knots == [0., 0., 0., 0., 1., 1., 1., 1.]
+                && path.ctrl.len() == 4
+                && path.ctrl[0] == [0.; 3]
+                && path.ctrl.iter().all(|p| p[0] == 0. && p[1] == 0.)
+                && path.ctrl.windows(2).all(|p| p[1][2] > p[0][2]) =>
+            {
+                // A straight spine has a constant transport frame. The
+                // twist therefore rotates the original transverse sketch
+                // about local Z in direct proportion to axial distance.
+                let axis = format!("spindle{}", self.count);
+                writeln!(
+                    self.body,
+                    "  frame {axis} = place(origin: {}, z: {}, x: {})",
+                    vector(frame.origin),
+                    vector(frame.z),
+                    vector(frame.x)
+                )
+                .unwrap();
+                let plan = self.sketch(profile, frame, false, 0., 0)?;
+                let turns = twist / TAU;
+                let pitch = path.ctrl[3][2] / turns;
+                Ok(self.feature(format!(
+                    "sweep({plan}, along: helix(pitch: {pitch}, turns: {turns}, about: {axis}))"
+                )))
+            }
+            Primitive::Screw {
+                frame,
+                profile,
+                rise,
+                angle,
+            } if *rise > 0. && *angle > 0. => {
+                // A screw carries its axial section by a rotation and a
+                // translation. Pitch is travel per turn, rise is per radian.
+                let axis = format!("spindle{}", self.count);
+                writeln!(
+                    self.body,
+                    "  frame {axis} = place(origin: {}, z: {}, x: {})",
+                    vector(frame.origin),
+                    vector(frame.z),
+                    vector(frame.x)
+                )
+                .unwrap();
+                let plan = self.sketch(profile, frame, true, 0., 0)?;
+                Ok(self.feature(format!(
+                    "sweep({plan}, along: helix(pitch: {}, turns: {}, about: {axis}))",
+                    rise * TAU,
+                    angle / TAU
+                )))
+            }
+            Primitive::Revolve {
+                frame,
+                profile,
+                angle,
+            } => {
+                let plan = self.sketch(profile, frame, true, 0., 0)?;
+                let arg = if *angle == TAU {
+                    String::new()
+                } else {
+                    // Springcraft turns X toward Y. Positive Partdown XZ turns X
+                    // toward -Y. The local angle convention must travel with the sketch.
+                    format!(", angle: {} deg", -angle.to_degrees())
+                };
+                Ok(self.feature(format!("revolve({plan}, axis: y, at: 0{arg})")))
+            }
+            Primitive::Loft {
+                frame,
+                profile,
+                height,
+                top,
+                ..
+            } => self.loft(frame, &[(profile, 0.), (top, *height)]),
+            // Direct constructor requests use the two-station tube capability.
+            // Existing stand-in selections keep their recorded capability set.
+            Primitive::Cylinder {
+                frame,
+                radius,
+                height,
+            } if !permit => {
+                if *height < 0. {
+                    return Err("two endpoints cannot preserve negative height".into());
+                }
+                let end = [0, 1, 2].map(|i| frame.origin[i] + height * frame.z[i]);
+                Ok(self.feature(format!(
+                    "tube(along: [{}, {}], d: {})",
+                    vector(frame.origin),
+                    vector(end),
+                    radius * 2.
+                )))
+            }
+            Primitive::Box { .. }
+            | Primitive::Cylinder { .. }
+            | Primitive::Sphere { .. }
+            | Primitive::Cone { .. }
+            | Primitive::Torus { .. }
+                if permit =>
+            {
+                let supplied = p.stand_in().ok_or_else(|| p.kind().to_string())?;
+                self.alternatives
+                    .push(format!("{} -> {}", p.kind(), supplied.kind()));
+                self.primitive(&supplied, false)
+            }
+            _ => Err(format!("no direct {} constructor", p.kind())),
+        }
+    }
+
+    pub fn shape(&mut self, s: &Shape, permit: bool) -> Result<String> {
+        self.shape_with_cylinders(s, permit, true)
+    }
+
+    pub fn shape_with_cylinders(
+        &mut self,
+        s: &Shape,
+        permit: bool,
+        cylinders: bool,
+    ) -> Result<String> {
+        match s {
+            Shape::Prim(p @ Primitive::Cylinder { .. }) if cylinders => self.direct(p),
+            Shape::Prim(p) => self.primitive(p, permit),
+            Shape::Bool(op, left, right) => {
+                let a = self.shape_with_cylinders(left, permit, cylinders)?;
+                let b = self.shape_with_cylinders(right, permit, cylinders)?;
+                Ok(self.boolean(*op, &a, &b))
+            }
+        }
+    }
+
+    pub fn boolean(&mut self, op: Op, left: &str, right: &str) -> String {
+        self.feature(format!("{}({left}, {right})", op.word()))
+    }
+
+    pub fn edit(&mut self, base: &str, f: &Feature) -> Result<String> {
+        if !matches!(f.act, Act::Fillet | Act::Chamfer | Act::Shell) {
+            return Err(format!("no direct {} mapping", f.act.word()));
+        }
+        if f.points.is_empty() {
+            return Err(format!("{} without a selector", f.act.word()));
+        }
+        let points = f.points.iter().map(|p| vector(*p));
+        let cmd = match f.act {
+            Act::Fillet | Act::Chamfer => {
+                let edges = points
+                    .map(|p| format!("edges(near: {p})"))
+                    .collect::<Vec<_>>()
+                    .join(" + ");
+                format!("{}({edges}, {})", f.act.word(), f.size)
+            }
+            Act::Shell => {
+                let open = points
+                    .map(|p| format!("{base}.near({p})"))
+                    .collect::<Vec<_>>()
+                    .join(" + ");
+                format!("shell(open: {open}, wall: {})", f.size)
+            }
+            _ => return Err(format!("no direct {} mapping", f.act.word())),
+        };
+        Ok(self.feature(cmd))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use brep_conformance::profile::circle;
+    #[test]
+    fn raw_profiles_do_not_clip_outside_wires_by_region_subtraction() {
+        let mut profile = Profile {
+            loops: vec![circle([0., 0.], 4., true)],
+        };
+        let frame = Frame::at([0.; 3]);
+        assert!(
+            check_raw_profile(&Primitive::Extrude {
+                frame: frame.clone(),
+                profile: profile.clone(),
+                height: 2.,
+            })
+            .is_ok()
+        );
+        profile.loops.push(circle([6., 0.], 1., false));
+        for primitive in [
+            Primitive::Extrude {
+                frame: frame.clone(),
+                profile: profile.clone(),
+                height: 2.,
+            },
+            Primitive::Revolve {
+                frame,
+                profile,
+                angle: TAU,
+            },
+        ] {
+            assert_eq!(
+                check_raw_profile(&primitive).unwrap_err(),
+                "raw multi-loop constructor input"
+            );
+        }
+    }
+
+    #[test]
+    fn loft_regions_preserve_hole_order_when_outer_wire_is_last() {
+        let mut p = Profile {
+            loops: vec![
+                circle([0., 0.], 10., true),
+                circle([-4., 0.], 1., false),
+                circle([4., 0.], 1., false),
+            ],
+        };
+        let mut d = Document::default();
+        let mut reversed = p.clone();
+        reversed.loops.reverse();
+        d.loft(&Frame::at([0.; 3]), &[(&p, 0.), (&reversed, 1.), (&p, 2.)])
+            .unwrap();
+        assert!(
+            d.body
+                .contains("region0_0 = loop0_0_0 - loop0_0_1 - loop0_0_2")
+        );
+        assert!(
+            d.body
+                .contains("region0_1 = loop0_1_2 - loop0_1_0 - loop0_1_1")
+        );
+        assert!(d.body.contains("loop0_1_0 = circle(r: 1, center: [4, 0])"));
+        p.loops.remove(0);
+        assert!(
+            Document::default()
+                .loft(&Frame::at([0.; 3]), &[(&p, 0.), (&p, 1.)])
+                .is_err()
+        );
+    }
+    #[test]
+    fn signed_turn_is_local_and_full_turn_stays_implicit() {
+        for frame in [
+            Frame::at([0.; 3]),
+            Frame {
+                origin: [1., 2., 3.],
+                x: [0., 1., 0.],
+                y: [-1., 0., 0.],
+                z: [0., 0., 1.],
+            },
+        ] {
+            for angle in [TAU / 4., -TAU / 4., TAU] {
+                let mut d = Document::default();
+                d.direct(&Primitive::Revolve {
+                    frame,
+                    angle,
+                    profile: Profile {
+                        loops: vec![circle([3., 1.], 1., true)],
+                    },
+                })
+                .unwrap();
+                if angle == TAU {
+                    assert!(!d.finish().contains("angle:"));
+                } else {
+                    assert!(d.finish().contains(if angle > 0. {
+                        "angle: -90 deg"
+                    } else {
+                        "angle: 90 deg"
+                    }));
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn direct_cylinder_uses_axis_endpoints_and_preserves_invalid_sizes() {
+        let mut frame = Frame::at([1., 2., 3.]);
+        frame.z = [0., 1., 0.];
+        frame.y = [0., 0., -1.];
+        for (height, radius, expected) in [
+            (4., 1.5, "[1, 6, 3]], d: 3"),
+            (0., 1.5, "[1, 2, 3]], d: 3"),
+            (4., -2., "[1, 6, 3]], d: -4"),
+        ] {
+            let mut d = Document::default();
+            d.direct(&Primitive::Cylinder {
+                frame,
+                radius,
+                height,
+            })
+            .unwrap();
+            assert!(d.alternatives.is_empty());
+            assert!(
+                d.finish()
+                    .contains(&format!("tube(along: [[1, 2, 3], {expected})"))
+            );
+        }
+        assert!(
+            Document::default()
+                .direct(&Primitive::Cylinder {
+                    frame,
+                    radius: 1.,
+                    height: -4.
+                })
+                .is_err()
+        );
+    }
+
+    #[test]
+    fn primitive_is_not_replaced_in_constructor_tests() {
+        let frame = Frame::at([0.; 3]);
+        for p in [
+            Primitive::Box {
+                frame,
+                size: [3., 2., 1.],
+            },
+            Primitive::Sphere { frame, radius: 2. },
+            Primitive::Torus {
+                frame,
+                major: 3.,
+                minor: 1.,
+            },
+            Primitive::Cone {
+                frame,
+                bottom: 2.,
+                top: 1.,
+                height: 5.,
+            },
+        ] {
+            let mut d = Document::default();
+            assert!(d.primitive(&p, false).is_err());
+            assert!(d.body.is_empty() && d.alternatives.is_empty());
+            d.primitive(&p, true).unwrap();
+            let mut direct = Document::default();
+            direct.primitive(&p.stand_in().unwrap(), true).unwrap();
+            assert!(direct.alternatives.is_empty());
+            assert_eq!(d.finish(), direct.finish());
+            assert_eq!(d.alternatives.len(), 1);
+        }
+    }
+
+    #[test]
+    fn input_dimensions_and_selector_order_are_preserved() {
+        let mut d = Document::default();
+        let p = Primitive::Extrude {
+            frame: Frame::at([0.; 3]),
+            profile: Profile {
+                loops: vec![circle([1., 2.], -3., true)],
+            },
+            height: 0.,
+        };
+        let base = d.primitive(&p, true).unwrap();
+        assert!(d.body.contains("circle(r: -3, center: [1, 2])"));
+        assert!(d.body.contains("extrude(plan0_0, 0)"));
+        let mut f = Feature {
+            act: Act::Fillet,
+            points: vec![[3., 2., 1.], [0., 1., 2.]],
+            size: 2.,
+            pull: None,
+            radii: vec![],
+            matrix: None,
+        };
+        d.edit(&base, &f).unwrap();
+        assert!(
+            d.body
+                .ends_with("fillet(edges(near: [3, 2, 1]) + edges(near: [0, 1, 2]), 2)\n")
+        );
+        let before = d.finish();
+        for op in [
+            Act::FilletRadii,
+            Act::FilletVariable,
+            Act::ChamferTwo,
+            Act::Offset,
+            Act::OffsetFaces,
+            Act::Draft,
+            Act::MoveFaces,
+            Act::DeleteFaces,
+        ] {
+            f.act = op;
+            assert!(d.edit(&base, &f).is_err());
+            assert_eq!(before, d.finish());
+        }
+    }
+
+    #[test]
+    fn cap_keeps_latitude_and_checks_the_tangent_intersection() {
+        use brep_protocol::portable::Portable;
+        use std::f64::consts::{FRAC_PI_2, FRAC_PI_6};
+        let point = |t: f64| {
+            let (s, c) = t.psin_cos();
+            [3. * c, 2. * s]
+        };
+        let w = ((FRAC_PI_2 - FRAC_PI_6) / 2.).pcos();
+        let mut cap = [
+            Seg::Line {
+                a: [0., 1.],
+                b: point(FRAC_PI_6),
+            },
+            Seg::Conic {
+                a: point(FRAC_PI_6),
+                apex: point((FRAC_PI_6 + FRAC_PI_2) / 2.).map(|x| x / w),
+                b: point(FRAC_PI_2),
+                w,
+            },
+            Seg::Line {
+                a: [0., 2.],
+                b: [0., 1.],
+            },
+        ];
+        assert_eq!(
+            wire(&cap).unwrap(),
+            "ellipse(6, 4) * rect(3, 1, center: [1.5, 1.5])"
+        );
+        if let Seg::Conic { apex, .. } = &mut cap[1] {
+            apex[1] = apex[1].next_up();
+        }
+        assert!(wire(&cap).is_err());
+    }
+
+    #[test]
+    fn meridian_requires_the_original_weights_and_axis() {
+        let w = std::f64::consts::FRAC_1_SQRT_2;
+        let mut profile = [
+            Seg::Conic {
+                a: [0., -3.],
+                apex: [5., -3.],
+                b: [5., 0.],
+                w,
+            },
+            Seg::Conic {
+                a: [5., 0.],
+                apex: [5., 3.],
+                b: [0., 3.],
+                w,
+            },
+            Seg::Line {
+                a: [0., 3.],
+                b: [0., -3.],
+            },
+        ];
+        assert_eq!(
+            wire(&profile).unwrap(),
+            "ellipse(10, 6) * rect(5, 6, center: [2.5, 0])"
+        );
+        if let Seg::Conic { w, .. } = &mut profile[1] {
+            *w = w.next_down();
+        }
+        assert!(wire(&profile).is_err());
+        if let Seg::Conic { w, .. } = &mut profile[1] {
+            *w = w.next_up();
+        }
+        if let Seg::Line { b, .. } = &mut profile[2] {
+            b[0] = 0.001;
+        }
+        assert!(wire(&profile).is_err());
+    }
+
+    #[test]
+    fn exact_ellipse_never_fits_incomplete_or_changed_conics() {
+        let ends = [[1., 1.], [4., -1.], [7., 1.], [4., 3.]];
+        let corners = [[1., -1.], [7., -1.], [7., 3.], [1., 3.]];
+        let mut segments: Vec<_> = (0..4)
+            .map(|i| Seg::Conic {
+                a: ends[i],
+                b: ends[(i + 1) % 4],
+                apex: corners[i],
+                w: std::f64::consts::FRAC_1_SQRT_2,
+            })
+            .collect();
+        assert_eq!(wire(&segments).unwrap(), "ellipse(6, 4, center: [4, 1])");
+        assert!(wire(&segments[..3]).is_err());
+        if let Seg::Conic { w, .. } = &mut segments[0] {
+            *w = w.next_up();
+        }
+        assert!(wire(&segments).is_err());
+    }
+    #[test]
+    fn transverse_twist_preserves_sketch_and_rejects_a_bowed_spine() {
+        let mut p = Primitive::SweepPath {
+            frame: Frame::at([0.; 3]),
+            profile: Profile {
+                loops: vec![circle([1.5, 0.], 0.5, true)],
+            },
+            path: brep_protocol::path::PathCurve::new(
+                3,
+                vec![0., 0., 0., 0., 1., 1., 1., 1.],
+                vec![[0., 0., 0.], [0., 0., 2.], [0., 0., 6.], [0., 0., 12.]],
+            ),
+            twist: 4. * TAU,
+        };
+        let mut doc = Document::default();
+        doc.direct(&p).unwrap();
+        let source = doc.finish();
+        assert!(source.contains("sketch plan0_0 on xy(0)"));
+        assert!(source.contains("circle(r: 0.5, center: [1.5, 0])"));
+        assert!(source.contains("helix(pitch: 3, turns: 4, about: spindle0)"));
+        if let Primitive::SweepPath { path, .. } = &mut p {
+            path.ctrl[2][0] = 1e-12;
+        }
+        assert!(doc.direct(&p).is_err());
+        assert_eq!(doc.finish(), source);
+    }
+
+    #[test]
+    fn sweep_corner_uses_world_tangents_and_one_radius() {
+        use brep_protocol::model::PathSeg::{Arc, Line};
+        let frame = Frame {
+            origin: [1., 2., 3.],
+            x: [0., 1., 0.],
+            y: [0., 0., 1.],
+            z: [1., 0., 0.],
+        };
+        let mut sweep = Primitive::Sweep {
+            frame,
+            profile: Profile {
+                loops: vec![circle([0., 0.], 1., true)],
+            },
+            path: vec![
+                Line { length: 10. },
+                Arc {
+                    radius: 5.,
+                    angle: TAU / 4.,
+                },
+                Line { length: 10. },
+            ],
+        };
+        let mut d = Document::default();
+        d.direct(&sweep).unwrap();
+        assert!(
+            d.finish()
+                .contains("sweep(plan0_0, along: [[1, 2, 3], [16, 2, 3], [16, 17, 3]], bend: 5)")
+        );
+        if let Primitive::Sweep { path, .. } = &mut sweep {
+            path.push(Arc {
+                radius: 3.,
+                angle: TAU / 4.,
+            });
+            path.push(Line { length: 10. });
+        }
+        let before = d.finish();
+        assert!(d.direct(&sweep).is_err());
+        assert_eq!(before, d.finish());
+    }
+
+    #[test]
+    fn screw_uses_pitch_per_turn_and_original_spindle() {
+        let mut d = Document::default();
+        d.direct(&Primitive::Screw {
+            frame: Frame::at([2., 3., 4.]),
+            profile: Profile {
+                loops: vec![circle([4., 0.], 0.5, true)],
+            },
+            rise: 3. / TAU,
+            angle: 1.5 * TAU,
+        })
+        .unwrap();
+        let text = d.finish();
+        assert!(
+            text.contains("frame spindle0 = place(origin: [2, 3, 4], z: [0, 0, 1], x: [1, 0, 0])")
+        );
+        assert!(
+            text.contains("sweep(plan0_0, along: helix(pitch: 3, turns: 1.5, about: spindle0))")
+        );
+    }
+    #[test]
+    fn step_is_opaque() {
+        let mut d = Document::default();
+        d.input();
+        assert_eq!(
+            d.finish(),
+            "partdown 2\npart \"Springcraft\" {\n  solid0 = import(\"input.step\")\n}\n"
+        );
+    }
+}

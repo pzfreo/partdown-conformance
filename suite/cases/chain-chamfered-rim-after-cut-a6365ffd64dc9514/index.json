@@ -1,25 +1,19 @@
 {
-  "case": "chain-chamfered-rim-after-cut-a6365ffd64dc9514",
-  "steps": [
-    {
-      "request": "4d4ef84a6e2e39cb4765420f61d0bb95bfb7b8b1ab2281793d0fe0bce92399cb",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "ed444c057a1bb60ee42e519d6b75dc35911ffae130d247ab42ccdf85c24799fa",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "100642ce4c59230a0578ca1b924ef513318a082f0e08e99b6f65f0fbf8a65894",
-      "op": "difference",
-      "file": "03-difference.part"
-    },
-    {
-      "request": "f8150fbc49ef750dfdfde238dcbc08900a270a05faa1c2a7026d7723c3bb33d5",
-      "op": "chamfer",
-      "file": "04-chamfer.part"
-    }
-  ]
+  "external_input": null,
+  "family": "chain-chamfered-rim-after-cut",
+  "id": "chain-chamfered-rim-after-cut-a6365ffd64dc9514",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude",
+      "cylinder -> extrude"
+    ],
+    "step-01.part": [
+      "box -> extrude",
+      "cylinder -> extrude"
+    ]
+  },
+  "request": "chamfer",
+  "round_trip": {},
+  "test": "chamfers/hole-rims-after-a-cut",
+  "unsupported": null
 }

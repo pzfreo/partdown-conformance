@@ -1,0 +1,2253 @@
+{
+  "calibration_ms": 595.913293,
+  "cases": [
+    {
+      "a": {
+        "angle": 6.283185307179586,
+        "frame": {
+          "origin": [
+            2.489161513333417,
+            1.2657989919157,
+            2.3266574194947864
+          ],
+          "x": [
+            0.1837104712553368,
+            0.5882906040001322,
+            0.7875053193447658
+          ],
+          "y": [
+            0.6369616339323984,
+            -0.6814317299368908,
+            0.3604589773238909
+          ],
+          "z": [
+            0.7486857415827494,
+            0.4353905863479085,
+            -0.4999046885860472
+          ]
+        },
+        "kind": "revolve",
+        "profile": [
+          [
+            {
+              "arc": {
+                "center": [
+                  3.0,
+                  0.0
+                ],
+                "radius": 5.0,
+                "start": -2.214297435588181,
+                "sweep": 4.428594871176362
+              }
+            },
+            {
+              "line": [
+                [
+                  0.0,
+                  4.0
+                ],
+                [
+                  0.0,
+                  -4.0
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "asset": "f8f6982cc8fbab99",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            -9.306603262049503,
+            -7.028529277499393,
+            11.274509224426355
+          ],
+          "x": [
+            0.9829803979485766,
+            -0.10994638786439444,
+            -0.14717788232078233
+          ],
+          "y": [
+            0.0,
+            0.8011404103156522,
+            -0.5984764347568484
+          ],
+          "z": [
+            0.1837104712553368,
+            0.5882906040001322,
+            0.7875053193447658
+          ]
+        },
+        "kind": "box",
+        "size": [
+          24.0,
+          24.0,
+          12.0
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a ∪ b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "a; volume off by -3.183e-12 of 2.981e-3 mm³ allowed; area off by 0.000e0 of 6.687e-4 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.0029811623860052172,
+              "error": -3.183231456205249e-12,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.0006687136456775763,
+              "error": 0.0,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "b; volume off by -1.819e-12 of 2.981e-3 mm³ allowed; area off by 4.547e-13 of 2.304e-3 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.0029811623860052172,
+              "error": -1.8189894035458565e-12,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.002304001,
+              "error": 4.547473508864641e-13,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B10",
+          "counts": [],
+          "detail": "a moments; first moment off by 3.638e-12 of 9.762e-2 mm⁴ allowed; second moment off by 1.066e-9 of 3.197e0 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.09762080792786769,
+              "error": 3.637978807091713e-12,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 3.196679988056496,
+              "error": 1.0659277904778719e-9,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B10",
+          "counts": [],
+          "detail": "b moments; first moment off by 5.457e-11 of 9.762e-2 mm⁴ allowed; second moment off by 8.731e-10 of 3.197e0 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.09762080792786769,
+              "error": 5.4569682106375694e-11,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 3.196679988056496,
+              "error": 8.731149137020111e-10,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": true,
+      "family": "lemons-and-apples",
+      "id": "lemons-and-apples-0874ded2127e8faa",
+      "interop": null,
+      "kind": "exact",
+      "ops": [
+        {
+          "area": 668.7126456775763,
+          "centroid": [
+            2.4891615133334164,
+            1.2657989919156998,
+            2.326657419494786
+          ],
+          "ms": 2.7046769999999998,
+          "op": "a",
+          "outcome": "done",
+          "volume": 1537.740327640773
+        },
+        {
+          "area": 2304.0000000000005,
+          "centroid": [
+            3.591424340865437,
+            4.795542615916496,
+            7.051689335563378
+          ],
+          "ms": 6.021064,
+          "op": "b",
+          "outcome": "done",
+          "volume": 6911.999999999998
+        },
+        {
+          "area": 2503.6414510592317,
+          "centroid": [
+            3.424294908126629,
+            4.260348980734772,
+            6.335261380196942
+          ],
+          "ms": 120.59591999999999,
+          "op": "a ∪ b",
+          "outcome": "done",
+          "volume": 7680.870163820047
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 60109.577199,
+          "op": "a ∩ b",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.120041,
+          "op": "b ∩ a",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.09057699999999999,
+          "op": "a ∖ b",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.00672,
+          "op": "b ∖ a",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 13.697524000000001,
+          "op": "moved a ∩ moved b",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.009995,
+          "op": "a ∩ b again",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "op": "raycast",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.028363,
+          "op": "classify a ∩ b",
+          "outcome": "timeout"
+        }
+      ],
+      "outcome": "timeout",
+      "result": "timeout",
+      "step_ms": null,
+      "test": "booleans/lemon-and-apple",
+      "time_ms": 60252.852080000004,
+      "why": "a ∩ b: \"intersection\" took longer than 60s"
+    },
+    {
+      "a": {
+        "angle": 6.283185307179586,
+        "frame": {
+          "origin": [
+            -1.3479390582913386,
+            -3.382821198136712,
+            0.5839637482224376
+          ],
+          "x": [
+            0.3289196757992504,
+            -0.9064458481095625,
+            0.26489199934511454
+          ],
+          "y": [
+            -0.9374044948905687,
+            -0.3473666303410545,
+            -0.024682728464643477
+          ],
+          "z": [
+            0.11438819795360902,
+            -0.2401923158022285,
+            -0.9639621318280551
+          ]
+        },
+        "kind": "revolve",
+        "profile": [
+          [
+            {
+              "arc": {
+                "center": [
+                  3.0,
+                  0.0
+                ],
+                "radius": 5.0,
+                "start": -2.214297435588181,
+                "sweep": 4.428594871176362
+              }
+            },
+            {
+              "line": [
+                [
+                  0.0,
+                  4.0
+                ],
+                [
+                  0.0,
+                  -4.0
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "asset": "cf784f16c242bf14",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            -12.680233881035086,
+            -10.537395192232076,
+            -9.827144022491959
+          ],
+          "x": [
+            0.9443579018953123,
+            0.3157149147493716,
+            -0.092261832480615
+          ],
+          "y": [
+            1.3877787807814457e-17,
+            0.28049958475857545,
+            0.9598541467068147
+          ],
+          "z": [
+            0.3289196757992504,
+            -0.9064458481095625,
+            0.26489199934511454
+          ]
+        },
+        "kind": "box",
+        "size": [
+          24.0,
+          24.0,
+          12.0
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a ∪ b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "a; volume off by -3.183e-12 of 2.981e-3 mm³ allowed; area off by 1.137e-13 of 6.687e-4 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.002981162386005218,
+              "error": -3.183231456205249e-12,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.0006687136456775763,
+              "error": 1.1368683772161603e-13,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "b; volume off by 9.095e-13 of 2.981e-3 mm³ allowed; area off by 9.095e-13 of 2.304e-3 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.002981162386005218,
+              "error": 9.094947017729282e-13,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.002304001,
+              "error": 9.094947017729282e-13,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B10",
+          "counts": [],
+          "detail": "a moments; first moment off by 5.457e-12 of 9.048e-2 mm⁴ allowed; second moment off by 2.017e-9 of 2.746e0 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.09048422053912489,
+              "error": 5.4569682106375694e-12,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 2.7463764486657722,
+              "error": 2.017259248532355e-9,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B10",
+          "counts": [],
+          "detail": "b moments; first moment off by 3.638e-11 of 9.048e-2 mm⁴ allowed; second moment off by 6.985e-10 of 2.746e0 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.09048422053912489,
+              "error": 3.637978807091713e-11,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 2.7463764486657722,
+              "error": 6.984919309616089e-10,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "lemons-and-apples",
+      "id": "lemons-and-apples-095fa40569f1ca79",
+      "interop": null,
+      "kind": "exact",
+      "ops": [
+        {
+          "area": 668.7126456775765,
+          "centroid": [
+            -1.3479390582913386,
+            -3.3828211981367113,
+            0.5839637482224376
+          ],
+          "ms": 4.541845,
+          "op": "a",
+          "outcome": "done",
+          "volume": 1537.740327640773
+        },
+        {
+          "area": 2304.000000000001,
+          "centroid": [
+            0.6255789965041615,
+            -8.821496286794089,
+            2.1733157442931237
+          ],
+          "ms": 19.697747000000003,
+          "op": "b",
+          "outcome": "done",
+          "volume": 6912.000000000001
+        },
+        {
+          "area": 2503.6414510594686,
+          "centroid": [
+            0.3263464135308647,
+            -7.996862941901858,
+            1.9323319327276318
+          ],
+          "ms": 178.853489,
+          "op": "a ∪ b",
+          "outcome": "done",
+          "volume": 7680.870163820591
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 60023.546744,
+          "op": "a ∩ b",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.013821,
+          "op": "b ∩ a",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.007041,
+          "op": "a ∖ b",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.00602,
+          "op": "b ∖ a",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.050466000000000004,
+          "op": "moved a ∩ moved b",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.0060090000000000005,
+          "op": "a ∩ b again",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "op": "raycast",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.137227,
+          "op": "classify a ∩ b",
+          "outcome": "timeout"
+        }
+      ],
+      "outcome": "timeout",
+      "result": "timeout",
+      "step_ms": null,
+      "test": "booleans/lemon-and-apple",
+      "time_ms": 60226.86040899999,
+      "why": "a ∩ b: \"intersection\" took longer than 60s"
+    },
+    {
+      "a": {
+        "angle": 6.283185307179586,
+        "frame": {
+          "origin": [
+            4.596130616380709,
+            -4.778515080295403,
+            -0.1447486360093393
+          ],
+          "x": [
+            0.8665680968237839,
+            0.09981543880240015,
+            -0.4889750624969431
+          ],
+          "y": [
+            -0.49876583736794833,
+            0.1396481902840816,
+            -0.8554127789699134
+          ],
+          "z": [
+            -0.01709891931831875,
+            0.9851574803690347,
+            0.17079919739589045
+          ]
+        },
+        "kind": "revolve",
+        "profile": [
+          [
+            {
+              "arc": {
+                "center": [
+                  3.0,
+                  0.0
+                ],
+                "radius": 5.0,
+                "start": -2.214297435588181,
+                "sweep": 4.428594871176362
+              }
+            },
+            {
+              "line": [
+                [
+                  0.0,
+                  4.0
+                ],
+                [
+                  0.0,
+                  -4.0
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "asset": "360d55c27658c8db",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            -1.3925755572161833,
+            9.058857563128598,
+            -7.933363191457796
+          ],
+          "x": [
+            0.499058847799741,
+            -0.17331999065435993,
+            0.8490585652782542
+          ],
+          "y": [
+            1.3877787807814457e-17,
+            -0.9797943962976401,
+            -0.20000735232421607
+          ],
+          "z": [
+            0.8665680968237839,
+            0.09981543880240015,
+            -0.4889750624969431
+          ]
+        },
+        "kind": "box",
+        "size": [
+          24.0,
+          24.0,
+          12.0
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a ∪ b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "a; volume off by -2.956e-12 of 2.981e-3 mm³ allowed; area off by 1.137e-13 of 6.687e-4 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.0029811623860052177,
+              "error": -2.9558577807620168e-12,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.0006687136456775763,
+              "error": 1.1368683772161603e-13,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "b; volume off by 0.000e0 of 2.981e-3 mm³ allowed; area off by 4.547e-13 of 2.304e-3 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.0029811623860052177,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.002304001,
+              "error": 4.547473508864641e-13,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B10",
+          "counts": [],
+          "detail": "a moments; first moment off by 5.457e-12 of 1.003e-1 mm⁴ allowed; second moment off by 2.146e-9 of 3.377e0 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.10034041482821757,
+              "error": 5.4569682106375694e-12,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 3.377272870194184,
+              "error": 2.1464074961841106e-9,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B10",
+          "counts": [],
+          "detail": "b moments; first moment off by 4.366e-11 of 1.003e-1 mm⁴ allowed; second moment off by 8.731e-10 of 3.377e0 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.10034041482821757,
+              "error": 4.3655745685100555e-11,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 3.377272870194184,
+              "error": 8.731149137020111e-10,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "lemons-and-apples",
+      "id": "lemons-and-apples-3fd3ed33d6682dbd",
+      "interop": null,
+      "kind": "exact",
+      "ops": [
+        {
+          "area": 668.7126456775765,
+          "centroid": [
+            4.596130616380709,
+            -4.778515080295403,
+            -0.14474863600933913
+          ],
+          "ms": 2.02338,
+          "op": "a",
+          "outcome": "done",
+          "volume": 1537.7403276407733
+        },
+        {
+          "area": 2304.0000000000005,
+          "centroid": [
+            9.79553919732341,
+            -4.179622447481002,
+            -3.078599010990997
+          ],
+          "ms": 27.254314,
+          "op": "b",
+          "outcome": "done",
+          "volume": 6912.0
+        },
+        {
+          "area": 2503.641451059431,
+          "centroid": [
+            9.007184383022112,
+            -4.270428908057979,
+            -2.6337570579975553
+          ],
+          "ms": 69.527271,
+          "op": "a ∪ b",
+          "outcome": "done",
+          "volume": 7680.870163820506
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 60035.165462000004,
+          "op": "a ∩ b",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.014802,
+          "op": "b ∩ a",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.008513,
+          "op": "a ∖ b",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.007972,
+          "op": "b ∖ a",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.052409,
+          "op": "moved a ∩ moved b",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.007352,
+          "op": "a ∩ b again",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "op": "raycast",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.022883999999999998,
+          "op": "classify a ∩ b",
+          "outcome": "timeout"
+        }
+      ],
+      "outcome": "timeout",
+      "result": "timeout",
+      "step_ms": null,
+      "test": "booleans/lemon-and-apple",
+      "time_ms": 60134.08435900001,
+      "why": "a ∩ b: \"intersection\" took longer than 60s"
+    },
+    {
+      "a": {
+        "angle": 6.283185307179586,
+        "frame": {
+          "origin": [
+            3.9537975374138554,
+            4.651562655969826,
+            2.9644200759120256
+          ],
+          "x": [
+            0.11856940762036872,
+            0.9460305756570473,
+            -0.30160809919256254
+          ],
+          "y": [
+            0.376693580569444,
+            0.23818765172618273,
+            0.8951919285398737
+          ],
+          "z": [
+            0.9187182603683932,
+            -0.21975621148709873,
+            -0.3281218761047653
+          ]
+        },
+        "kind": "revolve",
+        "profile": [
+          [
+            {
+              "arc": {
+                "center": [
+                  3.0,
+                  0.0
+                ],
+                "radius": 5.0,
+                "start": -2.214297435588181,
+                "sweep": 4.428594871176362
+              }
+            },
+            {
+              "line": [
+                [
+                  0.0,
+                  4.0
+                ],
+                [
+                  0.0,
+                  -4.0
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "asset": "6f947f9e9a1594b5",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            -7.961551662799453,
+            9.652178778487306,
+            13.96525149140942
+          ],
+          "x": [
+            0.9929457666844423,
+            -0.11296718180385797,
+            0.03601555578828762
+          ],
+          "y": [
+            0.0,
+            -0.303750828405932,
+            -0.9527515070797371
+          ],
+          "z": [
+            0.11856940762036872,
+            0.9460305756570473,
+            -0.30160809919256254
+          ]
+        },
+        "kind": "box",
+        "size": [
+          24.0,
+          24.0,
+          12.0
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a ∪ b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "a; volume off by -2.501e-12 of 2.981e-3 mm³ allowed; area off by 1.137e-13 of 6.687e-4 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.0029811623860052177,
+              "error": -2.5011104298755527e-12,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.0006687136456775763,
+              "error": 1.1368683772161603e-13,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "b; volume off by 0.000e0 of 2.981e-3 mm³ allowed; area off by 4.547e-13 of 2.304e-3 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.0029811623860052177,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.002304001,
+              "error": 4.547473508864641e-13,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B10",
+          "counts": [],
+          "detail": "a moments; first moment off by 3.638e-12 of 9.237e-2 mm⁴ allowed; second moment off by 1.819e-9 of 2.862e0 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.09237377217270595,
+              "error": 3.637978807091713e-12,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 2.862277420871783,
+              "error": 1.8189894035458565e-9,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B10",
+          "counts": [],
+          "detail": "b moments; first moment off by 5.821e-11 of 9.237e-2 mm⁴ allowed; second moment off by 9.313e-10 of 2.862e0 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.09237377217270595,
+              "error": 5.820766091346741e-11,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 2.862277420871783,
+              "error": 9.313225746154785e-10,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "lemons-and-apples",
+      "id": "lemons-and-apples-d30e1c829f23e7f1",
+      "interop": null,
+      "kind": "exact",
+      "ops": [
+        {
+          "area": 668.7126456775765,
+          "centroid": [
+            3.9537975374138554,
+            4.651562655969826,
+            2.9644200759120256
+          ],
+          "ms": 42.78966,
+          "op": "a",
+          "outcome": "done",
+          "volume": 1537.7403276407738
+        },
+        {
+          "area": 2304.0000000000005,
+          "centroid": [
+            4.665213983136068,
+            10.32774610991211,
+            1.1547714807566491
+          ],
+          "ms": 17.337118,
+          "op": "b",
+          "outcome": "done",
+          "volume": 6912.0
+        },
+        {
+          "area": 2503.641451059402,
+          "centroid": [
+            4.557346218711109,
+            9.467100810911257,
+            1.4291575306265372
+          ],
+          "ms": 257.668604,
+          "op": "a ∪ b",
+          "outcome": "done",
+          "volume": 7680.870163820438
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 60006.705507,
+          "op": "a ∩ b",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.015563,
+          "op": "b ∩ a",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.066691,
+          "op": "a ∖ b",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.008273,
+          "op": "b ∖ a",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.051808,
+          "op": "moved a ∩ moved b",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.008002,
+          "op": "a ∩ b again",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "op": "raycast",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.022813999999999997,
+          "op": "classify a ∩ b",
+          "outcome": "timeout"
+        }
+      ],
+      "outcome": "timeout",
+      "result": "timeout",
+      "step_ms": null,
+      "test": "booleans/lemon-and-apple",
+      "time_ms": 60324.67404,
+      "why": "a ∩ b: \"intersection\" took longer than 60s"
+    },
+    {
+      "a": {
+        "angle": 6.283185307179586,
+        "frame": {
+          "origin": [
+            -3.4968509801231096,
+            -4.51945795421282,
+            -0.47955363314883837
+          ],
+          "x": [
+            0.4252650299100309,
+            0.45999426402272203,
+            -0.7794581011201404
+          ],
+          "y": [
+            -0.6635902872095217,
+            0.7441138813011883,
+            0.07708736845985611
+          ],
+          "z": [
+            0.6154653402563016,
+            0.4844582631363361,
+            0.6216933377655897
+          ]
+        },
+        "kind": "revolve",
+        "profile": [
+          [
+            {
+              "arc": {
+                "center": [
+                  3.0,
+                  0.0
+                ],
+                "radius": 5.0,
+                "start": -2.214297435588181,
+                "sweep": 4.428594871176362
+              }
+            },
+            {
+              "line": [
+                [
+                  0.0,
+                  4.0
+                ],
+                [
+                  0.0,
+                  -4.0
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "asset": "8df6036d63d6a334",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            -14.357677386264097,
+            8.408763677469791,
+            1.224422662978669
+          ],
+          "x": [
+            0.9050688671784155,
+            -0.21613766812896373,
+            0.36624425467186983
+          ],
+          "y": [
+            -2.7755575615628914e-17,
+            -0.861214134511254,
+            -0.5082422793491621
+          ],
+          "z": [
+            0.4252650299100309,
+            0.45999426402272203,
+            -0.7794581011201404
+          ]
+        },
+        "kind": "box",
+        "size": [
+          24.0,
+          24.0,
+          12.0
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a ∪ b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "a; volume off by -2.956e-12 of 2.981e-3 mm³ allowed; area off by 1.137e-13 of 6.687e-4 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.0029811623860052177,
+              "error": -2.9558577807620168e-12,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.0006687136456775763,
+              "error": 1.1368683772161603e-13,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "b; volume off by 0.000e0 of 2.981e-3 mm³ allowed; area off by 4.547e-13 of 2.304e-3 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.0029811623860052177,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.002304001,
+              "error": 4.547473508864641e-13,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B10",
+          "counts": [],
+          "detail": "a moments; first moment off by 3.638e-12 of 9.061e-2 mm⁴ allowed; second moment off by 9.882e-10 of 2.754e0 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.0906070765673983,
+              "error": 3.637978807091713e-12,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 2.753839362333888,
+              "error": 9.881659934762865e-10,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B10",
+          "counts": [],
+          "detail": "b moments; first moment off by 5.821e-11 of 9.061e-2 mm⁴ allowed; second moment off by 8.004e-10 of 2.754e0 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.0906070765673983,
+              "error": 5.820766091346741e-11,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 2.753839362333888,
+              "error": 8.003553375601768e-10,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "lemons-and-apples",
+      "id": "lemons-and-apples-d4123836b4a720c0",
+      "interop": null,
+      "kind": "exact",
+      "ops": [
+        {
+          "area": 668.7126456775765,
+          "centroid": [
+            -3.4968509801231096,
+            -4.51945795421282,
+            -0.4795536331488382
+          ],
+          "ms": 3.657602,
+          "op": "a",
+          "outcome": "done",
+          "volume": 1537.7403276407733
+        },
+        {
+          "area": 2304.0000000000005,
+          "centroid": [
+            -0.9452608006629235,
+            -1.7594923700764893,
+            -5.1563022398696825
+          ],
+          "ms": 5.892039,
+          "op": "b",
+          "outcome": "done",
+          "volume": 6912.0
+        },
+        {
+          "area": 2503.6414510593795,
+          "centroid": [
+            -1.3321429567362233,
+            -2.177969225989528,
+            -4.447195190098862
+          ],
+          "ms": 91.524845,
+          "op": "a ∪ b",
+          "outcome": "done",
+          "volume": 7680.8701638203875
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 60063.380698,
+          "op": "a ∩ b",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.457239,
+          "op": "b ∩ a",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.15418199999999999,
+          "op": "a ∖ b",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.148193,
+          "op": "b ∖ a",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 13.582550000000001,
+          "op": "moved a ∩ moved b",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 13.663590999999998,
+          "op": "a ∩ b again",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "op": "raycast",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.020061,
+          "op": "classify a ∩ b",
+          "outcome": "timeout"
+        }
+      ],
+      "outcome": "timeout",
+      "result": "timeout",
+      "step_ms": null,
+      "test": "booleans/lemon-and-apple",
+      "time_ms": 60192.481,
+      "why": "a ∩ b: \"intersection\" took longer than 60s"
+    },
+    {
+      "a": {
+        "angle": 6.283185307179586,
+        "frame": {
+          "origin": [
+            1.7358362100329439,
+            4.917369864920833,
+            -1.0966056998689169
+          ],
+          "x": [
+            0.5051494390718911,
+            0.06900924303579697,
+            0.8602684282135316
+          ],
+          "y": [
+            -0.8402017949828977,
+            -0.1884328196874394,
+            0.5084820706496518
+          ],
+          "z": [
+            0.1971927684091644,
+            -0.9796585103189106,
+            -0.03720504329875718
+          ]
+        },
+        "kind": "revolve",
+        "profile": [
+          [
+            {
+              "arc": {
+                "center": [
+                  3.0,
+                  0.0
+                ],
+                "radius": 5.0,
+                "start": -2.214297435588181,
+                "sweep": 4.428594871176362
+              }
+            },
+            {
+              "line": [
+                [
+                  0.0,
+                  4.0
+                ],
+                [
+                  0.0,
+                  -4.0
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "asset": "9553f45ce58fbc94",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            -8.620546477255651,
+            -6.559496148301253,
+            5.905314333163226
+          ],
+          "x": [
+            0.863031890607383,
+            -0.040392459177580296,
+            -0.5035319305031547
+          ],
+          "y": [
+            6.938893903907228e-18,
+            0.9967979602794208,
+            -0.07996140558285719
+          ],
+          "z": [
+            0.5051494390718911,
+            0.06900924303579697,
+            0.8602684282135316
+          ]
+        },
+        "kind": "box",
+        "size": [
+          24.0,
+          24.0,
+          12.0
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a ∪ b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "a; volume off by -3.183e-12 of 2.981e-3 mm³ allowed; area off by 1.137e-13 of 6.687e-4 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.0029811623860052172,
+              "error": -3.183231456205249e-12,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.0006687136456775763,
+              "error": 1.1368683772161603e-13,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "b; volume off by 0.000e0 of 2.981e-3 mm³ allowed; area off by 0.000e0 of 2.304e-3 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.0029811623860052172,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.002304001,
+              "error": 0.0,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B10",
+          "counts": [],
+          "detail": "a moments; first moment off by 5.457e-12 of 9.061e-2 mm⁴ allowed; second moment off by 2.125e-9 of 2.754e0 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.09061330558578626,
+              "error": 5.4569682106375694e-12,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 2.754218015002392,
+              "error": 2.1245796233415604e-9,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B10",
+          "counts": [],
+          "detail": "b moments; first moment off by 5.093e-11 of 9.061e-2 mm⁴ allowed; second moment off by 8.149e-10 of 2.754e0 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.09061330558578626,
+              "error": 5.093170329928398e-11,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 2.754218015002392,
+              "error": 8.149072527885437e-10,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "lemons-and-apples",
+      "id": "lemons-and-apples-d71cc1bdf50a7534",
+      "interop": null,
+      "kind": "exact",
+      "ops": [
+        {
+          "area": 668.7126456775765,
+          "centroid": [
+            1.7358362100329439,
+            4.917369864920833,
+            -1.0966056998689173
+          ],
+          "ms": 3.654507,
+          "op": "a",
+          "outcome": "done",
+          "volume": 1537.740327640773
+        },
+        {
+          "area": 2304.0,
+          "centroid": [
+            4.766732844464292,
+            5.331425323135614,
+            4.065004869412272
+          ],
+          "ms": 5.210142,
+          "op": "b",
+          "outcome": "done",
+          "volume": 6912.0
+        },
+        {
+          "area": 2503.641451059372,
+          "centroid": [
+            4.307176355258705,
+            5.268644603215324,
+            3.282381138560228
+          ],
+          "ms": 69.95917899999999,
+          "op": "a ∪ b",
+          "outcome": "done",
+          "volume": 7680.870163820369
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 60002.092081,
+          "op": "a ∩ b",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.05985,
+          "op": "b ∩ a",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.00641,
+          "op": "a ∖ b",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.006089,
+          "op": "b ∖ a",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.18273599999999998,
+          "op": "moved a ∩ moved b",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.009384,
+          "op": "a ∩ b again",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "op": "raycast",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.020741,
+          "op": "classify a ∩ b",
+          "outcome": "timeout"
+        }
+      ],
+      "outcome": "timeout",
+      "result": "timeout",
+      "step_ms": null,
+      "test": "booleans/lemon-and-apple",
+      "time_ms": 60081.201119000005,
+      "why": "a ∩ b: \"intersection\" took longer than 60s"
+    },
+    {
+      "a": {
+        "angle": 6.283185307179586,
+        "frame": {
+          "origin": [
+            -0.10836961219191998,
+            -3.2131375369779103,
+            -2.8657900271540235
+          ],
+          "x": [
+            -0.4145226680106009,
+            0.04615071158593875,
+            0.9088680154596072
+          ],
+          "y": [
+            -0.9013514593166083,
+            0.11684765477153647,
+            -0.41702778368139026
+          ],
+          "z": [
+            -0.12544522507131872,
+            -0.9920769815868642,
+            -0.00683799037019317
+          ]
+        },
+        "kind": "revolve",
+        "profile": [
+          [
+            {
+              "arc": {
+                "center": [
+                  3.0,
+                  0.0
+                ],
+                "radius": 5.0,
+                "start": -2.214297435588181,
+                "sweep": 4.428594871176362
+              }
+            },
+            {
+              "line": [
+                [
+                  0.0,
+                  4.0
+                ],
+                [
+                  0.0,
+                  -4.0
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "asset": "518b6f8949bf314e",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            -11.028837455172537,
+            -15.449956551107773,
+            -7.225106774748321
+          ],
+          "x": [
+            0.9100389869150514,
+            0.02102164453639703,
+            0.4139892906291323
+          ],
+          "y": [
+            0.0,
+            0.9987132733077582,
+            -0.05071289499627419
+          ],
+          "z": [
+            -0.4145226680106009,
+            0.04615071158593875,
+            0.9088680154596072
+          ]
+        },
+        "kind": "box",
+        "size": [
+          24.0,
+          24.0,
+          12.0
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "a ∪ b; 0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "a; volume off by -2.728e-12 of 2.981e-3 mm³ allowed; area off by 1.137e-13 of 6.687e-4 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.002981162386005217,
+              "error": -2.7284841053187847e-12,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.0006687136456775763,
+              "error": 1.1368683772161603e-13,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B0",
+          "counts": [],
+          "detail": "b; volume off by -9.095e-13 of 2.981e-3 mm³ allowed; area off by -4.547e-13 of 2.304e-3 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.002981162386005217,
+              "error": -9.094947017729282e-13,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.002304001,
+              "error": -4.547473508864641e-13,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B10",
+          "counts": [],
+          "detail": "a moments; first moment off by 2.728e-12 of 7.775e-2 mm⁴ allowed; second moment off by 2.150e-9 of 2.028e0 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.07775205195181244,
+              "error": 2.7284841053187847e-12,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 2.0278605456371013,
+              "error": 2.1500454749912024e-9,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B10",
+          "counts": [],
+          "detail": "b moments; first moment off by 6.185e-11 of 7.775e-2 mm⁴ allowed; second moment off by 9.168e-10 of 2.028e0 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.07775205195181244,
+              "error": 6.184563972055912e-11,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 2.0278605456371013,
+              "error": 9.167706593871117e-10,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "lemons-and-apples",
+      "id": "lemons-and-apples-e8979e4211212350",
+      "interop": null,
+      "kind": "exact",
+      "ops": [
+        {
+          "area": 668.7126456775765,
+          "centroid": [
+            -0.10836961219191978,
+            -3.2131375369779103,
+            -2.8657900271540235
+          ],
+          "ms": 2.5153060000000003,
+          "op": "a",
+          "outcome": "done",
+          "volume": 1537.7403276407736
+        },
+        {
+          "area": 2303.9999999999995,
+          "centroid": [
+            -2.595505620255526,
+            -2.9362332674622778,
+            2.5874180656036194
+          ],
+          "ms": 7.034762,
+          "op": "b",
+          "outcome": "done",
+          "volume": 6911.999999999999
+        },
+        {
+          "area": 2503.6414510594154,
+          "centroid": [
+            -2.218396259593728,
+            -2.97821858378716,
+            1.76058116937082
+          ],
+          "ms": 62.046056,
+          "op": "a ∪ b",
+          "outcome": "done",
+          "volume": 7680.870163820471
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 60003.603919,
+          "op": "a ∩ b",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.012078,
+          "op": "b ∩ a",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.00671,
+          "op": "a ∖ b",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.005718,
+          "op": "b ∖ a",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.37350300000000003,
+          "op": "moved a ∩ moved b",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.008723,
+          "op": "a ∩ b again",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "op": "raycast",
+          "outcome": "timeout"
+        },
+        {
+          "error": "\"intersection\" took longer than 60s",
+          "ms": 0.016694999999999998,
+          "op": "classify a ∩ b",
+          "outcome": "timeout"
+        }
+      ],
+      "outcome": "timeout",
+      "result": "timeout",
+      "step_ms": null,
+      "test": "booleans/lemon-and-apple",
+      "time_ms": 60075.623470000006,
+      "why": "a ∩ b: \"intersection\" took longer than 60s"
+    }
+  ],
+  "contract": "3.1.1",
+  "environment": {
+    "arch": "x86_64",
+    "cores": 4,
+    "os": "linux",
+    "threads": 1
+  },
+  "format": 1,
+  "kernel": {
+    "configuration": "Compiler benchmark, independent STEP measurements. 1e-7 mm is the judge target. PartUp CLI defaults, internal tolerance unknown. STEP input enabled: false",
+    "name": "Partdown 2 / PartUp CLI / OCCT second opinion",
+    "tolerance": 1e-7,
+    "version": "partup 0.2.5 / OCCT 7.8.1 (Gauss-Kronrod)"
+  },
+  "stand_ins": {
+    "box": "extrude",
+    "cone": "revolve",
+    "cylinder": "extrude",
+    "sphere": "revolve",
+    "torus": "revolve"
+  },
+  "started_unix": 1798240212,
+  "suite": "3.1.1",
+  "time_limit_ms": 60000.0,
+  "tolerance": 1e-7,
+  "unix": 1798240645,
+  "unsupported": [
+    "box",
+    "cylinder",
+    "sphere",
+    "torus",
+    "cone",
+    "screw",
+    "sweep",
+    "sweep_path",
+    "slab",
+    "union_all",
+    "difference_all",
+    "fillet_radii",
+    "fillet_variable",
+    "fillet_conic",
+    "fillet_g2",
+    "fillet_setback",
+    "fillet_setback_g2",
+    "fillet_faces",
+    "full_round",
+    "chamfer_two",
+    "chamfer_distances",
+    "offset",
+    "offset_faces",
+    "delete_faces",
+    "move_faces",
+    "thicken",
+    "draft",
+    "sew",
+    "read_step",
+    "closest",
+    "curvature",
+    "distance",
+    "interference",
+    "betti",
+    "section_area",
+    "section",
+    "project",
+    "split",
+    "mesh",
+    "display",
+    "transform",
+    "affine"
+  ],
+  "wall_ms": 433293.629868
+}

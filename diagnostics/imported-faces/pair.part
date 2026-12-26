@@ -1,9 +1,0 @@
-partdown 2
-part "Corner" {
-  sketch base on xy { area = rect(12,10) }
-  blank = extrude(base,8)
-  toptrim = cut(import: "block.part")
-  sketch endplan on xy(9) { area = rect(14,4,center:[0,-4]) }
-  endtrim = cut(endplan,depth:10)
-  finish = chamfer(edges(toptrim,endtrim),1)
-}

@@ -1,25 +1,19 @@
 {
-  "case": "fillet-removes-a-hole-in-its-wedge-1ae2edefd458afe9",
-  "steps": [
-    {
-      "request": "82341afeb09b5e9ea9a2aea4b6a812d8203098590a3999b98d4a325a7569f5fd",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "22ddf9b278d21fd4a06056b1c9dea4a5ddcdce3fe037a70367b8b12f18a4ac6c",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "dca4bdd131fdd4daef593906b5088de4a88c1664a136f62c9ed30fc6db747dd5",
-      "op": "difference",
-      "file": "03-difference.part"
-    },
-    {
-      "request": "34f03e5a8ecad195c332e20801baca59d94b797ef93ed4d5bf86ba9289dffdbb",
-      "op": "fillet",
-      "unsupported": "edge selection on a composite"
-    }
-  ]
+  "external_input": null,
+  "family": "fillet-removes-a-hole-in-its-wedge",
+  "id": "fillet-removes-a-hole-in-its-wedge-1ae2edefd458afe9",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "step-01.part": [
+      "box -> extrude",
+      "box -> extrude"
+    ]
+  },
+  "request": "fillet",
+  "round_trip": {},
+  "test": "fillets/removes-a-hole-in-its-wedge",
+  "unsupported": null
 }

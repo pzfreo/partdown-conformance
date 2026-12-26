@@ -1,0 +1,8 @@
+partdown 3
+part "Closed sphere" {
+  sketch plan on xz {
+    outline = path([0, -5 mm], arc([0, 5 mm], through: [5 mm, 0]))
+  }
+  stock = revolve(plan, axis: y)
+  hollow = shell(wall: 1 mm)
+}

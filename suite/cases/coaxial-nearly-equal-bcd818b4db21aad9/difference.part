@@ -1,0 +1,12 @@
+partdown 2
+part "Springcraft" {
+  sketch plan0_0 on place(origin: [0, 0, 2.6177190469109104], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop0_0_0 = circle(r: 5.113642528794877, center: [0, 0])
+  }
+  solid0 = extrude(plan0_0, 4.0268085394985045)
+  sketch plan1_0 on place(origin: [0, 0, 2.307498265850202], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop1_0_0 = circle(r: 5.164778954082825, center: [0, 0])
+  }
+  solid1 = extrude(plan1_0, 10.413547643784245)
+  solid2 = difference(solid0, solid1)
+}

@@ -1,0 +1,88 @@
+[
+  {
+    "label": "void-touching-skin-71580825a19fb56d",
+    "sha256": "9d69910b64775f4a7bf1bcae798bda585b32d1c9023fe6ec1599d5e5da29a822",
+    "occt": "OCCT 7.8.1",
+    "issues": [
+      "OCCT invalid B-rep"
+    ],
+    "wires": [
+      {
+        "face": 6,
+        "wire": 2,
+        "status": "BRepCheck_SelfIntersectingWire"
+      }
+    ],
+    "volume": 924.60177631384568,
+    "entities": [
+      "#45=PLANE('',#44);",
+      "#47=DIRECTION('',(-0.5037857552633934,0.2854251642601845,0.8153112218047406));",
+      "#301=CARTESIAN_POINT('',(5.656940526092207,-2.336475089677611,2.395443245111717));",
+      "#302=VERTEX_POINT('',#301);",
+      "#303=CARTESIAN_POINT('',(2.634225994511846,-0.6239241041165038,7.287310575940161));",
+      "#304=VERTEX_POINT('',#303);",
+      "#305=CARTESIAN_POINT('',(5.6569405260922085,-2.3364750896776103,2.3954432451117174));",
+      "#306=VECTOR('',#47,1.);",
+      "#307=LINE('',#305,#306);",
+      "#320=SURFACE_CURVE('',#307,(#313,#319),.CURVE_3D.);",
+      "#321=EDGE_CURVE('',#302,#304,#320,.T.);",
+      "#322=ORIENTED_EDGE('',*,*,#321,.F.);",
+      "#323=VECTOR('',#47,1.);",
+      "#324=LINE('',#305,#323);",
+      "#337=SURFACE_CURVE('',#324,(#330,#336),.CURVE_3D.);",
+      "#338=EDGE_CURVE('',#302,#304,#337,.T.);",
+      "#339=ORIENTED_EDGE('',*,*,#338,.T.);",
+      "#340=EDGE_LOOP('',(#322,#339));",
+      "#341=FACE_BOUND('',#340,.T.);",
+      "#342=ADVANCED_FACE('solid0.edge_0_3',(#300,#341),#45,.T.);",
+      "#431=MANIFOLD_SOLID_BREP('',#430);"
+    ]
+  },
+  {
+    "label": "contact",
+    "sha256": "495097658f198df65bd0672f48714b903f8b31c389ea04eeac221f4fa2ce480c",
+    "occt": "OCCT 7.8.1",
+    "issues": [
+      "OCCT invalid B-rep"
+    ],
+    "wires": [
+      {
+        "face": 6,
+        "wire": 2,
+        "status": "BRepCheck_SelfIntersectingWire"
+      }
+    ],
+    "volume": 499.43362938564059,
+    "entities": [
+      "#16=DIRECTION('',(0.0,0.0,1.0));",
+      "#38=PLANE('',#37);",
+      "#293=CARTESIAN_POINT('',(0.0,4.0,2.0));",
+      "#294=VERTEX_POINT('',#293);",
+      "#295=CARTESIAN_POINT('',(0.0,4.0,6.0));",
+      "#296=VERTEX_POINT('',#295);",
+      "#297=VECTOR('',#16,1.);",
+      "#298=LINE('',#293,#297);",
+      "#311=SURFACE_CURVE('',#298,(#304,#310),.CURVE_3D.);",
+      "#312=EDGE_CURVE('',#294,#296,#311,.T.);",
+      "#313=ORIENTED_EDGE('',*,*,#312,.F.);",
+      "#314=VECTOR('',#16,1.);",
+      "#315=LINE('',#293,#314);",
+      "#328=SURFACE_CURVE('',#315,(#321,#327),.CURVE_3D.);",
+      "#329=EDGE_CURVE('',#294,#296,#328,.T.);",
+      "#330=ORIENTED_EDGE('',*,*,#329,.T.);",
+      "#331=EDGE_LOOP('',(#313,#330));",
+      "#332=FACE_BOUND('',#331,.T.);",
+      "#333=ADVANCED_FACE('block.edge_0_3',(#292,#332),#38,.T.);",
+      "#423=MANIFOLD_SOLID_BREP('',#422);"
+    ]
+  },
+  {
+    "label": "clear",
+    "sha256": "578b80d9955a6cfe5ec5c3aa83a21b0e97499c489d20fcf6a61197cd5942bc58",
+    "occt": "OCCT 7.8.1",
+    "issues": [],
+    "wires": [],
+    "volume": 499.43362938564064,
+    "entities": []
+  }
+]

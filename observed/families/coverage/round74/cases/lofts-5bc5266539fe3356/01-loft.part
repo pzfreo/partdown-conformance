@@ -1,9 +1,0 @@
-partdown 2
-part "Benchmark" {
-  sketch plan0 on place(origin:[-10.43033239442691,-10.43033239442691,-10.43033239442691],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]) {
-    r0_0 = rect(20.86066478885382,20.86066478885382,center:[10.43033239442691,10.43033239442691])
-  }
-  body0 = extrude(plan0,20.86066478885382)
-  use cutter = part("tool-6aeca98fd05e946311e3a80a42cb549238c640d19829e24ef21430bdfc3163bd.part")
-  keep = cut(import: cutter, origin: place(origin:[0.0,0.0,0.0],z:[0.0,0.0,1.0],x:[1.0,0.0,0.0]))
-}

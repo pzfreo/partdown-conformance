@@ -1,25 +1,19 @@
 {
-  "case": "fillet-surface-pair-matrix-c35ab30a88d6db86",
-  "steps": [
-    {
-      "request": "287bc090aa653299319ae14d544599932abf0143df3ae9911113132284deaed5",
-      "op": "cone",
-      "file": "01-cone.part"
-    },
-    {
-      "request": "d3e9fb95b1da13e3b6831c4b9deb0c9d1d810b27b365c6dc8738c5e107915640",
-      "op": "sphere",
-      "file": "02-sphere.part"
-    },
-    {
-      "request": "e2ea0472e091837d93380480653f04c083d0655d6f6e55dc6b3836035c914c63",
-      "op": "difference",
-      "file": "03-difference.part"
-    },
-    {
-      "request": "bc8a3dfba8cf448c98c9e387a5be99f0b5c356c4cee23c34b75ea5d6a563732c",
-      "op": "fillet",
-      "unsupported": "edge selection on a composite"
-    }
-  ]
+  "external_input": null,
+  "family": "fillet-surface-pair-matrix",
+  "id": "fillet-surface-pair-matrix-c35ab30a88d6db86",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "cone -> revolve",
+      "sphere -> revolve"
+    ],
+    "step-01.part": [
+      "cone -> revolve",
+      "sphere -> revolve"
+    ]
+  },
+  "request": "fillet",
+  "round_trip": {},
+  "test": "fillets/surface-pair-matrix",
+  "unsupported": null
 }

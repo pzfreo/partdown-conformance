@@ -1,0 +1,58 @@
+{
+  "cases": [
+    {
+      "exports": {
+        "0001": {
+          "occt": null,
+          "quiddity": null,
+          "sha256": "cfffdc031d619e3d6ee4d73db9bfbd6fc7b2bb6b2faa00590dda3f1791cc89e6"
+        },
+        "0002": {
+          "occt": null,
+          "quiddity": null,
+          "sha256": "24b66a7363747263c08c2bc65753011b79ee55d15f056977cbdc0b161b713fcd"
+        },
+        "0003": {
+          "occt": null,
+          "quiddity": null,
+          "sha256": "15b96a90a9c2fb28f584b5aed8e74d89614d8dc8946da947a11f58c7776db485"
+        },
+        "0004": {
+          "occt": null,
+          "occt_issues": [],
+          "quiddity": [
+            3524.78635095709,
+            2253.0024395437804
+          ],
+          "quiddity_issues": [],
+          "sha256": "909d6ae3db18bc50cde19da84b02afff2dc98633f01b29e5b786da4977020449"
+        }
+      },
+      "id": "chamfer-analytic-pairs-ring-ring-28972a50a0fcc67f",
+      "marks_differ": true,
+      "occt": {
+        "outcome": "timeout",
+        "result": "timeout",
+        "why": "measure: \"volume\" took longer than 60s"
+      },
+      "quiddity": {
+        "outcome": "fail",
+        "result": "fail",
+        "why": "B15: classify gave no answer: failed: ambiguous STEP point"
+      },
+      "reasons_differ": true
+    }
+  ],
+  "primary": {
+    "configuration": "Compiler benchmark, independent STEP measurements. 1e-7 mm is the judge target. PartUp CLI defaults, internal tolerance unknown. STEP input enabled: false",
+    "name": "Partdown 2 / PartUp CLI / Quiddity",
+    "tolerance": 1e-7,
+    "version": "partup 0.2.5 / Quiddity 0.7.3"
+  },
+  "secondary": {
+    "configuration": "Compiler benchmark, independent STEP measurements. 1e-7 mm is the judge target. PartUp CLI defaults, internal tolerance unknown. STEP input enabled: false",
+    "name": "Partdown 2 / PartUp CLI / OCCT second opinion",
+    "tolerance": 1e-7,
+    "version": "partup 0.2.5 / OCCT 7.8.1 (Gauss-Kronrod)"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "exports": {
+        "0001": {
+          "occt": null,
+          "quiddity": null,
+          "sha256": "cb7743a848c7affa6a8937264225e93f3ad2698f81d24ebc70b4b0e6701d8738"
+        },
+        "0002": {
+          "occt": null,
+          "quiddity": null,
+          "sha256": "995a23d97f9d82072c332768a37530e2f69298c6cee68c504c5f52e17977e84e"
+        },
+        "0003": {
+          "occt": null,
+          "quiddity": null,
+          "sha256": "cb51eb3cf5cc59b0d416fe5830d9ab4b884cfcf4a6bf5a0c80544b3541eddacb"
+        },
+        "0004": {
+          "occt": null,
+          "quiddity": null,
+          "sha256": "f76c81dd75cdc1075b1fe13a8be7ea19093ce89af0ee09fe32316fbddcb1e57c"
+        },
+        "0005": {
+          "occt": [
+            4105.581149468553,
+            2455.088476257151
+          ],
+          "occt_issues": [],
+          "quiddity": [
+            4105.581149468555,
+            2455.088476257151
+          ],
+          "quiddity_issues": [],
+          "sha256": "91a93f25ce2e0125c4e5b971559c9a8493ea45aad7266dea2d388b73122151af"
+        },
+        "0006": {
+          "occt": null,
+          "quiddity": null,
+          "sha256": "987b826e45f55132c26fe99b42c32aa25a8e2d4598305770b5f9953a9db6a28b"
+        },
+        "0007": {
+          "occt": [
+            3844.2591632634417,
+            2562.8520356086547
+          ],
+          "quiddity": [
+            3844.2591625494556,
+            2562.852035574068
+          ],
+          "sha256": "ebccfcec94cf8e4e667bdc47ad09ba87424873d2d682cafd657a450247319729"
+        }
+      },
+      "id": "fillet-down-the-crease-wider-479459c24ee00bac",
+      "marks_differ": false,
+      "occt": {
+        "outcome": "fail",
+        "result": "fail",
+        "why": "Q11: 1 creases at [-3.999793728785497, -3.384918266884152, -3.999928928625874] by 1713 rays, 0 of 408 points without an answer"
+      },
+      "quiddity": {
+        "outcome": "fail",
+        "result": "fail",
+        "why": "Q11: 0 creases by 47250 rays, 304 of 408 points without an answer"
+      },
+      "reasons_differ": true
+    }
+  ],
+  "primary": {
+    "configuration": "Compiler benchmark, independent STEP measurements. 1e-7 mm is the judge target. PartUp CLI defaults, internal tolerance unknown. STEP input enabled: false",
+    "name": "Partdown 2 / PartUp CLI / Quiddity",
+    "tolerance": 1e-7,
+    "version": "partup 0.2.5 / Quiddity 0.7.3"
+  },
+  "secondary": {
+    "configuration": "Compiler benchmark, independent STEP measurements. 1e-7 mm is the judge target. PartUp CLI defaults, internal tolerance unknown. STEP input enabled: false",
+    "name": "Partdown 2 / PartUp CLI / OCCT second opinion",
+    "tolerance": 1e-7,
+    "version": "partup 0.2.5 / OCCT 7.8.1 (Gauss-Kronrod)"
+  }
+}

@@ -1,65 +1,25 @@
 {
-  "case": "fillet-eave-askew-over-a-rounded-rim-500872f351bbc2ed",
-  "steps": [
-    {
-      "request": "56506a5363f4c5efcf407b506027269b181ce85266bc84f2e897d60443bdfdde",
-      "op": "extrude",
-      "file": "01-extrude.part"
-    },
-    {
-      "request": "ecae082c7ffc373f5067b0d1cba36dbec85df254e1ef68f9ff73a708985f920d",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "6ad2d5435e6c7870ee68aed2270a1f2bc39719b57fdb9a310b7b33f972f9f2bb",
-      "op": "box",
-      "file": "03-box.part"
-    },
-    {
-      "request": "d50914bc81752cbcca7325324feca8325ad491b128574c3cf5c303490bab6296",
-      "op": "intersection",
-      "file": "04-intersection.part"
-    },
-    {
-      "request": "b1e4d44679be54342b0ac51b2cecac7ddc308d43a04241da51013fed37ad9799",
-      "op": "box",
-      "file": "05-box.part"
-    },
-    {
-      "request": "3b890ce8419c88acf080b97c2e8fb8606cec861e8e1585323c1048b945101c32",
-      "op": "intersection",
-      "file": "06-intersection.part"
-    },
-    {
-      "request": "615120193ddbedb1c95d78b6bf3a4836889418e0b4efddd5a7676d6f71375f45",
-      "op": "box",
-      "file": "07-box.part"
-    },
-    {
-      "request": "1512aaf6b267abd3c6f40d48b070893df4a2a1a5b4dbb71fd633e50365b2aad1",
-      "op": "intersection",
-      "file": "08-intersection.part"
-    },
-    {
-      "request": "631e4c02e34b7a9d15224a7af75ecc3bba81329d5c6983219167ffb0c72c7120",
-      "op": "box",
-      "file": "09-box.part"
-    },
-    {
-      "request": "70fb5bdfb882600d1b88e7558bf6f1b71e96b57ba5c026e68fbe8bc2e34e23f6",
-      "op": "intersection",
-      "file": "10-intersection.part"
-    },
-    {
-      "request": "cb85bcbc4a406977a13a6301318c7d6adc828b9733bc3f696ef81d1eb149c998",
-      "op": "union",
-      "file": "11-union.part"
-    },
-    {
-      "request": "73c65fce1688288a4275a50f333f1939b662eb8eccc50a873553c36a688bf392",
-      "op": "fillet",
-      "unsupported": "need aligned arms"
-    }
-  ]
+  "external_input": null,
+  "family": "fillet-eave-askew-over-a-rounded-rim",
+  "id": "fillet-eave-askew-over-a-rounded-rim-500872f351bbc2ed",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude"
+    ],
+    "step-01.part": [
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude",
+      "box -> extrude"
+    ]
+  },
+  "request": "fillet",
+  "round_trip": {},
+  "test": "fillets/eave-askew-over-a-rounded-rim",
+  "unsupported": null
 }

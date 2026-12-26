@@ -1,0 +1,8 @@
+partdown 3
+part "Springcraft" {
+  sketch plan on xy {
+    outline = path([0 mm, 0 mm], line([5.750367375248624 mm, 0 mm]), line([5.750367375248624 mm, 5.995924233629687 mm]), line([0 mm, 5.995924233629687 mm]))
+  }
+  stock = extrude(plan, 4.628841808558834 mm)
+  bevel = chamfer(edges(near: [5.750367375248624 mm, 0 mm, 2.7614876693439445 mm]), [2.253885159250948 mm, 1.9686114042376204 mm], along: stock.near([2.875183687624312 mm, 0 mm, 2.314420904279417 mm]))
+}

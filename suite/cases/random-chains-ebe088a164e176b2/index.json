@@ -1,110 +1,55 @@
 {
-  "case": "random-chains-ebe088a164e176b2",
-  "steps": [
-    {
-      "request": "8d47348ce6b6f9b84eea2f754917da36f984a55e3665fe3a36af67464338383a",
-      "op": "box",
-      "file": "01-box.part"
-    },
-    {
-      "request": "1109380d14f1297b5141cefcc34ec727a81ce9388d0a05b80ea0e1b12e6fa1b0",
-      "op": "cylinder",
-      "file": "02-cylinder.part"
-    },
-    {
-      "request": "840a1701ba69f0abb878ec27c0d0d83b49829307cd68e9c3f4f2514ef53d9103",
-      "op": "intersection",
-      "file": "03-intersection.part"
-    },
-    {
-      "request": "1538f5ac6d2f549aca7d560f93910f7be2d4b8c87546bc28d92961b087a90be6",
-      "op": "box",
-      "file": "04-box.part"
-    },
-    {
-      "request": "59b5561b82703e4e301501683ba19515a082675ce62db1bcdbe5d2710b0a7517",
-      "op": "difference",
-      "file": "05-difference.part"
-    },
-    {
-      "request": "26448e09d4981cd8b2d5c94ec21616bbc6f64fdfa54043738d9a230ba1792c0f",
-      "op": "torus",
-      "file": "06-torus.part"
-    },
-    {
-      "request": "2a78a7a20253236886bc7540a99880ad8506bc726441f1e6357e9add79864bb5",
-      "op": "union",
-      "file": "07-union.part"
-    },
-    {
-      "request": "54b5e708787c08feff67cc2eddeb1bf56d0c2b8387db3566ad17098408d5ad6b",
-      "op": "intersection",
-      "file": "08-intersection.part"
-    },
-    {
-      "request": "f7ba109cdcec81d3d00b70df384244c76d85f1b2222d96b5a8979f7a49fea1df",
-      "op": "intersection",
-      "file": "09-intersection.part"
-    },
-    {
-      "request": "06e12245949481c68de653bc05049110c1e7e6f82d9b2de2739be20da4671fba",
-      "op": "difference",
-      "file": "10-difference.part"
-    },
-    {
-      "request": "482f3154b2277ac723fa607204651809ee1437600f380b1649b1a46e3da44ca9",
-      "op": "difference",
-      "file": "11-difference.part"
-    },
-    {
-      "request": "fda17cf84f172f1d417a26b3ce5acce78c648549a10d23711923ba78661a7dbc",
-      "op": "box",
-      "file": "12-box.part"
-    },
-    {
-      "request": "15e96b0f02b7d22b015e5e9538d57645101af66b39632622a770bd3fd536ba38",
-      "op": "cylinder",
-      "file": "13-cylinder.part"
-    },
-    {
-      "request": "152a1df7485d3c4ecc598992aa87fc3559f3d4fd9895c4d076ce4212e572f0e5",
-      "op": "intersection",
-      "file": "14-intersection.part"
-    },
-    {
-      "request": "4839a5979fe43727e97909b10f8eb4e2c9ec05cee49fc8125e242a5fd8a09817",
-      "op": "box",
-      "file": "15-box.part"
-    },
-    {
-      "request": "d3184883bd2f6afcaf6d1e07d5729fd6ec85a38e3fe55a650aef20e37110d4e1",
-      "op": "difference",
-      "file": "16-difference.part"
-    },
-    {
-      "request": "97a753b3216f5e079b79183479d538d4c5ea56eb2dcff2c2b4a42d41138042bd",
-      "op": "torus",
-      "file": "17-torus.part"
-    },
-    {
-      "request": "ac7db71ba9c38c087102a5c5cbf9383d479c114ea3172b0ef4e40aa729e9aa23",
-      "op": "intersection",
-      "file": "18-intersection.part"
-    },
-    {
-      "request": "54b5e708787c08feff67cc2eddeb1bf56d0c2b8387db3566ad17098408d5ad6b",
-      "op": "intersection",
-      "file": "08-intersection.part"
-    },
-    {
-      "request": "2a78a7a20253236886bc7540a99880ad8506bc726441f1e6357e9add79864bb5",
-      "op": "union",
-      "file": "07-union.part"
-    },
-    {
-      "request": "54b5e708787c08feff67cc2eddeb1bf56d0c2b8387db3566ad17098408d5ad6b",
-      "op": "intersection",
-      "file": "08-intersection.part"
-    }
-  ]
+  "external_input": null,
+  "family": "random-chains",
+  "id": "random-chains-ebe088a164e176b2",
+  "programs_and_springcraft_alternatives": {
+    "a.part": [
+      "box -> extrude",
+      "cylinder -> extrude",
+      "box -> extrude"
+    ],
+    "b.part": [
+      "torus -> revolve"
+    ],
+    "difference.part": [
+      "box -> extrude",
+      "cylinder -> extrude",
+      "box -> extrude",
+      "torus -> revolve"
+    ],
+    "intersection.part": [
+      "box -> extrude",
+      "cylinder -> extrude",
+      "box -> extrude",
+      "torus -> revolve"
+    ],
+    "moved-intersection.part": [
+      "box -> extrude",
+      "cylinder -> extrude",
+      "box -> extrude",
+      "torus -> revolve"
+    ],
+    "reverse-difference.part": [
+      "torus -> revolve",
+      "box -> extrude",
+      "cylinder -> extrude",
+      "box -> extrude"
+    ],
+    "reverse-intersection.part": [
+      "torus -> revolve",
+      "box -> extrude",
+      "cylinder -> extrude",
+      "box -> extrude"
+    ],
+    "union.part": [
+      "box -> extrude",
+      "cylinder -> extrude",
+      "box -> extrude",
+      "torus -> revolve"
+    ]
+  },
+  "request": "booleans",
+  "round_trip": {},
+  "test": "booleans/sequences/random-chains",
+  "unsupported": null
 }

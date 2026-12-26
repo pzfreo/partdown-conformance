@@ -1,25 +1,17 @@
 {
-  "case": "fillet-slant-cut-cylinder-rim-0e149ee1162b01b2",
-  "steps": [
-    {
-      "request": "575ed09e29a43bc588bec261d06413312c23d060550538ca09834080e70e952b",
-      "op": "cylinder",
-      "file": "01-cylinder.part"
-    },
-    {
-      "request": "73247786359da1817ce9cfd9def154375425f47a4681535e7f0f6a3f4252674e",
-      "op": "box",
-      "file": "02-box.part"
-    },
-    {
-      "request": "94cd16ea00cbe36f1835a7ed4a1da3053cb9e7216b9687b81043813fed452158",
-      "op": "difference",
-      "file": "03-difference.part"
-    },
-    {
-      "request": "3bddbb52eb6fd118e7b758782a65e3287e34f357dbcf4f4ac029ab90bcb31542",
-      "op": "fillet",
-      "unsupported": "edge selection on a composite"
-    }
-  ]
+  "external_input": null,
+  "family": "fillet-slant-cut-cylinder-rim",
+  "id": "fillet-slant-cut-cylinder-rim-0e149ee1162b01b2",
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude"
+    ],
+    "step-01.part": [
+      "box -> extrude"
+    ]
+  },
+  "request": "fillet",
+  "round_trip": {},
+  "test": "fillets/slant-cut-cylinder-rim",
+  "unsupported": null
 }
