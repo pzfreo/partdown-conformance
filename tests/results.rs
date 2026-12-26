@@ -1487,3 +1487,66 @@ fn thin_caps_retain_signed_reader_diagnostics_and_original_marks() {
     }
     assert_eq!(keys.len(), 4);
 }
+
+#[test]
+fn cap_near_witnesses_agree_with_the_rim_sections() {
+    use serde_json::Value;
+    let probes: Vec<Value> =
+        serde_json::from_str(include_str!("../results/pilot90/near.json")).unwrap();
+    let comparison: Value =
+        serde_json::from_str(include_str!("../results/pilot90/comparison.json")).unwrap();
+    let record: Value =
+        serde_json::from_str(include_str!("../results/pilot90/record.json")).unwrap();
+    let mut ids = BTreeSet::new();
+    let mut misses = 0;
+    let mut unknowns = 0;
+    for p in &probes {
+        let id = p["id"].as_str().unwrap();
+        assert!(ids.insert(id));
+        let case = record["cases"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|c| c["id"] == id)
+            .unwrap();
+        let pair = comparison["cases"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|c| c["id"] == id)
+            .unwrap();
+        for call in ["0002", "0005", "0006"] {
+            assert_eq!(pair["exports"][call]["sha256"], p["sha256"]);
+        }
+        assert_eq!(p["points"], 4096);
+        assert_eq!(p["occt_misses"], 0);
+        misses += p["quiddity_misses"].as_u64().unwrap();
+        unknowns += p["quiddity_unknown"].as_u64().unwrap();
+        let witness = &p["first_quiddity"];
+        let [x, y, z]: [f64; 3] = serde_json::from_value(witness["point"].clone()).unwrap();
+        assert_eq!(
+            case["a"]["frame"]["origin"],
+            serde_json::json!([0., 0., 0.])
+        );
+        assert_eq!(case["a"]["frame"]["z"], serde_json::json!([0., 0., 1.]));
+        let section = &case["b"]["profile"][0];
+        let contact = section[2]["conic"]["a"][1].as_f64().unwrap();
+        assert!(z > 1. && z < contact);
+        let edge = &section[1];
+        let radius = if let Some(line) = edge.get("line") {
+            let [[r0, z0], [r1, z1]]: [[f64; 2]; 2] = serde_json::from_value(line.clone()).unwrap();
+            r0 + (r1 - r0) * (z - z0) / (z1 - z0)
+        } else {
+            let [r0, z0]: [f64; 2] = serde_json::from_value(edge["arc"]["center"].clone()).unwrap();
+            let d = case["feature"]["size"].as_f64().unwrap();
+            assert_eq!(edge["arc"]["radius"], d);
+            r0 + (d * d - (z - z0).powi(2)).sqrt()
+        };
+        let gap = radius - x.hypot(y);
+        assert!(gap.abs() > 0.01);
+        assert_eq!(witness["expected"], if gap > 0. { "In" } else { "Out" });
+        assert_eq!(witness["occt"], witness["expected"]);
+        assert_ne!(witness["quiddity"], witness["expected"]);
+    }
+    assert_eq!((ids.len(), misses, unknowns), (3, 8096, 315));
+}

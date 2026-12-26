@@ -173,3 +173,40 @@ cargo run --release --locked --example thin_caps -- "$R90"/session-1/* >target/t
 cmp results/pilot90/thin-caps.json target/thin-caps.json
 cargo test --release --locked --test results thin_caps_retain_signed_reader_diagnostics_and_original_marks
 ~~~
+
+## Near-blend follow-up
+
+Only the three oblate cap pilots missed the separate near-blend B15
+check. The prolate finishes with B43 failures passed this batch.
+The [individual classifications](near.json) reproduce the
+[Springcraft coordinates](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/run.rs#L1657-L1681)
+on archived call 0005, byte-identical to calls 0002 and 0006.
+Each batch contained 4,096 queries. Unknowns are included in the
+discrepancy counts. The original judge returned an ambiguous point
+for each batch. Individual counts below are diagnostic only.
+
+| ID suffix | Quiddity discrepancies | Unknowns | OCCT discrepancies |
+|---|---:|---:|---:|
+| 1414e1e5c71fdae3 | 2,261 | 167 | 0 |
+| 18d455c7feda70ad | 2,912 | 69 | 0 |
+| f7f68756a67ebd20 | 2,923 | 79 | 0 |
+
+Each first disputed point is between the base and the upper
+contact of the finish. Compare its cylindrical radius to the
+linear interpolation between the chamfer endpoints, or to
+R + √(d² − (z − z₀)²) on a fillet centred at (R,z₀).
+The chamfer point is outside and both fillet points are inside.
+Quiddity reversed each result. The regression checks the three
+section calculations independently of the two readers.
+
+~~~sh
+cargo build --release --locked --example classification_probe
+for n in 0 3 5
+do
+    id=$(sed -n "$((n+1))p" results/pilot90/selection.ids)
+    target/release/examples/classification_probe results/pilot90/record.json "$id" \
+        "$P90"/session-1/*/0000"$n"/0005/output.step --near-cap >"target/near90-$n.json"
+done
+jq -s '.' target/near90-0.json target/near90-3.json target/near90-5.json >target/near90.json
+cmp results/pilot90/near.json target/near90.json
+~~~

@@ -1,5 +1,21 @@
 # Handover
 
+## Cap classification complete, 26 December 2026 UTC
+
+The [near-blend diagnostic](results/pilot90/mass.md#near-blend-follow-up)
+isolated the remaining three ambiguous B15 batches. OCCT agreed
+with all 12,288 sample answers. Quiddity disagreed on 8,096,
+including 315 unknowns. The first disputed point per case agrees
+with the analytic rim section and OCCT. All 29 results tests passed.
+This completes the current diagnostic pass on the 24 spheroid and
+cap misses. Keep them pending a primary replay with a corrected
+reader. Preserve all marks. No new PartUp defect established.
+
+Next, investigate point failures on the two ring intersections
+from rounds 128 and 130. Both OCCT replays timed out on volume
+before reaching the affected B15 query. Run point diagnostics
+directly on saved exports without changing judge limits or marks.
+
 ## Thin-cap diagnostics, 26 December 2026 UTC
 
 [Four hash-checked intersections](results/pilot90/mass.md#thin-cap-trace)

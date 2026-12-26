@@ -10,9 +10,13 @@ use std::{
 };
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let args = env::args().skip(1).collect::<Vec<_>>();
+    let mut args = env::args().skip(1).collect::<Vec<_>>();
+    let near = args.last().is_some_and(|v| v == "--near-cap");
+    if near {
+        args.pop();
+    }
     let [report, id, path] = args.as_slice() else {
-        return Err("expected RECORD_JSON CASE_ID OUTPUT_STEP".into());
+        return Err("expected RECORD_JSON CASE_ID OUTPUT_STEP [--near-cap]".into());
     };
     let data: Value = serde_json::from_slice(&fs::read(report)?)?;
     let case = data["cases"]
@@ -21,11 +25,21 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .iter()
         .find(|c| c["id"] == *id)
         .ok_or("missing case")?;
+    let size = if near {
+        assert!(matches!(
+            case["family"].as_str(),
+            Some("fillet-spheroid-cap-rim" | "chamfer-spheroid-cap-rim")
+        ));
+        assert!(case["feature"]["radii"].is_null());
+        Some(case["feature"]["size"].as_f64().unwrap())
+    } else {
+        None
+    };
     let mut probes = match case["family"].as_str() {
         Some("fillet-rim-takes-the-whole-end") => rim_samples(case),
         Some("ball-beside-rod") => intersection_samples(case),
         Some("tangent-to-axis" | "lemons-and-apples" | "spheroids") => b9_samples(id),
-        Some("chamfer-spheroid-cap-rim" | "fillet-spheroid-cap-rim") => cap_samples(id),
+        Some("chamfer-spheroid-cap-rim" | "fillet-spheroid-cap-rim") => cap_samples(id, size),
         _ => return Err("no analytic control for this family".into()),
     };
     let grid_len = probes.len();
@@ -220,9 +234,9 @@ fn b9_samples(id: &str) -> Vec<Sample> {
         .collect()
 }
 
-// Global B15 and B43 points only. Turning the stock seam does not
+// Global B15 and B43 points or the separate B15 near sample. Turning the stock seam does not
 // change membership in the required axisymmetric result.
-fn cap_samples(id: &str) -> Vec<Sample> {
+fn cap_samples(id: &str, size: Option<f64>) -> Vec<Sample> {
     use brep_conformance::{generate, oracle};
     let case = generate::cases(1).into_iter().find(|c| c.id == id).unwrap();
     assert!(case.exact.truth.is_none());
@@ -230,7 +244,26 @@ fn cap_samples(id: &str) -> Vec<Sample> {
     let b = oracle::bounds(&case.b).unwrap();
     let low = [0, 1, 2].map(|i| a.0[i].min(b.0[i]));
     let high = [0, 1, 2].map(|i| a.1[i].max(b.1[i]));
-    oracle::samples((low, high), 4096)
+    // Reproduce the coordinates from suite/src/run.rs::blend_points
+    // for constant single-size features. Never pass samples to the compiler.
+    let points = if let Some(r) = size {
+        let changed: Vec<_> = oracle::samples((low, high), 16 * 4096)
+            .into_iter()
+            .filter(|&p| oracle::contains(&case.a, p) != oracle::contains(&case.b, p))
+            .collect();
+        assert!(!changed.is_empty());
+        oracle::samples(([-r; 3], [r; 3]), 4096)
+            .into_iter()
+            .enumerate()
+            .map(|(i, d)| {
+                let p = changed[(i * 7919) % changed.len()];
+                [0, 1, 2].map(|j| p[j] + d[j])
+            })
+            .collect()
+    } else {
+        oracle::samples((low, high), 4096)
+    };
+    points
         .into_iter()
         .map(|p| {
             let inside = oracle::contains(&case.b, p);
