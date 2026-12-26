@@ -1,0 +1,1579 @@
+{
+  "calibration_ms": 172.564918,
+  "cases": [
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "height": 20.0,
+        "kind": "extrude",
+        "profile": [
+          [
+            {
+              "line": [
+                [
+                  -10.0,
+                  0.0
+                ],
+                [
+                  10.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  0.0,
+                  0.0
+                ],
+                "radius": 10.0,
+                "start": 0.0,
+                "sweep": 3.141592653589793
+              }
+            }
+          ]
+        ]
+      },
+      "asset": "78922c79f463e07a",
+      "asset_step": true,
+      "b": {
+        "a": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "height": 20.0,
+          "kind": "extrude",
+          "profile": [
+            [
+              {
+                "line": [
+                  [
+                    -10.0,
+                    0.0
+                  ],
+                  [
+                    10.0,
+                    0.0
+                  ]
+                ]
+              },
+              {
+                "arc": {
+                  "center": [
+                    0.0,
+                    0.0
+                  ],
+                  "radius": 10.0,
+                  "start": 0.0,
+                  "sweep": 3.141592653589793
+                }
+              }
+            ]
+          ]
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              -6.0384048104052965,
+              -15.1657508881031,
+              -1.0
+            ],
+            "x": [
+              0.6519202405202649,
+              0.758287544405155,
+              0.0
+            ],
+            "y": [
+              0.758287544405155,
+              -0.6519202405202649,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            40.0,
+            20.0,
+            22.0
+          ]
+        },
+        "kind": "boolean",
+        "op": "difference"
+      },
+      "checks": [
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B14",
+          "counts": [],
+          "detail": "volume off by 1.364e-12 of 2.640e-3 mm³ allowed; area off by 6.821e-13 of 1.291e-3 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.0026397971361011713,
+              "error": 1.3642420526593924e-12,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.0012911306672033073,
+              "error": 6.821210263296962e-13,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B15",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "0 of 4096 sample points against the blended solid; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B15",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "near the blend: 0 of 4096 sample points placed differently; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B41",
+          "counts": [
+            {
+              "count": "boundary points held at no tier",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "0 of 64 points of the boundary not on it, 0 of them held at no tier; 0 boundary points held at no tier, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B16",
+          "counts": [],
+          "detail": "moved; volume 3048.080167336 against 3048.080167336, off by -4.547e-13 of 2.640e-3 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0026397971361011713,
+              "error": -4.547473508864641e-13,
+              "got": 3048.0801673359165,
+              "measure": "volume",
+              "unit": "mm³",
+              "want": 3048.080167335917
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B16",
+          "counts": [],
+          "detail": "moved moments; first moment off by 1.455e-11 of 2.166e-1 mm⁴ allowed; second moment off by 4.657e-10 of 1.778e1 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.21664744421016527,
+              "error": 1.4551915228366852e-11,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 17.780197743573062,
+              "error": 4.656612873077393e-10,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B44",
+          "counts": [],
+          "detail": "on a fresh solid: volumes 3048.080167335917 and 3048.080167335917, areas 1291.1296672033081 and 1291.1296672033081",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B7",
+          "counts": [],
+          "detail": "the base's volume after the blend; volume 3141.592653590 against 3141.592653590, off by 4.547e-13 of 2.640e-3 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0026397971361011713,
+              "error": 4.547473508864641e-13,
+              "got": 3141.592653589794,
+              "measure": "volume",
+              "unit": "mm³",
+              "want": 3141.5926535897934
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": true,
+      "family": "chamfer-half-cylinder-straight-distances",
+      "feature": {
+        "act": "chamfer",
+        "points": [
+          [
+            10.0,
+            0.0,
+            10.0
+          ]
+        ],
+        "size": 3.0
+      },
+      "id": "chamfer-half-cylinder-straight-distances-6265c8500bf6bd11",
+      "kind": "exact",
+      "ops": [
+        {
+          "area": 1291.1296672033081,
+          "ms": 14.412314,
+          "op": "chamfer",
+          "outcome": "done",
+          "volume": 3048.080167335917
+        },
+        {
+          "area": 1291.1296672033081,
+          "ms": 24.117033,
+          "op": "moved",
+          "outcome": "done",
+          "volume": 3048.0801673359165
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "test": "chamfers/distances-on-curved-faces",
+      "time_ms": 38.529347
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "height": 20.0,
+        "kind": "extrude",
+        "profile": [
+          [
+            {
+              "line": [
+                [
+                  -10.0,
+                  0.0
+                ],
+                [
+                  10.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  0.0,
+                  0.0
+                ],
+                "radius": 10.0,
+                "start": 0.0,
+                "sweep": 3.141592653589793
+              }
+            }
+          ]
+        ]
+      },
+      "asset": "5337846a1af4a552",
+      "asset_step": true,
+      "b": {
+        "a": {
+          "a": {
+            "frame": {
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "y": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "z": [
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "height": 20.0,
+            "kind": "extrude",
+            "profile": [
+              [
+                {
+                  "line": [
+                    [
+                      -10.0,
+                      0.0
+                    ],
+                    [
+                      10.0,
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "arc": {
+                    "center": [
+                      0.0,
+                      0.0
+                    ],
+                    "radius": 10.0,
+                    "start": 0.0,
+                    "sweep": 3.141592653589793
+                  }
+                }
+              ]
+            ]
+          },
+          "b": {
+            "frame": {
+              "origin": [
+                -6.0384048104052965,
+                -15.1657508881031,
+                -1.0
+              ],
+              "x": [
+                0.6519202405202649,
+                0.758287544405155,
+                0.0
+              ],
+              "y": [
+                0.758287544405155,
+                -0.6519202405202649,
+                0.0
+              ],
+              "z": [
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "kind": "box",
+            "size": [
+              40.0,
+              20.0,
+              22.0
+            ]
+          },
+          "kind": "boolean",
+          "op": "difference"
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              6.0384048104052965,
+              -15.1657508881031,
+              -1.0
+            ],
+            "x": [
+              -0.6519202405202649,
+              0.758287544405155,
+              0.0
+            ],
+            "y": [
+              -0.758287544405155,
+              -0.6519202405202649,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            40.0,
+            20.0,
+            22.0
+          ]
+        },
+        "kind": "boolean",
+        "op": "difference"
+      },
+      "checks": [
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B14",
+          "counts": [],
+          "detail": "volume off by -9.095e-13 of 2.588e-3 mm³ allowed; area off by 2.274e-13 of 1.240e-3 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.002588355494741287,
+              "error": -9.094947017729282e-13,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.001239782538329677,
+              "error": 2.2737367544323206e-13,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B15",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "0 of 4096 sample points against the blended solid; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B15",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "near the blend: 0 of 4096 sample points placed differently; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B41",
+          "counts": [
+            {
+              "count": "boundary points held at no tier",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "0 of 64 points of the boundary not on it, 0 of them held at no tier; 0 boundary points held at no tier, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B16",
+          "counts": [],
+          "detail": "moved; volume 2954.567681082 against 2954.567681082, off by 3.638e-12 of 2.588e-3 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.002588355494741287,
+              "error": 3.637978807091713e-12,
+              "got": 2954.567681082041,
+              "measure": "volume",
+              "unit": "mm³",
+              "want": 2954.5676810820373
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B16",
+          "counts": [],
+          "detail": "moved moments; first moment off by 2.037e-10 of 2.543e-1 mm⁴ allowed; second moment off by 9.313e-9 of 2.498e1 mm⁵ allowed",
+          "measures": [
+            {
+              "bound": 0.254276167036419,
+              "error": 2.0372681319713593e-10,
+              "measure": "first moment",
+              "unit": "mm⁴"
+            },
+            {
+              "bound": 24.979709801877664,
+              "error": 9.313225746154785e-9,
+              "measure": "second moment",
+              "unit": "mm⁵"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B44",
+          "counts": [],
+          "detail": "on a fresh solid: volumes 2954.5676810820373 and 2954.5676810820373, areas 1239.7815383296775 and 1239.7815383296775",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B7",
+          "counts": [],
+          "detail": "the base's volume after the blend; volume 3141.592653590 against 3141.592653590, off by 4.547e-13 of 2.588e-3 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.002588355494741287,
+              "error": 4.547473508864641e-13,
+              "got": 3141.592653589794,
+              "measure": "volume",
+              "unit": "mm³",
+              "want": 3141.5926535897934
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "chamfer-half-cylinder-straight-distances",
+      "feature": {
+        "act": "chamfer",
+        "points": [
+          [
+            10.0,
+            0.0,
+            10.0
+          ],
+          [
+            -10.0,
+            0.0,
+            10.0
+          ]
+        ],
+        "size": 3.0
+      },
+      "id": "chamfer-half-cylinder-straight-distances-7c0b4c992156e007",
+      "kind": "exact",
+      "ops": [
+        {
+          "area": 1239.7815383296775,
+          "ms": 18.708194000000002,
+          "op": "chamfer",
+          "outcome": "done",
+          "volume": 2954.5676810820373
+        },
+        {
+          "area": 1239.7815383296777,
+          "ms": 29.171151,
+          "op": "moved",
+          "outcome": "done",
+          "volume": 2954.567681082041
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "test": "chamfers/distances-on-curved-faces",
+      "time_ms": 47.879345
+    },
+    {
+      "a": {
+        "a": {
+          "bottom": 30.11021400610637,
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "height": 50.0,
+          "kind": "cone",
+          "top": 0.0
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              16.892574653137128,
+              0.0,
+              19.071058002194587
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "sphere",
+          "radius": 4.2613529165980735
+        },
+        "kind": "boolean",
+        "op": "union"
+      },
+      "asset": "da8109355e85416b",
+      "asset_step": true,
+      "b": {
+        "a": {
+          "bottom": 30.11021400610637,
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "height": 50.0,
+          "kind": "cone",
+          "top": 0.0
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              16.892574653137128,
+              0.0,
+              19.071058002194587
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "sphere",
+          "radius": 4.2613529165980735
+        },
+        "kind": "boolean",
+        "op": "union"
+      },
+      "checks": [
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B14",
+          "counts": [],
+          "detail": "volume 47562.610495432 against 47562.610495441: off by -9.146e-9; area 8392.387689203 against 8392.387689200: off by 3.571e-9; volume off by -9.146e-9 of 8.440e-3 mm³ allowed; area off by 3.571e-9 of 8.392e-3 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.008439950299695223,
+              "error": -9.145878721028566e-9,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.008392388689199783,
+              "error": 3.5706761991605163e-9,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B15",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "0 of 4096 sample points placed differently; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B15",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "near the blend: 0 of 4096 sample points placed differently; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "chamfer-surface-pair-matrix",
+      "id": "chamfer-surface-pair-matrix-5af75384da195414",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 109.889406,
+          "op": "base",
+          "outcome": "done"
+        },
+        {
+          "ms": 864.643561,
+          "op": "1 chamfer",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "steps": 1,
+      "test": "chamfers/surface-pair-matrix",
+      "time_ms": 974.532967
+    },
+    {
+      "a": {
+        "a": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "torus",
+          "major": 17.145831402775514,
+          "minor": 7.631289091474398
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              17.810536939805626,
+              0.0,
+              -0.2268660151951648
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              -0.14581874366504305,
+              0.0,
+              0.9893113230909412
+            ],
+            "z": [
+              0.9893113230909412,
+              0.0,
+              0.14581874366504305
+            ]
+          },
+          "height": 13.999999999999996,
+          "kind": "cylinder",
+          "radius": 2.71308214675877
+        },
+        "kind": "boolean",
+        "op": "union"
+      },
+      "asset": "bafcada219d73fa5",
+      "asset_step": true,
+      "b": {
+        "a": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "torus",
+          "major": 17.145831402775514,
+          "minor": 7.631289091474398
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              17.810536939805626,
+              0.0,
+              -0.2268660151951648
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              -0.14581874366504305,
+              0.0,
+              0.9893113230909412
+            ],
+            "z": [
+              0.9893113230909412,
+              0.0,
+              0.14581874366504305
+            ]
+          },
+          "height": 13.999999999999996,
+          "kind": "cylinder",
+          "radius": 2.71308214675877
+        },
+        "kind": "boolean",
+        "op": "union"
+      },
+      "checks": [
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B14",
+          "counts": [],
+          "detail": "volume 19878.835208538 against 19878.835208598: off by -6.033e-8; area 5286.184889490 against 5286.184889463: off by 2.772e-8; volume off by -6.033e-8 of 5.306e-3 mm³ allowed; area off by 2.772e-8 of 5.286e-3 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.005306063724671379,
+              "error": -6.033224053680897e-8,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.005286185889462781,
+              "error": 2.7716851036529988e-8,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B15",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "0 of 4096 sample points placed differently; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B15",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "near the blend: 0 of 4096 sample points placed differently; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "chamfer-surface-pair-matrix",
+      "id": "chamfer-surface-pair-matrix-9b025e59c1d45824",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 93.351971,
+          "op": "base",
+          "outcome": "done"
+        },
+        {
+          "ms": 1735.368552,
+          "op": "1 chamfer",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "steps": 1,
+      "test": "chamfers/surface-pair-matrix",
+      "time_ms": 1828.720523
+    },
+    {
+      "a": {
+        "a": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "torus",
+          "major": 16.318539861327395,
+          "minor": 6.2194653813221255
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              15.301562697243032,
+              0.0,
+              0.42658948264625485
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              -0.3240163024140844,
+              0.0,
+              0.9460514974196197
+            ],
+            "z": [
+              0.9460514974196197,
+              0.0,
+              0.3240163024140844
+            ]
+          },
+          "height": 14.000000000000002,
+          "kind": "cylinder",
+          "radius": 2.590157416439429
+        },
+        "kind": "boolean",
+        "op": "union"
+      },
+      "asset": "a75c801f9557e218",
+      "asset_step": true,
+      "b": {
+        "a": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "torus",
+          "major": 16.318539861327395,
+          "minor": 6.2194653813221255
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              15.301562697243032,
+              0.0,
+              0.42658948264625485
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              -0.3240163024140844,
+              0.0,
+              0.9460514974196197
+            ],
+            "z": [
+              0.9460514974196197,
+              0.0,
+              0.3240163024140844
+            ]
+          },
+          "height": 14.000000000000002,
+          "kind": "cylinder",
+          "radius": 2.590157416439429
+        },
+        "kind": "boolean",
+        "op": "union"
+      },
+      "checks": [
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B14",
+          "counts": [],
+          "detail": "volume 12611.671081201 against 12611.671081201: off by -5.821e-11; area 4124.060327331 against 4124.060327331: off by -3.492e-10; volume off by -5.821e-11 of 4.137e-3 mm³ allowed; area off by -3.492e-10 of 4.124e-3 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.004136671998412688,
+              "error": -5.820766091346741e-11,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.0041240613273314875,
+              "error": -3.4924596548080444e-10,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B15",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "0 of 4096 sample points placed differently; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B15",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "near the blend: 0 of 4096 sample points placed differently; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "fillet-surface-pair-matrix",
+      "id": "fillet-surface-pair-matrix-773678e9a004fbc3",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 136.54206299999998,
+          "op": "base",
+          "outcome": "done"
+        },
+        {
+          "ms": 1397.214357,
+          "op": "1 fillet",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "steps": 1,
+      "test": "fillets/surface-pair-matrix",
+      "time_ms": 1533.7564200000002
+    },
+    {
+      "a": {
+        "a": {
+          "frame": {
+            "origin": [
+              -40.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "z": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "height": 80.0,
+          "kind": "cylinder",
+          "radius": 11.521063394672042
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              -0.09461288300188796,
+              0.0,
+              11.11349381977933
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "sphere",
+          "radius": 4.321461246766848
+        },
+        "kind": "boolean",
+        "op": "union"
+      },
+      "asset": "60034e88db2a0189",
+      "asset_step": true,
+      "b": {
+        "a": {
+          "frame": {
+            "origin": [
+              -40.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "z": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "height": 80.0,
+          "kind": "cylinder",
+          "radius": 11.521063394672042
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              -0.09461288300188796,
+              0.0,
+              11.11349381977933
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "sphere",
+          "radius": 4.321461246766848
+        },
+        "kind": "boolean",
+        "op": "union"
+      },
+      "checks": [
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B14",
+          "counts": [],
+          "detail": "volume 33519.598761256 against 33519.598761256: off by 0.000e0; area 6677.879983962 against 6677.879983963: off by -6.476e-10; volume off by 0.000e0 of 6.711e-3 mm³ allowed; area off by -6.476e-10 of 6.678e-3 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.0067113995827241275,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.006677880983962872,
+              "error": -6.475602276623249e-10,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B15",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "0 of 4096 sample points placed differently; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B15",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "near the blend: 0 of 4096 sample points placed differently; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "fillet-surface-pair-matrix",
+      "id": "fillet-surface-pair-matrix-b5261671ce7ba691",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 83.593983,
+          "op": "base",
+          "outcome": "done"
+        },
+        {
+          "ms": 1252.4803499999998,
+          "op": "1 fillet",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "steps": 1,
+      "test": "fillets/surface-pair-matrix",
+      "time_ms": 1336.0743329999998
+    }
+  ],
+  "contract": "3.1.1",
+  "environment": {
+    "arch": "x86_64",
+    "cores": 4,
+    "os": "linux",
+    "threads": 1
+  },
+  "format": 1,
+  "kernel": {
+    "configuration": "Compiler benchmark, independent STEP measurements. 1e-7 mm is the judge target. PartUp CLI defaults, internal tolerance unknown. STEP input enabled: false",
+    "name": "Partdown 2 / PartUp CLI / Quiddity",
+    "tolerance": 1e-7,
+    "version": "partup 0.2.5 / Quiddity 0.7.3"
+  },
+  "stand_ins": {
+    "box": "extrude",
+    "cone": "revolve",
+    "sphere": "revolve",
+    "torus": "revolve"
+  },
+  "started_unix": 1798248268,
+  "suite": "3.1.1",
+  "time_limit_ms": 60000.0,
+  "tolerance": 1e-7,
+  "unix": 1798248301,
+  "unsupported": [
+    "box",
+    "sphere",
+    "torus",
+    "cone",
+    "slab",
+    "union_all",
+    "difference_all",
+    "fillet_radii",
+    "fillet_variable",
+    "fillet_conic",
+    "fillet_g2",
+    "fillet_setback",
+    "fillet_setback_g2",
+    "fillet_faces",
+    "full_round",
+    "chamfer_two",
+    "chamfer_distances",
+    "offset",
+    "offset_faces",
+    "delete_faces",
+    "move_faces",
+    "thicken",
+    "draft",
+    "sew",
+    "read_step",
+    "curvature",
+    "distance",
+    "interference",
+    "betti",
+    "section_area",
+    "section",
+    "project",
+    "split",
+    "mesh",
+    "display",
+    "transform",
+    "affine"
+  ],
+  "wall_ms": 32387.351216
+}

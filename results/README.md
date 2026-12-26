@@ -2,20 +2,20 @@
 
 ## Current position
 
-**4,595 assessed cases, including 314 complete families and six tangent-to-axis cases.** All cases passed in
+**5,122 assessed cases, including 359 complete families.** All cases passed in
 190 families. The [family table](families.csv) accounts for every ID,
-including 622 untested cases. Rebuild with
+including 95 untested cases. Rebuild with
 `cargo run --locked --release --example status >results/families.csv`.
 These selections are deliberate and cannot predict the full-suite score.
 
 | Reviewed outcome | Cases | Evidence |
 |---|---:|---|
-| Pass | 3,195 | Original checks including required and permitted refusals |
+| Pass | 3,227 | Original checks including required and permitted refusals |
 | PartUp issue | 90 | Five reproducible limitations |
 | A - Documented language limit | 0 | Requires affirmative evidence excluding the operation |
-| B - No public evidence either way | 1,250 | [Case groups and missing semantics](../evidence/discovery/syntax-audit/README.md) |
-| C - Translator gap | 0 | [99 profile or constructor gaps resolved](../evidence/discovery/syntax-audit/README.md#distinguishing-evidence-from-coverage). After [16 single-bend](pilot77/README.md) and [five terminal sweep translations](pilot81/README.md), 509 incomplete translations await triage. |
-| Under review | 60 | [Two wider crease rounds](pilot99/README.md), [24 spheroids and caps](pilot90/README.md), two near-coincident boxes, 17 classification disagreements, seven unresolved revolutions, six volume timeouts, one ray disagreement and one tangent void |
+| B - No public evidence either way | 1,744 | [Case groups and missing semantics](../evidence/discovery/syntax-audit/README.md) |
+| C - Translator gap | 0 | [99 profile or constructor gaps resolved](../evidence/discovery/syntax-audit/README.md#distinguishing-evidence-from-coverage). After [16 single-bend](pilot77/README.md) and [five terminal sweep translations](pilot81/README.md), 15 incomplete translations await triage. |
+| Under review | 61 | [One ring chamfer](pilot128/README.md), [Two wider crease rounds](pilot99/README.md), [24 spheroids and caps](pilot90/README.md), two near-coincident boxes, 17 classification disagreements, seven unresolved revolutions, six volume timeouts, one ray disagreement and one tangent void |
 
 | PartUp issue | Affected IDs |
 |---|---:|
@@ -30,10 +30,10 @@ column records the first serializer obstacle. Some requests there are
 still untested. A missing program alone assigns no label. Raw Springcraft
 verdicts remain unchanged, including the 24 raw loft passes reviewed as B.
 
-The latest raw marks are 3,219 passes, 54 failures, six timeouts, 1,232 unsupported
+The latest raw marks are 3,251 passes, 55 failures, six timeouts, 1,726 unsupported
 and 84 refused. [PartUp 0.2.5](partup-025.md) passed 216 of the 245
 previous compiler issue cases, including all STEP imports, parallel lofts
-and placed revolutions in those selections. Rounds 34–111 add 2,050 cases on 0.2.5.
+and placed revolutions in those selections. Rounds 34–128 add 2,577 cases on 0.2.5.
 Of the raw passes, 24 [smooth lofts](pilot44/README.md) have measurable
 creases at interior sections. Q11 was skipped. These cases remain in
 group B pending evidence for smooth interpolation.
@@ -175,6 +175,23 @@ presuming the cause. Timings are incidental and vary across machines.
 | [Pilot 109](pilot109/README.md) | Rod roots, hole rims and tilted holes | 9 |
 | [Pilot 110](pilot110/README.md) and [expansion](round110/selection.ids) | Constant post rounds, sloping rims and open shells | 9 + 18 |
 | [Pilot 111](pilot111/README.md) and [expansion](round111/selection.ids) | Per-edge radii, periodic outlines and closed shells | 9 + 12 |
+| [Pilot 112](pilot112/README.md) and [expansion](round112/selection.ids) | Surface intersections and half cylinders | 9 + 6 |
+| [Pilot 113](pilot113/README.md) and [expansion](round113/selection.ids) | Unequal setbacks and noncircular profile requirements | 9 + 5 |
+| [Pilot 114](pilot114/README.md) and [expansion](round114/selection.ids) | Equal setbacks on curved surfaces | 9 + 2 |
+| [Pilot 115](pilot115/README.md) and [expansion](round115/selection.ids) | Two distances on each curved junction | 9 + 2 |
+| [Pilot 116](pilot116/README.md) and [expansion](round116/selection.ids) | Assembly interference, projections and planar sections | 9 + 81 |
+| [Pilot 117](pilot117/README.md) and [expansion](round117/selection.ids) | Display data, sewing and face thickening | 9 + 67 |
+| [Pilot 118](pilot118/README.md) and [expansion](round118/selection.ids) | Transforms at limits and in chains | 9 + 47 |
+| [Pilot 119](pilot119/README.md) and [expansion](round119/selection.ids) | Distinct sizes at shared corners | 9 + 43 |
+| [Pilot 120](pilot120/README.md) and [expansion](round120/selection.ids) | Sections on a face, through an axis and near a crest | 9 + 4 |
+| [Pilot 121](pilot121/README.md) and [expansion](round121/selection.ids) | Closing deleted faces, invalid edits and bore walls | 9 + 51 |
+| [Pilot 122](pilot122/README.md) and [expansion](round122/selection.ids) | Variable fillets on closed chains and post finishes | 9 + 15 |
+| [Pilot 123](pilot123/README.md) and [expansion](round123/selection.ids) | Conic profiles before a fillet | 9 + 9 |
+| [Pilot 124](pilot124/README.md) and [expansion](round124/selection.ids) | Sealed balls, cones and frustums | 9 + 5 |
+| [Pilot 125](pilot125/README.md) and [expansion](round125/selection.ids) | Two-distance bevels on curved faces | 9 + 13 |
+| [Pilot 126](pilot126/README.md) and [expansion](round126/selection.ids) | Puck cavities and paraboloid tips | 9 + 7 |
+| [Pilot 127](pilot127/README.md) and [expansion](round127/selection.ids) | Curved sweep caps and axis tangency | 9 + 8 |
+| [Pilot 128](pilot128/README.md) and [expansion](round128/selection.ids) | Ring intersections, axis crossings and square holes | 9 + 9 |
 
 Round 44 corrected a [loop-order translation error](pilot44/README.md).
 All eight holed sections passed after correction. Rounds 45–65 document

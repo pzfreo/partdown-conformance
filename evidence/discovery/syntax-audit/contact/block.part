@@ -1,0 +1,8 @@
+partdown 2
+part "Block" {
+  sketch p on xy(0) {
+    outline = rect(4,4)
+  }
+  block = extrude(p,4)
+  frame foot = place(origin:[0,0,0],z:[0,0,1])
+}

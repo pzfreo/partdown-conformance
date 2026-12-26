@@ -1,5 +1,29 @@
 # Handover
 
+## Rounds 112–128, 26 December 2026 UTC
+
+The [family ledger](results/families.csv) covers 5,122 IDs across
+359 complete families. Mixed PartUp 0.2.4 and 0.2.5 totals are 3,227
+passes, 90 confirmed PartUp issues, 1,744 B and 61 under investigation.
+There are 95 untested IDs in one- and two-case families. Of these,
+80 have complete programs, two partial and 13 none.
+
+* Seventeen nine-case pilots plus 374 follow-ups added 32 passes,
+  including two required refusals. The 494 B assessments include
+  capability checks stopped before any build. These establish no
+  language prohibition and no compiler fault. Version 3 previews
+  for sealed shells and two-distance bevels remain separate.
+* [Public assembly checks](evidence/discovery/syntax-audit/assembly-checks.md)
+  led to [PartUp #104](https://github.com/pzfreo/partup/issues/104).
+  Both overlapping and separated controls hit the same parser error.
+  The assembly cases still need a numeric gap and intersection volume.
+* [One ring chamfer](results/pilot128/README.md#open-comparison) is
+  pending. Quiddity could not classify a point at B15. OCCT timed out
+  on volume. The four saved STEP exports were identical across readers.
+* Next group the small families by operation into nine-case selections.
+  Use --cylinder on new modelling inputs and --step-input for STEP
+  fixtures. Check the fixture and real-part branches in Springcraft
+  before interpreting outcomes. No full benchmark, CI or push.
 ## Rounds 105–111, 26 December 2026 UTC
 
 [Reviewed cases](results/README.md) now cover 4,595 IDs in 314 complete

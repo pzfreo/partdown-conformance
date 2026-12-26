@@ -1,0 +1,219 @@
+{
+  "calibration_ms": 291.258094,
+  "cases": [
+    {
+      "a": {
+        "a": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "torus",
+          "major": 10.0,
+          "minor": 3.0
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              16.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "z": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "kind": "torus",
+          "major": 10.0,
+          "minor": 3.0
+        },
+        "kind": "boolean",
+        "op": "union"
+      },
+      "asset": "c84f2b228135ea06",
+      "asset_step": true,
+      "b": {
+        "a": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "torus",
+          "major": 10.0,
+          "minor": 3.0
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              16.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "z": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "kind": "torus",
+          "major": 10.0,
+          "minor": 3.0
+        },
+        "kind": "boolean",
+        "op": "union"
+      },
+      "checks": [],
+      "cold": true,
+      "family": "chamfer-analytic-pairs-ring-ring",
+      "id": "chamfer-analytic-pairs-ring-ring-28972a50a0fcc67f",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 1.6448990000000001,
+          "op": "base",
+          "outcome": "done"
+        },
+        {
+          "ms": 6.489059,
+          "op": "1 chamfer",
+          "outcome": "done"
+        },
+        {
+          "error": "\"volume\" took longer than 60s",
+          "ms": 0.0,
+          "op": "measure",
+          "outcome": "timeout"
+        }
+      ],
+      "outcome": "timeout",
+      "result": "timeout",
+      "step_ms": null,
+      "test": "chamfers/analytic-pairs-off-axis",
+      "time_ms": 8.133958,
+      "why": "measure: \"volume\" took longer than 60s"
+    }
+  ],
+  "contract": "3.1.1",
+  "environment": {
+    "arch": "x86_64",
+    "cores": 4,
+    "os": "linux",
+    "threads": 1
+  },
+  "format": 1,
+  "kernel": {
+    "configuration": "Compiler benchmark, independent STEP measurements. 1e-7 mm is the judge target. PartUp CLI defaults, internal tolerance unknown. STEP input enabled: false",
+    "name": "Partdown 2 / PartUp CLI / OCCT second opinion",
+    "tolerance": 1e-7,
+    "version": "partup 0.2.5 / OCCT 7.8.1 (Gauss-Kronrod)"
+  },
+  "stand_ins": {
+    "box": "extrude",
+    "cone": "revolve",
+    "sphere": "revolve",
+    "torus": "revolve"
+  },
+  "started_unix": 1798248744,
+  "suite": "3.1.1",
+  "time_limit_ms": 60000.0,
+  "tolerance": 1e-7,
+  "unix": 1798248809,
+  "unsupported": [
+    "box",
+    "sphere",
+    "torus",
+    "cone",
+    "slab",
+    "union_all",
+    "difference_all",
+    "fillet_radii",
+    "fillet_variable",
+    "fillet_conic",
+    "fillet_g2",
+    "fillet_setback",
+    "fillet_setback_g2",
+    "fillet_faces",
+    "full_round",
+    "chamfer_two",
+    "chamfer_distances",
+    "offset",
+    "offset_faces",
+    "delete_faces",
+    "move_faces",
+    "thicken",
+    "draft",
+    "sew",
+    "read_step",
+    "curvature",
+    "distance",
+    "interference",
+    "betti",
+    "section_area",
+    "section",
+    "project",
+    "split",
+    "mesh",
+    "display",
+    "transform",
+    "affine"
+  ],
+  "wall_ms": 64701.029229
+}

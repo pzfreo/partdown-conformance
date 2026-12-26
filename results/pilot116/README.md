@@ -1,0 +1,24 @@
+# Assembly interference, projections and planar sections
+
+The [assembly judge](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/run.rs#L3872-L3948) needs both shared volume and gap
+for pairs of placed solids. The [public examples and controls](../../evidence/discovery/syntax-audit/assembly-checks.md)
+show collision and clearance predicates. For a 4 mm cube shifted 3 mm
+along one axis the overlap is 16 mm³. A yes or no collision result does
+not supply this value.
+
+[Projections](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/protocol/src/lib.rs#L541-L550) need hidden-line geometry seen along
+a specified direction. [Sections](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/protocol/src/lib.rs#L741-L752) need ordered
+curve samples joining into closed loops at the requested chord error.
+The [public survey](../../evidence/discovery/syntax-audit/assembly-checks.md#other-requested-outputs)
+has no direct mapping for these full outputs. Quiddity 0.7.3 in this
+harness supplies neither measurement. These are open language and
+measurement questions. A STEP export by itself settles neither.
+
+Use the first, middle and last sorted IDs in each family. All
+nine pilots and 81 follow-ups stopped before compilation. They remain
+B pending evidence. Replay with PartUp 0.2.5 and Quiddity 0.7.3.
+
+~~~sh
+target/release/partdown-corpus run results/pilot116/selection.ids target/p116 --normals --closest --screw --sweep --sweep-path --cylinder
+target/release/partdown-corpus run results/round116/selection.ids target/exp116 --normals --closest --screw --sweep --sweep-path --cylinder
+~~~
