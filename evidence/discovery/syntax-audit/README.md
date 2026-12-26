@@ -21,11 +21,11 @@ request still requires a test, and an untested ID has no judge verdict.
 
 ## Edges first
 
-| Historical reason | Direct selector present | Verified passes through round 128 | Timeouts | Failures under review | PartUp issues | Awaiting test |
+| Historical reason | Direct selector present | Verified passes through round 135 | Timeouts | Failures under review | PartUp issues | Awaiting test |
 |---|---:|---:|---:|---:|---:|---:|
-| Need aligned arms | 187 | 173 | 1 | 1 | 0 | 12 |
-| Edge selection on a composite | 142 | 132 | 3 | 2 | 0 | 5 |
-| Nonpolygonal edge selection | 124 | 119 | 0 | 0 | 3 | 2 |
+| Need aligned arms | 187 | 184 | 1 | 2 | 0 | 0 |
+| Edge selection on a composite | 142 | 135 | 3 | 2 | 2 | 0 |
+| Nonpolygonal edge selection | 124 | 121 | 0 | 0 | 3 | 0 |
 
 Each of the 453 IDs has a file with `edges(near: …)`. The current body
 determines the selected edge. The point comes from Springcraft. No
@@ -34,11 +34,13 @@ history lookup is required. A sum of selections passes multiple witnesses
 to one finish. [Round 68](../../../results/pilot68/README.md) verified
 all 26 cases of three families. [Round 70](../../../results/pilot70/README.md)
 added 17 passes for a total of 227. Rounds 73–76 bring the total to
-307 passes. Round 92 brings this to 311 passes. Through round 128 there are
-424 passes, four volume timeouts, two crease failures, one [ring chamfer](../../../results/pilot128/README.md) under review,
+307 passes. Round 92 brings this to 311 passes. Through round 135 all 453
+have been assessed. There are 440 passes, four volume timeouts,
+two crease failures, a [ring chamfer](../../../results/pilot128/README.md)
+and a [ring fillet](../../../results/pilot130/README.md) under review,
 three [subsequent shell refusals](../../../results/pilot79/README.md)
-and 19 untested. The earlier summary included those three refusals
-among the untested. Their edge edits succeeded before the shell failed.
+and two [cross-drilled boss failures](../../../results/pilot130/README.md#cross-drilled-boss).
+The three shell refusals occurred after successful edge edits.
 The [argument audit](../../../tests/selectors.rs)
 checked all 1,000 points and 548 sizes exactly, including 179 multiple-edge
 edits. A selector alone cannot specify an
@@ -145,10 +147,12 @@ adds 21 cases with distinct edge radii, spline outlines or closed
 shells. Rounds 112–128 add 494 further B, including the
 [assembly and drawing requests](assembly-checks.md). See the [per-round
 reviews](../../../results/README.md) for the missing arguments and
-operations. The assessed total in B is 1,744.
-The inventory now has 3,498 IDs with primary programs. Among 95
-IDs outside the assessed ledger, 80 have primary programs, 2 have partial programs and
-13 still have none. The last two groups need individual triage.
+operations. Rounds 129–135 add four [sewing requests](../../../results/pilot129/README.md),
+one [plate cam](../../../results/pilot132/README.md) and ten
+[gears or inserts](../../../results/pilot133/README.md). The assessed
+total in B is 1,759. All 5,217 IDs have a record, including the 3,498
+with primary programs.
+
 
 ## Argument review and version separation, 25 December 2026 UTC
 

@@ -1208,3 +1208,73 @@ fn native_tube_operands_preserve_recorded_cylinder_parameters() {
     }
     assert_eq!(cylinders, 24);
 }
+
+#[test]
+fn step_fixtures_keep_opaque_inputs_and_separate_sewing() {
+    use sha2::{Digest, Sha256};
+    let mut hashes = BTreeMap::new();
+    for line in include_str!("../results/pilot129/fixtures.sha256").lines() {
+        let (digest, file) = line.split_once("  ").unwrap();
+        assert!(hashes.insert(file, digest).is_none());
+    }
+    let mut counts = [0; 4];
+    for case in ["pilot129", "round129"]
+        .into_iter()
+        .flat_map(recorded_cases)
+    {
+        let id = case["id"].as_str().unwrap();
+        let folder = format!("suite/cases/{id}");
+        if id.starts_with("fixture-sew-") {
+            assert_eq!(case["outcome"], "unsupported");
+            assert!(case["ops"].as_array().unwrap().is_empty());
+            assert!(!Path::new(&folder).join("read.part").exists());
+            counts[0] += 1;
+            continue;
+        }
+        let path = format!("{folder}/input.step");
+        let bytes = fs::read(&path).unwrap();
+        assert_eq!(
+            hashes.remove(path.as_str()).unwrap(),
+            Sha256::digest(bytes)
+                .iter()
+                .map(|b| format!("{b:02x}"))
+                .collect::<String>()
+        );
+        let source = fs::read_to_string(format!("{folder}/read.part")).unwrap();
+        assert_eq!(source.matches("import(\"input.step\")").count(), 1);
+        assert_eq!(case["outcome"], "pass");
+        match case["result"].as_str().unwrap() {
+            "refused-as-allowed" => {
+                assert!(
+                    id.starts_with("fixture-assembly-missing-part-")
+                        || id.starts_with("fixture-void-outside-")
+                );
+                counts[1] += 1;
+            }
+            "1e-7" => {
+                assert!(
+                    case["checks"]
+                        .as_array()
+                        .unwrap()
+                        .iter()
+                        .any(|c| c["clause"] == "B22" && c["ok"] == true)
+                );
+                counts[2] += 1;
+            }
+            other => panic!("{id}: {other}"),
+        }
+        if let Ok(edit) = fs::read_to_string(format!("{folder}/edit.part")) {
+            let op = if id.starts_with("fixture-slab-rounded-") {
+                "fillet"
+            } else {
+                "chamfer"
+            };
+            assert!(edit.contains(&format!(
+                "import(\"input.step\")\n  solid1 = {op}(edges(near: "
+            )));
+            counts[3] += 1;
+        }
+    }
+    assert!(hashes.is_empty());
+    assert_eq!(counts, [4, 2, 14, 2]);
+}

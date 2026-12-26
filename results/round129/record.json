@@ -1,0 +1,1998 @@
+{
+  "calibration_ms": 177.823826,
+  "cases": [
+    {
+      "a": {
+        "a": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            10.0,
+            20.0,
+            30.0
+          ]
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              40.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "height": 10.0,
+          "kind": "cylinder",
+          "radius": 5.0
+        },
+        "kind": "boolean",
+        "op": "union"
+      },
+      "asset": "c131a052332c1b91",
+      "asset_step": true,
+      "b": {
+        "a": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            10.0,
+            20.0,
+            30.0
+          ]
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              40.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "height": 10.0,
+          "kind": "cylinder",
+          "radius": 5.0
+        },
+        "kind": "boolean",
+        "op": "union"
+      },
+      "checks": [
+        {
+          "clause": "B18",
+          "counts": [],
+          "detail": "refused, failed: kernel: invalid result: #265: invalid input: STEP #265: missing child #9999",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": true,
+      "family": "fixture-assembly-missing-part",
+      "id": "fixture-assembly-missing-part-0d7ef54f26c4995e",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 4.687381,
+          "op": "read_step",
+          "outcome": "refused"
+        }
+      ],
+      "outcome": "pass",
+      "result": "refused-as-allowed",
+      "step_ms": null,
+      "test": "step/read-an-assembly",
+      "time_ms": 4.687381
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "sphere",
+        "radius": 5.0
+      },
+      "asset": "1412c75a58d60f9b",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "sphere",
+        "radius": 5.0
+      },
+      "checks": [
+        {
+          "clause": "B22",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "read; volume off by 0.000e0 of 3.147e-4 mm³ allowed; area off by 0.000e0 of 3.142e-4 mm² allowed; 0 checker issues, 0 allowed",
+          "measures": [
+            {
+              "bound": 0.0003146828641345776,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.0003141602653589793,
+              "error": 0.0,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B22",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "0 of 4096 sample points against the solid the file describes; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "fixture-ball-bounded-at-poles",
+      "id": "fixture-ball-bounded-at-poles-690e2346fbd3feeb",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 7.434875,
+          "op": "read_step",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "test": "step/read-a-sphere-bounded-at-its-poles",
+      "time_ms": 7.434875
+    },
+    {
+      "a": {
+        "a": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "sphere",
+          "radius": 5.0
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              0.0,
+              -10.0,
+              -10.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            10.0,
+            20.0,
+            20.0
+          ]
+        },
+        "kind": "boolean",
+        "op": "intersection"
+      },
+      "asset": "bd5b2eed3d964c6b",
+      "asset_step": true,
+      "b": {
+        "a": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "sphere",
+          "radius": 5.0
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              0.0,
+              -10.0,
+              -10.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            10.0,
+            20.0,
+            20.0
+          ]
+        },
+        "kind": "boolean",
+        "op": "intersection"
+      },
+      "checks": [
+        {
+          "clause": "B22",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "read; volume off by 0.000e0 of 2.359e-4 mm³ allowed; area off by 2.842e-14 of 2.356e-4 mm² allowed; 0 checker issues, 0 allowed",
+          "measures": [
+            {
+              "bound": 0.00023588124840703362,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.00023562044901923447,
+              "error": 2.842170943040401e-14,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B22",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "0 of 4096 sample points against the solid the file describes; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "fixture-half-ball-bounds-flagged",
+      "id": "fixture-half-ball-bounds-flagged-677e9c24629eb602",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 8.589217,
+          "op": "read_step",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "test": "step/read-face-bounds-flagged-against-their-edges",
+      "time_ms": 8.589217
+    },
+    {
+      "a": {
+        "a": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "sphere",
+          "radius": 5.0
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              0.0,
+              -10.0,
+              -10.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            10.0,
+            20.0,
+            20.0
+          ]
+        },
+        "kind": "boolean",
+        "op": "intersection"
+      },
+      "asset": "6ba631005ed0f504",
+      "asset_step": true,
+      "b": {
+        "a": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "sphere",
+          "radius": 5.0
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              0.0,
+              -10.0,
+              -10.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            10.0,
+            20.0,
+            20.0
+          ]
+        },
+        "kind": "boolean",
+        "op": "intersection"
+      },
+      "checks": [
+        {
+          "clause": "B22",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "read; volume off by 0.000e0 of 2.359e-4 mm³ allowed; area off by 2.842e-14 of 2.356e-4 mm² allowed; 0 checker issues, 0 allowed",
+          "measures": [
+            {
+              "bound": 0.00023588124840703362,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.00023562044901923447,
+              "error": 2.842170943040401e-14,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B22",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "0 of 4096 sample points against the solid the file describes; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "fixture-half-ball-rim-through-poles",
+      "id": "fixture-half-ball-rim-through-poles-7f5e46c42df45524",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 8.599923,
+          "op": "read_step",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "test": "step/read-an-edge-through-a-pole",
+      "time_ms": 8.599923
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "height": 2.0,
+        "kind": "extrude",
+        "profile": [
+          [
+            {
+              "conic": {
+                "a": [
+                  4.0,
+                  4.0
+                ],
+                "apex": [
+                  -4.0,
+                  0.0
+                ],
+                "b": [
+                  4.0,
+                  -4.0
+                ],
+                "w": 1.0
+              }
+            },
+            {
+              "line": [
+                [
+                  4.0,
+                  -4.0
+                ],
+                [
+                  4.0,
+                  4.0
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "asset": "5604945e9ad525c5",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "height": 2.0,
+        "kind": "extrude",
+        "profile": [
+          [
+            {
+              "conic": {
+                "a": [
+                  4.0,
+                  4.0
+                ],
+                "apex": [
+                  -4.0,
+                  0.0
+                ],
+                "b": [
+                  4.0,
+                  -4.0
+                ],
+                "w": 1.0
+              }
+            },
+            {
+              "line": [
+                [
+                  4.0,
+                  -4.0
+                ],
+                [
+                  4.0,
+                  4.0
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B22",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "read; volume off by 2.132e-14 of 8.237e-5 mm³ allowed; area off by 1.421e-14 of 8.233e-5 mm² allowed; 0 checker issues, 0 allowed",
+          "measures": [
+            {
+              "bound": 0.00008237241905404688,
+              "error": 2.1316282072803006e-14,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.00008233075238738023,
+              "error": 1.4210854715202004e-14,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B22",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "0 of 4096 sample points against the solid the file describes; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "fixture-parabola-prism",
+      "id": "fixture-parabola-prism-39f72df6f1225ec2",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 10.236001,
+          "op": "read_step",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "test": "step/read-parabola-and-hyperbola-edges",
+      "time_ms": 10.236001
+    },
+    {
+      "a": {
+        "bottom": 5.0,
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "height": 10.0,
+        "kind": "cone",
+        "top": 0.0
+      },
+      "asset": "d27905c684c6c262",
+      "asset_step": true,
+      "b": {
+        "bottom": 5.0,
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "height": 10.0,
+        "kind": "cone",
+        "top": 0.0
+      },
+      "checks": [],
+      "cold": false,
+      "family": "fixture-sew-cone",
+      "id": "fixture-sew-cone-f5fc1b1a96ce1b55",
+      "kind": "exact",
+      "ops": [],
+      "outcome": "unsupported",
+      "result": "unsupported",
+      "step_ms": null,
+      "test": "modify/sew-curved-faces",
+      "time_ms": 0.0,
+      "why": ""
+    },
+    {
+      "a": {
+        "a": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            20.0,
+            20.0,
+            20.0
+          ]
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              -99.50494745439161,
+              100.37151791498843,
+              0.06808115031025785
+            ],
+            "x": [
+              0.9950494745439161,
+              -0.0049628402720394834,
+              0.09925680544078966
+            ],
+            "y": [
+              0.0,
+              -0.9987523388778449,
+              -0.049937616943892246
+            ],
+            "z": [
+              0.09938079899999067,
+              0.04969039949999533,
+              -0.9938079899999066
+            ]
+          },
+          "kind": "box",
+          "size": [
+            200.0,
+            200.0,
+            100.0
+          ]
+        },
+        "kind": "boolean",
+        "op": "intersection"
+      },
+      "asset": "9f7e2dbd49b24cfb",
+      "asset_step": true,
+      "b": {
+        "a": {
+          "a": {
+            "frame": {
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "y": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "z": [
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "kind": "box",
+            "size": [
+              20.0,
+              20.0,
+              20.0
+            ]
+          },
+          "b": {
+            "frame": {
+              "origin": [
+                -99.50494745439161,
+                100.37151791498843,
+                0.06808115031025785
+              ],
+              "x": [
+                0.9950494745439161,
+                -0.0049628402720394834,
+                0.09925680544078966
+              ],
+              "y": [
+                0.0,
+                -0.9987523388778449,
+                -0.049937616943892246
+              ],
+              "z": [
+                0.09938079899999067,
+                0.04969039949999533,
+                -0.9938079899999066
+              ]
+            },
+            "kind": "box",
+            "size": [
+              200.0,
+              200.0,
+              100.0
+            ]
+          },
+          "kind": "boolean",
+          "op": "intersection"
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              -85.3366109576742,
+              3.5147274751800808,
+              -146.62145253534726
+            ],
+            "x": [
+              0.9950371902099893,
+              0.0,
+              0.09950371902099893
+            ],
+            "y": [
+              -0.07208666399714722,
+              0.689314732361062,
+              0.7208666399714723
+            ],
+            "z": [
+              -0.06858937944589018,
+              -0.7244620071128628,
+              0.6858937944589018
+            ]
+          },
+          "kind": "box",
+          "size": [
+            200.0,
+            200.0,
+            100.0
+          ]
+        },
+        "kind": "boolean",
+        "op": "intersection"
+      },
+      "checks": [
+        {
+          "clause": "B22",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "read; volume off by 4.547e-13 of 1.325e-3 mm³ allowed; area off by 2.274e-13 of 1.322e-3 mm² allowed; 0 checker issues, 0 allowed",
+          "measures": [
+            {
+              "bound": 0.0013250922359499622,
+              "error": 4.547473508864641e-13,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.001322493235949962,
+              "error": 2.2737367544323206e-13,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B22",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "0 of 4096 sample points against the solid the file describes; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B14",
+          "counts": [],
+          "detail": "volume off by 4.547e-13 of 2.638e-3 mm³ allowed; area off by 0.000e0 of 1.310e-3 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.0026380941981396892,
+              "error": 4.547473508864641e-13,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.001310412999650426,
+              "error": 0.0,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B15",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "0 of 4096 sample points against the blended solid; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "fixture-slab-chamfered",
+      "id": "fixture-slab-chamfered-a7d39479f555f49c",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 13.024588,
+          "op": "read_step",
+          "outcome": "done"
+        },
+        {
+          "ms": 23.456079000000003,
+          "op": "chamfer",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "test": "step/blend-a-read-solid",
+      "time_ms": 36.480667000000004
+    },
+    {
+      "a": {
+        "a": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            20.0,
+            20.0,
+            20.0
+          ]
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              -99.50494745439161,
+              100.37151791498843,
+              0.06808115031025785
+            ],
+            "x": [
+              0.9950494745439161,
+              -0.0049628402720394834,
+              0.09925680544078966
+            ],
+            "y": [
+              0.0,
+              -0.9987523388778449,
+              -0.049937616943892246
+            ],
+            "z": [
+              0.09938079899999067,
+              0.04969039949999533,
+              -0.9938079899999066
+            ]
+          },
+          "kind": "box",
+          "size": [
+            200.0,
+            200.0,
+            100.0
+          ]
+        },
+        "kind": "boolean",
+        "op": "intersection"
+      },
+      "asset": "10682f0f2e4bfeca",
+      "asset_step": true,
+      "b": {
+        "a": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            20.0,
+            20.0,
+            20.0
+          ]
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              -99.50494745439161,
+              100.37151791498843,
+              0.06808115031025785
+            ],
+            "x": [
+              0.9950494745439161,
+              -0.0049628402720394834,
+              0.09925680544078966
+            ],
+            "y": [
+              0.0,
+              -0.9987523388778449,
+              -0.049937616943892246
+            ],
+            "z": [
+              0.09938079899999067,
+              0.04969039949999533,
+              -0.9938079899999066
+            ]
+          },
+          "kind": "box",
+          "size": [
+            200.0,
+            200.0,
+            100.0
+          ]
+        },
+        "kind": "boolean",
+        "op": "intersection"
+      },
+      "checks": [
+        {
+          "clause": "B22",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "read; volume off by 4.547e-13 of 1.325e-3 mm³ allowed; area off by 2.274e-13 of 1.322e-3 mm² allowed; 0 checker issues, 0 allowed",
+          "measures": [
+            {
+              "bound": 0.0013250922359499622,
+              "error": 4.547473508864641e-13,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.001322493235949962,
+              "error": 2.2737367544323206e-13,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B22",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "0 of 4096 sample points against the solid the file describes; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "fixture-slab-read",
+      "id": "fixture-slab-read-9348a489e59025c8",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 13.939798999999999,
+          "op": "read_step",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "test": "step/read-each-kind-of-spline-surface",
+      "time_ms": 13.939798999999999
+    },
+    {
+      "a": {
+        "a": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            20.0,
+            20.0,
+            20.0
+          ]
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              -99.50494745439161,
+              100.37151791498843,
+              0.06808115031025785
+            ],
+            "x": [
+              0.9950494745439161,
+              -0.0049628402720394834,
+              0.09925680544078966
+            ],
+            "y": [
+              0.0,
+              -0.9987523388778449,
+              -0.049937616943892246
+            ],
+            "z": [
+              0.09938079899999067,
+              0.04969039949999533,
+              -0.9938079899999066
+            ]
+          },
+          "kind": "box",
+          "size": [
+            200.0,
+            200.0,
+            100.0
+          ]
+        },
+        "kind": "boolean",
+        "op": "intersection"
+      },
+      "asset": "4585c5cdc59819bb",
+      "asset_step": true,
+      "b": {
+        "a": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            20.0,
+            20.0,
+            20.0
+          ]
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              -99.50494745439161,
+              100.37151791498843,
+              0.06808115031025785
+            ],
+            "x": [
+              0.9950494745439161,
+              -0.0049628402720394834,
+              0.09925680544078966
+            ],
+            "y": [
+              0.0,
+              -0.9987523388778449,
+              -0.049937616943892246
+            ],
+            "z": [
+              0.09938079899999067,
+              0.04969039949999533,
+              -0.9938079899999066
+            ]
+          },
+          "kind": "box",
+          "size": [
+            200.0,
+            200.0,
+            100.0
+          ]
+        },
+        "kind": "boolean",
+        "op": "intersection"
+      },
+      "checks": [
+        {
+          "clause": "B22",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "read; volume off by 4.547e-13 of 1.325e-3 mm³ allowed; area off by 2.274e-13 of 1.322e-3 mm² allowed; 0 checker issues, 0 allowed",
+          "measures": [
+            {
+              "bound": 0.0013250922359499622,
+              "error": 4.547473508864641e-13,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.001322493235949962,
+              "error": 2.2737367544323206e-13,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B22",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "0 of 4096 sample points against the solid the file describes; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "fixture-slab-top-bezier",
+      "id": "fixture-slab-top-bezier-158969832da357d8",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 12.095713,
+          "op": "read_step",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "test": "step/read-each-kind-of-spline-surface",
+      "time_ms": 12.095713
+    },
+    {
+      "a": {
+        "a": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            20.0,
+            20.0,
+            20.0
+          ]
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              -99.50494745439161,
+              100.37151791498843,
+              0.06808115031025785
+            ],
+            "x": [
+              0.9950494745439161,
+              -0.0049628402720394834,
+              0.09925680544078966
+            ],
+            "y": [
+              0.0,
+              -0.9987523388778449,
+              -0.049937616943892246
+            ],
+            "z": [
+              0.09938079899999067,
+              0.04969039949999533,
+              -0.9938079899999066
+            ]
+          },
+          "kind": "box",
+          "size": [
+            200.0,
+            200.0,
+            100.0
+          ]
+        },
+        "kind": "boolean",
+        "op": "intersection"
+      },
+      "asset": "a3df7b2aaeb066c3",
+      "asset_step": true,
+      "b": {
+        "a": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            20.0,
+            20.0,
+            20.0
+          ]
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              -99.50494745439161,
+              100.37151791498843,
+              0.06808115031025785
+            ],
+            "x": [
+              0.9950494745439161,
+              -0.0049628402720394834,
+              0.09925680544078966
+            ],
+            "y": [
+              0.0,
+              -0.9987523388778449,
+              -0.049937616943892246
+            ],
+            "z": [
+              0.09938079899999067,
+              0.04969039949999533,
+              -0.9938079899999066
+            ]
+          },
+          "kind": "box",
+          "size": [
+            200.0,
+            200.0,
+            100.0
+          ]
+        },
+        "kind": "boolean",
+        "op": "intersection"
+      },
+      "checks": [
+        {
+          "clause": "B22",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "read; volume off by 4.547e-13 of 1.325e-3 mm³ allowed; area off by 2.274e-13 of 1.322e-3 mm² allowed; 0 checker issues, 0 allowed",
+          "measures": [
+            {
+              "bound": 0.0013250922359499622,
+              "error": 4.547473508864641e-13,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.001322493235949962,
+              "error": 2.2737367544323206e-13,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B22",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "0 of 4096 sample points against the solid the file describes; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "fixture-slab-top-quasi-uniform",
+      "id": "fixture-slab-top-quasi-uniform-0587af04a159a11d",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 12.181676000000001,
+          "op": "read_step",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "test": "step/read-each-kind-of-spline-surface",
+      "time_ms": 12.181676000000001
+    },
+    {
+      "a": {
+        "a": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            20.0,
+            20.0,
+            20.0
+          ]
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              -99.50494745439161,
+              100.37151791498843,
+              0.06808115031025785
+            ],
+            "x": [
+              0.9950494745439161,
+              -0.0049628402720394834,
+              0.09925680544078966
+            ],
+            "y": [
+              0.0,
+              -0.9987523388778449,
+              -0.049937616943892246
+            ],
+            "z": [
+              0.09938079899999067,
+              0.04969039949999533,
+              -0.9938079899999066
+            ]
+          },
+          "kind": "box",
+          "size": [
+            200.0,
+            200.0,
+            100.0
+          ]
+        },
+        "kind": "boolean",
+        "op": "intersection"
+      },
+      "asset": "1792a33d36a0bd1b",
+      "asset_step": true,
+      "b": {
+        "a": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            20.0,
+            20.0,
+            20.0
+          ]
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              -99.50494745439161,
+              100.37151791498843,
+              0.06808115031025785
+            ],
+            "x": [
+              0.9950494745439161,
+              -0.0049628402720394834,
+              0.09925680544078966
+            ],
+            "y": [
+              0.0,
+              -0.9987523388778449,
+              -0.049937616943892246
+            ],
+            "z": [
+              0.09938079899999067,
+              0.04969039949999533,
+              -0.9938079899999066
+            ]
+          },
+          "kind": "box",
+          "size": [
+            200.0,
+            200.0,
+            100.0
+          ]
+        },
+        "kind": "boolean",
+        "op": "intersection"
+      },
+      "checks": [
+        {
+          "clause": "B22",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "read; volume off by -2.784e-9 of 1.325e-3 mm³ allowed; area off by -2.586e-9 of 1.322e-3 mm² allowed; 0 checker issues, 0 allowed",
+          "measures": [
+            {
+              "bound": 0.0013250922359499622,
+              "error": -2.783508534776047e-9,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.001322493235949962,
+              "error": -2.5859208108158782e-9,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B22",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "0 of 4096 sample points against the solid the file describes; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "fixture-slab-top-still-row",
+      "id": "fixture-slab-top-still-row-733b4aff4f0289b6",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 67.23181699999999,
+          "op": "read_step",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "test": "step/read-each-kind-of-spline-surface",
+      "time_ms": 67.23181699999999
+    }
+  ],
+  "contract": "3.1.1",
+  "environment": {
+    "arch": "x86_64",
+    "cores": 4,
+    "os": "linux",
+    "threads": 1
+  },
+  "format": 1,
+  "kernel": {
+    "configuration": "Compiler benchmark, independent STEP measurements. 1e-7 mm is the judge target. PartUp CLI defaults, internal tolerance unknown. STEP input enabled: true",
+    "name": "Partdown 2 / PartUp CLI / Quiddity",
+    "tolerance": 1e-7,
+    "version": "partup 0.2.5 / Quiddity 0.7.3"
+  },
+  "stand_ins": {
+    "box": "extrude",
+    "cone": "revolve",
+    "sphere": "revolve",
+    "torus": "revolve"
+  },
+  "started_unix": 1798248913,
+  "suite": "3.1.1",
+  "time_limit_ms": 60000.0,
+  "tolerance": 1e-7,
+  "unix": 1798248916,
+  "unsupported": [
+    "box",
+    "sphere",
+    "torus",
+    "cone",
+    "slab",
+    "union_all",
+    "difference_all",
+    "fillet_radii",
+    "fillet_variable",
+    "fillet_conic",
+    "fillet_g2",
+    "fillet_setback",
+    "fillet_setback_g2",
+    "fillet_faces",
+    "full_round",
+    "chamfer_two",
+    "chamfer_distances",
+    "offset",
+    "offset_faces",
+    "delete_faces",
+    "move_faces",
+    "thicken",
+    "draft",
+    "sew",
+    "curvature",
+    "distance",
+    "interference",
+    "betti",
+    "section_area",
+    "section",
+    "project",
+    "split",
+    "mesh",
+    "display",
+    "transform",
+    "affine"
+  ],
+  "wall_ms": 3144.5536660000002
+}

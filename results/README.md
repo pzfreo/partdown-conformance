@@ -2,38 +2,45 @@
 
 ## Current position
 
-**5,122 assessed cases, including 359 complete families.** All cases passed in
-190 families. The [family table](families.csv) accounts for every ID,
-including 95 untested cases. Rebuild with
+**All 5,217 cases assessed across 445 families.** All cases passed in
+258 families. Rebuild the [family table](families.csv) with
 `cargo run --locked --release --example status >results/families.csv`.
-These selections are deliberate and cannot predict the full-suite score.
+The [case index](cases.csv) joins each inventory row to its latest
+judge record, worker release and review evidence. Paths start in
+this directory. The primary language is the target even if there was
+no program. A translation gap is the first obstacle in the inventory.
+The last four fields come directly from the inventory. The v3 probe
+column records [separate build attempts](../pilots/v3/README.md).
+They never replace a judge mark. Rebuild the index with
+`cargo run --locked --release --example case_index >results/cases.csv`.
+These targeted runs span two releases and do not give a single-release score.
 
 | Reviewed outcome | Cases | Evidence |
 |---|---:|---|
-| Pass | 3,227 | Original checks including required and permitted refusals |
-| PartUp issue | 90 | Five reproducible limitations |
+| Pass | 3,303 | Original checks including required and permitted refusals |
+| PartUp issue | 93 | Six reproducible limitations |
 | A - Documented language limit | 0 | Requires affirmative evidence excluding the operation |
-| B - No public evidence either way | 1,744 | [Case groups and missing semantics](../evidence/discovery/syntax-audit/README.md) |
-| C - Translator gap | 0 | [99 profile or constructor gaps resolved](../evidence/discovery/syntax-audit/README.md#distinguishing-evidence-from-coverage). After [16 single-bend](pilot77/README.md) and [five terminal sweep translations](pilot81/README.md), 15 incomplete translations await triage. |
-| Under review | 61 | [One ring chamfer](pilot128/README.md), [Two wider crease rounds](pilot99/README.md), [24 spheroids and caps](pilot90/README.md), two near-coincident boxes, 17 classification disagreements, seven unresolved revolutions, six volume timeouts, one ray disagreement and one tangent void |
+| B - No public evidence either way | 1,759 | [Case groups and missing semantics](../evidence/discovery/syntax-audit/README.md) |
+| C - Translator gap | 0 | [99 profile or constructor gaps resolved](../evidence/discovery/syntax-audit/README.md#distinguishing-evidence-from-coverage). After [16 single-bend](pilot77/README.md) and [five terminal sweep translations](pilot81/README.md), the final 15 incomplete translations were reviewed as B. |
+| Under review | 62 | [One ring chamfer](pilot128/README.md), [one ring fillet](pilot130/README.md), [two wider crease rounds](pilot99/README.md), [24 spheroids and caps](pilot90/README.md), two near-coincident boxes, 17 classification disagreements, seven unresolved revolutions, six volume timeouts, one ray disagreement and one tangent void |
 
 | PartUp issue | Affected IDs |
 |---|---:|
-| [#97 Shell opening](https://github.com/pzfreo/partup/issues/97) | 24 |
+| [#97 Shell opening](https://github.com/pzfreo/partup/issues/97) | 25 |
 | [#101 Planar shell openings](https://github.com/pzfreo/partup/issues/101) | 50 |
 | [#102 Terminal bends](https://github.com/pzfreo/partup/issues/102) | 5 |
 | [#96 Empty intermediate Booleans](https://github.com/pzfreo/partup/issues/96) | 5 |
 | [#103 Curved profile diagnostics](https://github.com/pzfreo/partup/issues/103) | 6 |
+| [#105 Cross-drilled boss foot](https://github.com/pzfreo/partup/issues/105) | 2 |
 
 A, B and C describe reviewed requests. The inventory's `unsupported`
-column records the first serializer obstacle. Some requests there are
-still untested. A missing program alone assigns no label. Raw Springcraft
+column records the first serializer obstacle. A missing program alone assigns no label. Raw Springcraft
 verdicts remain unchanged, including the 24 raw loft passes reviewed as B.
 
-The latest raw marks are 3,251 passes, 55 failures, six timeouts, 1,726 unsupported
-and 84 refused. [PartUp 0.2.5](partup-025.md) passed 216 of the 245
+The latest raw marks are 3,327 passes, 56 failures, six timeouts, 1,743 unsupported
+and 85 refused. [PartUp 0.2.5](partup-025.md) passed 216 of the 245
 previous compiler issue cases, including all STEP imports, parallel lofts
-and placed revolutions in those selections. Rounds 34–128 add 2,577 cases on 0.2.5.
+and placed revolutions in those selections. Rounds 34–135 add 2,672 cases on 0.2.5.
 Of the raw passes, 24 [smooth lofts](pilot44/README.md) have measurable
 creases at interior sections. Q11 was skipped. These cases remain in
 group B pending evidence for smooth interpolation.
@@ -192,6 +199,13 @@ presuming the cause. Timings are incidental and vary across machines.
 | [Pilot 126](pilot126/README.md) and [expansion](round126/selection.ids) | Puck cavities and paraboloid tips | 9 + 7 |
 | [Pilot 127](pilot127/README.md) and [expansion](round127/selection.ids) | Curved sweep caps and axis tangency | 9 + 8 |
 | [Pilot 128](pilot128/README.md) and [expansion](round128/selection.ids) | Ring intersections, axis crossings and square holes | 9 + 9 |
+| [Pilot 129](pilot129/README.md) and [expansion](round129/selection.ids) | STEP fixtures, finishing and sewing | 9 + 11 |
+| [Pilot 130](pilot130/README.md) and [expansion](round130/selection.ids) | Crowns, leaning and turned walls and ring intersections | 9 + 5 |
+| [Pilot 131](pilot131/README.md) and [expansion](round131/selection.ids) | Brackets, housings and structural sections | 9 + 5 |
+| [Pilot 132](pilot132/README.md) and [expansion](round132/selection.ids) | Machined parts, molded parts and shafts | 9 + 5 |
+| [Pilot 133](pilot133/README.md) and [expansion](round133/selection.ids) | Gears, drive components and inserts | 9 + 4 |
+| [Pilot 134](pilot134/README.md) and [expansion](round134/selection.ids) | Hex screws, socket screws and nuts | 9 + 1 |
+| [Pilot 135](pilot135/README.md) and [expansion](round135/selection.ids) | Springs, washers, a threaded rod and thread runouts | 9 + 1 |
 
 Round 44 corrected a [loop-order translation error](pilot44/README.md).
 All eight holed sections passed after correction. Rounds 45–65 document

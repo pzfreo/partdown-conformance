@@ -19,16 +19,18 @@ different releases. None of those results carry over.
 These are source counts. The 17,476 files include separate operands, Boolean
 orders, changed placements and intermediate programs. A supplied program can
 still fail, be declined by PartUp, or need unavailable measurements.
-All 163 [STEP import cases](results/partup-025.md) passed on PartUp 0.2.5,
+All 163 [STEP import retests](results/partup-025.md) passed on PartUp 0.2.5,
 including 33 NIST files. The NIST checks cover import and solid validity.
+Another 16 [STEP fixtures](results/pilot129/README.md) passed, including
+two permitted refusals.
 
 [Reviewed outcomes](results/README.md) follow the [case review rules](AGENTS.md#case-outcomes).
-Of 5,122 assessed cases, 3,227 passed review, 90 reproduce five
-PartUp issues and 1,744 have [insufficient evidence](evidence/discovery/syntax-audit/README.md). Sixty-one
+Of the [5,217 assessed cases](results/cases.csv), 3,303 passed review, 93 reproduce six
+PartUp issues and 1,759 have [insufficient evidence](evidence/discovery/syntax-audit/README.md). Sixty-two
 remain under investigation, including [24 spheroid and cap misses](results/pilot90/README.md).
-Another 95 are untested. [Family counts](results/families.csv)
+[Family counts](results/families.csv)
 combine the latest evidence per ID across 0.2.4 and 0.2.5. The [0.2.5 verification](results/partup-025.md)
-covers 245 previous compiler issues. Rounds 34–128 add 2,577 new cases
+covers 245 previous compiler issues. Rounds 34–135 add 2,672 new cases
 on that release. This includes 528 [unsupported requests](evidence/operation-gaps.md)
 and 24 [lofts with creased joins](results/pilot44/README.md) that the
 available judge checks did not detect.

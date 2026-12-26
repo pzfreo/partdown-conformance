@@ -1,5 +1,51 @@
 # Handover
 
+## All IDs assessed, 26 December 2026 UTC
+
+The [case index](results/cases.csv) records all 5,217 IDs exactly once.
+Of 445 families, 258 passed every case. There are 3,303 reviewed
+passes (63.31%), 93 cases reproducing six PartUp issues, 1,759 B
+and 62 still under investigation. None has affirmative evidence of
+a language limit or a known unimplemented translation. B means the
+necessary semantics remain unverified. Check new public examples
+before promoting any of them. Retain Partdown 2 wherever it suffices.
+All 18 Partdown 3 probes failed to build and remain separate.
+
+The 95 IDs in rounds 129–135 added 76 passes, three PartUp issue
+cases, 15 B and one open measurement. All 20 [threaded fasteners](results/pilot134/README.md),
+[springs, washers and runouts](results/pilot135/README.md) passed.
+Use the archive paths in the index for the original raw marks and
+the reviews. The latest records include 2,300 on 0.2.4 and 2,917 on
+0.2.5. These targeted runs give no single-release score. No full
+benchmark, CI, push or publication was requested for this milestone.
+
+Offline verification passed all 47 tests and matched the two indexes,
+17,476 primary programs and 18 separate version 3 probes.
+
+Next, isolate the 24 [spheroid and cap misses](results/pilot90/README.md)
+at the precise failed calls. Compare the identical exports against
+independent checks. Preserve both readers' marks. The 62 open cases
+include six primary timeouts and two ring B15 failures with secondary
+volume timeouts. Keep measurement questions separate from PartUp
+defects and language evidence.
+
+
+## Rounds 129–133, 26 December 2026 UTC
+
+* [Fixtures](results/pilot129/README.md) added 16 passes including two
+  permitted refusals. Four sewing requests lack evidence. All 18
+  opaque inputs matched the pinned fixtures by SHA-256.
+* [Intersections](results/pilot130/README.md) added 11 passes,
+  two reproductions of [PartUp #105](https://github.com/pzfreo/partup/issues/105)
+  and one open ring classification with an OCCT volume timeout.
+* [Brackets and housings](results/pilot131/README.md) added 13 passes
+  and one rounded enclosure reproducing #97. [Shafts and machined
+  parts](results/pilot132/README.md) added another 13 passes. The
+  plate cam needs periodic cubic controls and knots.
+* The [gear pilot](results/pilot133/README.md) passed the rack, sprocket
+  and timing pulley. The weighted tooth profiles and prescribed
+  rotation along a straight path remain evidence gaps.
+
 ## Rounds 112–128, 26 December 2026 UTC
 
 The [family ledger](results/families.csv) covers 5,122 IDs across

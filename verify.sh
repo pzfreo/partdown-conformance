@@ -9,6 +9,8 @@ work=$(mktemp -d target/check.XXXXXXXX)
 cargo test --locked --release
 cargo run --quiet --locked --release --example status >"$work/families.csv"
 cmp results/families.csv "$work/families.csv"
+cargo run --quiet --locked --release --example case_index >"$work/cases.csv"
+cmp results/cases.csv "$work/cases.csv"
 cargo run --quiet --locked --release --example input_audit >"$work/input-audit.csv"
 cmp evidence/discovery/syntax-audit/path-and-matrix-inputs.csv "$work/input-audit.csv"
 cargo run --locked --release -- export "$work/suite"
