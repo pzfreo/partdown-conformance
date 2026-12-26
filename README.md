@@ -11,8 +11,8 @@ different releases. None of those results carry over.
 
 | Case status | IDs |
 |---|---:|
-| Primary Partdown programs supplied | 3,768 |
-| Partial translation awaiting evidence | 867 |
+| Primary Partdown programs supplied | 3,775 |
+| Partial translation awaiting evidence | 860 |
 | No program supplied | 582 |
 | Total | 5,217 |
 
@@ -20,7 +20,7 @@ All 43 [sections](results/sections.md), 30 [projections](results/projections.md)
 28 [displays](pilots/displays/README.md) and
 30 [assembly cases](pilots/assemblies/README.md) passed.
 
-These are source counts. The 20,402 files include separate operands, Boolean
+These are source counts. The 20,409 files include separate operands, Boolean
 orders, changed placements and intermediate programs. A supplied program can
 still fail, be declined by PartUp, or need unavailable measurements.
 All 163 [STEP import retests](results/partup-025.md) passed on PartUp 0.2.5,
@@ -29,8 +29,8 @@ Another 16 [STEP fixtures](results/pilot129/README.md) passed, including
 two permitted refusals.
 
 [Reviewed outcomes](results/README.md) follow the [case review rules](AGENTS.md#case-outcomes).
-Of the [5,217 assessed cases](results/cases.csv), 3,721 passed review (71.32%), seven
-retain PartUp issues and 1,489 have [insufficient evidence](evidence/discovery/syntax-audit/README.md).
+Of the [5,217 assessed cases](results/cases.csv), 3,728 passed review (71.46%), seven
+retain PartUp issues and 1,482 have [insufficient evidence](evidence/discovery/syntax-audit/README.md).
 The [post-release retest](results/main30aa.md) passed 87 of 94 prior issue IDs.
 The [last 13 measurement retests](pilots/residual/README.md) passed, leaving no pending reader investigations.
 [Family counts](results/families.csv)
@@ -63,6 +63,9 @@ detected by the normal-enabled judge on retest.
   or a specialized blend needs that operation. No sketch adjustment, partition,
   multiple simpler edits, limit solid or replacement tool is accepted.
   Unsupported entries remain in the denominator.
+  Seven [inward offsets](pilots/offset/README.md) use the original
+  stock outline unchanged as the mask for the native side offset. Enable
+  `--step-input` for the independent moved-stock and round-trip checks.
 * The [exporter](src/corpus.rs) reads the pinned Springcraft inputs offline.
   It uses Springcraft's own moved operands, arc parameterization and STEP
   fixtures. Placement and unit conversion only translate input form.

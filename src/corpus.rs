@@ -335,7 +335,15 @@ impl Entry {
             self.request = f.act.word().into();
             let base = self.shape(&mut d, &c.a, true)?;
             self.add("base", d.clone());
-            d.edit(&base, f)?;
+            if f.act == brep_conformance::generate::Act::OffsetFaces
+                && let Shape::Prim(p) = &c.a
+                && p.frame() == brep_conformance::model::Frame::at([0.; 3])
+            {
+                d = Document::default();
+                d.local_offset(p, f)?;
+            } else {
+                d.edit(&base, f)?;
+            }
             self.add("edit", d);
             return Ok(());
         }

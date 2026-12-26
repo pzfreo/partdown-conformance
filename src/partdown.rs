@@ -755,6 +755,107 @@ impl Document {
         self.feature(format!("{}({left}, {right})", op.word()))
     }
 
+    // For inward offsets on straight walls the original outline already
+    // contains the whole removed strip. Never construct a new mask.
+    pub fn local_offset(&mut self, p: &Primitive, f: &Feature) -> Result<String> {
+        let missing = || "no direct offset_faces mapping".to_string();
+        let [point] = f.points.as_slice() else {
+            return Err(missing());
+        };
+        if self.count != 0 || f.act != Act::OffsetFaces || f.size >= 0. {
+            return Err(missing());
+        }
+        let supplied;
+        let stock = if matches!(p, Primitive::Box { .. }) {
+            supplied = p.stand_in().ok_or_else(missing)?;
+            self.alternatives
+                .push(format!("{} -> {}", p.kind(), supplied.kind()));
+            &supplied
+        } else {
+            p
+        };
+        let Primitive::Extrude {
+            frame,
+            profile,
+            height,
+        } = stock
+        else {
+            return Err(missing());
+        };
+        let [wire] = profile.loops.as_slice() else {
+            return Err(missing());
+        };
+        if *height <= 0. || !matches!(wire.len(), 4 | 6) {
+            return Err(missing());
+        }
+        let mut vertices = vec![];
+        for (i, seg) in wire.iter().enumerate() {
+            let Seg::Line { a, b } = seg else {
+                return Err(missing());
+            };
+            if !matches!(&wire[(i+1)%wire.len()],Seg::Line{a,..} if a==b) {
+                return Err(missing());
+            }
+            vertices.push(*a);
+        }
+        let w = vertices[1][0];
+        let h = vertices.last().unwrap()[1];
+        let t = vertices[2][1];
+        let candidates = if vertices == [[0., 0.], [w, 0.], [w, h], [0., h]] && w > 0. && h > 0. {
+            vec![(0, h), (1, w), (2, h), (3, w)]
+        } else if vertices == [[0., 0.], [w, 0.], [w, t], [t, t], [t, h], [0., h]]
+            && w > t
+            && h > t
+            && t > 0.
+        {
+            vec![(3, t)]
+        } else {
+            return Err(missing());
+        };
+        for (i, depth) in candidates {
+            if -f.size >= depth {
+                continue;
+            }
+            let a = vertices[i];
+            let b = vertices[(i + 1) % vertices.len()];
+            // Identify the segment only. Pass the unchanged selector to PartUp.
+            if (0..3).all(|j| {
+                let mid = frame.origin[j]
+                    + (a[0] + b[0]) * 0.5 * frame.x[j]
+                    + (a[1] + b[1]) * 0.5 * frame.y[j]
+                    + height * 0.5 * frame.z[j];
+                (point[j] - mid).abs()
+                    <= 32. * f64::EPSILON * (1. + frame.origin[j].abs() + w + h + height)
+            }) {
+                // Use the supplied sketch frame as the document basis. The
+                // worker places the result by STEP import for nonidentity frames.
+                let local = Frame::at([0.; 3]);
+                let base = self.direct(&Primitive::Extrude {
+                    frame: local,
+                    profile: profile.clone(),
+                    height: *height,
+                })?;
+                let witness = if *frame == local {
+                    vector(*point)
+                } else {
+                    let coordinates = [frame.x, frame.y, frame.z].map(|axis| {
+                        [0, 1, 2]
+                            .map(|j| {
+                                format!("({} - ({})) * ({})", point[j], frame.origin[j], axis[j])
+                            })
+                            .join(" + ")
+                    });
+                    format!("[{}]", coordinates.join(", "))
+                };
+                return Ok(self.feature(format!(
+                    "offset({base}.side(loop0_0_0.seg[{i}]).near({}), by: {}, within: plan0_0)",
+                    witness, f.size
+                )));
+            }
+        }
+        Err(missing())
+    }
+
     pub fn edit(&mut self, base: &str, f: &Feature) -> Result<String> {
         if !matches!(f.act, Act::Fillet | Act::Chamfer | Act::Shell) {
             return Err(format!("no direct {} mapping", f.act.word()));

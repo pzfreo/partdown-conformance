@@ -66,6 +66,11 @@ impl Source {
                 Ok(doc.boolean(*op, &left, &right))
             }
             Self::Edit(s, f) => {
+                if f.act == Act::OffsetFaces
+                    && let Self::Make(p) = s.as_ref()
+                {
+                    return doc.local_offset(p, f);
+                }
                 let stock = s.write(doc, input)?;
                 doc.edit(&stock, f)
             }
@@ -694,7 +699,7 @@ impl Kernel for Compiler {
         )
     }
     fn supports(&self) -> Vec<String> {
-        let mut ops:Vec<String>="extrude revolve loft loft_through union intersection difference fillet chamfer shell volume area check classify centroid inertia bounding_box raycast write_step".split_whitespace().map(str::to_owned).collect();
+        let mut ops:Vec<String>="extrude revolve loft loft_through union intersection difference fillet chamfer shell offset_faces volume area check classify centroid inertia bounding_box raycast write_step".split_whitespace().map(str::to_owned).collect();
         if self.cylinder {
             ops.push("cylinder".into());
         }
@@ -784,6 +789,15 @@ impl Kernel for Compiler {
     }
     fn chamfer(&mut self, s: &Solid, e: &[Point], r: f64) -> R<Solid> {
         self.edit(Act::Chamfer, s, e, r)
+    }
+    fn offset_faces(&mut self, s: &Solid, f: &[Point], d: f64) -> R<Solid> {
+        let edited = self.edit(Act::OffsetFaces, s, f, d)?;
+        if let Source::Make(p) = s.source.as_ref()
+            && p.frame() != Frame::at([0.; 3])
+        {
+            return self.transform(&edited, Document::to_world(&p.frame()));
+        }
+        Ok(edited)
     }
     fn shell(&mut self, s: &Solid, f: &[Point], t: f64) -> R<Solid> {
         self.edit(Act::Shell, s, f, t)

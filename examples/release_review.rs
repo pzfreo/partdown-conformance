@@ -37,6 +37,8 @@ fn main() {
             "normal queries enabled"
         } else if record.contains("/assembly/") {
             "interference enabled"
+        } else if record.contains("/side/") {
+            "inward side offsets"
         } else if record.contains("/left/") {
             "left-handed axial twist"
         } else if record.contains("/plane/") {

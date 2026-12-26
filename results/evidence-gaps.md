@@ -1,16 +1,16 @@
 # Cases awaiting public language evidence
 
-1489 IDs across 147 families remain in B. The public evidence leaves a faithful translation unresolved. This is an open question about each request. A missing mapping in the [inventory](../suite/inventory.csv) alone cannot establish a language restriction.
+1482 IDs across 147 families remain in B. The public evidence leaves a faithful translation unresolved. This is an open question about each request. A missing mapping in the [inventory](../suite/inventory.csv) alone cannot establish a language restriction.
 
 The first three counts partition the [case index](cases.csv) by source availability. Partial cases have some programs, such as stock before a requested edit. The two rows with full programs still have a review gap. The [Partdown 3 probes](../pilots/v3/README.md) overlap those primary IDs and add no passes. A case may need more operations after the first gap is resolved.
 
 | First inventory gap or review question | None | Partial | Full | Total | Also tried v3 |
 |---|---:|---:|---:|---:|---:|
-| **All B** | 582 | 867 | 40 | 1489 | 27 |
+| **All B** | 582 | 860 | 40 | 1482 | 27 |
 | periodic control spline | 152 | 0 | 0 | 152 | 0 |
 | no direct offset mapping | 0 | 149 | 0 | 149 | 0 |
 | no direct slab constructor | 121 | 0 | 0 | 121 | 0 |
-| no direct offset_faces mapping | 0 | 95 | 0 | 95 | 0 |
+| no direct offset_faces mapping | 0 | 88 | 0 | 88 | 0 |
 | no direct delete_faces mapping | 0 | 78 | 0 | 78 | 0 |
 | no direct chamfer_two mapping | 0 | 73 | 0 | 73 | 9 |
 | no direct draft mapping | 0 | 64 | 0 | 64 | 9 |

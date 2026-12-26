@@ -48,6 +48,7 @@ fn reviewed_outcomes_match_original_reports() {
             "rigid",
             "plane",
             "left",
+            "side",
             "main30aa",
         ] {
             let retry = dir.join(kind);
@@ -120,11 +121,21 @@ fn reviewed_outcomes_match_original_reports() {
                         assert_eq!(row[2], "PartUp issue");
                         assert_eq!(row[3], "../main30aa.md");
                     }
-                } else if id.starts_with("part-insert-") || id.starts_with("part-gear-helical-left-") {
+                } else if id.starts_with("part-insert-")
+                    || id.starts_with("part-gear-helical-left-")
+                {
                     assert_eq!(case["outcome"], "unsupported");
                     for key in ["a", "b", "test", "family"] {
                         assert_eq!(case[key], new[key]);
                     }
+                } else if row[3] == "side/record.json" {
+                    assert_eq!(case["outcome"], "unsupported");
+                    assert_eq!(case["family"], "offset-faces");
+                    for key in ["a", "b", "test", "family", "feature"] {
+                        assert_eq!(case[key], new[key]);
+                    }
+                    assert_eq!(new["result"], "1e-7");
+                    assert_eq!(&row[1..3], &["pass", "Pass"]);
                 } else if case["family"] == "splits" {
                     assert_eq!(case["outcome"], "unsupported");
                     for key in ["a", "b", "test", "family"] {
@@ -1259,6 +1270,12 @@ fn documented_gap_counts_follow_the_case_reviews() {
     }
     assert_eq!(expected.len(), 79);
     assert_eq!(expected.values().sum::<usize>(), 891);
+    let mut resolved = ["pilot17/side", "round17/side"]
+        .into_iter()
+        .flat_map(recorded_cases)
+        .map(|case| case["id"].as_str().unwrap().to_owned())
+        .collect::<BTreeSet<_>>();
+    assert_eq!(resolved.len(), 7);
     let mut observed = BTreeMap::<String, usize>::new();
     for entry in fs::read_dir("results").unwrap() {
         let path = entry.unwrap().path();
@@ -1272,10 +1289,16 @@ fn documented_gap_counts_follow_the_case_reviews() {
             if !expected.contains_key(family) {
                 continue;
             }
-            assert_eq!(fields[2], "B - No public evidence either way");
+            if resolved.remove(fields[0]) {
+                assert_eq!(family, "offset-faces");
+                assert_eq!(&fields[1..], &["pass", "Pass", "side/record.json"]);
+            } else {
+                assert_eq!(fields[2], "B - No public evidence either way");
+            }
             *observed.entry(family.into()).or_default() += 1;
         }
     }
+    assert!(resolved.is_empty());
     assert_eq!(observed, expected);
 }
 
@@ -3947,7 +3970,10 @@ fn standalone_motions_keep_the_stock_and_require_both_b25_checks() {
 #[test]
 fn both_spherical_split_volumes_match_the_oriented_cap_formula() {
     let mut count = 0;
-    for row in ["pilot70/plane", "round70/plane"].into_iter().flat_map(recorded_cases) {
+    for row in ["pilot70/plane", "round70/plane"]
+        .into_iter()
+        .flat_map(recorded_cases)
+    {
         if row["a"]["kind"] != "sphere" {
             continue;
         }
@@ -4013,4 +4039,49 @@ fn opposing_knurl_winds_match_both_tools_and_finished_inserts() {
         }
     }
     assert_eq!(seen.len(), 12);
+}
+
+#[test]
+fn inward_side_offsets_remove_one_strip_in_both_frames() {
+    let mut shapes = [0; 2];
+    for case in ["pilot17/side", "round17/side"]
+        .into_iter()
+        .flat_map(recorded_cases)
+    {
+        let a = &case["a"];
+        let d = case["feature"]["size"].as_f64().unwrap();
+        assert!(d < 0.);
+        let expected = if a["kind"] == "box" {
+            shapes[0] += 1;
+            let [x, y, z] = [0, 1, 2].map(|i| a["size"][i].as_f64().unwrap());
+            if case["feature"]["points"][0][0] == 0.0 {
+                (x + d) * y * z
+            } else {
+                x * (y + d) * z
+            }
+        } else {
+            shapes[1] += 1;
+            let vertex = |i: usize, j: usize| a["profile"][0][i]["line"][0][j].as_f64().unwrap();
+            let (w, t, h) = (vertex(1, 0), vertex(3, 0), vertex(4, 1));
+            (w * t + (h - t) * (t + d)) * a["height"].as_f64().unwrap()
+        };
+        for (i, op) in ["offset_faces", "moved", "through STEP"].iter().enumerate() {
+            assert_eq!(case["ops"][i]["op"], *op);
+            assert!((case["ops"][i]["volume"].as_f64().unwrap() - expected).abs() < 1e-9);
+        }
+        let checks = case["checks"].as_array().unwrap();
+        assert_eq!(
+            checks
+                .iter()
+                .filter(|c| c["clause"] == "B16" && c["ok"] == true)
+                .count(),
+            2
+        );
+        let id = case["id"].as_str().unwrap();
+        let source = fs::read_to_string(format!("suite/cases/{id}/edit.part")).unwrap();
+        assert_eq!(source.matches("sketch ").count(), 1);
+        assert!(source.contains("offset(solid0.side(loop0_0_0.seg["));
+        assert!(source.contains("within: plan0_0)"));
+    }
+    assert_eq!(shapes, [2, 5]);
 }

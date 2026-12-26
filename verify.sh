@@ -47,7 +47,7 @@ else
     diff --recursive --brief --no-dereference suite "$work/suite"
 fi
 test "$(find suite/cases -name index.json | wc -l)" -eq 5217
-test "$(find suite/cases -name '*.part' | wc -l)" -eq 20402
+test "$(find suite/cases -name '*.part' | wc -l)" -eq 20409
 echo "Matched the pinned Springcraft input set and all checked-in programs."
 cargo run --quiet --locked --release --example pilots_v3 -- "$work/v3" >"$work/pilot.ids"
 diff --recursive --brief --no-dereference pilots/v3/chamfers "$work/v3/chamfers"

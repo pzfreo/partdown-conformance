@@ -3,8 +3,9 @@
 The [family register](families.csv) covers 891 earlier assessments in
 79 families. One family has two kinds of face edits. The 867 raw
 unsupported verdicts and 24 original passes with creased loft joins are
-archived. All 24 lofts failed the later [normal-enabled retest](../../../results/pilot44/README.md#normal-enabled-retest). **All 891 fall in B.** None has an affirmative prohibition
-in the surveyed material. They remain open to better evidence.
+archived. All 24 lofts failed the later [normal-enabled retest](../../../results/pilot44/README.md#normal-enabled-retest). All 891 were initially in B. On 26 December the
+[inward offset confirmations](../../../pilots/offset/README.md) moved seven
+to Pass, leaving 884 in B from this historical register.
 
 | Label | What the evidence supports | Earlier 891 |
 |---|---|---:|
@@ -151,7 +152,7 @@ operations. Rounds 129–135 add four [sewing requests](../../../results/pilot12
 one [plate cam](../../../results/pilot132/README.md) and ten
 [gears or inserts](../../../results/pilot133/README.md). The assessed
 total in B was 1,759 before the 26 December review. All 5,217 IDs have a record, including the 3,768
-with primary programs. The [placement retests](../placements/README.md) resolved 40 and [harness queries](../../../results/measurements.md) account for 131. The [32 mirror joins](../../../results/pilot86/README.md) also passed. This left 1,556 in B. The [clipped profile retests](../../../pilots/clipped/README.md) added six passes and [elliptical axis crossings](../../../pilots/axis/README.md) added two, leaving 1,548. The [standalone placement review](../../../results/pilot86/README.md#standalone-rigid-motions) resolved 27 more, leaving 1,521. [Splits in plane coordinates](../../../results/pilot70/README.md#split-in-plane-coordinates) resolved 30 more, leaving 1,491. [Opposite knurl winds](../../../results/pilot133/README.md#opposite-knurl-winds) resolved both inserts, leaving 1,489.
+with primary programs. The [placement retests](../placements/README.md) resolved 40 and [harness queries](../../../results/measurements.md) account for 131. The [32 mirror joins](../../../results/pilot86/README.md) also passed. This left 1,556 in B. The [clipped profile retests](../../../pilots/clipped/README.md) added six passes and [elliptical axis crossings](../../../pilots/axis/README.md) added two, leaving 1,548. The [standalone placement review](../../../results/pilot86/README.md#standalone-rigid-motions) resolved 27 more, leaving 1,521. [Splits in plane coordinates](../../../results/pilot70/README.md#split-in-plane-coordinates) resolved 30 more, leaving 1,491. [Opposite knurl winds](../../../results/pilot133/README.md#opposite-knurl-winds) resolved both inserts, leaving 1,489. [Inward side offsets](../../../pilots/offset/README.md) resolved seven, leaving 1,482.
 
 
 ## Argument review and version separation, 25 December 2026 UTC

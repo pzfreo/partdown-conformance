@@ -1,5 +1,32 @@
 # Handover
 
+## Inward offsets of straight sides, 26 December 2026 UTC
+
+All [seven eligible edits](pilots/offset/README.md) passed on PartUp
+0.2.5 and Quiddity 0.7.3 at 1e-7. The first nine-case attempt stopped
+at the moved mask plane for the three target IDs. The local sketch
+basis and Partdown import placement resolved those three. The six
+invalid-point and closing controls stayed unsupported. The full
+eligible selection matched all three pilot checks exactly. The worker
+recompiles the moved edit from the moved input and point in Partdown,
+then places that export. It never reuses an earlier answer. The
+independent strip calculation agrees for all 21 volumes. Both STEP
+handoffs and both primary programs matched byte for byte in each case.
+Recordings are in target/offset-nine, target/offset-local and
+target/side-{pilot17,round17}. Use --step-input.
+
+The 23 open offset-faces requests include 15 cylindrical sides,
+five multi-face boxes and three single outward edits. The guide
+does not supply a mask for these from the existing stock sketches.
+Do not invent one or replace a simultaneous operation with a series.
+Keep the Partdown 3 placement review on hold. The mixed-build ledger
+now has 3,728 passes (71.46%), seven PartUp issues and 1,482 B across
+147 families. Of the historical 891, 884 remain in B. All 131
+[measurement requests](results/measurements.md) remain verified passes.
+Offline verification passed 88 tests with two ignored and reproduced
+all 20,409 Partdown 2 files plus 27 separate Partdown 3 probes. Both
+box edit indexes record the supplied extrusion alternative.
+
 ## Opposite-hand knurls and public refresh, 26 December 2026 UTC
 
 Both [heat-set inserts](results/pilot133/README.md#opposite-knurl-winds)
@@ -95,6 +122,23 @@ requests the edit on moved stock. All nine returned unsupported there.
 No fallback credit. A fresh isolated session without inherited history must
 independently establish placement evidence and review provenance before
 taking this up. Use a clean checkout without the existing cache.
+
+### Prompt for an independent Partdown 3 placement review
+
+> Work as an independent conformance reviewer in a fresh session with no
+> inherited history and a clean checkout of pzfreo/partdown-conformance.
+> Read AGENTS.md, CLEAN_ROOM.md, HANDOVER.md, README.md and evidence/README.md.
+> Use no prior caches, uncommitted prototypes, private comparisons, compiler
+> source or ShapeKit runs. Independently investigate public Partdown 3
+> evidence for placing an edit on moved stock, starting with the nine
+> shell probes in pilots/v3. Check licences before reading designs, skip
+> restrictive ones and never copy unlicensed files. Record primary links,
+> dates, commits and licences. Review provenance independently and derive
+> any test from scratch. Preserve each moved input, selector, Springcraft
+> check and tolerance. Use standalone Partdown, the normal PartUp build CLI
+> and Quiddity. Keep version 3 separate. Report any missing operation and
+> document reproduction steps in HANDOVER.md. No full run, CI, push or
+> publication.
 
 ## Post-release black-box retests, 26 December 2026 UTC
 
