@@ -771,6 +771,52 @@ impl Export {
         None
     }
 
+    // Call only after the solid intersection is empty. A minimum between
+    // planar polygons occurs at a vertex against the other boundary or
+    // along two edges. Parallel faces can slide to a boundary without
+    // increasing distance, as can a parallel edge pair.
+    pub fn polyhedral_gap(&self, other: &Self) -> Option<f64> {
+        use quiddity::kernel::geom::{Curve, Surface, add, cross, dist, dot, scale, sub};
+        let (Self::Step { part: a, .. }, Self::Step { part: b, .. }) = (self, other) else {
+            return None;
+        };
+        for part in [a, b] {
+            if part.faces.iter().enumerate().any(|(i, f)| {
+                !matches!(f.surface, Surface::Plane { .. }) || part.domain(i).is_none()
+            }) || part.edges.iter().any(|e| !matches!(e.curve, Curve::Line { .. })) {
+                return None;
+            }
+        }
+        let mut gap = f64::INFINITY;
+        for (left, right) in [(a, b), (b, a)] {
+            for edge in &left.edges {
+                for p in [edge.start, edge.end] {
+                    let q = Self::boundary_point(right, p).ok()?;
+                    gap = gap.min(dist(p, q));
+                }
+            }
+        }
+        for x in &a.edges {
+            let u = sub(x.end, x.start);
+            for y in &b.edges {
+                let v = sub(y.end, y.start);
+                let n = cross(u, v);
+                let det = dot(n, n);
+                // For parallel segments endpoint projections suffice.
+                if det == 0. {
+                    continue;
+                }
+                let d = sub(y.start, x.start);
+                let s = dot(cross(d, v), n) / det;
+                let t = dot(cross(d, u), n) / det;
+                if (0.0..=1.0).contains(&s) && (0.0..=1.0).contains(&t) {
+                    gap = gap.min(dist(add(x.start, scale(u, s)), add(y.start, scale(v, t))));
+                }
+            }
+        }
+        gap.is_finite().then_some(gap)
+    }
+
     pub fn separation(&self, other: &Self) -> Option<(f64, f64)> {
         use quiddity::kernel::geom::{dist, sub, unit};
         let (Self::Step { part: a, .. }, Self::Step { part: b, .. }) = (self, other) else {

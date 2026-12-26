@@ -395,3 +395,23 @@ fn replay_checks_profile_mode_before_touching_the_compiler_or_output() {
     }
     fs::remove_dir_all(root).unwrap();
 }
+
+#[test]
+#[ignore = "requires a supplied PartUp executable"]
+fn nested_polyhedra_have_a_positive_gap_in_both_orders() {
+    let mut k = Remote::new(
+        vec![env!("CARGO_BIN_EXE_partup-springcraft").into(), "--interference".into()],
+        Duration::from_secs(60),
+    ).unwrap();
+    let block = |origin, size| Primitive::Box { frame: Frame::at(origin), size }.stand_in().unwrap();
+    let outside = k.make(&block([0.; 3], [16., 14., 12.])).unwrap();
+    let void = k.make(&block([2.; 3], [12., 10., 8.])).unwrap();
+    let shell = k.difference(&outside, &void).unwrap();
+    let inner = k.make(&block([4., 4., 3.25], [8., 6., 4.])).unwrap();
+    // Bottom clearance 3.25 - 2, top 10 - 7.25, all lateral gaps 2.
+    for (a, b) in [(&shell, &inner), (&inner, &shell)] {
+        let m = k.interference(a, b).unwrap();
+        assert_eq!(m.volume, 0.);
+        assert!((m.gap - 1.25).abs() < 1e-9, "gap {}", m.gap);
+    }
+}

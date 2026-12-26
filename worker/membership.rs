@@ -82,6 +82,7 @@ enum Mode {
     Quarter(super::torus_hits::Patch),
     Trimmed(Vec<(Vec<Trim>, bool)>),
     Turned,
+    RoundedRevolution,
 }
 pub(super) struct Reader<'a> {
     part: &'a Part,
@@ -126,6 +127,9 @@ impl<'a> Reader<'a> {
                 Mode::Constraints
             }
             [9, 3, 0, 1, 0, 0, 0] => Mode::Quarter(super::torus_hits::Patch::read(part)?),
+            [planes, 0, 0, rounds, 0, 0, bands] if planes > 0 && rounds > 0 && bands > 0 => {
+                Mode::RoundedRevolution
+            }
             [2, 0, 0, 0, 0, 0, 4] => Mode::NativeLines,
             [1, 1, 1, 2, 0, 0, 0] => Mode::Turned,
             [15, 24, 0, 12, 0, 0, 0] | [4, 0, 0, 1, 4, 0, 0] | [0, 0, 0, 2, 0, 2, 0] => {
@@ -224,15 +228,27 @@ impl<'a> Reader<'a> {
                 }
             }
         }
-        if matches!(mode, Mode::Turned) {
+        if matches!(mode, Mode::Turned | Mode::RoundedRevolution) {
             // Closed latitudes and a single repeated meridian per band.
             for (i, f) in part.faces.iter().enumerate() {
-                let [l] = f.loops.as_slice() else { return None };
                 if matches!(f.surface, Surface::Plane { .. }) {
+                    // Planar holes are tested against the face domain.
+                    if matches!(mode, Mode::Turned) && f.loops.len() != 1 {
+                        return None;
+                    }
                     continue;
                 }
+                let [l] = f.loops.as_slice() else { return None };
                 let (a, b, c, d) = part.uv_bounds(i)?;
-                if (b - a - TAU).abs() > 1e-8 {
+                if matches!(f.surface, Surface::Freeform { .. }) {
+                    // A spline revolution can span a non-angular parameter
+                    // interval. Its two seam traces must still coincide.
+                    for v in [c, (c + d) / 2., d] {
+                        if dist(f.surface.value(a, v), f.surface.value(b, v)) > 1e-8 {
+                            return None;
+                        }
+                    }
+                } else if (b - a - TAU).abs() > 1e-8 {
                     return None;
                 }
                 let &(seam, _) = l.edges.iter().find(|&&(j, s)| l.edges.contains(&(j, !s)))?;
@@ -243,6 +259,23 @@ impl<'a> Reader<'a> {
                     let e = &part.edges[j];
                     if dist(e.start, e.end) > 1e-8 {
                         return None;
+                    }
+                    if matches!(f.surface, Surface::Freeform { .. }) {
+                        let quiddity::kernel::geom::Curve::Circle { frame, radius } = e.curve else {
+                            return None;
+                        };
+                        // Check the circle in 3D. Parameter inversion can
+                        // select the wrong branch next to the periodic seam.
+                        if ![c, d].into_iter().any(|v| {
+                            (0..8).all(|k| {
+                                let u = a + (b - a) * k as f64 / 8.;
+                                let [x, y, z] = frame.to_local(f.surface.value(u, v));
+                                z.abs() < 1e-8 && (x.hypot(y) - radius).abs() < 1e-8
+                            })
+                        }) {
+                            return None;
+                        }
+                        continue;
                     }
                     for &q in &e.samples {
                         let (u, _) = f.surface.parameters(q, None)?;
@@ -286,6 +319,12 @@ impl<'a> Reader<'a> {
                         return None;
                     }
                     for (t, u, v) in hits {
+                        if matches!(self.mode, Mode::RoundedRevolution) {
+                            let (a, b, lo, hi) = self.part.uv_bounds(i)?;
+                            if u < a || u > b || v < lo || v > hi {
+                                continue;
+                            }
+                        }
                         crossings.push((t, dot(self.part.face_normal(i, u, v)?, d)))
                     }
                     continue;
@@ -309,7 +348,7 @@ impl<'a> Reader<'a> {
                             }
                             inside
                         }
-                        Mode::Turned => {
+                        Mode::Turned | Mode::RoundedRevolution => {
                             if matches!(s, Surface::Plane { .. }) {
                                 self.part.domain(i)?.contains(u, v)
                             } else {
@@ -370,6 +409,16 @@ impl<'a> Reader<'a> {
             } else {
                 State::In
             });
+        }
+        // The native trimmer can count the unused continuation of a
+        // revolution behind a fillet. Recheck only in the torus slab.
+        if matches!(self.mode, Mode::RoundedRevolution)
+            && !self.part.faces.iter().any(|f| match f.surface {
+                Surface::Torus { frame, minor, .. } => frame.to_local(p)[2].abs() <= minor,
+                _ => false,
+            })
+        {
+            return None;
         }
         // Golden-angle directions on a hemisphere. Both halves of a
         // line must agree before it contributes one observation.

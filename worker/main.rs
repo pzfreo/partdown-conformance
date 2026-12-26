@@ -973,6 +973,15 @@ impl Kernel for Compiler {
             );
             return Ok(brep_protocol::Meeting { volume: 0., gap });
         }
+        if matches!(common.export(), Export::Empty)
+            && let Some(gap) = a.export().polyhedral_gap(b.export())
+        {
+            a.record(
+                &key,
+                serde_json::json!({"intersection":self.call, "polyhedral_gap":gap}),
+            );
+            return Ok(brep_protocol::Meeting { volume: 0., gap });
+        }
         let volume = common.mass()?.0;
         if !volume.is_finite() || volume <= 0. {
             return Err(Refusal::failed("no positive intersection or certified gap"));
