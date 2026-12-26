@@ -1,5 +1,7 @@
 # Ring intersections and B15
 
+**Retest** — [Both finishes passed](../../pilots/membership/README.md) with trim checks on Quiddity measurements. The original reports follow.
+
 On 26 December 2026 UTC the [probe](../../examples/ring_points.rs)
 replayed the global and near-blend B15 samples on the recorded final
 exports. Both are call 0004. The [chamfer](../round128/comparison.json)

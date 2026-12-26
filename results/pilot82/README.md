@@ -1,5 +1,7 @@
 # Point contacts and tangent cavities
 
+> Historical results. See the [post-release retests](../main30aa.md) for updated issue assessments.
+
 ## Repeated sketch vertex
 
 All 16 edit requests stop on the initial extrusion, before the requested

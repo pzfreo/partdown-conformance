@@ -1,5 +1,7 @@
 # Sweeps with different path requirements
 
+> Historical diagnosis. See the [boundary measurement retests](../../pilots/residual/README.md) for the later passes.
+
 The [source review and mathematical argument](../../evidence/discovery/syntax-audit/paths-and-matrices.md)
 refer to the [individual radii, twist and control counts](../../evidence/discovery/syntax-audit/path-and-matrix-inputs.csv).
 Use the first, middle and last sorted IDs from the remaining 19

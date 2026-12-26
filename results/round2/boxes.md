@@ -1,5 +1,7 @@
 # Near-coincident boxes, B1 mass diagnostics
 
+> Historical diagnosis. See the [boundary measurement retests](../../pilots/residual/README.md) for the later passes.
+
 Both failures concern [rotations about the box centre](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/generate.rs#L5305-L5319)
 of about 10⁻⁹ radians. The nonzero origin compensates for that rotation.
 The displacement is smaller than the declared STEP uncertainty of 10⁻⁷ mm.

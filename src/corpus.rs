@@ -118,6 +118,30 @@ impl Entry {
         Ok(())
     }
 
+    // Same primitive fallback as Springcraft mirror_image after a refused reflection.
+    fn mirror_join(
+        &mut self,
+        c: &Case,
+        m: &[[f64; 4]; 3],
+        d: &mut Document,
+        base: &str,
+    ) -> Result<String> {
+        let Shape::Prim(p) = &c.a else {
+            return Err("mirror join".into());
+        };
+        let image = Shape::Prim(p.mirrored(m).ok_or("mirror join")?);
+        let mut image_doc = Document::default();
+        self.shape(&mut image_doc, &image, true)?;
+        image_doc
+            .alternatives
+            .push("Springcraft Primitive::mirrored".into());
+        self.add("mirror", image_doc);
+        let right = self.shape(d, &image, true)?;
+        d.alternatives
+            .push("Springcraft Primitive::mirrored".into());
+        Ok(d.boolean(Op::Union, base, &right))
+    }
+
     fn chain(&mut self, c: &Case, steps: &[Step]) -> Result<()> {
         self.request = steps
             .iter()
@@ -149,7 +173,21 @@ impl Entry {
                     };
                     d.boolean(op, &base, &right)
                 }
-                Step::Move(_) => return Err("transform".into()),
+                Step::Move(matrix) => {
+                    let before = if i == 0 {
+                        "base.part".into()
+                    } else {
+                        format!("step-{i:02}.part")
+                    };
+                    d = Document::default();
+                    let placed = d.placed_input(*matrix)?;
+                    self.round_trip
+                        .insert(format!("step-{:02}.part", i + 1), before);
+                    placed
+                }
+                // run_chain -> mirror_image uses Springcraft's own primitive
+                // when transform rejects the reflection. Never reflect a STEP.
+                Step::MirrorJoin(m) if i == 0 => self.mirror_join(c, m, &mut d, &base)?,
                 Step::MirrorJoin(_) => return Err("mirror join".into()),
                 Step::StepRoundTrip => {
                     // Only the STEP output of the preceding PartUp call may
@@ -219,15 +257,76 @@ impl Entry {
             self.add("a", d);
             return Ok(());
         }
-        for (active, op) in [
-            (x.split.is_some(), "split"),
+        // run_section, run_projection and run_display all pass c.a to made().
+        // Query support is separate from the outcome of measurement review.
+        for (active, query) in [
             (x.section.is_some(), "section"),
             (x.drawing.is_some(), "project"),
             (x.display.is_some(), "display"),
         ] {
             if active {
-                return self.unsupported(op);
+                self.request = query.into();
+                self.shape(&mut d, &c.a, true)?;
+                self.add("a", d);
+                return Ok(());
             }
+        }
+        if let Some((origin, normal)) = x.split {
+            self.request = "split".into();
+            self.shape(&mut d, &c.a, true)?;
+            self.add("base", d);
+            let plane = brep_conformance::model::Frame::along(origin, normal);
+            for (side, positive) in [("positive", true), ("negative", false)] {
+                let mut local = Document::default();
+                local.split_input(&plane, positive);
+                self.add(&format!("{side}-local"), local);
+                self.round_trip
+                    .insert(format!("{side}-local.part"), "base.part".into());
+                let mut world = Document::default();
+                world.placed_input(Document::to_world(&plane))?;
+                self.add(side, world);
+                self.round_trip
+                    .insert(format!("{side}.part"), format!("{side}-local.part"));
+            }
+            return Ok(());
+        }
+        if let Some(a) = &x.assembly {
+            self.request = "assembly".into();
+            // Match Springcraft run_assembly exactly. It supplies a placed
+            // primitive for each occurrence before asking for pairwise gaps.
+            let mut operands = Vec::new();
+            for (j, &(i, m)) in a.parts.iter().enumerate() {
+                let motion = brep_conformance::model::Rigid {
+                    r: m.map(|[x, y, z, _]| [x, y, z]),
+                    t: m.map(|row| row[3]),
+                };
+                let mut doc = Document::default();
+                let placed = Shape::Prim(a.shapes[i].moved(&motion));
+                self.shape(&mut doc, &placed, true)?;
+                self.add(&format!("part-{j:03}"), doc);
+                operands.push(placed);
+            }
+            // Archive only the requests made by the worker. This trace
+            // contains operand indices, never distances or expected values.
+            // The running worker has no access to this static export path.
+            for row in include_str!("../evidence/assembly-intersections.csv")
+                .lines()
+                .skip(1)
+            {
+                let mut cols = row.split(',');
+                if cols.next() != Some(c.id.as_str()) {
+                    continue;
+                }
+                let i = cols.next().unwrap().parse::<usize>().unwrap();
+                let j = cols.next().unwrap().parse::<usize>().unwrap();
+                assert!(i < j && cols.next().is_none());
+                let mut doc = Document::default();
+                let left = self.shape(&mut doc, &operands[i], true)?;
+                let right = self.shape(&mut doc, &operands[j], true)?;
+                doc.boolean(Op::Intersection, &left, &right);
+                self.add(&format!("common-{i:03}-{j:03}"), doc);
+            }
+            return Ok(());
         }
         if let Some(steps) = &x.chain {
             return self.chain(c, steps);
@@ -236,12 +335,17 @@ impl Entry {
             self.request = f.act.word().into();
             let base = self.shape(&mut d, &c.a, true)?;
             self.add("base", d.clone());
-            d.edit(&base, f)?;
+            if f.act == brep_conformance::generate::Act::OffsetFaces
+                && let Shape::Prim(p) = &c.a
+                && p.frame() == brep_conformance::model::Frame::at([0.; 3])
+            {
+                d = Document::default();
+                d.local_offset(p, f)?;
+            } else {
+                d.edit(&base, f)?;
+            }
             self.add("edit", d);
             return Ok(());
-        }
-        if x.assembly.is_some() {
-            return self.unsupported("assembly");
         }
         if let Some(m) = &x.many {
             return self.unsupported(if m.target.is_some() {
@@ -250,8 +354,13 @@ impl Entry {
                 "union_all"
             });
         }
-        if x.mirror.is_some() {
-            return self.unsupported("mirror join");
+        if let Some(m) = &x.mirror {
+            self.request = "mirror join".into();
+            let base = self.shape(&mut d, &c.a, true)?;
+            self.add("base", d.clone());
+            self.mirror_join(c, &m.matrix, &mut d, &base)?;
+            self.add("union", d);
+            return Ok(());
         }
         if let Some(n) = &x.normals {
             self.request = "normal".into();
@@ -281,6 +390,19 @@ impl Entry {
         }
         if c.nist.is_some() || c.step {
             return self.read_step(c);
+        }
+        if c.family == "transforms" {
+            // B25 applies the supplied matrix to the already built solid.
+            // Keep its stock even when a scale or reflection prevents import.
+            self.request = "transform".into();
+            self.shape(&mut d, &c.a, true)?;
+            self.add("base", d);
+            let mut placed = Document::default();
+            placed.placed_input(c.matrix.unwrap())?;
+            self.round_trip
+                .insert("moved.part".into(), "base.part".into());
+            self.add("moved", placed);
+            return Ok(());
         }
         if c.matrix.is_some() {
             return self.unsupported(if c.family == "stretches" {
@@ -330,14 +452,60 @@ impl Entry {
 
 pub fn export(cases: &[Case], root: &Path) -> std::io::Result<()> {
     fs::create_dir(root)?;
+    let manifest = generate(cases, |id, files| {
+        let folder = root.join("cases").join(id);
+        fs::create_dir_all(&folder)?;
+        for (name, text) in files {
+            fs::write(folder.join(name), text)?;
+        }
+        Ok(())
+    })?;
+    fs::write(root.join("inventory.csv"), manifest)
+}
+
+// Regenerate one case at a time without creating a second tree on disk.
+// Exact directory sizes plus every required name and type exclude extras.
+pub fn check_inputs(cases: &[Case], root: &Path) -> std::io::Result<()> {
+    use std::io::Error;
+    fn directory(path: &Path, n: usize) -> std::io::Result<()> {
+        if !path.symlink_metadata()?.is_dir() || fs::read_dir(path)?.count() != n {
+            return Err(Error::other(format!(
+                "unexpected directory contents: {}",
+                path.display()
+            )));
+        }
+        Ok(())
+    }
+    fn file(path: &Path, expected: &str) -> std::io::Result<()> {
+        if !path.symlink_metadata()?.is_file() || fs::read(path)? != expected.as_bytes() {
+            return Err(Error::other(format!("input differs: {}", path.display())));
+        }
+        Ok(())
+    }
+    directory(root, 2)?;
+    let folders = root.join("cases");
+    directory(&folders, cases.len())?;
+    let manifest = generate(cases, |id, files| {
+        let folder = folders.join(id);
+        directory(&folder, files.len())?;
+        for (name, text) in files {
+            file(&folder.join(name), &text)?;
+        }
+        Ok(())
+    })?;
+    file(&root.join("inventory.csv"), &manifest)
+}
+
+fn generate(
+    cases: &[Case],
+    mut emit: impl FnMut(&str, BTreeMap<String, String>) -> std::io::Result<()>,
+) -> std::io::Result<String> {
     let mut manifest = String::from("id,family,request,programs,unsupported\n");
     let mut covered = 0;
     let mut programs = 0;
     let mut reasons = BTreeMap::new();
     for c in cases {
         let (entry, meta) = Entry::make(c);
-        let folder = root.join("cases").join(&c.id);
-        fs::create_dir_all(&folder)?;
         let reason = meta["unsupported"].as_str().unwrap_or("");
         if reason.is_empty() {
             assert!(!entry.programs.is_empty());
@@ -346,9 +514,7 @@ pub fn export(cases: &[Case], root: &Path) -> std::io::Result<()> {
             *reasons.entry(reason.to_owned()).or_insert(0usize) += 1;
         }
         programs += entry.programs.len();
-        for (name, text) in entry.files {
-            fs::write(folder.join(name), text)?;
-        }
+        emit(&c.id, entry.files)?;
         let row = format!(
             "{},{},{},{},{}\n",
             c.id,
@@ -360,7 +526,6 @@ pub fn export(cases: &[Case], root: &Path) -> std::io::Result<()> {
         assert_eq!(row.matches(',').count(), 4);
         manifest.push_str(&row);
     }
-    fs::write(root.join("inventory.csv"), manifest)?;
     println!(
         "{} IDs, {covered} with primary programs, {programs} files including partial inputs",
         cases.len()
@@ -368,5 +533,5 @@ pub fn export(cases: &[Case], root: &Path) -> std::io::Result<()> {
     for (reason, count) in reasons {
         println!("{count:4} {reason}");
     }
-    Ok(())
+    Ok(manifest)
 }

@@ -1,0 +1,7 @@
+partdown 2
+part "Circular sector" {
+  sketch section on xy {
+    outline = path([5,0], arc([-4,-3], center: [0,0], way: ccw), line([0,0]))
+  }
+  body = extrude(section, 2)
+}

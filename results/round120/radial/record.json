@@ -1,0 +1,174 @@
+{
+  "calibration_ms": 196.362814,
+  "cases": [
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            1.8365889096785972,
+            -0.13129902338461008,
+            2.242765924274307
+          ],
+          "x": [
+            -0.9050826434968073,
+            -0.4170120786013519,
+            0.08322460418296175
+          ],
+          "y": [
+            -0.4229957240862442,
+            0.9029657141386983,
+            -0.07568048952500582
+          ],
+          "z": [
+            -0.04358928590358803,
+            -0.1037007492285877,
+            -0.9936529216803243
+          ]
+        },
+        "kind": "sphere",
+        "radius": 5.0
+      },
+      "asset": "32466ccd1b6aa72b",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            1.8365889096785972,
+            -0.13129902338461008,
+            2.242765924274307
+          ],
+          "x": [
+            -0.9050826434968073,
+            -0.4170120786013519,
+            0.08322460418296175
+          ],
+          "y": [
+            -0.4229957240862442,
+            0.9029657141386983,
+            -0.07568048952500582
+          ],
+          "z": [
+            -0.04358928590358803,
+            -0.1037007492285877,
+            -0.9936529216803243
+          ]
+        },
+        "kind": "sphere",
+        "radius": 5.0
+      },
+      "checks": [
+        {
+          "clause": "B35",
+          "counts": [
+            {
+              "count": "closed curves",
+              "got": 1,
+              "want": 1
+            }
+          ],
+          "detail": "1 closed curves, 1 expected",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B35",
+          "counts": [],
+          "detail": "points off the plane by up to 1.554e-15, off the boundary by 1.776e-15",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B35",
+          "counts": [],
+          "detail": "length 13.693541189 against 13.693884899: off by -3.437e-4",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": true,
+      "family": "sections-near-a-crest",
+      "id": "sections-near-a-crest-202ad69dc256e2da",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 1.105566,
+          "op": "section",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "test": "queries/section-near-a-crest-or-touching",
+      "time_ms": 1.105566
+    }
+  ],
+  "contract": "3.1.1",
+  "environment": {
+    "arch": "x86_64",
+    "cores": 4,
+    "os": "linux",
+    "threads": 1
+  },
+  "format": 1,
+  "kernel": {
+    "configuration": "Compiler benchmark, independent STEP measurements. 1e-7 mm is the judge target. PartUp CLI defaults, internal tolerance unknown. STEP input enabled: false",
+    "name": "Partdown 2 / PartUp CLI / Quiddity",
+    "tolerance": 1e-7,
+    "version": "partup 0.2.5 / Quiddity 0.7.3"
+  },
+  "stand_ins": {
+    "box": "extrude",
+    "cone": "revolve",
+    "sphere": "revolve",
+    "torus": "revolve"
+  },
+  "started_unix": 1798258733,
+  "suite": "3.1.1",
+  "time_limit_ms": 60000.0,
+  "tolerance": 1e-7,
+  "unix": 1798258736,
+  "unsupported": [
+    "box",
+    "sphere",
+    "torus",
+    "cone",
+    "screw",
+    "sweep",
+    "sweep_path",
+    "slab",
+    "union_all",
+    "difference_all",
+    "fillet_radii",
+    "fillet_variable",
+    "fillet_conic",
+    "fillet_g2",
+    "fillet_setback",
+    "fillet_setback_g2",
+    "fillet_faces",
+    "full_round",
+    "chamfer_two",
+    "chamfer_distances",
+    "offset",
+    "offset_faces",
+    "delete_faces",
+    "move_faces",
+    "thicken",
+    "draft",
+    "sew",
+    "read_step",
+    "curvature",
+    "distance",
+    "interference",
+    "betti",
+    "section_area",
+    "split",
+    "mesh",
+    "transform",
+    "affine"
+  ],
+  "wall_ms": 3133.868237
+}

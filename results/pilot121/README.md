@@ -1,8 +1,8 @@
 # Closing deleted faces, invalid edits and bore walls
 
 [Deletion](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/generate/faces.rs#L399-L426) requires continuing adjacent surfaces
-into the gap. Twelve stocks reach that missing operation in the
-standalone inventory and six first need a rational conic.
+into the gap. All 18 stocks now have programs following the
+[clipped sketch retest](../../pilots/clipped/README.md). Face deletion remains open.
 [Bore thickening](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/generate/faces.rs#L261-L294) returns the swept material only.
 For a cylindrical bore the outward normal points toward the axis,
 so a positive thickness t reduces its radius from R to R − t.

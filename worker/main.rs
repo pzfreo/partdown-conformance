@@ -1,5 +1,6 @@
 //! Springcraft calls become complete Partdown documents. The only geometry
 //! builder is the normal PartUp CLI. Quiddity scores builds. OCCT can remeasure saved misses.
+mod linear_sections;
 mod measure;
 mod occt;
 use brep_conformance::{
@@ -33,6 +34,8 @@ enum Source {
     Boolean(Op, Rc<Source>, Rc<Source>),
     Edit(Rc<Source>, Feature),
     Import(String),
+    Split(String, Frame, bool),
+    Placed(String, [[f64; 4]; 3]),
     // Keep the actual standalone recipe even when its previous build was empty.
     KnownEmpty(Rc<Source>),
 }
@@ -63,15 +66,30 @@ impl Source {
                 Ok(doc.boolean(*op, &left, &right))
             }
             Self::Edit(s, f) => {
+                if f.act == Act::OffsetFaces
+                    && let Self::Make(p) = s.as_ref()
+                {
+                    return doc.local_offset(p, f);
+                }
                 let stock = s.write(doc, input)?;
                 doc.edit(&stock, f)
             }
-            Self::Import(text) => {
+            Self::Split(text, plane, positive) => {
+                if input.replace(text).is_some() {
+                    return Err("multiple STEP inputs in a single document".into());
+                }
+                Ok(doc.split_input(plane, *positive))
+            }
+            Self::Import(text) | Self::Placed(text, _) => {
                 if input.is_some() {
                     return Err("multiple STEP inputs in a single document".into());
                 }
                 *input = Some(text);
-                Ok(doc.input())
+                if let Self::Placed(_, matrix) = self {
+                    doc.placed_input(*matrix)
+                } else {
+                    Ok(doc.input())
+                }
             }
         }
     }
@@ -142,6 +160,8 @@ struct Compiler {
     step_input: bool,
     normals: bool,
     closest: bool,
+    interference: bool,
+    drawings: bool,
     screw: bool,
     sweep: bool,
     cylinder: bool,
@@ -217,6 +237,8 @@ impl Compiler {
         let mut step_input = false;
         let mut normals = false;
         let mut closest = false;
+        let mut interference = false;
+        let mut drawings = false;
         let mut screw = false;
         let mut sweep = false;
         let mut cylinder = false;
@@ -257,6 +279,10 @@ impl Compiler {
                 sweep = true;
             } else if arg == "--screw" {
                 screw = true;
+            } else if arg == "--interference" {
+                interference = true;
+            } else if arg == "--drawings" {
+                drawings = true;
             } else if arg == "--closest" {
                 closest = true;
             } else if arg == "--normals" {
@@ -265,7 +291,7 @@ impl Compiler {
                 step_input = true;
             } else {
                 return Err(
-                    "usage: partup-springcraft [--archive DIR] [--replay DIR] [--step-input] [--normals] [--closest] [--screw] [--sweep] [--sweep-path] [--cylinder] [--curvature] [--raw-profiles]"
+                    "usage: partup-springcraft [--archive DIR] [--replay DIR] [--step-input] [--normals] [--closest] [--drawings] [--interference] [--screw] [--sweep] [--sweep-path] [--cylinder] [--curvature] [--raw-profiles]"
                         .into(),
                 );
             }
@@ -284,6 +310,8 @@ impl Compiler {
             };
             normals = false;
             closest = false;
+            interference = false;
+            drawings = false;
             screw = false;
             sweep = false;
             cylinder = false;
@@ -300,6 +328,8 @@ impl Compiler {
                     "Raw profiles: true" => raw_profiles = true,
                     "Sweep path enabled: true" => sweep_path = true,
                     "Closest enabled: true" => closest = true,
+                    "Drawings enabled: true" => drawings = true,
+                    "Interference enabled: true" => interference = true,
                     _ => return Err("unknown recording configuration".into()),
                 }
             }
@@ -334,7 +364,17 @@ impl Compiler {
         fs::write(
             root.join("version.txt"),
             format!(
-                "{version}\n{reader_name}\nSTEP input enabled: {step_input}\n{}{}{}{}{}{}{}{}",
+                "{version}\n{reader_name}\nSTEP input enabled: {step_input}\n{}{}{}{}{}{}{}{}{}{}",
+                if interference {
+                    "Interference enabled: true\n"
+                } else {
+                    ""
+                },
+                if drawings {
+                    "Drawings enabled: true\n"
+                } else {
+                    ""
+                },
                 if raw_profiles {
                     "Raw profiles: true\n"
                 } else {
@@ -383,6 +423,8 @@ impl Compiler {
             step_input,
             normals,
             closest,
+            interference,
+            drawings,
             screw,
             sweep,
             cylinder,
@@ -544,6 +586,16 @@ fn refusal(source: &Source, file: &Path, error: &str) -> R<Export> {
         .strip_prefix(&format!("error: {}:", file.display()))
         .unwrap_or(error)
         .trim();
+    // Newer builds identify the actual failing binding. A named empty
+    // result is conclusive only when it belongs to the requested final operation.
+    if matches!(
+        source,
+        Source::Boolean(Op::Intersection | Op::Difference, _, _)
+    ) && let Ok(name) = source.write(&mut Document::default(), &mut None)
+        && msg == format!("kernel: {name}: boolean removed all material")
+    {
+        return Ok(Export::Empty);
+    }
     if msg == "kernel: boolean removed all material"
         && let Source::Boolean(Op::Difference | Op::Intersection, left, right) = source
     {
@@ -647,7 +699,7 @@ impl Kernel for Compiler {
         )
     }
     fn supports(&self) -> Vec<String> {
-        let mut ops:Vec<String>="extrude revolve loft loft_through union intersection difference fillet chamfer shell volume area check classify centroid inertia bounding_box raycast write_step".split_whitespace().map(str::to_owned).collect();
+        let mut ops:Vec<String>="extrude revolve loft loft_through union intersection difference fillet chamfer shell offset_faces volume area check classify centroid inertia bounding_box raycast write_step".split_whitespace().map(str::to_owned).collect();
         if self.cylinder {
             ops.push("cylinder".into());
         }
@@ -663,6 +715,15 @@ impl Kernel for Compiler {
         if self.screw {
             ops.push("screw".into());
         }
+        if self.interference && self.secondary.is_none() {
+            ops.push("interference".into());
+        }
+        if self.drawings && self.secondary.is_some() {
+            ops.extend(["section", "project"].map(String::from));
+        }
+        if self.drawings && self.secondary.is_none() {
+            ops.extend(["section", "project", "display"].map(String::from));
+        }
         if self.closest {
             ops.push("closest".into());
         }
@@ -671,6 +732,8 @@ impl Kernel for Compiler {
         }
         if self.step_input {
             ops.push("read_step".into());
+            ops.push("transform".into());
+            ops.push("split".into());
         }
         ops
     }
@@ -686,6 +749,35 @@ impl Kernel for Compiler {
     fn union(&mut self, a: &Solid, b: &Solid) -> R<Solid> {
         self.pair(Op::Union, a, b)
     }
+    fn interference(&mut self, a: &Solid, b: &Solid) -> R<brep_protocol::Meeting> {
+        if !self.interference || self.secondary.is_some() {
+            return Err(Refusal::unsupported("interference unavailable"));
+        }
+        if !a.export.issues().is_empty() || !b.export.issues().is_empty() {
+            return Err(Refusal::failed("invalid interference operand"));
+        }
+        let key = format!("_pair_{}", b.dir.file_name().unwrap().to_str().unwrap());
+        if let Some((lower, gap)) = a.export.separation(&b.export) {
+            a.record(
+                &key,
+                serde_json::json!({"projected_lower":lower,"ray_upper":gap}),
+            );
+            return Ok(brep_protocol::Meeting { volume: 0., gap });
+        }
+        let common = self.intersection(a, b)?;
+        if !common.export.issues().is_empty() {
+            return Err(Refusal::failed("invalid common volume"));
+        }
+        let volume = common.mass()?.0;
+        if !volume.is_finite() || volume <= 0. {
+            return Err(Refusal::failed("no positive intersection or certified gap"));
+        }
+        a.record(
+            &key,
+            serde_json::json!({"intersection":self.call,"volume":volume}),
+        );
+        Ok(brep_protocol::Meeting { volume, gap: 0. })
+    }
     fn intersection(&mut self, a: &Solid, b: &Solid) -> R<Solid> {
         self.pair(Op::Intersection, a, b)
     }
@@ -698,6 +790,15 @@ impl Kernel for Compiler {
     fn chamfer(&mut self, s: &Solid, e: &[Point], r: f64) -> R<Solid> {
         self.edit(Act::Chamfer, s, e, r)
     }
+    fn offset_faces(&mut self, s: &Solid, f: &[Point], d: f64) -> R<Solid> {
+        let edited = self.edit(Act::OffsetFaces, s, f, d)?;
+        if let Source::Make(p) = s.source.as_ref()
+            && p.frame() != Frame::at([0.; 3])
+        {
+            return self.transform(&edited, Document::to_world(&p.frame()));
+        }
+        Ok(edited)
+    }
     fn shell(&mut self, s: &Solid, f: &[Point], t: f64) -> R<Solid> {
         self.edit(Act::Shell, s, f, t)
     }
@@ -706,6 +807,25 @@ impl Kernel for Compiler {
             Export::Empty => Err(Refusal::unsupported("no STEP for empty set")),
             Export::Step { text, .. } | Export::Occt { text, .. } => Ok(text.clone()),
         }
+    }
+    fn split(&mut self, s: &Solid, origin: Point, normal: Point) -> R<(Solid, Solid)> {
+        if !self.step_input {
+            return Err(Refusal::unsupported("STEP placement disabled"));
+        }
+        let plane = Frame::along(origin, normal);
+        let stock = self.write_step(s)?;
+        let mut piece = |positive| {
+            let local = self.compile(Source::Split(stock.clone(), plane.clone(), positive))?;
+            self.transform(&local, Document::to_world(&plane))
+        };
+        Ok((piece(true)?, piece(false)?))
+    }
+    fn transform(&mut self, s: &Solid, matrix: [[f64; 4]; 3]) -> R<Solid> {
+        if !self.step_input {
+            return Err(Refusal::unsupported("STEP placement disabled"));
+        }
+        let text = self.write_step(s)?;
+        self.compile(Source::Placed(text, matrix))
     }
     fn read_step(&mut self, text: &str) -> R<Solid> {
         if !self.step_input {
@@ -737,6 +857,52 @@ impl Kernel for Compiler {
             return Err(Refusal::unsupported("curvature disabled"));
         }
         s.export.curvature(p)
+    }
+    fn section(&mut self, s: &Solid, o: Point, n: Point, t: f64) -> R<Vec<Vec<Point>>> {
+        if self.drawings
+            && let Export::Occt { file, .. } = &s.export
+        {
+            let [x, y, z] = o;
+            let [u, v, w] = n;
+            return file.query(&format!(
+                "section {x} {y} {z} {u} {v} {w} {TOLERANCE} {}",
+                t / 10.0
+            ));
+        }
+        let drawing = s.export.drawing(self.drawings, t)?;
+        if let Some((line, audit)) = drawing.radial_section(o, n, t) {
+            s.record("_radial_section", audit);
+            return Ok(vec![line]);
+        }
+        if let Export::Step { part, .. } = &s.export
+            && let Some(lines) = linear_sections::measure(part, o, n)
+        {
+            s.record(
+                "_straight_section",
+                serde_json::json!({"origin":o,"normal":n,"pieces":lines}),
+            );
+            return Ok(lines);
+        }
+        drawing.section_lines(o, n)
+    }
+    fn project(&mut self, s: &Solid, d: Point, t: f64) -> R<brep_protocol::Projection> {
+        if self.drawings
+            && let Export::Occt { file, .. } = &s.export
+        {
+            let [x, y, z] = d.map(|v| -v);
+            let ([u, v, w], _) = brep_protocol::view_axes(d);
+            let (visible, hidden) =
+                file.query(&format!("project {x} {y} {z} {u} {v} {w} {}", t / 10.0))?;
+            return Ok(brep_protocol::Projection::new(visible, hidden));
+        }
+        let (projection, audit) = s.export.drawing(self.drawings, t)?.projection_lines(d)?;
+        if let Some(data) = audit {
+            s.record("_rim_visibility", data);
+        }
+        Ok(projection)
+    }
+    fn display(&mut self, s: &Solid, t: f64) -> R<brep_protocol::Display> {
+        s.export.drawing(self.drawings, t)?.display_mesh(t)
     }
     fn closest(&mut self, s: &Solid, p: &[Point]) -> R<Vec<Point>> {
         if !self.closest {
@@ -952,6 +1118,17 @@ mod tests {
             stock.clone(),
         ));
         assert!(matches!(refusal(&source, file, signal), Ok(Export::Empty)));
+        let named = "kernel: solid1: boolean removed all material";
+        assert!(matches!(refusal(&source, file, named), Ok(Export::Empty)));
+        assert!(
+            refusal(
+                &source,
+                file,
+                "kernel: solid0: boolean removed all material"
+            )
+            .is_err()
+        );
+        assert!(refusal(&stock, file, named).is_err());
         assert!(refusal(&stock, file, signal).is_err());
         let empty = Rc::new(Source::KnownEmpty(source.clone()));
         let nested = Source::Boolean(Op::Difference, stock.clone(), empty);

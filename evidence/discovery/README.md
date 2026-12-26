@@ -1,5 +1,7 @@
 # Public design search, 24 December 2026 UTC
 
+[Rigid placement and paired draft evidence, 26 December](placements/README.md)
+
 See also the [December edit and STEP import evidence](edits/README.md).
 
 [25 December follow-up](dec25/README.md)

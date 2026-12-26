@@ -28,6 +28,12 @@ uses both planar offsets and bounded face offsets. The latter supply a
 `within` sketch. No evidence here establishes that this argument may
 be omitted or that multiple selected whole faces are retrimmed together.
 Inventing a bounding sketch would introduce geometry outside the request.
+
+On 26 December 2026 UTC the [side offset review](../pilots/offset/README.md)
+verified seven inward offsets using the unmodified stock sketch as
+the mask. These now pass, including both B16 checks. The other 23
+requests in this family remain open. This evidence does not establish
+a mask for outward growth or simultaneous retrimming of several faces.
 Source only, commit 0dfba3935868e6745859b5e3118919f703664e51, retrieved
 2026-12-25 UTC, licence unconfirmed, [provenance](discovery/edits/designs.csv).
 

@@ -1,0 +1,175 @@
+{
+  "calibration_ms": 265.755005,
+  "cases": [
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            4.1956885774725965,
+            -0.9945797004198029,
+            -3.8830128771711236
+          ],
+          "x": [
+            0.09251961104082518,
+            -0.14982218099721967,
+            0.9843746419194733
+          ],
+          "y": [
+            -0.8674071595390335,
+            0.4733105645085278,
+            0.15356408794065374
+          ],
+          "z": [
+            -0.48892222403290353,
+            -0.8680613017557317,
+            -0.08616632312489902
+          ]
+        },
+        "kind": "sphere",
+        "radius": 2.4119347127365156
+      },
+      "asset": "e5358e9970b294b9",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            4.1956885774725965,
+            -0.9945797004198029,
+            -3.8830128771711236
+          ],
+          "x": [
+            0.09251961104082518,
+            -0.14982218099721967,
+            0.9843746419194733
+          ],
+          "y": [
+            -0.8674071595390335,
+            0.4733105645085278,
+            0.15356408794065374
+          ],
+          "z": [
+            -0.48892222403290353,
+            -0.8680613017557317,
+            -0.08616632312489902
+          ]
+        },
+        "kind": "sphere",
+        "radius": 2.4119347127365156
+      },
+      "checks": [
+        {
+          "clause": "B35",
+          "counts": [
+            {
+              "count": "closed curves",
+              "got": 1,
+              "want": 1
+            }
+          ],
+          "detail": "1 closed curves, 1 expected",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B35",
+          "counts": [],
+          "detail": "points off the plane by up to 1.110e-15, off the boundary by 1.332e-15",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B35",
+          "counts": [],
+          "detail": "length 7.950017329 against 7.952062992: off by -2.046e-3",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": true,
+      "family": "sections",
+      "id": "sections-ffb87920189c0f02",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 5.390331,
+          "op": "section",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "test": "queries/plane-section-curves",
+      "time_ms": 5.390331
+    }
+  ],
+  "contract": "3.1.1",
+  "environment": {
+    "arch": "x86_64",
+    "cores": 4,
+    "os": "linux",
+    "threads": 1
+  },
+  "format": 1,
+  "kernel": {
+    "configuration": "Compiler benchmark, independent STEP measurements. 1e-7 mm is the judge target. PartUp CLI defaults, internal tolerance unknown. STEP input enabled: false",
+    "name": "Partdown 2 / PartUp CLI / OCCT second opinion",
+    "tolerance": 1e-7,
+    "version": "partup 0.2.5 / OCCT 7.8.1 (Gauss-Kronrod)"
+  },
+  "stand_ins": {
+    "box": "extrude",
+    "cone": "revolve",
+    "sphere": "revolve",
+    "torus": "revolve"
+  },
+  "started_unix": 1798257106,
+  "suite": "3.1.1",
+  "time_limit_ms": 60000.0,
+  "tolerance": 1e-7,
+  "unix": 1798257110,
+  "unsupported": [
+    "box",
+    "sphere",
+    "torus",
+    "cone",
+    "screw",
+    "sweep",
+    "sweep_path",
+    "slab",
+    "union_all",
+    "difference_all",
+    "fillet_radii",
+    "fillet_variable",
+    "fillet_conic",
+    "fillet_g2",
+    "fillet_setback",
+    "fillet_setback_g2",
+    "fillet_faces",
+    "full_round",
+    "chamfer_two",
+    "chamfer_distances",
+    "offset",
+    "offset_faces",
+    "delete_faces",
+    "move_faces",
+    "thicken",
+    "draft",
+    "sew",
+    "read_step",
+    "curvature",
+    "distance",
+    "interference",
+    "betti",
+    "section_area",
+    "split",
+    "mesh",
+    "display",
+    "transform",
+    "affine"
+  ],
+  "wall_ms": 4228.0885149999995
+}

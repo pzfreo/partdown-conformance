@@ -1,0 +1,1320 @@
+{
+  "calibration_ms": 172.421526,
+  "cases": [
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            -0.2232292454870235,
+            -4.574465482024559,
+            -4.971143654582704
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "sphere",
+        "radius": 1.3886012828787693
+      },
+      "asset": "ffcd5b987d3de88f",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            -0.2232292454870235,
+            -4.574465482024559,
+            -4.971143654582704
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "sphere",
+        "radius": 1.3886012828787693
+      },
+      "checks": [],
+      "cold": true,
+      "family": "displays",
+      "id": "displays-0632df1ce6ed8959",
+      "kind": "exact",
+      "ops": [
+        {
+          "error": "failed: mesh did not converge",
+          "ms": 127.571201,
+          "op": "display",
+          "outcome": "refused"
+        }
+      ],
+      "outcome": "refused",
+      "result": "refused",
+      "step_ms": null,
+      "test": "queries/display-of-a-sphere",
+      "time_ms": 127.571201,
+      "why": "display: failed: mesh did not converge"
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            -1.7338941631992686,
+            0.7712658033437609,
+            2.839727923094313
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "height": 6.591413288178892,
+        "kind": "cylinder",
+        "radius": 1.8602189066467734
+      },
+      "asset": "0a042d63604657f7",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            -1.7338941631992686,
+            0.7712658033437609,
+            2.839727923094313
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "height": 6.591413288178892,
+        "kind": "cylinder",
+        "radius": 1.8602189066467734
+      },
+      "checks": [
+        {
+          "clause": "B42",
+          "counts": [],
+          "detail": "faces: 3 faces, 0 bare, mesh closed, volume 71.541601 against 71.656654 ± 1.98e0",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B42",
+          "counts": [],
+          "detail": "vertices: 0 off the solid's surfaces, 0 with another normal than the surface's, 0 normals against their triangles",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B42",
+          "counts": [],
+          "detail": "edges: vertices off by up to 4.441e-16, chords 1.401e-4, edges uncovered by 5.551e-16; length 23.375613 of 23.376200",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B42",
+          "counts": [],
+          "detail": "topology: 2 edges, 0 naming no two faces, 0 off a face they name, 0 with another turn than the surfaces', off by up to 0.000e0; 0 flagged as splits, 0 of them wrongly",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "displays",
+      "id": "displays-8e46cc7d6197755b",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 3.0519649999999996,
+          "op": "display",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "test": "queries/display-of-a-cylinder",
+      "time_ms": 3.0519649999999996
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            -4.08239547531924,
+            -2.213969136984729,
+            -1.3324933161145305
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "height": 3.849807382931229,
+        "kind": "extrude",
+        "profile": [
+          [
+            {
+              "arc": {
+                "center": [
+                  2.2115638547894116,
+                  2.211563854789411
+                ],
+                "radius": 2.2115638547894116,
+                "start": 3.141592653589793,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  2.211563854789411,
+                  0.0
+                ],
+                [
+                  3.514885015672695,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  3.514885015672695,
+                  2.2115638547894116
+                ],
+                "radius": 2.2115638547894116,
+                "start": -1.5707963267948966,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  5.726448870462106,
+                  2.211563854789411
+                ],
+                [
+                  5.726448870462106,
+                  4.286995847472271
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  3.5148850156726947,
+                  4.286995847472271
+                ],
+                "radius": 2.2115638547894116,
+                "start": 0.0,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  3.514885015672695,
+                  6.498559702261683
+                ],
+                [
+                  2.211563854789411,
+                  6.498559702261683
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  2.211563854789411,
+                  4.286995847472271
+                ],
+                "radius": 2.2115638547894116,
+                "start": 1.5707963267948966,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  0.0,
+                  4.286995847472271
+                ],
+                [
+                  0.0,
+                  2.211563854789411
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "asset": "91daba042089a7f0",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            -4.08239547531924,
+            -2.213969136984729,
+            -1.3324933161145305
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "height": 3.849807382931229,
+        "kind": "extrude",
+        "profile": [
+          [
+            {
+              "arc": {
+                "center": [
+                  2.2115638547894116,
+                  2.211563854789411
+                ],
+                "radius": 2.2115638547894116,
+                "start": 3.141592653589793,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  2.211563854789411,
+                  0.0
+                ],
+                [
+                  3.514885015672695,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  3.514885015672695,
+                  2.2115638547894116
+                ],
+                "radius": 2.2115638547894116,
+                "start": -1.5707963267948966,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  5.726448870462106,
+                  2.211563854789411
+                ],
+                [
+                  5.726448870462106,
+                  4.286995847472271
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  3.5148850156726947,
+                  4.286995847472271
+                ],
+                "radius": 2.2115638547894116,
+                "start": 0.0,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  3.514885015672695,
+                  6.498559702261683
+                ],
+                [
+                  2.211563854789411,
+                  6.498559702261683
+                ]
+              ]
+            },
+            {
+              "arc": {
+                "center": [
+                  2.211563854789411,
+                  4.286995847472271
+                ],
+                "radius": 2.2115638547894116,
+                "start": 1.5707963267948966,
+                "sweep": 1.5707963267948966
+              }
+            },
+            {
+              "line": [
+                [
+                  0.0,
+                  4.286995847472271
+                ],
+                [
+                  0.0,
+                  2.211563854789411
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B42",
+          "counts": [],
+          "detail": "faces: 10 faces, 0 bare, mesh closed, volume 127.007132 against 127.102110 ± 2.91e0",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B42",
+          "counts": [],
+          "detail": "vertices: 0 off the solid's surfaces, 0 with another normal than the surface's, 0 normals against their triangles",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B42",
+          "counts": [],
+          "detail": "edges: vertices off by up to 1.332e-15, chords 1.665e-4, edges uncovered by 1.777e-15; length 72.104105 of 72.104803",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B42",
+          "counts": [],
+          "detail": "topology: 24 edges, 0 naming no two faces, 0 off a face they name, 0 with another turn than the surfaces', off by up to 0.000e0; 0 flagged as splits, 0 of them wrongly",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "displays",
+      "id": "displays-f427f6debd39aa83",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 2.32271,
+          "op": "display",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "test": "queries/display-of-a-filleted-box",
+      "time_ms": 2.32271
+    },
+    {
+      "a": {
+        "a": {
+          "frame": {
+            "origin": [
+              -3.8530586681353487,
+              1.775088890146037,
+              -3.525900580700524
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            3.20914010738766,
+            4.800668455099754,
+            3.6739446391868302
+          ]
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              -2.2484886144415186,
+              4.175423117695914,
+              -4.525900580700524
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "height": 5.67394463918683,
+          "kind": "cylinder",
+          "radius": 0.7713254130904554
+        },
+        "kind": "boolean",
+        "op": "difference"
+      },
+      "asset": "1704c291e84e2607",
+      "asset_step": true,
+      "b": {
+        "a": {
+          "frame": {
+            "origin": [
+              -3.8530586681353487,
+              1.775088890146037,
+              -3.525900580700524
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            3.20914010738766,
+            4.800668455099754,
+            3.6739446391868302
+          ]
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              -2.2484886144415186,
+              4.175423117695914,
+              -4.525900580700524
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "height": 5.67394463918683,
+          "kind": "cylinder",
+          "radius": 0.7713254130904554
+        },
+        "kind": "boolean",
+        "op": "difference"
+      },
+      "checks": [
+        {
+          "clause": "B38",
+          "counts": [],
+          "detail": "seen: vertices off by up to 4.955e-13 (at [-3.711862, 1.402065]), chords 5.674e-5, curves uncovered by 5.610e-5; length 31.451540 of 31.451633",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B38",
+          "counts": [],
+          "detail": "hidden: vertices off by up to 4.954e-13 (at [-3.711862, -1.610890]), chords 5.674e-5, curves uncovered by 5.610e-5; length 19.096805 of 19.096899",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "direction": [
+        0.3115976926254366,
+        0.7585839629091379,
+        -0.5722388043182425
+      ],
+      "family": "projections",
+      "id": "projections-07828945c1062967",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 5.635519,
+          "op": "project",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "test": "queries/hidden-lines-of-a-drilled-box",
+      "time_ms": 5.635519
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            1.4082683215874816,
+            3.219790756406198,
+            2.8481924685223072
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          2.1644851854633265,
+          5.112507806199606,
+          5.437769478250508
+        ]
+      },
+      "asset": "3fde19b81d7f14ab",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            1.4082683215874816,
+            3.219790756406198,
+            2.8481924685223072
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          2.1644851854633265,
+          5.112507806199606,
+          5.437769478250508
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B38",
+          "counts": [],
+          "detail": "seen: vertices off by up to 9.930e-16 (at [-4.269885, 2.091530]), chords 8.882e-16, curves uncovered by 1.986e-15; length 26.393055 of 26.393055",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B38",
+          "counts": [],
+          "detail": "hidden: vertices off by up to 8.882e-16 (at [-4.269885, 2.091530]), chords 2.220e-16, curves uncovered by 1.256e-15; length 8.797685 of 8.797685",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "direction": [
+        0.25138865863071547,
+        -0.17658536116885643,
+        0.9516413991271682
+      ],
+      "family": "projections",
+      "id": "projections-9319e309e8cffe38",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 3.591313,
+          "op": "project",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "test": "queries/hidden-lines-of-a-box",
+      "time_ms": 3.591313
+    },
+    {
+      "a": {
+        "a": {
+          "frame": {
+            "origin": [
+              -0.760611544119576,
+              1.1354696354218206,
+              3.5725112551386804
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            2.985564024305882,
+            3.090236595043084,
+            3.2606629686629542
+          ]
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              4.787271829042114,
+              3.8968277846235804,
+              1.3450783484451911
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            3.2696316445843028,
+            3.630058735474181,
+            2.227120780378547
+          ]
+        },
+        "kind": "boolean",
+        "op": "union"
+      },
+      "asset": "7e010161d99fb0f2",
+      "asset_step": true,
+      "b": {
+        "a": {
+          "frame": {
+            "origin": [
+              -0.760611544119576,
+              1.1354696354218206,
+              3.5725112551386804
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            2.985564024305882,
+            3.090236595043084,
+            3.2606629686629542
+          ]
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              4.787271829042114,
+              3.8968277846235804,
+              1.3450783484451911
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            3.2696316445843028,
+            3.630058735474181,
+            2.227120780378547
+          ]
+        },
+        "kind": "boolean",
+        "op": "union"
+      },
+      "checks": [
+        {
+          "clause": "B38",
+          "counts": [],
+          "detail": "seen: vertices off by up to 1.831e-15 (at [-1.261190, 7.521291]), chords 1.897e-15, curves uncovered by 3.305e-9; length 32.891392 of 32.891392",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B38",
+          "counts": [],
+          "detail": "hidden: vertices off by up to 4.026e-9 (at [2.624081, 4.928654]), chords 1.256e-15, curves uncovered by 2.220e-15; length 27.049502 of 27.049502",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "direction": [
+        -0.7188888879592947,
+        -0.4832978694941866,
+        0.4996217930705473
+      ],
+      "family": "projections",
+      "id": "projections-ed0d85911b7482c7",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 0.8939170000000001,
+          "op": "project",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "test": "queries/hidden-lines-of-a-box-behind-a-box",
+      "time_ms": 0.8939170000000001
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            2.2238260246909034,
+            -2.8402426591556207,
+            -2.0871897511234003
+          ],
+          "x": [
+            0.8083963626480473,
+            0.3368941275116438,
+            0.48269831955951037
+          ],
+          "y": [
+            -0.3057172228940015,
+            -0.4604627463591493,
+            0.8333732890136146
+          ],
+          "z": [
+            0.5030231609810689,
+            -0.8212651253179807,
+            -0.26924207221950924
+          ]
+        },
+        "kind": "box",
+        "size": [
+          3.2879802737517743,
+          2.058604706242928,
+          1.1825429977496695
+        ]
+      },
+      "asset": "c737c9c55011afb5",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            2.2238260246909034,
+            -2.8402426591556207,
+            -2.0871897511234003
+          ],
+          "x": [
+            0.8083963626480473,
+            0.3368941275116438,
+            0.48269831955951037
+          ],
+          "y": [
+            -0.3057172228940015,
+            -0.4604627463591493,
+            0.8333732890136146
+          ],
+          "z": [
+            0.5030231609810689,
+            -0.8212651253179807,
+            -0.26924207221950924
+          ]
+        },
+        "kind": "box",
+        "size": [
+          3.2879802737517743,
+          2.058604706242928,
+          1.1825429977496695
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B35",
+          "counts": [
+            {
+              "count": "closed curves",
+              "got": 1,
+              "want": 1
+            }
+          ],
+          "detail": "1 closed curves, 1 expected",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B35",
+          "counts": [],
+          "detail": "points off the plane by up to 6.661e-16, off the boundary by 8.882e-16",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B35",
+          "counts": [],
+          "detail": "length 9.156931359 against 9.156931359: off by -5.507e-14",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "sections",
+      "id": "sections-0938d46d19e6dd9a",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 4.575896,
+          "op": "section",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "test": "queries/plane-section-curves",
+      "time_ms": 4.575896
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            -0.952104780435926,
+            -0.4668293374231247,
+            -1.964405645163235
+          ],
+          "x": [
+            0.8780403603540934,
+            0.46025857394523073,
+            -0.13117610567156043
+          ],
+          "y": [
+            -0.08080285268884466,
+            0.4127238020434112,
+            0.9072651003009959
+          ],
+          "z": [
+            0.4717160423248278,
+            -0.7860159720621038,
+            0.3995783616221824
+          ]
+        },
+        "kind": "box",
+        "size": [
+          3.982834788810716,
+          3.1263109029697596,
+          5.676684715686957
+        ]
+      },
+      "asset": "622441fa7176226a",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            -0.952104780435926,
+            -0.4668293374231247,
+            -1.964405645163235
+          ],
+          "x": [
+            0.8780403603540934,
+            0.46025857394523073,
+            -0.13117610567156043
+          ],
+          "y": [
+            -0.08080285268884466,
+            0.4127238020434112,
+            0.9072651003009959
+          ],
+          "z": [
+            0.4717160423248278,
+            -0.7860159720621038,
+            0.3995783616221824
+          ]
+        },
+        "kind": "box",
+        "size": [
+          3.982834788810716,
+          3.1263109029697596,
+          5.676684715686957
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B35",
+          "counts": [
+            {
+              "count": "closed curves",
+              "got": 1,
+              "want": 1
+            }
+          ],
+          "detail": "1 closed curves, 1 expected",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B35",
+          "counts": [],
+          "detail": "points off the plane by up to 1.388e-15, off the boundary by 2.665e-15",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B35",
+          "counts": [],
+          "detail": "length 16.364183179 against 16.364183179: off by -1.741e-13",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "sections",
+      "id": "sections-88e127f574c619b2",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 2.9865909999999998,
+          "op": "section",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "test": "queries/plane-section-curves",
+      "time_ms": 2.9865909999999998
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            4.1956885774725965,
+            -0.9945797004198029,
+            -3.8830128771711236
+          ],
+          "x": [
+            0.09251961104082518,
+            -0.14982218099721967,
+            0.9843746419194733
+          ],
+          "y": [
+            -0.8674071595390335,
+            0.4733105645085278,
+            0.15356408794065374
+          ],
+          "z": [
+            -0.48892222403290353,
+            -0.8680613017557317,
+            -0.08616632312489902
+          ]
+        },
+        "kind": "sphere",
+        "radius": 2.4119347127365156
+      },
+      "asset": "e5358e9970b294b9",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            4.1956885774725965,
+            -0.9945797004198029,
+            -3.8830128771711236
+          ],
+          "x": [
+            0.09251961104082518,
+            -0.14982218099721967,
+            0.9843746419194733
+          ],
+          "y": [
+            -0.8674071595390335,
+            0.4733105645085278,
+            0.15356408794065374
+          ],
+          "z": [
+            -0.48892222403290353,
+            -0.8680613017557317,
+            -0.08616632312489902
+          ]
+        },
+        "kind": "sphere",
+        "radius": 2.4119347127365156
+      },
+      "checks": [
+        {
+          "clause": "B35",
+          "counts": [
+            {
+              "count": "closed curves",
+              "got": 0,
+              "want": 1
+            }
+          ],
+          "detail": "0 closed curves, 1 expected",
+          "measures": [],
+          "ok": false,
+          "tier": "fail"
+        },
+        {
+          "clause": "B35",
+          "counts": [],
+          "detail": "points off the plane by up to 0.000e0, off the boundary by 0.000e0",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B35",
+          "counts": [],
+          "detail": "length 0.000000000 against 7.952062992: off by -7.952e0",
+          "measures": [],
+          "ok": false,
+          "tier": "fail"
+        }
+      ],
+      "cold": false,
+      "failure": "geometry",
+      "family": "sections",
+      "id": "sections-ffb87920189c0f02",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 1.45969,
+          "op": "section",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "fail",
+      "result": "fail",
+      "step_ms": null,
+      "test": "queries/plane-section-curves",
+      "time_ms": 1.45969,
+      "why": "B35: 0 closed curves, 1 expected"
+    }
+  ],
+  "contract": "3.1.1",
+  "environment": {
+    "arch": "x86_64",
+    "cores": 4,
+    "os": "linux",
+    "threads": 1
+  },
+  "format": 1,
+  "kernel": {
+    "configuration": "Compiler benchmark, independent STEP measurements. 1e-7 mm is the judge target. PartUp CLI defaults, internal tolerance unknown. STEP input enabled: false",
+    "name": "Partdown 2 / PartUp CLI / Quiddity",
+    "tolerance": 1e-7,
+    "version": "partup 0.2.5 / Quiddity 0.7.3"
+  },
+  "stand_ins": {
+    "box": "extrude",
+    "cone": "revolve",
+    "sphere": "revolve",
+    "torus": "revolve"
+  },
+  "started_unix": 1798256274,
+  "suite": "3.1.1",
+  "time_limit_ms": 60000.0,
+  "tolerance": 1e-7,
+  "unix": 1798256277,
+  "unsupported": [
+    "box",
+    "sphere",
+    "torus",
+    "cone",
+    "screw",
+    "sweep",
+    "sweep_path",
+    "slab",
+    "union_all",
+    "difference_all",
+    "fillet_radii",
+    "fillet_variable",
+    "fillet_conic",
+    "fillet_g2",
+    "fillet_setback",
+    "fillet_setback_g2",
+    "fillet_faces",
+    "full_round",
+    "chamfer_two",
+    "chamfer_distances",
+    "offset",
+    "offset_faces",
+    "delete_faces",
+    "move_faces",
+    "thicken",
+    "draft",
+    "sew",
+    "read_step",
+    "curvature",
+    "distance",
+    "interference",
+    "betti",
+    "section_area",
+    "split",
+    "mesh",
+    "transform",
+    "affine"
+  ],
+  "wall_ms": 3184.74872
+}

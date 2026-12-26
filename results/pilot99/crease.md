@@ -1,5 +1,7 @@
 # Wider crease reader diagnostics
 
+> Historical diagnosis. See the [boundary measurement retests](../../pilots/residual/README.md) for the later passes.
+
 On 26 December 2026 UTC the [probe](../../examples/crease_probe.rs)
 replayed the [pilot](crease.json) and [follow-up](../round99/crease.json).
 It checks each final export against the original SHA-256 for call

@@ -23,13 +23,52 @@ fn main() {
         }
         let group = dir.strip_prefix("results").unwrap().display();
         let mut marks = BTreeMap::new();
-        for file in ["record.json", "retest/record.json"] {
+        for file in [
+            "record.json",
+            "retest/record.json",
+            "sections/record.json",
+            "curved/record.json",
+            "assembly/record.json",
+            "spheres/record.json",
+            "radial/record.json",
+            "straight/record.json",
+            "visibility/record.json",
+            "pole/record.json",
+            "point-retest/record.json",
+            "spindle/record.json",
+            "membership/record.json",
+            "residual/record.json",
+            "residual-extra/record.json",
+            "clipped/record.json",
+            "axis/record.json",
+            "rigid/record.json",
+            "plane/record.json",
+            "left/record.json",
+            "side/record.json",
+            "main30aa/record.json",
+            "main2e65/record.json",
+            "center/record.json",
+            "tube/record.json",
+            "tube/ranges/record.json",
+            "tube/profiles/record.json",
+            "tube/seams/record.json",
+        ] {
             if !dir.join(file).exists() {
                 continue;
             }
             let data: serde_json::Value =
                 serde_json::from_slice(&fs::read(dir.join(file)).unwrap()).unwrap();
             let version = data["kernel"]["version"].as_str().unwrap();
+
+            let version = if matches!(file, "main2e65/record.json" | "center/record.json" | "tube/record.json" | "tube/ranges/record.json" | "tube/profiles/record.json" | "tube/seams/record.json") {
+                assert_eq!(version, "partup 0.2.5 / Quiddity 0.7.3");
+                "partup 0.2.5+2e65acf4 / Quiddity 0.7.3"
+            } else if file == "main30aa/record.json" {
+                assert_eq!(version, "partup 0.2.5 / Quiddity 0.7.3");
+                "partup 0.2.5+30aa4c30 / Quiddity 0.7.3"
+            } else {
+                version
+            };
             assert!(data["kernel"]["name"]
                 .as_str()
                 .unwrap()
@@ -44,7 +83,7 @@ fn main() {
                         case["outcome"].as_str().unwrap().to_owned(),
                     ),
                 );
-                assert_eq!(old.is_some(), file.starts_with("retest/"), "{id}");
+                assert_eq!(old.is_some(), file != "record.json", "{id}");
             }
         }
         let reviews = fs::read_to_string(dir.join("outcomes.csv")).unwrap();

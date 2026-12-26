@@ -1,5 +1,7 @@
 # Point classification on rounded cylinder ends and rounded profiles
 
+**Retest** — [All ten cases passed](../../pilots/spindle/README.md) with the new Quiddity measurements. The original marks and independent controls follow.
+
 ## Reproduction for reader maintainers
 
 With PartUp 0.2.5, Quiddity 0.7.3 and OCCT 7.8.1, both readers

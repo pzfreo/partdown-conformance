@@ -1,5 +1,7 @@
 # Point classification on two chains and two annular intersections
 
+**Retest** — [All four cases passed](../pilots/membership/README.md) on PartUp 0.2.5 with the updated Quiddity measurements. The original reports follow.
+
 Four Quiddity 0.7.3 failures reproduce on the actual judge points.
 The [measurements](chain-points.json) include the matching STEP hashes,
 all corresponding call numbers and the first zero-based witness for

@@ -1,5 +1,7 @@
 # Sphere and cylinder intersection classification
 
+**Retest** — [Both intersections passed](../../pilots/membership/README.md) with signed distances from Quiddity STEP faces. The original reports follow.
+
 Quiddity 0.7.3 reports the wrong side at all ten B9 witness points saved
 for two sphere and rod intersections. OCCT 7.8.1 and the analytic
 containment test agree with Springcraft on every witness. The original

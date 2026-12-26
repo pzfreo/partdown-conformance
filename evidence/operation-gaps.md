@@ -17,6 +17,23 @@ each selection and its per-ID assessments.
 | Rigid movement of selected faces | 56 | Rounds 47, 49 and 52 |
 | Delete and heal selected faces | 60 | Rounds 50 and 55–57 |
 
+## Retest of the three largest open groups
+
+On 26 December 2026 UTC we checked the [current inventory](../results/evidence-gaps.md)
+against the PartUp public Partdown 2 reference at
+`2e65acf43ad71f5e08e0094afd1f70b7ebc0b0c5` (Apache-2.0, accessed
+that day). These counts span the entire corpus. Each ID contributes
+only its first missing operation. The 422 IDs remain in B.
+
+| IDs | Public form | Reason it cannot establish the requested operation |
+|---:|---|---|
+| 152 | [Interpolating splines](https://github.com/pzfreo/partup/blob/2e65acf43ad71f5e08e0094afd1f70b7ebc0b0c5/docs/guide/partdown-2/reference/paths.md#interpolating-splines) | The curve passes through samples. A unit-spaced cubic control sequence with ordinates 0, 1, 0 gives ordinate 2/3 at the corresponding interior knot. Interpolating the middle control instead gives 1. No degree or knot arguments are established. |
+| 149 | [Parallel offsets](https://github.com/pzfreo/partup/blob/2e65acf43ad71f5e08e0094afd1f70b7ebc0b0c5/docs/guide/partdown-2/reference/profiles.md#parallel-offsets) and [side layers](https://github.com/pzfreo/partup/blob/2e65acf43ad71f5e08e0094afd1f70b7ebc0b0c5/docs/guide/partdown-2/reference/drilling.md#raise-or-recess-part-of-a-side) | Even for a cube, every edge needs a quarter cylinder and every corner an octant of a sphere under the whole-solid distance rule. A sketch offset or a selected wall does not supply this operation. |
+| 121 | [Surface features](https://github.com/pzfreo/partup/blob/2e65acf43ad71f5e08e0094afd1f70b7ebc0b0c5/docs/guide/partdown-2/reference/surfaces.md#thickened-grid) | The guide specifies a coplanar grid with symmetric thickness. The sculpt slab takes a region and thickness. Neither takes the two cubic knot vectors and height coefficients with an independent planar floor. |
+
+These distinctions apply to the documented forms. The guide alone cannot
+exclude other public ways to request the operations.
+
 ## Stock and profiles
 
 A [Springcraft slab](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/protocol/src/model.rs#L204-L214)
@@ -78,3 +95,10 @@ equivalent of the following [face edits](https://github.com/springcraft-ai/brep-
 
 All three edit types require point-selected faces. Availability of a
 selector alone does not establish the corresponding operation.
+
+## Update, 26 December 2026 UTC
+
+[Paired Partdown 3 draft evidence](discovery/placements/README.md) settles
+named end faces and tilt about a horizontal plane. The remaining question
+for the 64 cases is selecting the requested walls. All use +Z. Keep the
+[build probes](../pilots/v3/README.md) separate from Partdown 2 results.

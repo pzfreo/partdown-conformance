@@ -1,0 +1,6 @@
+partdown 3
+part "Tapered ends" {
+  sketch profile on yz { outline = rect(14 mm, 20 mm) }
+  body = extrude(profile, 24 mm, both: true)
+  taper = draft(body.start + body.end, angle: 7 deg, from: xy(2 mm))
+}

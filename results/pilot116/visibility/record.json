@@ -1,0 +1,235 @@
+{
+  "calibration_ms": 234.076673,
+  "cases": [
+    {
+      "a": {
+        "a": {
+          "frame": {
+            "origin": [
+              -3.8530586681353487,
+              1.775088890146037,
+              -3.525900580700524
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            3.20914010738766,
+            4.800668455099754,
+            3.6739446391868302
+          ]
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              -2.2484886144415186,
+              4.175423117695914,
+              -4.525900580700524
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "height": 5.67394463918683,
+          "kind": "cylinder",
+          "radius": 0.7713254130904554
+        },
+        "kind": "boolean",
+        "op": "difference"
+      },
+      "asset": "1704c291e84e2607",
+      "asset_step": true,
+      "b": {
+        "a": {
+          "frame": {
+            "origin": [
+              -3.8530586681353487,
+              1.775088890146037,
+              -3.525900580700524
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            3.20914010738766,
+            4.800668455099754,
+            3.6739446391868302
+          ]
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              -2.2484886144415186,
+              4.175423117695914,
+              -4.525900580700524
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "height": 5.67394463918683,
+          "kind": "cylinder",
+          "radius": 0.7713254130904554
+        },
+        "kind": "boolean",
+        "op": "difference"
+      },
+      "checks": [
+        {
+          "clause": "B38",
+          "counts": [],
+          "detail": "seen: vertices off by up to 4.955e-13 (at [-3.711862, 1.402065]), chords 5.674e-5, curves uncovered by 5.610e-5; length 31.451540 of 31.451633",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B38",
+          "counts": [],
+          "detail": "hidden: vertices off by up to 4.954e-13 (at [-3.711862, -1.610890]), chords 5.674e-5, curves uncovered by 5.610e-5; length 19.096805 of 19.096899",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": true,
+      "direction": [
+        0.3115976926254366,
+        0.7585839629091379,
+        -0.5722388043182425
+      ],
+      "family": "projections",
+      "id": "projections-07828945c1062967",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 5.897837,
+          "op": "project",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "test": "queries/hidden-lines-of-a-drilled-box",
+      "time_ms": 5.897837
+    }
+  ],
+  "contract": "3.1.1",
+  "environment": {
+    "arch": "x86_64",
+    "cores": 4,
+    "os": "linux",
+    "threads": 1
+  },
+  "format": 1,
+  "kernel": {
+    "configuration": "Compiler benchmark, independent STEP measurements. 1e-7 mm is the judge target. PartUp CLI defaults, internal tolerance unknown. STEP input enabled: false",
+    "name": "Partdown 2 / PartUp CLI / Quiddity",
+    "tolerance": 1e-7,
+    "version": "partup 0.2.5 / Quiddity 0.7.3"
+  },
+  "stand_ins": {
+    "box": "extrude",
+    "cone": "revolve",
+    "sphere": "revolve",
+    "torus": "revolve"
+  },
+  "started_unix": 1798259316,
+  "suite": "3.1.1",
+  "time_limit_ms": 60000.0,
+  "tolerance": 1e-7,
+  "unix": 1798259320,
+  "unsupported": [
+    "box",
+    "sphere",
+    "torus",
+    "cone",
+    "screw",
+    "sweep",
+    "sweep_path",
+    "slab",
+    "union_all",
+    "difference_all",
+    "fillet_radii",
+    "fillet_variable",
+    "fillet_conic",
+    "fillet_g2",
+    "fillet_setback",
+    "fillet_setback_g2",
+    "fillet_faces",
+    "full_round",
+    "chamfer_two",
+    "chamfer_distances",
+    "offset",
+    "offset_faces",
+    "delete_faces",
+    "move_faces",
+    "thicken",
+    "draft",
+    "sew",
+    "read_step",
+    "curvature",
+    "distance",
+    "interference",
+    "betti",
+    "section_area",
+    "split",
+    "mesh",
+    "transform",
+    "affine"
+  ],
+  "wall_ms": 3909.54003
+}

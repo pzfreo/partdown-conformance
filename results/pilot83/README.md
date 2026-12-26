@@ -1,5 +1,7 @@
 # Repeated bores and open frustums
 
+> Historical results. See the [post-release retests](../main30aa.md) for updated issue assessments.
+
 All six repeated bores passed at 1e-7. The six bottom openings and six
 top openings failed on PartUp 0.2.5 with missing planar shell opening at
 witness. All 72 primary programs matched. No shell export was produced.

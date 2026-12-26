@@ -3,7 +3,7 @@
 ## Current position
 
 **All 5,217 cases assessed across 445 families.** All cases passed in
-258 families. Rebuild the [family table](families.csv) with
+296 families. Rebuild the [family table](families.csv) with
 `cargo run --locked --release --example status >results/families.csv`.
 The [case index](cases.csv) joins each inventory row to its latest
 judge record, worker release and review evidence. Paths start in
@@ -13,7 +13,7 @@ The last four fields come directly from the inventory. The v3 probe
 column records [separate build attempts](../pilots/v3/README.md).
 They never replace a judge mark. Rebuild the index with
 `cargo run --locked --release --example case_index >results/cases.csv`.
-These targeted runs span two releases and do not give a single-release score.
+These targeted runs span two releases and two post-release builds and do not give a single-release score.
 The [release breakdown](releases.md) separates initial runs from retests,
 shows raw and reviewed totals per family, and lists overlapping Partdown 3
 probes by their own compiler version. Regenerate it after the case index
@@ -21,52 +21,73 @@ with `cargo run --locked --release --example release_review >results/releases.md
 
 | Reviewed outcome | Cases | Evidence |
 |---|---:|---|
-| Pass | 3,303 | Original checks including required and permitted refusals |
-| PartUp issue | 94 | Seven reproducible issues |
+| Pass | 3,726 | Original checks including required and permitted refusals |
+| PartUp issue | 9 | [Tangent contact exports](../pilots/cylinders/contact/README.md) |
 | A - Documented language limit | 0 | Requires affirmative evidence excluding the operation |
-| B - No public evidence either way | 1,759 | [Case groups and missing semantics](../evidence/discovery/syntax-audit/README.md) |
+| B - No public evidence either way | 1,482 | [Case groups and missing semantics](../evidence/discovery/syntax-audit/README.md) |
 | C - Translator gap | 0 | [99 profile or constructor gaps resolved](../evidence/discovery/syntax-audit/README.md#distinguishing-evidence-from-coverage). After [16 single-bend](pilot77/README.md) and [five terminal sweep translations](pilot81/README.md), the final 15 incomplete translations were reviewed as B. |
-| Under review | 61 | [55 documented reader faults and six timeouts](#pending-diagnostics) |
+| Harness measurement pending | 0 | [All 2,023 input programs built](measurements.md) |
+| Under review | 0 | [Boundary measurement retests](../pilots/residual/README.md) |
+
+### Public evidence gaps
+
+The [source breakdown](evidence-gaps.md) partitions the 1,482 open evidence
+questions across 147 families. There are 582 cases without a program and
+860 with only part of the request. Of 40 with complete files, 16 stop at
+a self-touching outline and 24 fail the normal check after
+passing the initial run. Rebuild with `cargo run --locked --release --example evidence_gaps >results/evidence-gaps.md`.
 
 ### Pending diagnostics
 
-Each of the 61 [case index](cases.csv) rows under review links to its
-diagnosis and original judge report. A reader fault explains a missed
-measurement. It does not certify every operation in the program. Retain
-the primary mark until a reader retest passes the original judge.
+All 13 remaining measurement retests passed at 1e-7. The
+[reproduction guide](../pilots/residual/README.md) links the archived
+box and cap measurements, ray crossings and timeouts to the new controls.
+The original reader marks remain in each group's comparison file.
 
-| Evidence | Cases | Next check |
-|---|---:|---|
-| [Spheroids and caps](pilot90/mass.md), [nearly coincident boxes](round2/boxes.md) | 24 + 2 | Retest mass properties and any failed point queries |
-| [Ring finishes](pilot130/ring-points.md), [fillets](pilot37/README.md), [chains and annuli](chain-points.md) | 2 + 10 + 4 | Retest point classification |
-| [Ball and rod](pilot40/README.md), [tangent turn](pilot71/README.md), [revolutions](pilot66/README.md) | 2 + 1 + 7 | Retest intersection membership |
-| [Wider creases](pilot99/crease.md), [horn torus](pilot81/README.md) | 2 + 1 | Retest ray crossings and normals |
-| [Fillet timeouts](pilot74/README.md), [twisted sweep timeouts](pilot85/README.md) | 4 + 2 | Retest the [isolated reader stages](reader-stages.md) |
+The [current OCCT comparisons](readers.md) show both readers failed
+the same 24 lofts awaiting language evidence. One loft has a different
+check verdict. Rebuild this table
+after the case index with `cargo run --locked --release --example reader_review >results/readers.md`.
 
-### Confirmed compiler issues
+### Compiler issue history
 
-| PartUp issue | Affected IDs |
-|---|---:|
-| [#97 Shell opening](https://github.com/pzfreo/partup/issues/97) | 25 |
-| [#101 Planar shell openings](https://github.com/pzfreo/partup/issues/101) | 50 |
-| [#102 Terminal bends](https://github.com/pzfreo/partup/issues/102) | 5 |
-| [#96 Empty intermediate Booleans](https://github.com/pzfreo/partup/issues/96) | 5 |
-| [#103 Curved profile diagnostics](https://github.com/pzfreo/partup/issues/103) | 6 |
-| [#105 Cross-drilled boss foot](https://github.com/pzfreo/partup/issues/105) | 2 |
-| [#106 Tangent cavity, retraced inner wire](https://github.com/pzfreo/partup/issues/106) | 1 |
+[PartUp #113](https://github.com/pzfreo/partup/issues/113) covers six differences and three unions. The [two previous
+arc diagnostics](main2e65.md) used a three-point representation.
+The [centre form](../pilots/center/README.md) preserves the shared
+circle and both cases now pass B18. [PartUp #112](https://github.com/pzfreo/partup/issues/112)
+remains independently reproducible with three-point arcs.
 
 A, B and C describe reviewed requests. The inventory's `unsupported`
 column records the first serializer obstacle. A missing program alone assigns no label. Raw Springcraft
-verdicts remain unchanged, including the 24 raw loft passes reviewed as B.
+verdicts remain archived for both the original and repeated selections.
 
-The latest raw marks are 3,327 passes, 56 failures, six timeouts, 1,743 unsupported
-and 85 refused. [PartUp 0.2.5](partup-025.md) passed 216 of the 245
+The latest raw marks are 3,726 passes, 24 failures, zero timeouts, 1,464 unsupported
+and three refused. [PartUp 0.2.5](partup-025.md) passed 216 of the 245
 previous compiler issue cases, including all STEP imports, parallel lofts
 and placed revolutions in those selections. Rounds 34–135 add 2,672 cases on 0.2.5.
-Of the raw passes, 24 [smooth lofts](pilot44/README.md) have measurable
-creases at interior sections. Q11 was skipped. These cases remain in
-group B pending evidence for smooth interpolation.
-The 2,300 earlier IDs outside the retest retain
+The [normal-enabled retest](pilot44/README.md#normal-enabled-retest) of
+30 cases supersedes 24 original passes with Q7 failures and confirms six
+equal-section passes. The varying lofts remain B pending language evidence.
+The [placement retests](pilot118/README.md) added 40 passes across two families.
+All [32 standalone mirror joins](pilot86/README.md) also passed.
+All [28 displays](../pilots/displays/README.md) passed B42.
+The [clipped profiles](../pilots/clipped/README.md) add six groove fillet passes and six verified stocks awaiting face deletion.
+The [axis crossing retests](../pilots/axis/README.md) add two required refusals on elliptical profiles.
+The [pole measurements](../pilots/pole-mass/README.md) resolved 13 previous mass failures.
+[Direct point measurements](../pilots/pole-points/README.md) and inertia checks resolved nine more.
+[Spindle surface measurements](../pilots/spindle/README.md) resolved 17 point classification failures.
+[Oriented membership checks](../pilots/membership/README.md) resolved the remaining nine point classification failures.
+The [tight-chain retests](pilot24/README.md) confirmed 26 passes on 0.2.5.
+The [post-release build](main30aa.md) supersedes 94 tagged assessments, adding 87 passes.
+The [next build](main2e65.md) resolved five terminal sweeps.
+All [110 direct cylinder pairs](../pilots/cylinders/README.md) passed on
+2e65acf4, retaining their previous verdicts with native tube inputs.
+The [90 further cylinder retests](../pilots/cylinders/limits/README.md) retained their passes.
+The [61 contact retests](../pilots/cylinders/contact/README.md) passed 52 and exposed nine export issues.
+The [60 joints](../pilots/cylinders/joints/README.md) and [50 bores](../pilots/cylinders/bores/README.md) retained their passes.
+The [55 range cases](../pilots/cylinders/ranges/README.md) and [36 profile cases](../pilots/cylinders/profiles/README.md) also retained their passes.
+The [32 seam, separation and cylinder-end cases](../pilots/cylinders/seams/README.md) retained their passes.
+The 1,804 earlier IDs outside these retests retain
 their 0.2.4 assessments. This is a mixed-version ledger.
 
 The original selections use [the pilot toolchain](pilot/README.md).
@@ -116,7 +137,7 @@ presuming the cause. Timings are incidental and vary across machines.
 | [Pilot 21](pilot21/selection.ids) and [expansion](round21/selection.ids) | Drilled plates, flush bores and islands | 9 + 51 |
 | [Pilot 22](pilot22/selection.ids) and [expansion](round22/selection.ids) | Combined calls, top loops after corners and chamfer edges | 9 + 51 |
 | [Pilot 23](pilot23/selection.ids) and [expansion](round23/selection.ids) | Cuts through fillets, adjacent chamfers and L-shaped unions | 9 + 51 |
-| [Pilot 24](pilot24/selection.ids) and [expansion](round24/selection.ids) | Mixed corners, tight fillet chains and rounded boxes | 9 + 51 |
+| [Pilot 24](pilot24/selection.ids) and [expansion](round24/selection.ids) | [Mixed corners, tight fillet chains and rounded boxes](pilot24/README.md) | 9 + 51 |
 | [Pilot 25](pilot25/selection.ids) and [expansion](round25/selection.ids) | Steinmetz intersections, near intersections and sphere clusters | 9 + 55 |
 | [Pilot 26](pilot26/selection.ids) and [expansion](round26/selection.ids) | Opened L prisms, pattern rims and limiting fillet radii | 9 + 51 |
 | [Pilot 27](pilot27/selection.ids) and [expansion](round27/selection.ids) | [Conic, face and G2 blends](../evidence/blend-gaps.md#round-27) | 9 + 63 |

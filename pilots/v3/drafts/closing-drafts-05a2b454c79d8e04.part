@@ -1,0 +1,8 @@
+partdown 3
+part "Springcraft" {
+  sketch plan on xy {
+    outline = path([0 mm, 0 mm], line([7.291061392215056 mm, 0 mm]), line([7.291061392215056 mm, 8.591644809453355 mm]), line([0 mm, 8.591644809453355 mm]))
+  }
+  stock = extrude(plan, 4.219749058670247 mm)
+  taper = draft(stock.near([3.645530696107528 mm, 8.591644809453355 mm, 2.1098745293351233 mm]), angle: 77.40258079804283 deg, from: xy(0 mm))
+}

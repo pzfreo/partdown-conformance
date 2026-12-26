@@ -5,10 +5,15 @@
   "programs_and_springcraft_alternatives": {
     "base.part": [
       "box -> extrude"
-    ]
+    ],
+    "step-01.part": [],
+    "step-02.part": []
   },
   "request": "transform + transform",
-  "round_trip": {},
+  "round_trip": {
+    "step-01.part": "base.part",
+    "step-02.part": "step-01.part"
+  },
   "test": "modify/move-and-back",
-  "unsupported": "transform"
+  "unsupported": null
 }

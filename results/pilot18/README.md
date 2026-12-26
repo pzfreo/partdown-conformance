@@ -1,5 +1,7 @@
 # Shell opening on a planar cap
 
+> Historical results. See the [post-release retests](../main30aa.md) for updated issue assessments.
+
 The three [shell pilots](record.json) and [remaining 21](../round18b/record.json)
 all returned `kernel: missing planar shell opening at witness` on the
 original and moved stock. All 24 base and edit programs matched the source

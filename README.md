@@ -11,12 +11,16 @@ different releases. None of those results carry over.
 
 | Case status | IDs |
 |---|---:|
-| Primary Partdown programs supplied | 3,498 |
-| Only stock or an earlier step supplied | 890 |
-| No program supplied | 829 |
+| Primary Partdown programs supplied | 3,775 |
+| Partial translation awaiting evidence | 860 |
+| No program supplied | 582 |
 | Total | 5,217 |
 
-These are source counts. The 17,476 files include separate operands, Boolean
+All 43 [sections](results/sections.md), 30 [projections](results/projections.md),
+28 [displays](pilots/displays/README.md) and
+30 [assembly cases](pilots/assemblies/README.md) passed.
+
+These are source counts. The 20,409 files include separate operands, Boolean
 orders, changed placements and intermediate programs. A supplied program can
 still fail, be declined by PartUp, or need unavailable measurements.
 All 163 [STEP import retests](results/partup-025.md) passed on PartUp 0.2.5,
@@ -25,15 +29,23 @@ Another 16 [STEP fixtures](results/pilot129/README.md) passed, including
 two permitted refusals.
 
 [Reviewed outcomes](results/README.md) follow the [case review rules](AGENTS.md#case-outcomes).
-Of the [5,217 assessed cases](results/cases.csv), 3,303 passed review, 94 reproduce seven
-PartUp issues and 1,759 have [insufficient evidence](evidence/discovery/syntax-audit/README.md). Sixty-one
-remain under investigation, including [24 spheroid and cap misses](results/pilot90/mass.md).
+Of the [5,217 assessed cases](results/cases.csv), 3,726 passed review (71.42%), nine have [PartUp export issues](pilots/cylinders/contact/README.md)
+and 1,482 have [insufficient evidence](evidence/discovery/syntax-audit/README.md).
+The [post-release retest](results/main30aa.md) passed 87 of 94 prior issue IDs.
+The [next build](results/main2e65.md) passed five more. Preserving
+[shared arc centres](pilots/center/README.md) resolved the remaining
+two from that selection.
+The [last 13 measurement retests](pilots/residual/README.md) passed, leaving no pending reader investigations.
 [Family counts](results/families.csv)
-combine the latest evidence per ID across 0.2.4 and 0.2.5. The [0.2.5 verification](results/partup-025.md)
+combine the latest evidence per ID across 0.2.4, tagged 0.2.5 and builds 30aa4c30 and 2e65acf4. The [0.2.5 verification](results/partup-025.md)
 covers 245 previous compiler issues. Rounds 34–135 add 2,672 new cases
-on that release. This includes 528 [unsupported requests](evidence/operation-gaps.md)
-and 24 [lofts with creased joins](results/pilot44/README.md) that the
-available judge checks did not detect.
+on that release. [Placement retests](results/pilot118/README.md) added 40 passes.
+[Standalone rigid motions](results/pilot86/README.md#standalone-rigid-motions) added 27 more.
+All 30 [oblique splits](results/pilot70/README.md#split-in-plane-coordinates) passed with native split commands in plane coordinates.
+The [two heat-set inserts](results/pilot133/README.md#opposite-knurl-winds) passed with opposite-handed axial sweeps.
+The [32 mirror joins](results/pilot86/README.md) passed using Springcraft’s reflected operands.
+The 24 [lofts with creased joins](results/pilot44/README.md#normal-enabled-retest) were
+detected by the normal-enabled judge on retest.
 
 ## What gets compiled
 
@@ -49,11 +61,17 @@ available judge checks did not detect.
   use this exception. Springcraft can still supply a companion operand.
   Each index lists replacements per program.
   From round 105, enable [native cylinders](evidence/discovery/syntax-audit/cylinders.md#cylinder-operands-after-round-104)
-  in new cylinder selections. Earlier results keep the original inputs.
+  in new cylinder selections. Of the 494 archived cases rechecked with
+  direct tubes, 485 passed and nine exposed [contact export issues](pilots/cylinders/contact/README.md).
+  The [remaining 394](evidence/discovery/syntax-audit/legacy-cylinder-inputs.ids)
+  still use Springcraft's extrusion for cylinder operands.
 * A request for a solid offset, a face move, a two-sided split, a draft edit
   or a specialized blend needs that operation. No sketch adjustment, partition,
   multiple simpler edits, limit solid or replacement tool is accepted.
   Unsupported entries remain in the denominator.
+  Seven [inward offsets](pilots/offset/README.md) use the original
+  stock outline unchanged as the mask for the native side offset. Enable
+  `--step-input` for the independent moved-stock and round-trip checks.
 * The [exporter](src/corpus.rs) reads the pinned Springcraft inputs offline.
   It uses Springcraft's own moved operands, arc parameterization and STEP
   fixtures. Placement and unit conversion only translate input form.
@@ -78,6 +96,11 @@ and [its index](suite/cases/box-box-02fad487a9843fd9/index.json) illustrate
 the two Springcraft-provided operand substitutions. For external NIST inputs,
 fetch the archive below first. The wrapper stages the exact file as input.step.
 
+For a [rigid motion](results/pilot86/README.md#standalone-rigid-motions),
+the wrapper first builds base.part and stages that exact STEP file for
+moved.part. For example, to move a torus, run
+`python3 build.py transforms-72f877f2ab21b64a moved.part target/motion`.
+
 ## Reproduce the inputs
 
 Use a recent stable Rust toolchain, Git, Bash and Python 3. The pinned
@@ -94,6 +117,12 @@ bash verify.sh
 
 Verification regenerates the corpus into a new directory, checks all files
 byte for byte and runs serializer tests. It does not run the benchmark.
+If free filesystem entries are limited, use `VERIFY_IN_BATCHES=1 bash verify.sh`
+to regenerate and compare the same inputs one case at a time. The check
+compares every file byte, entry type and directory count in memory.
+To regenerate just a selection into a fresh directory, use
+`cargo run --locked --release -- export pilots/rigid/selection.ids target/inputs`.
+The file lists one Springcraft ID per line.
 
 ## Run the compiler benchmark
 
@@ -168,7 +197,7 @@ failures or unsupported cases. Inspect the case outcomes.
   that the capability flags match the original report.
 * Quiddity checks exported solids, volume, area, centroid, inertia, bounds,
   ray hits, [principal curvatures](results/pilot93/README.md) and point classification. The harness aggregates measurements
-  across solids. Only an explicit empty Boolean diagnostic can represent
+  across solids. For [missing pole integrals](pilots/pole-mass/README.md) it uses quadrature on Quiddity’s exported-face measurements. Only an explicit empty Boolean diagnostic can represent
   the empty set without an export. Parser limitations do not earn credit
   for invalid inputs. No compiler-specific CAD API is needed.
 

@@ -2,9 +2,22 @@
   "external_input": null,
   "family": "mirror-joins",
   "id": "mirror-joins-b03da799c7b5c12d",
-  "programs_and_springcraft_alternatives": {},
+  "programs_and_springcraft_alternatives": {
+    "base.part": [
+      "box -> extrude"
+    ],
+    "mirror.part": [
+      "box -> extrude",
+      "Springcraft Primitive::mirrored"
+    ],
+    "union.part": [
+      "box -> extrude",
+      "box -> extrude",
+      "Springcraft Primitive::mirrored"
+    ]
+  },
   "request": "mirror join",
   "round_trip": {},
   "test": "booleans/overlap/part-and-its-mirror-image",
-  "unsupported": "no direct mirror join mapping"
+  "unsupported": null
 }

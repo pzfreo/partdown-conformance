@@ -1,5 +1,7 @@
 # Closed edges on crowns, walls and rings
 
+> Historical results. See the [post-release retests](../main30aa.md) for updated issue assessments.
+
 Take the first, middle and last sorted IDs in each of three groups.
 The [crown vanes](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/generate/posts.rs#L1967-L2002)
 and [ring intersections](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/generate/pairs.rs#L1981-L2021)

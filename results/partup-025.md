@@ -1,5 +1,7 @@
 # PartUp 0.2.5 verification
 
+> The [main-branch wheel](main30aa.md) supersedes the 29 remaining issue records from this tagged release check.
+
 25 December 2026 UTC, Linux x86-64. [Tagged wheel job](https://github.com/pzfreo/partup/actions/runs/51856842261)
 for v0.2.5, commit `f279baf0280cd3e0b63e70464f8a41581b638d0b`.
 GitHub artifact 17876252852, partup-ubuntu-latest. Verified the ZIP

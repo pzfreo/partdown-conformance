@@ -27,7 +27,63 @@ fn main() {
             panic!("{row}")
         };
         assert!(ids.insert(id));
-        let selection = if record.contains("/retest/") {
+        let selection = if matches!(
+            record,
+            "pilot24/retest/record.json"
+                | "round24/retest/record.json"
+                | "pilot44/retest/record.json"
+                | "round44/retest/record.json"
+        ) {
+            "normal queries enabled"
+        } else if record.contains("/assembly/") {
+            "interference enabled"
+        } else if record.contains("/side/") {
+            "inward side offsets"
+        } else if record.contains("/left/") {
+            "left-handed axial twist"
+        } else if record.contains("/plane/") {
+            "split in plane coordinates"
+        } else if record.contains("/rigid/") {
+            "standalone matrix placement"
+        } else if record.contains("/tube/") {
+            "direct cylinder pairs"
+        } else if record.contains("/center/") {
+            "common arc centre"
+        } else if record.contains("/main2e65/") {
+            "terminal bends and crossings"
+        } else if record.contains("/main30aa/") {
+            "post-release issue retest"
+        } else if record.contains("/axis/") {
+            "elliptical axis crossing"
+        } else if record.contains("/clipped/") {
+            "clipped ellipse profiles"
+        } else if record.contains("/residual/") || record.contains("/residual-extra/") {
+            "boundary measurements"
+        } else if record.contains("/membership/") {
+            "oriented membership"
+        } else if record.contains("/spindle/") {
+            "spindle membership"
+        } else if record.contains("/point-retest/") {
+            "pole quadrature and membership"
+        } else if record.contains("/pole/") {
+            "pole quadrature"
+        } else if record.contains("/visibility/") {
+            "rim visibility measured"
+        } else if record.contains("/straight/") {
+            "straight section intervals"
+        } else if record.contains("/radial/") {
+            "trimmed ray sections"
+        } else if record.contains("/sections/") || record.contains("/curved/") {
+            "section enabled"
+        } else if record.contains("117/spheres/") {
+            "display deviation checked"
+        } else if record.contains("117/retest/") {
+            "display enabled"
+        } else if record.contains("116/retest/") {
+            "projection enabled"
+        } else if record.contains("118/retest/") || record.contains("86/retest/") {
+            "placement enabled"
+        } else if record.contains("/retest/") {
             "retest"
         } else {
             "initial"
@@ -35,7 +91,7 @@ fn main() {
         for scope in ["All families", family] {
             let counts = groups
                 .entry((scope, language, worker, selection))
-                .or_insert([0usize; 10]);
+                .or_insert([0usize; 11]);
             counts[match judge {
                 "pass" => 0,
                 "fail" => 1,
@@ -49,10 +105,11 @@ fn main() {
                 "PartUp issue" => 6,
                 "B - No public evidence either way" => 7,
                 "Under review" => 8,
+                "Harness measurement pending" => 9,
                 _ => panic!("{row}"),
             }] += 1;
             if !probe.is_empty() {
-                counts[9] += 1;
+                counts[10] += 1;
                 *probes.entry((scope, probe)).or_insert(0usize) += 1;
             }
         }
@@ -67,15 +124,15 @@ fn main() {
             println!("\n## Breakdown of the same selections by family\n");
         }
         println!(
-            "| Family | Partdown | Worker | Selection | IDs | Raw pass | Fail | Refused | Unsupported | Timeout | Reviewed pass | PartUp issue | B | Pending | Also tried v3 |"
+            "| Family | Partdown | Worker | Selection | IDs | Raw pass | Fail | Refused | Unsupported | Timeout | Reviewed pass | PartUp issue | B | Pending | Harness | Also tried v3 |"
         );
-        println!("|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|");
+        println!("|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|");
         for (&(scope, language, worker, selection), counts) in &groups {
             if (scope == "All families") != aggregate {
                 continue;
             }
             let total: usize = counts[..5].iter().sum();
-            assert_eq!(total, counts[5..9].iter().sum::<usize>());
+            assert_eq!(total, counts[5..10].iter().sum::<usize>());
             print!("| {scope} | {language} | {worker} | {selection} | {total} |");
             for n in counts {
                 print!(" {n} |")
@@ -84,7 +141,7 @@ fn main() {
         }
         if aggregate {
             println!(
-                "\nB means the public evidence leaves the question open. The [review](README.md) explains the raw loft passes held in B and the compiler issues with raw unsupported marks.\n"
+                "\nB means the public evidence leaves the question open. The [review](README.md) explains the loft failures held in B and the compiler issues with raw unsupported marks.\n"
             );
             println!(
                 "## Partdown 3 build attempts\n\nThe [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler here is the one used for the probe, even when the primary record used an earlier release.\n"

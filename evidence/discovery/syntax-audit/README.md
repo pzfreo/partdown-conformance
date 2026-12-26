@@ -2,9 +2,10 @@
 
 The [family register](families.csv) covers 891 earlier assessments in
 79 families. One family has two kinds of face edits. The 867 raw
-unsupported verdicts and 24 raw passes with creased loft joins are
-unchanged. **All 891 fall in B.** None has an affirmative prohibition
-in the surveyed material. They remain open to better evidence.
+unsupported verdicts and 24 original passes with creased loft joins are
+archived. All 24 lofts failed the later [normal-enabled retest](../../../results/pilot44/README.md#normal-enabled-retest). All 891 were initially in B. On 26 December the
+[inward offset confirmations](../../../pilots/offset/README.md) moved seven
+to Pass, leaving 884 in B from this historical register.
 
 | Label | What the evidence supports | Earlier 891 |
 |---|---|---:|
@@ -77,7 +78,7 @@ chamfer in an aligned-arms chain does not count twice.
   documents both halves of a split. The principal plane example does not establish
   support for arbitrary normals. [Round 70](../../../results/pilot70/README.md)
   keeps the three rejected probes separate. The 30 additional oblique
-  requests are B, outside the original 891.
+  requests outside the original 891 now pass using placed imports.
 
 ## Evidence reviewed for B
 
@@ -124,7 +125,7 @@ The profile label is separate from the current whole-case review.
 
 Through round 74 the original 891 and 30 oblique splits have label B.
 Of those 921, 897 have a raw unsupported verdict. Another 24 are
-smooth lofts with raw passes that did not test continuity. The 57
+smooth lofts whose initial passes omitted continuity and whose retests failed Q7. The 57
 earlier C cases and 42 later C profiles are distinct IDs. They supplied
 89 complete program sets and ten additional stocks. There is no
 confirmed A in this review.
@@ -150,8 +151,8 @@ reviews](../../../results/README.md) for the missing arguments and
 operations. Rounds 129–135 add four [sewing requests](../../../results/pilot129/README.md),
 one [plate cam](../../../results/pilot132/README.md) and ten
 [gears or inserts](../../../results/pilot133/README.md). The assessed
-total in B is 1,759. All 5,217 IDs have a record, including the 3,498
-with primary programs.
+total in B was 1,759 before the 26 December review. All 5,217 IDs have a record, including the 3,768
+with primary programs. The [placement retests](../placements/README.md) resolved 40 and [harness queries](../../../results/measurements.md) account for 131. The [32 mirror joins](../../../results/pilot86/README.md) also passed. This left 1,556 in B. The [clipped profile retests](../../../pilots/clipped/README.md) added six passes and [elliptical axis crossings](../../../pilots/axis/README.md) added two, leaving 1,548. The [standalone placement review](../../../results/pilot86/README.md#standalone-rigid-motions) resolved 27 more, leaving 1,521. [Splits in plane coordinates](../../../results/pilot70/README.md#split-in-plane-coordinates) resolved 30 more, leaving 1,491. [Opposite knurl winds](../../../results/pilot133/README.md#opposite-knurl-winds) resolved both inserts, leaving 1,489. [Inward side offsets](../../../pilots/offset/README.md) resolved seven, leaving 1,482.
 
 
 ## Argument review and version separation, 25 December 2026 UTC
@@ -189,3 +190,39 @@ drafts-c92097cfdb286424 selects all four walls among 64 requests.
 Rebuilding even that stock as a tapered extrusion would bypass the
 [requested edit](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/run.rs#L1296-L1300).
 All links above were accessed on 25 December 2026 UTC.
+
+## Input requirements after the conic retests, 26 December 2026 UTC
+
+This [467-ID audit](input-requirements.csv) reads operand A from each
+record for profiles and slabs, and the request sequence for offsets.
+It covers the three largest first gaps and every remaining rational
+conic first gap. It includes no expected solids. The parameter column
+reports the degree, maximum interior knot multiplicity, number of
+offset calls, or number of conic segments in A, as appropriate.
+
+| First gap | IDs | What a new example would need to settle |
+|---|---:|---|
+| [Periodic control splines](../../profile-gaps.md) | 152 | 141 cubic, six linear, three quadratic and two quintic profiles. The [path guide](https://github.com/pzfreo/partup/blob/1c9884b5c9ca3851a5b67282f9b3f691965f129f/docs/guide/partdown-2/reference/paths.md#interpolating-splines) describes interpolated samples. The required inputs are controls, knots and degree. |
+| [Whole-solid offsets](../../solid-edit-gaps.md) | 149 | 129 single offsets and 20 successive pairs. A sketch expansion does not show how the result wraps around the top and bottom of a finite solid. |
+| [Height-field slabs](../../operation-gaps.md) | 121 | 59 single bicubic patches, 52 with simple interior knots and ten with a double interior knot. Even the single patches require coefficients and a planar floor. The [published skin](../dec26/README.md#paired-skin-evidence) uses a different construction. |
+| [Rational conics](../../profile-gaps.md#rational-conics) | 45 | 27 parabolic inputs, ten hyperbolic and eight [gear cases](../../../results/pilot133/README.md) with 252–560 elliptic segments in operand A. Individual tooth flanks require the actual weights and control points. |
+
+The cited Partdown 2 path guide is Apache-2.0, commit
+1c9884b5c9ca3851a5b67282f9b3f691965f129f dated 25 December 2026,
+checked 26 December UTC. The [Springcraft segment definition](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/protocol/src/profile.rs#L26-L36)
+gives the conic weight criterion. The [stand-ins](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/run.rs#L348-L358)
+apply to primitives. They provide no replacement for individual profile
+segments, the coefficient grid or the offset edit.
+
+**Additional operations matter.** 23 cubic spline cases and three slab
+cases still require a [two-distance chamfer](../../../pilots/v3/README.md).
+These 26 are outside the 73 cases whose first gap is that edit. Together
+at least 99 requests need it. Finding the stock syntax alone would leave
+those 26 incomplete. These overlapping requirements add no cases to B.
+
+Reproduce with Bash, awk and jq from the repository root.
+
+~~~sh
+d=evidence/discovery/syntax-audit
+bash "$d/input-requirements.sh" | cmp - "$d/input-requirements.csv"
+~~~

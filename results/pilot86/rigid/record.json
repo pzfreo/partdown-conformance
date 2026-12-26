@@ -1,0 +1,320 @@
+{
+  "calibration_ms": 172.002012,
+  "cases": [
+    {
+      "a": {
+        "bottom": 1.2846617995988143,
+        "frame": {
+          "origin": [
+            2.5175817504385787,
+            -2.520850348427434,
+            0.5756383724117985
+          ],
+          "x": [
+            0.9792189600664923,
+            0.12969669978688672,
+            0.15591341927713384
+          ],
+          "y": [
+            -1.3877787807814457e-17,
+            0.7687815217847104,
+            -0.6395115102657534
+          ],
+          "z": [
+            -0.2028058880957285,
+            0.626221796032983,
+            0.7528054422803596
+          ]
+        },
+        "height": 2.261100978602409,
+        "kind": "cone",
+        "top": 0.6358684214890168
+      },
+      "asset": "dfc4a7c92b06e7a1",
+      "asset_step": true,
+      "checks": [],
+      "cold": true,
+      "family": "transforms",
+      "id": "transforms-06d58d41a471945c",
+      "kind": "exact",
+      "matrix": [
+        [
+          -0.549884272753691,
+          0.7838494788565591,
+          0.28845672305294806,
+          -33.34592256288225
+        ],
+        [
+          0.12766301810002229,
+          -0.2624234689479068,
+          0.9564706355947057,
+          11.952318465884574
+        ],
+        [
+          -0.8254268231574122,
+          -0.5627734157204369,
+          -0.044233948168962645,
+          2.78154556188521
+        ]
+      ],
+      "ops": [
+        {
+          "error": "unsupported: STEP placement requires a proper rigid motion",
+          "ms": 7.453613000000001,
+          "op": "transform",
+          "outcome": "unsupported"
+        }
+      ],
+      "outcome": "unsupported",
+      "result": "unsupported",
+      "step_ms": null,
+      "test": "modify/move-scale-and-mirror",
+      "time_ms": 7.453613000000001,
+      "why": "transform: unsupported: STEP placement requires a proper rigid motion"
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            -2.803184481473166,
+            2.0320491195711874,
+            2.5685498416672647
+          ],
+          "x": [
+            0.9977648842265859,
+            0.06270574008026282,
+            0.023091686064339246
+          ],
+          "y": [
+            -3.469446951953614e-18,
+            0.34556794098595417,
+            -0.9383937330154799
+          ],
+          "z": [
+            -0.066822419922564,
+            0.9362963143811442,
+            0.3447955566302703
+          ]
+        },
+        "kind": "torus",
+        "major": 1.266235559127319,
+        "minor": 0.5062533945590044
+      },
+      "asset": "53166cebc46521df",
+      "asset_step": true,
+      "checks": [
+        {
+          "clause": "B25",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "×0.9999999999999999; volume off by 7.994e-15 of 2.531e-5 mm³ allowed; area off by 3.553e-15 of 2.531e-5 mm² allowed; 0 checker issues, 0 allowed",
+          "measures": [
+            {
+              "bound": 0.00002531349478589387,
+              "error": 7.993605777301127e-15,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.000025308088886066373,
+              "error": 3.552713678800501e-15,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B25",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "0 of 1024 moved points placed differently; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "transforms",
+      "id": "transforms-72f877f2ab21b64a",
+      "kind": "exact",
+      "matrix": [
+        [
+          -0.043058312051318826,
+          -0.9974426740492698,
+          0.05704466450715007,
+          -49.61797537771091
+        ],
+        [
+          0.061038623654603996,
+          0.05436458897195262,
+          0.9966537903847366,
+          -11.714754628597376
+        ],
+        [
+          -0.9972062315216661,
+          0.046396157721870834,
+          0.05854168056183928,
+          -16.816786114568792
+        ]
+      ],
+      "ops": [
+        {
+          "area": 25.307088886066378,
+          "ms": 30.482408999999997,
+          "op": "transform",
+          "outcome": "done",
+          "volume": 6.405899827488786
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "test": "modify/move-scale-and-mirror",
+      "time_ms": 30.482408999999997
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            2.3997161514896543,
+            1.0896488877468968,
+            -1.9762671380788486
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "sphere",
+        "radius": 1.092410465282455
+      },
+      "asset": "3ca3ab4dcacc8c16",
+      "asset_step": true,
+      "checks": [],
+      "cold": false,
+      "family": "transforms",
+      "id": "transforms-f8be731ad504df43",
+      "kind": "exact",
+      "matrix": [
+        [
+          -0.025209615874449306,
+          -1.1706166836453,
+          -0.015974450365292343,
+          -47.23527372391507
+        ],
+        [
+          -0.585424207162609,
+          -0.0012320473473728083,
+          1.0141553665751097,
+          10.36555618316585
+        ],
+        [
+          -1.0138427396599654,
+          0.02981928665049356,
+          -0.5852075163633514,
+          8.8628231065166
+        ]
+      ],
+      "ops": [
+        {
+          "error": "unsupported: STEP placement requires a proper rigid motion",
+          "ms": 21.21332,
+          "op": "transform",
+          "outcome": "unsupported"
+        }
+      ],
+      "outcome": "unsupported",
+      "result": "unsupported",
+      "step_ms": null,
+      "test": "modify/move-scale-and-mirror",
+      "time_ms": 21.21332,
+      "why": "transform: unsupported: STEP placement requires a proper rigid motion"
+    }
+  ],
+  "contract": "3.1.1",
+  "environment": {
+    "arch": "x86_64",
+    "cores": 4,
+    "os": "linux",
+    "threads": 1
+  },
+  "format": 1,
+  "kernel": {
+    "configuration": "Compiler benchmark, independent STEP measurements. 1e-7 mm is the judge target. PartUp CLI defaults, internal tolerance unknown. STEP input enabled: true",
+    "name": "Partdown 2 / PartUp CLI / Quiddity",
+    "tolerance": 1e-7,
+    "version": "partup 0.2.5 / Quiddity 0.7.3"
+  },
+  "stand_ins": {
+    "box": "extrude",
+    "cone": "revolve",
+    "sphere": "revolve",
+    "torus": "revolve"
+  },
+  "started_unix": 1798264581,
+  "suite": "3.1.1",
+  "time_limit_ms": 60000.0,
+  "tolerance": 1e-7,
+  "unix": 1798264583,
+  "unsupported": [
+    "box",
+    "sphere",
+    "torus",
+    "cone",
+    "slab",
+    "union_all",
+    "difference_all",
+    "fillet_radii",
+    "fillet_variable",
+    "fillet_conic",
+    "fillet_g2",
+    "fillet_setback",
+    "fillet_setback_g2",
+    "fillet_faces",
+    "full_round",
+    "chamfer_two",
+    "chamfer_distances",
+    "offset",
+    "offset_faces",
+    "delete_faces",
+    "move_faces",
+    "thicken",
+    "draft",
+    "sew",
+    "curvature",
+    "distance",
+    "interference",
+    "betti",
+    "section_area",
+    "section",
+    "project",
+    "split",
+    "mesh",
+    "display",
+    "affine"
+  ],
+  "wall_ms": 2721.388446
+}

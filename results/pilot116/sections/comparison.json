@@ -1,0 +1,38 @@
+{
+  "cases": [
+    {
+      "exports": {
+        "0001": {
+          "occt": null,
+          "quiddity": null,
+          "sha256": "8fa39835996ffb7387a90ea38a8c8b58ac0bc1b897e1c4c87f40dba3d0c7c57a"
+        }
+      },
+      "id": "sections-ffb87920189c0f02",
+      "marks_differ": true,
+      "occt": {
+        "outcome": "pass",
+        "result": "1e-7",
+        "why": null
+      },
+      "quiddity": {
+        "outcome": "fail",
+        "result": "fail",
+        "why": "B35: 0 closed curves, 1 expected"
+      },
+      "reasons_differ": true
+    }
+  ],
+  "primary": {
+    "configuration": "Compiler benchmark, independent STEP measurements. 1e-7 mm is the judge target. PartUp CLI defaults, internal tolerance unknown. STEP input enabled: false",
+    "name": "Partdown 2 / PartUp CLI / Quiddity",
+    "tolerance": 1e-7,
+    "version": "partup 0.2.5 / Quiddity 0.7.3"
+  },
+  "secondary": {
+    "configuration": "Compiler benchmark, independent STEP measurements. 1e-7 mm is the judge target. PartUp CLI defaults, internal tolerance unknown. STEP input enabled: false",
+    "name": "Partdown 2 / PartUp CLI / OCCT second opinion",
+    "tolerance": 1e-7,
+    "version": "partup 0.2.5 / OCCT 7.8.1 (Gauss-Kronrod)"
+  }
+}

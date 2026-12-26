@@ -1,5 +1,7 @@
 # Assembly checks and requested outputs
 
+All 30 [assembly retests](../../../pilots/assemblies/README.md) passed using Partdown intersections and Quiddity measurements. The earlier survey below concerns direct language support.
+
 Rechecked 26 December 2026 UTC. [The assembly cases](../../../results/pilot116/README.md)
 need [both a shared volume and a gap](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/protocol/src/lib.rs#L288-L293).
 The public examples below establish statements about collisions and

@@ -1,7 +1,7 @@
 # Partdown 3 fallback pilots
 
-Partdown 2 remains the first choice. These [18 CLI probes](outcomes.csv) have no
-Springcraft marks. Three overlap the original 891. The 15 others extend
+Partdown 2 remains the first choice. These [27 CLI probes](outcomes.csv) have no
+Springcraft marks. Twelve overlap the original 891. The 15 others extend
 the investigation to different sections. Do not add them to Partdown 2
 counts. Compare by Springcraft ID and language version.
 
@@ -96,3 +96,16 @@ The archived 0.2.5 results above still stand.
 Neither preview establishes a universal prohibition in version 2 or supplies
 an independent dimensional reference for version 3. Keep these probes separate
 from reviewed cases until verified.
+
+## Draft on existing faces
+
+The [published hood](../../evidence/discovery/placements/README.md) establishes
+named faces, neutral height and tilt sense. The abdomen above uses face
+selection for colour. Using that selector for draft remains a hypothesis.
+[Named control](control/draft.part) and [nine candidates](drafts) all
+stop at the draft operation on PartUp 0.2.5 before argument checking.
+Run `"$PARTUP" build pilots/v3/control/draft.part -o /tmp/taper.step`.
+The three families are drafts, closing-drafts and draft-inside-its-limit,
+first, middle and last sorted IDs each. All 64 requests share a +Z pull
+from z = 0. Keep all 64 in the Partdown 2 evidence queue. Track the
+named example separately in [PartUp #109](https://github.com/pzfreo/partup/issues/109).

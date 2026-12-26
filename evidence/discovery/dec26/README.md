@@ -107,3 +107,109 @@ cargo run --release --locked --example public_skin -- \
   "$work/bract.part.txt" "$work/leaf.part.txt" "$work/stand.step" >"$work/skin.json"
 diff -u evidence/discovery/dec26/skin.json "$work/skin.json"
 ~~~
+
+## Open shells on tapered walls
+
+[PartUp #108](https://github.com/pzfreo/partup/issues/108) records this
+independent evidence for version 3. The [drip pan](https://github.com/az9713/claude-3d-build-poinsettias-stand/blob/0b8697801060ab3a18c6990d4eea458bb8b873db/project/drip_pan.part.txt#L8-L12)
+and [nursery pot](https://github.com/az9713/claude-3d-build-poinsettias-stand/blob/0b8697801060ab3a18c6990d4eea458bb8b873db/project/pot.part.txt#L8-L14)
+appear in the same [published assembly](https://github.com/az9713/claude-3d-build-poinsettias-stand/blob/0b8697801060ab3a18c6990d4eea458bb8b873db/exports/poinsettia-stand.step)
+as the leaves. Revision 0b8697801060ab3a18c6990d4eea458bb8b873db
+was committed on 25 December and accessed on 26 December 2026 UTC.
+No root licence was identified. The [probe](../../../examples/public_walls.rs)
+checks the three hashes against [the register](files.csv).
+
+In the pan solid #15599 the sketch is at z = 25.4 mm. The 12° positive
+draft on the downward extrusion reduces each half-span at z = 0 by
+25.4 tan(12°) mm. Points #14949 and #14943 give half-spans of
+150.811063334 and 214.311063334 mm. The added rim changes the mouth,
+so the comparison uses the original sketch dimensions.
+
+For two parallel planes take the difference of points on them dotted
+with the outer unit normal. For two coaxial cones at equal reference
+height, multiply the difference in radii by the cosine of the half-angle.
+The [eleven face pairs](walls.csv) use the solid's own coordinates.
+
+| Solid | Surfaces | Radial gap (mm) | Normal gap (mm) | Specified wall |
+|---|---|---:|---:|---:|
+| Pan | Four sides and floor | | 1.270 | 0.05 inch |
+| Pan | Four 12° corners | 1.298372555479 | 1.270 | 0.05 inch |
+| Pot #16861 | Loft with slope (6.4 − 4.9) / 12 | 1.535860101051 | 1.524 | 0.06 inch |
+| Pot #16861 | Floor | | 1.524 | 0.06 inch |
+
+Both parts open the top face. This leaves 37 requests without an opening
+and 64 requests for draft applied to existing faces unresolved. The STEP
+checks measure public evidence only. They do not score Springcraft cases.
+
+Run after the skin reproduction above in the same shell.
+
+~~~sh
+for name in drip_pan pot; do
+  curl -fsSL "$base/project/$name.part.txt" -o "$work/$name.part.txt"
+done
+cargo run --release --locked --example public_walls -- \
+  "$work/drip_pan.part.txt" "$work/pot.part.txt" "$work/stand.step" >"$work/walls.csv"
+diff -u evidence/discovery/dec26/walls.csv "$work/walls.csv"
+~~~
+
+## Follow-up at 05:23 UTC
+
+On 26 December 2026, a public GitHub README search for “Claude 3D
+Builds” with pushes since 02:40:36 UTC returned three repositories.
+Their complete recursive tree listings contained no .part, .asm, .step
+or .stp paths, including .txt suffixes. These were metadata checks only.
+No examples from this search change any evidence label.
+
+| Revision | Commit time UTC on 26 December | GitHub repository licence |
+|---|---|---|
+| [open3dbuilds/open3dbuilds](https://github.com/open3dbuilds/open3dbuilds/tree/cde74c439adfec5b2d692657028ffadadcca0cb6) | 04:21:20 | MIT |
+| [nyhxiaoning/open3dbuilds](https://github.com/nyhxiaoning/open3dbuilds/tree/db15ac749b8fa7277362fbc40ec717a7ec9f8a10) | 03:32:32 | MIT |
+| [jp0id/garss](https://github.com/jp0id/garss/tree/6bae069798a5ba2b0b6cf2a2c186456e212e4d5a) | 05:12:17 | None identified |
+
+## Follow-up on public repositories, 26 December 2026 UTC
+
+A GitHub repository search for `"partdown" in:readme is:public pushed:>=2026-12-26T03:00:00Z`
+returned five design projects alongside the two project repositories.
+Compared complete Git trees against [the earlier snapshots](snapshots.csv)
+by path and blob ID. No changes to .part, .asm, .step or .stp files
+(including .txt suffixes), or to names containing licen, copying or copyright.
+All five earlier licence records were MIT. No design contents were needed.
+
+| Revision checked | Commit time UTC on 26 December |
+|---|---|
+| [Nrico/yeti-buddy](https://github.com/Nrico/yeti-buddy/tree/9fa91085cdbd7bc52a5cbc5128479f0614e56d2c) | 03:46:16 |
+| [boodskap/lpg-scale](https://github.com/boodskap/lpg-scale/tree/29941063a995c5e8082f934457663393edfa224f) | 04:28:38 |
+| [boodskap/pantry-scale](https://github.com/boodskap/pantry-scale/tree/6b069b80a5c92f621048051f025d69e7d04bc5ec) | 04:28:40 |
+| [boodskap/pet-bowl](https://github.com/boodskap/pet-bowl/tree/48294275ec600c0c315b59752afbbba3cda37091) | 04:28:40 |
+| [boodskap/water-can-scale](https://github.com/boodskap/water-can-scale/tree/f2a77055145b2d613dcb85b5babcfff2998804ca) | 04:28:50 |
+
+This search cannot exclude examples in other repositories or file formats.
+
+## Aprilia refresh, 26 December 2026 UTC
+
+GitHub README search for “3D Builds” found the updated
+[Aprilia tree](https://github.com/rjbarbour/aprilia-450/tree/49d116f6f936ff28f05a27ac6d7e150a6590200d)
+at 04:32:55 UTC. Its [licence notice](https://github.com/rjbarbour/aprilia-450/blob/49d116f6f936ff28f05a27ac6d7e150a6590200d/README.md#licence)
+states that no licence has been selected. Read only on 26 December.
+No STEP files were found. No design contents were retained.
+
+Compared with [the earlier snapshot](https://github.com/rjbarbour/aprilia-450/tree/41f70276675b1f35692d03712c137ec335c78a0f),
+121 part or assembly paths under model/source had unfamiliar Git blobs.
+All 121 used Partdown 2. The [metadata screen](aprilia.csv) records URLs,
+verified blob IDs and selected lexical call names after excluding strings
+and line comments. The following observations apply to that revision.
+
+* The [oil pump](https://github.com/rjbarbour/aprilia-450/blob/49d116f6f936ff28f05a27ac6d7e150a6590200d/model/source/oil_pump_inner.part.txt#L10)
+  supplies 14 point pairs to a sketch spline. No degree, knot vector or
+  control interpretation is specified.
+* The [seal](https://github.com/rjbarbour/aprilia-450/blob/49d116f6f936ff28f05a27ac6d7e150a6590200d/model/source/breather_seal.part.txt#L11)
+  and [left case](https://github.com/rjbarbour/aprilia-450/blob/49d116f6f936ff28f05a27ac6d7e150a6590200d/model/source/case_left.part.txt#L40-L42)
+  show region offsets. Neither establishes offsetting an existing solid.
+* The [piston](https://github.com/rjbarbour/aprilia-450/blob/49d116f6f936ff28f05a27ac6d7e150a6590200d/model/source/piston.part.txt#L55-L57)
+  mirrors extrusion features across principal planes. This leaves the
+  separate reflected solid needed by B25 unresolved. The [rod](https://github.com/rjbarbour/aprilia-450/blob/49d116f6f936ff28f05a27ac6d7e150a6590200d/model/source/rod.part.txt#L87)
+  corroborates the principal-plane split call.
+* The [head](https://github.com/rjbarbour/aprilia-450/blob/49d116f6f936ff28f05a27ac6d7e150a6590200d/model/source/head.part.txt#L295-L298)
+  supplies section lists to loft. There is no named continuity control.
+
+These examples corroborate existing syntax and change no case outcome.

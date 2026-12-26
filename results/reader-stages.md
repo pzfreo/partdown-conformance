@@ -1,5 +1,7 @@
 # Isolating the six 60-second timeouts
 
+> All six timeouts passed on [retest](../pilots/residual/README.md). The traces below document the original measurements.
+
 The original reports record four [fillet](round74/record.json) and two
 [128-turn sweep](round85/record.json) timeouts in Quiddity's volume call.
 All six programs had produced a STEP file. The [stage traces](reader-stages.json)

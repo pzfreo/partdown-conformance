@@ -1,5 +1,7 @@
 # Brackets, housings and structural sections
 
+> Historical results. See the [post-release retests](../main30aa.md) for updated issue assessments.
+
 Take first, middle and last sorted IDs from each of Springcraft's
 [brackets, housings and structural sections](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/generate/parts.rs#L1431).
 Preserve the stock and cumulative operations in order. Eight pilots

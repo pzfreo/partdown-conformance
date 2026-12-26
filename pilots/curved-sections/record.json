@@ -1,0 +1,1030 @@
+{
+  "calibration_ms": 177.672946,
+  "cases": [
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.10475676793355948,
+            0.23067184992845746,
+            1.3262578050188187
+          ],
+          "x": [
+            -0.8979863516631568,
+            -0.06527023428898848,
+            0.4351554994970808
+          ],
+          "y": [
+            -0.12025261654622935,
+            0.9876933098190922,
+            -0.1000061695716438
+          ],
+          "z": [
+            -0.42327274946596655,
+            -0.1421327627764528,
+            -0.8947840283023909
+          ]
+        },
+        "kind": "torus",
+        "major": 2.847700918312272,
+        "minor": 0.7165808334075848
+      },
+      "asset": "7e33f1458d67028b",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            0.10475676793355948,
+            0.23067184992845746,
+            1.3262578050188187
+          ],
+          "x": [
+            -0.8979863516631568,
+            -0.06527023428898848,
+            0.4351554994970808
+          ],
+          "y": [
+            -0.12025261654622935,
+            0.9876933098190922,
+            -0.1000061695716438
+          ],
+          "z": [
+            -0.42327274946596655,
+            -0.1421327627764528,
+            -0.8947840283023909
+          ]
+        },
+        "kind": "torus",
+        "major": 2.847700918312272,
+        "minor": 0.7165808334075848
+      },
+      "checks": [
+        {
+          "clause": "B35",
+          "counts": [
+            {
+              "count": "closed curves",
+              "got": 2,
+              "want": 2
+            }
+          ],
+          "detail": "2 closed curves, 2 expected",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B35",
+          "counts": [],
+          "detail": "points off the plane by up to 3.414e-15, off the boundary by 9.992e-16",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B35",
+          "counts": [],
+          "detail": "length 9.004591359 against 9.004820328: off by -2.290e-4",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": true,
+      "family": "sections",
+      "id": "sections-282e8efc5b5e1d40",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 7.729978,
+          "op": "section",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "test": "queries/plane-section-curves",
+      "time_ms": 7.729978
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            -3.0431835605952906,
+            -1.7629970638351988,
+            2.0271608382277435
+          ],
+          "x": [
+            -0.3928748290084829,
+            0.27743536934335367,
+            -0.8767433972200032
+          ],
+          "y": [
+            -0.8400947497126782,
+            -0.4960528412590046,
+            0.2194820953610147
+          ],
+          "z": [
+            -0.37401895705531824,
+            0.822776515535164,
+            0.4279586723587525
+          ]
+        },
+        "height": 5.715623638295927,
+        "kind": "cylinder",
+        "radius": 2.017244951800741
+      },
+      "asset": "24fa72f5327f0995",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            -3.0431835605952906,
+            -1.7629970638351988,
+            2.0271608382277435
+          ],
+          "x": [
+            -0.3928748290084829,
+            0.27743536934335367,
+            -0.8767433972200032
+          ],
+          "y": [
+            -0.8400947497126782,
+            -0.4960528412590046,
+            0.2194820953610147
+          ],
+          "z": [
+            -0.37401895705531824,
+            0.822776515535164,
+            0.4279586723587525
+          ]
+        },
+        "height": 5.715623638295927,
+        "kind": "cylinder",
+        "radius": 2.017244951800741
+      },
+      "checks": [
+        {
+          "clause": "B35",
+          "counts": [
+            {
+              "count": "closed curves",
+              "got": 1,
+              "want": 1
+            }
+          ],
+          "detail": "1 closed curves, 1 expected",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B35",
+          "counts": [],
+          "detail": "points off the plane by up to 2.179e-4, off the boundary by 8.882e-16",
+          "measures": [],
+          "ok": false,
+          "tier": "fail"
+        },
+        {
+          "clause": "B35",
+          "counts": [],
+          "detail": "length 12.710828163 against 12.711133541: off by -3.054e-4",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "failure": "geometry",
+      "family": "sections",
+      "id": "sections-3532cc050979c86e",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 5.397574,
+          "op": "section",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "fail",
+      "result": "fail",
+      "step_ms": null,
+      "test": "queries/plane-section-curves",
+      "time_ms": 5.397574,
+      "why": "B35: points off the plane by up to 2.179e-4, off the boundary by 8.882e-16"
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            2.705873393915059,
+            4.196277077742019,
+            3.5138144133964513
+          ],
+          "x": [
+            0.3789092483065293,
+            0.2659731608464036,
+            0.8863893384157744
+          ],
+          "y": [
+            -0.8431862418770302,
+            -0.2955198751889103,
+            0.4491157588836333
+          ],
+          "z": [
+            0.3813984046336214,
+            -0.9175654096998777,
+            0.11228969616676432
+          ]
+        },
+        "height": 8.218626595142904,
+        "kind": "cylinder",
+        "radius": 1.8163648338825138
+      },
+      "asset": "f89bdceff8ddc738",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            2.705873393915059,
+            4.196277077742019,
+            3.5138144133964513
+          ],
+          "x": [
+            0.3789092483065293,
+            0.2659731608464036,
+            0.8863893384157744
+          ],
+          "y": [
+            -0.8431862418770302,
+            -0.2955198751889103,
+            0.4491157588836333
+          ],
+          "z": [
+            0.3813984046336214,
+            -0.9175654096998777,
+            0.11228969616676432
+          ]
+        },
+        "height": 8.218626595142904,
+        "kind": "cylinder",
+        "radius": 1.8163648338825138
+      },
+      "checks": [
+        {
+          "clause": "B35",
+          "counts": [
+            {
+              "count": "closed curves",
+              "got": 1,
+              "want": 1
+            }
+          ],
+          "detail": "1 closed curves, 1 expected",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B35",
+          "counts": [],
+          "detail": "points off the plane by up to 1.537e-5, off the boundary by 1.998e-15",
+          "measures": [],
+          "ok": false,
+          "tier": "fail"
+        },
+        {
+          "clause": "B35",
+          "counts": [],
+          "detail": "length 12.431717847 against 12.431988850: off by -2.710e-4",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "failure": "geometry",
+      "family": "sections",
+      "id": "sections-b1a3297796712c62",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 4.934355,
+          "op": "section",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "fail",
+      "result": "fail",
+      "step_ms": null,
+      "test": "queries/plane-section-curves",
+      "time_ms": 4.934355,
+      "why": "B35: points off the plane by up to 1.537e-5, off the boundary by 1.998e-15"
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            -2.5210314392844744,
+            2.1507912571590735,
+            2.024228682790353
+          ],
+          "x": [
+            -0.29328257719728557,
+            -0.8079949771662487,
+            0.5110082648907266
+          ],
+          "y": [
+            -0.5835396828599244,
+            0.5746877043833951,
+            0.5737730221597057
+          ],
+          "z": [
+            -0.7572758866095346,
+            -0.129915970167861,
+            -0.6400430237531585
+          ]
+        },
+        "kind": "torus",
+        "major": 2.857606111083239,
+        "minor": 0.6625894328301833
+      },
+      "asset": "204325a86ce03a83",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            -2.5210314392844744,
+            2.1507912571590735,
+            2.024228682790353
+          ],
+          "x": [
+            -0.29328257719728557,
+            -0.8079949771662487,
+            0.5110082648907266
+          ],
+          "y": [
+            -0.5835396828599244,
+            0.5746877043833951,
+            0.5737730221597057
+          ],
+          "z": [
+            -0.7572758866095346,
+            -0.129915970167861,
+            -0.6400430237531585
+          ]
+        },
+        "kind": "torus",
+        "major": 2.857606111083239,
+        "minor": 0.6625894328301833
+      },
+      "checks": [
+        {
+          "clause": "B35",
+          "counts": [
+            {
+              "count": "closed curves",
+              "got": 2,
+              "want": 2
+            }
+          ],
+          "detail": "2 closed curves, 2 expected",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B35",
+          "counts": [],
+          "detail": "points off the plane by up to 1.332e-15, off the boundary by 1.332e-15",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B35",
+          "counts": [],
+          "detail": "length 8.325515515 against 8.326344378: off by -8.289e-4",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "sections",
+      "id": "sections-c2b6c2e7688f2818",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 7.481865,
+          "op": "section",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "test": "queries/plane-section-curves",
+      "time_ms": 7.481865
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            -3.7040696721036683,
+            4.84834652249185,
+            0.9573226111245603
+          ],
+          "x": [
+            0.47219678814400146,
+            0.8813884125053539,
+            -0.013588950208933304
+          ],
+          "y": [
+            0.8269423920193189,
+            -0.4375836333927796,
+            0.3531102435049721
+          ],
+          "z": [
+            0.3052809747558078,
+            -0.1779748018346008,
+            -0.9354830283677402
+          ]
+        },
+        "kind": "torus",
+        "major": 3.6199759121373023,
+        "minor": 1.5245918112455978
+      },
+      "asset": "d957e7f91e9ce6c3",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            -3.7040696721036683,
+            4.84834652249185,
+            0.9573226111245603
+          ],
+          "x": [
+            0.47219678814400146,
+            0.8813884125053539,
+            -0.013588950208933304
+          ],
+          "y": [
+            0.8269423920193189,
+            -0.4375836333927796,
+            0.3531102435049721
+          ],
+          "z": [
+            0.3052809747558078,
+            -0.1779748018346008,
+            -0.9354830283677402
+          ]
+        },
+        "kind": "torus",
+        "major": 3.6199759121373023,
+        "minor": 1.5245918112455978
+      },
+      "checks": [
+        {
+          "clause": "B35",
+          "counts": [
+            {
+              "count": "closed curves",
+              "got": 2,
+              "want": 2
+            }
+          ],
+          "detail": "2 closed curves, 2 expected",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B35",
+          "counts": [],
+          "detail": "points off the plane by up to 4.496e-15, off the boundary by 1.998e-15",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B35",
+          "counts": [],
+          "detail": "length 19.158103608 against 19.158585736: off by -4.821e-4",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "sections",
+      "id": "sections-fc5eaa933d95765c",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 5.560449,
+          "op": "section",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "test": "queries/plane-section-curves",
+      "time_ms": 5.560449
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            -0.3053605523800016,
+            -0.33396952913961186,
+            3.476437476394281
+          ],
+          "x": [
+            -0.562227391827463,
+            0.778602490897095,
+            0.2787086669763391
+          ],
+          "y": [
+            0.826911281027326,
+            0.5248615888182199,
+            0.2018366812374816
+          ],
+          "z": [
+            0.010867068999296625,
+            0.3439454517100832,
+            -0.9389267453104697
+          ]
+        },
+        "height": 7.3704594638785075,
+        "kind": "cylinder",
+        "radius": 0.7873475461508226
+      },
+      "asset": "897144222427160e",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            -0.3053605523800016,
+            -0.33396952913961186,
+            3.476437476394281
+          ],
+          "x": [
+            -0.562227391827463,
+            0.778602490897095,
+            0.2787086669763391
+          ],
+          "y": [
+            0.826911281027326,
+            0.5248615888182199,
+            0.2018366812374816
+          ],
+          "z": [
+            0.010867068999296625,
+            0.3439454517100832,
+            -0.9389267453104697
+          ]
+        },
+        "height": 7.3704594638785075,
+        "kind": "cylinder",
+        "radius": 0.7873475461508226
+      },
+      "checks": [
+        {
+          "clause": "B35",
+          "counts": [
+            {
+              "count": "closed curves",
+              "got": 1,
+              "want": 1
+            }
+          ],
+          "detail": "1 closed curves, 1 expected",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B35",
+          "counts": [],
+          "detail": "points off the plane by up to 1.159e-4, off the boundary by 5.551e-16",
+          "measures": [],
+          "ok": false,
+          "tier": "fail"
+        },
+        {
+          "clause": "B35",
+          "counts": [],
+          "detail": "length 6.426971562 against 6.427162530: off by -1.910e-4",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "failure": "geometry",
+      "family": "sections",
+      "id": "sections-fdc8acac903e1b16",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 3.42466,
+          "op": "section",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "fail",
+      "result": "fail",
+      "step_ms": null,
+      "test": "queries/plane-section-curves",
+      "time_ms": 3.42466,
+      "why": "B35: points off the plane by up to 1.159e-4, off the boundary by 5.551e-16"
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            2.170219836040852,
+            -0.8557214794953394,
+            1.4740499321516616
+          ],
+          "x": [
+            0.9644481830981011,
+            0.10582741431221518,
+            0.2421575117537394
+          ],
+          "y": [
+            -0.2448154218424535,
+            0.7028622107066317,
+            0.6678698391069087
+          ],
+          "z": [
+            -0.0995244258806511,
+            -0.7034097462649898,
+            0.7037823651616667
+          ]
+        },
+        "kind": "sphere",
+        "radius": 5.0
+      },
+      "asset": "1d138f824282415d",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            2.170219836040852,
+            -0.8557214794953394,
+            1.4740499321516616
+          ],
+          "x": [
+            0.9644481830981011,
+            0.10582741431221518,
+            0.2421575117537394
+          ],
+          "y": [
+            -0.2448154218424535,
+            0.7028622107066317,
+            0.6678698391069087
+          ],
+          "z": [
+            -0.0995244258806511,
+            -0.7034097462649898,
+            0.7037823651616667
+          ]
+        },
+        "kind": "sphere",
+        "radius": 5.0
+      },
+      "checks": [
+        {
+          "clause": "B35",
+          "counts": [
+            {
+              "count": "closed curves",
+              "got": 0,
+              "want": 1
+            }
+          ],
+          "detail": "0 closed curves, 1 expected",
+          "measures": [],
+          "ok": false,
+          "tier": "fail"
+        },
+        {
+          "clause": "B35",
+          "counts": [],
+          "detail": "points off the plane by up to 0.000e0, off the boundary by 0.000e0",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B35",
+          "counts": [],
+          "detail": "length 0.000000000 against 0.628287114: off by -6.283e-1",
+          "measures": [],
+          "ok": false,
+          "tier": "fail"
+        }
+      ],
+      "cold": false,
+      "failure": "geometry",
+      "family": "sections-near-a-crest",
+      "id": "sections-near-a-crest-00ef5b45f0dfbddc",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 0.688407,
+          "op": "section",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "fail",
+      "result": "fail",
+      "step_ms": null,
+      "test": "queries/section-near-a-crest-or-touching",
+      "time_ms": 0.688407,
+      "why": "B35: 0 closed curves, 1 expected"
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            3.912829441225906,
+            4.0945269428726565,
+            -2.3217609508829993
+          ],
+          "x": [
+            -0.6124552462074342,
+            0.6939036217687657,
+            -0.3786770855084596
+          ],
+          "y": [
+            -0.08130263185874892,
+            0.4211985946925926,
+            0.9033170129482926
+          ],
+          "z": [
+            0.7863132031486131,
+            0.5840286872450486,
+            -0.2015490983085586
+          ]
+        },
+        "kind": "sphere",
+        "radius": 5.0
+      },
+      "asset": "6fc8bae3caa399b0",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            3.912829441225906,
+            4.0945269428726565,
+            -2.3217609508829993
+          ],
+          "x": [
+            -0.6124552462074342,
+            0.6939036217687657,
+            -0.3786770855084596
+          ],
+          "y": [
+            -0.08130263185874892,
+            0.4211985946925926,
+            0.9033170129482926
+          ],
+          "z": [
+            0.7863132031486131,
+            0.5840286872450486,
+            -0.2015490983085586
+          ]
+        },
+        "kind": "sphere",
+        "radius": 5.0
+      },
+      "checks": [
+        {
+          "clause": "B35",
+          "counts": [
+            {
+              "count": "closed curves",
+              "got": 0,
+              "want": 1
+            }
+          ],
+          "detail": "0 closed curves, 1 expected",
+          "measures": [],
+          "ok": false,
+          "tier": "fail"
+        },
+        {
+          "clause": "B35",
+          "counts": [],
+          "detail": "points off the plane by up to 0.000e0, off the boundary by 0.000e0",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B35",
+          "counts": [],
+          "detail": "length 0.000000000 against 0.628287114: off by -6.283e-1",
+          "measures": [],
+          "ok": false,
+          "tier": "fail"
+        }
+      ],
+      "cold": false,
+      "failure": "geometry",
+      "family": "sections-near-a-crest",
+      "id": "sections-near-a-crest-d72e59a0d3f41afe",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 0.483008,
+          "op": "section",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "fail",
+      "result": "fail",
+      "step_ms": null,
+      "test": "queries/section-near-a-crest-or-touching",
+      "time_ms": 0.483008,
+      "why": "B35: 0 closed curves, 1 expected"
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            3.6817528284363394,
+            2.0214295551409034,
+            2.7583077728013308
+          ],
+          "x": [
+            0.6307715800037803,
+            0.6248854249844452,
+            -0.4600493663744619
+          ],
+          "y": [
+            -0.7119451946630831,
+            0.2302316087713725,
+            -0.6634210172422114
+          ],
+          "z": [
+            -0.3086442185683692,
+            0.7459970589516792,
+            0.5901077311642051
+          ]
+        },
+        "kind": "sphere",
+        "radius": 5.0
+      },
+      "asset": "601ced6f24347b12",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            3.6817528284363394,
+            2.0214295551409034,
+            2.7583077728013308
+          ],
+          "x": [
+            0.6307715800037803,
+            0.6248854249844452,
+            -0.4600493663744619
+          ],
+          "y": [
+            -0.7119451946630831,
+            0.2302316087713725,
+            -0.6634210172422114
+          ],
+          "z": [
+            -0.3086442185683692,
+            0.7459970589516792,
+            0.5901077311642051
+          ]
+        },
+        "kind": "sphere",
+        "radius": 5.0
+      },
+      "checks": [
+        {
+          "clause": "B35",
+          "counts": [
+            {
+              "count": "closed curves",
+              "got": 0,
+              "want": 1
+            }
+          ],
+          "detail": "0 closed curves, 1 expected",
+          "measures": [],
+          "ok": false,
+          "tier": "fail"
+        },
+        {
+          "clause": "B35",
+          "counts": [],
+          "detail": "points off the plane by up to 0.000e0, off the boundary by 0.000e0",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B35",
+          "counts": [],
+          "detail": "length 0.000000000 against 13.693884899: off by -1.369e1",
+          "measures": [],
+          "ok": false,
+          "tier": "fail"
+        }
+      ],
+      "cold": false,
+      "failure": "geometry",
+      "family": "sections-near-a-crest",
+      "id": "sections-near-a-crest-e44a394ef1f69530",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 0.441285,
+          "op": "section",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "fail",
+      "result": "fail",
+      "step_ms": null,
+      "test": "queries/section-near-a-crest-or-touching",
+      "time_ms": 0.441285,
+      "why": "B35: 0 closed curves, 1 expected"
+    }
+  ],
+  "contract": "3.1.1",
+  "environment": {
+    "arch": "x86_64",
+    "cores": 4,
+    "os": "linux",
+    "threads": 1
+  },
+  "format": 1,
+  "kernel": {
+    "configuration": "Compiler benchmark, independent STEP measurements. 1e-7 mm is the judge target. PartUp CLI defaults, internal tolerance unknown. STEP input enabled: false",
+    "name": "Partdown 2 / PartUp CLI / Quiddity",
+    "tolerance": 1e-7,
+    "version": "partup 0.2.5 / Quiddity 0.7.3"
+  },
+  "stand_ins": {
+    "box": "extrude",
+    "cone": "revolve",
+    "sphere": "revolve",
+    "torus": "revolve"
+  },
+  "started_unix": 1798257252,
+  "suite": "3.1.1",
+  "time_limit_ms": 60000.0,
+  "tolerance": 1e-7,
+  "unix": 1798257255,
+  "unsupported": [
+    "box",
+    "sphere",
+    "torus",
+    "cone",
+    "screw",
+    "sweep",
+    "sweep_path",
+    "slab",
+    "union_all",
+    "difference_all",
+    "fillet_radii",
+    "fillet_variable",
+    "fillet_conic",
+    "fillet_g2",
+    "fillet_setback",
+    "fillet_setback_g2",
+    "fillet_faces",
+    "full_round",
+    "chamfer_two",
+    "chamfer_distances",
+    "offset",
+    "offset_faces",
+    "delete_faces",
+    "move_faces",
+    "thicken",
+    "draft",
+    "sew",
+    "read_step",
+    "curvature",
+    "distance",
+    "interference",
+    "betti",
+    "section_area",
+    "split",
+    "mesh",
+    "transform",
+    "affine"
+  ],
+  "wall_ms": 2819.253096
+}

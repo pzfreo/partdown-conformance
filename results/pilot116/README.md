@@ -1,5 +1,15 @@
 # Assembly interference, projections and planar sections
 
+**Section review** — [Primary and secondary results](../sections.md) supersede the original pilots below.
+
+**Projection update** — [All 30 projected models](../projections.md) now have primary measurements.
+
+**Update, 26 December** — [Harness measurements pending](../measurements.md) supersedes the original evidence diagnosis for sections, projections, assemblies and displays below.
+
+All 30 [assembly retests](../../pilots/assemblies/README.md) passed. See the [three repeats](assembly/record.json) and [27 repeats](../round116/assembly/record.json).
+
+## Original investigation
+
 The [assembly judge](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/run.rs#L3872-L3948) needs both shared volume and gap
 for pairs of placed solids. The [public examples and controls](../../evidence/discovery/syntax-audit/assembly-checks.md)
 show collision and clearance predicates. For a 4 mm cube shifted 3 mm

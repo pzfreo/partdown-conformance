@@ -33,7 +33,7 @@ found no explicit interpolation setting. These observations establish
 list syntax. They leave the continuity of adjacent patches unspecified.
 
 [Springcraft requires a smooth loft](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/protocol/src/lib.rs#L690-L699).
-The current worker lacks the general normal query, so Q11 was skipped.
+The original run omitted normal queries and skipped Q11. The [retest](#normal-enabled-retest) runs both Q7 and Q11.
 The [pilot](joins) and [expansion](../round44/joins) record a separate
 read-only Quiddity diagnostic. For each shared edge of adjacent freeform
 patches, the [probe](../../examples/loft_joins.rs) samples the exported
@@ -56,3 +56,59 @@ cargo run --release --locked --example loft_joins -- "$src" "$work/output.step"
 The diagnostic measures the available expression's output. It cannot
 establish a language guarantee. These cases have label B, no public evidence either way. Revisit if public evidence establishes
 a smooth interpolation mode or specifies smoothness for ordinary lofts.
+
+## Normal-enabled retest
+
+On 26 December 2026 UTC the same nine [pilots](retest/record.json)
+ran with `--normals`. All six equal-section controls passed at 1e-7.
+All three varying lofts failed Q7, as did the remaining [21 varying
+lofts](../round44/retest/record.json). The current index uses these
+30 results. The original judge reports and [pilot](outcomes-before-normals.csv)
+and [expansion](../round44/outcomes-before-normals.csv) rows remain available.
+
+[Q7](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/run.rs#L4292-L4307)
+counts a missing normal as an outline point off the boundary. A point
+at a crease has no unique normal. To distinguish these explanations,
+the [diagnostic](../../examples/loft_outline.rs) takes Springcraft's
+[original eight points per interior circle](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/generate.rs#L9378-L9387)
+and locates each on a closed STEP edge shared by two faces. It asks
+Quiddity for the two surface positions and outward normals at that
+point. The [measurements](outline.csv) cover all 408 points on 51 joins.
+Every point lies within 5.62 × 10⁻¹⁵ mm of the edge and 7.45 × 10⁻¹⁵ mm
+of both surfaces. Normal differences range from 0.000627 to 1.406.
+Each exceeds 1e-7. The STEP hashes match the original join diagnostics.
+
+[OCCT pilot](retest/occt.json) and [expansion](../round44/retest/occt.json)
+recorded the same 24 Q7 failures. Both readers' Q11 scans found creases
+on the same ten cases. On lofts-smooth-7592ff5c22a72263 both scans
+reported zero creases. Quiddity had 44 unanswered points out of 1,632
+and failed Q11. OCCT answered them all and passed Q11. This difference
+is recorded in the [reader table](../readers.md) even though the first
+failure is identical. See the [pilot hashes](retest/comparison.json)
+and [expansion hashes](../round44/retest/comparison.json).
+
+Quiddity failed Q11 on 11 of the 24 varying lofts. The remaining 13
+passed that ray scan despite the creases at known outline points.
+For example, lofts-smooth-7d080fa605be67fe had zero creases reported
+by 1,632 rays, yet its 24 outline points each have two normals with a
+difference of at least 0.159. The stronger judge coverage confirms the
+review decision. Public evidence still leaves the interpolation
+guarantee open, so all 24 remain B.
+
+Reproduce from the repository root with PartUp 0.2.5, Quiddity 0.7.3,
+OCCT 7.8.1 and the checked-in judge revision.
+
+~~~sh
+cargo build --locked --release --bins
+bash build-occt.sh
+work=$(mktemp -d)
+for group in pilot44 round44
+do
+  target/release/partdown-corpus run "results/$group/retest/selection.ids" \
+    "$work/$group" --normals
+  target/release/partdown-corpus second-opinion "$work/$group" "$work/$group-occt"
+done
+cargo run --locked --release --example loft_outline -- \
+  "$work/pilot44" "$work/round44" >"$work/outline.csv"
+cmp results/pilot44/outline.csv "$work/outline.csv"
+~~~

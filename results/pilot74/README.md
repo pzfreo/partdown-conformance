@@ -1,5 +1,7 @@
 # Positional edge selections on joined solids
 
+> Historical diagnosis. See the [boundary measurement retests](../../pilots/residual/README.md) for the later passes.
+
 Rounds 73 and 74 use the first, middle and last sorted IDs in each
 of three families before expanding. The same point on the current
 solid selects the edge even if it crosses an earlier round or changes

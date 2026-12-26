@@ -1,5 +1,16 @@
 // Optional read-only OCCT measurement process. Receives only exported STEP
 // filenames and measurement queries. No source, expected values or case IDs.
+#include <BRepAdaptor_Surface.hxx>
+#include <BRepTopAdaptor_TopolTool.hxx>
+#include <Geom_Plane.hxx>
+#include <GeomInt_LineConstructor.hxx>
+#include <IntPatch_Intersection.hxx>
+#include <IntPatch_GLine.hxx>
+#include <ElCLib.hxx>
+#include <HLRBRep_Algo.hxx>
+#include <HLRBRep_Data.hxx>
+#include <HLRAlgo_EdgeIterator.hxx>
+#include <cmath>
 #include <BRepBndLib.hxx>
 #include <BRepClass_FaceClassifier.hxx>
 #include <BRep_Tool.hxx>
@@ -53,10 +64,163 @@ static gp_Pnt point(std::istream& in) {
     return gp_Pnt(x,y,z);
 }
 
+// Query each trimmed face against an unbounded measurement plane. Keep the
+// reader's intervals verbatim. No section solid, wire or edge is constructed.
+static void section(const TopoDS_Shape& s, std::istream& in, std::ostream& out) {
+    const auto origin = point(in);
+    const gp_Dir normal(point(in).XYZ());
+    double tolerance, chord;
+    require(bool(in >> tolerance >> chord) && tolerance > 0 && chord > 0);
+    Handle(GeomAdaptor_Surface) plane = new GeomAdaptor_Surface(new Geom_Plane(origin, normal));
+    Handle(Adaptor3d_TopolTool) domain = new Adaptor3d_TopolTool(plane);
+    out << '[';
+    bool first = true;
+    for (TopExp_Explorer it(s, TopAbs_FACE); it.More(); it.Next()) {
+        auto face = TopoDS::Face(it.Current());
+        Handle(BRepAdaptor_Surface) surface = new BRepAdaptor_Surface(face);
+        Handle(BRepTopAdaptor_TopolTool) bounds = new BRepTopAdaptor_TopolTool(surface);
+        Handle(GeomAdaptor_Surface) support = new GeomAdaptor_Surface(BRep_Tool::Surface(face));
+        IntPatch_Intersection cuts;
+        cuts.Perform(surface, bounds, plane, domain, tolerance, tolerance);
+        require(cuts.IsDone());
+        GeomInt_LineConstructor intervals;
+        intervals.Load(bounds, domain, support, plane);
+        for (int j = 1; j <= cuts.NbLines(); ++j) {
+            const auto line = Handle(IntPatch_GLine)::DownCast(cuts.Line(j));
+            require(!line.IsNull());
+            intervals.Perform(line);
+            require(intervals.IsDone());
+            double radius = 0;
+            switch (line->ArcType()) {
+                case IntPatch_Lin: break;
+                case IntPatch_Circle: radius = line->Circle().Radius(); break;
+                case IntPatch_Ellipse: radius = line->Ellipse().MajorRadius(); break;
+                default: throw std::runtime_error("unsupported section curve");
+            }
+            for (int k = 1; k <= intervals.NbParts(); ++k) {
+                double a,b;
+                intervals.Part(k,a,b);
+                // Intersecting two support planes can yield a whole line
+                // outside a bounded planar trim. Check the face domain.
+                if (line->ArcType() == IntPatch_Lin && Precision::IsInfinite(a) &&
+                    Precision::IsInfinite(b) && surface->GetType() == GeomAbs_Plane) {
+                    const BRepClass_FaceClassifier test(face,line->Line().Location(),tolerance);
+                    if (test.State()==TopAbs_OUT) continue;
+                }
+                require(!Precision::IsInfinite(a) && !Precision::IsInfinite(b));
+                // A ledge meeting the plane can give a line *inside* the
+                // section. The closed solid occupies both sides there.
+                // Classify within the query plane without moving endpoints.
+                if (line->ArcType() == IntPatch_Lin) {
+                    const auto axis = line->Line();
+                    const auto mid = ElCLib::Value((a+b)/2, axis);
+                    const auto across = normal.Crossed(axis.Direction());
+                    auto occupied = [&](double offset) {
+                        auto probe = mid.Translated(gp_Vec(across) * offset);
+                        for (TopExp_Explorer solid(s, TopAbs_SOLID); solid.More(); solid.Next()) {
+                            BRepClass3d_SolidClassifier test(solid.Current(), probe, tolerance);
+                            require(test.State() != TopAbs_UNKNOWN);
+                            if (test.State() == TopAbs_IN || test.State() == TopAbs_ON) return true;
+                        }
+                        return false;
+                    };
+                    const double delta = 32 * tolerance;
+                    if (occupied(delta) && occupied(-delta) &&
+                        occupied(2*delta) && occupied(-2*delta)) continue;
+                }
+                const double count = std::ceil(std::abs(b-a)*std::sqrt(radius/(8*chord)));
+                require(count <= 1000000);
+                const int n = std::max(radius > 0 ? 4 : 1, int(count));
+                if (!first) out << ',';
+                first = false;
+                out << '[';
+                for (int l = 0; l <= n; ++l) {
+                    const double u = a + (b-a)*l/n;
+                    const auto p = line->ArcType() == IntPatch_Lin ? ElCLib::Value(u,line->Line())
+                        : line->ArcType() == IntPatch_Circle ? ElCLib::Value(u,line->Circle())
+                        : ElCLib::Value(u,line->Ellipse());
+                    if (l) out << ',';
+                    out << '[' << p.X() << ',' << p.Y() << ',' << p.Z() << ']';
+                }
+                out << ']';
+            }
+        }
+    }
+    out << ']';
+}
+
+// Read the visibility intervals directly. No projected B-rep is built.
+static void drawing(const TopoDS_Shape& s, std::istream& in, std::ostream& out) {
+    const gp_Dir toward(point(in).XYZ());
+    const gp_Dir across(point(in).XYZ());
+    double tolerance;
+    require(bool(in >> tolerance) && tolerance > 0);
+    const HLRAlgo_Projector view(gp_Ax2(gp::Origin(), toward, across));
+    Handle(HLRBRep_Algo) algo = new HLRBRep_Algo;
+    algo->Projector(view);
+    algo->Add(s);
+    algo->Update();
+    algo->Hide();
+    const auto data = algo->DataStructure();
+    out << '[';
+    for (bool visible : {true, false}) {
+        if (!visible) out << ',';
+        out << '[';
+        bool first = true;
+        for (int i = 1; i <= data->NbEdges(); ++i) {
+            auto& edge = data->EDataArray()(i);
+            if (edge.Vertical() || edge.RgNLine()) continue;
+            const auto& curve = edge.Geometry().GetCurve();
+            HLRAlgo_EdgeIterator it;
+            if (visible) it.InitVisible(edge.Status());
+            else it.InitHidden(edge.Status());
+            while (visible ? it.MoreVisible() : it.MoreHidden()) {
+                double a, b;
+                float ta, tb;
+                if (visible) {
+                    it.Visible(a, ta, b, tb);
+                    it.NextVisible();
+                } else {
+                    it.Hidden(a, ta, b, tb);
+                    it.NextHidden();
+                }
+                // Orthographic projection cannot increase chordal error.
+                // For a conic bound |C''| by the larger radius.
+                double radius = 0;
+                switch (curve.GetType()) {
+                    case GeomAbs_Line: break;
+                    case GeomAbs_Circle: radius = curve.Circle().Radius(); break;
+                    case GeomAbs_Ellipse: radius = curve.Ellipse().MajorRadius(); break;
+                    default: throw std::runtime_error("unsupported drawing curve");
+                }
+                const double count = std::ceil(std::abs(b-a)*std::sqrt(radius/(8*tolerance)));
+                require(count <= 1000000);
+                const int n = std::max(1, int(count));
+                if (!first) out << ',';
+                first = false;
+                out << '[';
+                for (int j = 0; j <= n; ++j) {
+                    gp_Pnt2d p;
+                    view.Project(curve.Value(a + (b-a)*j/n), p);
+                    if (j) out << ',';
+                    out << '[' << p.X() << ',' << p.Y() << ']';
+                }
+                out << ']';
+            }
+        }
+        out << ']';
+    }
+    out << ']';
+}
+
 static void measure(const TopoDS_Shape& s, std::istream& in, std::ostream& out) {
     std::string op;
     in >> op;
-    if (op == "load_trace") {
+    if (op == "section") {
+        section(s, in, out);
+    } else if (op == "project") {
+        drawing(s, in, out);
+    } else if (op == "load_trace") {
         // Diagnostic handshake after read_export, before validity or mass queries.
         out << "true";
     } else if (op == "check") {

@@ -238,8 +238,130 @@ fn ellipse_meridian(segs: &[Seg]) -> Option<String> {
 
 // A path's closing straight line is implicit. Arc witnesses come from
 // Springcraft's own parameterization, never from a fitted curve.
+// Exact input encodings in Springcraft generate/{faces,bodies}.rs.
+// Recognise the entire closed sketch, including weights and tangent
+// intersections. Never infer an ellipse by fitting an arbitrary conic.
+fn clipped_ellipse(segs: &[Seg]) -> Option<String> {
+    use brep_protocol::portable::Portable;
+    use std::f64::consts::{FRAC_1_SQRT_2, PI};
+    let line = |s: &Seg, p, q| matches!(s,Seg::Line{a,b} if *a==p && *b==q);
+    match segs {
+        [Seg::Conic { a, apex, b, w }, l, r] => {
+            let (x, y) = (b[0], -a[1]);
+            if !(x > 0.
+                && y > 0.
+                && x.is_finite()
+                && y.is_finite()
+                && *a == [0., -y]
+                && *b == [x, 0.]
+                && *apex == [x, -y]
+                && *w == FRAC_1_SQRT_2
+                && line(l, *b, [0., 0.])
+                && line(r, [0., 0.], *a))
+            {
+                return None;
+            }
+            if x == y {
+                let mid = x * FRAC_1_SQRT_2;
+                return Some(format!(
+                    "path([0, -{y}], arc([{x}, 0], through: [{mid}, -{mid}]), line([0, 0]))"
+                ));
+            }
+            Some(format!(
+                "ellipse({}, {}) * rect({x}, {y}, center: {})",
+                2. * x,
+                2. * y,
+                vector([x / 2., -y / 2.])
+            ))
+        }
+        [l, first, last] => {
+            let t = 0.8f64.pacos();
+            let y = 3. * t.psin();
+            let point = |t: f64| {
+                let (s, c) = t.psin_cos();
+                [5. * c, 3. * s]
+            };
+            let arc = |s: &Seg, start: f64, end: f64| {
+                let weight = ((end - start) / 2.).pcos();
+                matches!(s,Seg::Conic{a,apex,b,w} if *a==point(start) && *b==point(end) && *w==weight && *apex==point((start+end)/2.).map(|v|v/weight))
+            };
+            (line(l, [4., -y], [4., y]) && arc(first, t, PI) && arc(last, PI, TAU - t))
+                .then(|| "ellipse(10, 6) * rect(10, 8, center: [-1, 0])".into())
+        }
+        // Three sides of a rectangle plus a left half ellipse. Preserve
+        // the negative radius when the revolution must be refused.
+        [
+            Seg::Line { a, b },
+            side,
+            top,
+            Seg::Conic {
+                a: p,
+                apex: q,
+                b: r,
+                w: u,
+            },
+            Seg::Conic {
+                a: s,
+                apex: t,
+                b: end,
+                w: v,
+            },
+        ] => {
+            let (width, h, d) = (b[0], -a[1], -r[0]);
+            (width >= d
+                && d > 0.
+                && h > 0.
+                && [width, h, d].iter().all(|x| x.is_finite())
+                && *a == [0., -h]
+                && *b == [width, -h]
+                && line(side, *b, [width, h])
+                && line(top, [width, h], [0., h])
+                && *p == [0., h]
+                && *q == [-d, h]
+                && *r == [-d, 0.]
+                && r == s
+                && *t == [-d, -h]
+                && end == a
+                && *u == FRAC_1_SQRT_2
+                && v == u)
+                .then(|| {
+                    format!(
+                        "rect({width}, {}, center: [{}, 0]) + ellipse({}, {})",
+                        2. * h,
+                        width / 2.,
+                        2. * d,
+                        2. * h
+                    )
+                })
+        }
+        [floor, lower, first, last, upper, top, axis] => {
+            let point = |t: f64| {
+                let (s, c) = t.psin_cos();
+                [6. + 3. * c, 6. + 1.5 * s]
+            };
+            let arc = |s: &Seg, start: f64, end: f64| {
+                let half = (end - start) / 2.;
+                let weight = half.pcos();
+                let apex = point(start + half).map(|v| 6. + (1. / weight) * (v - 6.));
+                matches!(s,Seg::Conic{a,apex:p,b,w} if *a==point(start) && *b==point(end) && *w==weight && *p==apex)
+            };
+            (line(floor, [0., 0.], [6., 0.])
+                && line(lower, [6., 0.], [6., 4.5])
+                && arc(first, 1.5 * PI, PI)
+                && arc(last, PI, 0.5 * PI)
+                && line(upper, [6., 7.5], [6., 12.])
+                && line(top, [6., 12.], [0., 12.])
+                && line(axis, [0., 12.], [0., 0.]))
+            .then(|| "rect(6, 12, center: [3, 6]) - ellipse(6, 3, center: [6, 6])".into())
+        }
+        _ => None,
+    }
+}
 fn wire(segs: &[Seg]) -> Result<String> {
-    if let Some(ellipse) = ellipse_meridian(segs).or_else(|| cardinal_ellipse(segs)) {
+    if let Some(ellipse) = ellipse_meridian(segs)
+        .or_else(|| cardinal_ellipse(segs))
+        .or_else(|| clipped_ellipse(segs))
+    {
         return Ok(ellipse);
     }
     if let Some([a, b]) = ellipse_axes(segs) {
@@ -269,6 +391,23 @@ fn wire(segs: &[Seg]) -> Result<String> {
         }
     }
     let first = segs.first().ok_or("empty loop")?;
+    // A reversal on the same circle must keep the common centre. Fitting
+    // each arc through a rounded midpoint can split a retraced sector.
+    let shared_circle = if let Seg::Arc {
+        center,
+        radius,
+        sweep,
+        ..
+    } = first
+    {
+        segs.iter()
+            .all(|s| matches!(s, Seg::Arc {center:c, radius:r, ..} if c==center && r==radius))
+            && segs
+                .iter()
+                .any(|s| matches!(s, Seg::Arc {sweep:d,..} if d.signum()!=sweep.signum()))
+    } else {
+        false
+    };
     let start = match first {
         Seg::Line { a, .. } => *a,
         _ => match segs.last() {
@@ -283,12 +422,21 @@ fn wire(segs: &[Seg]) -> Result<String> {
                 items.push(format!("line({})", vector(*b)))
             }
             Seg::Line { .. } => (),
-            Seg::Arc { .. } => {
+            Seg::Arc { center, sweep, .. } => {
                 let end = match segs.get(i + 1) {
                     Some(Seg::Line { a, .. }) => *a,
                     None => start,
                     _ => seg.eval(1.).0,
                 };
+                if shared_circle {
+                    let way = if *sweep > 0. { "ccw" } else { "cw" };
+                    items.push(format!(
+                        "arc({}, center: {}, way: {way})",
+                        vector(end),
+                        vector(*center)
+                    ));
+                    continue;
+                }
                 items.push(format!(
                     "arc({}, through: {})",
                     vector(end),
@@ -322,6 +470,55 @@ impl Document {
 
     pub fn input(&mut self) -> String {
         self.feature("import(\"input.step\")".into())
+    }
+
+    /// STEP origin is a source frame, so import maps p to Fᵀ(p − o).
+    /// For the requested R p + t, use F = Rᵀ and o = −Rᵀ t.
+    pub fn placed_input(&mut self, m: [[f64; 4]; 3]) -> Result<String> {
+        let [x, y, z] = m.map(|[a, b, c, _]| [a, b, c]);
+        let dot = |a: [f64; 3], b: [f64; 3]| a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+        let cross = [
+            z[1] * x[2] - z[2] * x[1],
+            z[2] * x[0] - z[0] * x[2],
+            z[0] * x[1] - z[1] * x[0],
+        ];
+        // Allow floating point roundoff in rotations only. Do not silently
+        // convert scaling, near-similarities or reflections to rotations.
+        let roundoff = 32. * f64::EPSILON;
+        if !m.iter().flatten().all(|v| v.is_finite())
+            || (dot(x, x) - 1.).abs() > roundoff
+            || (dot(z, z) - 1.).abs() > roundoff
+            || dot(x, z).abs() > roundoff
+            || (0..3).any(|k| (cross[k] - y[k]).abs() > roundoff)
+        {
+            return Err("STEP placement requires a proper rigid motion".into());
+        }
+        let origin = [0, 1, 2].map(|k| -(0..3).map(|i| m[i][k] * m[i][3]).sum::<f64>());
+        if !origin.iter().all(|v| v.is_finite()) {
+            return Err("nonfinite source frame".into());
+        }
+        Ok(self.feature(format!(
+            "import(\"input.step\", origin: place(origin: {}, z: {}, x: {}))",
+            vector(origin),
+            vector(z),
+            vector(x)
+        )))
+    }
+
+    /// Use Springcraft's plane basis for both the STEP import and its inverse.
+    /// Local height is dot(p - origin, normal), so half 1 is returned first.
+    pub fn split_input(&mut self, plane: &Frame, positive: bool) -> String {
+        self.feature(format!(
+            "import(\"input.step\", origin: place(origin: {}, z: {}, x: {}))",
+            vector(plane.origin),
+            vector(plane.z),
+            vector(plane.x)
+        ));
+        self.feature(format!("split(by: xy(0), half: {})", u8::from(positive)))
+    }
+
+    pub fn to_world(plane: &Frame) -> [[f64; 4]; 3] {
+        [0, 1, 2].map(|i| [plane.x[i], plane.y[i], plane.z[i], plane.origin[i]])
     }
 
     fn sketch(
@@ -450,7 +647,8 @@ impl Document {
                 profile,
                 path,
                 twist,
-            } if *twist > 0.
+            } if twist.is_finite()
+                && *twist != 0.
                 && path.degree == 3
                 && path.knots == [0., 0., 0., 0., 1., 1., 1., 1.]
                 && path.ctrl.len() == 4
@@ -471,10 +669,11 @@ impl Document {
                 )
                 .unwrap();
                 let plan = self.sketch(profile, frame, false, 0., 0)?;
-                let turns = twist / TAU;
+                let turns = twist.abs() / TAU;
+                let hand = if *twist < 0. { ", hand: left" } else { "" };
                 let pitch = path.ctrl[3][2] / turns;
                 Ok(self.feature(format!(
-                    "sweep({plan}, along: helix(pitch: {pitch}, turns: {turns}, about: {axis}))"
+                    "sweep({plan}, along: helix(pitch: {pitch}, turns: {turns}, about: {axis}{hand}))"
                 )))
             }
             Primitive::Screw {
@@ -580,6 +779,107 @@ impl Document {
 
     pub fn boolean(&mut self, op: Op, left: &str, right: &str) -> String {
         self.feature(format!("{}({left}, {right})", op.word()))
+    }
+
+    // For inward offsets on straight walls the original outline already
+    // contains the whole removed strip. Never construct a new mask.
+    pub fn local_offset(&mut self, p: &Primitive, f: &Feature) -> Result<String> {
+        let missing = || "no direct offset_faces mapping".to_string();
+        let [point] = f.points.as_slice() else {
+            return Err(missing());
+        };
+        if self.count != 0 || f.act != Act::OffsetFaces || f.size >= 0. {
+            return Err(missing());
+        }
+        let supplied;
+        let stock = if matches!(p, Primitive::Box { .. }) {
+            supplied = p.stand_in().ok_or_else(missing)?;
+            self.alternatives
+                .push(format!("{} -> {}", p.kind(), supplied.kind()));
+            &supplied
+        } else {
+            p
+        };
+        let Primitive::Extrude {
+            frame,
+            profile,
+            height,
+        } = stock
+        else {
+            return Err(missing());
+        };
+        let [wire] = profile.loops.as_slice() else {
+            return Err(missing());
+        };
+        if *height <= 0. || !matches!(wire.len(), 4 | 6) {
+            return Err(missing());
+        }
+        let mut vertices = vec![];
+        for (i, seg) in wire.iter().enumerate() {
+            let Seg::Line { a, b } = seg else {
+                return Err(missing());
+            };
+            if !matches!(&wire[(i+1)%wire.len()],Seg::Line{a,..} if a==b) {
+                return Err(missing());
+            }
+            vertices.push(*a);
+        }
+        let w = vertices[1][0];
+        let h = vertices.last().unwrap()[1];
+        let t = vertices[2][1];
+        let candidates = if vertices == [[0., 0.], [w, 0.], [w, h], [0., h]] && w > 0. && h > 0. {
+            vec![(0, h), (1, w), (2, h), (3, w)]
+        } else if vertices == [[0., 0.], [w, 0.], [w, t], [t, t], [t, h], [0., h]]
+            && w > t
+            && h > t
+            && t > 0.
+        {
+            vec![(3, t)]
+        } else {
+            return Err(missing());
+        };
+        for (i, depth) in candidates {
+            if -f.size >= depth {
+                continue;
+            }
+            let a = vertices[i];
+            let b = vertices[(i + 1) % vertices.len()];
+            // Identify the segment only. Pass the unchanged selector to PartUp.
+            if (0..3).all(|j| {
+                let mid = frame.origin[j]
+                    + (a[0] + b[0]) * 0.5 * frame.x[j]
+                    + (a[1] + b[1]) * 0.5 * frame.y[j]
+                    + height * 0.5 * frame.z[j];
+                (point[j] - mid).abs()
+                    <= 32. * f64::EPSILON * (1. + frame.origin[j].abs() + w + h + height)
+            }) {
+                // Use the supplied sketch frame as the document basis. The
+                // worker places the result by STEP import for nonidentity frames.
+                let local = Frame::at([0.; 3]);
+                let base = self.direct(&Primitive::Extrude {
+                    frame: local,
+                    profile: profile.clone(),
+                    height: *height,
+                })?;
+                let witness = if *frame == local {
+                    vector(*point)
+                } else {
+                    let coordinates = [frame.x, frame.y, frame.z].map(|axis| {
+                        [0, 1, 2]
+                            .map(|j| {
+                                format!("({} - ({})) * ({})", point[j], frame.origin[j], axis[j])
+                            })
+                            .join(" + ")
+                    });
+                    format!("[{}]", coordinates.join(", "))
+                };
+                return Ok(self.feature(format!(
+                    "offset({base}.side(loop0_0_0.seg[{i}]).near({}), by: {}, within: plan0_0)",
+                    witness, f.size
+                )));
+            }
+        }
+        Err(missing())
     }
 
     pub fn edit(&mut self, base: &str, f: &Feature) -> Result<String> {
@@ -935,6 +1235,15 @@ mod tests {
         assert!(source.contains("sketch plan0_0 on xy(0)"));
         assert!(source.contains("circle(r: 0.5, center: [1.5, 0])"));
         assert!(source.contains("helix(pitch: 3, turns: 4, about: spindle0)"));
+        if let Primitive::SweepPath { twist, .. } = &mut p {
+            *twist = -4. * TAU;
+        }
+        let mut left = Document::default();
+        left.direct(&p).unwrap();
+        assert_eq!(
+            left.finish(),
+            source.replace("about: spindle0)", "about: spindle0, hand: left)")
+        );
         if let Primitive::SweepPath { path, .. } = &mut p {
             path.ctrl[2][0] = 1e-12;
         }
