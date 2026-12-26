@@ -2741,11 +2741,30 @@ fn supplied_measurement_stock_and_chain_exports_are_pinned() {
     for row in include_str!("../results/cases.csv").lines().skip(1) {
         let fields: Vec<_> = row.split(',').collect();
         let id = fields[0];
-        if matches!(fields[9], "project" | "section" | "display" | "assembly") {
+        let clause = match fields[9] {
+            "project" => Some("B38"),
+            "section" => Some("B35"),
+            "display" => Some("B42"),
+            "assembly" => Some("B27"),
+            _ => None,
+        };
+        if let Some(clause) = clause {
+            assert_eq!(fields[1], "2");
+            assert_eq!(&fields[3..5], &["pass", "Pass"]);
             assert!(fields[11].is_empty());
-            counts[0] += 1;
-        } else if fields[4] == "Harness measurement pending" {
-            assert!(fields[11].starts_with("harness lacks "));
+            let report: serde_json::Value =
+                serde_json::from_slice(&fs::read(Path::new("results").join(fields[5])).unwrap())
+                    .unwrap();
+            let case = report["cases"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .find(|case| case["id"] == id)
+                .unwrap();
+            assert_eq!(case["outcome"], "pass", "{id}");
+            let checks = case["checks"].as_array().unwrap();
+            assert!(checks.iter().any(|c| c["clause"] == clause), "{id}");
+            assert!(checks.iter().all(|c| c["ok"] == true), "{id}");
             counts[0] += 1;
         } else if matches!(
             fields[8],

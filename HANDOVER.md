@@ -1,5 +1,23 @@
 # Handover
 
+## Measurement audit and separate placement hold, 26 December 2026 UTC
+
+Rechecked the [131 measurement IDs](results/measurements.md) against their
+archived judge records. All pass B35 (43 sections), B38 (30 projections),
+B27 (30 assemblies) or B42 (28 displays). The stock regression now requires
+the actual clause and successful checks for every ID. This changes no score.
+
+Separately, a search of a local cache displayed excerpts from rights-reserved
+public hardware files before licence screening. Stop Partdown 3 placement
+research and implementation in this session under CLEAN_ROOM.md. No excerpts
+were placed in the repository. The uncommitted shell pilot code predates
+the exposure and was set aside outside the checkout for independent review.
+Nine canonical builds succeeded on 30aa4c30, but the original judge also
+requests the edit on moved stock. All nine returned unsupported there.
+No fallback credit. A fresh isolated session without inherited history must
+independently establish placement evidence and review provenance before
+taking this up. Use a clean checkout without the existing cache.
+
 ## Post-release black-box retests, 26 December 2026 UTC
 
 GitHub main artifact 17892391944 at 30aa4c30 also reports 0.2.5.
