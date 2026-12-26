@@ -1,5 +1,17 @@
 # Handover
 
+## Thin-cap diagnostics, 26 December 2026 UTC
+
+[Four hash-checked intersections](results/pilot90/mass.md#thin-cap-trace)
+show placement-sensitive Quiddity mass and membership on two caps.
+The optional OCCT trace measured zero curved area on one pair and
+an incorrect midpoint classification even on the other pair, where
+mass was available. Both original judge marks remain. No PartUp
+issue established. All 28 results tests passed. No benchmark or CI.
+Next isolate the remaining near-blend classification samples in the
+five cap finish cases. Use the identical STEP exports and preserve
+the secondary marks. Keep the 24 IDs pending primary verification.
+
 ## Spheroid point measurements, 26 December 2026 UTC
 
 [Point probes](results/pilot90/mass.md#point-classification-on-the-same-exports)

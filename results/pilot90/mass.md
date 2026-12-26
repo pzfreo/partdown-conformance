@@ -120,3 +120,56 @@ the original second opinion.
 export P90 R90
 bash results/pilot90/points.sh
 ~~~
+
+## Thin-cap trace
+
+The [four traces](thin-caps.json) isolate why a secondary miss is
+not necessarily the same failure as the primary one. Both cases
+intersect a prolate spheroid with a box starting 0.000006 mm below
+the pole. The stationary intersection is call 0004 and the moved
+intersection is call 0010. The [read-only diagnostic](../../examples/thin_caps.rs)
+uses the original CLI inputs and the exact exports identified in
+the [reader comparison](../round90/comparison.json). It checks the
+STEP meridian control points and rational weight, axis, cutting
+plane and circular rim. These checks are specific to the four hashed
+files and do not certify all STEP topology.
+
+The upper meridian goes from (3,0) to (0,6) with tangent intersection
+(3,6) and weight 1/√2. Its normalized coordinates satisfy the unit
+circle equation. At depth h below the pole the squared radius is
+9(h/6)(2 − h/6). At h = 0.000006 mm the disc area is about
+5.654864 × 10⁻⁵ mm² and the curved face has strictly greater area
+since its orthogonal projection covers that disc. The axial midpoint
+has clearance 0.000003 mm from the base and pole, 30 times the
+classification tolerance. No off-axis point of the curved face is
+closer. At depth t the squared distance from the midpoint is
+9(t/6)(2 − t/6) + (t − h/2)², increasing on [0,h].
+
+| ID suffix | Call | Quiddity curved area | OCCT curved area | Quiddity midpoint | OCCT midpoint |
+|---|---|---:|---:|---|---|
+| 2046dd0e32e52398 | 0004 | 5.654875 × 10⁻⁵ | 0 | In | On |
+| 2046dd0e32e52398 | 0010 | unavailable | 0 | Out | On |
+| a02fa00c033cfef6 | 0004 | 5.654875 × 10⁻⁵ | 5.654875 × 10⁻⁵ | In | Out |
+| a02fa00c033cfef6 | 0010 | unavailable | 5.654875 × 10⁻⁵ | Out | Out |
+
+Quiddity recognized one valid, geometrically valid solid in all
+four exports. It lost the curved face mass after movement in both
+cases. OCCT retained both faces of the first case but returned zero
+area for the surface of revolution and signed volumes of −2.07 × 10⁻²⁰
+and −2.81 × 10⁻²⁰ mm³. The normal mass query correctly rejects
+these nonpositive results. The second case has positive mass in
+OCCT even though the original B9 midpoint was classified outside.
+The trace reproduces that exact marked coordinate. The moved
+midpoints are additional diagnostics. These reader faults establish
+neither a compiler failure nor a judge pass.
+
+The optional OCCT query `mass_trace` returns raw diagnostic numbers
+only. It is never called by the scoring worker. From the repository
+root with R90 pointing to the original expansion run, replay with
+
+~~~sh
+bash build-occt.sh
+cargo run --release --locked --example thin_caps -- "$R90"/session-1/* >target/thin-caps.json
+cmp results/pilot90/thin-caps.json target/thin-caps.json
+cargo test --release --locked --test results thin_caps_retain_signed_reader_diagnostics_and_original_marks
+~~~

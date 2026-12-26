@@ -56,6 +56,25 @@ static void measure(const TopoDS_Shape& s, std::istream& in, std::ostream& out) 
     in >> op;
     if (op == "check") {
         out << (BRepCheck_Analyzer(s, true).IsValid() ? "[]" : "[\"OCCT invalid B-rep\"]");
+    } else if (op == "mass_trace") {
+        // Read-only diagnostic, never requested by the scoring worker.
+        // Preserve signed and zero values rejected by the normal mass query.
+        GProp_GProps volume;
+        double error = BRepGProp::VolumePropertiesGK(s, volume, integration, true, true, true, true);
+        out << R"({"integration_return":)" << error << R"(,"signed_volume":)"
+            << volume.Mass() << R"(,"faces":[)";
+        bool first = true;
+        for (TopExp_Explorer ex(s, TopAbs_FACE); ex.More(); ex.Next()) {
+            GProp_GProps area;
+            BRepGProp::SurfaceProperties(ex.Current(), area, integration);
+            auto surface = BRep_Tool::Surface(TopoDS::Face(ex.Current()));
+            require(!surface.IsNull());
+            if (!first) out << ',';
+            first = false;
+            out << R"({"surface":")" << surface->DynamicType()->Name()
+                << R"(","area":)" << area.Mass() << '}';
+        }
+        out << "]}";
     } else if (op == "mass") {
         GProp_GProps volume, area;
         require(BRepGProp::VolumePropertiesGK(s, volume, integration, true, true, true, true) >= 0);

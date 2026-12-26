@@ -1414,3 +1414,76 @@ fn spheroid_point_witnesses_match_the_named_exports() {
     assert_eq!(calls.len(), 17);
     assert_eq!(calls.len(), probes.len());
 }
+
+#[test]
+fn thin_caps_retain_signed_reader_diagnostics_and_original_marks() {
+    use serde_json::Value;
+    let probes: Vec<Value> =
+        serde_json::from_str(include_str!("../results/pilot90/thin-caps.json")).unwrap();
+    let comparison: Value =
+        serde_json::from_str(include_str!("../results/round90/comparison.json")).unwrap();
+    let mut keys = BTreeSet::new();
+    let h = 6e-6;
+    let radius = 3. * f64::sqrt(h / 6. * (2. - h / 6.));
+    let disc = std::f64::consts::PI * radius * radius;
+    let volume = std::f64::consts::PI * 9. * h * h / 6. * (1. - h / 18.);
+    for probe in &probes {
+        let id = probe["id"].as_str().unwrap();
+        let call = probe["call"].as_str().unwrap();
+        assert!(matches!(call, "0004" | "0010") && keys.insert((id, call)));
+        let pair = comparison["cases"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|row| row["id"] == id)
+            .unwrap();
+        let export = &pair["exports"][call];
+        assert_eq!(export["sha256"], probe["sha256"]);
+        assert_eq!(pair["quiddity"]["outcome"], "fail");
+        assert_eq!(pair["occt"]["outcome"], "fail");
+        assert_eq!(export["quiddity"], probe["quiddity_mass"]);
+        let number = |v: &Value| v.as_f64().unwrap();
+        for key in ["height", "pole_to_rim_centre"] {
+            assert!((number(&probe[key]) - h).abs() < 1e-13);
+        }
+        assert!(number(&probe["control_error"]) < 1e-13);
+        assert!(number(&probe["rim_at_seam_error"]) < 1e-13);
+        assert!((number(&probe["rim_radius"]) - radius).abs() < 1e-11);
+        let trace = &probe["occt_trace"];
+        let faces = trace["faces"].as_array().unwrap();
+        assert_eq!(faces.len(), 2);
+        assert_eq!(faces[0]["surface"], "Geom_SurfaceOfRevolution");
+        assert_eq!(faces[1]["surface"], "Geom_Plane");
+        assert!((number(&faces[1]["area"]) - disc).abs() < 1e-12);
+        assert!((number(&probe["quiddity_areas"][1]) - disc).abs() < 1e-12);
+        if call == "0004" {
+            assert_eq!(probe["quiddity_midpoint"], "In");
+            assert!((number(&export["quiddity"][0]) - volume).abs() < 1e-18);
+            assert!(number(&probe["quiddity_areas"][0]) > disc);
+        } else {
+            assert_eq!(probe["quiddity_midpoint"], "Out");
+            assert!(export["quiddity"].is_null() && probe["quiddity_areas"][0].is_null());
+        }
+        match id {
+            "spheroids-2046dd0e32e52398" => {
+                assert_eq!(probe["occt_midpoint"], "On");
+                assert!(export["occt"].is_null());
+                assert_eq!(number(&faces[0]["area"]), 0.);
+                assert!(number(&trace["signed_volume"]) < 0.);
+            }
+            "spheroids-a02fa00c033cfef6" => {
+                assert_eq!(probe["occt_midpoint"], "Out");
+                assert!(number(&faces[0]["area"]) > disc);
+                assert_eq!(trace["signed_volume"], export["occt"][0]);
+                if call == "0004" {
+                    let why = pair["occt"]["why"].as_str().unwrap();
+                    let coords = why.split_once('[').unwrap().1.split_once(']').unwrap().0;
+                    let marked: Value = serde_json::from_str(&format!("[{coords}]")).unwrap();
+                    assert_eq!(probe["midpoint"], marked);
+                }
+            }
+            _ => panic!("{id}"),
+        }
+    }
+    assert_eq!(keys.len(), 4);
+}
