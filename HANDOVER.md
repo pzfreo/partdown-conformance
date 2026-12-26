@@ -1,5 +1,15 @@
 # Handover
 
+## First-gap audit, 26 December 2026 UTC
+
+The [input audit](evidence/discovery/syntax-audit/README.md#input-requirements-after-the-conic-retests-26-december-2026-utc)
+covers 466 B cases. The 152 spline, 149 offset and 121 slab requests
+still lack evidence for the complete operation. Among them 26 also
+need a two-distance chamfer. The remaining 44 rational conic gaps
+are 27 parabolic, ten hyperbolic and seven gear profiles. No score
+changes. Next check the public evidence for assigning the reference
+face in two-distance chamfers, keeping version 3 attempts separate.
+
 ## Elliptical axis crossings, 26 December 2026 UTC
 
 Both previously untranslated elliptical crossings passed B18 with

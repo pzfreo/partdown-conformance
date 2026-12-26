@@ -189,3 +189,39 @@ drafts-c92097cfdb286424 selects all four walls among 64 requests.
 Rebuilding even that stock as a tapered extrusion would bypass the
 [requested edit](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/run.rs#L1296-L1300).
 All links above were accessed on 25 December 2026 UTC.
+
+## Input requirements after the conic retests, 26 December 2026 UTC
+
+This [466-ID audit](input-requirements.csv) reads operand A from each
+record for profiles and slabs, and the request sequence for offsets.
+It covers the three largest first gaps and every remaining rational
+conic first gap. It includes no expected solids. The parameter column
+reports the degree, maximum interior knot multiplicity, number of
+offset calls, or number of conic segments in A, as appropriate.
+
+| First gap | IDs | What a new example would need to settle |
+|---|---:|---|
+| [Periodic control splines](../../profile-gaps.md) | 152 | 141 cubic, six linear, three quadratic and two quintic profiles. The [path guide](https://github.com/pzfreo/partup/blob/1c9884b5c9ca3851a5b67282f9b3f691965f129f/docs/guide/partdown-2/reference/paths.md#interpolating-splines) describes interpolated samples. The required inputs are controls, knots and degree. |
+| [Whole-solid offsets](../../solid-edit-gaps.md) | 149 | 129 single offsets and 20 successive pairs. A sketch expansion does not show how the result wraps around the top and bottom of a finite solid. |
+| [Height-field slabs](../../operation-gaps.md) | 121 | 59 single bicubic patches, 52 with simple interior knots and ten with a double interior knot. Even the single patches require coefficients and a planar floor. The [published skin](../dec26/README.md#paired-skin-evidence) uses a different construction. |
+| [Rational conics](../../profile-gaps.md#rational-conics) | 44 | 27 parabolic inputs, ten hyperbolic and seven [gear cases](../../../results/pilot133/README.md) with 252–560 elliptic segments in operand A. Individual tooth flanks require the actual weights and control points. |
+
+The cited Partdown 2 path guide is Apache-2.0, commit
+1c9884b5c9ca3851a5b67282f9b3f691965f129f dated 25 December 2026,
+checked 26 December UTC. The [Springcraft segment definition](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/protocol/src/profile.rs#L26-L36)
+gives the conic weight criterion. The [stand-ins](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/run.rs#L348-L358)
+apply to primitives. They provide no replacement for individual profile
+segments, the coefficient grid or the offset edit.
+
+**Additional operations matter.** 23 cubic spline cases and three slab
+cases still require a [two-distance chamfer](../../../pilots/v3/README.md).
+These 26 are outside the 73 cases whose first gap is that edit. Together
+at least 99 requests need it. Finding the stock syntax alone would leave
+those 26 incomplete. These overlapping requirements add no cases to B.
+
+Reproduce with Bash, awk and jq from the repository root.
+
+~~~sh
+d=evidence/discovery/syntax-audit
+bash "$d/input-requirements.sh" | cmp - "$d/input-requirements.csv"
+~~~
