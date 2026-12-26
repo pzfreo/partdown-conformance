@@ -1,0 +1,6 @@
+partdown 2
+part "Side drilling block-3" {
+  sketch section on yz { outline = rect(16, 12) }
+  boss = extrude(section, 10, both: true)
+  bore = hole(boss.right.near([5, 2, 4]), at: [0, 0], d: 3)
+}

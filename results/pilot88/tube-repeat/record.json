@@ -1,0 +1,192 @@
+{
+  "calibration_ms": 140.767763,
+  "cases": [
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            12.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "height": 3.9096022564780912,
+        "kind": "cylinder",
+        "radius": 2.030231612898432
+      },
+      "asset": "e1db78d24979cf70",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            12.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "height": 3.9096022564780912,
+        "kind": "cylinder",
+        "radius": 2.030231612898432
+      },
+      "checks": [
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B28",
+          "counts": [],
+          "detail": "volume off by 2.274e-13 of 1.215e-3 mm³ allowed; area off by 1.137e-12 of 1.214e-3 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.0012154299084495086,
+              "error": 2.2737367544323206e-13,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.0012143696237353616,
+              "error": 1.1368683772161603e-12,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B28",
+          "counts": [],
+          "detail": "one at a time off by 0.000e0; volume off by 0.000e0 of 1.215e-3 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0012154299084495086,
+              "error": 0.0,
+              "measure": "volume",
+              "unit": "mm³"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": true,
+      "family": "patterns",
+      "id": "patterns-1428821e314c8245",
+      "kind": "exact",
+      "ops": [
+        {
+          "area": 1214.368623735363,
+          "ms": 205.477754,
+          "op": "all at once ×24",
+          "outcome": "done",
+          "volume": 1061.2847141468426
+        },
+        {
+          "area": 1214.3686237353627,
+          "ms": 2657.014358,
+          "op": "one at a time ×24",
+          "outcome": "done",
+          "volume": 1061.2847141468426
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "test": "booleans/patterns/ring-of-pins-in-one-operation",
+      "time_ms": 2862.492112
+    }
+  ],
+  "contract": "3.1.1",
+  "environment": {
+    "arch": "x86_64",
+    "cores": 4,
+    "os": "linux",
+    "threads": 1
+  },
+  "format": 1,
+  "kernel": {
+    "configuration": "Compiler benchmark, independent STEP measurements. 1e-7 mm is the judge target. PartUp CLI defaults, internal tolerance unknown. STEP input enabled: true",
+    "name": "Partdown 2 / PartUp CLI / Quiddity",
+    "tolerance": 1e-7,
+    "version": "partup 0.2.7 / Quiddity 0.7.3"
+  },
+  "stand_ins": {
+    "box": "extrude",
+    "cone": "revolve",
+    "sphere": "revolve",
+    "torus": "revolve"
+  },
+  "started_unix": 1798288602,
+  "suite": "3.1.1",
+  "time_limit_ms": 60000.0,
+  "tolerance": 1e-7,
+  "unix": 1798288639,
+  "unsupported": [
+    "box",
+    "sphere",
+    "torus",
+    "cone",
+    "slab",
+    "difference_all",
+    "fillet_conic",
+    "fillet_g2",
+    "fillet_setback_g2",
+    "fillet_faces",
+    "full_round",
+    "chamfer_two",
+    "chamfer_distances",
+    "offset",
+    "delete_faces",
+    "move_faces",
+    "thicken",
+    "draft",
+    "sew",
+    "distance",
+    "betti",
+    "section_area",
+    "mesh",
+    "affine"
+  ],
+  "wall_ms": 36824.379685
+}

@@ -27,3 +27,8 @@ target/release/partdown-corpus run results/round88/selection.ids target/r88 --no
 On 26 December 2026 UTC the [six box patterns](../../pilots/v027/translated/README.md)
 passed on 0.2.7. The earlier unsupported records above remain intact.
 The other 60 cases in this group remain B.
+
+## Later cylinder pattern results
+
+[All 15 ring unions](../../pilots/v027/tube-repeat/README.md) subsequently
+passed on 0.2.7. The 33 differences and 12 sphere requests remain B.

@@ -61,4 +61,47 @@ The [Partdown 2 repeat review](../../../pilots/v027/translated/README.md)
 on 26 December 2026 UTC resolves six of the 21 unions. Springcraft
 explicitly defines the translated pattern as a union_all. One repeat
 takes every supplied world displacement of the identical extrusion.
-The 15 other unions and 33 multi-tool differences remain open.
+The [15 cylinder patterns](../../../pilots/v027/tube-repeat/README.md)
+subsequently passed with the same explicit offset list applied to a tube.
+All 33 multi-tool differences remain open.
+
+## Why the tube pattern leaves the differences open
+
+On 2026-12-26 UTC we [checked all 33 requests](batch-inputs.csv) against
+the pinned Springcraft seed 1 generator. Every target is a box. Each tool
+is a separate cylinder from z = −1 to one millimetre above the plate.
+The [pattern generator](../../../upstream/suite/src/generate.rs#L7805-L7835)
+gives 9, 40 or 400 tools. The [dense-hole generator](../../../upstream/suite/src/generate/robust.rs#L25-L65)
+gives 9, 24 or 100. All tools within a request have identical height
+and radius and differ only in origin.
+
+| Family | Separated | Overlap | Mixed or zero web | Total |
+|---|---:|---:|---:|---:|
+| patterns | 9 | 0 | 0 | 9 |
+| dense-holes | 4 | 9 | 11 | 24 |
+
+Web is the difference of neighbouring coordinates minus the diameter.
+The last spacing column covers nominal tangencies where represented
+coordinates yield different signs or exact zeros. These are descriptions
+of the inputs. Never snap them to a grid or change the judge tolerance.
+
+The [Partdown 2 features](https://github.com/pzfreo/partup/blob/0a1f052f945d418617dedd8c8f710c7f2c1bbae5/docs/guide/partdown-2/reference/features.md)
+and [profiles](https://github.com/pzfreo/partup/blob/0a1f052f945d418617dedd8c8f710c7f2c1bbae5/docs/guide/partdown-2/reference/profiles.md)
+references at 0a1f052f945d418617dedd8c8f710c7f2c1bbae5 (Apache-2.0,
+2026-12-26, accessed 2026-12-26 UTC) show the following distinctions.
+
+* Explicit difference takes two feature names. Repeating an additive
+  tool first and then subtracting the union composes two operations.
+* Repeating a subtractive feature starts from a cut that has already
+  changed the target. The evidence does not show a deferred cutter list.
+* A sketch may combine unused regions. A single cut of such a sketch
+  would replace the supplied cylinder solids with planar regions.
+  [Springcraft constructs the individual tools](../../../upstream/suite/src/run.rs#L3998-L4088)
+  and [asks for one call](../../../upstream/doc/api.md#difference_all)
+  with the target and those solids.
+
+Keep B for all 33 pending evidence of a single subtraction accepting
+the separate tools, or an explicit Springcraft interpretation allowing
+a different form. No compiler failure follows from this audit.
+Regenerate the table without calling the compiler or judge from the
+repository root with `cargo run --locked --release --example batch_inputs`.

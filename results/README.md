@@ -2,20 +2,24 @@
 
 ## Current position
 
-[Six box patterns](../pilots/v027/translated/README.md) passed B28 with one additive repeat and the independent sequential route.
+[All eight crowned bars](../pilots/main1ce7/README.md) passed on 1ce74656, including both earlier PartUp #135 refusals.
+
+[15 cylinder rings](../pilots/v027/tube-repeat/README.md) and [six box patterns](../pilots/v027/translated/README.md) passed B28 with one additive repeat and the independent sequential route.
 
 See the [publication review](publication.md) for the split between measured passes and accepted refusals, targeted retests and outstanding provenance reviews.
 
 **All 5,217 cases assessed across 445 families.** All cases passed in
-300 families. Rebuild the [family table](families.csv) with
+301 families. Rebuild the [family table](families.csv) with
 `cargo run --locked --release --example status >results/families.csv`.
 The [case index](cases.csv) joins each inventory row to its latest
 judge record, worker release and review evidence. Paths start in
 this directory. The primary language is the target even if there was
 no program. A translation gap is the first obstacle in the inventory.
 The last four fields come directly from the inventory. The v3 probe
-column records [separate build attempts](../pilots/v3/README.md).
-They never replace a judge mark. Rebuild the index with
+column records the [latest separate diagnostic](../pilots/v3/README.md#latest-per-case-evidence)
+for 32 IDs, including five additional closed shells. The original
+[27 attempts](../pilots/v3/outcomes.csv) remain available.
+A diagnostic never replaces a judge mark. Rebuild the index with
 `cargo run --locked --release --example case_index >results/cases.csv`.
 These targeted runs span multiple builds. The [0.2.7 index](partup-0.2.7.csv) links each confirmed case to its reports, including separate reader marks where available.
 The [release breakdown](releases.md) separates initial runs from retests,
@@ -25,10 +29,10 @@ with `cargo run --locked --release --example release_review >results/releases.md
 
 | Reviewed outcome | Cases | Evidence |
 |---|---:|---|
-| Pass | 3,786 | Original checks including required and permitted refusals |
-| PartUp issue | 35 | [2 crowned bars](../pilots/cylinders/junctions/README.md), [9 tangent exports](../pilots/cylinders/contact/README.md) and [24 loft joins](../evidence/discovery/loft/README.md) |
+| Pass | 3,803 | Original checks including required and permitted refusals |
+| PartUp issue | 33 | [9 tangent exports](../pilots/cylinders/contact/README.md) and [24 loft joins](../evidence/discovery/loft/README.md) |
 | A - Documented language limit | 0 | Requires affirmative evidence excluding the operation |
-| B - No public evidence either way | 1,396 | [Case groups and missing semantics](../evidence/discovery/syntax-audit/README.md) |
+| B - No public evidence either way | 1,381 | [Case groups and missing semantics](../evidence/discovery/syntax-audit/README.md) |
 | C - Translator gap | 0 | [99 profile or constructor gaps resolved](../evidence/discovery/syntax-audit/README.md#distinguishing-evidence-from-coverage). After [16 single-bend](pilot77/README.md) and [five terminal sweep translations](pilot81/README.md), the final 15 incomplete translations were reviewed as B. |
 | Harness measurement pending | 0 | [All 2,023 input programs built](measurements.md) |
 | Under review | 0 | [Boundary measurement retests](../pilots/residual/README.md) |
@@ -37,8 +41,8 @@ with `cargo run --locked --release --example release_review >results/releases.md
 
 The [family breakdown](evidence-families.md) groups open cases by the first obstacle and lists all 141 affected families. Rebuild with `cargo run --locked --release --example evidence_gaps -- --families >results/evidence-families.md`.
 
-The [source breakdown](evidence-gaps.md) partitions the 1,396 open evidence
-questions across 141 families. There are 555 cases without a program and
+The [source breakdown](evidence-gaps.md) partitions the 1,381 open evidence
+questions across 141 families. There are 540 cases without a program and
 841 with only part of the request. All 16 previously open complete programs
 passed the [point-contact review](../pilots/v027/point-contact/README.md).
 Rebuild with `cargo run --locked --release --example evidence_gaps >results/evidence-gaps.md`.
@@ -76,7 +80,7 @@ A, B and C describe reviewed requests. The inventory's `unsupported`
 column records the first serializer obstacle. A missing program alone assigns no label. Raw Springcraft
 verdicts remain archived for both the original and repeated selections.
 
-The latest raw marks are 3,786 passes, 24 failures, zero timeouts, 1,404 unsupported
+The latest raw marks are 3,803 passes, 24 failures, zero timeouts, 1,387 unsupported
 and three refused. [PartUp 0.2.5](partup-025.md) passed 216 of the 245
 previous compiler issue cases, including all STEP imports, parallel lofts
 and placed revolutions in those selections. Rounds 34–135 add 2,672 cases on 0.2.5.

@@ -16,16 +16,16 @@ different releases. None of those results carry over.
 
 | Case status | IDs |
 |---|---:|
-| Primary Partdown programs supplied | 3,821 |
+| Primary Partdown programs supplied | 3,836 |
 | Partial translation awaiting evidence | 841 |
-| No program supplied | 555 |
+| No program supplied | 540 |
 | Total | 5,217 |
 
 All 43 [sections](results/sections.md), 30 [projections](results/projections.md),
 28 [displays](pilots/displays/README.md) and
 30 [assembly cases](pilots/assemblies/README.md) passed.
 
-These are source counts. The 20,541 files include separate operands, Boolean
+These are source counts. The 20,571 files include separate operands, Boolean
 orders, changed placements and intermediate programs. A supplied program can
 still fail, be declined by PartUp, or need unavailable measurements.
 All 163 [STEP import retests](results/partup-025.md) passed on PartUp 0.2.5,
@@ -34,11 +34,13 @@ Another 16 [STEP fixtures](results/pilot129/README.md) passed, including
 two permitted refusals.
 
 [Reviewed outcomes](results/README.md) follow the [case review rules](AGENTS.md#case-outcomes).
-Of the [5,217 assessed cases](results/cases.csv), 3,786 passed review (72.57%), 35 have PartUp issues
-([nine contact exports](pilots/cylinders/contact/README.md), [two crowned bars](pilots/cylinders/junctions/README.md) and [24 lofts](evidence/discovery/loft/README.md)),
-and 1,396 have [insufficient evidence](evidence/discovery/syntax-audit/README.md).
+Of the [5,217 assessed cases](results/cases.csv), 3,803 passed review (72.90%), 33 have PartUp issues
+([nine contact exports](pilots/cylinders/contact/README.md) and [24 lofts](evidence/discovery/loft/README.md)),
+and 1,381 have [insufficient evidence](evidence/discovery/syntax-audit/README.md).
+The [eight crowned bars](pilots/main1ce7/README.md) now pass on 1ce74656, including two formerly affected by PartUp #135.
 [Point-contact polygons](pilots/v027/point-contact/README.md) account for 16 new passes on 0.2.7.
 [Translated extrusion patterns](pilots/v027/translated/README.md) add six box unions on the same build.
+[Translated cylinders](pilots/v027/tube-repeat/README.md) complete all 15 ring unions.
 The [PartUp 0.2.6 retest](pilots/main16b8/confirm/README.md) reproduced all 35 compiler issue verdicts. It covers only those cases.
 The [symmetric parabola retests](pilots/parabolic/README.md) account for 21 passes.
 The [post-release retest](results/main30aa.md) passed 87 of 94 prior issue IDs.
@@ -70,12 +72,11 @@ detected by the normal-enabled judge on retest.
   The primitive under test and direct invalid-constructor requests cannot
   use this exception. Springcraft can still supply a companion operand.
   Each index lists replacements per program.
-  From round 105, enable [native cylinders](evidence/discovery/syntax-audit/cylinders.md#cylinder-operands-after-round-104)
-  in new cylinder selections. Of the 878 archived cases migrated to
-  direct tubes, 819 passed, 48 have stock only ([40 offsets](pilots/cylinders/stock/README.md) and [eight variable fillets](pilots/cylinders/fillets/README.md)), two exposed [fillet issues](pilots/cylinders/junctions/README.md) and nine exposed [contact export issues](pilots/cylinders/contact/README.md).
-  The [remaining ten pipe tees](evidence/discovery/syntax-audit/legacy-cylinder-inputs.ids)
-  use [Springcraft's extrusion](pilots/cylinders/fillets/README.md#why-the-pipe-tees-stay-separate)
-  to carry the intentional rotation of each cylinder frame.
+  All cylinder operands now use [native tubes](evidence/discovery/syntax-audit/cylinders.md).
+  This includes the [last ten pipe tees](evidence/discovery/syntax-audit/legacy-cylinder-inputs.ids).
+  Endpoints and diameters preserve the solid. A tube has no parameter
+  for rotation of the periodic seam about the axis. The previous
+  extrusion results remain historical.
 * A request for a solid offset, a face move, a two-sided split, a draft edit
   or a specialized blend needs that operation. No sketch adjustment, partition,
   multiple simpler edits, limit solid or replacement tool is accepted.

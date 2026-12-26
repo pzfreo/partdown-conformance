@@ -1,20 +1,53 @@
 //! Join the latest recorded judge marks to reviews and separate fallback probes.
 use std::{collections::BTreeMap, fs};
 
-fn main() {
-    let probes = fs::read_to_string("pilots/v3/outcomes.csv").unwrap();
-    let mut fallback = BTreeMap::new();
-    for line in probes.lines().skip(1) {
-        let mut fields = line.split(',');
-        let id = fields.next().unwrap();
-        assert_eq!(fields.next(), Some("3"));
-        let compiler = fields.next().unwrap();
-        let stage = fields.next().unwrap();
-        let exit = fields.next().unwrap();
-        assert!(fallback
-            .insert(id, format!("{compiler} {stage} exit {exit}"))
-            .is_none());
+// Keep one latest diagnostic per ID. These are not judge verdicts.
+fn fallback_probes() -> BTreeMap<String, String> {
+    let mut original = BTreeMap::new();
+    for row in include_str!("../pilots/v3/outcomes.csv").lines().skip(1) {
+        let fields: Vec<_> = row.split(',').collect();
+        assert_eq!(&fields[1..5], &["3", "0.2.5", "build", "1"]);
+        assert!(original.insert(fields[0], fields[7]).is_none());
     }
+    assert_eq!(original.len(), 27);
+    let mut latest = BTreeMap::new();
+    for (group, previous, result) in [
+        ("chamfers", "expected run_on", "expected face group"),
+        ("drafts", "unsupported solid operation draft", "draft expects a named start or end cap"),
+        ("shells", "expected open", "canonical shell measured"),
+    ] {
+        let data = fs::read_to_string(format!("pilots/v3/{group}-2e65.csv")).unwrap();
+        for row in data.lines().skip(1) {
+            let (id, details) = row.split_once(',').unwrap();
+            let dir = match original.remove(id) {
+                Some(diagnostic) => {
+                    assert_eq!(diagnostic, previous, "{id}");
+                    group
+                }
+                None => {
+                    assert_eq!(group, "shells");
+                    "remaining/shells"
+                }
+            };
+            let src = fs::read_to_string(format!("pilots/v3/{dir}/{id}.part")).unwrap();
+            assert_eq!(src.lines().next(), Some("partdown 3"));
+            if group == "shells" {
+                // The dimension and boundary checks are in tests/results.rs.
+                assert_eq!(details.split(',').count(), 7);
+            } else {
+                assert_eq!(details, result);
+            }
+            let label = format!("0.2.5+2e65acf4 {result}");
+            assert!(latest.insert(id.to_owned(), label).is_none());
+        }
+    }
+    assert!(original.is_empty());
+    assert_eq!(latest.len(), 32);
+    latest
+}
+
+fn main() {
+    let mut fallback = fallback_probes();
     let mut rows = BTreeMap::new();
     for entry in fs::read_dir("results").unwrap() {
         let dir = entry.unwrap().path();
@@ -75,6 +108,10 @@ fn main() {
             "polygon/record.json",
             "translated/record.json",
             "translated/last/record.json",
+            "tube-repeat/record.json",
+            "tube-repeat/last/record.json",
+            "main1ce7/pilot/record.json",
+            "main1ce7/remaining/record.json",
         ] {
             if !dir.join(file).exists() {
                 continue;
@@ -89,6 +126,9 @@ fn main() {
             } else if matches!(file, "single/record.json" | "single/last/record.json" | "one-wall/record.json" | "one-wall/last/record.json" | "closed-rim/record.json" | "closing/record.json") {
                 assert_eq!(version, "partup 0.2.6 / Quiddity 0.7.3");
                 "partup 0.2.6+16b827ee / Quiddity 0.7.3"
+            } else if file.starts_with("main1ce7/") {
+                assert_eq!(version, "partup 0.2.7 / Quiddity 0.7.3");
+                "partup 0.2.7+1ce74656 / Quiddity 0.7.3"
             } else if file == "main30aa/record.json" {
                 assert_eq!(version, "partup 0.2.5 / Quiddity 0.7.3");
                 "partup 0.2.5+30aa4c30 / Quiddity 0.7.3"
@@ -127,6 +167,10 @@ fn main() {
                 review
             };
             let probe = fallback.remove(id).unwrap_or_default();
+            if !probe.is_empty() {
+                assert_eq!(judge, "unsupported");
+                assert_eq!(review, "B - No public evidence either way");
+            }
             let row = format!(
                 "{id},2,{version},{judge},{review},{group}/{file},{group}/{evidence},{probe}"
             );

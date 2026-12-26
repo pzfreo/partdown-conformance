@@ -1,0 +1,6 @@
+partdown 2
+part "Side drilling drum-4" {
+  sketch section on yz { outline = circle(r: 6) }
+  boss = extrude(section, 10, both: true)
+  bore = hole(boss.right.near([5, 2, 4]), at: [0, 0], d: 4)
+}

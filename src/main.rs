@@ -48,7 +48,12 @@ fn selected_cases(ids: &str) -> ResultBox<Vec<Case>> {
 
 // Keep the original judge, including its calibration and case ordering.
 // The worker receives modelling calls only. The ID map stays on this side.
-fn judge(all: &[Case], out: &Path, command: impl Fn(usize) -> Vec<String> + Sync) -> ResultBox<()> {
+fn judge(
+    all: &[Case],
+    out: &Path,
+    threads: usize,
+    command: impl Fn(usize) -> Vec<String> + Sync,
+) -> ResultBox<()> {
     use std::sync::atomic::{AtomicUsize, Ordering};
     if out.exists() {
         return Err("report already exists".into());
@@ -58,7 +63,7 @@ fn judge(all: &[Case], out: &Path, command: impl Fn(usize) -> Vec<String> + Sync
     let result = run::run(
         || Remote::new(command(sessions.fetch_add(1, Ordering::Relaxed)), limit),
         all,
-        1,
+        threads,
         None,
         &run::Exports::default(),
         Some(limit),
@@ -78,6 +83,7 @@ fn judge(all: &[Case], out: &Path, command: impl Fn(usize) -> Vec<String> + Sync
 }
 
 fn run_cli(ids: &str, dir: &Path, opts: &[String]) -> ResultBox<()> {
+    let mut threads = 1usize;
     let mut step = false;
     let mut normals = false;
     let mut closest = false;
@@ -93,6 +99,7 @@ fn run_cli(ids: &str, dir: &Path, opts: &[String]) -> ResultBox<()> {
     let mut args = opts.iter();
     while let Some(arg) = args.next() {
         match arg.as_str() {
+            "--threads" => threads = args.next().ok_or("missing thread count")?.parse()?,
             "--screw" => screw = true,
             "--sweep" => sweep = true,
             "--cylinder" => cylinder = true,
@@ -108,6 +115,9 @@ fn run_cli(ids: &str, dir: &Path, opts: &[String]) -> ResultBox<()> {
             _ => return Err(format!("unexpected argument {arg}").into()),
         }
     }
+    if threads == 0 || (threads != 1 && replay.is_some()) {
+        return Err("use a positive thread count and one thread for replay".into());
+    }
     if dir.exists() {
         return Err("choose a new run directory".into());
     }
@@ -117,6 +127,9 @@ fn run_cli(ids: &str, dir: &Path, opts: &[String]) -> ResultBox<()> {
         return Err("build the worker with cargo build --locked --release --bins".into());
     }
     if let Some(old) = replay {
+        if old.join("session-2").exists() {
+            return Err("replay requires a single-session recording".into());
+        }
         for label in ["calibration", "session-1"] {
             let recording = partdown_corpus::recording::Recording::open(&old.join(label))?;
             recording
@@ -161,7 +174,7 @@ fn run_cli(ids: &str, dir: &Path, opts: &[String]) -> ResultBox<()> {
     fs::create_dir(dir)?;
     fs::write(dir.join("order.ids"), order)?;
     let report = dir.join("report.json");
-    judge(&all, &report, |i| {
+    judge(&all, &report, threads, |i| {
         let label = if i == 0 {
             "calibration".to_string()
         } else {
@@ -235,7 +248,7 @@ fn run_request(args: &[String]) -> ResultBox<()> {
         }
         [mode, ids, dir, opts @ ..] if mode == "run" => run_cli(ids, Path::new(dir), opts),
         _ => Err(concat!(
-            "expected run IDS NEW_DIR [--replay DIR] [--step-input] [--normals] [--closest] [--drawings] [--interference] [--screw] [--sweep] [--sweep-path] [--cylinder] [--curvature] [--raw-profiles] ",
+            "expected run IDS NEW_DIR [--threads N] [--replay DIR] [--step-input] [--normals] [--closest] [--drawings] [--interference] [--screw] [--sweep] [--sweep-path] [--cylinder] [--curvature] [--raw-profiles] ",
             "or second-opinion RECORDED_DIR NEW_DIR"
         )
         .into()),
@@ -263,7 +276,9 @@ fn main() -> ResultBox<()> {
         }
         [mode, path] if mode == "export" => Ok(corpus::export(&cases()?, Path::new(path))?),
         [mode, ids, out, command @ ..] if mode == "judge" && !command.is_empty() => {
-            judge(&selected_cases(ids)?, Path::new(out), |_| command.to_vec())
+            judge(&selected_cases(ids)?, Path::new(out), 1, |_| {
+                command.to_vec()
+            })
         }
         _ => run_request(&args),
     }
