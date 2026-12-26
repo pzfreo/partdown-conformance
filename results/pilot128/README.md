@@ -36,3 +36,6 @@ timed out on volume after 60 seconds. All four STEP exports compared
 byte for byte with matching SHA-256 digests. The timeout gives no
 classification evidence. Keep the primary failure and the secondary
 timeout without attributing either to PartUp.
+
+The [direct point comparison](../pilot130/ring-points.md) subsequently
+isolated reader faults on this chamfer and its fillet counterpart.

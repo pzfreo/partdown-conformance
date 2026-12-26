@@ -1550,3 +1550,87 @@ fn cap_near_witnesses_agree_with_the_rim_sections() {
     }
     assert_eq!((ids.len(), misses, unknowns), (3, 8096, 315));
 }
+
+#[test]
+fn ring_reader_disagreements_include_points_inside_the_original_union() {
+    use serde_json::Value;
+    for (group, expected) in [
+        ("round128", [13, 1066, 478, 273, 202]),
+        ("pilot130", [21, 1618, 768, 345, 410]),
+    ] {
+        let dir = Path::new("results").join(group);
+        let read = |name: &str| -> Value {
+            serde_json::from_slice(&fs::read(dir.join(name)).unwrap()).unwrap()
+        };
+        let pair = &read("comparison.json")["cases"][0];
+        assert_eq!(pair["quiddity"]["outcome"], "fail");
+        assert_eq!(pair["occt"]["outcome"], "timeout");
+        let record = read("record.json");
+        let case = record["cases"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|c| c["id"] == pair["id"])
+            .unwrap();
+        assert_eq!(case["a"]["op"], "union");
+        for (name, centre, axis) in [
+            ("a", [0., 0., 0.], [0., 0., 1.]),
+            ("b", [16., 0., 0.], [0., 1., 0.]),
+        ] {
+            let ring = &case["a"][name];
+            assert_eq!(ring["kind"], "torus");
+            assert_eq!(ring["major"], 10.);
+            assert_eq!(ring["minor"], 3.);
+            assert_eq!(ring["frame"]["origin"], serde_json::json!(centre));
+            assert_eq!(ring["frame"]["z"], serde_json::json!(axis));
+        }
+        assert_eq!(
+            case["checks"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .filter(|c| c["clause"] == "B15" && c["ok"] == false)
+                .count(),
+            2
+        );
+        let mut counts = [0; 5];
+        let mut seen = BTreeSet::new();
+        let csv = fs::read_to_string(dir.join("ring-points.csv")).unwrap();
+        for line in csv.lines().skip(1) {
+            let fields: Vec<_> = line.split(',').collect();
+            let [batch, index, x, y, z, truth, q, occt] = fields[..] else {
+                panic!("{line}")
+            };
+            let index = index.parse::<usize>().unwrap();
+            assert!(index < 4096 && seen.insert((batch, index)));
+            counts[match batch {
+                "global" => 0,
+                "near" => 1,
+                _ => panic!("{batch}"),
+            }] += 1;
+            assert_ne!(q, truth);
+            assert_eq!(occt, truth);
+            if q == "Unknown" {
+                counts[2] += 1;
+            }
+            let [x, y, z] = [x, y, z].map(|v| v.parse::<f64>().unwrap());
+            let d1 = (x.hypot(y) - 10.).hypot(z);
+            let d2 = ((x - 16.).hypot(z) - 10.).hypot(y);
+            // A diagnostic subset only. All disputed points stay in the table.
+            if d1.min(d2) < 2.99 {
+                assert_eq!(truth, "In");
+                counts[match q {
+                    "Out" => 3,
+                    "Unknown" => 4,
+                    _ => panic!("{line}"),
+                }] += 1;
+            }
+            if batch == "global" && index == 1255 {
+                assert_eq!(q, "Out");
+                assert!(d1.min(d2) < 1.76);
+            }
+        }
+        assert!(seen.contains(&("global", 1255)));
+        assert_eq!(counts, expected);
+    }
+}

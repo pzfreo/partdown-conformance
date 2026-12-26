@@ -1,5 +1,27 @@
 # Handover
 
+## Ring diagnostics, 26 December 2026 UTC
+
+[Ring point evidence](results/pilot130/ring-points.md) isolates
+reader faults on both intersections. Quiddity disagreed on 2,718
+of 16,384 queries, including unknown answers. OCCT agreed on all
+2,718 disputed points in direct diagnostic queries. The analytic
+tube-distance check independently identifies 618 outside answers
+and 612 unknowns well inside the union. Preserve both primary
+failures and both secondary volume timeouts. No PartUp fault
+established. No additional benchmark cases run.
+Offline verification passed 52 tests and regenerated the indexes,
+17,476 primary programs and 18 separate Partdown 3 probes.
+
+The latest published [PartUp](https://github.com/pzfreo/partup/releases/tag/v0.2.5)
+and [Quiddity](https://github.com/pzfreo/quiddity/releases/tag/v0.7.3)
+releases at 02:08 UTC are still 0.2.5 and 0.7.3. The Cargo sparse
+index also lists Quiddity 0.7.3. No new release to retest.
+Next inspect [the two wider crease misses](results/pilot99/README.md).
+For Q10 isolate the disputed points within the permitted bounds.
+For Q11 check the reported remote crease against the original
+unmodified surfaces and the saved exports before attributing blame.
+
 ## Cap classification complete, 26 December 2026 UTC
 
 The [near-blend diagnostic](results/pilot90/mass.md#near-blend-follow-up)

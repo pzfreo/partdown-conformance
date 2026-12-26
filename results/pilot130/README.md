@@ -53,3 +53,6 @@ target/release/partdown-corpus run results/pilot130/selection.ids target/p130 --
 target/release/partdown-corpus run results/round130/selection.ids target/exp130 --normals --closest --screw --sweep --sweep-path --cylinder --step-input
 target/release/partdown-corpus second-opinion target/p130 target/secondp130
 ~~~
+
+The [direct point comparison](ring-points.md) isolates reader faults
+on the two ring finishes without altering the original timeouts.
