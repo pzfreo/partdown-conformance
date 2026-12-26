@@ -1,4 +1,6 @@
-# Springcraft publication review
+# Historical mixed-build publication review
+
+See the [frozen sweep](frozen/README.md) for the current result.
 
 **Internal working figures.** The [case ledger](cases.csv) combines selected
 runs on [several builds](releases.md). It cannot establish the score of

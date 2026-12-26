@@ -1,6 +1,11 @@
-# Reviewed Springcraft cases
+# Historical Springcraft case reviews
 
-## Current position
+The [single-build table](../README.md#springcraft-311--26-december-2026)
+and [frozen judge report](frozen/README.md) supersede the mixed-build
+figures below. Keep the historical case index for comparison. See also
+the [previous summary](frozen/mixed-history.md).
+
+## Before the frozen sweep
 
 [All eight crowned bars](../pilots/main1ce7/README.md) passed on 1ce74656, including both earlier PartUp #135 refusals.
 
