@@ -11,6 +11,6 @@ All three mirror joins passed. Count them only in the [family review](../../resu
 All six section pilots missed B35. In the coincident plane group one
 result was open and two returned zero closed curves. All three axial
 cylinder results were open. The [requested cuts](../../results/pilot120/README.md)
-have closed boundaries. Preserve these provisional results separately
-pending a second reader. No compiler diagnosis or section expansion.
+have closed boundaries. The [paired section review](../../results/sections.md)
+retains all six misses. OCCT passed the same six exports.
 All six section builds matched the [stock and STEP hashes](../../results/measurement-inputs.csv).

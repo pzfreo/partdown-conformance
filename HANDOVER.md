@@ -1,5 +1,26 @@
 # Handover
 
+## Section reader comparison, 26 December 2026 UTC
+
+[Section review](results/sections.md) covers 16 IDs. Both oblique box
+pilots and the seven remaining oblique boxes passed. Seven other
+sections missed B35 in Quiddity and passed OCCT on identical STEP files.
+The initial OCCT ledge miss is retained alongside the corrected reading.
+The new [audit](results/section-audit.csv) records three empty results
+and four open results. No points were repaired. The primary marks stand.
+
+3,405 passes (65.27%), 94 PartUp issues, 1,556 B, 85 measurement queries
+pending and 77 under review across both PartUp releases. Raw marks
+3,405 passes, 96 failures, 1,625 unsupported, 85 refusals and six
+timeouts. All 43 section and 28 display requests have standalone stock
+and worker query support. The 3,671 primary program sets include 27
+sections and 28 displays awaiting review. The other 30 pending
+measurements are assembly interference. No compiler attribution,
+full benchmark, CI or push. Reproduce from target/section-pilot116,
+target/section-round116 and target/section-pilot120 or rebuild using
+the commands in results/sections.md. Offline verification passed 69
+tests with two ignored and matched the primary corpus and all 27 v3 probes.
+
 ## All 32 mirror joins, 26 December 2026 UTC
 
 [Mixed nine](pilots/mirror-sections/README.md) gave three mirror passes

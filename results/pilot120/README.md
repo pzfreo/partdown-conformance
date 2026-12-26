@@ -1,5 +1,7 @@
 # Sections on a face, through an axis and near a crest
 
+**Section review** — [Primary and secondary results](../sections.md) supersede the original pilots below.
+
 **Pilot update** — [Six Quiddity section attempts](../../pilots/mirror-sections/README.md) missed B35.
 
 **Update, 26 December** — [Harness measurements pending](../measurements.md) supersedes the original evidence diagnosis for sections, projections, assemblies and displays below.

@@ -150,7 +150,7 @@ reviews](../../../results/README.md) for the missing arguments and
 operations. Rounds 129–135 add four [sewing requests](../../../results/pilot129/README.md),
 one [plate cam](../../../results/pilot132/README.md) and ten
 [gears or inserts](../../../results/pilot133/README.md). The assessed
-total in B was 1,759 before the 26 December review. All 5,217 IDs have a record, including the 3,600
+total in B was 1,759 before the 26 December review. All 5,217 IDs have a record, including the 3,671
 with primary programs. The [placement retests](../placements/README.md) resolved 40 and [harness queries](../../../results/measurements.md) account for 131. The [32 mirror joins](../../../results/pilot86/README.md) also passed. This leaves 1,556 in B.
 
 

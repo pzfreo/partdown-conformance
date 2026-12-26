@@ -76,8 +76,8 @@ Use the following labels when an operation lacks a faithful mapping.
   verdict, a missing manual entry or one compiler rejection proves no
   such limit. Keep unreviewed inputs separate from all three labels.
 * **Harness measurement pending** is an open infrastructure diagnosis.
-  Use it when all requested solids build and the worker lacks a required
-  measurement. Keep the original verdict and track the missing query.
+  Use it when all requested solids build and the harness still owes a reviewed
+  measurement. Keep the original verdict and track the outstanding query.
 * **PartUp issue** means a faithful program is rejected or produces an
   independently verified incorrect result. Save a reproducer, the expected
   behaviour and compiler version. Link the issue where available.

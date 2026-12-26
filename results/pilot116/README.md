@@ -1,5 +1,7 @@
 # Assembly interference, projections and planar sections
 
+**Section review** — [Primary and secondary results](../sections.md) supersede the original pilots below.
+
 **Projection update** — [All 30 projected models](../projections.md) now have primary measurements.
 
 **Update, 26 December** — [Harness measurements pending](../measurements.md) supersedes the original evidence diagnosis for sections, projections, assemblies and displays below.

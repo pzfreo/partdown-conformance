@@ -1,13 +1,13 @@
 # Harness measurements pending
 
-[Projection retests](projections.md) resolved 21 passes and identified nine reader disagreements. The remaining 101 IDs await measurement review, including [six provisional section and display pilots](../pilots/drawings/README.md).
+[Projection retests](projections.md) and [section retests](sections.md) account for 30 primary passes and 16 disagreements. The remaining 85 IDs cover 27 sections, 28 displays and 30 assemblies. The first two queries are available with `--drawings`. Assembly interference is still missing.
 
 On 26 December 2026 UTC we checked all 131 requests against the
 [Springcraft 3.1.1 judge](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/run.rs#L3126-L3185).
 It asks the worker to build solids, then report observations. The original harness
 did not offer these observations. Partdown 2 supplies every input.
 
-| Request | IDs | Builds | Missing Springcraft response |
+| Request | IDs | Builds | Requested Springcraft response |
 |---|---:|---:|---|
 | Sections including coincident, axial and near-crest cuts | 43 | 43 | Curves in the requested plane at the specified tolerance |
 | Projections | 30 | 30 | Visible and hidden curves in the requested view |

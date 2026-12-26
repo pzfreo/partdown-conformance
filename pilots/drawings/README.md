@@ -1,10 +1,8 @@
 # Quiddity drawing measurements, 26 December 2026 UTC
 
+**Update** — The [projection](../../results/projections.md) and [section](../../results/sections.md) reviews supersede those two pilot groups. Display results remain provisional.
 
-**Update** — [Projection family review](../../results/projections.md) supersedes the projection counts below. Section and display results remain provisional.
-These are provisional Partdown 2 measurements with PartUp 0.2.5 and
-Quiddity 0.7.3. The primary [review](../../results/measurements.md)
-retains the original unsupported marks pending review of these retests.
+These are original Partdown 2 measurements with PartUp 0.2.5 and Quiddity 0.7.3.
 Use each ID once. The [initial record](initial.json) is historical.
 
 | Request | [Pilot](pilot.json) | [Expansion](expansion.json) | Still to diagnose |
@@ -13,8 +11,8 @@ Use each ID once. The [initial record](initial.json) is historical.
 | Sections | 2/3 | Held | Sphere returned no section |
 | Display | 2/3 | Held | Sphere mesh failed to converge |
 
-These are 25 passes at 1e-7, ten failures and one refusal. No OCCT
-drawing response yet. No PartUp attribution. All final build input and
+These are 25 passes at 1e-7, ten failures and one refusal. At the time no OCCT
+drawing response was available. No PartUp attribution. All final build input and
 output hashes matched [the stock builds](../../results/measurement-inputs.csv),
 including the final Boolean call for multi-call requests.
 

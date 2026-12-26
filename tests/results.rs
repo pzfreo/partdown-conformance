@@ -28,10 +28,14 @@ fn reviewed_outcomes_match_original_reports() {
         };
         let selection = fs::read_to_string(selection).unwrap();
         let mut latest = BTreeMap::new();
-        if dir.join("retest/record.json").exists() {
+        for kind in ["retest", "sections"] {
+            let retry = dir.join(kind);
+            if !retry.join("record.json").exists() {
+                continue;
+            }
             let repeated: serde_json::Value =
-                serde_json::from_slice(&fs::read(dir.join("retest/record.json")).unwrap()).unwrap();
-            let repeated_ids = fs::read_to_string(dir.join("retest/selection.ids")).unwrap();
+                serde_json::from_slice(&fs::read(retry.join("record.json")).unwrap()).unwrap();
+            let repeated_ids = fs::read_to_string(retry.join("selection.ids")).unwrap();
             let repeated_cases = repeated["cases"].as_array().unwrap();
             assert_eq!(repeated_cases.len(), repeated_ids.lines().count());
             for (id, row) in repeated_ids.lines().zip(repeated_cases) {
@@ -57,7 +61,8 @@ fn reviewed_outcomes_match_original_reports() {
                     assert_eq!(case["outcome"], "unsupported");
                 } else if dir.join("outcomes-before-drawings.csv").is_file() {
                     assert_eq!(case["outcome"], "unsupported");
-                    assert_eq!(case["family"], "projections");
+                    assert!(case["family"] == "projections" || id.starts_with("sections-"));
+                    assert_eq!(case["family"], new["family"]);
                     assert_eq!(case["a"], new["a"]);
                     assert_eq!(case["test"], new["test"]);
                     assert!(fs::read_to_string(dir.join("outcomes-before-drawings.csv")).unwrap().lines().any(|l| l==format!("{id},unsupported,Harness measurement pending,../measurements.md")));
@@ -2539,7 +2544,7 @@ fn supplied_measurement_stock_and_chain_exports_are_pinned() {
     for row in include_str!("../results/cases.csv").lines().skip(1) {
         let fields: Vec<_> = row.split(',').collect();
         let id = fields[0];
-        if fields[8] == "projections" {
+        if matches!(fields[9], "project" | "section" | "display") {
             assert!(fields[11].is_empty());
             counts[0] += 1;
         } else if fields[4] == "Harness measurement pending" {
@@ -2678,4 +2683,59 @@ fn projection_misses_have_independent_marks_on_the_same_bytes() {
                 .any(|s| s.starts_with(&format!("{id},a,")) && s.ends_with(hash))
         );
     }
+}
+
+#[test]
+fn section_controls_match_recorded_export_hashes_and_judge_closure() {
+    let mut ids = BTreeSet::new();
+    let mut counts = [0; 3];
+    for row in include_str!("../results/section-audit.csv").lines().skip(1) {
+        let cols: Vec<_> = row.split(',').collect();
+        let (id, hash) = (cols[0], cols[1]);
+        assert!(ids.insert(id));
+        assert!(
+            include_str!("../results/measurement-inputs.csv")
+                .lines()
+                .any(|r| r.starts_with(&format!("{id},a,")) && r.ends_with(hash))
+        );
+        let case = include_str!("../results/cases.csv")
+            .lines()
+            .find(|r| r.split(',').next() == Some(id))
+            .unwrap();
+        let fields: Vec<_> = case.split(',').collect();
+        let path = fields[5].strip_suffix("sections/record.json").unwrap();
+        match cols[5] {
+            "1" => {
+                assert_eq!(fields[3], "pass");
+                counts[0] += 1;
+                continue;
+            }
+            "0" => {
+                assert_eq!(cols[4], "0");
+                counts[1] += 1;
+            }
+            "open" => {
+                assert!(cols[8].parse::<usize>().unwrap() > 0);
+                assert!(cols[9].parse::<f64>().unwrap() > brep_conformance::run::SAME);
+                counts[2] += 1;
+            }
+            _ => panic!("unexpected section {id}"),
+        }
+        assert_eq!(fields[3], "fail");
+        let pairs: serde_json::Value = serde_json::from_slice(
+            &fs::read(format!("results/{path}sections/comparison.json")).unwrap(),
+        )
+        .unwrap();
+        let pair = pairs["cases"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|c| c["id"] == id)
+            .unwrap();
+        assert_eq!(pair["exports"]["0001"]["sha256"], hash);
+        assert_eq!(pair["quiddity"]["outcome"], "fail");
+        assert_eq!(pair["occt"]["result"], "1e-7");
+        assert_eq!(pair["marks_differ"], true);
+    }
+    assert_eq!(counts, [9, 3, 4]);
 }

@@ -258,7 +258,7 @@ impl Entry {
             return Ok(());
         }
         // run_section, run_projection and run_display all pass c.a to made().
-        // Only projection has completed a family review of its query.
+        // Query support is separate from the outcome of measurement review.
         for (active, query) in [
             (x.section.is_some(), "section"),
             (x.drawing.is_some(), "project"),
@@ -268,10 +268,7 @@ impl Entry {
                 self.request = query.into();
                 self.shape(&mut d, &c.a, true)?;
                 self.add("a", d);
-                if x.drawing.is_some() {
-                    return Ok(());
-                }
-                return Err(format!("harness lacks {query} measurement"));
+                return Ok(());
             }
         }
         if x.split.is_some() {

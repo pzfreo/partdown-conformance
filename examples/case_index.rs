@@ -23,7 +23,7 @@ fn main() {
         }
         let group = dir.strip_prefix("results").unwrap().display();
         let mut marks = BTreeMap::new();
-        for file in ["record.json", "retest/record.json"] {
+        for file in ["record.json", "retest/record.json", "sections/record.json"] {
             if !dir.join(file).exists() {
                 continue;
             }
@@ -44,7 +44,7 @@ fn main() {
                         case["outcome"].as_str().unwrap().to_owned(),
                     ),
                 );
-                assert_eq!(old.is_some(), file.starts_with("retest/"), "{id}");
+                assert_eq!(old.is_some(), file != "record.json", "{id}");
             }
         }
         let reviews = fs::read_to_string(dir.join("outcomes.csv")).unwrap();
