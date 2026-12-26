@@ -55,6 +55,13 @@ fn reviewed_outcomes_match_original_reports() {
             if let Some(new) = latest.remove(id) {
                 if dir.ends_with("round8") {
                     assert_eq!(case["outcome"], "unsupported");
+                } else if dir.join("outcomes-before-drawings.csv").is_file() {
+                    assert_eq!(case["outcome"], "unsupported");
+                    assert_eq!(case["family"], "projections");
+                    assert_eq!(case["a"], new["a"]);
+                    assert_eq!(case["test"], new["test"]);
+                    assert!(fs::read_to_string(dir.join("outcomes-before-drawings.csv")).unwrap().lines().any(|l| l==format!("{id},unsupported,Harness measurement pending,../measurements.md")));
+                    assert_eq!(row[2], if new["outcome"] == "pass" { "Pass" } else { "" });
                 } else if dir.join("outcomes-before-placement.csv").is_file() {
                     assert_eq!(case["outcome"], "unsupported");
                     assert_eq!(new["family"], case["family"]);
@@ -2531,7 +2538,10 @@ fn supplied_measurement_stock_and_chain_exports_are_pinned() {
     for row in include_str!("../results/cases.csv").lines().skip(1) {
         let fields: Vec<_> = row.split(',').collect();
         let id = fields[0];
-        if fields[4] == "Harness measurement pending" {
+        if fields[8] == "projections" {
+            assert!(fields[11].is_empty());
+            counts[0] += 1;
+        } else if fields[4] == "Harness measurement pending" {
             assert!(fields[11].starts_with("harness lacks "));
             counts[0] += 1;
         } else if matches!(
@@ -2620,4 +2630,51 @@ fn drawing_pilots_are_separate_and_preserve_judge_marks() {
             .count(),
         30
     );
+}
+
+#[test]
+fn projection_misses_have_independent_marks_on_the_same_bytes() {
+    let base = Path::new("results/round116/retest");
+    let read = |f: &str| -> serde_json::Value {
+        serde_json::from_slice(&fs::read(base.join(f)).unwrap()).unwrap()
+    };
+    let primary = read("record.json");
+    let secondary = read("occt.json");
+    let pairs = read("comparison.json");
+    assert_eq!(
+        primary,
+        serde_json::from_str::<serde_json::Value>(include_str!(
+            "../pilots/drawings/expansion.json"
+        ))
+        .unwrap()
+    );
+    let failures: Vec<_> = primary["cases"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|c| c["outcome"] == "fail")
+        .collect();
+    assert_eq!(failures.len(), 9);
+    assert_eq!(secondary["cases"].as_array().unwrap().len(), 9);
+    assert_eq!(pairs["cases"].as_array().unwrap().len(), 9);
+    for (i, c) in failures.iter().enumerate() {
+        let pair = &pairs["cases"][i];
+        let other = &secondary["cases"][i];
+        let id = c["id"].as_str().unwrap();
+        assert_eq!(pair["id"], id);
+        assert_eq!(other["id"], id);
+        assert_eq!(other["a"], c["a"]);
+        assert_eq!(other["result"], "1e-7");
+        assert_eq!(pair["marks_differ"], true);
+        assert_eq!(pair["quiddity"]["why"], c["why"]);
+        assert_eq!(pair["occt"]["outcome"], "pass");
+        let exports = pair["exports"].as_object().unwrap();
+        let last = exports.keys().max().unwrap();
+        let hash = exports[last]["sha256"].as_str().unwrap();
+        assert!(
+            include_str!("../results/measurement-inputs.csv")
+                .lines()
+                .any(|s| s.starts_with(&format!("{id},a,")) && s.ends_with(hash))
+        );
+    }
 }

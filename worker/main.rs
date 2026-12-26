@@ -680,6 +680,9 @@ impl Kernel for Compiler {
         if self.screw {
             ops.push("screw".into());
         }
+        if self.drawings && self.secondary.is_some() {
+            ops.push("project".into());
+        }
         if self.drawings && self.secondary.is_none() {
             ops.extend(["section", "project", "display"].map(String::from));
         }
@@ -770,6 +773,15 @@ impl Kernel for Compiler {
         s.export.drawing(self.drawings, t)?.section_lines(o, n)
     }
     fn project(&mut self, s: &Solid, d: Point, t: f64) -> R<brep_protocol::Projection> {
+        if self.drawings
+            && let Export::Occt { file, .. } = &s.export
+        {
+            let [x, y, z] = d.map(|v| -v);
+            let ([u, v, w], _) = brep_protocol::view_axes(d);
+            let (visible, hidden) =
+                file.query(&format!("project {x} {y} {z} {u} {v} {w} {}", t / 10.0))?;
+            return Ok(brep_protocol::Projection::new(visible, hidden));
+        }
         s.export.drawing(self.drawings, t)?.projection_lines(d)
     }
     fn display(&mut self, s: &Solid, t: f64) -> R<brep_protocol::Display> {

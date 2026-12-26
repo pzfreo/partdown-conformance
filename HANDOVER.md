@@ -1,5 +1,21 @@
 # Handover
 
+## Projection review, 26 December 2026 UTC
+
+[Three pilots and 27 follow-ups](results/projections.md) gave 21 primary
+passes. All nine Quiddity misses passed B38 with OCCT 7.8.1 using the
+identical saved exports. Reader disagreements stay under review. The
+OCCT helper now reads hidden-line intervals with TKHLR. No PartUp issue.
+The earlier mixed pilot overlaps these cases. Only four section/display
+passes from it remain provisional. Local archives are target/draw-p116,
+target/draw-r116 and target/draw-r116-occt.
+
+Current mixed-release totals are 3,364 passes (64.48%), 94 PartUp issues,
+1,588 B, 101 pending measurements, 70 under review. Raw marks 3,364
+pass, 89 fail, 1,673 unsupported, 85 refused and six timeouts. Primary
+program sets cover 3,568 IDs. Offline verification ran 68 tests with two
+ignored. No full benchmark, CI or push.
+
 ## Drawing measurements, 26 December 2026 UTC
 
 [Provisional results](pilots/drawings/README.md) cover the nine pilots

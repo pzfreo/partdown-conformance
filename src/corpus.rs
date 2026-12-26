@@ -249,7 +249,7 @@ impl Entry {
             return Ok(());
         }
         // run_section, run_projection and run_display all pass c.a to made().
-        // Supply the stock even though the reader lacks the subsequent query.
+        // Only projection has completed a family review of its query.
         for (active, query) in [
             (x.section.is_some(), "section"),
             (x.drawing.is_some(), "project"),
@@ -259,6 +259,9 @@ impl Entry {
                 self.request = query.into();
                 self.shape(&mut d, &c.a, true)?;
                 self.add("a", d);
+                if x.drawing.is_some() {
+                    return Ok(());
+                }
                 return Err(format!("harness lacks {query} measurement"));
             }
         }

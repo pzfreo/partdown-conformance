@@ -1,6 +1,6 @@
 # Harness measurements pending
 
-[Provisional drawing retests](../pilots/drawings/README.md) cover 36 IDs. Keep the 25 pilot and expansion passes separate until review.
+[Projection retests](projections.md) resolved 21 passes and identified nine reader disagreements. The remaining 101 IDs await measurement review, including [six provisional section and display pilots](../pilots/drawings/README.md).
 
 On 26 December 2026 UTC we checked all 131 requests against the
 [Springcraft 3.1.1 judge](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/run.rs#L3126-L3185).

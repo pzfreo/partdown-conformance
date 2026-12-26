@@ -1,5 +1,7 @@
 # Quiddity drawing measurements, 26 December 2026 UTC
 
+
+**Update** — [Projection family review](../../results/projections.md) supersedes the projection counts below. Section and display results remain provisional.
 These are provisional Partdown 2 measurements with PartUp 0.2.5 and
 Quiddity 0.7.3. The primary [review](../../results/measurements.md)
 retains the original unsupported marks pending review of these retests.

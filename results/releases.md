@@ -5,9 +5,10 @@ Each [case](cases.csv) contributes once to the first table. Retests replace earl
 | Family | Partdown | Worker | Selection | IDs | Raw pass | Fail | Refused | Unsupported | Timeout | Reviewed pass | PartUp issue | B | Pending | Harness | Also tried v3 |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | All families | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 2274 | 1932 | 3 | 0 | 339 | 0 | 1932 | 0 | 339 | 3 | 0 | 3 |
-| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 2599 | 1123 | 53 | 56 | 1361 | 6 | 1123 | 65 | 1222 | 58 | 131 | 24 |
+| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 2569 | 1123 | 53 | 56 | 1331 | 6 | 1123 | 65 | 1222 | 58 | 101 | 24 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | normal queries enabled | 56 | 32 | 24 | 0 | 0 | 0 | 32 | 0 | 24 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | placement enabled | 43 | 40 | 0 | 0 | 3 | 0 | 40 | 0 | 3 | 0 | 0 | 0 |
+| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | projection enabled | 30 | 21 | 9 | 0 | 0 | 0 | 21 | 0 | 0 | 9 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | retest | 245 | 216 | 0 | 29 | 0 | 0 | 216 | 29 | 0 | 0 | 0 | 0 |
 
 B means the public evidence leaves the question open. The [review](README.md) explains the loft failures held in B and the compiler issues with raw unsupported marks.
@@ -404,7 +405,7 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | plane-along-tilted-hole | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 3 | 3 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
 | post-in-a-corner-round | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | post-on-a-ball | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 16 | 16 | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 0 | 0 |
-| projections | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 30 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 | 0 | 30 | 0 |
+| projections | 2 | partup 0.2.5 / Quiddity 0.7.3 | projection enabled | 30 | 21 | 9 | 0 | 0 | 0 | 21 | 0 | 0 | 9 | 0 | 0 |
 | puck-shells-past-rounds | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 5 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 5 | 0 | 0 | 0 |
 | puck-shells-within-rounds | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 5 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 5 | 0 | 0 | 0 |
 | random-chains | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 35 | 34 | 1 | 0 | 0 | 0 | 34 | 0 | 0 | 1 | 0 | 0 |

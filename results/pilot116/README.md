@@ -1,5 +1,7 @@
 # Assembly interference, projections and planar sections
 
+**Projection update** — [All 30 projected models](../projections.md) now have primary measurements.
+
 **Update, 26 December** — [Harness measurements pending](../measurements.md) supersedes the original evidence diagnosis for sections, projections, assemblies and displays below.
 
 The [assembly judge](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/run.rs#L3872-L3948) needs both shared volume and gap

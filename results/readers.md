@@ -8,7 +8,7 @@ Each row uses the [current primary record](cases.csv) and its paired replay. The
 | B - No public evidence either way | fail | fail | None | 23 |
 | PartUp issue | fail | fail | Reason | 1 |
 | Under review | fail | fail | Reason | 13 |
-| Under review | fail | pass | Mark | 32 |
+| Under review | fail | pass | Mark | 41 |
 | Under review | fail | timeout | Mark | 10 |
 | Under review | timeout | timeout | Reason | 6 |
 
@@ -79,6 +79,15 @@ Difference lists the first discrepancy in mark, headline reason or check verdict
 | [lofts-smooth-f6be9e0065ebd187](pilot44/joins/lofts-smooth-f6be9e0065ebd187.json) | B - No public evidence either way | fail | fail | None | [Both reasons and hashes](pilot44/retest/comparison.json) |
 | [near-coincident-boxes-606d4cb2c19f1ee5](round2/boxes.md) | Under review | fail | fail | Reason | [Both reasons and hashes](round2/comparison.json) |
 | [near-coincident-boxes-e35f8199cf77a812](round2/boxes.md) | Under review | fail | fail | Reason | [Both reasons and hashes](round2/comparison.json) |
+| [projections-42b538890cf4f4dd](round116/../projections.md) | Under review | fail | pass | Mark | [Both reasons and hashes](round116/retest/comparison.json) |
+| [projections-578aa4368d48c92d](round116/../projections.md) | Under review | fail | pass | Mark | [Both reasons and hashes](round116/retest/comparison.json) |
+| [projections-6197805224e36d63](round116/../projections.md) | Under review | fail | pass | Mark | [Both reasons and hashes](round116/retest/comparison.json) |
+| [projections-860b94fd7a91290c](round116/../projections.md) | Under review | fail | pass | Mark | [Both reasons and hashes](round116/retest/comparison.json) |
+| [projections-93ad2773044e88ce](round116/../projections.md) | Under review | fail | pass | Mark | [Both reasons and hashes](round116/retest/comparison.json) |
+| [projections-a6c6e9c5714670d5](round116/../projections.md) | Under review | fail | pass | Mark | [Both reasons and hashes](round116/retest/comparison.json) |
+| [projections-b302671a259260c7](round116/../projections.md) | Under review | fail | pass | Mark | [Both reasons and hashes](round116/retest/comparison.json) |
+| [projections-b34af6d3cf1c35e4](round116/../projections.md) | Under review | fail | pass | Mark | [Both reasons and hashes](round116/retest/comparison.json) |
+| [projections-c062358650649f6f](round116/../projections.md) | Under review | fail | pass | Mark | [Both reasons and hashes](round116/retest/comparison.json) |
 | [random-chains-0e59080274b93a96](round8/../chain-points.md) | Under review | fail | pass | Mark | [Both reasons and hashes](round8/comparison.json) |
 | [spheroids-114a4a0af73bbe38](pilot90/../pilot90/mass.md) | Under review | fail | pass | Mark | [Both reasons and hashes](pilot90/comparison.json) |
 | [spheroids-2046dd0e32e52398](round90/../pilot90/mass.md) | Under review | fail | fail | Reason | [Both reasons and hashes](round90/comparison.json) |

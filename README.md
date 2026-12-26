@@ -11,9 +11,9 @@ different releases. None of those results carry over.
 
 | Case status | IDs |
 |---|---:|
-| Primary Partdown programs supplied | 3,538 |
+| Primary Partdown programs supplied | 3,568 |
 | Partial translation awaiting evidence | 850 |
-| All stock built, harness measurement pending | 131 |
+| All stock built, harness measurement pending | 101 |
 | No program supplied | 698 |
 | Total | 5,217 |
 
@@ -26,10 +26,10 @@ Another 16 [STEP fixtures](results/pilot129/README.md) passed, including
 two permitted refusals.
 
 [Reviewed outcomes](results/README.md) follow the [case review rules](AGENTS.md#case-outcomes).
-Of the [5,217 assessed cases](results/cases.csv), 3,343 passed review, 94 reproduce seven
-PartUp issues and 1,588 have [insufficient evidence](evidence/discovery/syntax-audit/README.md). Another 131 await
-[harness measurements](results/measurements.md). Sixty-one
-remain under investigation, including [24 spheroid and cap misses](results/pilot90/mass.md).
+Of the [5,217 assessed cases](results/cases.csv), 3,364 passed review, 94 reproduce seven
+PartUp issues and 1,588 have [insufficient evidence](evidence/discovery/syntax-audit/README.md). Another 101 await
+[harness measurements](results/measurements.md). Seventy
+remain under investigation, including [nine projection disagreements](results/projections.md) and [24 spheroid and cap misses](results/pilot90/mass.md).
 [Family counts](results/families.csv)
 combine the latest evidence per ID across 0.2.4 and 0.2.5. The [0.2.5 verification](results/partup-025.md)
 covers 245 previous compiler issues. Rounds 34–135 add 2,672 new cases

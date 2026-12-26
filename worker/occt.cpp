@@ -1,5 +1,9 @@
 // Optional read-only OCCT measurement process. Receives only exported STEP
 // filenames and measurement queries. No source, expected values or case IDs.
+#include <HLRBRep_Algo.hxx>
+#include <HLRBRep_Data.hxx>
+#include <HLRAlgo_EdgeIterator.hxx>
+#include <cmath>
 #include <BRepBndLib.hxx>
 #include <BRepClass_FaceClassifier.hxx>
 #include <BRep_Tool.hxx>
@@ -53,10 +57,76 @@ static gp_Pnt point(std::istream& in) {
     return gp_Pnt(x,y,z);
 }
 
+// Read the visibility intervals directly. No projected B-rep is built.
+static void drawing(const TopoDS_Shape& s, std::istream& in, std::ostream& out) {
+    const gp_Dir toward(point(in).XYZ());
+    const gp_Dir across(point(in).XYZ());
+    double tolerance;
+    require(bool(in >> tolerance) && tolerance > 0);
+    const HLRAlgo_Projector view(gp_Ax2(gp::Origin(), toward, across));
+    Handle(HLRBRep_Algo) algo = new HLRBRep_Algo;
+    algo->Projector(view);
+    algo->Add(s);
+    algo->Update();
+    algo->Hide();
+    const auto data = algo->DataStructure();
+    out << '[';
+    for (bool visible : {true, false}) {
+        if (!visible) out << ',';
+        out << '[';
+        bool first = true;
+        for (int i = 1; i <= data->NbEdges(); ++i) {
+            auto& edge = data->EDataArray()(i);
+            if (edge.Vertical() || edge.RgNLine()) continue;
+            const auto& curve = edge.Geometry().GetCurve();
+            HLRAlgo_EdgeIterator it;
+            if (visible) it.InitVisible(edge.Status());
+            else it.InitHidden(edge.Status());
+            while (visible ? it.MoreVisible() : it.MoreHidden()) {
+                double a, b;
+                float ta, tb;
+                if (visible) {
+                    it.Visible(a, ta, b, tb);
+                    it.NextVisible();
+                } else {
+                    it.Hidden(a, ta, b, tb);
+                    it.NextHidden();
+                }
+                // Orthographic projection cannot increase chordal error.
+                // For a conic bound |C''| by the larger radius.
+                double radius = 0;
+                switch (curve.GetType()) {
+                    case GeomAbs_Line: break;
+                    case GeomAbs_Circle: radius = curve.Circle().Radius(); break;
+                    case GeomAbs_Ellipse: radius = curve.Ellipse().MajorRadius(); break;
+                    default: throw std::runtime_error("unsupported drawing curve");
+                }
+                const double count = std::ceil(std::abs(b-a)*std::sqrt(radius/(8*tolerance)));
+                require(count <= 1000000);
+                const int n = std::max(1, int(count));
+                if (!first) out << ',';
+                first = false;
+                out << '[';
+                for (int j = 0; j <= n; ++j) {
+                    gp_Pnt2d p;
+                    view.Project(curve.Value(a + (b-a)*j/n), p);
+                    if (j) out << ',';
+                    out << '[' << p.X() << ',' << p.Y() << ']';
+                }
+                out << ']';
+            }
+        }
+        out << ']';
+    }
+    out << ']';
+}
+
 static void measure(const TopoDS_Shape& s, std::istream& in, std::ostream& out) {
     std::string op;
     in >> op;
-    if (op == "load_trace") {
+    if (op == "project") {
+        drawing(s, in, out);
+    } else if (op == "load_trace") {
         // Diagnostic handshake after read_export, before validity or mass queries.
         out << "true";
     } else if (op == "check") {
