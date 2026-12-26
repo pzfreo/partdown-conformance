@@ -116,6 +116,14 @@ fn run_cli(ids: &str, dir: &Path, opts: &[String]) -> ResultBox<()> {
     if !exe.is_file() {
         return Err("build the worker with cargo build --locked --release --bins".into());
     }
+    if let Some(old) = replay {
+        for label in ["calibration", "session-1"] {
+            let recording = partdown_corpus::recording::Recording::open(&old.join(label))?;
+            recording
+                .check_profile_mode(raw_profiles)
+                .map_err(|reason| format!("{label}: {reason}"))?;
+        }
+    }
     let all = selected_cases(ids)?;
     let order = all
         .iter()

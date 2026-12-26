@@ -1,0 +1,257 @@
+{
+  "calibration_ms": 179.88172699999998,
+  "cases": [
+    {
+      "a": {
+        "a": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "sphere",
+          "radius": 6.6024252921407856
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              0.001,
+              -0.40265322953230986,
+              1.9807275876422357
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            1.9125473735924863,
+            1.9125473735924863,
+            8.003136902125677
+          ]
+        },
+        "kind": "boolean",
+        "op": "union"
+      },
+      "asset": "d040d0076f0dc554",
+      "asset_step": true,
+      "b": {
+        "a": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "sphere",
+          "radius": 6.6024252921407856
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              0.001,
+              -0.40265322953230986,
+              1.9807275876422357
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            1.9125473735924863,
+            1.9125473735924863,
+            8.003136902125677
+          ]
+        },
+        "kind": "boolean",
+        "op": "union"
+      },
+      "checks": [
+        {
+          "clause": "B1",
+          "counts": [
+            {
+              "count": "checker issues",
+              "got": 0,
+              "most": 0
+            }
+          ],
+          "detail": "0 checker issues, 0 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B14",
+          "counts": [],
+          "detail": "volume 1218.495214056 against 1218.495214056: off by -2.274e-13; area 574.862413311 against 574.862413310: off by 4.302e-10; volume off by -2.274e-13 of 5.761e-4 mm³ allowed; area off by 4.302e-10 of 5.749e-4 mm² allowed",
+          "measures": [
+            {
+              "bound": 0.0005760809085245184,
+              "error": -2.2737367544323206e-13,
+              "measure": "volume",
+              "unit": "mm³"
+            },
+            {
+              "bound": 0.0005748634133104629,
+              "error": 4.3019099393859506e-10,
+              "measure": "area",
+              "unit": "mm²"
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        },
+        {
+          "clause": "B15",
+          "counts": [
+            {
+              "count": "sample points placed wrongly",
+              "got": 0,
+              "most": 1
+            }
+          ],
+          "detail": "0 of 4096 sample points placed differently; 0 sample points placed wrongly, 1 allowed",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": true,
+      "family": "blend-post-foot-on-a-ball-by-kind",
+      "id": "blend-post-foot-on-a-ball-by-kind-75159f3abe7c87fa",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 48.186284,
+          "op": "base",
+          "outcome": "done"
+        },
+        {
+          "ms": 30.008875,
+          "op": "1 fillet_radii",
+          "outcome": "done"
+        }
+      ],
+      "outcome": "pass",
+      "result": "1e-7",
+      "step_ms": null,
+      "steps": 1,
+      "test": "fillets/posts-on-a-ball",
+      "time_ms": 78.195159
+    }
+  ],
+  "contract": "3.1.1",
+  "environment": {
+    "arch": "x86_64",
+    "cores": 4,
+    "os": "linux",
+    "threads": 1
+  },
+  "format": 1,
+  "kernel": {
+    "configuration": "Compiler benchmark, independent STEP measurements. 1e-7 mm is the judge target. PartUp CLI defaults, internal tolerance unknown. STEP input enabled: true",
+    "name": "Partdown 2 / PartUp CLI / Quiddity",
+    "tolerance": 1e-7,
+    "version": "partup 0.2.6 / Quiddity 0.7.3"
+  },
+  "stand_ins": {
+    "box": "extrude",
+    "cone": "revolve",
+    "sphere": "revolve",
+    "torus": "revolve"
+  },
+  "started_unix": 1798281882,
+  "suite": "3.1.1",
+  "time_limit_ms": 60000.0,
+  "tolerance": 1e-7,
+  "unix": 1798281885,
+  "unsupported": [
+    "box",
+    "sphere",
+    "torus",
+    "cone",
+    "slab",
+    "union_all",
+    "difference_all",
+    "fillet_variable",
+    "fillet_conic",
+    "fillet_g2",
+    "fillet_setback",
+    "fillet_setback_g2",
+    "fillet_faces",
+    "full_round",
+    "chamfer_two",
+    "chamfer_distances",
+    "offset",
+    "delete_faces",
+    "move_faces",
+    "thicken",
+    "draft",
+    "sew",
+    "distance",
+    "betti",
+    "section_area",
+    "mesh",
+    "affine"
+  ],
+  "wall_ms": 3189.912749
+}

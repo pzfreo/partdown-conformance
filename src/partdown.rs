@@ -20,6 +20,51 @@ pub fn check_raw_profile(p: &Primitive) -> Result<()> {
     Ok(())
 }
 
+// Region subtraction clips holes at the outer wire. A point outside
+// even Springcraft's conservative outer bounds cannot survive that
+// translation. This is a necessary condition, not a validity oracle.
+fn region_outer(profile: &Profile) -> Result<Option<usize>> {
+    match profile.loops.len() {
+        0 => return Err("empty sketch".into()),
+        1 => return Ok(None),
+        _ => (),
+    }
+    // Springcraft can list clockwise circular holes before the outer wire.
+    let outer = profile
+        .loops
+        .iter()
+        .position(|wire| !matches!(wire.as_slice(), [Seg::Arc { sweep, .. }] if *sweep == -TAU))
+        .ok_or("no outer loop for circular holes")?;
+    let (lo, hi) = Profile {
+        loops: vec![profile.loops[outer].clone()],
+    }
+    .bounds();
+    let outside = |p: &[f64; 2]| (0..2).any(|i| p[i] < lo[i] || p[i] > hi[i]);
+    for (index, segments) in profile.loops.iter().enumerate() {
+        if index == outer {
+            continue;
+        }
+        let clipped = segments.iter().any(|s| match s {
+            // Compare centres to keep tangent inputs expressed as lo + r.
+            Seg::Arc {
+                center,
+                radius,
+                sweep,
+                ..
+            } if sweep.abs() == TAU => {
+                (0..2).any(|i| center[i] < lo[i] + radius || center[i] > hi[i] - radius)
+            }
+            // Control points may lie outside even when the curve does not.
+            Seg::Line { a, b } | Seg::Conic { a, b, .. } => outside(a) || outside(b),
+            _ => false,
+        });
+        if clipped {
+            return Err("raw multi-loop constructor input".into());
+        }
+    }
+    Ok(Some(outer))
+}
+
 fn vector<const N: usize>(v: [f64; N]) -> String {
     format!("[{}]", v.map(|x| x.to_string()).join(", "))
 }
@@ -385,9 +430,35 @@ fn wire(segs: &[Seg]) -> Result<String> {
             Seg::Arc { sweep, .. } if sweep.abs() < TAU && *sweep != 0. => (),
             Seg::Arc { .. } => return Err("arc sweep cannot be preserved".into()),
             Seg::Gn { .. } => return Err("Gn curve".into()),
+            // The documented three-sample parabolic arch applies to
+            // equal chords. Weight one makes the conic polynomial.
+            Seg::Conic { a, apex, b, w }
+                if *w == 1.
+                    && a != b
+                    && (0..2).any(|j| {
+                        a[j] == b[j] && apex[j] != a[j] && 2. * apex[1 - j] == a[1 - j] + b[1 - j]
+                    }) =>
+            {
+                ()
+            }
             Seg::Conic { .. } => return Err("rational conic".into()),
             Seg::Spline(_) => return Err("periodic control spline".into()),
             _ => return Err("unknown curve".into()),
+        }
+    }
+    // A polygon lists each visit to a vertex explicitly. Keep a point
+    // contact in one ordered loop, without splitting it into regions.
+    if segs.len() >= 3 && segs.iter().enumerate().all(|(i, seg)| {
+        matches!((seg, &segs[(i + 1) % segs.len()]),
+            (Seg::Line { a, b }, Seg::Line { a: next, .. }) if a != b && b == next)
+    }) {
+        let vertices: Vec<_> = segs.iter().map(|seg| match seg {
+            Seg::Line { a, .. } => *a,
+            _ => unreachable!(),
+        }).collect();
+        if vertices.iter().enumerate().any(|(i, a)| vertices[..i].contains(a)) {
+            let points = vertices.into_iter().map(vector).collect::<Vec<_>>().join(", ");
+            return Ok(format!("polygon([{points}])"));
         }
     }
     let first = segs.first().ok_or("empty loop")?;
@@ -422,6 +493,15 @@ fn wire(segs: &[Seg]) -> Result<String> {
                 items.push(format!("line({})", vector(*b)))
             }
             Seg::Line { .. } => (),
+            Seg::Conic { b, .. } => {
+                // The first station is the path's current point. Pass
+                // the exact midpoint of the quadratic, never its pole.
+                items.push(format!(
+                    "spline([{}, {}])",
+                    vector(seg.eval(0.5).0),
+                    vector(*b)
+                ));
+            }
             Seg::Arc { center, sweep, .. } => {
                 let end = match segs.get(i + 1) {
                     Some(Seg::Line { a, .. }) => *a,
@@ -529,6 +609,7 @@ impl Document {
         h: f64,
         index: usize,
     ) -> Result<String> {
+        let outer = region_outer(profile)?;
         let name = format!("plan{}_{}", self.count, index);
         // Springcraft meridians have local axes X,Z. For lofts leave the
         // section translation as a Partdown expression, in the given frame.
@@ -550,26 +631,14 @@ impl Document {
             )
         };
         writeln!(self.body, "  sketch {name} on {plane} {{").unwrap();
-        if profile.loops.is_empty() {
-            return Err("empty sketch".into());
-        }
         let mut names = Vec::new();
         for (i, segments) in profile.loops.iter().enumerate() {
             let id = format!("loop{}_{}_{}", self.count, index, i);
             writeln!(self.body, "    {id} = {}", wire(segments)?).unwrap();
             names.push(id);
         }
-        if names.len() > 1 {
-            // Springcraft may list clockwise circular holes before the
-            // outer wire in loft sections. Move only the minuend in the
-            // expression, preserving every sketch and the order of holes.
-            let outer = profile
-                .loops
-                .iter()
-                .position(
-                    |wire| !matches!(wire.as_slice(), [Seg::Arc { sweep, .. }] if *sweep == -TAU),
-                )
-                .ok_or("no outer loop for circular holes")?;
+        if let Some(outer) = outer {
+            // Move only the minuend, preserving the order of holes.
             names[..=outer].rotate_right(1);
             writeln!(
                 self.body,
@@ -590,6 +659,33 @@ impl Document {
             names.push(self.sketch(profile, frame, false, *h, i)?);
         }
         Ok(self.feature(format!("loft([{}])", names.join(", "))))
+    }
+
+    // Springcraft names a translated pattern as a union_all. Encode a
+    // single additive feature with explicit world offsets, never a series
+    // of binary unions. With the seed at zero the offsets are input data.
+    pub fn translated_union(&mut self, tools: &[Primitive]) -> Result<String> {
+        let unsupported = "no direct union_all mapping";
+        let Some(Primitive::Extrude { frame, profile, height }) = tools.first() else {
+            return Err(unsupported.into());
+        };
+        if tools.len() < 2 || frame.origin != [0.; 3] {
+            return Err(unsupported.into());
+        }
+        let mut offsets = Vec::new();
+        for (i, tool) in tools.iter().enumerate() {
+            let Primitive::Extrude { frame: f, profile: p, height: h } = tool else {
+                return Err(unsupported.into());
+            };
+            if p != profile || h != height || f.x != frame.x || f.y != frame.y || f.z != frame.z
+                || tools[..i].iter().any(|previous| previous.frame().origin == f.origin)
+            {
+                return Err(unsupported.into());
+            }
+            offsets.push(vector(f.origin));
+        }
+        let seed = self.direct(&tools[0])?;
+        Ok(self.feature(format!("repeat({seed}, at: [{}])", offsets.join(", "))))
     }
 
     pub fn direct(&mut self, p: &Primitive) -> Result<String> {
@@ -827,14 +923,24 @@ impl Document {
         let w = vertices[1][0];
         let h = vertices.last().unwrap()[1];
         let t = vertices[2][1];
+        let s = vertices[3][0];
         let candidates = if vertices == [[0., 0.], [w, 0.], [w, h], [0., h]] && w > 0. && h > 0. {
             vec![(0, h), (1, w), (2, h), (3, w)]
-        } else if vertices == [[0., 0.], [w, 0.], [w, t], [t, t], [t, h], [0., h]]
-            && w > t
+        } else if vertices == [[0., 0.], [w, 0.], [w, t], [s, t], [s, h], [0., h]]
+            && w > s
+            && s > 0.
             && h > t
             && t > 0.
         {
-            vec![(3, t)]
+            // The original sketch also covers the full strip above the
+            // lower shelf when the high wall is recessed flush with it.
+            if s == t {
+                vec![(3, t)]
+            } else if f.size == t - h {
+                vec![(4, h)]
+            } else {
+                return Err(missing());
+            }
         } else {
             return Err(missing());
         };
@@ -863,6 +969,14 @@ impl Document {
                 })?;
                 let witness = if *frame == local {
                     vector(*point)
+                } else if frame.origin == [0.; 3]
+                    && frame.x == [1., 0., 0.]
+                    && frame.y == [0., 0., 1.]
+                    && frame.z == [0., -1., 0.]
+                {
+                    // Input XZ basis. Preserve the original components without
+                    // writing out all nine terms of a signed permutation.
+                    format!("[{}, {}, 0 - ({})]", point[0], point[2], point[1])
                 } else {
                     let coordinates = [frame.x, frame.y, frame.z].map(|axis| {
                         [0, 1, 2]
@@ -882,7 +996,39 @@ impl Document {
         Err(missing())
     }
 
+    // Both boundary chains of an unedited cylinder are closed circles.
+    // Springcraft api.md, fillet_variable: with equal radii there is no
+    // starting end for "from" to pick. PartUp selects the edge itself.
+    pub fn closed_rim(&mut self, p: &Primitive, f: &Feature) -> Result<String> {
+        let (Primitive::Cylinder { .. }, Act::FilletVariable, [edge, _from], [end]) =
+            (p, f.act, f.points.as_slice(), f.radii.as_slice())
+        else {
+            return Err("no direct fillet_variable mapping".into());
+        };
+        if !f.size.is_finite() || f.size <= 0. || f.size != *end {
+            return Err("no direct fillet_variable mapping".into());
+        }
+        Ok(self.feature(format!(
+            "fillet(edges(near: {}), {})",
+            vector(*edge),
+            f.size
+        )))
+    }
+
     pub fn edit(&mut self, base: &str, f: &Feature) -> Result<String> {
+        // A single selected chain has one radius. Springcraft applies a
+        // setback only where three named edges meet (generate/posts.rs).
+        let single_radius = match (f.act, f.radii.as_slice()) {
+            (Act::FilletRadii, [r]) => Some(*r),
+            (Act::FilletSetback, [d]) if d.is_finite() && *d > f.size => Some(f.size),
+            _ => None,
+        };
+        if let ([point], Some(radius)) = (f.points.as_slice(), single_radius)
+            && radius.is_finite()
+            && radius > 0.
+        {
+            return Ok(self.feature(format!("fillet(edges(near: {}), {radius})", vector(*point))));
+        }
         if !matches!(f.act, Act::Fillet | Act::Chamfer | Act::Shell) {
             return Err(format!("no direct {} mapping", f.act.word()));
         }
@@ -913,8 +1059,138 @@ impl Document {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn symmetric_parabola_uses_the_curve_midpoint() {
+        let profile = |apex, w| {
+            let a = [-3., 2.];
+            let b = [3., 2.];
+            [Seg::Conic { a, apex, b, w }, Seg::Line { a: b, b: a }]
+        };
+        assert_eq!(
+            wire(&profile([0., -2.], 1.)).unwrap(),
+            "path([-3, 2], spline([[0, 0], [3, 2]]))"
+        );
+        assert!(wire(&profile([0., -2.], 1f64.next_up())).is_err());
+        assert!(wire(&profile([0.1, -2.], 1.)).is_err());
+        assert!(wire(&profile([0., 2.], 1.)).is_err());
+    }
+
     use super::*;
     use brep_conformance::profile::circle;
+
+    #[test]
+    fn region_mode_does_not_discard_outlying_hole_boundaries() {
+        let square = [[0., 0.], [8., 0.], [8., 8.], [0., 8.]];
+        let outline = (0..4)
+            .map(|i| Seg::Line {
+                a: square[i],
+                b: square[(i + 1) % 4],
+            })
+            .collect::<Vec<_>>();
+        let render = |centre, turn| {
+            let profile = Profile {
+                loops: vec![outline.clone(), circle(centre, 1., false)],
+            };
+            let frame = Frame::at([0.; 3]);
+            let p = if turn {
+                Primitive::Revolve {
+                    frame,
+                    profile,
+                    angle: TAU,
+                }
+            } else {
+                Primitive::Extrude {
+                    frame,
+                    profile,
+                    height: 2.,
+                }
+            };
+            let mut doc = Document::default();
+            doc.direct(&p)?;
+            Ok::<_, String>(doc.finish())
+        };
+        for turn in [false, true] {
+            for centre in [[12., 12.], [8., 8.], [7.5, 4.]] {
+                assert_eq!(
+                    render(centre, turn).unwrap_err(),
+                    "raw multi-loop constructor input"
+                );
+            }
+            for centre in [[1., 4.], [4., 4.]] {
+                assert!(
+                    render(centre, turn)
+                        .unwrap()
+                        .contains("loop0_0_0 - loop0_0_1")
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn check_conic_endpoints_before_formatting_but_ignore_external_poles() {
+        let profile = |end, w| {
+            let a = [-1., 1.];
+            let b = [end, 1.];
+            Profile {
+                loops: vec![
+                    circle([0., 0.], 4., true),
+                    vec![
+                        Seg::Conic {
+                            a,
+                            apex: [0., 5.],
+                            b,
+                            w,
+                        },
+                        Seg::Line { a: b, b: a },
+                    ],
+                ],
+            }
+        };
+        // The weight-one curve reaches y=3 even though its pole is at y=5.
+        assert_eq!(region_outer(&profile(1., 1.)).unwrap(), Some(0));
+        let crossing = Primitive::Extrude {
+            frame: Frame::at([0.; 3]),
+            profile: profile(5., 0.75),
+            height: 1.,
+        };
+        let mut doc = Document::default();
+        assert_eq!(
+            doc.direct(&crossing).unwrap_err(),
+            "raw multi-loop constructor input"
+        );
+        assert!(doc.body.is_empty());
+    }
+
+    #[test]
+    fn arc_must_preserve_the_number_of_turns() {
+        let arc = |sweep| Seg::Arc {
+            center: [0., 0.],
+            radius: 3.,
+            start: 0.,
+            sweep,
+        };
+        let close = Seg::Line {
+            a: [0., 3.],
+            b: [3., 0.],
+        };
+        // All three arcs have identical endpoints. A through point at
+        // 225 degrees selects the clockwise 270, losing the extra turn.
+        let short = wire(&[arc(TAU / 4.), close.clone()]).unwrap();
+        let long = wire(&[arc(-3. * TAU / 4.), close.clone()]).unwrap();
+        assert_ne!(short, long);
+        assert_eq!(
+            wire(&[arc(5. * TAU / 4.), close]).unwrap_err(),
+            "arc sweep cannot be preserved"
+        );
+        for sign in [-1., 1.] {
+            assert!(wire(&[arc(sign * TAU)]).unwrap().starts_with("circle("));
+            assert_eq!(
+                wire(&[arc(sign * 2. * TAU)]).unwrap_err(),
+                "arc sweep cannot be preserved"
+            );
+        }
+    }
+
     #[test]
     fn raw_profiles_do_not_clip_outside_wires_by_region_subtraction() {
         let mut profile = Profile {
@@ -1014,6 +1290,30 @@ mod tests {
     }
 
     #[test]
+    fn translated_union_requires_identical_extrusions_at_distinct_offsets() {
+        let block = |x: f64, width: f64, height: f64| Primitive::Box {
+            frame: Frame::at([x, 0., 0.]),
+            size: [width, 3., height],
+        }.stand_in().unwrap();
+        let a = block(0., 4., 2.);
+        let b = block(4., 4., 2.);
+        let mut turned = b.clone();
+        if let Primitive::Extrude { frame, .. } = &mut turned {
+            frame.x = [0., 1., 0.];
+            frame.y = [-1., 0., 0.];
+        }
+        for bad in [a.clone(), block(4., 4., 3.), block(4., 5., 2.), turned] {
+            assert!(Document::default().translated_union(&[a.clone(), bad]).is_err());
+        }
+        assert!(Document::default().translated_union(&[b.clone(), a.clone()]).is_err());
+        let mut doc = Document::default();
+        doc.translated_union(&[a, b, block(-4., 4., 2.)]).unwrap();
+        let text = doc.finish();
+        assert!(text.contains("repeat(solid0, at: [[0, 0, 0], [4, 0, 0], [-4, 0, 0]])"));
+        assert!(!text.contains("union("));
+    }
+
+    #[test]
     fn direct_cylinder_uses_axis_endpoints_and_preserves_invalid_sizes() {
         let mut frame = Frame::at([1., 2., 3.]);
         frame.z = [0., 1., 0.];
@@ -1078,6 +1378,95 @@ mod tests {
             assert_eq!(d.finish(), direct.finish());
             assert_eq!(d.alternatives.len(), 1);
         }
+    }
+
+    #[test]
+    fn closed_rim_requires_a_cylinder_two_points_and_exactly_equal_radii() {
+        let p = Primitive::Cylinder {
+            frame: Frame::at([0.; 3]),
+            radius: 5.,
+            height: 3.,
+        };
+        let mut f = Feature {
+            act: Act::FilletVariable,
+            points: vec![[3., 4., 3.], [-5., 0., 3.]],
+            size: 1.,
+            radii: vec![1.],
+            pull: None,
+            matrix: None,
+        };
+        let mut d = Document::default();
+        d.direct(&p).unwrap();
+        d.closed_rim(&p, &f).unwrap();
+        assert!(d.body.ends_with("fillet(edges(near: [3, 4, 3]), 1)\n"));
+        let before = d.finish();
+        f.radii[0] = 1. + f64::EPSILON;
+        assert!(d.closed_rim(&p, &f).is_err());
+        f.radii[0] = 1.;
+        f.points.pop();
+        assert!(d.closed_rim(&p, &f).is_err());
+        f.points.push([-5., 0., 3.]);
+        assert!(
+            d.closed_rim(
+                &Primitive::Box {
+                    frame: Frame::at([0.; 3]),
+                    size: [3., 4., 3.]
+                },
+                &f
+            )
+            .is_err()
+        );
+        assert_eq!(before, d.finish());
+    }
+
+    #[test]
+    fn singleton_fillet_uses_the_chain_radius_only() {
+        let mut d = Document::default();
+        let mut f = Feature {
+            act: Act::FilletRadii,
+            points: vec![[1., 2., 3.]],
+            size: 17.,
+            radii: vec![0.25],
+            matrix: None,
+            pull: None,
+        };
+        d.edit("stock", &f).unwrap();
+        assert!(d.body.ends_with("fillet(edges(near: [1, 2, 3]), 0.25)\n"));
+        let before = d.finish();
+        for radii in [vec![], vec![-1.], vec![0.], vec![f64::NAN], vec![0.25, 0.5]] {
+            f.radii = radii;
+            assert!(d.edit("stock", &f).is_err());
+        }
+        f.points.push([3., 4., 5.]);
+        assert!(d.edit("stock", &f).is_err());
+        assert_eq!(before, d.finish());
+    }
+
+    #[test]
+    fn setback_only_reduces_to_a_round_on_one_selected_chain() {
+        let mut d = Document::default();
+        let mut f = Feature {
+            act: Act::FilletSetback,
+            points: vec![[1., 2., 3.]],
+            size: 0.25,
+            radii: vec![0.6],
+            pull: None,
+            matrix: None,
+        };
+        d.edit("stock", &f).unwrap();
+        assert!(d.body.ends_with("fillet(edges(near: [1, 2, 3]), 0.25)\n"));
+        let before = d.finish();
+        f.act = Act::FilletSetbackG2;
+        assert!(d.edit("stock", &f).is_err());
+        f.act = Act::FilletSetback;
+        for r in [vec![], vec![f64::INFINITY], vec![-1.], vec![0.6, 0.7]] {
+            f.radii = r;
+            assert!(d.edit("stock", &f).is_err());
+        }
+        f.radii = vec![0.6];
+        f.points.extend([[3., 2., 1.], [2., 1., 3.]]);
+        assert!(d.edit("stock", &f).is_err());
+        assert_eq!(before, d.finish());
     }
 
     #[test]

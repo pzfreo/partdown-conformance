@@ -308,3 +308,90 @@ fn check_curvature<K: Kernel>(k: &mut K, s: &K::Solid) {
     }
     assert_eq!(values[3], None);
 }
+
+#[test]
+fn replay_checks_profile_mode_before_touching_the_compiler_or_output() {
+    use partdown_corpus::recording::Recording;
+    use std::process::Command;
+
+    let root = std::env::temp_dir().join(format!(
+        "profile-replay-{}-{}",
+        std::process::id(),
+        SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_nanos()
+    ));
+    let output = root.join("new");
+    let calibration = root.join("calibration");
+    let session = root.join("session-1");
+    for path in [&calibration, &session] {
+        fs::create_dir_all(path.join("worker")).unwrap();
+    }
+    let write = |path: &std::path::Path, extra: &str| {
+        fs::write(
+            path.join("worker/version.txt"),
+            format!("partup 0.2.6\nQuiddity 0.7.3\nSTEP input enabled: true\nNormals enabled: true\n{extra}"),
+        ).unwrap();
+    };
+    let raw = "Raw profiles: true\n";
+    let reject = |mut cmd: Command, requested: bool, expected: &str| {
+        if requested {
+            cmd.arg("--raw-profiles");
+        }
+        let result = cmd
+            .env("PARTUP", root.join("missing-compiler"))
+            .output()
+            .unwrap();
+        let error = String::from_utf8(result.stderr).unwrap();
+        assert!(
+            !result.status.success() && error.contains(expected),
+            "{error}"
+        );
+        assert!(!output.exists());
+    };
+    for requested in [false, true] {
+        let matching = if requested { raw } else { "" };
+        let mismatched = if requested { "" } else { raw };
+        write(&calibration, matching);
+        write(&session, mismatched);
+        Recording::open(&calibration)
+            .unwrap()
+            .check_profile_mode(requested)
+            .unwrap();
+        let runner = || {
+            let mut cmd = Command::new(env!("CARGO_BIN_EXE_partdown-corpus"));
+            cmd.args(["run", "pilot.ids"])
+                .arg(&output)
+                .arg("--replay")
+                .arg(&root);
+            cmd
+        };
+        reject(
+            runner(),
+            requested,
+            "session-1: replay setting for --raw-profiles",
+        );
+        let mut worker = Command::new(env!("CARGO_BIN_EXE_partup-springcraft"));
+        worker
+            .arg("--archive")
+            .arg(&output)
+            .arg("--replay")
+            .arg(&session);
+        reject(worker, requested, "replay setting for --raw-profiles");
+        write(&calibration, mismatched);
+        reject(
+            runner(),
+            requested,
+            "calibration: replay setting for --raw-profiles",
+        );
+    }
+    for bad in [
+        "Raw profiles: maybe\n",
+        "Raw profiles: true\nRaw profiles: true\n",
+    ] {
+        write(&session, bad);
+        assert!(Recording::open(&session).unwrap().raw_profiles().is_err());
+    }
+    fs::remove_dir_all(root).unwrap();
+}

@@ -1,0 +1,7 @@
+partdown 2
+part "Parabola turned centripetal" {
+  sketch plan on place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0]) {
+    section = path([0, 0], spline([[3.0836679882369924, 1.1886260327096976], [8, 8]]), line([0, 8]))
+  }
+  stock = revolve(plan, axis: y, at: 0)
+}

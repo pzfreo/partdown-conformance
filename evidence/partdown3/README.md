@@ -1,6 +1,13 @@
 # Partdown 3 and the remaining Springcraft cases
 
+> **UNCONFIRMED — RAVEN-AMPS evidence hold.** Historical content only.
+> Do not use these claims, links or replay instructions for new work.
+> Do not implement flange from this material. Preserve pending Paul’s decision.
+> See the [dependency and independent evidence register](../holds/RAVEN.md).
+
 24 December 2026 · [Source and STEP register](raven.csv) · [Partdown 2 register](baseline.csv) · [Audit output](observations.txt) · [Case IDs](leads.csv)
+
+[Sheet-metal flange evidence and compiler support](flanges.md)
 
 **The strongest new evidence is for unit-bearing parameter defaults and sheet-metal geometry.** It does not establish a new general-purpose operation that solves a large Springcraft family. The most useful transfer to existing work is evidence about rim selection, offsets and the orientation of reversed end faces. No version 3 syntax was added to the standard suite.
 

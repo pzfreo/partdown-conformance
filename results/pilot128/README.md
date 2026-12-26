@@ -6,6 +6,7 @@ The [ring intersections](https://github.com/springcraft-ai/brep-conformance/blob
 use a single length in two cases. Two need [two independent setbacks](../../evidence/solid-edit-gaps.md#chamfer-with-two-unequal-setbacks).
 The [square hole](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/generate/posts.rs#L1736-L1780)
 takes an ordinary fillet in three cases and a conic blend in three.
+The [contact calculation](../../pilots/conic-shoulders/README.md) rules out circular fillets for all three conic inputs.
 A radius alone cannot supply the conic shape parameter. See the
 [finish review](../../evidence/discovery/syntax-audit/README.md#argument-review-and-version-separation-25-december-2026-utc).
 

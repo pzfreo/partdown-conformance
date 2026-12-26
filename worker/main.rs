@@ -9,11 +9,11 @@ use brep_conformance::{
 };
 use brep_protocol::{
     Kernel, Refusal,
-    model::{Frame, Op, Primitive, Side, Vec3},
-    profile::Profile,
+    model::{Frame, Op, PathSeg, Primitive, Side, Vec3},
+    profile::{Profile, Seg},
 };
 use measure::Export;
-use partdown_corpus::partdown::Document;
+use partdown_corpus::{partdown::Document, recording::Recording};
 use std::{
     env,
     ffi::OsString,
@@ -30,6 +30,7 @@ type Matrix = [Point; 3];
 
 enum Source {
     Make(Primitive),
+    TranslatedUnion(Vec<Primitive>),
     Loft(Frame, Vec<Profile>, Vec<f64>),
     Boolean(Op, Rc<Source>, Rc<Source>),
     Edit(Rc<Source>, Feature),
@@ -49,6 +50,7 @@ impl Source {
         match self {
             Self::KnownEmpty(recipe) => recipe.write(doc, input),
             Self::Make(p) => doc.direct(p),
+            Self::TranslatedUnion(tools) => doc.translated_union(tools),
             Self::Loft(frame, profiles, heights) => {
                 let sections = profiles
                     .iter()
@@ -72,6 +74,11 @@ impl Source {
                     return doc.local_offset(p, f);
                 }
                 let stock = s.write(doc, input)?;
+                if f.act == Act::FilletVariable
+                    && let Self::Make(p) = s.as_ref()
+                {
+                    return doc.closed_rim(p, f);
+                }
                 doc.edit(&stock, f)
             }
             Self::Split(text, plane, positive) => {
@@ -170,43 +177,6 @@ struct Compiler {
     sweep_path: bool,
 }
 
-struct Recording {
-    metadata: String,
-    cases: std::collections::BTreeMap<usize, PathBuf>,
-}
-
-impl Recording {
-    fn open(session: &Path) -> std::io::Result<Self> {
-        let mut metadata = None;
-        let mut cases = std::collections::BTreeMap::new();
-        for worker in fs::read_dir(session)? {
-            let root = worker?.path();
-            let version = fs::read_to_string(root.join("version.txt"))?;
-            if metadata.get_or_insert_with(|| version.clone()) != &version {
-                return Err(std::io::Error::other("mixed recording configurations"));
-            }
-            for entry in fs::read_dir(root)? {
-                let entry = entry?;
-                if !entry.file_type()?.is_dir() {
-                    continue;
-                }
-                let index = entry
-                    .file_name()
-                    .to_string_lossy()
-                    .parse::<usize>()
-                    .map_err(|_| std::io::Error::other("unexpected case folder"))?;
-                if cases.insert(index, entry.path()).is_some() {
-                    return Err(std::io::Error::other("ambiguous recorded case index"));
-                }
-            }
-        }
-        Ok(Self {
-            metadata: metadata.ok_or_else(|| std::io::Error::other("empty recording"))?,
-            cases,
-        })
-    }
-}
-
 // The upstream Remote starts a replacement with a reset command. Resume at
 // the *last* case, so that this reset advances exactly once. The single
 // worker's case folders are already persisted before any measurement.
@@ -297,8 +267,9 @@ impl Compiler {
             }
         }
         let (version, reader_name) = if let Some(helper) = &secondary {
-            let metadata = &replay.as_ref().ok_or("OCCT requires a recording")?.metadata;
-            let mut lines = metadata.lines();
+            let recording = replay.as_ref().ok_or("OCCT requires a recording")?;
+            raw_profiles = recording.raw_profiles()?;
+            let mut lines = recording.metadata.lines();
             let version = lines.next().ok_or("missing compiler version")?.to_owned();
             if lines.next() != Some("Quiddity 0.7.3") {
                 return Err("expected a Quiddity recording".into());
@@ -316,7 +287,6 @@ impl Compiler {
             sweep = false;
             cylinder = false;
             curvature = false;
-            raw_profiles = false;
             sweep_path = false;
             for flag in lines {
                 match flag {
@@ -325,7 +295,7 @@ impl Compiler {
                     "Sweep enabled: true" => sweep = true,
                     "Cylinder enabled: true" => cylinder = true,
                     "Curvature enabled: true" => curvature = true,
-                    "Raw profiles: true" => raw_profiles = true,
+                    "Raw profiles: true" => (), // Parsed above, shared with primary replay.
                     "Sweep path enabled: true" => sweep_path = true,
                     "Closest enabled: true" => closest = true,
                     "Drawings enabled: true" => drawings = true,
@@ -338,6 +308,9 @@ impl Compiler {
                 format!("{} (Gauss-Kronrod)", helper.borrow().version),
             )
         } else {
+            if let Some(prior) = &replay {
+                prior.check_profile_mode(raw_profiles)?;
+            }
             let v = Command::new(&cli)
                 .arg("--version")
                 .stdin(Stdio::null())
@@ -580,19 +553,84 @@ impl Compiler {
 
 // Only the compiler's explicit empty-set signal represents an empty result.
 // Parser/unsupported diagnostics are never counted as required rejections.
+// Only accept the reported pair and separation when the stock supplies
+// that distance. A different radius or a different binding is a miss.
+fn fillet_limit(stock: &Source, radius: f64, msg: &str) -> bool {
+    match stock {
+        Source::Make(Primitive::Extrude { height, profile, .. }) => {
+            let gap = |faces: &str, width: f64| {
+                width > 0. && 2. * radius > width
+                    && msg == format!("kernel: invalid input: a fillet of radius {radius} whose ball does not fit between faces {faces}, parallel and {width} apart")
+            };
+            if gap("solid0.end and solid0.start", *height) {
+                return true;
+            }
+            use brep_protocol::profile::Seg::Line;
+            let [outline] = profile.loops.as_slice() else { return false };
+            let [Line { a, b }, Line { a: c, b: d }, Line { a: e, b: f }, Line { a: g, b: h }] =
+                outline.as_slice() else { return false };
+            a == h && b == c && d == e && f == g
+                && a[1] == b[1] && c[0] == d[0] && e[1] == f[1] && g[0] == h[0]
+                && gap("solid0.edge_0_1 and solid0.edge_0_3", (a[0] - b[0]).abs())
+        }
+        Source::Boolean(Op::Difference, ball, cutter)
+            if matches!(ball.as_ref(), Source::Make(Primitive::Revolve { .. }))
+                && matches!(cutter.as_ref(), Source::Make(Primitive::Extrude { .. })) =>
+        {
+            msg == format!("kernel: invalid input: a fillet of radius {radius} whose ball cannot reach the corner of the hole")
+                || msg == "kernel: invalid input: a blend on a circle whose section runs on round it under the face it ends on"
+        }
+        _ => false,
+    }
+}
+
+// A located STEP reader rejection is a failed import. Leave the decision
+// about whether that refusal is allowed entirely to Springcraft.
+fn rejected_step(msg: &str) -> bool {
+    let Some((entity, reason)) = msg.strip_prefix("kernel: invalid result: #")
+        .and_then(|s| s.split_once(": invalid input: ")) else { return false };
+    let id = |s: &str| s.bytes().all(|b| b.is_ascii_digit())
+        && s.parse::<u64>().is_ok_and(|n| n > 0);
+    if !id(entity) {
+        return false;
+    }
+    if let Some((parent, child)) = reason.strip_prefix("STEP #")
+        .and_then(|s| s.split_once(": missing child #"))
+    {
+        return parent == entity && id(child);
+    }
+    reason.strip_prefix("void shell #")
+        .and_then(|s| s.strip_suffix(" lies outside the outer shell, so the solid's shells bound no solid"))
+        .is_some_and(id)
+}
+
 fn refusal(source: &Source, file: &Path, error: &str) -> R<Export> {
     let msg = error
         .trim()
         .strip_prefix(&format!("error: {}:", file.display()))
         .unwrap_or(error)
         .trim();
+    // PartUp 0.2.7 locates E_MODEL diagnostics. Strip a position only
+    // on the named input file for exact, operation-specific matches.
+    // Fallback rules still see the original diagnostic.
+    let specific = error
+        .trim()
+        .strip_prefix(&format!("error: {}:", file.display()))
+        .and_then(|tail| tail.split_once(':'))
+        .and_then(|(line, rest)| {
+            let (column, body) = rest.split_once(": ")?;
+            [line, column].iter().all(|s| {
+                s.bytes().all(|b| b.is_ascii_digit()) && s.parse::<usize>().is_ok_and(|v| v > 0)
+            }).then_some(body)
+        })
+        .unwrap_or(msg);
     // Newer builds identify the actual failing binding. A named empty
     // result is conclusive only when it belongs to the requested final operation.
     if matches!(
         source,
         Source::Boolean(Op::Intersection | Op::Difference, _, _)
     ) && let Ok(name) = source.write(&mut Document::default(), &mut None)
-        && msg == format!("kernel: {name}: boolean removed all material")
+        && specific == format!("kernel: {name}: boolean removed all material")
     {
         return Ok(Export::Empty);
     }
@@ -612,7 +650,7 @@ fn refusal(source: &Source, file: &Path, error: &str) -> R<Export> {
     if matches!(
         source,
         Source::Make(Primitive::Extrude { .. } | Primitive::Revolve { .. })
-    ) && let Some(point) = msg
+    ) && let Some(point) = specific
         .strip_prefix("invalid input: the region crosses itself near (")
         .and_then(|s| s.strip_suffix(')'))
         && let Some((x, y)) = point.split_once(", ")
@@ -637,13 +675,13 @@ fn refusal(source: &Source, file: &Path, error: &str) -> R<Export> {
     // Only a direct two-station cylinder with a matching bad dimension.
     // A tube inside another recipe could have failed for a different reason.
     if let Source::Make(Primitive::Cylinder { radius, height, .. }) = source
-        && ((*height == 0. && msg == "kernel: zero length tube segment")
-            || (*radius <= 0. && msg == "invalid tube solid0"))
+        && ((*height == 0. && specific == "kernel: zero length tube segment")
+            || (*radius <= 0. && specific == "invalid tube solid0"))
     {
         return Err(Refusal::invalid(msg));
     }
     // The loft_through contract requires rising station heights.
-    if msg == "loft sections must advance monotonically"
+    if specific == "loft sections must advance monotonically"
         && let Source::Loft(_, profiles, heights) = source
         && profiles.len() == heights.len()
         && heights.windows(2).any(|pair| pair[1] < pair[0])
@@ -656,9 +694,54 @@ fn refusal(source: &Source, file: &Path, error: &str) -> R<Export> {
         && matches!(edit.act, Act::Chamfer | Act::Fillet)
         && edit.size <= 0.
         && let Ok(name) = source.write(&mut Document::default(), &mut None)
-        && msg == format!("invalid edge finish {name}")
+        && specific == format!("invalid edge finish {name}")
     {
         return Err(Refusal::invalid(msg));
+    }
+    // Recognise located modelling refusals only for the corresponding
+    // operation. A selector miss must report the actual final binding
+    // and the original witness, including all three coordinates.
+    if specific != msg {
+        if matches!(source, Source::Import(_)) && rejected_step(specific) {
+            return Err(Refusal::failed(msg));
+        }
+        let invalid = match source {
+            Source::Make(Primitive::Revolve { .. }) =>
+                specific == "kernel: invalid input: revolve axis crosses the profile",
+            // A circular sweep revolves its section about each bend centre.
+            // Require the actual section to extend beyond a bend axis.
+            Source::Make(Primitive::Sweep { profile, path, .. })
+                if let [outline] = profile.loops.as_slice()
+                    && let [Seg::Arc { center, radius, sweep, .. }] = outline.as_slice()
+                    && *center == [0., 0.] && sweep.abs() == std::f64::consts::TAU
+                    && path.iter().any(|seg| matches!(seg,
+                        PathSeg::Arc { radius: bend, angle } if *bend > 0. && angle.abs() > 0. && radius > bend)) =>
+                specific == "kernel: invalid input: revolve axis crosses the profile",
+            Source::Make(Primitive::Screw { .. }) =>
+                specific == "kernel: invalid input: a screw sweep's coils meet: its pitch is too short for its profile",
+            Source::Edit(_, edit) if edit.act == Act::Shell =>
+                specific == "kernel: invalid input: faces moved through each other: nothing of the solid is left",
+            Source::Edit(stock, edit) if matches!(edit.act, Act::Chamfer | Act::Fillet) => {
+                if let [point] = edit.points.as_slice()
+                    && let Ok(name) = source.write(&mut Document::default(), &mut None)
+                    && (specific == format!("kernel: {name}: no edge at {point:?}")
+                        || specific == format!("kernel: {name}: ambiguous edge at {point:?}"))
+                {
+                    return Err(Refusal::failed(msg));
+                }
+                specific == "kernel: invalid input: a blend that takes a whole face"
+                    || (edit.act == Act::Chamfer
+                        && specific == "kernel: invalid input: a chamfer along a curved edge whose sections fold back past the chain's centre of curvature")
+                    || (edit.act == Act::Fillet && edit.radii.is_empty() && edit.size > 0.
+                        && (fillet_limit(stock, edit.size, specific)
+                            || specific == "kernel: invalid input: a fillet that touches neither face"
+                            || specific == format!("kernel: invalid input: a fillet of radius {} whose ball's centre passes the axis of the circular edge it rolls round", edit.size)))
+            }
+            _ => false,
+        };
+        if invalid {
+            return Err(Refusal::invalid(msg));
+        }
     }
     if msg.starts_with("kernel: invalid input:")
         || msg.starts_with("expected positive length")
@@ -699,9 +782,10 @@ impl Kernel for Compiler {
         )
     }
     fn supports(&self) -> Vec<String> {
-        let mut ops:Vec<String>="extrude revolve loft loft_through union intersection difference fillet chamfer shell offset_faces volume area check classify centroid inertia bounding_box raycast write_step".split_whitespace().map(str::to_owned).collect();
+        let mut ops:Vec<String>="extrude revolve loft loft_through union union_all intersection difference fillet fillet_radii fillet_setback chamfer shell offset_faces volume area check classify centroid inertia bounding_box raycast write_step".split_whitespace().map(str::to_owned).collect();
         if self.cylinder {
             ops.push("cylinder".into());
+            ops.push("fillet_variable".into());
         }
         if self.curvature {
             ops.push("curvature".into());
@@ -746,6 +830,13 @@ impl Kernel for Compiler {
         }
         self.compile(Source::Loft(*f, p.to_vec(), h.to_vec()))
     }
+    fn union_all(&mut self, solids: &[&Solid]) -> R<Solid> {
+        let tools = solids.iter().map(|s| match s.source.as_ref() {
+            Source::Make(p) => Ok(p.clone()),
+            _ => Err(Refusal::unsupported("union_all needs translated extrusions")),
+        }).collect::<R<Vec<_>>>()?;
+        self.compile(Source::TranslatedUnion(tools))
+    }
     fn union(&mut self, a: &Solid, b: &Solid) -> R<Solid> {
         self.pair(Op::Union, a, b)
     }
@@ -768,6 +859,17 @@ impl Kernel for Compiler {
         if !common.export.issues().is_empty() {
             return Err(Refusal::failed("invalid common volume"));
         }
+        if matches!(common.export, Export::Empty)
+            && let Some((origin, axis, left, right)) = a.export.contact_bound(&b.export)
+        {
+            let gap = (left - right).abs();
+            a.record(
+                &key,
+                serde_json::json!({"intersection":self.call, "origin":origin, "axis":axis,
+                    "hits":[left,right], "ray_upper":gap}),
+            );
+            return Ok(brep_protocol::Meeting { volume: 0., gap });
+        }
         let volume = common.mass()?.0;
         if !volume.is_finite() || volume <= 0. {
             return Err(Refusal::failed("no positive intersection or certified gap"));
@@ -786,6 +888,46 @@ impl Kernel for Compiler {
     }
     fn fillet(&mut self, s: &Solid, e: &[Point], r: f64) -> R<Solid> {
         self.edit(Act::Fillet, s, e, r)
+    }
+    fn fillet_radii(&mut self, s: &Solid, e: &[Point], radii: &[f64]) -> R<Solid> {
+        let f = Feature {
+            act: Act::FilletRadii,
+            points: e.to_vec(),
+            size: 0.,
+            radii: radii.to_vec(),
+            pull: None,
+            matrix: None,
+        };
+        self.compile(Source::Edit(s.source.clone(), f))
+    }
+    fn fillet_variable(
+        &mut self,
+        s: &Solid,
+        edge: Point,
+        from: Point,
+        r_from: f64,
+        r_to: f64,
+    ) -> R<Solid> {
+        let f = Feature {
+            act: Act::FilletVariable,
+            points: vec![edge, from],
+            size: r_from,
+            radii: vec![r_to],
+            pull: None,
+            matrix: None,
+        };
+        self.compile(Source::Edit(s.source.clone(), f))
+    }
+    fn fillet_setback(&mut self, s: &Solid, e: &[Point], radius: f64, setback: f64) -> R<Solid> {
+        let f = Feature {
+            act: Act::FilletSetback,
+            points: e.to_vec(),
+            size: radius,
+            radii: vec![setback],
+            pull: None,
+            matrix: None,
+        };
+        self.compile(Source::Edit(s.source.clone(), f))
     }
     fn chamfer(&mut self, s: &Solid, e: &[Point], r: f64) -> R<Solid> {
         self.edit(Act::Chamfer, s, e, r)
@@ -843,6 +985,15 @@ impl Kernel for Compiler {
     }
     fn check(&mut self, s: &Solid) -> R<Vec<String>> {
         let issues = s.export.issues();
+        if let Export::Step { part, .. } = &s.export {
+            let flagged: Vec<_> = (0..part.solids.len())
+                .filter(|&i| !part.solid_is_geometrically_valid(i))
+                .map(|i| (i, part.bad_faces(i)))
+                .collect();
+            if !flagged.is_empty() {
+                s.record("_native_invalid", serde_json::json!(flagged));
+            }
+        }
         s.record("_issues", serde_json::json!(&issues));
         Ok(issues)
     }
@@ -987,6 +1138,7 @@ mod tests {
                 .err()
                 .unwrap();
             assert_eq!(err.kind, kind);
+            assert_eq!(located_kind(recipe, msg), kind);
         }
     }
 
@@ -1008,6 +1160,60 @@ mod tests {
             });
             let error = refusal(&src, Path::new("input.part"), msg).err().unwrap();
             assert_eq!(error.kind == Kind::Invalid, invalid);
+        }
+    }
+
+    fn located_kind(source: &Source, diagnostic: &str) -> Kind {
+        refusal(
+            source,
+            Path::new("input.part"),
+            &format!("error: input.part:7:3: {diagnostic}\n"),
+        )
+        .err()
+        .unwrap()
+        .kind
+    }
+
+    #[test]
+    fn step_refusal_requires_import_and_valid_entity_diagnostic() {
+        let input = Source::Import("opaque".into());
+        let box_stock = Source::Make(Primitive::Box {
+            frame: Frame::at([0.; 3]),
+            size: [1.; 3],
+        });
+        let missing = "kernel: invalid result: #42: invalid input: STEP #42: missing child #63";
+        let outside = "kernel: invalid result: #42: invalid input: void shell #63 lies outside the outer shell, so the solid's shells bound no solid";
+        for msg in [missing, outside] {
+            assert_eq!(located_kind(&input, msg), Kind::Failed);
+            assert_eq!(located_kind(&box_stock, msg), Kind::Unsupported);
+            for wrong in ["#0", "#-1", "#", "#+1", "#4a"] {
+                assert_eq!(located_kind(&input, &msg.replace("#63", wrong)), Kind::Unsupported);
+            }
+            assert_eq!(located_kind(&input, &format!("{msg} extra")), Kind::Unsupported);
+        }
+        assert_eq!(located_kind(&input, &missing.replace("STEP #42", "STEP #45")), Kind::Unsupported);
+    }
+
+    #[test]
+    fn sweep_axis_diagnostic_requires_a_crossed_bend() {
+        let msg = "kernel: invalid input: revolve axis crosses the profile";
+        for (r, center, sweep, angle, kind) in [
+            (5.1, [0., 0.], std::f64::consts::TAU, 1., Kind::Invalid),
+            (5., [0., 0.], std::f64::consts::TAU, 1., Kind::Unsupported),
+            (4., [0., 0.], std::f64::consts::TAU, 1., Kind::Unsupported),
+            (6., [1., 0.], std::f64::consts::TAU, 1., Kind::Unsupported),
+            (6., [0., 0.], 1., 1., Kind::Unsupported),
+            (6., [0., 0.], std::f64::consts::TAU, 0., Kind::Unsupported),
+        ] {
+            let src = Source::Make(Primitive::Sweep {
+                frame: Frame::at([0.; 3]),
+                profile: Profile { loops: vec![vec![Seg::Arc {
+                    center, radius: r, start: 0., sweep,
+                }]] },
+                path: vec![PathSeg::Arc { radius: 5., angle }],
+            });
+            assert_eq!(located_kind(&src, msg), kind);
+            assert_eq!(located_kind(&src, &format!("{msg} extra")), Kind::Unsupported);
         }
     }
 
@@ -1034,6 +1240,7 @@ mod tests {
                 .err()
                 .unwrap();
             assert_eq!(error.kind == Kind::Invalid, invalid);
+            assert_eq!(located_kind(&src, diagnostic) == Kind::Invalid, invalid);
         }
     }
 
@@ -1051,6 +1258,7 @@ mod tests {
                 vec![Profile { loops: vec![] }; 3],
                 vec![0., 2., end],
             );
+            assert_eq!(located_kind(&src, diagnostic), expected);
             assert_eq!(
                 refusal(&src, Path::new("input.part"), diagnostic)
                     .err()
@@ -1100,10 +1308,72 @@ mod tests {
                 matrix: None,
             };
             let source = Source::Edit(Rc::new(Source::Import("stock".into())), edit);
+            assert_eq!(located_kind(&source, diagnostic), expected);
             let error = refusal(&source, Path::new("input.part"), diagnostic)
                 .err()
                 .unwrap();
             assert_eq!(error.kind, expected);
+        }
+    }
+
+    #[test]
+    fn parallel_fillet_checks_stock_radius_and_face_names() {
+        let stock = Source::Make(Primitive::Extrude {
+            frame: Frame::at([0.; 3]),
+            profile: Profile { loops: vec![] },
+            height: 4.,
+        });
+        let msg = "kernel: invalid input: a fillet of radius 3 whose ball does not fit between faces solid0.end and solid0.start, parallel and 4 apart";
+        assert!(fillet_limit(&stock, 3., msg));
+        assert!(!fillet_limit(&stock, 2., msg));
+        assert!(!fillet_limit(&stock, 2., &msg.replace("radius 3", "radius 2")));
+        assert!(!fillet_limit(&stock, 3., &msg.replace("solid0", "solid1")));
+        assert!(!fillet_limit(&stock, 3., &msg.replace("4 apart", "5 apart")));
+        assert!(!fillet_limit(&Source::Import("stock".into()), 3., msg));
+    }
+
+    #[test]
+    fn located_refusals_require_matching_operations_and_witnesses() {
+        let edit = |act| Source::Edit(Rc::new(Source::Import("stock".into())), Feature {
+            act,
+            size: 1.,
+            points: vec![[2.5, 3.5, 4.5]],
+            pull: None,
+            radii: vec![],
+            matrix: None,
+        });
+        let blend = edit(Act::Fillet);
+        let shell = edit(Act::Shell);
+        let chamfer = edit(Act::Chamfer);
+        let fold = "kernel: invalid input: a chamfer along a curved edge whose sections fold back past the chain's centre of curvature";
+        let axis = "kernel: invalid input: a fillet of radius 1 whose ball's centre passes the axis of the circular edge it rolls round";
+        let detached = "kernel: invalid input: a fillet that touches neither face";
+        for (msg, right, wrong) in [(fold, &chamfer, &blend), (axis, &blend, &chamfer), (detached, &blend, &chamfer)] {
+            assert_eq!(located_kind(right, msg), Kind::Invalid);
+            assert_eq!(located_kind(wrong, msg), Kind::Unsupported);
+            assert_eq!(located_kind(right, &format!("{msg} extra")), Kind::Unsupported);
+        }
+        assert_eq!(located_kind(&blend, &axis.replace("radius 1", "radius 2")), Kind::Unsupported);
+        let miss = "kernel: solid1: no edge at [2.5, 3.5, 4.5]";
+        let whole = "kernel: invalid input: a blend that takes a whole face";
+        let hollow = "kernel: invalid input: faces moved through each other: nothing of the solid is left";
+        assert_eq!(located_kind(&blend, miss), Kind::Failed);
+        let ambiguous = miss.replace("no edge", "ambiguous edge");
+        assert_eq!(located_kind(&blend, &ambiguous), Kind::Failed);
+        assert_eq!(located_kind(&shell, &ambiguous), Kind::Unsupported);
+        assert_eq!(located_kind(&blend, &ambiguous.replace("4.5", "5.5")), Kind::Unsupported);
+        assert_eq!(located_kind(&blend, whole), Kind::Invalid);
+        assert_eq!(located_kind(&shell, hollow), Kind::Invalid);
+        for (recipe, msg) in [
+            (&shell, miss),
+            (&shell, whole),
+            (&blend, hollow),
+            (&blend, "kernel: unsupported: no edge"),
+            (&blend, "kernel: invalid input: unrelated"),
+            (&blend, &miss.replace("solid1", "solid0")),
+            (&blend, &miss.replace("4.5", "4.6")),
+        ] {
+            assert_eq!(located_kind(recipe, msg), Kind::Unsupported);
         }
     }
 
@@ -1128,6 +1398,20 @@ mod tests {
             )
             .is_err()
         );
+        let located = format!("error: input.part:8:3: {named}\n");
+        assert!(matches!(refusal(&source, file, &located), Ok(Export::Empty)));
+        for bad in [
+            located.replace("input.part", "other.part"),
+            located.replace("8:3", "0:3"),
+            located.replace("8:3", "8:+3"),
+            located.replace("solid1", "solid0"),
+            located.replace("solid1: ", ""),
+            located.replace("kernel:", "parse:"),
+            format!("{located}another diagnostic"),
+        ] {
+            assert!(refusal(&source, file, &bad).is_err());
+        }
+        assert!(refusal(&stock, file, &located).is_err());
         assert!(refusal(&stock, file, named).is_err());
         assert!(refusal(&stock, file, signal).is_err());
         let empty = Rc::new(Source::KnownEmpty(source.clone()));

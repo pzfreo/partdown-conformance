@@ -1,0 +1,7 @@
+partdown 2
+part "apex-keep" {
+  sketch base on xy(2) { outline = rect(16, 12) }
+  plate = extrude(base, 4)
+  sketch foot on xy { outline = rect(10, 6) }
+  trim = cut(loft: [foot], to: [0, 0, 10], outside: true)
+}

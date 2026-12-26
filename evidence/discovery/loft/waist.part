@@ -1,0 +1,16 @@
+partdown 2
+part "Circular waist" {
+  sketch base on xy(0) {
+    rim = circle(d: 8)
+  }
+  sketch lower on xy(4) {
+    rim = circle(d: 4, center: [1, 0])
+  }
+  sketch upper on xy(8) {
+    rim = circle(d: 4, center: [2, 0])
+  }
+  sketch top on xy(12) {
+    rim = circle(d: 8, center: [3, 0])
+  }
+  body = loft([base, lower, upper, top])
+}

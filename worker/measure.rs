@@ -87,7 +87,7 @@ impl Export {
             issues.push("empty or unresolved STEP".into());
         }
         for i in 0..part.solids.len() {
-            if !part.solid_is_geometrically_valid(i) {
+            if !membership::annulus::valid(part, i) {
                 issues.push(format!("invalid solid {i}"));
             }
         }
@@ -744,6 +744,33 @@ impl Drawing<'_> {
 // Two trimmed ray hits give an upper bound. The centroid direction is only
 // a candidate, never an assumption about the nearest points.
 impl Export {
+    // With an empty common solid the shared volume is zero. Any pair
+    // of trimmed boundary hits bounds the distance from above. Accept
+    // only a bound indistinguishable from zero at floating point scale.
+    pub fn contact_bound(&self, other: &Self) -> Option<(Point, Point, f64, f64)> {
+        let Self::Step { part, .. } = self else { return None };
+        let origin = part.volume_centroid()?.1;
+        for axis in [[1., 0., 0.], [0., 1., 0.], [0., 0., 1.]] {
+            let ray = [(origin, axis)];
+            let (Ok(left), Ok(right)) = (self.hits(&ray), other.hits(&ray)) else {
+                continue;
+            };
+            for &a in &left[0] {
+                for &b in &right[0] {
+                    if !a.is_finite() || !b.is_finite() || a < 0. || b < 0. {
+                        continue;
+                    }
+                    let scale = origin.iter().map(|x| x.abs()).fold(a.max(b).max(1.), f64::max);
+                    let roundoff = 256. * f64::EPSILON * scale;
+                    if (a - b).abs() <= roundoff && roundoff <= super::TOLERANCE / 100. {
+                        return Some((origin, axis, a, b));
+                    }
+                }
+            }
+        }
+        None
+    }
+
     pub fn separation(&self, other: &Self) -> Option<(f64, f64)> {
         use quiddity::kernel::geom::{dist, sub, unit};
         let (Self::Step { part: a, .. }, Self::Step { part: b, .. }) = (self, other) else {

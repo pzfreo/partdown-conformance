@@ -2,21 +2,16 @@
 use serde_json::Value;
 use std::{collections::BTreeMap, fs};
 // Check secondary clauses even if the headline failure is identical.
-fn clauses(record: &str, id: &str) -> Vec<(String, Option<bool>)> {
+fn recorded_case(record: &str, id: &str) -> Value {
     let data: Value =
         serde_json::from_slice(&fs::read(format!("results/{record}")).unwrap()).unwrap();
-    let case = data["cases"]
+    data["cases"]
         .as_array()
         .unwrap()
         .iter()
         .find(|c| c["id"] == id)
-        .unwrap();
-    case["checks"]
-        .as_array()
         .unwrap()
-        .iter()
-        .map(|c| (c["clause"].as_str().unwrap().to_owned(), c["ok"].as_bool()))
-        .collect()
+        .clone()
 }
 fn main() {
     let index = fs::read_to_string("results/cases.csv").unwrap();
@@ -44,11 +39,20 @@ fn main() {
         assert_eq!(pair["quiddity"]["outcome"], primary);
         let secondary = pair["occt"]["outcome"].as_str().unwrap();
         assert_eq!(pair["marks_differ"], primary != secondary);
+        let changes = partdown_corpus::clauses::differences(
+            &recorded_case(record, id),
+            &recorded_case(&record.replace("record.json", "occt.json"), id),
+        )
+        .unwrap();
+        if pair.get("clause_differences").is_some() {
+            assert_eq!(pair["clause_differences"], serde_json::json!(changes));
+            assert_eq!(pair["clauses_differ"], !changes.is_empty());
+        }
         let difference = if primary != secondary {
             "Mark"
         } else if pair["reasons_differ"] == true {
             "Reason"
-        } else if clauses(record, id) != clauses(&record.replace("record.json", "occt.json"), id) {
+        } else if !changes.is_empty() {
             "Clause"
         } else {
             "None"

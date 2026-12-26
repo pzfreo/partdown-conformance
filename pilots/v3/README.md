@@ -1,7 +1,7 @@
 # Partdown 3 fallback pilots
 
-Partdown 2 remains the first choice. These [27 CLI probes](outcomes.csv) have no
-Springcraft marks. Twelve overlap the original 891. The 15 others extend
+Partdown 2 remains the first choice. The original [27 CLI probes](outcomes.csv) have no
+Springcraft marks. Twelve of those overlap the original 891. The 15 others extend
 the investigation to different sections. Do not add them to Partdown 2
 counts. Compare by Springcraft ID and language version.
 
@@ -109,3 +109,83 @@ The three families are drafts, closing-drafts and draft-inside-its-limit,
 first, middle and last sorted IDs each. All 64 requests share a +Z pull
 from z = 0. Keep all 64 in the Partdown 2 evidence queue. Track the
 named example separately in [PartUp #109](https://github.com/pzfreo/partup/issues/109).
+
+## Unequal chamfer recheck on 26 December 2026 UTC
+
+The [2e65acf4 CLI](../../results/main2e65.md) accepts the [named plate](control/plate.part).
+Quiddity measured volume 4084. Insetting the rectangle by 2 over height
+3 removes 3 × (42 × 2 − 4 × 2²/3) = 236 from 4320. Reversing the
+distances would remove 228. This verifies how this build reads the pair.
+Independent public evidence for the order remains open. All [nine
+rechecks](chamfers-2e65.csv) stop at the point-based face argument with
+“expected face group”. Keep these compiler diagnostics separate from
+the original probes and primary marks.
+
+## Closed shell dimensions on 26 December 2026 UTC
+
+On [2e65acf4](../../results/main2e65.md) all nine [shell probes](shells)
+and the [five remaining requests](remaining/shells) in the same three
+families produced a single valid solid with an inward cavity.
+The [14 measurements and SHA-256 hashes](shells-2e65.csv) record
+Quiddity 0.7.3 on the original stock coordinates. These are independent
+checks of PartUp behaviour. The original judge also requests a fresh
+edit on moved stock. That operation awaits [independent review](../../HANDOVER.md#prompt-for-an-independent-partdown-3-placement-review).
+The primary ledger still records 14 Partdown 2 evidence gaps. Its v3
+probe field preserves the original 0.2.5 attempts.
+
+The MIT [egg source](https://github.com/qiaob/3d-resources/blob/dfeb3f64b5474cdd85e5fc1255598ecbba57eb80/print/articulated/dance-spider-robot/source/egg.part.txt#L5-L10)
+(committed 25 December 2026, rechecked 26 December UTC) gives additional
+evidence for the author's intent. The reinforcement uses a 0.9 mm inset
+within a wall of 1.8 mm. At y=86 the radius of the source arc is
+√(135²−86²)−81 ≈ 23.0625 mm. The reinforcement reaches 21.8922 mm,
+inside the stock and outside the predicted cavity radius 20.7165 mm.
+An outward wall would leave the reinforcement detached. This supports
+the inward interpretation. The [published assembly](https://github.com/qiaob/3d-resources/blob/dfeb3f64b5474cdd85e5fc1255598ecbba57eb80/print/articulated/dance-spider-robot/model/dance-spider-robot.step)
+at the same MIT revision has no isolated matching egg measurement.
+The argument concerns design intent only.
+
+For spheres subtract the volume of radius R−t and add its area.
+For a frustum write r(z)=a−sz with s=(a−b)/H. An inward normal
+distance t reduces r at fixed z by t√(1+s²). The cavity begins at
+z=t and ends at H−t for these frustums. For a pointed cone it ends
+where the reduced radius vanishes. For end radii u,v separated by h,
+volume is πh(u²+uv+v²)/3 and total area is
+π[u²+v²+(u+v)√(h²+(u−v)²)]. Subtract cavity volume and add cavity area.
+
+The [diagnostic](../../examples/shell_dimensions.rs) checks both mass
+properties to absolute error below 1e-7. It projects 116 predicted points
+onto trimmed surfaces with error below 1e-10 mm. With the classifier's
+1e-6 mm boundary band, a probe exactly 1e-6 mm from a sphere returned
+On. The diagnostic therefore checks On at each projected location and
+material and void at one tenth of the thickness to either side of the
+predicted location. All 348 classifications agree. No Springcraft
+witness or tolerance changes.
+
+Run from the repository root with PARTUP pointing to the pinned CLI.
+
+~~~sh
+set -e
+out=$(mktemp -d target/shells.XXXXXXXX)
+for src in pilots/v3/shells/*.part pilots/v3/remaining/shells/*.part
+do
+  "$PARTUP" build "$src" -o "$out/$(basename "$src" .part).step"
+done
+for group in pilot124 round124
+do
+  cargo run --quiet --release --locked --example shell_dimensions -- "$out" "$group" >"$out/$group.csv"
+done
+cat "$out/pilot124.csv"
+tail -n +2 "$out/round124.csv"
+~~~
+
+## Draft recheck on 26 December 2026 UTC
+
+The [2e65acf4 CLI](../../results/main2e65.md) builds the [named cap
+control](control/draft.part). For z from −10 to 10 its expected width
+is 24−2(z−2)tan(7°). The end coordinates have magnitude 13.47341473
+at the bottom and 11.01772351 at the top, as observed in STEP.
+The integrated volume is 280(24+4tan(7°)) ≈ 6857.518708211253 mm³.
+Quiddity 0.7.3 found one valid solid with that volume. The [nine
+point-based selectors](drafts-2e65.csv) all failed at the face argument.
+The published hood supports named caps. A colour selector alone does
+not establish a general draft target. Preserve all original marks.

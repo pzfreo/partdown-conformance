@@ -1,9 +1,6 @@
 partdown 2
 part "Springcraft" {
-  sketch plan0_0 on place(origin: [0, 0, -1], z: [0, 0, 1], x: [1, 0, 0]) {
-    loop0_0_0 = circle(r: 7.697679642551039, center: [0, 0])
-  }
-  solid0 = extrude(plan0_0, 13.38896385411395)
+  solid0 = tube(along: [[0, 0, -1], [0, 0, 12.38896385411395]], d: 15.395359285102078)
   frame spindle1 = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   sketch plan1_0 on place(origin: [0, 0, 0], z: [-0, -1, -0], x: [1, 0, 0]) {
     loop1_0_0 = circle(r: 0.4823025851313502, center: [7.791408935393826, 0.8896788601920217])

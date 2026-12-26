@@ -1,0 +1,7 @@
+partdown 2
+part "import-keep" {
+  use limit = part("window.part")
+  sketch base on xy { outline = rect(10, 12) }
+  plate = extrude(base, 3)
+  trim = cut(import: limit, outside: true)
+}

@@ -5,9 +5,6 @@ part "Springcraft" {
     loop0_0_0 = circle(r: 0.772378639238966, center: [4.434864619939133, 0.772378639238966])
   }
   solid0 = sweep(plan0_0, along: helix(pitch: 2.470546604365476, turns: 2.7750319647522317, about: spindle0))
-  sketch plan1_0 on place(origin: [0, 0, -1], z: [0, 0, 1], x: [1, 0, 0]) {
-    loop1_0_0 = circle(r: 4.402398389572408, center: [0, 0])
-  }
-  solid1 = extrude(plan1_0, 10.400603076002213)
+  solid1 = tube(along: [[0, 0, -1], [0, 0, 9.400603076002213]], d: 8.804796779144816)
   solid2 = union(solid0, solid1)
 }

@@ -1,0 +1,6 @@
+partdown 2
+part "Regular section formula40" {
+  let profile = formula(radius, is: spline(plot(a, from: 0 deg, to: 351 deg, count: 40, at: [2.4 + radius * cos(a), radius * sin(a)])))
+  sketch lower on xy(0) { outline = profile(2.4897402838292817) }
+  stock = extrude(lower, 1)
+}

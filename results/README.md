@@ -2,8 +2,12 @@
 
 ## Current position
 
+[Six box patterns](../pilots/v027/translated/README.md) passed B28 with one additive repeat and the independent sequential route.
+
+See the [publication review](publication.md) for the split between measured passes and accepted refusals, targeted retests and outstanding provenance reviews.
+
 **All 5,217 cases assessed across 445 families.** All cases passed in
-296 families. Rebuild the [family table](families.csv) with
+300 families. Rebuild the [family table](families.csv) with
 `cargo run --locked --release --example status >results/families.csv`.
 The [case index](cases.csv) joins each inventory row to its latest
 judge record, worker release and review evidence. Paths start in
@@ -13,7 +17,7 @@ The last four fields come directly from the inventory. The v3 probe
 column records [separate build attempts](../pilots/v3/README.md).
 They never replace a judge mark. Rebuild the index with
 `cargo run --locked --release --example case_index >results/cases.csv`.
-These targeted runs span two releases and two post-release builds and do not give a single-release score.
+These targeted runs span multiple builds. The [0.2.7 index](partup-0.2.7.csv) links each confirmed case to its reports, including separate reader marks where available.
 The [release breakdown](releases.md) separates initial runs from retests,
 shows raw and reviewed totals per family, and lists overlapping Partdown 3
 probes by their own compiler version. Regenerate it after the case index
@@ -21,21 +25,32 @@ with `cargo run --locked --release --example release_review >results/releases.md
 
 | Reviewed outcome | Cases | Evidence |
 |---|---:|---|
-| Pass | 3,726 | Original checks including required and permitted refusals |
-| PartUp issue | 9 | [Tangent contact exports](../pilots/cylinders/contact/README.md) |
+| Pass | 3,786 | Original checks including required and permitted refusals |
+| PartUp issue | 35 | [2 crowned bars](../pilots/cylinders/junctions/README.md), [9 tangent exports](../pilots/cylinders/contact/README.md) and [24 loft joins](../evidence/discovery/loft/README.md) |
 | A - Documented language limit | 0 | Requires affirmative evidence excluding the operation |
-| B - No public evidence either way | 1,482 | [Case groups and missing semantics](../evidence/discovery/syntax-audit/README.md) |
+| B - No public evidence either way | 1,396 | [Case groups and missing semantics](../evidence/discovery/syntax-audit/README.md) |
 | C - Translator gap | 0 | [99 profile or constructor gaps resolved](../evidence/discovery/syntax-audit/README.md#distinguishing-evidence-from-coverage). After [16 single-bend](pilot77/README.md) and [five terminal sweep translations](pilot81/README.md), the final 15 incomplete translations were reviewed as B. |
 | Harness measurement pending | 0 | [All 2,023 input programs built](measurements.md) |
 | Under review | 0 | [Boundary measurement retests](../pilots/residual/README.md) |
 
 ### Public evidence gaps
 
-The [source breakdown](evidence-gaps.md) partitions the 1,482 open evidence
-questions across 147 families. There are 582 cases without a program and
-860 with only part of the request. Of 40 with complete files, 16 stop at
-a self-touching outline and 24 fail the normal check after
-passing the initial run. Rebuild with `cargo run --locked --release --example evidence_gaps >results/evidence-gaps.md`.
+The [family breakdown](evidence-families.md) groups open cases by the first obstacle and lists all 141 affected families. Rebuild with `cargo run --locked --release --example evidence_gaps -- --families >results/evidence-families.md`.
+
+The [source breakdown](evidence-gaps.md) partitions the 1,396 open evidence
+questions across 141 families. There are 555 cases without a program and
+841 with only part of the request. All 16 previously open complete programs
+passed the [point-contact review](../pilots/v027/point-contact/README.md).
+Rebuild with `cargo run --locked --release --example evidence_gaps >results/evidence-gaps.md`.
+
+The [single-radius review](../pilots/one-radius/README.md) checks 225 edge-finish requests. All four one-chain fillet_radii cases passed on 16b827ee.
+The [one-wall review](../pilots/one-wall/README.md) adds four passes for setbacks where no three named edges meet.
+The [closed-rim review](../pilots/closed-rim/README.md) adds six passes for exactly equal radii on cylinder rims.
+The [conic shoulder audit](../pilots/conic-shoulders/README.md) rules out ordinary circular fillets for all 27 conic requests.
+The [0.2.7 pilot](../pilots/v027/README.md) restored 45 skipped checks in the worker. The [26 confirmations](../pilots/v027/confirm/README.md) complete the retest. All 35 PartUp issue cases retained their verdicts.
+
+The [inward closure review](../pilots/offset/closing/README.md) adds five passes where a raised face meets the adjoining shelf.
+The [face offset audit](../pilots/offset/audit.md) accounts for all 95 requests, including the 83 still open.
 
 ### Pending diagnostics
 
@@ -61,13 +76,13 @@ A, B and C describe reviewed requests. The inventory's `unsupported`
 column records the first serializer obstacle. A missing program alone assigns no label. Raw Springcraft
 verdicts remain archived for both the original and repeated selections.
 
-The latest raw marks are 3,726 passes, 24 failures, zero timeouts, 1,464 unsupported
+The latest raw marks are 3,786 passes, 24 failures, zero timeouts, 1,404 unsupported
 and three refused. [PartUp 0.2.5](partup-025.md) passed 216 of the 245
 previous compiler issue cases, including all STEP imports, parallel lofts
 and placed revolutions in those selections. Rounds 34–135 add 2,672 cases on 0.2.5.
 The [normal-enabled retest](pilot44/README.md#normal-enabled-retest) of
 30 cases supersedes 24 original passes with Q7 failures and confirms six
-equal-section passes. The varying lofts remain B pending language evidence.
+equal-section passes. The [published wing](../evidence/discovery/loft/README.md) supports smooth interpolation for this section type. All 24 remain raw failures under [PartUp #114](https://github.com/pzfreo/partup/issues/114).
 The [placement retests](pilot118/README.md) added 40 passes across two families.
 All [32 standalone mirror joins](pilot86/README.md) also passed.
 All [28 displays](../pilots/displays/README.md) passed B42.
@@ -87,7 +102,19 @@ The [61 contact retests](../pilots/cylinders/contact/README.md) passed 52 and ex
 The [60 joints](../pilots/cylinders/joints/README.md) and [50 bores](../pilots/cylinders/bores/README.md) retained their passes.
 The [55 range cases](../pilots/cylinders/ranges/README.md) and [36 profile cases](../pilots/cylinders/profiles/README.md) also retained their passes.
 The [32 seam, separation and cylinder-end cases](../pilots/cylinders/seams/README.md) retained their passes.
-The 1,804 earlier IDs outside these retests retain
+The [46 Boolean chains](../pilots/cylinders/chains/README.md) retained their passes. The [40 offset stocks](../pilots/cylinders/stock/README.md) remain B.
+The [crossed-cylinder checks](../pilots/cylinders/fillets/README.md) confirmed 12 passes and eight stock-only cases. Three pipe-tee probes are separate.
+All [40 drilled rim cases](../pilots/cylinders/rims/README.md) passed again with native tubes.
+All [38 cylinder crossings](../pilots/cylinders/crossings/README.md) retained their passes across stacked boxes, helices and sweeps.
+All [53 companion rods](../pilots/cylinders/rods/README.md) passed in lofts, revolutions and sphere intersections.
+All [26 cylinder end treatments](../pilots/cylinders/ends/README.md) passed with direct tubes and unchanged rim selections.
+All [25 cylinder queries](../pilots/cylinders/queries/README.md) passed across 388 closest points and 90 normal probes.
+All [18 boundary, bounds and self-Boolean cases](../pilots/cylinders/bounds/README.md) passed with native tubes.
+All [15 recut, clearance and touching-profile cases](../pilots/cylinders/clearance/README.md) retained passes.
+The [20 junction cases](../pilots/cylinders/junctions/README.md) produced 18 passes and two compiler issues under [PartUp #135](https://github.com/pzfreo/partup/issues/135).
+All [ten native horn crossings and tangent cavities](../pilots/cylinders/voids/README.md) retained their passes. [Four fitted pins](../pilots/cylinders/voids/README.md#exact-circular-trims) passed after correcting a measurement fault. The original reader disagreement is archived.
+All [29 off-axis fillet and random chain retests](../pilots/cylinders/mixed/README.md) retained their passes. Ten pipe tees retain Springcraft's frame-preserving alternative.
+The 1,678 earlier IDs outside these retests retain
 their 0.2.4 assessments. This is a mixed-version ledger.
 
 The original selections use [the pilot toolchain](pilot/README.md).
