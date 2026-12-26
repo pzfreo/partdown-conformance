@@ -29,6 +29,44 @@ threshold. For spheroids-2046dd0e32e52398 call 0010 neither reader
 returned mass for the moved intersection. Its predicted volume is
 about 1.69646 × 10⁻¹⁰ mm³.
 
+## Where the face measurements stop
+
+The [face trace](face-mass.csv) covers all 274 paired export entries
+for these 24 cases, including calls with successful measurements and
+calls outside the named operations. The [probe](../../examples/missing_mass.rs)
+checks every digest and reads each of the 166 distinct files once.
+The first ID and call identify a representative of each hash. Join by
+hash to recover repeated calls from the original comparisons.
+
+Of 526 face measurements, 94 were unavailable on 90 distinct exports.
+Every missing value came from a surface of revolution. All 272 other
+faces returned values. Neither the integration budget nor the reader's
+net refusal diagnostic flagged any face. Every missing measurement
+coincided with unavailable shell mass before the solid refusal check.
+
+| Position of axial endpoint in the STEP meridian | Mass available | Mass unavailable |
+|---|---:|---:|
+| First | 102 | 0 |
+| Last | 58 | 94 |
+
+For this diagnostic, endpoint distance to the rotation axis is the norm
+of the cross product of the displacement from the axis origin and the
+unit direction. A distance below 10⁻¹⁰ mm labels a pole. This grouping
+does not change any judge test. The 58 successful last-endpoint examples
+rule out endpoint order alone as an explanation. For example, the
+chamfer case ending in 1414e1e5c71fdae3 returns mass for face #70 on
+call 0003 but loses it for #1101 on call 0002. Both have a last-endpoint
+pole and a repeated edge.
+
+Among the original 68 named failures, 64 calls lack one face measurement
+and four lack two. No missing value has been replaced by an OCCT result.
+Reproduce using the two archived primary run directories.
+
+~~~sh
+cargo run --release --locked --example missing_mass -- "$P90" "$R90" >target/face-mass.csv
+cmp results/pilot90/face-mass.csv target/face-mass.csv
+~~~
+
 ## Independent calculations
 
 The [probe](../../examples/spheroid_mass.rs) takes only dimensions,

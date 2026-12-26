@@ -28,7 +28,20 @@ with `cargo run --locked --release --example release_review >results/releases.md
 | C - Translator gap | 0 | [99 profile or constructor gaps resolved](../evidence/discovery/syntax-audit/README.md#distinguishing-evidence-from-coverage). After [16 single-bend](pilot77/README.md) and [five terminal sweep translations](pilot81/README.md), the final 15 incomplete translations were reviewed as B. |
 | Under review | 61 | [55 documented reader faults and six timeouts](#pending-diagnostics) |
 
+### Public evidence gaps
+
+The [source breakdown](evidence-gaps.md) partitions the 1,759 open evidence
+questions across 161 families. There are 829 cases without a program and
+890 with only part of the request. Of 40 with complete files, 16 stop at
+a self-touching outline and 24 have unverified loft continuity despite
+raw passes. Rebuild with `cargo run --locked --release --example evidence_gaps >results/evidence-gaps.md`.
+
 ### Pending diagnostics
+
+The [current OCCT comparisons](readers.md) show 32 secondary passes,
+13 failures and 16 timeouts among the 61 pending cases. A separate
+confirmed PartUp issue failed in both readers. Rebuild this table after
+the case index with `cargo run --locked --release --example reader_review >results/readers.md`.
 
 Each of the 61 [case index](cases.csv) rows under review links to its
 diagnosis and original judge report. A reader fault explains a missed

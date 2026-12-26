@@ -1,5 +1,23 @@
 # Handover
 
+## Reader and language evidence breakdowns, 26 December 2026 UTC
+
+The [OCCT table](results/readers.md) joins the current primary failures
+and timeouts to their paired reasons. Of 61 pending, 32 pass OCCT, 13
+fail and 16 time out. The separate confirmed PartUp failure has two
+different reader reasons. Replays exclude older marks superseded by
+primary passes. No reader result replaces the judge.
+
+The [face trace](results/pilot90/mass.md#where-the-face-measurements-stop)
+checks 274 export hashes from 24 cases. Of 526 faces across 166 distinct
+files, 94 lack Quiddity mass. All 94 have a meridian ending on the axis,
+as do 58 successful measurements. Endpoint order alone cannot explain
+the discrepancy. All 68 named missing calls lack one or two face values.
+The [evidence breakdown](results/evidence-gaps.md) separately groups
+1,759 B cases by first obstacle and source availability. All 18 Partdown
+3 probes overlap the 890 partial translations. Both summary reports
+regenerate offline from the case index. The branch of PR #1 is unchanged.
+
 ## Tapered wall evidence and review branch, 26 December 2026 UTC
 
 [PR #1](https://github.com/pzfreo/partdown-conformance/pull/1) targets main

@@ -2233,3 +2233,80 @@ fn public_skin_evidence_is_pinned_and_separate_from_the_slab_cases() {
             .all(|l| l.contains(",B - No public evidence either way,"))
     );
 }
+
+#[test]
+fn paired_face_mass_covers_every_distinct_spheroid_export() {
+    let mut exports = BTreeMap::new();
+    for batch in ["pilot90", "round90"] {
+        let record: serde_json::Value =
+            serde_json::from_slice(&fs::read(format!("results/{batch}/comparison.json")).unwrap())
+                .unwrap();
+        for case in record["cases"].as_array().unwrap() {
+            for (call, data) in case["exports"].as_object().unwrap() {
+                exports.insert(
+                    (case["id"].as_str().unwrap().to_owned(), call.clone()),
+                    data["sha256"].as_str().unwrap().to_owned(),
+                );
+            }
+        }
+    }
+    assert_eq!(exports.len(), 274);
+    let mut seen = BTreeSet::new();
+    let mut faces = BTreeSet::new();
+    let mut absent = BTreeMap::new();
+    let mut counts = BTreeMap::new();
+    for line in include_str!("../results/pilot90/face-mass.csv")
+        .lines()
+        .skip(1)
+    {
+        let fields: Vec<_> = line.split(',').collect();
+        let [
+            id,
+            call,
+            hash,
+            solid,
+            refused,
+            shell,
+            face,
+            geometry,
+            available,
+            budget,
+            _,
+            _,
+            pole,
+            net,
+        ] = fields[..]
+        else {
+            panic!("{line}")
+        };
+        assert_eq!(exports[&(id.to_owned(), call.to_owned())], hash);
+        assert!(faces.insert((hash, solid, face)));
+        seen.insert(hash);
+        assert_eq!((refused, budget, net), ("false", "false", ""));
+        if geometry == "SURFACE_OF_REVOLUTION" {
+            *counts.entry((pole, available)).or_insert(0) += 1;
+        } else {
+            assert_eq!((pole, available), ("", "true"));
+        }
+        if available == "false" {
+            assert_eq!(shell, "false");
+            *absent.entry(hash).or_insert(0) += 1;
+        }
+    }
+    assert_eq!(seen, exports.values().map(String::as_str).collect());
+    assert_eq!((faces.len(), seen.len(), absent.len()), (526, 166, 90));
+    assert_eq!(
+        counts,
+        BTreeMap::from([
+            (("start", "true"), 102),
+            (("end", "true"), 58),
+            (("end", "false"), 94)
+        ])
+    );
+    let mut missing = BTreeMap::new();
+    for row in include_str!("../results/pilot90/mass.csv").lines().skip(1) {
+        let hash = row.split(',').nth(3).unwrap();
+        *missing.entry(absent[hash]).or_insert(0) += 1;
+    }
+    assert_eq!(missing, BTreeMap::from([(1, 64), (2, 4)]));
+}
