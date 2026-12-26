@@ -1,5 +1,22 @@
 # Handover
 
+## Seams and separation, 26 December 2026 UTC
+
+All [nine pilots and 32 confirmations](pilots/cylinders/seams/README.md)
+passed at 1e-7 on 2e65acf4. All 256 inputs matched their compiler calls.
+The 38 native cylinders and 26 unchanged companion solids passed the
+independent mass checks. Local recordings are in
+target/cylinder-seams-recordings.tar.gz.
+Offline verification passed 97 tests with two ignored. Regeneration
+matched 20,409 primary programs and 27 separate Partdown 3 probes.
+The follow-up review branch is review/springcraft-measurements-native-tubes.
+
+Mixed builds retain 3,726 passes (71.42%), nine PartUp issues and 1,482
+B across 5,217 cases. The 494 cylinder retests comprise 485 passes and
+nine export limitations in PartUp #113. 394 historical IDs remain.
+Next take three each from drilled-plates (20), long-chains (20) and
+many-holes (6). Preserve the separate Partdown 3 placement hold.
+
 ## Native cylinders across scales and extrusions, 26 December 2026 UTC
 
 All [55 range cases](pilots/cylinders/ranges/README.md) and

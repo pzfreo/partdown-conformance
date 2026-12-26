@@ -87,3 +87,7 @@ The historical list now contains 517 IDs.
 All [55 range](../../../pilots/cylinders/ranges/README.md) and
 [36 profile](../../../pilots/cylinders/profiles/README.md) confirmations
 passed with 129 more native cylinders. This leaves 426 historical IDs.
+
+The [seam, separation and cylinder-end retests](../../../pilots/cylinders/seams/README.md)
+confirmed 32 passes with 38 native cylinders. The historical list now
+contains 394 IDs.

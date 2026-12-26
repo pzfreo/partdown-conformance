@@ -51,6 +51,7 @@ fn main() {
             "tube/record.json",
             "tube/ranges/record.json",
             "tube/profiles/record.json",
+            "tube/seams/record.json",
         ] {
             if !dir.join(file).exists() {
                 continue;
@@ -59,7 +60,7 @@ fn main() {
                 serde_json::from_slice(&fs::read(dir.join(file)).unwrap()).unwrap();
             let version = data["kernel"]["version"].as_str().unwrap();
 
-            let version = if matches!(file, "main2e65/record.json" | "center/record.json" | "tube/record.json" | "tube/ranges/record.json" | "tube/profiles/record.json") {
+            let version = if matches!(file, "main2e65/record.json" | "center/record.json" | "tube/record.json" | "tube/ranges/record.json" | "tube/profiles/record.json" | "tube/seams/record.json") {
                 assert_eq!(version, "partup 0.2.5 / Quiddity 0.7.3");
                 "partup 0.2.5+2e65acf4 / Quiddity 0.7.3"
             } else if file == "main30aa/record.json" {

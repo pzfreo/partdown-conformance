@@ -6,11 +6,11 @@ root=$1
 shift
 if (( !$# )); then set -- pilot3 round3 pilot4 round4 pilot9 round9; fi
 for group in "$@"; do
-    batch=tube
-    if [[ $group == ranges-* ]]; then group=${group#ranges-}; batch=tube/ranges; fi
-    if [[ $group == profiles-* ]]; then group=${group#profiles-}; batch=tube/profiles; fi
+    [[ $group =~ ^(([a-z]+)-)?((pilot|round)[0-9]+)$ ]] || exit 2
+    batch=${BASH_REMATCH[2]}
+    group=${BASH_REMATCH[3]}
     dir=$root/$group
-    cmp "$dir/order.ids" "results/$group/$batch/selection.ids"
+    cmp "$dir/order.ids" "results/$group/tube/${batch:+$batch/}selection.ids"
     i=0
     while read -r id; do
         cases=("$dir"/session-1/*/"$(printf %05d "$i")")

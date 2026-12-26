@@ -86,7 +86,8 @@ The [90 further cylinder retests](../pilots/cylinders/limits/README.md) retained
 The [61 contact retests](../pilots/cylinders/contact/README.md) passed 52 and exposed nine export issues.
 The [60 joints](../pilots/cylinders/joints/README.md) and [50 bores](../pilots/cylinders/bores/README.md) retained their passes.
 The [55 range cases](../pilots/cylinders/ranges/README.md) and [36 profile cases](../pilots/cylinders/profiles/README.md) also retained their passes.
-The 1,830 earlier IDs outside these retests retain
+The [32 seam, separation and cylinder-end cases](../pilots/cylinders/seams/README.md) retained their passes.
+The 1,804 earlier IDs outside these retests retain
 their 0.2.4 assessments. This is a mixed-version ledger.
 
 The original selections use [the pilot toolchain](pilot/README.md).

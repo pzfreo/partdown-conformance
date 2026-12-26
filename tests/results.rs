@@ -55,6 +55,7 @@ fn reviewed_outcomes_match_original_reports() {
             "tube",
             "tube/ranges",
             "tube/profiles",
+            "tube/seams",
         ] {
             let retry = dir.join(kind);
             if !retry.join("record.json").exists() {
@@ -175,7 +176,10 @@ fn reviewed_outcomes_match_original_reports() {
                     ));
                 } else if matches!(
                     row[3],
-                    "tube/record.json" | "tube/ranges/record.json" | "tube/profiles/record.json"
+                    "tube/record.json"
+                        | "tube/ranges/record.json"
+                        | "tube/profiles/record.json"
+                        | "tube/seams/record.json"
                 ) {
                     for key in ["a", "b", "family", "test"] {
                         assert_eq!(case[key], new[key]);
@@ -1509,7 +1513,7 @@ fn refused_shells_after_fillets_and_bores_have_interior_cap_points() {
 fn cylinder_stand_ins_are_confined_to_archived_selections() {
     let archive = include_str!("../evidence/discovery/syntax-audit/legacy-cylinder-inputs.ids");
     let legacy: BTreeSet<_> = archive.lines().collect();
-    assert_eq!(legacy.len(), 426);
+    assert_eq!(legacy.len(), 394);
     for row in include_str!("../suite/inventory.csv").lines().skip(1) {
         let id = row.split_once(',').unwrap().0;
         let index = fs::read_to_string(format!("suite/cases/{id}/index.json")).unwrap();
@@ -1587,6 +1591,12 @@ fn native_tube_operands_preserve_recorded_cylinder_parameters() {
         "round33/tube/profiles",
         "pilot84/tube/profiles",
         "round84/tube/profiles",
+        "pilot2/tube/seams",
+        "round2/tube/seams",
+        "pilot8/tube/seams",
+        "round8/tube/seams",
+        "pilot84/tube/seams",
+        "round84/tube/seams",
     ]
     .into_iter()
     .flat_map(recorded_cases)
@@ -1607,7 +1617,7 @@ fn native_tube_operands_preserve_recorded_cylinder_parameters() {
             assert!(lines.next().is_none());
         }
     }
-    assert_eq!(cylinders, 24 + 220 + 150 + 74 + 120 + 50 + 93 + 36);
+    assert_eq!(cylinders, 24 + 220 + 150 + 74 + 120 + 50 + 93 + 36 + 38);
 }
 
 #[test]
@@ -4471,6 +4481,16 @@ fn check_mixed_cylinder_pairs(
             let number = |k: &str| c[k].as_f64().unwrap();
             let (volume, area, offset) = match c["kind"].as_str().unwrap() {
                 "extrude" => extrusion_integrals(c),
+                "cone" => {
+                    let (a, b, h) = (number("bottom"), number("top"), number("height"));
+                    let q = a * a + a * b + b * b;
+                    let z = h * (a * a + 2. * a * b + 3. * b * b) / (4. * q);
+                    (
+                        PI * h * q / 3.,
+                        PI * (a * a + b * b + (a + b) * h.hypot(a - b)),
+                        [0., 0., z],
+                    )
+                }
                 "box" => {
                     let [x, y, z]: [f64; 3] = serde_json::from_value(c["size"].clone()).unwrap();
                     (
@@ -4803,4 +4823,22 @@ fn extrusion_integrals(shape: &serde_json::Value) -> (f64, f64, [f64; 3]) {
         2. * area + perimeter * h,
         [moment[0] / area, moment[1] / area, h / 2.],
     )
+}
+
+#[test]
+fn seams_and_separated_operands_with_native_cylinders() {
+    check_mixed_cylinder_pairs(
+        include_str!("../pilots/cylinders/seams/record.json"),
+        include_str!("../pilots/cylinders/seams/sources.csv"),
+        &[
+            "pilot2/tube/seams",
+            "round2/tube/seams",
+            "pilot8/tube/seams",
+            "round8/tube/seams",
+            "pilot84/tube/seams",
+            "round84/tube/seams",
+        ],
+        ["box-past-cylinder-top", "seams-poles", "separated"],
+        [[6, 0, 0], [20, 0, 0], [6, 0, 0]],
+    );
 }
