@@ -5,9 +5,9 @@ Each [case](cases.csv) contributes once to the first table. Retests replace earl
 | Family | Partdown | Worker | Selection | IDs | Raw pass | Fail | Refused | Unsupported | Timeout | Reviewed pass | PartUp issue | B | Pending | Harness | Also tried v3 |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | All families | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 2274 | 1932 | 3 | 0 | 339 | 0 | 1932 | 0 | 339 | 3 | 0 | 3 |
-| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 2569 | 1123 | 53 | 56 | 1331 | 6 | 1123 | 65 | 1222 | 58 | 101 | 24 |
+| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 2537 | 1123 | 53 | 56 | 1299 | 6 | 1123 | 65 | 1190 | 58 | 101 | 24 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | normal queries enabled | 56 | 32 | 24 | 0 | 0 | 0 | 32 | 0 | 24 | 0 | 0 | 0 |
-| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | placement enabled | 43 | 40 | 0 | 0 | 3 | 0 | 40 | 0 | 3 | 0 | 0 | 0 |
+| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | placement enabled | 75 | 72 | 0 | 0 | 3 | 0 | 72 | 0 | 3 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | projection enabled | 30 | 21 | 9 | 0 | 0 | 0 | 21 | 0 | 0 | 9 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | retest | 245 | 216 | 0 | 29 | 0 | 0 | 216 | 29 | 0 | 0 | 0 | 0 |
 
@@ -321,7 +321,7 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | lofts-smooth | 2 | partup 0.2.5 / Quiddity 0.7.3 | normal queries enabled | 24 | 0 | 24 | 0 | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 |
 | long-chains | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 20 | 20 | 0 | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 | 0 |
 | many-holes | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
-| mirror-joins | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 32 | 0 | 0 | 0 | 32 | 0 | 0 | 0 | 32 | 0 | 0 | 0 |
+| mirror-joins | 2 | partup 0.2.5 / Quiddity 0.7.3 | placement enabled | 32 | 32 | 0 | 0 | 0 | 0 | 32 | 0 | 0 | 0 | 0 | 0 |
 | move-a-face-into-a-hole | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 6 | 0 | 0 | 0 |
 | move-a-flat-on-a-curved-neighbour | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
 | move-faces | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 24 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 24 | 0 | 0 | 0 |

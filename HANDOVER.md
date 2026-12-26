@@ -1,5 +1,29 @@
 # Handover
 
+## All 32 mirror joins, 26 December 2026 UTC
+
+[Mixed nine](pilots/mirror-sections/README.md) gave three mirror passes
+and six B35 misses. [All 32 mirror joins](results/pilot86/README.md)
+passed in dedicated retests with 96 matching Partdown inputs. Each
+refused reflection invoked Springcraft's own mirrored primitive fallback.
+This does not demonstrate reflection by STEP placement. The 40 similarities
+and 30 affine stretches in the original group remain B.
+
+Mixed-release totals now 3,396 passes (65.09%, 261 complete families),
+94 PartUp issues, 1,556 B, 101 measurement cases pending and 70 under
+review. Raw marks 3,396 pass, 89 fail, 1,641 unsupported, 85 refused
+and six timeouts. There are 3,600 primary sets and 19,695 programs across
+the corpus when partial inputs are included. The original 891 remain B.
+
+Next investigate the section reader on the saved target/draw137 and
+target/draw136b exports. Four new cuts returned disconnected pieces and
+two returned no closed curves. Compare actual section endpoints against
+STEP surface and plane equations for diagnosis only. Avoid closing gaps
+or substituting analytical curves in the worker. The OCCT helper now
+handles projection only among the drawing queries. No new PartUp issue,
+full benchmark, CI or push. Offline verification passed 68 tests with
+two ignored and reproduced all primary programs and 27 separate v3 probes.
+
 ## Projection review, 26 December 2026 UTC
 
 [Three pilots and 27 follow-ups](results/projections.md) gave 21 primary

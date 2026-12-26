@@ -26,7 +26,7 @@ cmp evidence/discovery/syntax-audit/path-and-matrix-inputs.csv "$work/input-audi
 cargo run --locked --release -- export "$work/suite"
 diff --recursive --brief --no-dereference suite "$work/suite"
 test "$(find suite/cases -name index.json | wc -l)" -eq 5217
-test "$(find suite/cases -name '*.part' | wc -l)" -eq 19599
+test "$(find suite/cases -name '*.part' | wc -l)" -eq 19695
 echo "Matched the pinned Springcraft input set and all checked-in programs."
 cargo run --quiet --locked --release --example pilots_v3 -- "$work/v3" >"$work/pilot.ids"
 diff --recursive --brief --no-dereference pilots/v3/chamfers "$work/v3/chamfers"

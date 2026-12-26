@@ -73,7 +73,7 @@ fn reviewed_outcomes_match_original_reports() {
                         old.lines()
                             .any(|l| l.starts_with(&format!("{id},unsupported,B - ")))
                     );
-                    if id.starts_with("chain-") {
+                    if id.starts_with("chain-") || id.starts_with("mirror-joins-") {
                         assert_eq!(row[2], "Pass");
                         assert_eq!(new["result"], "1e-7");
                     } else {
@@ -2512,6 +2512,7 @@ fn supplied_measurement_stock_and_chain_exports_are_pinned() {
             true,
             2023,
         ),
+        (include_str!("../results/pilot86/sources.csv"), false, 96),
         (include_str!("../results/pilot118/sources.csv"), false, 140),
     ] {
         assert_eq!(csv.lines().skip(1).count(), rows);
@@ -2546,7 +2547,7 @@ fn supplied_measurement_stock_and_chain_exports_are_pinned() {
             counts[0] += 1;
         } else if matches!(
             fields[8],
-            "chain-move-and-back" | "chain-across-a-mirror-join"
+            "chain-move-and-back" | "chain-across-a-mirror-join" | "mirror-joins"
         ) {
             assert_eq!(&fields[3..5], &["pass", "Pass"]);
             counts[1] += 1;
@@ -2569,7 +2570,7 @@ fn supplied_measurement_stock_and_chain_exports_are_pinned() {
         }
     }
     assert!(programs.is_empty());
-    assert_eq!(counts, [131, 40]);
+    assert_eq!(counts, [131, 72]);
     let mut poses = BTreeSet::new();
     for row in include_str!("../results/pilot118/placement.csv")
         .lines()

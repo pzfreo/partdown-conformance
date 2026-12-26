@@ -37,7 +37,7 @@ fn main() {
             "normal queries enabled"
         } else if record.contains("116/retest/") {
             "projection enabled"
-        } else if record.contains("118/retest/") {
+        } else if record.contains("118/retest/") || record.contains("86/retest/") {
             "placement enabled"
         } else if record.contains("/retest/") {
             "retest"

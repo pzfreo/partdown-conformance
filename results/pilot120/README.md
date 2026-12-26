@@ -1,5 +1,7 @@
 # Sections on a face, through an axis and near a crest
 
+**Pilot update** — [Six Quiddity section attempts](../../pilots/mirror-sections/README.md) missed B35.
+
 **Update, 26 December** — [Harness measurements pending](../measurements.md) supersedes the original evidence diagnosis for sections, projections, assemblies and displays below.
 
 The [section protocol](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/protocol/src/lib.rs#L741-L752) requires closed curves

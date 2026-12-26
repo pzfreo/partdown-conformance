@@ -118,6 +118,30 @@ impl Entry {
         Ok(())
     }
 
+    // Same primitive fallback as Springcraft mirror_image after a refused reflection.
+    fn mirror_join(
+        &mut self,
+        c: &Case,
+        m: &[[f64; 4]; 3],
+        d: &mut Document,
+        base: &str,
+    ) -> Result<String> {
+        let Shape::Prim(p) = &c.a else {
+            return Err("mirror join".into());
+        };
+        let image = Shape::Prim(p.mirrored(m).ok_or("mirror join")?);
+        let mut image_doc = Document::default();
+        self.shape(&mut image_doc, &image, true)?;
+        image_doc
+            .alternatives
+            .push("Springcraft Primitive::mirrored".into());
+        self.add("mirror", image_doc);
+        let right = self.shape(d, &image, true)?;
+        d.alternatives
+            .push("Springcraft Primitive::mirrored".into());
+        Ok(d.boolean(Op::Union, base, &right))
+    }
+
     fn chain(&mut self, c: &Case, steps: &[Step]) -> Result<()> {
         self.request = steps
             .iter()
@@ -163,22 +187,7 @@ impl Entry {
                 }
                 // run_chain -> mirror_image uses Springcraft's own primitive
                 // when transform rejects the reflection. Never reflect a STEP.
-                Step::MirrorJoin(m) if i == 0 => {
-                    let Shape::Prim(p) = &c.a else {
-                        return Err("mirror join".into());
-                    };
-                    let image = Shape::Prim(p.mirrored(m).ok_or("mirror join")?);
-                    let mut image_doc = Document::default();
-                    self.shape(&mut image_doc, &image, true)?;
-                    image_doc
-                        .alternatives
-                        .push("Springcraft Primitive::mirrored".into());
-                    self.add("mirror", image_doc);
-                    let right = self.shape(&mut d, &image, true)?;
-                    d.alternatives
-                        .push("Springcraft Primitive::mirrored".into());
-                    d.boolean(Op::Union, &base, &right)
-                }
+                Step::MirrorJoin(m) if i == 0 => self.mirror_join(c, m, &mut d, &base)?,
                 Step::MirrorJoin(_) => return Err("mirror join".into()),
                 Step::StepRoundTrip => {
                     // Only the STEP output of the preceding PartUp call may
@@ -302,8 +311,13 @@ impl Entry {
                 "union_all"
             });
         }
-        if x.mirror.is_some() {
-            return self.unsupported("mirror join");
+        if let Some(m) = &x.mirror {
+            self.request = "mirror join".into();
+            let base = self.shape(&mut d, &c.a, true)?;
+            self.add("base", d.clone());
+            self.mirror_join(c, &m.matrix, &mut d, &base)?;
+            self.add("union", d);
+            return Ok(());
         }
         if let Some(n) = &x.normals {
             self.request = "normal".into();

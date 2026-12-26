@@ -82,4 +82,4 @@ identified. Rechecked 26 December 2026 UTC from pinned public sources.
 [Import placement](../placements/README.md) enables genuine rigid transforms.
 This activates Springcraft's fallback after a refused reflection. Both
 [chain families](../../../results/pilot118/README.md) passed. The 32 separate
-mirror joins need fresh tests. Scaling and general matrices remain open.
+mirror joins [passed via the fallback](../../../results/pilot86/README.md). Scaling and general matrices remain open.
