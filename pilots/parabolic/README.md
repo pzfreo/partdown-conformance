@@ -1,5 +1,7 @@
 # Symmetric parabolic segments in Partdown 2
 
+[Asymmetric tips](tips/README.md) are now covered separately by a four-point translation.
+
 The public [path guide](https://github.com/pzfreo/partup/blob/96a943ebb4fad09c5cc109e0fdea1924e3c3e8a9/docs/guide/partdown-2/reference/paths.md#L227)
 (26 December 2026 UTC, accessed that day, Apache-2.0) documents
 a three-sample parabolic arch. [Path steps](https://github.com/pzfreo/partup/blob/96a943ebb4fad09c5cc109e0fdea1924e3c3e8a9/docs/guide/partdown-2/reference/paths.md#L74)

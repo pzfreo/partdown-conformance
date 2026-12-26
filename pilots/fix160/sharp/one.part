@@ -1,0 +1,14 @@
+partdown 2
+part "Lens" {
+  sketch plate on xy(-8) {
+    border = rect(20,16)
+  }
+  block = extrude(plate,8)
+  sketch plan on xy(-1) {
+    outline = path([5,0],
+      spline([[4.289068727800332,0.6603889448205238],[3.624811567321541,1.1860741101411953],[3,1.6]]),
+      spline([[0.43103051622107147,2.4814212694086195],[-2.0297496812726243,2.088011623137368],[-5,0]]))
+  }
+  lens = extrude(plan,5)
+  stock = union(block,lens)
+}

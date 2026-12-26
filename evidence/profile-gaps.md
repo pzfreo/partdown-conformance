@@ -23,11 +23,11 @@ so interpolation through those points would change the requested shape.
   by repeating the first three points. For uniform knots a cubic at a
   full interior span boundary takes the weighted sum (P₀ + 4P₁ + P₂)/6
   of the adjacent controls, generally different from P₁.
-* [Low-degree prisms](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/generate/hair.rs#L158-L195)
-  include three quadratics and six degree-one splines. Degree one has
-  straight spans. Supplying a polygon would discard the requested spline
-  representation and its knot data. Springcraft provides no such
-  constructor alternative for this profile.
+* [All nine low-degree prisms](../pilots/low-degree/README.md) now pass.
+  Springcraft permits exact translation of profile curves. Its generator
+  explicitly identifies the linear spans with polygon sides and the
+  uniform quadratic spans with symmetric parabolas. These translations
+  leave the requested extrusion, placement and Boolean operations intact.
 
 ## Rational conics
 On 26 December the [new path guide and quadratic check](../pilots/parabolic/README.md)

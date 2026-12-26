@@ -2,7 +2,7 @@
 //! The upstream runner alone handles scoring, retries at limits and queries.
 use crate::partdown::{Document, Result};
 use brep_conformance::{
-    generate::{CONSTRUCTORS, Case, ReadAs, Step, StepAs},
+    generate::{CONSTRUCTORS, Case, ReadAs, SEW_TOLERANCE, Step, StepAs},
     model::{Op, Shape},
     step,
 };
@@ -16,6 +16,7 @@ pub struct Entry {
     pub programs: BTreeMap<String, Vec<String>>,
     pub round_trip: BTreeMap<String, String>,
     pub source: Option<String>,
+    sew_tolerance: Option<f64>,
 }
 
 impl Entry {
@@ -33,7 +34,8 @@ impl Entry {
             self.source = Some(format!("upstream/nist/{}", f.name));
         } else if let Some(f) = &c.exact.fixture {
             self.files.insert("input.step".into(), f.text.into());
-            if matches!(f.read, ReadAs::Sewn(_) | ReadAs::Unsewn(_)) {
+            if let ReadAs::Sewn(t) | ReadAs::Unsewn(t) = f.read {
+                self.sew_tolerance = Some(t);
                 return self.unsupported("sew");
             }
             if let Some(edit) = &f.feature {
@@ -70,20 +72,21 @@ impl Entry {
         if !permit {
             self.request = c.family.into();
         }
-        // The direct-constructor gate checks A. In the cylinder selection
-        // Springcraft still sends its own extrusion for a companion box.
-        let stand_in = |s: &Shape| {
-            permit
-                || (c.family == "cylinders"
-                    && matches!(
-                        s,
-                        Shape::Prim(brep_conformance::model::Primitive::Box { .. })
-                    ))
-        };
-        for (name, s) in [("a", &c.a), ("b", &c.b)] {
+        // Springcraft's direct-constructor gate applies to A alone.
+        // Archive each available operand even when the other cannot be
+        // expressed. Keep the first missing operation as the case gap.
+        let mut missing = None;
+        for (name, s, allow) in [("a", &c.a, permit), ("b", &c.b, true)] {
             let mut d = Document::default();
-            d.shape(s, stand_in(s))?;
-            self.add(name, d);
+            match d.shape(s, allow) {
+                Ok(_) => self.add(name, d),
+                Err(reason) => {
+                    missing.get_or_insert(reason);
+                }
+            }
+        }
+        if let Some(reason) = missing {
+            return Err(reason);
         }
         for (name, op, x, y) in [
             ("union", Op::Union, &c.a, &c.b),
@@ -99,8 +102,9 @@ impl Entry {
             ),
         ] {
             let mut doc = Document::default();
-            let a = doc.shape(x, stand_in(x))?;
-            let b = doc.shape(y, stand_in(y))?;
+            // Both operands already passed the direct-constructor check.
+            let a = doc.shape(x, true)?;
+            let b = doc.shape(y, true)?;
             doc.boolean(op, &a, &b);
             self.add(name, doc);
         }
@@ -223,6 +227,7 @@ impl Entry {
             };
             let text = step::loose(p, &sew.gaps, &sew.flipped).expect("upstream sewing fixture");
             self.files.insert("input.step".into(), text);
+            self.sew_tolerance = Some(SEW_TOLERANCE);
             return self.unsupported("sew");
         }
         // Springcraft builds operand A only, then queries the exported solid.
@@ -425,11 +430,17 @@ impl Entry {
             return Ok(());
         }
         if c.matrix.is_some() {
-            return self.unsupported(if c.family == "stretches" {
+            // Both B25 and B32 construct A before applying the matrix.
+            // Preserve that input separately even when the edit is missing.
+            self.request = if c.family == "stretches" {
                 "affine"
             } else {
                 "transform"
-            });
+            }
+            .into();
+            d.shape(&c.a, true)?;
+            self.add("base", d);
+            return Err(format!("no direct {} mapping", self.request));
         }
         if c.refuse {
             self.request = "make".into();
@@ -451,6 +462,17 @@ impl Entry {
             "unsupported":error,"programs_and_springcraft_alternatives":e.programs,"external_input":e.source});
         if let Some((origin, normal)) = c.exact.split {
             info["requested_plane"] = json!({"origin":origin,"normal":normal});
+        }
+        // A failed placement has no moved.part to retain the original matrix.
+        if matches!(c.family, "stretches" | "transform-limits")
+            || (c.family == "transforms" && error.is_some())
+        {
+            info["requested_matrix"] = json!(c.matrix.unwrap());
+        }
+        // This argument belongs to the sew call, not the STEP file or
+        // the judge's measurement settings. Preserve it even on refusal.
+        if let Some(t) = e.sew_tolerance {
+            info["requested_sew_tolerance_mm"] = json!(t);
         }
         e.files.insert(
             "index.json".into(),

@@ -1,0 +1,7 @@
+partdown 2
+part "Turned profile" {
+  sketch toolPlan on place(origin: [0,0,2], z: [0,0,1], x: [0.9999999999995,0.000001,0]) {
+    b = path([550,0], spline([[250,400],[-250,400],[-550,0]]), spline([[-250,-400],[250,-400],[550,0]]))
+  }
+  tool = extrude(toolPlan,8)
+}

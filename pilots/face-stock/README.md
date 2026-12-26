@@ -80,7 +80,7 @@ d=pilots/face-stock
 node "$d/check.mjs"
 cargo build --quiet --release --locked --example face_stock
 w=$(mktemp -d)
-cp "$d/check.mjs" "$d"/*.ids "$w/"
+cp "$d/check.mjs" "$d/mass.mjs" "$d"/*.ids "$w/"
 for g in pilot remaining pilot2 remaining2 pilot3 remaining3 pilot4 pilot5 remaining5 pilot6 final; do
   bash "$d/build.sh" "$d/$g.ids" "$w/$g"
   target/release/examples/face_stock "$w/$g" > "$w/$g.csv"

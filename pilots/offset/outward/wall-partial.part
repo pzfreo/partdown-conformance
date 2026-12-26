@@ -1,0 +1,9 @@
+partdown 2
+part "wall partial" {
+  sketch plan on xy {
+    border = path([0,0], line([10,0]), line([10,6]), line([0,6]))
+  }
+  body = extrude(plan, 4)
+  sketch zone on xy { patch = rect(30, 20, center: [5, 3]) }
+  edit = offset(body.side(border.seg[1]).near([10,3,2]), by: 1, within: zone)
+}

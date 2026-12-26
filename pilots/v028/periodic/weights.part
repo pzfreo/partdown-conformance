@@ -1,0 +1,10 @@
+partdown 2
+part "Four cyclic stations" {
+  sketch section on xy {
+    ring = spline(plot(i, from: 0, to: 3, count: 4, at: [
+      max(0, 1 - abs(i - 0)) * 3 + max(0, 1 - abs(i - 2)) * (-3),
+      max(0, 1 - abs(i - 1)) * 3 + max(0, 1 - abs(i - 3)) * (-3)
+    ]))
+  }
+  stock = extrude(section, 2)
+}

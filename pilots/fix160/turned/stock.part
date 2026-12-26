@@ -1,0 +1,7 @@
+partdown 2
+part "Turned profile" {
+  sketch basePlan on xy {
+    a = path([550,0], spline([[250,400],[-250,400],[-550,0]]), spline([[-250,-400],[250,-400],[550,0]]))
+  }
+  stock = extrude(basePlan,8)
+}

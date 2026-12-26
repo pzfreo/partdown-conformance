@@ -1,0 +1,10 @@
+partdown 2
+part "Parabolic wall" {
+  sketch plan on xy {
+    outline = path([8,-4],
+      spline([[9.258421214499327,-2.4356991365941294],[9.847943474262635,-1.1029289215080518],[9.998046875,0.125]]),
+      line([0,0.125]), line([0,-4]))
+  }
+  stock = extrude(plan, 6)
+  finish = fillet(edges(near: [9.998046875,0.125,3]), 0.5)
+}
