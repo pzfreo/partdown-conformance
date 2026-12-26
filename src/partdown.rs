@@ -524,6 +524,33 @@ fn periodic_loop(s: &brep_protocol::model::Spline) -> Option<String> {
     Some(format!("path(\n      {}\n    )", items.join(",\n      ")))
 }
 
+// A rigid placement of the same supplied path, evaluated in Partdown.
+// Only the selector mask moves. Each guard proves the entire swept strip
+// fits within a rectangular portion of the path before issuing one offset.
+fn side_mask(v: &[[f64; 2]], side: usize, by: f64) -> Option<String> {
+    let w = v[1][0];
+    let h = v.last()?[1];
+    let [x, y] = v[side];
+    let mut points = Vec::new();
+    for &[u, z] in v {
+        let point = match (v.len(), side) {
+            // Move the left leg onto the layer to its right.
+            (6, 3) | (8, 5) if by <= x => format!("[{u} + {by}, {z}]"),
+            // Turn the bottom strip or left leg into a top or right strip.
+            (6, 2) if by <= y || w - v[3][0] <= v[3][0] => format!("[{w} - {u}, {h} - {z}]"),
+            (8, 5) if h - y <= y => format!("[{w} - {u}, {h} - {z}]"),
+            // Turn the left leg across the recess.
+            (6, 2) if w - v[3][0] <= h && by <= v[3][0] => format!("[{w} - {z}, {y} + {u}]"),
+            (8, 5) if by <= h && h - y <= x => format!("[{x} + {z}, {h} - {u}]"),
+            // Turn the bottom strip up the slot.
+            (8, 5) if by <= y && h - y <= w => format!("[{} - {z}, {y} + {u}]", v[3][0]),
+            _ => return None,
+        };
+        points.push(if points.is_empty() { point } else { format!("line({point})") });
+    }
+    Some(format!("path(\n      {}\n    )", points.join(",\n      ")))
+}
+
 fn wire(segs: &[Seg]) -> Result<String> {
     if let [Seg::Spline(s)] = segs {
         return periodic_loop(s).ok_or_else(|| "periodic control spline".into());
@@ -1082,7 +1109,7 @@ impl Document {
         let [outline] = profile.loops.as_slice() else {
             return Err(missing());
         };
-        if *height <= 0. || !matches!(outline.len(), 4 | 6) {
+        if *height <= 0. || !matches!(outline.len(), 4 | 6 | 8) {
             return Err(missing());
         }
         let mut vertices = vec![];
@@ -1118,6 +1145,13 @@ impl Document {
             } else {
                 return Err(missing());
             }
+        } else if let [[0., 0.], [_, 0.], [right, top], [_, upper], [end, floor], [start, bottom], [left, high], [0., _]] = vertices.as_slice()
+            && *right == w && *top == h && *upper == h && *high == h
+            && *end == s && *left == *start && *bottom == *floor
+            && 0. < *floor && *floor < h && 0. < *start && *start < s && s < w
+            && f.size == s - start
+        {
+            vec![(5, *start)]
         } else {
             return Err(missing());
         };
@@ -1167,22 +1201,19 @@ impl Document {
                 let mask = if f.size < 0. {
                     "plan0_0"
                 } else {
-                    // Repeat the supplied path unchanged on a coordinate plane.
-                    // Its [0,w] x [0,t] strip must cover the whole projected side.
-                    // Only positive X/Y normals project away from the origin.
-                    let (plane, args) = match i {
-                        1 | 3 if b[1] > a[1] && b[1] <= w && *height <= t => ("yz", "zone"),
-                        2 if a[0] > b[0] && a[0] <= w && *height <= t => {
-                            ("xz", "zone, down: true")
+                    // Use the original path on a perpendicular plane when
+                    // its bottom strip covers the side. Otherwise check a
+                    // rigid placement on XY before emitting the offset.
+                    let (plane, args, path) = match i {
+                        1 | 3 if b[1] > a[1] && b[1] <= w && *height <= t => {
+                            ("yz", "zone", wire(outline)?)
                         }
-                        _ => return Err(missing()),
+                        2 if a[0] > b[0] && a[0] <= w && *height <= t => {
+                            ("xz", "zone, down: true", wire(outline)?)
+                        }
+                        _ => ("xy", "zone", side_mask(&vertices, i, f.size).ok_or_else(missing)?),
                     };
-                    writeln!(
-                        self.body,
-                        "  sketch zone on {plane} {{ patch = {} }}",
-                        wire(outline)?
-                    )
-                    .unwrap();
+                    writeln!(self.body, "  sketch zone on {plane} {{ patch = {path} }}").unwrap();
                     args
                 };
                 return Ok(self.feature(format!(
