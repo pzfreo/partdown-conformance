@@ -378,3 +378,111 @@ fn edge_projection(edge: &quiddity::kernel::brep::Edge, p: Point) -> Option<Poin
         .map_or(t, |period| lo + (t - lo).rem_euclid(period));
     (lo..=a.max(b)).contains(&t).then(|| curve.value(t))
 }
+
+use brep_protocol::{Display, DisplayEdge, DisplayFace, Projection};
+use quiddity::kernel::hlr;
+
+pub struct Drawing<'a>(&'a Part);
+impl Export {
+    pub fn drawing(&self, enabled: bool, t: f64) -> R<Drawing<'_>> {
+        // HLR has its own sampling. Only offer the pinned judge's query.
+        match self {
+            Self::Step { part, .. } if enabled && t == 0.01 => Ok(Drawing(part)),
+            _ => Err(Refusal::unsupported(
+                "drawing unavailable for this reader or tolerance",
+            )),
+        }
+    }
+}
+impl Drawing<'_> {
+    pub fn section_lines(&self, o: Point, n: Point) -> R<Vec<Vec<Point>>> {
+        let plane =
+            hlr::Plane::new(o, n).ok_or_else(|| Refusal::failed("invalid section plane"))?;
+        hlr::section(self.0, &plane).map_err(|_| Refusal::failed("unresolved section"))
+    }
+    pub fn projection_lines(&self, d: Point) -> R<Projection> {
+        // Springcraft looks along d. Quiddity's toward points back to the viewer.
+        let (_, up) = brep_protocol::view_axes(d);
+        let view =
+            hlr::View::new(d.map(|x| -x), up).ok_or_else(|| Refusal::failed("invalid view"))?;
+        let mut result = Projection::default();
+        for line in
+            hlr::project(self.0, &view).map_err(|_| Refusal::failed("unresolved projection"))?
+        {
+            // Evaluate Quiddity’s exact projected conic on its own visibility interval.
+            // The interpolation error is bounded by max radius * step² / 8.
+            let points = if let Some(curve @ hlr::Exact::Conic { radii, .. }) = &line.exact {
+                let (a, b) = curve.range();
+                let n = (((b - a).abs() * (radii[0] / (8.0 * 0.001)).sqrt()).ceil() as usize)
+                    .max(line.points.len())
+                    .max(1);
+                if n > 1_000_000 {
+                    return Err(Refusal::failed("excessive conic sampling"));
+                }
+                (0..=n)
+                    .map(|j| curve.at(a + (b - a) * j as f64 / n as f64))
+                    .collect()
+            } else {
+                line.points
+            };
+            if line.visible {
+                result.visible.push(points);
+            } else {
+                result.hidden.push(points);
+            }
+        }
+        Ok(result)
+    }
+    pub fn display_mesh(&self, t: f64) -> R<Display> {
+        let mut result = Display::default();
+        for (i, mesh) in self.0.mesh(t, 0.15).into_iter().enumerate() {
+            // A closed single face has no shared boundary to coordinate. Use
+            // Quiddity’s singularity-aware sampling when refinement stalls.
+            let mesh = if self.0.faces.len() == 1 && mesh.as_ref().is_ok_and(|m| !m.converged) {
+                self.0.triangulate_for_deviation(i, t, 0.15)
+            } else {
+                mesh
+            };
+            let m = mesh.map_err(|_| Refusal::failed("failed face mesh"))?;
+            if !m.converged {
+                return Err(Refusal::failed("mesh did not converge"));
+            }
+            let mut face = DisplayFace::default();
+            face.positions = m.points;
+            face.normals =
+                m.uv.into_iter()
+                    .map(|(u, v)| {
+                        self.0
+                            .face_normal(i, u, v)
+                            .ok_or_else(|| Refusal::failed("missing vertex normal"))
+                    })
+                    .collect::<R<_>>()?;
+            face.triangles = m
+                .triangles
+                .into_iter()
+                .map(|tri| tri.map(|v| v as u32))
+                .collect();
+            result.faces.push(face);
+        }
+        for (i, (edge, faces)) in self.0.edges.iter().zip(self.0.edge_faces()).enumerate() {
+            if let [f] = faces.as_slice() {
+                if self.0.faces[*f]
+                    .loops
+                    .iter()
+                    .flat_map(|l| &l.edges)
+                    .filter(|(e, _)| *e == i)
+                    .count()
+                    == 2
+                {
+                    result.seams.push(edge.samples.clone());
+                    continue;
+                }
+            }
+            let mut line = DisplayEdge::default();
+            line.points = edge.samples.clone();
+            line.faces = faces.iter().map(|&f| f as u32).collect();
+            result.edges.push(line);
+        }
+        Ok(result)
+    }
+}

@@ -2586,3 +2586,38 @@ fn draft_requests_share_the_horizontal_neutral_plane() {
     }
     assert_eq!(count, 64);
 }
+
+#[test]
+fn drawing_pilots_are_separate_and_preserve_judge_marks() {
+    let mut seen = BTreeSet::new();
+    for (name, count, passes) in [("initial", 9, 6), ("pilot", 9, 7), ("expansion", 27, 18)] {
+        let base = Path::new("pilots/drawings");
+        let data: serde_json::Value =
+            serde_json::from_slice(&fs::read(base.join(format!("{name}.json"))).unwrap()).unwrap();
+        let cases = data["cases"].as_array().unwrap();
+        let selection = if name == "initial" { "pilot" } else { name };
+        let ids = fs::read_to_string(base.join(format!("{selection}.ids"))).unwrap();
+        assert_eq!(ids.lines().count(), count);
+        assert_eq!(cases.len(), count);
+        assert_eq!(
+            cases.iter().filter(|c| c["outcome"] == "pass").count(),
+            passes
+        );
+        for (id, c) in ids.lines().zip(cases) {
+            assert_eq!(c["id"], id);
+            assert_eq!(c["outcome"] == "pass", c["result"] == "1e-7");
+            if name != "initial" {
+                assert!(seen.insert(id.to_owned()));
+            }
+            if name == "expansion" {
+                assert_eq!(c["family"], "projections");
+            }
+        }
+    }
+    assert_eq!(
+        seen.iter()
+            .filter(|s| s.starts_with("projections-"))
+            .count(),
+        30
+    );
+}

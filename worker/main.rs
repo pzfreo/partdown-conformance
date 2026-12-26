@@ -147,6 +147,7 @@ struct Compiler {
     step_input: bool,
     normals: bool,
     closest: bool,
+    drawings: bool,
     screw: bool,
     sweep: bool,
     cylinder: bool,
@@ -222,6 +223,7 @@ impl Compiler {
         let mut step_input = false;
         let mut normals = false;
         let mut closest = false;
+        let mut drawings = false;
         let mut screw = false;
         let mut sweep = false;
         let mut cylinder = false;
@@ -262,6 +264,8 @@ impl Compiler {
                 sweep = true;
             } else if arg == "--screw" {
                 screw = true;
+            } else if arg == "--drawings" {
+                drawings = true;
             } else if arg == "--closest" {
                 closest = true;
             } else if arg == "--normals" {
@@ -270,7 +274,7 @@ impl Compiler {
                 step_input = true;
             } else {
                 return Err(
-                    "usage: partup-springcraft [--archive DIR] [--replay DIR] [--step-input] [--normals] [--closest] [--screw] [--sweep] [--sweep-path] [--cylinder] [--curvature] [--raw-profiles]"
+                    "usage: partup-springcraft [--archive DIR] [--replay DIR] [--step-input] [--normals] [--closest] [--drawings] [--screw] [--sweep] [--sweep-path] [--cylinder] [--curvature] [--raw-profiles]"
                         .into(),
                 );
             }
@@ -289,6 +293,7 @@ impl Compiler {
             };
             normals = false;
             closest = false;
+            drawings = false;
             screw = false;
             sweep = false;
             cylinder = false;
@@ -305,6 +310,7 @@ impl Compiler {
                     "Raw profiles: true" => raw_profiles = true,
                     "Sweep path enabled: true" => sweep_path = true,
                     "Closest enabled: true" => closest = true,
+                    "Drawings enabled: true" => drawings = true,
                     _ => return Err("unknown recording configuration".into()),
                 }
             }
@@ -339,7 +345,12 @@ impl Compiler {
         fs::write(
             root.join("version.txt"),
             format!(
-                "{version}\n{reader_name}\nSTEP input enabled: {step_input}\n{}{}{}{}{}{}{}{}",
+                "{version}\n{reader_name}\nSTEP input enabled: {step_input}\n{}{}{}{}{}{}{}{}{}",
+                if drawings {
+                    "Drawings enabled: true\n"
+                } else {
+                    ""
+                },
                 if raw_profiles {
                     "Raw profiles: true\n"
                 } else {
@@ -388,6 +399,7 @@ impl Compiler {
             step_input,
             normals,
             closest,
+            drawings,
             screw,
             sweep,
             cylinder,
@@ -668,6 +680,9 @@ impl Kernel for Compiler {
         if self.screw {
             ops.push("screw".into());
         }
+        if self.drawings && self.secondary.is_none() {
+            ops.extend(["section", "project", "display"].map(String::from));
+        }
         if self.closest {
             ops.push("closest".into());
         }
@@ -750,6 +765,15 @@ impl Kernel for Compiler {
             return Err(Refusal::unsupported("curvature disabled"));
         }
         s.export.curvature(p)
+    }
+    fn section(&mut self, s: &Solid, o: Point, n: Point, t: f64) -> R<Vec<Vec<Point>>> {
+        s.export.drawing(self.drawings, t)?.section_lines(o, n)
+    }
+    fn project(&mut self, s: &Solid, d: Point, t: f64) -> R<brep_protocol::Projection> {
+        s.export.drawing(self.drawings, t)?.projection_lines(d)
+    }
+    fn display(&mut self, s: &Solid, t: f64) -> R<brep_protocol::Display> {
+        s.export.drawing(self.drawings, t)?.display_mesh(t)
     }
     fn closest(&mut self, s: &Solid, p: &[Point]) -> R<Vec<Point>> {
         if !self.closest {

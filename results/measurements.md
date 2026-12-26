@@ -1,9 +1,11 @@
 # Harness measurements pending
 
+[Provisional drawing retests](../pilots/drawings/README.md) cover 36 IDs. Keep the 25 pilot and expansion passes separate until review.
+
 On 26 December 2026 UTC we checked all 131 requests against the
 [Springcraft 3.1.1 judge](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/run.rs#L3126-L3185).
-It asks the worker to build solids, then report observations. The harness
-does not yet offer these observations. Partdown 2 supplies every input.
+It asks the worker to build solids, then report observations. The original harness
+did not offer these observations. Partdown 2 supplies every input.
 
 | Request | IDs | Builds | Missing Springcraft response |
 |---|---:|---:|---|

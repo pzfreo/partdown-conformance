@@ -1,5 +1,22 @@
 # Handover
 
+## Drawing measurements, 26 December 2026 UTC
+
+[Provisional results](pilots/drawings/README.md) cover the nine pilots
+and 27 remaining projections. The worker's --drawings flag is opt-in.
+Exact conic sampling improved the pilot from six passes to seven.
+The latest nine replayed identically. All 36 final build hashes matched
+the stock evidence. Worker tests (8) and the pilot record test passed.
+No full benchmark, CI or push. Reviewed totals below remain unchanged.
+
+Provisional 25 passes, ten failures and one refusal. Quiddity missed a
+sphere section confirmed by exact arithmetic. A second sphere exhausted
+mesh refinement. Investigate the nine B38 misses with same-export OCCT
+measurements before attributing the visibility discrepancy. OCCT lacks
+these queries today. Preserve all records when incorporating measurements
+in results. The local recordings are target/draw136b and target/draw-r116.
+Keep section and display expansion pending. Assemblies remain untouched.
+
 ## Measurement inputs and placement retests, 26 December 2026 UTC
 
 All 5,217 IDs assessed. Reviewed passes 3,343 (64.08%, 260 complete
