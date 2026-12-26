@@ -1,5 +1,16 @@
 # Handover
 
+## Native cylinder operands, 26 December 2026 UTC
+
+The [static migration](evidence/discovery/syntax-audit/cylinders.md#cylinder-operands-after-round-104)
+replaced Springcraft cylinder alternatives in 377 files across 159
+previously untested IDs. This changes no source coverage count. All
+17,476 files regenerated identically after migration. Keep the archived
+888 IDs that previously used cylinder extrusions reproducible. Use
+`--cylinder` for the new operand selections. The first nine pilot cases
+passed with 36 matching sources. Family marks follow after expansion.
+No full benchmark, CI or push.
+
 ## Invalid inputs and diagnostic categories, 26 December 2026 UTC
 
 Rounds [103](results/pilot103/README.md) and [104](results/pilot104/README.md)

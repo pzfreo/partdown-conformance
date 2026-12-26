@@ -9,10 +9,7 @@ part "Springcraft" {
   }
   solid1 = revolve(plan1_0, axis: y, at: 0)
   solid2 = difference(solid0, solid1)
-  sketch plan3_0 on place(origin: [0, 0, -0.6], z: [0, 0, 1], x: [1, 0, 0]) {
-    loop3_0_0 = circle(r: 7.3, center: [0, 0])
-  }
-  solid3 = extrude(plan3_0, 0.6)
+  solid3 = tube(along: [[0, 0, -0.6], [0, 0, 0]], d: 14.6)
   solid4 = union(solid2, solid3)
   sketch plan5_0 on place(origin: [0, 0, 0], z: [-0, -1, -0], x: [1, 0, 0]) {
     loop5_0_0 = path([0, 0], line([6, 0]), arc([5, 1], through: [5.292893218813452, 0.2928932188134524]), line([5, 0.75]), line([4.188101183952089, 4.5]), line([4.188101183952089, 29.7]), line([3.888101183952089, 30]), line([0, 30]))

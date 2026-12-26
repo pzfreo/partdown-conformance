@@ -37,3 +37,25 @@ with no unresolved faces. This is an original control, outside the score.
 partup build evidence/discovery/syntax-audit/rod.part -o target/rod.step
 cargo run --locked --release --example inspect_export -- target/rod.step
 ~~~
+
+## Cylinder operands after round 104
+
+On 26 December 2026 UTC the [frozen list](legacy-cylinder-inputs.ids)
+was obtained from the assessed IDs at commit 6fc99089e whose program
+index recorded `cylinder -> extrude`. These 888 historical cases retain
+the inputs used to obtain their marks. The list only controls static
+reproduction. It is never consulted by the compiler worker or the judge.
+The [offline check](../../../tests/results.rs) verifies every listed ID
+has a report and that no other ID uses that alternative.
+
+All remaining 159 cases with this alternative switched to the two-point
+operation above, changing 377 standalone files. The conversion compared
+each previous index with the new one, removing only the cylinder
+alternative. Each changed file has one tube per removed alternative.
+No inventory row changed. This includes partial inputs, which still
+lack another operation. Enabling a constructor does not complete them.
+
+Use `--cylinder` for these selections. It advertises a direct constructor
+to Springcraft so that the original cylinder, including one inside a
+compound operand, reaches the worker. This changes the request stream.
+Keep the original capability flags when reproducing older selections.

@@ -4,9 +4,6 @@ part "Springcraft" {
     loop0_0_0 = path([0, 0], line([40, 0]), line([40, 30]), line([0, 30]))
   }
   solid0 = extrude(plan0_0, 20)
-  sketch plan1_0 on place(origin: [-1, 1.125118131814158, 18.72511813181416], z: [1, 0, 0], x: [0, 1, 0]) {
-    loop1_0_0 = circle(r: 0.8, center: [0, 0])
-  }
-  solid1 = extrude(plan1_0, 42)
+  solid1 = tube(along: [[-1, 1.125118131814158, 18.72511813181416], [41, 1.125118131814158, 18.72511813181416]], d: 1.6)
   solid2 = difference(solid0, solid1)
 }

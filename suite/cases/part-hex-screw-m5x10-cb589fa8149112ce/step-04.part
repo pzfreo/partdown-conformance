@@ -9,10 +9,7 @@ part "Springcraft" {
   }
   solid1 = revolve(plan1_0, axis: y, at: 0)
   solid2 = difference(solid0, solid1)
-  sketch plan3_0 on place(origin: [0, 0, -0.5], z: [0, 0, 1], x: [1, 0, 0]) {
-    loop3_0_0 = circle(r: 3.45, center: [0, 0])
-  }
-  solid3 = extrude(plan3_0, 0.5)
+  solid3 = tube(along: [[0, 0, -0.5], [0, 0, 0]], d: 6.9)
   solid4 = union(solid2, solid3)
   sketch plan5_0 on place(origin: [0, 0, 0], z: [-0, -1, -0], x: [1, 0, 0]) {
     loop5_0_0 = path([0, 0], line([3, 0]), arc([2.5, 0.5], through: [2.646446609406726, 0.1464466094067262]), line([2.5, 0.40000000000000036]), line([2.066987298107781, 2.4000000000000004]), line([2.066987298107781, 9.84]), line([1.9069872981077807, 10]), line([0, 10]))
@@ -24,10 +21,7 @@ part "Springcraft" {
     loop7_0_0 = path([1.9869872981077807, -0.7461880215351697], line([2.5, -0.4499999999999997]), line([2.5, -0.3499999999999997]), line([1.9869872981077807, -0.05381197846482966]))
   }
   solid7 = sweep(plan7_0, along: helix(pitch: 0.7999999999999999, turns: 14, about: spindle7))
-  sketch plan8_0 on place(origin: [0, 0, 0.40000000000000036], z: [0, 0, 1], x: [1, 0, 0]) {
-    loop8_0_0 = circle(r: 3.5, center: [0, 0])
-  }
-  solid8 = extrude(plan8_0, 9.6)
+  solid8 = tube(along: [[0, 0, 0.40000000000000036], [0, 0, 10]], d: 7)
   solid9 = intersection(solid7, solid8)
   sketch plan10_0 on place(origin: [0, 0, 0], z: [-0, -1, -0], x: [1, 0, 0]) {
     loop10_0_0 = path([0, -0.5999999999999996], line([3.5, -0.5999999999999996]), line([3.5, 8.406987298107781]), line([1.9069872981077807, 10]), line([0, 10]))

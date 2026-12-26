@@ -11,6 +11,9 @@ use std::{collections::BTreeMap, fs, path::Path};
 
 #[derive(Default)]
 pub struct Entry {
+    // Static export only. Preserve the exact Springcraft alternatives used
+    // in archived selections. The worker never receives case identifiers.
+    legacy_cylinders: bool,
     pub files: BTreeMap<String, String>,
     pub request: String,
     pub programs: BTreeMap<String, Vec<String>>,
@@ -19,6 +22,14 @@ pub struct Entry {
 }
 
 impl Entry {
+    fn shape(&self, doc: &mut Document, shape: &Shape, permit: bool) -> Result<String> {
+        if self.legacy_cylinders {
+            doc.shape_with_cylinders(shape, permit, false)
+        } else {
+            doc.shape(shape, permit)
+        }
+    }
+
     fn add(&mut self, name: &str, doc: Document) {
         let file = format!("{name}.part");
         assert!(self.files.insert(file.clone(), doc.finish()).is_none());
@@ -82,7 +93,7 @@ impl Entry {
         };
         for (name, s) in [("a", &c.a), ("b", &c.b)] {
             let mut d = Document::default();
-            d.shape(s, stand_in(s))?;
+            self.shape(&mut d, s, stand_in(s))?;
             self.add(name, d);
         }
         for (name, op, x, y) in [
@@ -99,8 +110,8 @@ impl Entry {
             ),
         ] {
             let mut doc = Document::default();
-            let a = doc.shape(x, stand_in(x))?;
-            let b = doc.shape(y, stand_in(y))?;
+            let a = self.shape(&mut doc, x, stand_in(x))?;
+            let b = self.shape(&mut doc, y, stand_in(y))?;
             doc.boolean(op, &a, &b);
             self.add(name, doc);
         }
@@ -124,13 +135,13 @@ impl Entry {
             self.request = "base".into();
         }
         let mut d = Document::default();
-        let mut base = d.shape(&c.a, true)?;
+        let mut base = self.shape(&mut d, &c.a, true)?;
         self.add("base", d.clone());
         for (i, s) in steps.iter().enumerate() {
             base = match s {
                 Step::Act(f) => d.edit(&base, f)?,
                 Step::Cut(tool) | Step::Join(tool) => {
-                    let right = d.shape(tool, true)?;
+                    let right = self.shape(&mut d, tool, true)?;
                     let op = if matches!(s, Step::Cut(_)) {
                         Op::Difference
                     } else {
@@ -170,7 +181,7 @@ impl Entry {
         }
         if x.itself {
             self.request = "self booleans".into();
-            let a = d.shape(&c.a, true)?;
+            let a = self.shape(&mut d, &c.a, true)?;
             self.add("a", d.clone());
             for op in [Op::Union, Op::Intersection, Op::Difference] {
                 let mut one = d.clone();
@@ -191,7 +202,7 @@ impl Entry {
         // The point list and expected bounds stay exclusively in the judge.
         if x.curvature.is_some() {
             self.request = "curvature".into();
-            d.shape_with_cylinders(&c.a, true, true)?;
+            self.shape(&mut d, &c.a, true)?;
             self.add("a", d);
             return Ok(());
         }
@@ -204,7 +215,7 @@ impl Entry {
                 "classify"
             }
             .into();
-            d.shape(&c.a, true)?;
+            self.shape(&mut d, &c.a, true)?;
             self.add("a", d);
             return Ok(());
         }
@@ -223,7 +234,7 @@ impl Entry {
         }
         if let Some(f) = &c.feature {
             self.request = f.act.word().into();
-            let base = d.shape(&c.a, true)?;
+            let base = self.shape(&mut d, &c.a, true)?;
             self.add("base", d.clone());
             d.edit(&base, f)?;
             self.add("edit", d);
@@ -244,13 +255,13 @@ impl Entry {
         }
         if let Some(n) = &x.normals {
             self.request = "normal".into();
-            let a = d.shape(&c.a, true)?;
+            let a = self.shape(&mut d, &c.a, true)?;
             if let Some(op) = n.op {
                 self.add("a", d.clone());
                 let mut right = Document::default();
-                right.shape(&c.b, true)?;
+                self.shape(&mut right, &c.b, true)?;
                 self.add("b", right);
-                let b = d.shape(&c.b, true)?;
+                let b = self.shape(&mut d, &c.b, true)?;
                 d.boolean(op, &a, &b);
             }
             self.add("solid", d);
@@ -283,7 +294,7 @@ impl Entry {
             if let Shape::Prim(p) = &c.a {
                 crate::partdown::check_raw_profile(p)?;
             }
-            d.shape(&c.a, false)?;
+            self.shape(&mut d, &c.a, false)?;
             self.add("make", d);
             return Ok(());
         }
@@ -291,7 +302,17 @@ impl Entry {
     }
 
     pub fn make(c: &Case) -> (Self, Value) {
-        let mut e = Self::default();
+        static LEGACY: std::sync::OnceLock<std::collections::BTreeSet<&str>> =
+            std::sync::OnceLock::new();
+        let legacy = LEGACY.get_or_init(|| {
+            include_str!("../evidence/discovery/syntax-audit/legacy-cylinder-inputs.ids")
+                .lines()
+                .collect()
+        });
+        let mut e = Self {
+            legacy_cylinders: legacy.contains(c.id.as_str()),
+            ..Self::default()
+        };
         let error = e.render(c).err();
         assert!(!e.request.is_empty());
         let mut info = json!({"id":c.id,"family":c.family,"test":c.test,"request":e.request,"round_trip":e.round_trip,

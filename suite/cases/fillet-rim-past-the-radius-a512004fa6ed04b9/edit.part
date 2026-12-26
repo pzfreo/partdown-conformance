@@ -1,8 +1,5 @@
 partdown 2
 part "Springcraft" {
-  sketch plan0_0 on xy(0) {
-    loop0_0_0 = circle(r: 6.8632965104374595, center: [0, 0])
-  }
-  solid0 = extrude(plan0_0, 16.002056366937477)
+  solid0 = tube(along: [[0, 0, 0], [0, 0, 16.002056366937477]], d: 13.726593020874919)
   solid1 = fillet(edges(near: [-0.7603435726550191, 6.82104952640759, 16.002056366937477]), 6.86331651043746)
 }

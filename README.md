@@ -46,6 +46,8 @@ available judge checks did not detect.
   The primitive under test and direct invalid-constructor requests cannot
   use this exception. Springcraft can still supply a companion operand.
   Each index lists replacements per program.
+  From round 105, enable [native cylinders](evidence/discovery/syntax-audit/cylinders.md#cylinder-operands-after-round-104)
+  in new cylinder selections. Earlier results keep the original inputs.
 * A request for a solid offset, a face move, a two-sided split, a draft edit
   or a specialized blend needs that operation. No sketch adjustment, partition,
   multiple simpler edits, limit solid or replacement tool is accepted.

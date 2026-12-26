@@ -558,7 +558,7 @@ impl Document {
     }
 
     pub fn shape(&mut self, s: &Shape, permit: bool) -> Result<String> {
-        self.shape_with_cylinders(s, permit, false)
+        self.shape_with_cylinders(s, permit, true)
     }
 
     pub fn shape_with_cylinders(

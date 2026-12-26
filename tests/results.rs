@@ -112,6 +112,10 @@ fn reviewed_outcomes_match_original_reports() {
         assert!(lines.next().is_none());
         assert!(latest.is_empty());
     }
+    for id in include_str!("../evidence/discovery/syntax-audit/legacy-cylinder-inputs.ids").lines()
+    {
+        assert!(recorded.contains(id), "{id}");
+    }
     eprintln!(
         "{totals:?}, awaiting review {}",
         ids.len() - totals.values().sum::<usize>()
@@ -1137,4 +1141,20 @@ fn refused_shells_after_fillets_and_bores_have_interior_cap_points() {
         assert_eq!(serde_json::from_str::<[f64; 3]>(coords).unwrap(), point);
     }
     assert_eq!(counts, [20, 3]);
+}
+
+#[test]
+fn cylinder_stand_ins_are_confined_to_archived_selections() {
+    let archive = include_str!("../evidence/discovery/syntax-audit/legacy-cylinder-inputs.ids");
+    let legacy: BTreeSet<_> = archive.lines().collect();
+    assert_eq!(legacy.len(), 888);
+    for row in include_str!("../suite/inventory.csv").lines().skip(1) {
+        let id = row.split_once(',').unwrap().0;
+        let index = fs::read_to_string(format!("suite/cases/{id}/index.json")).unwrap();
+        assert_eq!(
+            legacy.contains(id),
+            index.contains("cylinder -> extrude"),
+            "{id}"
+        );
+    }
 }
