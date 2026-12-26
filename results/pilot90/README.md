@@ -1,5 +1,7 @@
 # Spheroids and cap finishes
 
+> Historical diagnosis. See the [boundary measurement retests](../../pilots/residual/README.md) for the later passes.
+
 **Retests** — [Thirteen mass-only cases](../../pilots/pole-mass/README.md) and [nine point classification cases](../../pilots/pole-points/README.md) now pass. These families have 31 passes, two thin caps under review and three cases with insufficient language evidence. The table below records the earlier runs.
 
 The [profile proof and controls](../../evidence/discovery/meridians/README.md)

@@ -1,5 +1,7 @@
 # Missing mass on spheroids and cap finishes
 
+> Historical diagnosis. See the [boundary measurement retests](../../pilots/residual/README.md) for the later passes.
+
 **Retest** — [All 13 mass-only cases](../../pilots/pole-mass/README.md) passed after integrating missing face measurements and inertia on the exported STEP. [Nine more passed](../../pilots/pole-points/README.md) after checking section radii and companion-band inertia. Two thin caps remain under review. The original evidence below is preserved.
 
 ## Original assessment

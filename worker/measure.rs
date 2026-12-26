@@ -38,7 +38,20 @@ impl Export {
         match self {
             Self::Empty => Ok((0., 0.)),
             Self::Occt { file, .. } => file.mass(),
-            Self::Step { part, values, .. } => values.get_or_init(|| mass(part)).clone(),
+            Self::Step {
+                part,
+                values,
+                moments,
+                ..
+            } => values
+                .get_or_init(|| {
+                    if let Some(((v, c, t), a)) = boundary_mass::large(part) {
+                        let _ = moments.set(Ok((c, t)));
+                        return Ok((v, a));
+                    }
+                    mass(part)
+                })
+                .clone(),
         }
     }
     pub fn moments(&self) -> R<(Option<Point>, Matrix)> {
@@ -49,10 +62,15 @@ impl Export {
                 part,
                 moments: cache,
                 ..
-            } => cache
-                .get_or_init(|| moments(part))
-                .clone()
-                .map(|(c, m)| (Some(c), m)),
+            } => {
+                if cache.get().is_none() {
+                    let _ = self.mass();
+                }
+                cache
+                    .get_or_init(|| moments(part))
+                    .clone()
+                    .map(|(c, m)| (Some(c), m))
+            }
         }
     }
     pub fn issues(&self) -> Vec<String> {
@@ -297,8 +315,15 @@ impl Export {
             return Ok(vec![vec![]; rays.len()]);
         };
         let classifier = Classifier::new(part);
+        let patch = torus_hits::Patch::read(part);
         rays.iter()
             .map(|&(o, d)| {
+                if let Some(patch) = &patch {
+                    return patch
+                        .hits(&classifier, o, d)
+                        .map(|v| v.into_iter().map(|h| h.0).collect())
+                        .ok_or_else(|| Refusal::failed("ray unavailable"));
+                }
                 let hits = classifier
                     .rays()
                     .trimmed_hits(o, d, f64::INFINITY)
@@ -329,6 +354,8 @@ impl Export {
         Ok([lo, hi])
     }
 }
+#[path = "boundary_mass.rs"]
+mod boundary_mass;
 #[path = "membership.rs"]
 mod membership;
 #[path = "pole_mass.rs"]
@@ -337,6 +364,8 @@ mod pole_mass;
 mod pole_points;
 #[path = "spindle.rs"]
 mod spindle;
+#[path = "torus_hits.rs"]
+mod torus_hits;
 
 fn mass(s: &Part) -> R<(f64, f64)> {
     let mut volume = 0.;
@@ -345,6 +374,7 @@ fn mass(s: &Part) -> R<(f64, f64)> {
         let (v, a) = s
             .solid_mass(i)
             .or_else(|| pole_mass::fallback(s, i))
+            .or_else(|| boundary_mass::planar(s, i).map(|((v, _, _), a)| (v, a)))
             .ok_or_else(|| Refusal::failed("STEP mass unavailable"))?;
         if !v.is_finite() || !a.is_finite() || v <= 0. || a <= 0. {
             return Err(Refusal::failed("invalid STEP mass"));
@@ -363,6 +393,7 @@ fn moments(s: &Part) -> R<(Point, Matrix)> {
             .solid_inertia(i)
             .map(|m| (m.volume, m.centroid, m.tensor))
             .or_else(|| pole_mass::moments(s, i))
+            .or_else(|| boundary_mass::planar(s, i).map(|x| x.0))
             .ok_or_else(|| Refusal::failed("no STEP inertia"))?;
         volume += v;
         for (x, y) in center.iter_mut().zip(c) {

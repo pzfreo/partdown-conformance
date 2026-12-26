@@ -77,6 +77,7 @@ impl Trim {
 enum Mode {
     Constraints,
     NativeLines,
+    Quarter(super::torus_hits::Patch),
     Trimmed(Vec<(Vec<Trim>, bool)>),
     Turned,
 }
@@ -122,6 +123,7 @@ impl<'a> Reader<'a> {
             {
                 Mode::Constraints
             }
+            [9, 3, 0, 1, 0, 0, 0] => Mode::Quarter(super::torus_hits::Patch::read(part)?),
             [2, 0, 0, 0, 0, 0, 4] => Mode::NativeLines,
             [1, 1, 1, 2, 0, 0, 0] => Mode::Turned,
             [4, 0, 0, 1, 4, 0, 0] | [0, 0, 0, 2, 0, 2, 0] => {
@@ -263,7 +265,12 @@ impl<'a> Reader<'a> {
     }
     fn parity(&self, c: &Classifier, p: V3, d: V3) -> Option<bool> {
         let mut crossings = vec![];
-        if matches!(self.mode, Mode::NativeLines) {
+        if let Mode::Quarter(patch) = &self.mode {
+            for (t, i) in patch.hits(c, p, d)? {
+                let q = add(p, scale(d, t));
+                crossings.push((t, dot(self.part.normal_at_point(i, q)?, d)));
+            }
+        } else if matches!(self.mode, Mode::NativeLines) {
             for hit in c.rays().clean_hits(p, d, self.reach)? {
                 let q = add(p, scale(d, hit.t));
                 crossings.push((hit.t, dot(self.part.normal_at_point(hit.face, q)?, d)));

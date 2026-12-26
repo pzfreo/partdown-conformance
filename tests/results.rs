@@ -41,6 +41,8 @@ fn reviewed_outcomes_match_original_reports() {
             "point-retest",
             "spindle",
             "membership",
+            "residual",
+            "residual-extra",
         ] {
             let retry = dir.join(kind);
             if !retry.join("record.json").exists() {
@@ -84,7 +86,25 @@ fn reviewed_outcomes_match_original_reports() {
             assert_eq!(row.len(), 4);
             assert_eq!(row[0], id);
             if let Some(new) = latest.remove(id) {
-                if row[3] == "membership/record.json" {
+                if matches!(
+                    row[3],
+                    "residual/record.json" | "residual-extra/record.json"
+                ) {
+                    assert_eq!(
+                        case["outcome"],
+                        if dir.ends_with("round74") || dir.ends_with("round85") {
+                            "timeout"
+                        } else {
+                            "fail"
+                        }
+                    );
+                    for key in ["a", "b", "test", "family", "feature"] {
+                        assert_eq!(case[key], new[key]);
+                    }
+                    assert_eq!(new["result"], "1e-7");
+                    assert_eq!(new["outcome"], "pass");
+                    assert_eq!(&row[1..3], &["pass", "Pass"]);
+                } else if row[3] == "membership/record.json" {
                     let clause = if id.starts_with("fillet-") || id.starts_with("chamfer-") {
                         "B15"
                     } else {
@@ -1453,7 +1473,8 @@ fn spheroid_diagnostics_preserve_both_marks() {
                 assert_eq!(&fields[3..5], &["pass", "Pass"]);
                 assert!(fields[5].ends_with("/point-retest/record.json"));
             } else {
-                assert_eq!(&fields[3..5], &["fail", "Under review"]);
+                assert_eq!(&fields[3..5], &["pass", "Pass"]);
+                assert!(fields[5].ends_with("/residual/record.json"));
             }
             *counts.entry(group).or_insert(0) += 1;
         }
@@ -3423,4 +3444,121 @@ fn oriented_membership_controls_match_the_original_exports() {
     }
     assert_eq!(totals, [9, 49152, 9697]);
     assert!(ids.next().is_none() && records.next().is_none());
+}
+
+#[test]
+fn boundary_controls_match_original_exports_and_independent_invariants() {
+    use serde_json::Value;
+    use std::f64::consts::{PI, TAU};
+    let read =
+        |path: &str| -> Vec<Value> { serde_json::from_slice(&fs::read(path).unwrap()).unwrap() };
+    let controls = read("pilots/residual/controls.json");
+    let boxes = read("results/round2/boxes.json");
+    let stages = read("results/reader-stages.json");
+    let ids: BTreeMap<_, _> = include_str!("../pilots/residual/archive.txt")
+        .lines()
+        .map(|s| s.split_once(' ').unwrap())
+        .collect();
+    let selection: Vec<_> = include_str!("../pilots/residual/selection.ids")
+        .lines()
+        .collect();
+    let extra: Vec<_> = include_str!("../pilots/residual/expansion.ids")
+        .lines()
+        .collect();
+    assert_eq!(
+        (selection.len(), extra.len(), ids.len(), controls.len()),
+        (9, 4, 13, 17)
+    );
+    let mut seen = BTreeSet::new();
+    let mut tees = vec![];
+    for row in &controls {
+        let id = row["id"].as_str().unwrap();
+        let call = row["call"].as_str().unwrap();
+        assert!(seen.insert((id, call)));
+        let g = ids[id];
+        let key = |v: &&Value| v["id"] == id && v["call"] == call;
+        let cmp: Value =
+            serde_json::from_slice(&fs::read(format!("results/{g}/comparison.json")).unwrap())
+                .unwrap();
+        let case = cmp["cases"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|v| v["id"] == id)
+            .unwrap();
+        let hash = &case["exports"][call]["sha256"];
+        let hash = if hash.is_null() {
+            &stages.iter().find(key).unwrap()["sha256"]
+        } else {
+            hash
+        };
+        assert_eq!(hash.as_str().unwrap().len(), 64);
+        assert_eq!(hash, &row["sha256"]);
+        let m = &row["mass"];
+        if !m.is_null() {
+            for i in 0..3 {
+                assert!(m["inertia"][i][i].as_f64().unwrap() > 0.);
+            }
+        }
+        let volume = || m["volume"].as_f64().unwrap();
+        let area = || m["area"].as_f64().unwrap();
+        match g {
+            "round2" => {
+                let shells = boxes.iter().find(key).unwrap()["shells"]
+                    .as_array()
+                    .unwrap();
+                let sum = |k: &str| shells.iter().map(|s| s[k].as_f64().unwrap()).sum::<f64>();
+                assert!((volume() - sum("signed_volume")).abs() < 2e-13);
+                assert!((area() - sum("area")).abs() < 1e-9);
+            }
+            "round90" => {
+                let h = 6e-6;
+                assert!((volume() - PI * 9. * h * h / 6. * (1. - h / 18.)).abs() < 1e-15);
+                assert!(area() > 2. * PI * 9. * (h / 6.) * (2. - h / 6.));
+                assert_eq!(row["side"], "In");
+            }
+            "round85" => {
+                // Integrate the ideal helical tube independently of STEP knot spacing.
+                let twist = 128. * TAU;
+                let n = 65536;
+                let integral = (0..n)
+                    .map(|i| (10. / twist).hypot(1.5 * ((i as f64 + 0.5) * TAU / n as f64).sin()))
+                    .sum::<f64>()
+                    * TAU
+                    / n as f64;
+                assert!((area() - (PI / 2. + twist * 0.5 * integral)).abs() < 1e-7);
+                assert!((volume() - 2.5 * PI).abs() < 1e-7);
+            }
+            "round74" => {
+                if id.starts_with("fillet-pipe") {
+                    tees.push((volume(), area()));
+                }
+            }
+            "round81" => {
+                for (i, t) in [31.99177366514198, 41.53222134948466].iter().enumerate() {
+                    assert!((row["hits"][i].as_f64().unwrap() - t).abs() < 1e-10);
+                }
+                assert_eq!(row["hits"].as_array().unwrap().len(), 2);
+            }
+            "pilot99" | "round99" => {
+                let s = &row["scan"];
+                assert_eq!(s["questions"], if g == "pilot99" { 8144 } else { 8155 });
+                assert_eq!(s["seen"], 408);
+                assert_eq!(s["wrong"], 0);
+                assert_eq!(s["blind"], 0);
+                assert!(s["creases"].as_array().unwrap().is_empty());
+            }
+            _ => panic!("{g}"),
+        }
+    }
+    assert_eq!(tees.len(), 3);
+    assert!((tees[0].0 - tees[1].0).abs() < 1e-10 && (tees[0].1 - tees[1].1).abs() < 1e-10);
+    for id in selection.iter().chain(&extra) {
+        assert!(seen.iter().any(|(name, _)| name == id));
+        let row = include_str!("../results/cases.csv")
+            .lines()
+            .find(|line| line.starts_with(id))
+            .unwrap();
+        assert!(row.contains(",pass,Pass,") && row.contains("/residual"));
+    }
 }

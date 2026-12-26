@@ -1,5 +1,7 @@
 # Tangent endpoints and tori
 
+> Historical diagnosis. See the [boundary measurement retests](../../pilots/residual/README.md) for the later passes.
+
 The nine pilots use three ball-in-ring cases, three horn tori and three
 of the five general sweeps ending on an arc. Twelve other cases complete
 those groups. Eight ball-in-ring and seven horn cases passed at 1e-7.

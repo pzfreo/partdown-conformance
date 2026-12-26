@@ -1,5 +1,7 @@
 #[path = "../worker/membership.rs"]
 mod membership;
+#[path = "../worker/torus_hits.rs"]
+mod torus_hits;
 use brep_conformance::{
     generate::{self, Step},
     oracle,

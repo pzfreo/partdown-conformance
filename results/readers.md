@@ -7,22 +7,11 @@ Each row uses the [current primary record](cases.csv) and its paired replay. The
 | B - No public evidence either way | fail | fail | Clause | 1 |
 | B - No public evidence either way | fail | fail | None | 23 |
 | PartUp issue | fail | fail | Reason | 1 |
-| Under review | fail | fail | Reason | 5 |
-| Under review | fail | pass | Mark | 1 |
-| Under review | fail | timeout | Mark | 1 |
-| Under review | timeout | timeout | Reason | 6 |
 
 Difference lists the first discrepancy in mark, headline reason or check verdicts. See [loft checks](pilot44/README.md#normal-enabled-retest) for the Q11 disagreement. The case links lead to review evidence. Search the linked JSON by ID for the two judge explanations and hashes of recorded exports. The [timeout traces](reader-stages.md) cover missing final measurements in rounds 74 and 85.
 
 | ID | Review | Quiddity | OCCT | Difference | Comparison |
 |---|---|---|---|---|---|
-| [fillet-analytic-pairs-off-axis-1ccdd89578ac67a8](round74/../pilot74/README.md) | Under review | timeout | timeout | Reason | [Both reasons and hashes](round74/comparison.json) |
-| [fillet-down-the-crease-wider-0b5d404494fde704](pilot99/../pilot99/crease.md) | Under review | fail | pass | Mark | [Both reasons and hashes](pilot99/comparison.json) |
-| [fillet-down-the-crease-wider-479459c24ee00bac](round99/../pilot99/crease.md) | Under review | fail | fail | Reason | [Both reasons and hashes](round99/comparison.json) |
-| [fillet-pipe-tee-junction-ac9a13ee05b00474](round74/../pilot74/README.md) | Under review | timeout | timeout | Reason | [Both reasons and hashes](round74/comparison.json) |
-| [fillet-pipe-tee-junction-d54ddf467bfb49d3](round74/../pilot74/README.md) | Under review | timeout | timeout | Reason | [Both reasons and hashes](round74/comparison.json) |
-| [fillet-pipe-tee-junction-e69078ebd1845206](round74/../pilot74/README.md) | Under review | timeout | timeout | Reason | [Both reasons and hashes](round74/comparison.json) |
-| [horn-tori-2be847034ea1a56e](round81/../pilot81/README.md) | Under review | fail | timeout | Mark | [Both reasons and hashes](round81/comparison.json) |
 | [lofts-smooth-004bc7d5e961a7e4](pilot44/joins/lofts-smooth-004bc7d5e961a7e4.json) | B - No public evidence either way | fail | fail | None | [Both reasons and hashes](pilot44/retest/comparison.json) |
 | [lofts-smooth-05bf3ae64ac5ee06](round44/joins/lofts-smooth-05bf3ae64ac5ee06.json) | B - No public evidence either way | fail | fail | None | [Both reasons and hashes](round44/retest/comparison.json) |
 | [lofts-smooth-0cd65dda721caee2](round44/joins/lofts-smooth-0cd65dda721caee2.json) | B - No public evidence either way | fail | fail | None | [Both reasons and hashes](round44/retest/comparison.json) |
@@ -47,10 +36,4 @@ Difference lists the first discrepancy in mark, headline reason or check verdict
 | [lofts-smooth-d37e21bd2202d601](round44/joins/lofts-smooth-d37e21bd2202d601.json) | B - No public evidence either way | fail | fail | None | [Both reasons and hashes](round44/retest/comparison.json) |
 | [lofts-smooth-ee5b680b31559233](round44/joins/lofts-smooth-ee5b680b31559233.json) | B - No public evidence either way | fail | fail | None | [Both reasons and hashes](round44/retest/comparison.json) |
 | [lofts-smooth-f6be9e0065ebd187](pilot44/joins/lofts-smooth-f6be9e0065ebd187.json) | B - No public evidence either way | fail | fail | None | [Both reasons and hashes](pilot44/retest/comparison.json) |
-| [near-coincident-boxes-606d4cb2c19f1ee5](round2/boxes.md) | Under review | fail | fail | Reason | [Both reasons and hashes](round2/comparison.json) |
-| [near-coincident-boxes-e35f8199cf77a812](round2/boxes.md) | Under review | fail | fail | Reason | [Both reasons and hashes](round2/comparison.json) |
-| [spheroids-2046dd0e32e52398](round90/../pilot90/mass.md) | Under review | fail | fail | Reason | [Both reasons and hashes](round90/comparison.json) |
-| [spheroids-a02fa00c033cfef6](round90/../pilot90/mass.md) | Under review | fail | fail | Reason | [Both reasons and hashes](round90/comparison.json) |
-| [sweeps-twisted-45d01cd83ce270d5](round85/../pilot85/README.md) | Under review | timeout | timeout | Reason | [Both reasons and hashes](round85/comparison.json) |
-| [sweeps-twisted-b9dd1be5123dbfad](round85/../pilot85/README.md) | Under review | timeout | timeout | Reason | [Both reasons and hashes](round85/comparison.json) |
 | [void-touching-skin-71580825a19fb56d](round82/../pilot82/README.md) | PartUp issue | fail | fail | Reason | [Both reasons and hashes](round82/comparison.json) |

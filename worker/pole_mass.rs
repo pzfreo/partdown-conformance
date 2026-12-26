@@ -7,7 +7,7 @@ use quiddity::kernel::{
 };
 
 // Eight-point Gauss-Legendre rule on each subdivided knot interval.
-fn nodes(knots: &[f64], degree: usize, lo: f64, hi: f64, n: usize) -> Vec<(f64, f64)> {
+pub(super) fn nodes(knots: &[f64], degree: usize, lo: f64, hi: f64, n: usize) -> Vec<(f64, f64)> {
     let mut out = Vec::new();
     for span in breaks(knots, degree).windows(2) {
         let l = lo.max(span[0]);
@@ -150,8 +150,8 @@ pub fn fallback(p: &Part, solid: usize) -> Option<(f64, f64)> {
 
 // For a homogeneous polynomial of degree k, div(x f) = (3+k) f.
 // Integrate about a nearby origin to limit cancellation.
-const PAIRS: [(usize, usize); 6] = [(0, 0), (1, 1), (2, 2), (0, 1), (0, 2), (1, 2)];
-type Terms = [f64; 10];
+pub(super) const PAIRS: [(usize, usize); 6] = [(0, 0), (1, 1), (2, 2), (0, 1), (0, 2), (1, 2)];
+pub(super) type Terms = [f64; 10];
 pub type Moments = (f64, V3, [[f64; 3]; 3]);
 
 fn face_integrals(p: &Part, i: usize, origin: V3, n: usize) -> Option<Terms> {
@@ -245,6 +245,14 @@ pub fn moments(p: &Part, solid: usize) -> Option<Moments> {
     }
     let volume = total[0];
     if volume <= 0. || (volume - expected).abs() > 1e-8 {
+        return None;
+    }
+    finish(total, origin)
+}
+
+pub(super) fn finish(total: Terms, origin: V3) -> Option<Moments> {
+    let volume = total[0];
+    if !(volume > 0. && volume.is_finite()) {
         return None;
     }
     let center = scale([total[1], total[2], total[3]], 1. / volume);

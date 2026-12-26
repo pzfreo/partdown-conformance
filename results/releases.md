@@ -4,10 +4,11 @@ Each [case](cases.csv) contributes once to the first table. Retests replace earl
 
 | Family | Partdown | Worker | Selection | IDs | Raw pass | Fail | Refused | Unsupported | Timeout | Reviewed pass | PartUp issue | B | Pending | Harness | Also tried v3 |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| All families | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 2273 | 1932 | 2 | 0 | 339 | 0 | 1932 | 0 | 339 | 2 | 0 | 3 |
+| All families | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 2271 | 1932 | 0 | 0 | 339 | 0 | 1932 | 0 | 339 | 0 | 0 | 3 |
+| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | boundary measurements | 13 | 13 | 0 | 0 | 0 | 0 | 13 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | display deviation checked | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | display enabled | 24 | 24 | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
-| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 2389 | 1123 | 6 | 56 | 1198 | 6 | 1123 | 65 | 1190 | 11 | 0 | 24 |
+| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 2378 | 1123 | 1 | 56 | 1198 | 0 | 1123 | 65 | 1190 | 0 | 0 | 24 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | interference enabled | 30 | 30 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | normal queries enabled | 56 | 32 | 24 | 0 | 0 | 0 | 32 | 0 | 24 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | oriented membership | 9 | 9 | 0 | 0 | 0 | 0 | 9 | 0 | 0 | 0 | 0 | 0 |
@@ -167,7 +168,8 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | far-from-origin | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 30 | 30 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
 | fillet-across-a-repeated-knot | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
 | fillet-across-part-of-a-holes-mouth | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
-| fillet-analytic-pairs-off-axis | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 8 | 7 | 0 | 0 | 0 | 1 | 7 | 0 | 0 | 1 | 0 | 0 |
+| fillet-analytic-pairs-off-axis | 2 | partup 0.2.5 / Quiddity 0.7.3 | boundary measurements | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| fillet-analytic-pairs-off-axis | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 7 | 7 | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
 | fillet-analytic-pairs-ring-ring | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | fillet-analytic-pairs-ring-ring | 2 | partup 0.2.5 / Quiddity 0.7.3 | oriented membership | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | fillet-analytic-pairs-sphere-sphere | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
@@ -187,7 +189,8 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | fillet-dies-out-where-its-faces-touch | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 12 | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
 | fillet-down-the-crease-by-a-leaning-wall | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | fillet-down-the-crease-of-two-earlier-rounds | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 8 | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
-| fillet-down-the-crease-wider | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 2 | 2 | 0 | 0 | 0 | 2 | 0 | 0 | 2 | 0 | 0 |
+| fillet-down-the-crease-wider | 2 | partup 0.2.5 / Quiddity 0.7.3 | boundary measurements | 2 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
+| fillet-down-the-crease-wider | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 2 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | fillet-drafted-box-rims-at-the-corner-radius | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | fillet-drafted-l-rounded-all-over | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | fillet-eave-askew-over-a-rounded-rim | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
@@ -224,7 +227,8 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | fillet-onto-an-earlier-round-turned | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 11 | 11 | 0 | 0 | 0 | 0 | 11 | 0 | 0 | 0 | 0 | 0 |
 | fillet-onto-an-earlier-round-turned | 2 | partup 0.2.5 / Quiddity 0.7.3 | oriented membership | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | fillet-over-limit | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 16 | 16 | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 0 | 0 |
-| fillet-pipe-tee-junction | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 10 | 7 | 0 | 0 | 0 | 3 | 7 | 0 | 0 | 3 | 0 | 0 |
+| fillet-pipe-tee-junction | 2 | partup 0.2.5 / Quiddity 0.7.3 | boundary measurements | 3 | 3 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
+| fillet-pipe-tee-junction | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 7 | 7 | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
 | fillet-plate-all-edges-at-half-thickness | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 32 | 32 | 0 | 0 | 0 | 0 | 32 | 0 | 0 | 0 | 0 | 0 |
 | fillet-plate-past-half-thickness | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 8 | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
 | fillet-pocket-floor-loop-sharp | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 12 | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
@@ -321,7 +325,8 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | helices | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 30 | 30 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
 | hole-near-breaking | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 12 | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
 | hole-rims | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 30 | 30 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
-| horn-tori | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 8 | 7 | 1 | 0 | 0 | 0 | 7 | 0 | 0 | 1 | 0 | 0 |
+| horn-tori | 2 | partup 0.2.5 / Quiddity 0.7.3 | boundary measurements | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| horn-tori | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 7 | 7 | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
 | inscribed | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 32 | 32 | 0 | 0 | 0 | 0 | 32 | 0 | 0 | 0 | 0 | 0 |
 | invalid-acts | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 18 | 18 | 0 | 0 | 0 | 0 | 18 | 0 | 0 | 0 | 0 | 0 |
 | invalid-blend-sizes | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 12 | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
@@ -350,7 +355,8 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | move-faces | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 24 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 24 | 0 | 0 | 0 |
 | move-faces-inside-their-limit | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
 | move-faces-past-their-limit | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
-| near-coincident-boxes | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 40 | 38 | 2 | 0 | 0 | 0 | 38 | 0 | 0 | 2 | 0 | 0 |
+| near-coincident-boxes | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 38 | 38 | 0 | 0 | 0 | 0 | 38 | 0 | 0 | 0 | 0 | 0 |
+| near-coincident-boxes | 2 | partup 0.2.5 / Quiddity 0.7.3 | boundary measurements | 2 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | near-steinmetz | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 24 | 24 | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
 | nearest-in-holes | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 12 | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
 | nearest-points | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 30 | 30 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
@@ -474,7 +480,8 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | spheres | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 12 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 12 | 0 | 0 | 0 |
 | spheres-nearly-touching | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 40 | 40 | 0 | 0 | 0 | 0 | 40 | 0 | 0 | 0 | 0 | 0 |
 | spheres-touching | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 20 | 20 | 0 | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 | 0 |
-| spheroids | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 8 | 6 | 2 | 0 | 0 | 0 | 6 | 0 | 0 | 2 | 0 | 0 |
+| spheroids | 2 | partup 0.2.5 / Quiddity 0.7.3 | boundary measurements | 2 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
+| spheroids | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | spheroids | 2 | partup 0.2.5 / Quiddity 0.7.3 | pole quadrature | 12 | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
 | spheroids | 2 | partup 0.2.5 / Quiddity 0.7.3 | pole quadrature and membership | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | spline-prisms | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 60 | 0 | 0 | 0 | 60 | 0 | 0 | 0 | 60 | 0 | 0 | 0 |
@@ -494,7 +501,8 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | sweeps | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 30 | 6 | 0 | 5 | 19 | 0 | 6 | 5 | 19 | 0 | 0 | 0 |
 | sweeps-past-a-bend | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | sweeps-spline | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 24 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 24 | 0 | 0 | 0 |
-| sweeps-twisted | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 8 | 6 | 0 | 0 | 0 | 2 | 6 | 0 | 0 | 2 | 0 | 0 |
+| sweeps-twisted | 2 | partup 0.2.5 / Quiddity 0.7.3 | boundary measurements | 2 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
+| sweeps-twisted | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | sweeps-within-a-bend | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | tangent-to-axis | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 11 | 5 | 0 | 0 | 6 | 0 | 5 | 0 | 6 | 0 | 0 | 0 |
 | tangent-to-axis | 2 | partup 0.2.5 / Quiddity 0.7.3 | oriented membership | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |

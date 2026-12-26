@@ -87,7 +87,7 @@ impl<'a> Sections<'a> {
             } else {
                 ([v1, v0], [h1, h0])
             };
-            if h[1] - h[0] < 1e-5 {
+            if h[1] - h[0] < 2. * ON_TOLERANCE {
                 return None;
             }
             // Check monotone heights, closed turns and circular sections.
@@ -129,6 +129,14 @@ impl<'a> Sections<'a> {
             });
         }
         result.bands.sort_by(|x, y| x.h[0].total_cmp(&y.h[0]));
+        if let [cap] = result.bands.as_slice() {
+            let (z, d) = base?;
+            let radius = norm(result.coordinates(cap.surface.value(cap.u[0], cap.v[1])).1);
+            return (cap.h[0].abs() < 1e-8
+                && (cap.h[1] - z).abs() < 1e-8
+                && (radius - norm(d)).abs() < 1e-8)
+                .then_some(result);
+        }
         let [top, bottom] = result.bands.as_slice() else {
             return None;
         };
@@ -147,7 +155,7 @@ impl<'a> Sections<'a> {
     }
     pub(super) fn classify(&self, p: V3) -> Option<State> {
         let (z, d) = self.coordinates(p);
-        let end = self.bands[1].h[1];
+        let end = self.bands.last()?.h[1];
         if z < -ON_TOLERANCE || z > end + ON_TOLERANCE {
             return Some(State::Out);
         }
