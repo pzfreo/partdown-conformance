@@ -1,5 +1,9 @@
 # Public design search, 24 December 2026 UTC
 
+> **RAVEN-AMPS evidence hold.** Its source, STEP, measurements, dates and
+> mixed survey totals are unconfirmed. Do not retrieve, replay or reuse.
+> See the [affected rows, notes and tests](../holds/RAVEN.md).
+
 [Rigid placement and paired draft evidence, 26 December](placements/README.md)
 
 See also the [December edit and STEP import evidence](edits/README.md).
@@ -74,6 +78,8 @@ redistributed. Only publicly posted artifacts were read for these observations.
   Published vertices #89 and #91 on the tab side are at z = 0.5 and 4 mm
   at the same x and y. This supports the setback on the start side.
   It does not resolve selection on arbitrary joined edges.
+> **Unconfirmed.** The following knob observation is excluded.
+
 * **Encoder knob, Partdown 3 only.** The published file has a radius 18
   cylinder and 30 cylindrical surfaces of radius 1.6, consistent with
   the 36 mm stock and 30 repeated 3.2 mm flute cutters. No Partdown 2
@@ -83,6 +89,8 @@ Use published evidence under [the clean-room policy](../../CLEAN_ROOM.md).
 Private results and exports from our own ShapeKit runs remain excluded.
 
 ## Earliest version 3 evidence located
+
+> **Unconfirmed.** This section cannot establish a release date or verify use.
 
 The first [RAVEN AMPS CAD commit](https://github.com/HermiTech-L3C/RAVEN-AMPS/commit/e7bdb30f4bc8b0554663903a45d4ba58c56df125)
 is dated 24 December 2026 at 19:40:05 UTC. Twelve same-name source and STEP
@@ -142,6 +150,9 @@ separately for Partdown 3. [Issue 80](https://github.com/pzfreo/partup/issues/80
 already includes the published [STEP import pair](edits/README.md).
 
 ### Partdown 3 dimensions checked on 25 December 2026 UTC
+
+> **Unconfirmed. Do not run the following historical instructions.**
+> See the [hold register](../holds/RAVEN.md).
 
 [Six immutable links and file digests](version3-pairs.csv) ·
 [Spin positions](https://github.com/pzfreo/partup/issues/84#issuecomment-8075248631) ·

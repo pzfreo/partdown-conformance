@@ -213,3 +213,88 @@ and line comments. The following observations apply to that revision.
   supplies section lists to loft. There is no named continuity control.
 
 These examples corroborate existing syntax and change no case outcome.
+
+## Follow-up at 08:30 UTC
+
+A GitHub search for public repositories mentioning Partdown in their
+README and pushed on 26 December led to [ten design trees](refresh.csv).
+Three were already in the register at the same revision. For the five
+updated MIT trees, comparing sorted path and Git blob pairs against the
+earlier snapshots showed no change in 81 .part or .part.txt files or
+21 .step or .stp files (case insensitive). This comparison excludes
+assembly files. Two trees with unclassified licences were excluded
+from content review. This check yields no new language evidence.
+
+## Additional design survey
+
+The [lamp study](lamp/README.md) compares two published Partdown 2
+loft boundaries with three spline parameterizations and checks the
+implications for all 152 periodic control spline requests. The survey
+counts Partdown 2 and 3 separately.
+
+## Arc winding and raw profiles
+
+The [profile audit](arcs/README.md) covers the three 450° requests,
+ten multi-loop constructor requests and a separate source screen of
+nine Partdown 2 and three Partdown 3 designs.
+
+## Hardware text bundles and sweep follow-up
+
+26 December 2026 UTC. A public GitHub README search for “3D Builds”
+with an MIT licence filter led to [maker-hardware-mounts](https://github.com/mkim1/maker-hardware-mounts/tree/1680499a74a0f3d9a84accbea276dfbf6c3bb1aa).
+Its root LICENSE and README identify MIT. The [19 sampled text bundles](mounts.csv)
+contain 62 Partdown 3 headers. This selection includes hardware found
+by searches for bend, spline, sweep, draft, chamfer and offset. It is
+a source-only screen. We used no STEP or generated geometry here.
+
+The table gives one-based line numbers for 22 polygon offsets and 22
+draft arguments on extrusions. For example, [CA011](https://github.com/mkim1/maker-hardware-mounts/blob/1680499a74a0f3d9a84accbea276dfbf6c3bb1aa/plugins/maker-hardware-mounts/skills/maker-hardware-mounts/parts/ca011.txt#L33-L35)
+offsets a sketch polygon and tapers the extrusion that follows. Neither
+line selects a face of existing stock. There is no direct sweep, spline
+or draft call in the sampled lines scanned for those function names.
+These observations do not resolve per-bend radii or spline control
+semantics. Keep Partdown 3 separate.
+
+The [Partdown 2 sweep guide on 0.2.7](https://github.com/pzfreo/partup/blob/bfd49f5ea9fd4b231e33618274abbf58b44f2207/docs/guide/partdown-2/reference/sweeps.md)
+(Apache-2.0, 26 December 2026 UTC) matched the earlier [sweep audit](sweeps/README.md)
+by Git blob. One scalar bend and interpolation through points leave all
+54 open sweep requests unresolved.
+
+The four MIT repositories below each had two changed files since the
+[earlier refresh](refresh.csv). The GitHub comparisons showed no changes
+to Partdown, assembly, STEP or licence paths.
+
+* [boodskap/lpg-scale](https://github.com/boodskap/lpg-scale/tree/8d063f3bcdd0ccce08c757e27aa3dfc183de03cd) at 2026-12-26T10:41:13Z
+* [boodskap/water-can-scale](https://github.com/boodskap/water-can-scale/tree/e30d73b1bb2be15a2143f4a83efa554854ebeb06) at 2026-12-26T10:41:22Z
+* [boodskap/pet-bowl](https://github.com/boodskap/pet-bowl/tree/6abc05af262ba6bd1932a79e7ac5a35650bf6311) at 2026-12-26T10:41:15Z
+* [boodskap/pantry-scale](https://github.com/boodskap/pantry-scale/tree/f13c260f24a7fc48bfefc795e2be85f3cc2de269) at 2026-12-26T10:41:14Z
+
+### Full hardware mount collection
+
+The [complete survey](mounts/README.md) adds 355 bundles from the same
+MIT revision. All 1,226 embedded programs use Partdown 3. The 59 lists
+passed to loft cuts contain two sections of one feature. No matching
+STEP or new solid offset, face draft or batch Boolean form was found.
+
+## House updates and Partdown 2 documentation
+
+Accessed 26 December 2026 UTC. [House-3d](https://github.com/123avihai-collab/House-3d/tree/4e681857f5df124754d744b80a2679aff68448e7)
+at 4e681857f5df124754d744b80a2679aff68448e7 (26 December 2026, 08:19:50 UTC)
+had 699 Partdown paths against 617 at [13a70e0b](https://github.com/123avihai-collab/House-3d/tree/13a70e0ba16016213d6ffe520227f8871219bc84).
+No root or applicable design licence identified. Read only. No source
+was retained. The [109 added or changed paths](house-update.csv) in
+the carport and TV wall designs all declare Partdown 3. The register
+lists Git blob IDs and distinct call names after excluding strings
+and line comments. The only review hits for loft, sweep, spline,
+conic, shell, draft, offset, batch Boolean and specialised finish forms
+were two [loft lines](https://github.com/123avihai-collab/House-3d/blob/4e681857f5df124754d744b80a2679aff68448e7/tools/design/carport-3d/site_bin.part.txt#L11-L13).
+The tree has no STEP paths. No new language semantics follow.
+
+The [PartUp Partdown 2 reference](https://github.com/pzfreo/partup/tree/0a1f052f945d418617dedd8c8f710c7f2c1bbae5/docs/guide/partdown-2/reference)
+at 0a1f052f945d418617dedd8c8f710c7f2c1bbae5 (26 December 2026,
+11:58:45 UTC, Apache-2.0) matched [0.2.7](https://github.com/pzfreo/partup/tree/bfd49f5ea9fd4b231e33618274abbf58b44f2207/docs/guide/partdown-2/reference)
+on features, imports, expressions, index, finishes, drilling, surfaces,
+profiles, paths and sweeps. The [box union review](../../../pilots/v027/translated/README.md)
+uses the existing list of world displacements in the features guide.
+
+[Additional NIRVANA Partdown 2 pairs](phoenix/README.md) were checked separately from the search counts above.

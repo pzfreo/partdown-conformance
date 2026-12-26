@@ -10,10 +10,24 @@ fn main() {
         .filter(|c| c.family == "lofts-smooth")
         .map(|c| (c.id, c.exact.loft.unwrap().outline))
         .collect();
+    // By default require every smooth loft. For a pilot require exactly
+    // the named lofts, including any that a recording might have omitted.
+    let mut args = env::args().skip(1).peekable();
+    if args.peek().is_some_and(|arg| arg == "--selection") {
+        args.next();
+        let ids = fs::read_to_string(args.next().expect("selection file")).unwrap();
+        let mut selected = BTreeMap::new();
+        for id in ids.lines() {
+            let entry = cases.remove_entry(id).expect("unknown or repeated loft ID");
+            selected.insert(entry.0, entry.1);
+        }
+        assert!(!selected.is_empty());
+        cases = selected;
+    }
     println!(
         "id,step_sha256,outline_points,max_edge_gap_mm,max_face_gap_mm,min_normal_change,max_normal_change"
     );
-    for dir in env::args().skip(1) {
+    for dir in args {
         let root = Path::new(&dir);
         let mut sessions = fs::read_dir(root.join("session-1")).unwrap();
         let session = sessions.next().unwrap().unwrap().path();
@@ -26,7 +40,9 @@ fn main() {
             if !id.starts_with("lofts-smooth-") {
                 continue;
             }
-            let points = cases.remove(id).unwrap();
+            let points = cases
+                .remove(id)
+                .unwrap_or_else(|| panic!("unexpected or repeated recorded loft {id}"));
             let folder = session.join(format!("{i:05}/0001"));
             assert_eq!(
                 fs::read(folder.join("input.part")).unwrap(),

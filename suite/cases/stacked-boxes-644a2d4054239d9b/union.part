@@ -14,9 +14,6 @@ part "Springcraft" {
   }
   solid3 = extrude(plan3_0, 3)
   solid4 = union(solid2, solid3)
-  sketch plan5_0 on place(origin: [1.8896977291514696, 2.9761854849183464, -1], z: [0, 0, 1], x: [1, 0, 0]) {
-    loop5_0_0 = circle(r: 2.100242808303488, center: [0, 0])
-  }
-  solid5 = extrude(plan5_0, 11)
+  solid5 = tube(along: [[1.8896977291514696, 2.9761854849183464, -1], [1.8896977291514696, 2.9761854849183464, 10]], d: 4.200485616606976)
   solid6 = union(solid4, solid5)
 }

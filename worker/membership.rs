@@ -1,4 +1,6 @@
 //! Membership on closed STEP solids, using Quiddity surface intersections.
+#[path = "annulus.rs"]
+pub(crate) mod annulus;
 use quiddity::kernel::{
     Part,
     classify::{Classifier, ON_TOLERANCE, State},
@@ -253,7 +255,7 @@ impl<'a> Reader<'a> {
             }
         }
         if part.solids.is_empty()
-            || !(0..part.solids.len()).all(|i| part.solid_is_geometrically_valid(i))
+            || !(0..part.solids.len()).all(|i| annulus::valid(part, i))
         {
             return None;
         }

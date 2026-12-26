@@ -1,0 +1,6 @@
+partdown 2
+part "Translated blocks gap-2" {
+  sketch plan on xy { block = rect(4, 3) }
+  seed = extrude(plan, 2)
+  copies = repeat(seed, at: [[0, 0, 0], [6, 0, 0]])
+}

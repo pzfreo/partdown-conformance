@@ -1,5 +1,911 @@
 # Handover
 
+## NIRVANA paired evidence and nine controls, 26 December 2026 UTC
+
+[Public measurements](evidence/discovery/dec26/phoenix/README.md) verified
+12 STEP exports including all eight neck cores. [Original Partdown 2
+controls](pilots/v027/phoenix/README.md) on 0.2.7 bfd49f5e and Quiddity 0.7.3
+passed ordinary imported subtraction and three partial turns. Five compiler
+rejections cover imported overlap (#141), three point lofts (#142) and the
+internal arc gear (#51). PartUp #143 tracks turn documentation. Issues
+contain public observations only. Retest the nine controls after compiler
+updates. No Springcraft reclassification or judge change. The earlier
+evidence holds remain in force.
+
+## Six box patterns pass B28, 26 December 2026 UTC
+
+[Native repeat](pilots/v027/translated/README.md) is a single union
+of identical additive extrusions at explicit world offsets. Springcraft
+names patterns in union_all. This revises our earlier all-or-nothing
+assessment. All nine independent controls, three box pilots and three
+remaining boxes passed. Both programs per ID matched the CLI inputs.
+The binary comparison remains under Springcraft control. The 15 other
+unions and 33 multi-tool differences stay B. Document the limited
+translation for Springcraft before making a publication claim.
+
+3,786 passes (72.57%), 35 PartUp issues, 1,396 B across 141 families.
+3,821 complete programs by ID, 841 partial and 555 absent. The release
+index has 242 entries, 207 passes and 35 compiler cases. The full
+offline corpus check matched all 20,541 programs. 133 local tests
+passed. Raw CLI recordings in /dev/shm/partdown-boxes-05ba3cdc4 are
+volatile. Check inodes before further work.
+
+[Public search](evidence/discovery/dec26/README.md#house-updates-and-partdown-2-documentation)
+found 109 changed Partdown 3 files, no STEP pairs and ten unchanged
+Partdown 2 reference pages. Both evidence holds remain active.
+No full benchmark, CI or push.
+
+## Release index and reader differences, 26 December 2026 UTC
+
+The [0.2.7 index](results/partup-0.2.7.csv) links 236 distinct
+records to 201 passes and all 35 compiler cases. It includes 220
+confirmations and 16 ledger cases. The other 3,579 passes rely on
+earlier builds. All three issues remain open. No single-build score.
+
+The [OCCT replay](pilots/v027/confirm/README.md#clause-comparison-replay-26-december-2026-utc)
+reproduced 288 export hashes and paired measurements on 24 lofts.
+New comparisons report verdict and tier differences per clause
+occurrence. The historical reader review already recorded the lone
+Q11 discrepancy. Both readers still fail Q7 on all 24. Their 0.2.7
+Quiddity records add a passing B17 relative to the ledger. All other
+confirmation verdicts match by clause. The original archives and
+judge marks are unchanged. Twenty-one library tests, both publication
+outputs and the existing reader report verified offline.
+
+Temporary OCCT output used shared memory because about 280 filesystem
+entries remain free. No modelling, full benchmark, CI or push. Both
+evidence holds remain active.
+
+## Hardware mount survey complete, 26 December 2026 UTC
+
+[374 MIT bundles](evidence/discovery/dec26/mounts/README.md) at
+1680499a include 355 beyond the earlier sample. All 1,226 embedded
+programs are Partdown 3. No STEP paths. All 196 offsets take polygons,
+all 118 draft arguments occur on extrusions and all 59 loft cuts list
+sections of one feature. The other 703 cuts each take a single outline.
+No basis to translate solid offsets, existing-face drafts or batch
+Booleans from these calls. Source-only observations stay separate.
+The archived metadata reproduced byte for byte. No new issue, benchmark
+run, CI or push. Both holds continue. About 300 free workspace inodes.
+
+## Exact section audit and plotted controls, 26 December 2026 UTC
+
+The [per-ID audit](evidence/profile-audit/README.md) classifies all
+24 rational conic and two Gⁿ first gaps. Ten requests need hyperbolic
+sections, six need asymmetric parabolas and eight require trimmed
+elliptic gear flanks. All 5,524 recorded flank occurrences fail the
+equal-tangent condition for a circle. The remaining two surface pairs
+need distinct orders 2 and 3. The integer checks reproduce the register.
+
+The [nine formula controls](pilots/axis/rings/formula/README.md#partup-027-confirmation)
+still fail at parse time on 0.2.7 with byte-identical diagnostics.
+No STEP or judge marks. Five periodic spline leads remain open.
+No local results posted to #137. No ledger changes, full run, CI or
+push. Both holds continue pending independent review. Workspace
+inodes remain scarce.
+
+## All 149 refusal passes checked on 0.2.7, 26 December 2026 UTC
+
+[Last 24 confirmations](pilots/v027/curved-refusals/README.md).
+Six of nine initial pilots passed. Matching the axis diagnostic for
+a circular section wider than its bend restored three sweeps. The
+repeat and five additional cases passed. Eight shells passed. Two
+STEP imports required recognition of located reader failures. All ten
+controls passed on repeat. The fixture hashes match Springcraft.
+Thirteen worker tests, CLI manifest checks and publication accounting
+passed. The report now checks release evidence for every refusal.
+
+[220 confirmation retests](results/publication.md) include 136 required
+and five permitted refusals. Eight other required refusals already have
+0.2.7 ledger records. Overall mixed marks stay at 3,780 passes, 35 PartUp
+and 1,402 B. The 16 unresolved curved inputs are outside this retest.
+No changes to the judge or tolerances. No full run, CI or push.
+
+Both evidence holds remain active. Workspace inodes remain scarce.
+Volatile raw calls used /dev/shm/partdown-curved-738a4e3d8 outside
+the sandbox. Reports and hashes are committed locally.
+
+## Three fillet refusal families confirmed, 26 December 2026 UTC
+
+[All 32 fillet checks](pilots/v027/fillet-limits/README.md) pass B18
+on 0.2.7 after matching located errors to the requested operation.
+The intermediate pilot recognised six. Springcraft sends the sphere
+and box as a revolution and extrusion. Accounting for that restored
+the remaining three, then all 23 expansion cases passed. Eleven worker
+tests, three refusal manifests and publication accounting passed.
+196 confirmation retests include 114 required and three allowed
+refusals. Separately the ledger includes eight required refusals from
+point-contact cases on 0.2.7. Thus 22 required and two permitted
+refusals await confirmation. No ledger, judge or tolerance changes.
+
+Temporary raw calls used /dev/shm/partdown-fillet-68f7b890a outside
+the sandbox due to inode limits. They are volatile. Reports and hashes
+are in git. Both evidence holds remain active. No full run, CI or push.
+
+## Nine edge limits reconfirmed, 26 December 2026 UTC
+
+[Three complete families](pilots/v027/limits/README.md) failed to
+register required refusals on PartUp 0.2.7. Recognising three specific
+located diagnostics restored all nine B18 checks. All ten worker tests,
+the previous 41-case rejection audit, both CLI record comparisons and
+publication accounting passed. 164 confirmation retests now include
+82 required refusals. The ledger remains at 3,780 passes, 35 compiler
+cases and 1,402 B. No full run, CI, push or judge changes.
+
+Both holds remain active. [Paul’s decision is pending](evidence/holds/RAVEN.md).
+Publication accounting now rejects overlap between the 21 review IDs and
+confirmation retests. Only about 410 filesystem entries remain free.
+Check capacity before recording more calls. Preserve all records.
+
+## All 16 point-contact blends verified, 26 December 2026 UTC
+
+[Repeated-vertex polygons](pilots/v027/point-contact/README.md) preserve
+the single ordered Springcraft boundary. All six pilot stocks built
+and three actual crossings were refused. The worker initially missed
+the located ambiguous-edge diagnostic. It now requires the final binding
+and exact witness. The nine-case repeat and ten remaining requests
+passed. Both complete families enter the ledger on 0.2.7. Eight far
+edges pass at 1e-7, eight four-face edges pass B18. Quiddity measured
+both stock solids before all 16 edits. The 32 primary files matched.
+
+Mixed ledger now 3,780 passes (72.46%), 35 PartUp cases and 1,402 B
+across 141 families. 300 families pass in full. No fully translated
+request remains B. The 155 confirmation retests exclude these 16 new
+passes. No judge or tolerance change, full run, CI or push. Both evidence
+holds remain active. Check inode space before new runs. Use check-inputs
+for all 5,217 IDs and 20,529 files.
+## Publication accounting and positive controls, 26 December 2026 UTC
+
+The [publication review](results/publication.md) reconciles all 5,217
+judge records. The 3,764 mixed-build passes include 3,623 labelled 1e-7,
+136 required refusals and five permitted refusals. The overlap column
+is administrative only. No affected rationale was reviewed or cleared.
+Fifteen passes and six B cases overlap the historical priority list.
+Preserve both evidence holds pending Paul and an unexposed review.
+
+[PartUp 0.2.7 positive controls](pilots/v027/positive/README.md) passed
+all nine pilots and 35 confirmations. These include all 33 NIST imports,
+five inward closures and six closed-chain fillets. Matched 60 primary
+programs and 69 STEP inputs across 157 calls. Targeted 0.2.7 coverage
+now includes 155 distinct IDs. No new ledger marks, full run, CI or push.
+The offline accounting check is in verify.sh. Use VERIFY_IN_BATCHES=1
+on the current inode-limited volume.
+
+## PartUp 0.2.7 issue confirmations and public evidence, 26 December 2026 UTC
+
+[All 35 issue IDs](pilots/v027/confirm/README.md) now have targeted
+0.2.7 results. The 26 confirmations matched the earlier case marks.
+All 448 call manifests across both selections matched, including 406
+STEP exports. All 24 lofts still fail Q7 in both readers. Preserve the
+single Q11 disagreement on lofts-smooth-7592ff5c22a72263. Keep #113,
+#114 and #135 open. No change to the mixed ledger of 3,764 passes,
+35 PartUp issues and 1,418 B cases. No full run, CI or push.
+
+The [public hardware review](evidence/discovery/dec26/README.md#hardware-text-bundles-and-sweep-follow-up)
+found 62 Partdown 3 headers in 19 MIT text bundles. The 22 polygon offsets
+and 22 extrusion draft arguments do not establish existing-face edits.
+The Partdown 2 sweep guide was unchanged. Keep both evidence holds active.
+
+## Oversized edits, invalid profiles and missed edges, 26 December 2026 UTC
+
+[All nine 0.2.7 pilots](pilots/v027/rejections/README.md) initially
+lost B18 credit because of source positions. The worker now recognises
+the specific operation errors and checks the binding and witness on
+a located edge miss. All nine and the remaining 32 executable requests
+matched earlier required refusals, including the reasons. The offline
+audit covers all 70 primary calls and independently checks the input
+conditions. Across both invalid rounds, 76 previous passes are confirmed.
+The mixed-build ledger stays unchanged. Eight constructor inputs and seven
+face points in these three families remain B. No new compiler issue.
+The RAVEN hold remains active.
+
+## Invalid inputs on PartUp 0.2.7, 26 December 2026 UTC
+
+[Eight of nine invalid pilots](pilots/v027/invalid/README.md) lost
+their verdict because the worker missed source positions on specific
+model errors. It now accepts located messages only under the same
+dimension, station ordering and final feature checks. All nine then
+passed B18. The remaining 26 executable requests passed too. The
+35 retests confirm 32 required and three allowed refusals. Fifteen
+invalid sizes without direct box, cone or sphere constructors remain B.
+No ledger change. Future checks should cover invalid selections and
+crossing profiles independently. Keep general error matches narrow.
+
+## PartUp 0.2.7 source positions, 26 December 2026 UTC
+
+[Nine pilots](pilots/v027/README.md) on bfd49f5e found a worker
+regression. Source locations on 16 explicit empty Boolean operation
+records caused 45 skipped judge checks. The fix accepts the exact
+named final binding with a valid input path and positive line and
+column. The repeat matched 0.2.6 on all nine check sequences, 51
+primary source hashes and nine call manifests. Three differences and
+three unions still lack STEP output (#113). Both readers agree on
+the three loft Q7 failures (#114). Keep both recordings separate from
+the ledger. No score change, full benchmark, CI or push. The other
+26 issue IDs have no verdict on this build. Other located diagnostics
+still require individual review before accepting an invalid input.
+
+## Selected face offset audit, 26 December 2026 UTC
+
+[All 95 requests](pilots/offset/audit.md) now have a reproducible
+per-ID review. Twelve passed previously. Of the 83 open requests,
+22 single planar outward edits require coverage outside the supplied
+profile, 27 require simultaneous selection, 17 select a single curved
+face and 17 test invalid requests. No new faithful mapping found.
+Check for an unmasked whole-side form and simultaneous face selection
+before further pilots. The audit is offline and leaves all scores unchanged.
+
+## Inward offsets to shelf level, 26 December 2026 UTC
+
+[Five inward closures](pilots/offset/closing/README.md) now pass in
+Partdown 2. The nine pilots included three of those, three established
+side edits and three invalid selectors. After simplifying the XZ selector
+expression we reran the complete five with PartUp 0.2.6 main 16b827ee
+and Quiddity 0.7.3. Only the rerun counts. The original stock sketch
+covers the full removed strip. It cannot cover the added material in
+the other 19 requests, which remain open. No new mask was supplied.
+
+The source check matched 70 CLI inputs and ten STEP handoffs. The five
+results agree with the area and volume of a level prism to within
+2.1e−13 in the respective units. The original judge and tolerance stand.
+Offline check-inputs matched all 5,217 entries and 20,529 program files,
+with 3,815 complete primary programs. [Mixed-build totals](results/README.md)
+are 3,764 passes (72.15%), 35 PartUp cases and 1,418 unresolved evidence
+questions in 143 families. No full benchmark, CI or push. The
+[evidence hold](evidence/holds/RAVEN.md) remains in effect pending Paul.
+
+## Conic shoulder audit, 26 December 2026 UTC
+
+[All 27 conic fillet requests](pilots/conic-shoulders/README.md) remain
+open. None of the 66 selected edges in the 24 prisms has the shoulder
+of the tangent circle. All three spherical rim requests give unequal
+tangent lengths, including the one with ρ = √2−1. The eight reviewed
+public Partdown 2 guide pages (features, finishes, drilling, surfaces,
+sweeps, profiles, imports, paths) still match 16b827ee on main.
+No judge or compiler run. No change to scores or either hold.
+
+The generator also excludes single binary calls for patterns and dense
+holes. Union patterns have at least three operands. Every multi-cut has
+at least nine tools. Springcraft requires the batch in one call.
+## Closed-chain fillet exception, 26 December 2026 UTC
+
+[Six equal-radius cylinder rims](pilots/closed-rim/README.md) passed
+at 1e-7 on 16b827ee, including both moved checks. Springcraft explicitly
+defines the result as a fillet. This corrects the original pilot122
+interpretation. Three unequal closed rims and three open-chain controls
+remain unsupported. All 47 other variable fillets have unequal radii.
+
+Only the direct cylinder and exactly equal positive radii qualify.
+Pass the original edge point to PartUp. Keep the check of both witnesses
+on the same rim offline. The initial pilot used a numeric rim check,
+which was removed from live translation to respect the adapter boundary.
+Replay on the saved exports matched all program bytes and verdicts for
+both selections. Independent volume and area discrepancies stayed below
+5e-13 mm³ and 2e-13 mm². Both evidence holds remain in force.
+
+The mixed-build ledger has 3,759 passes (72.05%), 35 PartUp cases and
+1,423 open across 143 families. All cases passed in 298 families.
+Offline tests passed (128 passed, two ignored). After moving the point
+check offline, the 20 library tests and regeneration of 20,519 primary
+files for all 5,217 IDs passed again. Continue low-inode verification.
+
+Next check the 24 conic prism requests for a truly circular shoulder.
+For an interior angle θ the rational middle weight for the matching
+circle is sin(θ/2). A square-edge shortcut does not apply to a spherical
+wall. Keep batch Booleans distinct from repeated binary calls under
+the one-call rule in upstream/doc/contract.md.
+## Four one-wall setbacks passed, 26 December 2026 UTC
+
+[Three pilots and one expansion](pilots/one-wall/README.md) passed at
+1e-7 on 16b827ee. Springcraft defines the round away from corners where
+three named edges meet as fillet. All six three-edge controls stayed
+unsupported, including three G2 requests. Eight of twelve post-foot
+variants now pass. Four single-wall G2 blends remain open.
+
+Mixed builds now give 3,753 passes (71.94%), 35 established PartUp cases
+and 1,429 open evidence questions. Offline regeneration matched 20,513
+primary programs across 5,217 IDs. Offline tests passed (126 passed, two
+ignored), including exact selector and radius checks. Both holds remain active.
+
+Next revisit the six equal-variable-fillet-on-a-closed-chain requests.
+[Springcraft's explicit exception](upstream/doc/api.md#fillet_variable)
+supersedes the earlier concern about a starting end. A closed chain has
+none. Check both supplied points on the same cylinder rim, require exact
+equality of positive radii and retain the original feature and points.
+Do not generalise to open chains or unequal radii.
+
+The initial calibration filled the filesystem inode quota before any
+case ran. Byte-identical temporary Partdown copies under two old ignored
+verification exports (target/check.v0McjZNy and target/check.ncr4TDal)
+now share 17,476 inodes. Treat both as immutable. No paths were removed.
+Use VERIFY_IN_BATCHES=1 or check-inputs suite for low-inode verification.
+## Four one-chain fillets passed, 26 December 2026 UTC
+
+[Argument audit and reproduction](pilots/one-radius/README.md) cover
+225 finishing requests. Exactly four fillet_radii inputs have one
+selector and one radius. The protocol defines that case as one rolling
+fillet. The compiler receives the supplied point and the sole array
+value. Three pilots and the remaining case passed at 1e-7 on 16b827ee.
+Six multiple-chain controls stayed unsupported. All four base and edit
+documents matched the CLI bytes. The archived nine-case run and separate
+fourth run supersede only those four round122 marks.
+
+The mixed-build ledger now has 3,749 passes (71.86%), 35 PartUp issues
+and 1,433 open evidence questions. Offline regeneration matched 20,509
+Partdown 2 files across 5,217 IDs. The test suite passed with two
+ignored. The results tests passed again with the new archive check
+(95 tests). Both evidence holds remain active.
+
+Next review the four one-wall setback requests against Springcraft's
+explicit no-three-edge rule in generate/posts.rs lines 1698–1703.
+Keep all three-edge setbacks, G2 blends and variable laws distinct.
+## Plotted spline formula parser, 26 December 2026 UTC
+
+The [local PartUp handover](pilots/axis/rings/formula/README.md) isolates
+the public 40-station formula nesting in a standalone loft. Six formula
+controls stop at the opening parenthesis of plot on 16b827ee. Three
+named plots stop at the angular lower bound. No STEP or judge marks.
+The offline check verifies diagnostic positions and computes independent
+areas. Keep the five revolve IDs open until the interpretation in that
+context is established. Retest the formula loft first when PartUp
+changes. Public issue #137 remains the source evidence record. Local
+diagnostics remain unpublished. Both holds remain active.
+
+## Equal station chords, 26 December 2026 UTC
+
+[Periodic spline screen and nine controls](pilots/axis/rings/README.md)
+identify five regular octagon requests out of 152. Uniform cubic knot
+stations recover the exact curve under periodic centripetal interpolation.
+Two rings cross the axis and three clear it. Main 16b827ee rejected all
+nine direct sketch controls at plot before any STEP. The public pair
+uses a formula in loft sections. Verify that context independently
+before assigning a compiler issue or expanding. The local observations
+were not posted to #137. No mark changes. Both holds continue.
+
+## Asymmetric parabolic meridians, 26 December 2026 UTC
+
+[Nine Partdown 2 controls](pilots/parabolic/tip/README.md) isolate the
+stock before cutting the tip. Both readers accepted all nine exports.
+All nine volumes missed the exact target. Chord spacing explains why
+the symmetric arch translation cannot extend to these six IDs under
+the observed interpolation rule. Keep them in B. No benchmark rerun,
+new defect, or change to 3,745 passes, 35 PartUp cases and 1,437 open.
+Both evidence holds remain in force.
+
+## Partdown 2 gear outlines, 26 December 2026 UTC
+
+[Nine standalone section controls](pilots/gear-profiles/README.md) on
+PartUp 0.2.6 main 16b827ee cover the eight unresolved gear IDs. The
+eight external controls have the requested root and tip radii but
+piecewise straight flanks. The ring space also has different radii
+from the nominal external control. All nine areas differ by more than
+0.106 mm² from their supplied sections. The flanks require exact
+weighted curves, even where the nominal tooth parameters match.
+
+Quiddity and OCCT accepted the same nine STEP files and agreed within
+8.2e-12 mm² for these 1 mm extrusions. Independent chord corrections
+match the Springcraft profile integrals. The offline comparison test
+passed and the measured table reproduced from target/gear-profiles-16b8.
+Keep all eight B. No evidence that the language promises these exact
+profiles and no new compiler attribution. No benchmark marks, CI or
+push. Both evidence holds remain active.
+
+## Profile mode checked on replay, 26 December 2026 UTC
+
+The ordinary replay path previously relied on the judge capability
+list, which omits --raw-profiles. A mismatched direct worker request
+reached the compiler lookup. The runner now checks both archived
+sessions and the worker checks its session before invoking PartUp.
+OCCT inherits the recorded mode. The [nine-case replay](pilots/profile-guard/README.md#replaying-the-mixed-selection)
+matched all judge checks and 105 case files on 16b827ee. The mismatch
+was rejected without creating the output directory. Recordings are in
+target/profile-guard/nine and target/profile-guard/replayed.
+
+The library, binaries and CLI tests passed 27 checks with two opt-in
+tests ignored. No mark changes, full benchmark, CI or push. Both
+evidence holds remain in effect.
+
+## Mixed profile selections, 26 December 2026 UTC
+
+Fixed a translation hazard when --raw-profiles is omitted. The shared
+formatter checks outlying boundaries before emitting region subtraction.
+[Three families](pilots/profile-guard/README.md) across nine pilots and
+seven confirmations on 16b827ee reproduced the original marks without
+the flag. All ten raw requests stopped as unsupported before compiling
+and all six valid touching profiles passed. Keep the explicit raw mode
+for ordered boundary lists. The bounds check cannot prove containment.
+
+Verified 48 program inputs and six analytic volumes. The offline check
+reproduced 5,217 index entries and 20,505 primary programs. All 17
+library tests passed. Local recordings under target/profile-guard use
+nine and confirm for the final runs, pilot for the earlier diagnostic
+order. No ledger change, full benchmark, CI or push. Both holds remain.
+
+## Raw profile recheck, 26 December 2026 UTC
+
+The [13-case audit](evidence/discovery/dec26/arcs/README.md) confirms
+three single 450° arcs, four outside holes and six intersecting loop
+pairs. The 0.2.6 main Partdown 2 path and region guides and two additional
+public projects gave no way to retain the extra turn or raw boundaries.
+Keep B. Preserve --raw-profiles for round 104. The new translator
+regression distinguishes 90°, clockwise 270° and 450° at the same
+endpoints. All 15 library tests passed and the input report reproduced.
+Both holds remain active. No benchmark runs, CI, push or mark changes.
+
+## All 35 compiler issues checked on PartUp 0.2.6, 26 December 2026 UTC
+
+[Confirmations and reader comparison](pilots/main16b8/confirm/README.md)
+complete the earlier nine pilots with the other 26 issue IDs. Every
+judge mark and first reason repeated. Both readers failed Q7 on all
+24 smooth lofts. They disagreed only on Q11 for lofts-smooth-7592ff5c22a72263.
+The 408 outline measurements and 24 loft hashes matched the earlier
+report. No final STEP exists for nine contacts or the two crowned bars.
+Keep #113, #114 and #135 as existing reports. No new issue or ledger
+change. The mixed totals remain 3,745 passes, 35 PartUp issues and
+1,437 B. These are targeted retests, not a release score.
+
+Checked 104 suite files, 448 case calls and 33 unchanged STEP imports.
+The original 0.2.6 wheel pin and target/retest16b8 recordings apply.
+Run node pilots/main16b8/check.mjs to verify the committed comparison.
+Keep both holds active. No full benchmark, CI or push.
+
+## PartUp 0.2.6 main 16b827ee, 26 December 2026 UTC
+
+[Nine pilots](pilots/main16b8/README.md) reproduced all previous marks.
+Six contact calls had no export (#113). Three smooth lofts had identical
+STEP hashes and creases at all 56 outline points (#114). Quiddity and
+OCCT agreed on Q7 and Q11. Checked all 51 primary programs. The outline
+diagnostic accepts an explicit loft selection and retains the complete
+family requirement by default. A deliberately incomplete list was rejected.
+
+No expansion, ledger replacement or new issue. The other 26 issue IDs,
+including both crowned bars (#135), remain untested on this wheel.
+The mixed ledger remains 3,745 passes, 35 PartUp issue IDs and 1,437 B.
+For this build only set PARTUP to /workspace/scratch/partup-16b8/env/bin/partup.
+Local recordings are under target/retest16b8. Both holds remain active.
+No full benchmark, CI or push.
+
+## Sweep inputs audited, 26 December 2026 UTC
+
+The [54 remaining sweeps](evidence/discovery/dec26/sweeps/README.md)
+all need further public path evidence. A direct interpolating spline
+would change every one of the 35 cubic paths. Eight nonzero twists
+preserve centred discs and three change the section. Seek cubic Bézier
+tube control syntax for the 11 cap stocks, clamped spline paths for
+24 ordinary sweeps and separate bend radii for 19. Three cap edits
+also need unequal chamfers. Reproduced the per-case input report.
+No mark changes, compiler runs or new defect findings. Both evidence
+holds remain active.
+
+## Slab inputs audited, 26 December 2026 UTC
+
+The [121-ID audit](evidence/discovery/dec26/slabs/README.md) found 87
+cases where interpolating the supplied coefficients changes the top.
+In 20 tilted planes and eight bilinear tops the site values match.
+These 28 still need an independent flat floor. Six negative corners
+must reach a native constructor. Retain all 121 in B pending public
+evidence. The input-only check reproduced 134 operand rows. No benchmark
+runs, issue attribution or mark changes. Both evidence holds remain active.
+
+## Public Partdown 2 spline evidence, 26 December 2026 UTC
+
+The [RAVEN hold](evidence/holds/RAVEN.md) and placement hold remain active.
+An independent [MIT lamp study](evidence/discovery/dec26/lamp/README.md)
+found centripetal cubic interpolation at both ends of a closed plotted
+loft. Filed [PartUp #137](https://github.com/pzfreo/partup/issues/137)
+as language evidence. Both numerical reports reproduced locally.
+
+All 152 periodic control spline requests remain open. Direct interpolation
+of controls changes all 141 cubic cases and the example does not establish
+the other degrees. Seek explicit control, knot and degree support. The
+survey also left 149 solid offsets and 54 batch comparisons open.
+No benchmark runs or mark changes. The ledger still records 3,745 passes,
+35 PartUp issues and 1,437 unresolved requests out of 5,217.
+
+## Native cylinder migration complete for eligible requests, 26 December 2026 UTC
+
+**The [RAVEN hold](evidence/holds/RAVEN.md) and separate placement hold
+remain in force.** None of the 29 new retests overlap the 21 held leads.
+
+[All nine pilots](pilots/cylinders/mixed/README.md) passed. The
+confirmation runs covered all six off-axis fillets and 23 random
+chains with cylinder alternatives. All 29 passed at 1e-7. Verified
+196 complete programs against the actual PartUp calls, 35 individual
+cylinder exports against exact axis and mass formulas and all six
+fillet stocks by independent cross-section integration. Retained
+previous.csv for the earlier marks including two main30aa and one
+boundary retest. Local recordings in target/tube-mixed.tar.
+
+Of 888 historical IDs, 878 now use native tubes. There are 819 passes,
+48 stock-only requests and 11 compiler issues among those 878. Keep
+the ten [pipe tees](pilots/cylinders/fillets/README.md#why-the-pipe-tees-stay-separate)
+on Springcraft's frame-preserving extrusion. Two axial points lose the
+deliberately varied rotation. Do not count earlier tube probes again.
+
+These replacements leave the mixed ledger at 3,745 passes, 35 PartUp
+issues and 1,437 B. 1,678 primary records still use 0.2.4. Next check
+new independent public language evidence for periodic control splines,
+solid offsets and multi-operand Booleans. Keep part and version evidence
+separate from observed compiler behaviour. Do not run ungrounded syntax.
+
+Offline verification passed 118 tests with two ignored and matched
+20,505 primary and 32 separate Partdown 3 programs. No full benchmark,
+CI or push.
+
+## Fitted pins confirmed, 26 December 2026 UTC
+
+**Preserve both evidence holds.** See the [RAVEN register](evidence/holds/RAVEN.md).
+No ID among the 39 remaining cylinder substitutions overlaps the 21
+held leads.
+
+[Exact circle audit](pilots/cylinders/voids/README.md#exact-circular-trims)
+resolves the provisional pin disagreement below as a measurement fault.
+Six flagged faces had 512 chord crossings each despite strictly nested
+circles. The oriented membership reader now agrees at all 4,096 points.
+The original marks, hashes and native face failures remain available.
+The worker checks every flagged face and retains topology checks.
+No PartUp fault was found. All nine pilots passed on replay. Separate
+fresh runs confirmed both exact and both oversize pins at 1e-7 with
+B27 enabled. Matched 32 sources and repeated both diagnostic tables.
+
+The 849 migrated IDs include 790 passes. The mixed benchmark remains
+3,745 passes, 35 PartUp issues and 1,437 unresolved B cases. No full
+benchmark, CI or push. The next candidates are six off-axis fillets
+and 23 random chains. Split chains by whether the second operand is a
+cylinder for distinct pilot coverage. Review the residual and main30aa
+records. Preserve ten pipe tee frames as already documented.
+
+Offline verification passed 117 tests with two ignored and matched
+20,505 primary and 32 separate fallback programs. All local recordings
+for the last two entries are archived in target/tube-voids.tar to
+conserve inodes. Extract selected files only as needed.
+
+## Horn crossings and tangent cavities, 26 December 2026 UTC
+
+**The [RAVEN hold](evidence/holds/RAVEN.md) and separate placement
+hold continue.** No selected IDs overlap the 21 leads.
+
+[All ten confirmations](pilots/cylinders/voids/README.md) retained passes
+at 1e-7. Matched 80 sources and checked horn, cylinder and cavity masses.
+The mixed total remains 3,745 passes, 35 PartUp issues and 1,437 B.
+845 of 888 cylinder IDs have migrated.
+
+**Provisional only.** The other three pilots are fitted pins. The
+interference query on d4a43c5d3b84f719 now passes on the same exports
+using coincident trimmed ray hits after an explicit empty intersection.
+On d3971312fb012d5d both readers agree with the exact annular volume.
+Quiddity still fails B1 and B9 while OCCT passes its diagnostic. Keep
+the marks separate. Establish the exported trim and point validity
+independently before attributing fault or expanding to the fourth pin.
+The previous pin records lack the extra interference query.
+
+43 remain including the four pins, six off-axis pairs, 23 random chains
+and ten intentional tee seams. Inspect frame and selection requirements
+before further changes. No full benchmark, CI or push.
+
+Local recordings in target/tube-voids. The first replay ran out of
+inodes. The successful replay in checked reports the expected difference
+against the original refusal. Prior recordings now live in verified
+target/tube-clearance.tar and target/tube-junctions.tar. Check available
+inodes before new runs. Preserve held material.
+
+Both readers accepted moved intersection 0010 for d3971312fb012d5d.
+See the four original diagnostic programs and STEP hashes under
+pilots/cylinders/voids. Offline verification passed 114 tests with
+two ignored. All 20,505 primary and 32 separate fallback files matched.
+
+## Native cylinder junctions, 26 December 2026 UTC
+
+**The [RAVEN hold](evidence/holds/RAVEN.md) and separate placement
+hold continue.** Preserve all records pending Paul’s decision. No
+junction ID overlaps the 21 leads.
+
+The [nine pilots](pilots/cylinders/junctions/README.md) passed and
+repeated. Across the 20 cases, 18 passed at 1e-7 and two crowned bars
+declined fillet 3. We retained the native versions and original judge
+marks. Both older extruded controls build with the same binary. A
+shorter independent pair isolates [PartUp #135](https://github.com/pzfreo/partup/issues/135).
+No final STEP exists for those two calls. Checked 56 suite sources,
+20 cylinder calls and 74 available STEP solids. Local runs are in
+target/tube-junctions. No CI, full benchmark or push.
+
+The mixed ledger now has 3,745 passes, 35 PartUp issues and 1,437
+B cases without sufficient evidence. Of 888 archived cylinder IDs,
+835 have migrated. Investigate clear-inside-the-box, horn-tori and
+void-touching-skin next, three pilots each. Check frame requirements
+and prior retests before changing the remaining 53. Ten pipe tees
+have intentional seams.
+
+Offline verification passed 112 tests with two ignored. All 20,505
+primary and 32 separate Partdown 3 programs matched.
+
+## Seat clearances, bores and touching profiles, 26 December 2026 UTC
+
+[All nine pilots and 15 confirmations](pilots/cylinders/clearance/README.md)
+passed at 1e-7. The 120 source files matched the PartUp calls. Independent
+integrals check all six recut intersections, including partial-depth
+cases. Empty intersections were confirmed on all six clearances. This
+migrates 815 of 888 historical cylinder IDs. The 73 left include ten
+intentional tee seams. Recordings in target/tube-clearance.
+
+No IDs in this selection or the next three families overlap the 21
+held leads. The RAVEN and separate placement holds remain in force.
+Keep the new nine junction pilots in target/tube-junctions separate
+until the confirmations and independent checks pass.
+
+Offline verification passed 111 tests with two ignored. All 20,505
+primary inputs and 32 separate fallback files matched. The ledger stays
+at 3,747 passes, 33 PartUp issues and 1,437 B. No full run, CI or push.
+
+## RAVEN-AMPS exclusion pending Paul’s decision, 26 December 2026 UTC
+
+**Stop all use of RAVEN-AMPS.** Its hardware source and STEP were read
+during earlier work and used in conformance notes and PartUp issue reports.
+The public guide repeats those reports. I used that derivative guide to
+frame #133. Treat all affected claims and controls as unconfirmed. Never
+implement flange from them. Preserve every record pending Paul’s decision.
+This supersedes all historical instructions and release-date claims below.
+
+[Dependency register and independent evidence](evidence/holds/RAVEN.md)
+includes all identified notes, issue holds, three named PartUp controls,
+archived checkers, 21 overlapping IDs and archived report paths. Verified
+hold comments on PartUp #84, #85 and #133. No issue status was changed.
+The JPEG and earlier version summaries are on hold too. Only a fresh
+unexposed reviewer can establish replacement support. No RAVEN files were
+reopened. No compiler implementation or private materials were inspected.
+
+The prepared bore, clearance and touching-profile selection was paused
+before execution. No new scores, builds, benchmark runs, CI or push.
+The older Partdown 3 placement hold also remains in force.
+
+## Cylinder bounds, 26 December 2026 UTC
+
+[All nine pilots and 18 confirmations](pilots/cylinders/bounds/README.md)
+passed at 1e-7. The 33 source matches include five explicit final empty
+results for self-difference. Independent checks cover 48 box coordinates
+and the 15 nonempty self-operation exports. B41 accepted all 195 points.
+Recordings in target/tube-bounds. Direct migration now covers 800 of
+888 historical IDs. Next consider bore-cut-again, clearances and
+touching-curved-profiles. Keep the ten deliberate tee seams unchanged.
+
+Offline verification passed 110 tests with two ignored. All 20,505
+primary and 32 separate Partdown 3 programs matched. Earlier recordings
+in target/tube-ends and target/tube-queries are in recordings.tar.gz.
+Mixed-build results remain 3,747 passes, 33 PartUp issues and 1,437 B.
+No full benchmark, CI or push.
+
+## Cylinder queries, 26 December 2026 UTC
+
+[All nine pilots and 25 confirmations](pilots/cylinders/queries/README.md)
+passed at 1e-7 with unchanged Springcraft queries. The 388 nearest-point
+samples and 90 normal probes passed. The 25 sources match PartUp calls
+and the STEP measurements agree with independent area and volume checks.
+Recordings are in target/tube-queries. 106 legacy cylinders remain,
+including the ten tee exceptions. Next consider boundary-points,
+bounding-boxes and self-booleans, checking frames and query semantics.
+
+Offline checks passed 109 tests, with two ignored. All 20,505 primary
+programs and 32 separate Partdown 3 files matched. The mixed-build
+ledger stays at 3,747 passes, 33 PartUp issues and 1,437 B. No full
+benchmark, CI or push.
+
+## Direct cylinder end finishes, 26 December 2026 UTC
+
+The [nine pilots and 26 confirmations](pilots/cylinders/ends/README.md)
+passed at 1e-7. The original fillet and chamfer lines are byte-identical
+to 469dde81f. All 52 base and edit files matched the actual PartUp calls.
+Independent section integrals agree even for the exact hemispheres and
+the two near-limit radii. The earlier spindle diagnostics refer to the
+old exports. Recordings are under target/tube-ends.
+
+The native migration has covered 757 of 888 legacy IDs. Of those,
+700 passed, 48 have stock only and nine have PartUp issues.
+The 131 still using the Springcraft alternative include ten seam-sensitive
+tees. Next check three each from normals, nearest-points and
+nearest-in-holes (25 eligible). Preserve the query locations and frames
+in upstream/suite/src/generate.rs lines 8516–8585 and 9135 onwards.
+
+The nine public Partdown 2 reference files for paths, profiles, features,
+finishes, drilling, surfaces, sweeps, imports and assemblies still matched
+the [previously reviewed revision](https://github.com/pzfreo/partup/tree/96a943ebb4fad09c5cc109e0fdea1924e3c3e8a9/docs/guide/partdown-2/reference)
+by Git blob and content on 26 December (Apache-2.0). No new mapping.
+The separate Partdown 3 placement hold remains in force.
+
+Offline verification passed 108 tests with two ignored and matched
+20,505 primary programs and 32 separate Partdown 3 programs. Mixed-build
+totals stay at 3,747 passes, 33 PartUp issues and 1,437 B. No full
+benchmark, CI or push.
+
+## Native rods in lofts, revolutions and sphere intersections, 26 December 2026 UTC
+
+The [nine pilots and all 53 confirmations](pilots/cylinders/rods/README.md)
+passed at 1e-7. All 424 source hashes matched PartUp inputs. The two
+known sphere–rod B9 controls matched all 8,192 points with signed distance.
+Default classification alone still differed at 4,464. The third sphere
+pilot has no mixed-face diagnostic and its volume and area match the
+unit sphere. The historical reports keep their own hashes.
+
+The [157 remaining IDs](evidence/discovery/syntax-audit/legacy-cylinder-inputs.ids)
+include ten tee cases with deliberate seams. The next nine pilot marks
+for fillet-rims, chamfer-rims and fillet-rim-takes-the-whole-end are
+provisional in target/tube-ends. All nine passed. Check the full 26
+against independent area and volume formulas before replacing prior rows.
+The preceding two rounds' recordings are archived under target/tube-rods
+and target/tube-crossings in recordings.tar.gz.
+
+Offline verification passed 107 tests with two ignored. All 20,505
+primary programs and 32 separate Partdown 3 files regenerated. The ledger
+remains 3,747 passes, 33 PartUp issues and 1,437 B. The Partdown 3
+placement hold remains in force. No full run, CI or push.
+
+## Cylinder crossings and public design refresh, 26 December 2026 UTC
+
+All [nine pilots and 38 confirmations](pilots/cylinders/crossings/README.md)
+passed at 1e-7. This replaces the companion cylinder for seven stacked
+boxes, 23 helices and eight sweeps. All first operands stayed byte-identical.
+The 304 source hashes matched PartUp calls. Recordings in target/tube-crossings.
+Cumulative native migration covers 678 IDs, leaving 210 including the ten
+seam-sensitive tees. Next pilot three each from revolutions, lofts and
+ball-beside-rod. These use crossing and rod with axial frames. Preserve
+the two historical membership reports and check signed distances.
+
+[Ten public repositories](evidence/discovery/dec26/refresh.csv) yielded
+no new evidence. The Partdown 3 placement hold remains in force.
+The [original 1,458](pilots/parabolic/families.csv) span 146 families.
+21 now pass, leaving [1,437 open](results/evidence-families.md) across
+144 families. Primary mixed-build results still total 3,747 passes,
+33 PartUp issues and 1,437 B. No full run, CI or push.
+
+Offline verification passed 106 tests with two ignored and matched
+20,505 primary programs and 32 separate Partdown 3 files.
+
+## Native cylinder rim finishes, 26 December 2026 UTC
+
+The [nine pilots and all 40 confirmations](pilots/cylinders/rims/README.md)
+passed at 1e-7. The checks cover 96 cylinder exports, 40 drilled bases,
+40 finished parts and the original single and multiple edge selections.
+All 80 primary programs matched the actual PartUp calls. Recordings are
+in target/tube-rims. The mixed-build ledger still has 3,747 passes,
+33 PartUp issues and 1,437 B. These 40 were previous passes.
+
+The [248 historical cylinder cases](evidence/discovery/syntax-audit/legacy-cylinder-inputs.ids)
+include the ten pipe tees below. Preserve intentional seam placement.
+Next investigate three each from helices, sweeps and stacked-boxes,
+checking the supplied frames first. Keep previous reader reports with
+their own exports. The Partdown 3 placement hold remains in force.
+Offline verification passed 105 tests with two ignored. All 20,505 primary
+programs and 32 fallback files regenerated. No full run, CI or push.
+
+## Crossed cylinders and tee seam review, 26 December 2026 UTC
+
+All [12 constant fillets](pilots/cylinders/fillets/README.md) passed
+at 1e-7 with two native tubes in each stock. All eight variable-radius
+requests still stop before modelling. Their standalone stock checks
+and the twelve constant-radius stocks match analytic volume and area.
+The three tee probes pass but erase an intentional seam distinction.
+Keep all ten original frame-preserving pipe tees and earlier reader
+records. No extra pass or PartUp issue. Archive in target/tube-fillets.
+
+The 288 historical cylinder cases now all have passes. They include
+the ten tee exceptions. Check intentional frame variation before
+migrating another family. Next consider chain-rims-of-a-pattern,
+chain-rim-after-cut and chain-chamfered-rim-after-cut. Revisit public
+evidence for variable radius controls, solid offsets, periodic controls
+and two-distance bevels when the language guides or designs change.
+The independent Partdown 3 placement hold remains. No full benchmark,
+CI or push. Mixed results stay at 3,747 passes, 33 PartUp issues and
+1,437 open evidence questions.
+Offline verification passed 104 tests with two ignored and regenerated
+all primary and fallback sources.
+
+## Native tubes in chains and stocks, 26 December 2026 UTC
+
+The [46 Boolean chains](pilots/cylinders/chains/README.md) passed at
+1e-7 on 2e65acf4. All 368 source hashes correspond to actual compiler
+calls. The 575 intermediate cylinders passed checks of volume, area
+and centroid. Both 100-hole plates passed. Complete recordings are
+in target/cylinder-chains/{pilot,round}{21,66,84}.tar.gz.
+
+The [nine offset pilots and 31 follow-ups](pilots/cylinders/stock/README.md)
+verified all 40 stocks independently. All 40 requests remain B. The
+judge stopped before modelling for 25 whole-solid offsets and lacked
+the edit on 15 cylinder faces. Preserve the original records in the
+ledger and keep the 40 supplemental rechecks with the stock evidence.
+The [67 direct primitive requests](evidence/discovery/syntax-audit/constructors-and-batches.md)
+include 19 invalid inputs subject to the same direct constructor gate.
+
+There are 308 [historical cylinder IDs](evidence/discovery/syntax-audit/legacy-cylinder-inputs.ids)
+left. Eight need evidence for variable fillets. Next take three each
+from fillet-variable-dies-out-where-its-faces-touch,
+fillet-dies-out-where-its-faces-touch and fillet-pipe-tee-junction.
+Retain prior paired reader evidence. Earlier secondary measurements
+belong to their original exports. Recheck new misses on identical bytes.
+No change to the mixed totals of 3,747 passes, 33 PartUp issues and
+1,437 B. The separate Partdown 3 placement hold remains in force.
+Offline verification passed 103 tests with two ignored. All 20,505 primary
+programs and 32 fallback files regenerated. No full run, CI or push.
+
+## Canonical shell diagnostics, 26 December 2026 UTC
+
+Rechecked the [public Partdown 2 reference](https://github.com/pzfreo/partup/tree/96a943ebb4fad09c5cc109e0fdea1924e3c3e8a9/docs/guide/partdown-2/reference)
+(Apache-2.0, committed and accessed 26 December UTC). The current
+drilling, finishes, paths, profiles, surfaces and sweeps documents match
+the pin. They leave closed shells, whole-solid offsets, multiple-face
+retrimming, periodic controls and two-distance chamfers unresolved.
+
+The [Partdown 3 shell checks](pilots/v3/README.md#closed-shell-dimensions-on-26-december-2026-utc)
+cover nine pilots plus five confirmations on 2e65acf4. Quiddity
+verified the canonical dimensions and all 348 classifications. No
+Springcraft pass follows from canonical stock alone. The [independent
+review prompt](#prompt-for-an-independent-partdown-3-placement-review)
+still applies to moved stock. No placement investigation here.
+Keep 3,747 passes, 33 PartUp issues and 1,437 B. No benchmark,
+CI or push. The original 27 fallback probe records remain intact.
+The [nine draft rechecks](pilots/v3/README.md#draft-recheck-on-26-december-2026-utc)
+reject point targets at the face argument. The named control matches
+the analytic 7° taper. Keep all 64 drafts in B. Seek direct public
+evidence for selecting side faces on an existing extrusion.
+Offline verification passed 101 tests with two ignored. Regeneration
+matched 20,505 primary files and 32 separate version 3 files.
+
+## Parabola confirmations, 26 December 2026 UTC
+
+All [21 symmetric segments](pilots/parabolic/README.md#confirmations-on-26-december-2026-utc)
+passed on 2e65acf4 at 1e-7. This closes both bowed-wall families and
+adds six conic profiles and three axial tangencies. The [case index](results/cases.csv)
+now has 3,747 passes (71.82%), 33 PartUp issues and 1,437 B across
+144 families on mixed builds. There are 298 families with
+all cases passing. The [family table](results/evidence-families.md)
+separates first obstacles from overlapping requirements. There are
+102 two-distance chamfers. The first obstacle is the chamfer for 73,
+a periodic spline for 23, a slab for three and a sweep for three.
+Keep the other 24 rational conics open. No full run, CI or push.
+Offline verification passed 100 tests with two ignored. All 20,505 primary
+corpus files and 27 separate probes regenerated. See the [146-family comparison](pilots/parabolic/families.csv).
+
+## Symmetric parabola pilot, 26 December 2026 UTC
+
+The [independent arch](pilots/parabolic/README.md) matches the expected
+quadratic poles, volume and centroid. All nine [Partdown 2 pilots](pilots/parabolic/record.json)
+passed at 1e-7 on 2e65acf4. The expansion covers 21 distinct IDs including
+the nine pilots. Do not extrapolate to unequal chords or periodic controls.
+
+The [Partdown 3 recheck](pilots/v3/README.md#unequal-chamfer-recheck-on-26-december-2026-utc)
+accepted the named-face control but rejected the face argument in all nine
+point-selector attempts. Zero primary marks changed from these probes.
+
+## Open families, 26 December 2026 UTC
+
+The original family breakdown covered 125 fully
+and 21 partly unresolved families. Fillets and chamfers, face edits and
+draft, profiles, and offsets with shells account for 1,075 of 1,458.
+Prioritise evidence on two-distance chamfers, periodic controls and
+whole-solid offsets. Count each ID once even when requirements overlap.
+
+## Public loft evidence, 26 December 2026 UTC
+
+The [published wing assembly](evidence/discovery/loft/README.md) matches
+all 14 source circles. Its smooth cubic span supports review of the 24
+ordinary circular lofts as [PartUp #114](https://github.com/pzfreo/partup/issues/114).
+This extrapolates from a 14-section design to shorter section lists.
+The two original controls have creases at all 14 interior joins combined.
+Preserve both reader marks and every original Q7 failure. The additional
+418-file review found [point-grid sewing](https://github.com/pzfreo/partup/issues/115)
+but no evidence for a sewing tolerance on loose STEP faces.
+
+The mixed-build ledger records 3,726 passes (71.42%), 33 PartUp issues,
+1,458 B in 146 families. Of the original 891, 860 remain in B.
+Offline verification passed 98 tests with two ignored. Regeneration
+matched all 20,409 primary files and 27 probes. No benchmark rerun.
+Continue prioritising B over already passing cylinder substitutions.
+The separate Partdown 3 placement hold remains in force.
+
+## Pilot pause, 26 December 2026 UTC
+
+The [nine cylinder chain pilots](pilots/cylinders/chains/README.md) passed.
+They are provisional. Defer expansion and prioritise cases in B.
+The review branch for PR #2 remains at fdc67115d.
+
 ## Seams and separation, 26 December 2026 UTC
 
 All [nine pilots and 32 confirmations](pilots/cylinders/seams/README.md)

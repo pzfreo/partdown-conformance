@@ -91,3 +91,85 @@ passed with 129 more native cylinders. This leaves 426 historical IDs.
 The [seam, separation and cylinder-end retests](../../../pilots/cylinders/seams/README.md)
 confirmed 32 passes with 38 native cylinders. The historical list now
 contains 394 IDs.
+
+The [46 Boolean chains](../../../pilots/cylinders/chains/README.md)
+confirmed 575 native cylinders. The [40 offset stocks](../../../pilots/cylinders/stock/README.md)
+each use one native cylinder. Their missing edits remain in B.
+The historical list now contains 308 IDs.
+
+The [crossed-cylinder checks](../../../pilots/cylinders/fillets/README.md)
+confirmed 12 passes and eight stocks before variable fillets. The
+288 remaining IDs include ten pipe tees whose intentional cylinder
+frame rotation is absent from the two-point form. Preserve the frame
+for all ten. Keep three native tee comparisons separate.
+
+The [drilled rim confirmations](../../../pilots/cylinders/rims/README.md)
+retained 40 passes with 96 native tubes, leaving 248 historical IDs.
+
+The [cylinder crossings](../../../pilots/cylinders/crossings/README.md)
+retained 38 passes. The 210 historical IDs left include ten tee cases
+where seam placement must be preserved.
+
+The [companion rods](../../../pilots/cylinders/rods/README.md) retained
+53 passes, including the two sphere intersections checked against 8,192
+points. This leaves 157 historical IDs, all previously passing.
+
+The [end treatments](../../../pilots/cylinders/ends/README.md) retained
+26 passes, including nine exact and near-limit rounds. There are now
+131 legacy IDs, of which ten require deliberate seam placement.
+
+The [nearest-point and normal cases](../../../pilots/cylinders/queries/README.md)
+retained 25 passes. Of 888 historical IDs, 106 still use the extrusion
+alternative, including the ten seam-sensitive tees.
+
+The [boundary, bounds and self-Boolean cases](../../../pilots/cylinders/bounds/README.md)
+retained 18 passes. There are 88 historical IDs left, ten of which
+have deliberate tee seams.
+
+The [recut bores, clearances and touching profiles](../../../pilots/cylinders/clearance/README.md)
+retained 15 passes, leaving 73 archived IDs including the ten tee exceptions.
+
+## Cylinder junctions, 26 December 2026
+
+[Twenty junction requests](../../../pilots/cylinders/junctions/README.md)
+use native tubes on the original axes. The fillet steps and selectors
+are unchanged. All nine pilots passed. The full selection gave 18
+passes and two third-fillet refusals under [PartUp #135](https://github.com/pzfreo/partup/issues/135).
+The earlier extrusions remain in history. Of 888 archived IDs, 835
+have migrated. The 53 remaining include ten tee seam cases.
+
+## Horn crossings, tangent voids and fitted pins, 26 December 2026
+
+[Four horn crossings and six tangent cavities](../../../pilots/cylinders/voids/README.md)
+retained their passes with direct tubes. This brings the total migrated
+to 845. Of the 43 remaining, four are fitted pins. The three pin pilots
+are diagnostic only. One exact fit passed after adding an upper bound
+on the gap from a common ray after an empty intersection. One oversize
+fit has conflicting reader marks and remains unresolved. Keep the four
+prior records distinct from the new interference-enabled pilots.
+
+## Fitted pins after the exact trim audit, 26 December 2026
+
+The four remaining pin substitutions have now been [confirmed](../../../pilots/cylinders/voids/README.md#exact-circular-trims)
+at 1e-7 including interference. The discrepancy above was a measurement
+fault. Quiddity's planar check found crossing chords on nested circles.
+The harness retains its topology and flagged-face records and proves
+circle containment and winding directly from the same Quiddity export
+readings. All 4,096 membership controls agree with Springcraft. The
+migration now covers 849 of 888 IDs. The other 39 include ten pipe tees
+with intentional frame rotation.
+
+## Off-axis fillets and random chains, 26 December 2026
+
+[All 29 eligible cases](../../../pilots/cylinders/mixed/README.md)
+passed with 35 native cylinders. The first stock of each off-axis pair
+uses a single tube. Springcraft's mathematical comparison solid is
+not a second requested stock. The 23 chains use 29 tubes across their
+two operands.
+
+This accounts for all 888 archived IDs. Of 878 migrated to native tubes,
+819 passed, 48 have stock only and 11 exposed PartUp issues. The ten
+remaining [pipe tees](../../../pilots/cylinders/fillets/README.md#why-the-pipe-tees-stay-separate)
+vary a rotation about the cylinder axis. Preserve the supplied
+alternative until a direct constructor conveying that frame is evidenced.
+Use the original recorded capabilities when replaying older results.

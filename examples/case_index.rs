@@ -52,6 +52,29 @@ fn main() {
             "tube/ranges/record.json",
             "tube/profiles/record.json",
             "tube/seams/record.json",
+            "tube/chains/record.json",
+            "tube/fillets/record.json",
+            "tube/rims/record.json",
+            "tube/crossings/record.json",
+            "tube/rods/record.json",
+            "tube/ends/record.json",
+            "tube/queries/record.json",
+            "tube/bounds/record.json",
+            "tube/clearance/record.json",
+            "tube/junctions/record.json",
+            "tube/voids/record.json",
+            "tube/pins/record.json",
+            "tube/mixed/record.json",
+            "parabolic/record.json",
+            "single/record.json",
+            "single/last/record.json",
+            "one-wall/record.json",
+            "one-wall/last/record.json",
+            "closed-rim/record.json",
+            "closing/record.json",
+            "polygon/record.json",
+            "translated/record.json",
+            "translated/last/record.json",
         ] {
             if !dir.join(file).exists() {
                 continue;
@@ -60,9 +83,12 @@ fn main() {
                 serde_json::from_slice(&fs::read(dir.join(file)).unwrap()).unwrap();
             let version = data["kernel"]["version"].as_str().unwrap();
 
-            let version = if matches!(file, "main2e65/record.json" | "center/record.json" | "tube/record.json" | "tube/ranges/record.json" | "tube/profiles/record.json" | "tube/seams/record.json") {
+            let version = if matches!(file, "main2e65/record.json" | "center/record.json" | "tube/record.json" | "tube/ranges/record.json" | "tube/profiles/record.json" | "tube/seams/record.json" | "tube/chains/record.json" | "tube/fillets/record.json" | "tube/rims/record.json" | "tube/crossings/record.json" | "tube/rods/record.json" | "tube/ends/record.json" | "tube/queries/record.json" | "tube/bounds/record.json" | "tube/clearance/record.json" | "tube/junctions/record.json" | "tube/voids/record.json" | "tube/pins/record.json" | "tube/mixed/record.json" | "parabolic/record.json") {
                 assert_eq!(version, "partup 0.2.5 / Quiddity 0.7.3");
                 "partup 0.2.5+2e65acf4 / Quiddity 0.7.3"
+            } else if matches!(file, "single/record.json" | "single/last/record.json" | "one-wall/record.json" | "one-wall/last/record.json" | "closed-rim/record.json" | "closing/record.json") {
+                assert_eq!(version, "partup 0.2.6 / Quiddity 0.7.3");
+                "partup 0.2.6+16b827ee / Quiddity 0.7.3"
             } else if file == "main30aa/record.json" {
                 assert_eq!(version, "partup 0.2.5 / Quiddity 0.7.3");
                 "partup 0.2.5+30aa4c30 / Quiddity 0.7.3"

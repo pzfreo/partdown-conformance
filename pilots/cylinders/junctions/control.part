@@ -1,0 +1,14 @@
+partdown 2
+part "Arch" {
+  sketch section on place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0]) {
+    outline = path([-1.5, 0], line([1.5, 0]), line([1.5, 5.098076211353316]), arc([-1.5, 5.098076211353316], through: [0, 5.5]))
+  }
+  bar = extrude(section, 16)
+  sketch disk on xy(0) {
+    profile = circle(r: 4, center: [0, 0])
+  }
+  hub = extrude(disk, 3)
+  body = union(bar, hub)
+  endRound = fillet(edges(near: [16, 0, 5.5]), 0.8)
+  sides = fillet(edges(near: [8, 1.5, 5.098076211353316]) + edges(near: [8, -1.5, 5.098076211353316]), 0.8)
+}

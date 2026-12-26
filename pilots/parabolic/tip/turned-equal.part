@@ -1,0 +1,7 @@
+partdown 2
+part "Parabola turned equal" {
+  sketch plan on place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0]) {
+    section = path([0, 0], spline([[4.944271909999159, 3.0557280900008417], [8, 8]]), line([0, 8]))
+  }
+  stock = revolve(plan, axis: y, at: 0)
+}

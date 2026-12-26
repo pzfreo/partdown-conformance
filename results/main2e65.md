@@ -3,6 +3,9 @@
 > Historical three-point inputs. Reproduce these programs at revision
 > `81117efc0`. The [shared-centre retests](../pilots/center/README.md)
 > supersede the three retraced arc profiles.
+> The [cylinder confirmations](../pilots/cylinders/crossings/README.md)
+> supersede four sweep marks. Their [original inputs](../pilots/cylinders/crossings/previous)
+> remain available for checking historical hashes.
 
 Five additional passes at 1e-7. Two profiles still get unsupported at
 B18. These targeted runs replace the [seven outstanding marks](../pilots/main2e65/previous.txt)

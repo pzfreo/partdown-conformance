@@ -1,0 +1,9 @@
+partdown 2
+part "ring" {
+  sketch rim on xy { outline = circle(r: 20) }
+  blank = extrude(rim, 3)
+  sketch space on xy(4) {
+    outline = gear(36, module: 0.8, pressure_angle: 20 deg, backlash: 0.1, turn: 5 deg, arcs: true, inside: true)
+  }
+  bore = cut(space, depth: 5)
+}

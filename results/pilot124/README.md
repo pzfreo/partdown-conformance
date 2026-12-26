@@ -1,5 +1,7 @@
 # Sealed balls, cones and frustums
 
+> The [2e65acf4 diagnostics](../../pilots/v3/README.md#closed-shell-dimensions-on-26-december-2026-utc) confirm all fourteen canonical shells. The original judge still needs the moved edit.
+
 The [frustum](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/generate/edits.rs#L312-L348) and [curved shell](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/generate/edits.rs#L371-L405)
 requests have no opening. For a sphere the inward cavity radius is
 R − t. For a conical side with equation H r + R z = HR, moving inward

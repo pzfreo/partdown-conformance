@@ -1,5 +1,10 @@
 # Independent mathematical conformance
 
+> **Evidence hold pending Paul’s decision.** RAVEN-AMPS hardware is excluded.
+> Do not use its source, STEP, notes, derived claims or controls, including
+> PartUp #84, #85 and #133. Do not implement flange from them. Preserve all
+> records. See the [hold register](evidence/holds/RAVEN.md) before any reuse.
+
 ## Purpose and publication
 
 Build a reproducible benchmark we can publish with Springcraft to show

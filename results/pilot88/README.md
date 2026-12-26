@@ -21,3 +21,9 @@ Replay both selections on PartUp 0.2.5 with the same worker flags.
 target/release/partdown-corpus run results/pilot88/selection.ids target/p88 --normals --closest --screw --sweep --sweep-path
 target/release/partdown-corpus run results/round88/selection.ids target/r88 --normals --closest --screw --sweep --sweep-path
 ~~~
+
+## Later translated-box results
+
+On 26 December 2026 UTC the [six box patterns](../../pilots/v027/translated/README.md)
+passed on 0.2.7. The earlier unsupported records above remain intact.
+The other 60 cases in this group remain B.

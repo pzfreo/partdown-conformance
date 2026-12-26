@@ -1,0 +1,1103 @@
+{
+  "calibration_ms": 141.59633499999998,
+  "cases": [
+    {
+      "a": {
+        "a": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            10.0,
+            20.0,
+            30.0
+          ]
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              40.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "height": 10.0,
+          "kind": "cylinder",
+          "radius": 5.0
+        },
+        "kind": "boolean",
+        "op": "union"
+      },
+      "asset": "c131a052332c1b91",
+      "asset_step": true,
+      "b": {
+        "a": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "kind": "box",
+          "size": [
+            10.0,
+            20.0,
+            30.0
+          ]
+        },
+        "b": {
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              40.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "height": 10.0,
+          "kind": "cylinder",
+          "radius": 5.0
+        },
+        "kind": "boolean",
+        "op": "union"
+      },
+      "checks": [],
+      "cold": true,
+      "family": "fixture-assembly-missing-part",
+      "id": "fixture-assembly-missing-part-0d7ef54f26c4995e",
+      "kind": "exact",
+      "ops": [
+        {
+          "error": "unsupported: PartUp declined source: 3:3: kernel: invalid result: #265: invalid input: STEP #265: missing child #9999",
+          "ms": 5.748729999999999,
+          "op": "read_step",
+          "outcome": "unsupported"
+        }
+      ],
+      "outcome": "unsupported",
+      "result": "unsupported",
+      "step_ms": null,
+      "test": "step/read-an-assembly",
+      "time_ms": 5.748729999999999,
+      "why": "read_step: unsupported: PartUp declined source: 3:3: kernel: invalid result: #265: invalid input: STEP #265: missing child #9999"
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          10.0,
+          20.0,
+          30.0
+        ]
+      },
+      "asset": "fd54a6137c87268c",
+      "asset_step": true,
+      "b": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          10.0,
+          20.0,
+          30.0
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B18",
+          "counts": [],
+          "detail": "unsupported: PartUp declined source: 3:3: kernel: invalid result: #308: invalid input: void shell #307 lies outside the outer shell, so the solid's shells bound no solid",
+          "measures": [],
+          "ok": false,
+          "tier": "fail"
+        }
+      ],
+      "cold": false,
+      "failure": "geometry",
+      "family": "fixture-void-outside",
+      "id": "fixture-void-outside-2d2bf3eae7f29f37",
+      "kind": "exact",
+      "ops": [
+        {
+          "ms": 6.182577,
+          "op": "read_step",
+          "outcome": "refused"
+        }
+      ],
+      "outcome": "unsupported",
+      "result": "unsupported",
+      "step_ms": null,
+      "test": "step/read-a-void-outside-its-shell",
+      "time_ms": 6.182577,
+      "why": ""
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          12.637028395210383,
+          15.465619768428162,
+          9.887493889671621
+        ]
+      },
+      "asset": "c031373962ad899f",
+      "asset_step": false,
+      "b": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          12.637028395210383,
+          15.465619768428162,
+          9.887493889671621
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B18",
+          "counts": [],
+          "detail": "refused, invalid: 7:3: kernel: invalid input: faces moved through each other: nothing of the solid is left",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "shell-past-its-limit",
+      "feature": {
+        "act": "shell",
+        "points": [
+          [
+            6.318514197605191,
+            7.732809884214081,
+            9.887493889671621
+          ]
+        ],
+        "size": 6.579671505096467
+      },
+      "id": "shell-past-its-limit-113f8a06638d3adf",
+      "kind": "rejection",
+      "ops": [
+        {
+          "ms": 4.881888,
+          "op": "shell",
+          "outcome": "refused"
+        }
+      ],
+      "outcome": "pass",
+      "result": "refused-as-required",
+      "step_ms": null,
+      "test": "modify/shell-at-its-limit",
+      "time_ms": 4.881888
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          13.572174161814148,
+          10.784748174009192,
+          4.454370198858005
+        ]
+      },
+      "asset": "e6fc949b559fbc5e",
+      "asset_step": false,
+      "b": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          13.572174161814148,
+          10.784748174009192,
+          4.454370198858005
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B18",
+          "counts": [],
+          "detail": "refused, invalid: 7:3: kernel: invalid input: faces moved through each other: nothing of the solid is left",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "shell-past-its-limit",
+      "feature": {
+        "act": "shell",
+        "points": [
+          [
+            6.786087080907074,
+            5.392374087004596,
+            4.454370198858005
+          ]
+        ],
+        "size": 4.454555457630339
+      },
+      "id": "shell-past-its-limit-13a47c578a53563d",
+      "kind": "rejection",
+      "ops": [
+        {
+          "ms": 4.9271460000000005,
+          "op": "shell",
+          "outcome": "refused"
+        }
+      ],
+      "outcome": "pass",
+      "result": "refused-as-required",
+      "step_ms": null,
+      "test": "modify/shell-at-its-limit",
+      "time_ms": 4.9271460000000005
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          17.423576156692487,
+          10.722015564727851,
+          3.923980196606232
+        ]
+      },
+      "asset": "c001523b08ae0408",
+      "asset_step": false,
+      "b": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          17.423576156692487,
+          10.722015564727851,
+          3.923980196606232
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B18",
+          "counts": [],
+          "detail": "refused, invalid: 7:3: kernel: invalid input: faces moved through each other: nothing of the solid is left",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "shell-past-its-limit",
+      "feature": {
+        "act": "shell",
+        "points": [
+          [
+            8.711788078346244,
+            5.3610077823639255,
+            3.923980196606232
+          ]
+        ],
+        "size": 3.9240226089576478
+      },
+      "id": "shell-past-its-limit-2814aae41e83f8d5",
+      "kind": "rejection",
+      "ops": [
+        {
+          "ms": 4.676579,
+          "op": "shell",
+          "outcome": "refused"
+        }
+      ],
+      "outcome": "pass",
+      "result": "refused-as-required",
+      "step_ms": null,
+      "test": "modify/shell-at-its-limit",
+      "time_ms": 4.676579
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          14.599393951963423,
+          12.763158134019466,
+          5.072532888468275
+        ]
+      },
+      "asset": "0edac945cabba9be",
+      "asset_step": false,
+      "b": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          14.599393951963423,
+          12.763158134019466,
+          5.072532888468275
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B18",
+          "counts": [],
+          "detail": "refused, invalid: 7:3: kernel: invalid input: faces moved through each other: nothing of the solid is left",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "shell-past-its-limit",
+      "feature": {
+        "act": "shell",
+        "points": [
+          [
+            7.299696975981711,
+            6.381579067009733,
+            5.072532888468275
+          ]
+        ],
+        "size": 5.083027229346175
+      },
+      "id": "shell-past-its-limit-29fea84bcee100f9",
+      "kind": "rejection",
+      "ops": [
+        {
+          "ms": 5.7523599999999995,
+          "op": "shell",
+          "outcome": "refused"
+        }
+      ],
+      "outcome": "pass",
+      "result": "refused-as-required",
+      "step_ms": null,
+      "test": "modify/shell-at-its-limit",
+      "time_ms": 5.7523599999999995
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          12.22774849068834,
+          16.787986650021516,
+          3.0373850061988072
+        ]
+      },
+      "asset": "d13fa345c2c05db2",
+      "asset_step": false,
+      "b": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          12.22774849068834,
+          16.787986650021516,
+          3.0373850061988072
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B18",
+          "counts": [],
+          "detail": "refused, invalid: 7:3: kernel: invalid input: faces moved through each other: nothing of the solid is left",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "shell-past-its-limit",
+      "feature": {
+        "act": "shell",
+        "points": [
+          [
+            6.11387424534417,
+            8.393993325010758,
+            3.0373850061988072
+          ]
+        ],
+        "size": 3.0381299703125833
+      },
+      "id": "shell-past-its-limit-6390b8315171276e",
+      "kind": "rejection",
+      "ops": [
+        {
+          "ms": 4.963601,
+          "op": "shell",
+          "outcome": "refused"
+        }
+      ],
+      "outcome": "pass",
+      "result": "refused-as-required",
+      "step_ms": null,
+      "test": "modify/shell-at-its-limit",
+      "time_ms": 4.963601
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          15.318622459460986,
+          16.356205095569365,
+          5.546642537965051
+        ]
+      },
+      "asset": "fd8cd452fe6522f3",
+      "asset_step": false,
+      "b": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          15.318622459460986,
+          16.356205095569365,
+          5.546642537965051
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B18",
+          "counts": [],
+          "detail": "refused, invalid: 7:3: kernel: invalid input: faces moved through each other: nothing of the solid is left",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "shell-past-its-limit",
+      "feature": {
+        "act": "shell",
+        "points": [
+          [
+            7.659311229730493,
+            8.178102547784682,
+            5.546642537965051
+          ]
+        ],
+        "size": 5.5476961086277425
+      },
+      "id": "shell-past-its-limit-70acf16164308ab8",
+      "kind": "rejection",
+      "ops": [
+        {
+          "ms": 12.963789,
+          "op": "shell",
+          "outcome": "refused"
+        }
+      ],
+      "outcome": "pass",
+      "result": "refused-as-required",
+      "step_ms": null,
+      "test": "modify/shell-at-its-limit",
+      "time_ms": 12.963789
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          15.153905691872597,
+          13.491120567694825,
+          8.896954644337287
+        ]
+      },
+      "asset": "9058913cde67a619",
+      "asset_step": false,
+      "b": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          15.153905691872597,
+          13.491120567694825,
+          8.896954644337287
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B18",
+          "counts": [],
+          "detail": "refused, invalid: 7:3: kernel: invalid input: faces moved through each other: nothing of the solid is left",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "shell-past-its-limit",
+      "feature": {
+        "act": "shell",
+        "points": [
+          [
+            7.576952845936298,
+            6.7455602838474125,
+            8.896954644337287
+          ]
+        ],
+        "size": 6.747976310288792
+      },
+      "id": "shell-past-its-limit-a0c5fda6d6feaa04",
+      "kind": "rejection",
+      "ops": [
+        {
+          "ms": 6.133122999999999,
+          "op": "shell",
+          "outcome": "refused"
+        }
+      ],
+      "outcome": "pass",
+      "result": "refused-as-required",
+      "step_ms": null,
+      "test": "modify/shell-at-its-limit",
+      "time_ms": 6.133122999999999
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          4.740014885388089,
+          6.46734612715397,
+          8.486247214152119
+        ]
+      },
+      "asset": "aa532c5302ff5909",
+      "asset_step": false,
+      "b": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          4.740014885388089,
+          6.46734612715397,
+          8.486247214152119
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B18",
+          "counts": [],
+          "detail": "refused, invalid: 7:3: kernel: invalid input: faces moved through each other: nothing of the solid is left",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "shell-past-its-limit",
+      "feature": {
+        "act": "shell",
+        "points": [
+          [
+            2.3700074426940443,
+            3.233673063576985,
+            8.486247214152119
+          ]
+        ],
+        "size": 2.3701039655686
+      },
+      "id": "shell-past-its-limit-cf3e1cf53a564d6d",
+      "kind": "rejection",
+      "ops": [
+        {
+          "ms": 4.948339000000001,
+          "op": "shell",
+          "outcome": "refused"
+        }
+      ],
+      "outcome": "pass",
+      "result": "refused-as-required",
+      "step_ms": null,
+      "test": "modify/shell-at-its-limit",
+      "time_ms": 4.948339000000001
+    }
+  ],
+  "contract": "3.1.1",
+  "environment": {
+    "arch": "x86_64",
+    "cores": 4,
+    "os": "linux",
+    "threads": 1
+  },
+  "format": 1,
+  "kernel": {
+    "configuration": "Compiler benchmark, independent STEP measurements. 1e-7 mm is the judge target. PartUp CLI defaults, internal tolerance unknown. STEP input enabled: true",
+    "name": "Partdown 2 / PartUp CLI / Quiddity",
+    "tolerance": 1e-7,
+    "version": "partup 0.2.7 / Quiddity 0.7.3"
+  },
+  "stand_ins": {
+    "box": "extrude",
+    "cone": "revolve",
+    "sphere": "revolve",
+    "torus": "revolve"
+  },
+  "started_unix": 1798286303,
+  "suite": "3.1.1",
+  "time_limit_ms": 60000.0,
+  "tolerance": 1e-7,
+  "unix": 1798286306,
+  "unsupported": [
+    "box",
+    "sphere",
+    "torus",
+    "cone",
+    "slab",
+    "union_all",
+    "difference_all",
+    "fillet_conic",
+    "fillet_g2",
+    "fillet_setback_g2",
+    "fillet_faces",
+    "full_round",
+    "chamfer_two",
+    "chamfer_distances",
+    "offset",
+    "delete_faces",
+    "move_faces",
+    "thicken",
+    "draft",
+    "sew",
+    "distance",
+    "betti",
+    "section_area",
+    "mesh",
+    "affine"
+  ],
+  "wall_ms": 2259.650101
+}

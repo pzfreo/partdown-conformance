@@ -30,6 +30,10 @@ fn profile(expr: &str) -> String {
 
 fn main() {
     let out = PathBuf::from(env::args().nth(1).expect("output directory"));
+    let followup = env::args().nth(2).is_some_and(|s| {
+        assert_eq!(s, "--remaining-shells");
+        true
+    });
     fs::create_dir_all(&out).unwrap();
     let mut cases = generate::cases(1);
     cases.sort_by(|a, b| a.id.cmp(&b.id));
@@ -45,6 +49,9 @@ fn main() {
         "drafts",
     ] {
         let shell = family.contains("shells");
+        if followup && !shell {
+            continue;
+        }
         let group = cases
             .iter()
             .filter(|c| {
@@ -61,7 +68,8 @@ fn main() {
             })
             .collect::<Vec<_>>();
         assert!(group.len() >= 3);
-        for i in [0, group.len() / 2, group.len() - 1] {
+        let pilots = [0, group.len() / 2, group.len() - 1];
+        for i in (0..group.len()).filter(|i| pilots.contains(i) != followup) {
             let c = group[i];
             let f = c.feature.as_ref().unwrap();
             let source = fs::read_to_string(format!("suite/cases/{}/base.part", c.id)).unwrap();

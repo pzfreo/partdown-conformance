@@ -337,10 +337,19 @@ impl Entry {
             self.add("base", d.clone());
             if f.act == brep_conformance::generate::Act::OffsetFaces
                 && let Shape::Prim(p) = &c.a
-                && p.frame() == brep_conformance::model::Frame::at([0.; 3])
             {
                 d = Document::default();
                 d.local_offset(p, f)?;
+                if p.frame() != brep_conformance::model::Frame::at([0.; 3]) {
+                    self.add("edit-local", d);
+                    d = Document::default();
+                    d.placed_input(Document::to_world(&p.frame()))?;
+                    self.round_trip.insert("edit.part".into(), "edit-local.part".into());
+                }
+            } else if f.act == brep_conformance::generate::Act::FilletVariable
+                && let Shape::Prim(p) = &c.a
+            {
+                d.closed_rim(p, f)?;
             } else {
                 d.edit(&base, f)?;
             }
@@ -348,11 +357,28 @@ impl Entry {
             return Ok(());
         }
         if let Some(m) = &x.many {
-            return self.unsupported(if m.target.is_some() {
-                "difference_all"
-            } else {
-                "union_all"
-            });
+            if m.target.is_some() {
+                return self.unsupported("difference_all");
+            }
+            self.request = "union_all".into();
+            // Use the same stand-in as Springcraft's construct() for a box.
+            let tools: Vec<_> = m.tools.iter().map(|p| match p {
+                brep_conformance::model::Primitive::Box { .. } => {
+                    d.alternatives.push("box -> extrude".into());
+                    p.stand_in().unwrap()
+                }
+                _ => p.clone(),
+            }).collect();
+            d.translated_union(&tools)?;
+            self.add("all", d);
+            let mut each = Document::default();
+            let mut acc = self.shape(&mut each, &Shape::Prim(m.tools[0].clone()), true)?;
+            for p in &m.tools[1..] {
+                let right = self.shape(&mut each, &Shape::Prim(p.clone()), true)?;
+                acc = each.boolean(Op::Union, &acc, &right);
+            }
+            self.add("each", each);
+            return Ok(());
         }
         if let Some(m) = &x.mirror {
             self.request = "mirror join".into();

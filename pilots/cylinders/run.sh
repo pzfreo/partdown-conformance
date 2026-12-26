@@ -9,7 +9,7 @@ for group in "$@"; do
         selection=pilots/cylinders/selection.ids
     elif [[ $group =~ ^[a-z]+$ ]]; then
         selection=pilots/cylinders/$group/selection.ids
-    elif [[ $group =~ ^(([a-z]+)-)?((pilot|round)[0-9]+)$ ]]; then
+    elif [[ $group =~ ^(([a-z]+)-)?(pilot|round4b|(pilot|round)[0-9]+)$ ]]; then
         batch=${BASH_REMATCH[2]}
         group=${BASH_REMATCH[3]}
         selection=results/$group/tube/${batch:+$batch/}selection.ids

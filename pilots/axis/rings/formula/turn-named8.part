@@ -1,0 +1,7 @@
+partdown 2
+part "Regular turn named8" {
+  let radius = 2.255922317655456
+  let stations = plot(a, from: 0 deg, to: 315 deg, count: 8, at: [2.4 + radius * cos(a), radius * sin(a)])
+  sketch lower on place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0]) { outline = spline(stations) }
+  stock = revolve(lower, axis: y, at: 0, angle: -90 deg)
+}

@@ -37,6 +37,18 @@ fn main() {
             "normal queries enabled"
         } else if record.contains("/assembly/") {
             "interference enabled"
+        } else if record.contains("/translated/") {
+            "translated extrusion pattern"
+        } else if record.contains("/polygon/") {
+            "polygon with repeated vertex"
+        } else if record.contains("/closing/") {
+            "inward offset flush with shelf"
+        } else if record.contains("/closed-rim/") {
+            "equal radii on a closed rim"
+        } else if record.contains("/one-wall/") {
+            "setback with one selected wall"
+        } else if record.contains("/single/") {
+            "one radius for one chain"
         } else if record.contains("/side/") {
             "inward side offsets"
         } else if record.contains("/left/") {
@@ -45,6 +57,34 @@ fn main() {
             "split in plane coordinates"
         } else if record.contains("/rigid/") {
             "standalone matrix placement"
+        } else if record.contains("/parabolic/") {
+            "symmetric parabolic segments"
+        } else if record.contains("/tube/mixed/") {
+            "native off-axis fillets and random chains"
+        } else if record.contains("/tube/pins/") {
+            "native fitted pins"
+        } else if record.contains("/tube/voids/") {
+            "native pins and horn crossings"
+        } else if record.contains("/tube/junctions/") {
+            "native cylinder junction fillets"
+        } else if record.contains("/tube/clearance/") {
+            "native cutters and clearance pairs"
+        } else if record.contains("/tube/bounds/") {
+            "native cylinder bounds and identities"
+        } else if record.contains("/tube/queries/") {
+            "native cylinder queries"
+        } else if record.contains("/tube/ends/") {
+            "native cylinder end treatments"
+        } else if record.contains("/tube/rods/") {
+            "native rods"
+        } else if record.contains("/tube/crossings/") {
+            "native crossing cylinders"
+        } else if record.contains("/tube/rims/") {
+            "direct cylinders before rim finishes"
+        } else if record.contains("/tube/fillets/") {
+            "direct cylinders before filleting"
+        } else if record.contains("/tube/chains/") {
+            "direct cylinders in Boolean chains"
         } else if record.contains("/tube/") {
             "direct cylinder pairs"
         } else if record.contains("/center/") {

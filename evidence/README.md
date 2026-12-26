@@ -1,5 +1,9 @@
 # Partdown evidence
 
+> **Unconfirmed and excluded.** The [RAVEN hold](holds/RAVEN.md) overrides the
+> historical review, its replay instructions and any downstream citations.
+> Keep the records pending Paul’s decision.
+
 The [latest syntax audit](discovery/syntax-audit/README.md) separates documented
 limits, missing public evidence and translator gaps. It includes the
 updated PartUp language guide and a per-ID historical crosswalk.

@@ -5,7 +5,8 @@ The [family register](families.csv) covers 891 earlier assessments in
 unsupported verdicts and 24 original passes with creased loft joins are
 archived. All 24 lofts failed the later [normal-enabled retest](../../../results/pilot44/README.md#normal-enabled-retest). All 891 were initially in B. On 26 December the
 [inward offset confirmations](../../../pilots/offset/README.md) moved seven
-to Pass, leaving 884 in B from this historical register.
+to Pass. The [published circular loft](../loft/README.md) moved another
+24 to PartUp issue, leaving 860. Six [parabolic profiles](../../../pilots/parabolic/README.md) then passed, leaving 854 in B from this historical register.
 
 | Label | What the evidence supports | Earlier 891 |
 |---|---|---:|
@@ -89,7 +90,6 @@ chamfer in an aligned-arms chain does not count twice.
 | [Offsets and asymmetric chamfers](../../solid-edit-gaps.md) | 257 | 149 whole-solid offsets, 78 face offsets and 30 bevels with two independently assigned setbacks. Region offsets and single-distance bevels have different inputs. |
 | [Other face edits](../../operation-gaps.md) | 180 | 64 drafts of existing selected faces about a neutral plane, 56 rigid face moves and 60 deletions with healing. Extrusion draft acts during construction. |
 | [Blends](../../blend-gaps.md) | 168 | Conic, G2, face-to-face, setback, full round and variable-radius controls. Stopping edge propagation does not set these parameters. |
-| [Varying smooth lofts](../../../results/pilot44/README.md) | 24 | A guarantee of tangent continuity or a smooth interpolation mode. All 51 measured interior joins had creases. |
 
 ## Search boundaries and provenance
 
@@ -152,7 +152,7 @@ operations. Rounds 129–135 add four [sewing requests](../../../results/pilot12
 one [plate cam](../../../results/pilot132/README.md) and ten
 [gears or inserts](../../../results/pilot133/README.md). The assessed
 total in B was 1,759 before the 26 December review. All 5,217 IDs have a record, including the 3,768
-with primary programs. The [placement retests](../placements/README.md) resolved 40 and [harness queries](../../../results/measurements.md) account for 131. The [32 mirror joins](../../../results/pilot86/README.md) also passed. This left 1,556 in B. The [clipped profile retests](../../../pilots/clipped/README.md) added six passes and [elliptical axis crossings](../../../pilots/axis/README.md) added two, leaving 1,548. The [standalone placement review](../../../results/pilot86/README.md#standalone-rigid-motions) resolved 27 more, leaving 1,521. [Splits in plane coordinates](../../../results/pilot70/README.md#split-in-plane-coordinates) resolved 30 more, leaving 1,491. [Opposite knurl winds](../../../results/pilot133/README.md#opposite-knurl-winds) resolved both inserts, leaving 1,489. [Inward side offsets](../../../pilots/offset/README.md) resolved seven, leaving 1,482.
+with primary programs. The [placement retests](../placements/README.md) resolved 40 and [harness queries](../../../results/measurements.md) account for 131. The [32 mirror joins](../../../results/pilot86/README.md) also passed. This left 1,556 in B. The [clipped profile retests](../../../pilots/clipped/README.md) added six passes and [elliptical axis crossings](../../../pilots/axis/README.md) added two, leaving 1,548. The [standalone placement review](../../../results/pilot86/README.md#standalone-rigid-motions) resolved 27 more, leaving 1,521. [Splits in plane coordinates](../../../results/pilot70/README.md#split-in-plane-coordinates) resolved 30 more, leaving 1,491. [Opposite knurl winds](../../../results/pilot133/README.md#opposite-knurl-winds) resolved both inserts, leaving 1,489. [Inward side offsets](../../../pilots/offset/README.md) resolved seven, leaving 1,482. The [paired wing loft](../loft/README.md) accounts for 24 further IDs, leaving 1,458.
 
 
 ## Argument review and version separation, 25 December 2026 UTC
@@ -193,7 +193,7 @@ All links above were accessed on 25 December 2026 UTC.
 
 ## Input requirements after the conic retests, 26 December 2026 UTC
 
-This [467-ID audit](input-requirements.csv) reads operand A from each
+This [446-ID audit](input-requirements.csv) reads operand A from each
 record for profiles and slabs, and the request sequence for offsets.
 It covers the three largest first gaps and every remaining rational
 conic first gap. It includes no expected solids. The parameter column
@@ -205,7 +205,7 @@ offset calls, or number of conic segments in A, as appropriate.
 | [Periodic control splines](../../profile-gaps.md) | 152 | 141 cubic, six linear, three quadratic and two quintic profiles. The [path guide](https://github.com/pzfreo/partup/blob/1c9884b5c9ca3851a5b67282f9b3f691965f129f/docs/guide/partdown-2/reference/paths.md#interpolating-splines) describes interpolated samples. The required inputs are controls, knots and degree. |
 | [Whole-solid offsets](../../solid-edit-gaps.md) | 149 | 129 single offsets and 20 successive pairs. A sketch expansion does not show how the result wraps around the top and bottom of a finite solid. |
 | [Height-field slabs](../../operation-gaps.md) | 121 | 59 single bicubic patches, 52 with simple interior knots and ten with a double interior knot. Even the single patches require coefficients and a planar floor. The [published skin](../dec26/README.md#paired-skin-evidence) uses a different construction. |
-| [Rational conics](../../profile-gaps.md#rational-conics) | 45 | 27 parabolic inputs, ten hyperbolic and eight [gear cases](../../../results/pilot133/README.md) with 252–560 elliptic segments in operand A. Individual tooth flanks require the actual weights and control points. |
+| [Rational conics](../../profile-gaps.md#rational-conics) | 24 | six asymmetric parabolic inputs, ten hyperbolic and eight [gear cases](../../../results/pilot133/README.md) with 252–560 elliptic segments in operand A. Individual tooth flanks require the actual weights and control points. |
 
 The cited Partdown 2 path guide is Apache-2.0, commit
 1c9884b5c9ca3851a5b67282f9b3f691965f129f dated 25 December 2026,
@@ -214,11 +214,11 @@ gives the conic weight criterion. The [stand-ins](https://github.com/springcraft
 apply to primitives. They provide no replacement for individual profile
 segments, the coefficient grid or the offset edit.
 
-**Additional operations matter.** 23 cubic spline cases and three slab
+**Additional operations matter.** 23 cubic spline cases, three sweep cases and three slab
 cases still require a [two-distance chamfer](../../../pilots/v3/README.md).
-These 26 are outside the 73 cases whose first gap is that edit. Together
-at least 99 requests need it. Finding the stock syntax alone would leave
-those 26 incomplete. These overlapping requirements add no cases to B.
+These 29 are outside the 73 cases whose first gap is that edit. Together
+102 requests need it. Finding the stock syntax alone would leave
+those 29 incomplete. These overlapping requirements add no cases to B.
 
 Reproduce with Bash, awk and jq from the repository root.
 

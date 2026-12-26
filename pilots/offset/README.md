@@ -1,5 +1,7 @@
 # Inward side offsets in Partdown 2
 
+[Five additional inward closures](closing/README.md) passed on 16b827ee. The earlier seven cases below cover straight walls and inside corners.
+
 The [drilling guide](https://github.com/pzfreo/partup/blob/30aa4c30c5a099101f3ab23a4dbec81b8f5b87d6/docs/guide/partdown-2/reference/drilling.md#raise-or-recess-part-of-a-side)
 (Apache-2.0, accessed 26 December 2026 UTC) documents the segment index,
 world point, signed distance and positive mask projection from a coordinate

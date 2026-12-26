@@ -3,7 +3,8 @@
 PartUp 0.2.5, Quiddity 0.7.3 and the original Springcraft 3.1.1 judge.
 The [pilot](record.json) and [expansion](../round44/record.json) contain
 44 raw passes. Twenty equal-section lofts pass review. The 24 varying
-lofts lack an established smoothness control.
+lofts are [PartUp #114](https://github.com/pzfreo/partup/issues/114) after
+[checking the published assembly](../../evidence/discovery/loft/README.md).
 
 ## Holed sections
 
@@ -53,9 +54,9 @@ work=$(mktemp -d)
 cargo run --release --locked --example loft_joins -- "$src" "$work/output.step"
 ~~~
 
-The diagnostic measures the available expression's output. It cannot
-establish a language guarantee. These cases have label B, no public evidence either way. Revisit if public evidence establishes
-a smooth interpolation mode or specifies smoothness for ordinary lofts.
+The diagnostic alone cannot establish a language guarantee. The original
+review kept B until the matching published STEP provided independent
+evidence for a smooth side through varying parallel circles.
 
 ## Normal-enabled retest
 
@@ -91,9 +92,7 @@ Quiddity failed Q11 on 11 of the 24 varying lofts. The remaining 13
 passed that ray scan despite the creases at known outline points.
 For example, lofts-smooth-7d080fa605be67fe had zero creases reported
 by 1,632 rays, yet its 24 outline points each have two normals with a
-difference of at least 0.159. The stronger judge coverage confirms the
-review decision. Public evidence still leaves the interpolation
-guarantee open, so all 24 remain B.
+difference of at least 0.159. The paired STEP evidence changes the review of these 24 IDs only. Their raw marks and both sets of measurements remain unchanged.
 
 Reproduce from the repository root with PartUp 0.2.5, Quiddity 0.7.3,
 OCCT 7.8.1 and the checked-in judge revision.

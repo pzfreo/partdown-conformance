@@ -1,0 +1,46 @@
+partdown 2
+part "Arch" {
+  sketch s0 on xy(0) {
+    ring = circle(d: 4.0, center: [0.0, 0])
+  }
+  sketch s1 on xy(4) {
+    ring = circle(d: 4.125, center: [1.5, 0])
+  }
+  sketch s2 on xy(8) {
+    ring = circle(d: 4.25, center: [2.75, 0])
+  }
+  sketch s3 on xy(12) {
+    ring = circle(d: 4.375, center: [3.75, 0])
+  }
+  sketch s4 on xy(16) {
+    ring = circle(d: 4.5, center: [4.5, 0])
+  }
+  sketch s5 on xy(20) {
+    ring = circle(d: 4.625, center: [5.0, 0])
+  }
+  sketch s6 on xy(24) {
+    ring = circle(d: 4.75, center: [5.25, 0])
+  }
+  sketch s7 on xy(28) {
+    ring = circle(d: 4.875, center: [5.25, 0])
+  }
+  sketch s8 on xy(32) {
+    ring = circle(d: 5.0, center: [5.0, 0])
+  }
+  sketch s9 on xy(36) {
+    ring = circle(d: 5.125, center: [4.5, 0])
+  }
+  sketch s10 on xy(40) {
+    ring = circle(d: 5.25, center: [3.75, 0])
+  }
+  sketch s11 on xy(44) {
+    ring = circle(d: 5.375, center: [2.75, 0])
+  }
+  sketch s12 on xy(48) {
+    ring = circle(d: 5.5, center: [1.5, 0])
+  }
+  sketch s13 on xy(52) {
+    ring = circle(d: 5.625, center: [0.0, 0])
+  }
+  body = loft([s0, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13])
+}

@@ -1,0 +1,7 @@
+partdown 2
+part "Section check spur-lightened" {
+  sketch plan on xy {
+    outline = gear(60, module: 1, pressure_angle: 20 deg, backlash: 0)
+  }
+  stock = extrude(plan, 1)
+}

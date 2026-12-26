@@ -1,5 +1,7 @@
 # Curved sweep caps and axis tangency
 
+> All three parabolic tangencies passed the [symmetric arch retest](../../pilots/parabolic/README.md). The periodic and sweep requests remain open.
+
 The [radius 2 pipe](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/generate/splines.rs#L3987-L3998) uses a cubic Bézier
 with control vertices (0,0,0), (0,0,5), (2,1,10), (6,2,12).
 Its initial tangent is vertical and the final one is parallel to

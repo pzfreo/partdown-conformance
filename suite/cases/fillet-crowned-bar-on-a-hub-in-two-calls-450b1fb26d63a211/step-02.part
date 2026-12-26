@@ -4,10 +4,7 @@ part "Springcraft" {
     loop0_0_0 = path([-1.5, 0], line([1.5, 0]), line([1.5, 5.098076211353316]), arc([-1.5, 5.098076211353316], through: [0.00000000000000018369701987210297, 5.5]))
   }
   solid0 = extrude(plan0_0, 14)
-  sketch plan1_0 on xy(0) {
-    loop1_0_0 = circle(r: 4, center: [0, 0])
-  }
-  solid1 = extrude(plan1_0, 3)
+  solid1 = tube(along: [[0, 0, 0], [0, 0, 3]], d: 8)
   solid2 = union(solid0, solid1)
   solid3 = fillet(edges(near: [3.7080992435478315, 1.5, 1.8456754720136812]) + edges(near: [3.7080992435478315, -1.5, 2.0217200910864497]), 0.8)
   solid4 = fillet(edges(near: [14, -0.37138934311904426, 5.476922900549761]), 0.8)

@@ -1,23 +1,22 @@
 # Cases awaiting public language evidence
 
-1482 IDs across 147 families remain in B. The public evidence leaves a faithful translation unresolved. This is an open question about each request. A missing mapping in the [inventory](../suite/inventory.csv) alone cannot establish a language restriction.
+1396 IDs across 141 families remain in B. The public evidence leaves a faithful translation unresolved. This is an open question about each request. A missing mapping in the [inventory](../suite/inventory.csv) alone cannot establish a language restriction.
 
-The first three counts partition the [case index](cases.csv) by source availability. Partial cases have some programs, such as stock before a requested edit. The two rows with full programs still have a review gap. The [Partdown 3 probes](../pilots/v3/README.md) overlap those primary IDs and add no passes. A case may need more operations after the first gap is resolved.
+The first three counts partition the [case index](cases.csv) by source availability. Partial cases have some programs, such as stock before a requested edit. A full program can still leave a question about its meaning. The [Partdown 3 probes](../pilots/v3/README.md) overlap those primary IDs and add no passes. A case may need more operations after the first gap is resolved.
 
 | First inventory gap or review question | None | Partial | Full | Total | Also tried v3 |
 |---|---:|---:|---:|---:|---:|
-| **All B** | 582 | 860 | 40 | 1482 | 27 |
+| **All B** | 555 | 841 | 0 | 1396 | 27 |
 | periodic control spline | 152 | 0 | 0 | 152 | 0 |
 | no direct offset mapping | 0 | 149 | 0 | 149 | 0 |
 | no direct slab constructor | 121 | 0 | 0 | 121 | 0 |
-| no direct offset_faces mapping | 0 | 88 | 0 | 88 | 0 |
+| no direct offset_faces mapping | 0 | 83 | 0 | 83 | 0 |
 | no direct delete_faces mapping | 0 | 78 | 0 | 78 | 0 |
 | no direct chamfer_two mapping | 0 | 73 | 0 | 73 | 9 |
 | no direct draft mapping | 0 | 64 | 0 | 64 | 9 |
 | no direct move_faces mapping | 0 | 56 | 0 | 56 | 0 |
-| no direct fillet_variable mapping | 0 | 53 | 0 | 53 | 0 |
-| no direct fillet_radii mapping | 0 | 45 | 0 | 45 | 0 |
-| rational conic | 45 | 0 | 0 | 45 | 0 |
+| no direct fillet_variable mapping | 0 | 47 | 0 | 47 | 0 |
+| no direct fillet_radii mapping | 0 | 41 | 0 | 41 | 0 |
 | shell without a selector | 0 | 37 | 0 | 37 | 9 |
 | no direct thicken mapping | 0 | 36 | 0 | 36 | 0 |
 | no direct sweep_path constructor | 35 | 0 | 0 | 35 | 0 |
@@ -27,19 +26,18 @@ The first three counts partition the [case index](cases.csv) by source availabil
 | no direct sew mapping | 28 | 0 | 0 | 28 | 0 |
 | no direct fillet_conic mapping | 0 | 27 | 0 | 27 | 0 |
 | no direct chamfer_distances mapping | 0 | 25 | 0 | 25 | 0 |
-| [Loft continuity](pilot44/README.md) | 0 | 0 | 24 | 24 | 0 |
 | no direct fillet_faces mapping | 0 | 24 | 0 | 24 | 0 |
-| no direct fillet_setback mapping | 0 | 24 | 0 | 24 | 0 |
-| no direct union_all mapping | 21 | 0 | 0 | 21 | 0 |
+| rational conic | 24 | 0 | 0 | 24 | 0 |
+| no direct fillet_setback mapping | 0 | 20 | 0 | 20 | 0 |
 | no direct fillet_setback_g2 mapping | 0 | 20 | 0 | 20 | 0 |
 | no direct full_round mapping | 0 | 20 | 0 | 20 | 0 |
 | sweep needs separate bend radii | 19 | 0 | 0 | 19 | 0 |
 | no direct box constructor | 17 | 0 | 0 | 17 | 0 |
 | no direct cone constructor | 17 | 0 | 0 | 17 | 0 |
 | no direct sphere constructor | 17 | 0 | 0 | 17 | 0 |
-| [Point contact in outline](pilot82/README.md) | 0 | 0 | 16 | 16 | 0 |
 | no direct torus constructor | 16 | 0 | 0 | 16 | 0 |
 | no direct transform mapping | 16 | 0 | 0 | 16 | 0 |
+| no direct union_all mapping | 15 | 0 | 0 | 15 | 0 |
 | STEP placement requires a proper rigid motion | 0 | 13 | 0 | 13 | 0 |
 | raw multi-loop constructor input | 10 | 0 | 0 | 10 | 0 |
 | arc sweep cannot be preserved | 3 | 0 | 0 | 3 | 0 |

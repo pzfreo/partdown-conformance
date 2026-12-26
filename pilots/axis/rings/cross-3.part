@@ -1,0 +1,8 @@
+partdown 2
+part "Eight station cross 3" {
+  let radius = 2.255922317655456
+  sketch plan on place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0]) {
+    ring = spline(plot(a, from: 0 deg, to: 315 deg, count: 8, at: [1 + radius * cos(a), radius * sin(a)]))
+  }
+  stock = revolve(plan, axis: y, at: 0)
+}

@@ -1,0 +1,7 @@
+partdown 2
+part "Parabolic section" {
+  sketch plan on xy {
+    segment = path([-3, 2], spline([[0, 0], [3, 2]]), line([-3, 2]))
+  }
+  stock = extrude(plan, 5)
+}

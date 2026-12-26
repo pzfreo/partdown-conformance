@@ -83,3 +83,11 @@ identified. Rechecked 26 December 2026 UTC from pinned public sources.
 This activates Springcraft's fallback after a refused reflection. Both
 [chain families](../../../results/pilot118/README.md) passed. The 32 separate
 mirror joins [passed via the fallback](../../../results/pilot86/README.md). Scaling and general matrices remain open.
+
+## Remaining sweep requests, 26 December 2026 UTC
+
+The [54-case audit](../dec26/sweeps/README.md) proves the second
+control is off the requested curve in all 35 cubic paths, including
+11 cap edits. Of eleven nonzero twists, eight preserve a centred disc
+and three change the cross section. The other 19 sweeps require two
+independent bend radii. All remain B.
