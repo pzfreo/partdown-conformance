@@ -29,3 +29,11 @@ Same-export second opinions are in progress.
 target/release/partdown-corpus run pilots/pilot90/selection.ids target/p90 --normals --closest --screw --sweep --sweep-path
 target/release/partdown-corpus run pilots/round90/selection.ids target/r90 --normals --closest --screw --sweep --sweep-path
 ~~~
+
+## Pilot reader comparison
+
+[OCCT passed all five pilot misses at 1e-7](comparison.json).
+Each of the 57 paired STEP exports matched the original bytes and
+SHA-256. Each primary report failed B1 with missing mass. This is a
+reproducible disagreement. The five original failures remain failures.
+The expansion comparison is still separate and incomplete.
