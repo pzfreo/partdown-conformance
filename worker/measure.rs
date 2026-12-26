@@ -517,3 +517,44 @@ impl Drawing<'_> {
         Ok(result)
     }
 }
+
+// A separating direction gives a lower bound for EVERY pair of points.
+// Two trimmed ray hits give an upper bound. The centroid direction is only
+// a candidate, never an assumption about the nearest points.
+impl Export {
+    pub fn separation(&self, other: &Self) -> Option<(f64, f64)> {
+        use quiddity::kernel::geom::{dist, sub, unit};
+        let (Self::Step { part: a, .. }, Self::Step { part: b, .. }) = (self, other) else {
+            return None;
+        };
+        let ca = a.volume_centroid()?.1;
+        let cb = b.volume_centroid()?.1;
+        let d = unit(sub(cb, ca))?;
+        let opposite = d.map(|v| -v);
+        let support = |p: &Part, axis| {
+            let mut hi = f64::NEG_INFINITY;
+            for f in 0..p.faces.len() {
+                hi = hi.max(p.face_projection_bounds(f, axis)?.1);
+            }
+            hi.is_finite().then_some(hi)
+        };
+        let left = support(a, d)?;
+        let right = -support(b, opposite)?;
+        let lower = right - left;
+        let scale = left.abs().max(right.abs()).max(dist(ca, cb)).max(1.);
+        let roundoff = 256. * f64::EPSILON * scale;
+        if lower < -roundoff || roundoff > super::TOLERANCE / 100. {
+            return None;
+        }
+        let first = |s: &Self, p, axis| {
+            s.hits(&[(p, axis)])
+                .ok()?
+                .pop()?
+                .into_iter()
+                .filter(|x| x.is_finite() && *x >= 0.)
+                .reduce(f64::min)
+        };
+        let upper = (dist(ca, cb) - first(self, ca, d)? - first(other, cb, opposite)?).abs();
+        ((upper - lower).abs() <= roundoff).then_some((lower, upper))
+    }
+}

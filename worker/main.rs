@@ -147,6 +147,7 @@ struct Compiler {
     step_input: bool,
     normals: bool,
     closest: bool,
+    interference: bool,
     drawings: bool,
     screw: bool,
     sweep: bool,
@@ -223,6 +224,7 @@ impl Compiler {
         let mut step_input = false;
         let mut normals = false;
         let mut closest = false;
+        let mut interference = false;
         let mut drawings = false;
         let mut screw = false;
         let mut sweep = false;
@@ -264,6 +266,8 @@ impl Compiler {
                 sweep = true;
             } else if arg == "--screw" {
                 screw = true;
+            } else if arg == "--interference" {
+                interference = true;
             } else if arg == "--drawings" {
                 drawings = true;
             } else if arg == "--closest" {
@@ -274,7 +278,7 @@ impl Compiler {
                 step_input = true;
             } else {
                 return Err(
-                    "usage: partup-springcraft [--archive DIR] [--replay DIR] [--step-input] [--normals] [--closest] [--drawings] [--screw] [--sweep] [--sweep-path] [--cylinder] [--curvature] [--raw-profiles]"
+                    "usage: partup-springcraft [--archive DIR] [--replay DIR] [--step-input] [--normals] [--closest] [--drawings] [--interference] [--screw] [--sweep] [--sweep-path] [--cylinder] [--curvature] [--raw-profiles]"
                         .into(),
                 );
             }
@@ -293,6 +297,7 @@ impl Compiler {
             };
             normals = false;
             closest = false;
+            interference = false;
             drawings = false;
             screw = false;
             sweep = false;
@@ -311,6 +316,7 @@ impl Compiler {
                     "Sweep path enabled: true" => sweep_path = true,
                     "Closest enabled: true" => closest = true,
                     "Drawings enabled: true" => drawings = true,
+                    "Interference enabled: true" => interference = true,
                     _ => return Err("unknown recording configuration".into()),
                 }
             }
@@ -345,7 +351,12 @@ impl Compiler {
         fs::write(
             root.join("version.txt"),
             format!(
-                "{version}\n{reader_name}\nSTEP input enabled: {step_input}\n{}{}{}{}{}{}{}{}{}",
+                "{version}\n{reader_name}\nSTEP input enabled: {step_input}\n{}{}{}{}{}{}{}{}{}{}",
+                if interference {
+                    "Interference enabled: true\n"
+                } else {
+                    ""
+                },
                 if drawings {
                     "Drawings enabled: true\n"
                 } else {
@@ -399,6 +410,7 @@ impl Compiler {
             step_input,
             normals,
             closest,
+            interference,
             drawings,
             screw,
             sweep,
@@ -680,6 +692,9 @@ impl Kernel for Compiler {
         if self.screw {
             ops.push("screw".into());
         }
+        if self.interference && self.secondary.is_none() {
+            ops.push("interference".into());
+        }
         if self.drawings && self.secondary.is_some() {
             ops.extend(["section", "project"].map(String::from));
         }
@@ -709,6 +724,35 @@ impl Kernel for Compiler {
     }
     fn union(&mut self, a: &Solid, b: &Solid) -> R<Solid> {
         self.pair(Op::Union, a, b)
+    }
+    fn interference(&mut self, a: &Solid, b: &Solid) -> R<brep_protocol::Meeting> {
+        if !self.interference || self.secondary.is_some() {
+            return Err(Refusal::unsupported("interference unavailable"));
+        }
+        if !a.export.issues().is_empty() || !b.export.issues().is_empty() {
+            return Err(Refusal::failed("invalid interference operand"));
+        }
+        let key = format!("_pair_{}", b.dir.file_name().unwrap().to_str().unwrap());
+        if let Some((lower, gap)) = a.export.separation(&b.export) {
+            a.record(
+                &key,
+                serde_json::json!({"projected_lower":lower,"ray_upper":gap}),
+            );
+            return Ok(brep_protocol::Meeting { volume: 0., gap });
+        }
+        let common = self.intersection(a, b)?;
+        if !common.export.issues().is_empty() {
+            return Err(Refusal::failed("invalid common volume"));
+        }
+        let volume = common.mass()?.0;
+        if !volume.is_finite() || volume <= 0. {
+            return Err(Refusal::failed("no positive intersection or certified gap"));
+        }
+        a.record(
+            &key,
+            serde_json::json!({"intersection":self.call,"volume":volume}),
+        );
+        Ok(brep_protocol::Meeting { volume, gap: 0. })
     }
     fn intersection(&mut self, a: &Solid, b: &Solid) -> R<Solid> {
         self.pair(Op::Intersection, a, b)

@@ -278,6 +278,7 @@ impl Entry {
             self.request = "assembly".into();
             // Match Springcraft run_assembly exactly. It supplies a placed
             // primitive for each occurrence before asking for pairwise gaps.
+            let mut operands = Vec::new();
             for (j, &(i, m)) in a.parts.iter().enumerate() {
                 let motion = brep_conformance::model::Rigid {
                     r: m.map(|[x, y, z, _]| [x, y, z]),
@@ -287,8 +288,29 @@ impl Entry {
                 let placed = Shape::Prim(a.shapes[i].moved(&motion));
                 self.shape(&mut doc, &placed, true)?;
                 self.add(&format!("part-{j:03}"), doc);
+                operands.push(placed);
             }
-            return Err("harness lacks interference measurement".into());
+            // Archive only the requests made by the worker. This trace
+            // contains operand indices, never distances or expected values.
+            // The running worker has no access to this static export path.
+            for row in include_str!("../evidence/assembly-intersections.csv")
+                .lines()
+                .skip(1)
+            {
+                let mut cols = row.split(',');
+                if cols.next() != Some(c.id.as_str()) {
+                    continue;
+                }
+                let i = cols.next().unwrap().parse::<usize>().unwrap();
+                let j = cols.next().unwrap().parse::<usize>().unwrap();
+                assert!(i < j && cols.next().is_none());
+                let mut doc = Document::default();
+                let left = self.shape(&mut doc, &operands[i], true)?;
+                let right = self.shape(&mut doc, &operands[j], true)?;
+                doc.boolean(Op::Intersection, &left, &right);
+                self.add(&format!("common-{i:03}-{j:03}"), doc);
+            }
+            return Ok(());
         }
         if let Some(steps) = &x.chain {
             return self.chain(c, steps);

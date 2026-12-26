@@ -3,7 +3,7 @@
 ## Current position
 
 **All 5,217 cases assessed across 445 families.** All cases passed in
-261 families. Rebuild the [family table](families.csv) with
+262 families. Rebuild the [family table](families.csv) with
 `cargo run --locked --release --example status >results/families.csv`.
 The [case index](cases.csv) joins each inventory row to its latest
 judge record, worker release and review evidence. Paths start in
@@ -21,12 +21,12 @@ with `cargo run --locked --release --example release_review >results/releases.md
 
 | Reviewed outcome | Cases | Evidence |
 |---|---:|---|
-| Pass | 3,437 | Original checks including required and permitted refusals |
+| Pass | 3,467 | Original checks including required and permitted refusals |
 | PartUp issue | 94 | Seven reproducible issues |
 | A - Documented language limit | 0 | Requires affirmative evidence excluding the operation |
 | B - No public evidence either way | 1,556 | [Case groups and missing semantics](../evidence/discovery/syntax-audit/README.md) |
 | C - Translator gap | 0 | [99 profile or constructor gaps resolved](../evidence/discovery/syntax-audit/README.md#distinguishing-evidence-from-coverage). After [16 single-bend](pilot77/README.md) and [five terminal sweep translations](pilot81/README.md), the final 15 incomplete translations were reviewed as B. |
-| Harness measurement pending | 47 | [All 2,023 input programs built](measurements.md) |
+| Harness measurement pending | 17 | [All 2,023 input programs built](measurements.md) |
 | Under review | 83 | [55 reader faults, 22 drawing disagreements and six timeouts](#pending-diagnostics) |
 
 ### Public evidence gaps
@@ -75,7 +75,7 @@ A, B and C describe reviewed requests. The inventory's `unsupported`
 column records the first serializer obstacle. A missing program alone assigns no label. Raw Springcraft
 verdicts remain archived for both the original and repeated selections.
 
-The latest raw marks are 3,437 passes, 102 failures, six timeouts, 1,587 unsupported
+The latest raw marks are 3,467 passes, 102 failures, six timeouts, 1,557 unsupported
 and 85 refused. [PartUp 0.2.5](partup-025.md) passed 216 of the 245
 previous compiler issue cases, including all STEP imports, parallel lofts
 and placed revolutions in those selections. Rounds 34–135 add 2,672 cases on 0.2.5.

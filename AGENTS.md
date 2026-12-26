@@ -78,6 +78,8 @@ Use the following labels when an operation lacks a faithful mapping.
 * **Harness measurement pending** is an open infrastructure diagnosis.
   Use it when all requested solids build and the harness still owes a reviewed
   measurement. Keep the original verdict and track the outstanding query.
+  This includes sections, projections, assembly interference and display
+  queries on supplied solids. Track conflicting reader marks under review.
 * **PartUp issue** means a faithful program is rejected or produces an
   independently verified incorrect result. Save a reproducer, the expected
   behaviour and compiler version. Link the issue where available.

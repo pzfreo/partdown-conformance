@@ -28,7 +28,7 @@ fn reviewed_outcomes_match_original_reports() {
         };
         let selection = fs::read_to_string(selection).unwrap();
         let mut latest = BTreeMap::new();
-        for kind in ["retest", "sections", "curved"] {
+        for kind in ["retest", "sections", "curved", "assembly"] {
             let retry = dir.join(kind);
             if !retry.join("record.json").exists() {
                 continue;
@@ -62,7 +62,8 @@ fn reviewed_outcomes_match_original_reports() {
                 } else if dir.join("outcomes-before-drawings.csv").is_file() {
                     assert_eq!(case["outcome"], "unsupported");
                     assert!(
-                        case["family"] == "projections"
+                        case["family"] == "assemblies"
+                            || case["family"] == "projections"
                             || case["family"] == "displays"
                             || id.starts_with("sections-")
                     );
@@ -2544,11 +2545,48 @@ fn supplied_measurement_stock_and_chain_exports_are_pinned() {
             assert!(programs.insert((id, file)));
         }
     }
+    let mut pairs = BTreeSet::new();
+    let mut common = vec!["id,i,j".to_string()];
+    for row in include_str!("../results/assembly-pairs.csv")
+        .lines()
+        .skip(1)
+    {
+        let f: Vec<_> = row.split(',').collect();
+        let i = f[1].parse::<usize>().unwrap();
+        let j = f[2].parse::<usize>().unwrap();
+        assert!(i < j && pairs.insert((f[0], i, j)));
+        for n in [i, j] {
+            assert!(programs.contains(&(f[0], format!("part-{n:03}.part"))));
+        }
+        if f[3].is_empty() {
+            assert_eq!(f[6], "0");
+            let low = f[7].parse::<f64>().unwrap();
+            let high = f[8].parse::<f64>().unwrap();
+            assert!(high >= 0. && (high - low).abs() <= brep_conformance::run::TOLERANCE / 100.);
+            continue;
+        }
+        assert!(f[6].parse::<f64>().unwrap() > 0.);
+        assert_eq!(f[5].len(), 64);
+        common.push(f[..3].join(","));
+        let file = format!("common-{i:03}-{j:03}.part");
+        let bytes = fs::read(format!("suite/cases/{}/{file}", f[0])).unwrap();
+        let hash: String = Sha256::digest(bytes)
+            .iter()
+            .map(|b| format!("{b:02x}"))
+            .collect();
+        assert_eq!(hash, f[4]);
+        assert!(programs.insert((f[0], file)));
+    }
+    assert_eq!((pairs.len(), common.len() - 1), (898, 462));
+    assert_eq!(
+        common.join("\n"),
+        include_str!("../evidence/assembly-intersections.csv").trim_end()
+    );
     let mut counts = [0; 2];
     for row in include_str!("../results/cases.csv").lines().skip(1) {
         let fields: Vec<_> = row.split(',').collect();
         let id = fields[0];
-        if matches!(fields[9], "project" | "section" | "display") {
+        if matches!(fields[9], "project" | "section" | "display" | "assembly") {
             assert!(fields[11].is_empty());
             counts[0] += 1;
         } else if fields[4] == "Harness measurement pending" {
@@ -2791,4 +2829,51 @@ fn display_retests_cover_every_nonspherical_input_and_retain_cone_refusals() {
         }
     }
     assert_eq!(changed, 3);
+}
+
+#[test]
+fn assembly_pilot_and_expansion_cover_all_sizes() {
+    let mut sizes = BTreeMap::new();
+    for row in include_str!("../results/measurement-inputs.csv")
+        .lines()
+        .filter(|l| l.starts_with("assemblies-"))
+    {
+        *sizes
+            .entry(row.split(',').next().unwrap())
+            .or_insert(0usize) += 1;
+    }
+    let mut expected = BTreeSet::new();
+    for range in [1..=15, 16..=45, 46..=usize::MAX] {
+        let ids: Vec<_> = sizes
+            .iter()
+            .filter(|(_, n)| range.contains(n))
+            .map(|(&id, _)| id)
+            .collect();
+        expected.extend([ids[0], ids[ids.len() / 2], ids[ids.len() - 1]]);
+    }
+    for group in ["pilot", "expansion"] {
+        let base = format!("pilots/assemblies/{group}");
+        let list = fs::read_to_string(format!("{base}.ids")).unwrap();
+        let mut ids: BTreeSet<_> = list.lines().collect();
+        if group == "pilot" {
+            assert_eq!(ids, expected);
+        }
+        let report: serde_json::Value =
+            serde_json::from_slice(&fs::read(format!("{base}.json")).unwrap()).unwrap();
+        for case in report["cases"].as_array().unwrap() {
+            let id = case["id"].as_str().unwrap();
+            assert!(ids.remove(id) && sizes.remove(id).is_some());
+            assert_eq!(case["outcome"], "pass");
+            assert_eq!(case["result"], "1e-7");
+            let checks = case["checks"].as_array().unwrap();
+            assert_eq!(checks.len(), 2);
+            assert!(
+                checks
+                    .iter()
+                    .all(|c| c["clause"] == "B27" && c["ok"] == true)
+            );
+        }
+        assert!(ids.is_empty());
+    }
+    assert!(sizes.is_empty());
 }

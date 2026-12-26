@@ -23,7 +23,7 @@ fn main() {
         }
         let group = dir.strip_prefix("results").unwrap().display();
         let mut marks = BTreeMap::new();
-        for file in ["record.json", "retest/record.json", "sections/record.json", "curved/record.json"] {
+        for file in ["record.json", "retest/record.json", "sections/record.json", "curved/record.json", "assembly/record.json"] {
             if !dir.join(file).exists() {
                 continue;
             }

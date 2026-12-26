@@ -1,5 +1,28 @@
 # Handover
 
+## Assembly measurements, 26 December 2026 UTC
+
+[All 30 assemblies](pilots/assemblies/README.md) passed B27 at 1e-7.
+The nine pilots across three sizes and 21 follow-ups matched a fresh
+3 + 27 repeat grouped by the historical batches. The two audits
+matched across 1,922 stock builds and 898 candidate pairs, including
+462 Partdown intersection builds and 436 clearance measurements.
+Recordings are in target/assembly/{pilot,expansion,pilot116,round116}.
+Use --interference with --cylinder. Quiddity reads the STEP exports.
+No secondary interference implementation or assembly misses.
+Offline verification passed 71 tests with two ignored and reproduced
+20,157 corpus files and 27 separate Partdown 3 probes.
+
+Of the [131 measurement requests](results/measurements.md), 92 passed,
+22 have conflicting reader marks and 17 remain pending. Next investigate
+the 13 unverified sections and four sphere displays with reader controls.
+Keep OCCT marks separate and require convergence before expanding.
+
+Across 5,217 IDs on mixed releases, 3,467 pass (66.46%), 94 reproduce
+PartUp issues, 1,556 lack public evidence, 17 await measurements and
+83 remain under review. Raw marks are 3,467 passes, 102 failures,
+1,557 unsupported, 85 refusals and six timeouts. No full run, CI or push.
+
 ## Display family review, 26 December 2026 UTC
 
 [Two nine-pilot rounds](pilots/displays/README.md) and targeted follow-ups

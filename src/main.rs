@@ -81,6 +81,7 @@ fn run_cli(ids: &str, dir: &Path, opts: &[String]) -> ResultBox<()> {
     let mut step = false;
     let mut normals = false;
     let mut closest = false;
+    let mut interference = false;
     let mut drawings = false;
     let mut screw = false;
     let mut sweep = false;
@@ -100,6 +101,7 @@ fn run_cli(ids: &str, dir: &Path, opts: &[String]) -> ResultBox<()> {
             "--sweep-path" => sweep_path = true,
             "--closest" => closest = true,
             "--drawings" => drawings = true,
+            "--interference" => interference = true,
             "--normals" => normals = true,
             "--step-input" => step = true,
             "--replay" => replay = Some(Path::new(args.next().ok_or("missing previous run")?)),
@@ -136,6 +138,7 @@ fn run_cli(ids: &str, dir: &Path, opts: &[String]) -> ResultBox<()> {
             ("sweep_path", sweep_path, "--sweep-path"),
             ("closest", closest, "--closest"),
             ("section", drawings, "--drawings"),
+            ("interference", interference, "--interference"),
             ("normal", normals, "--normals"),
             ("read_step", step, "--step-input"),
         ] {
@@ -179,6 +182,9 @@ fn run_cli(ids: &str, dir: &Path, opts: &[String]) -> ResultBox<()> {
         if screw {
             cmd.push("--screw".into());
         }
+        if interference {
+            cmd.push("--interference".into());
+        }
         if drawings {
             cmd.push("--drawings".into());
         }
@@ -221,7 +227,7 @@ fn run_request(args: &[String]) -> ResultBox<()> {
         }
         [mode, ids, dir, opts @ ..] if mode == "run" => run_cli(ids, Path::new(dir), opts),
         _ => Err(concat!(
-            "expected run IDS NEW_DIR [--replay DIR] [--step-input] [--normals] [--closest] [--drawings] [--screw] [--sweep] [--sweep-path] [--cylinder] [--curvature] [--raw-profiles] ",
+            "expected run IDS NEW_DIR [--replay DIR] [--step-input] [--normals] [--closest] [--drawings] [--interference] [--screw] [--sweep] [--sweep-path] [--cylinder] [--curvature] [--raw-profiles] ",
             "or second-opinion RECORDED_DIR NEW_DIR"
         )
         .into()),
