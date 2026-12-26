@@ -80,7 +80,9 @@ The [pole measurements](../pilots/pole-mass/README.md) resolved 13 previous mass
 The [tight-chain retests](pilot24/README.md) confirmed 26 passes on 0.2.5.
 The [post-release build](main30aa.md) supersedes 94 tagged assessments, adding 87 passes.
 The [next build](main2e65.md) resolved five terminal sweeps.
-The 2,264 earlier IDs outside these retests retain
+All [110 direct cylinder pairs](../pilots/cylinders/README.md) passed on
+2e65acf4, retaining their previous verdicts with native tube inputs.
+The 2,154 earlier IDs outside these retests retain
 their 0.2.4 assessments. This is a mixed-version ledger.
 
 The original selections use [the pilot toolchain](pilot/README.md).

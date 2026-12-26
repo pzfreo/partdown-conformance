@@ -1,5 +1,31 @@
 # Handover
 
+## Direct cylinder pairs, 26 December 2026 UTC
+
+[All 110 cases](pilots/cylinders/README.md) passed at 1e-7 with native
+two-station tubes on 2e65acf4 and Quiddity 0.7.3. These are 40 coaxial,
+40 crossing and 30 parallel cylinder pairs. The nine separate pilots
+matched every repeated check. The 220 operand volumes, areas and
+centroids agree with the cylinder formulas within 1e-8 in their respective
+units. The [880 source hashes](pilots/cylinders/sources.csv) cover all
+eight programs per case including the moved intersection. Original
+records remain in their groups. The earlier extrusion programs are at
+f5686e902. Recordings are archived locally in
+target/cylinder-direct-recordings.tar.gz. The command line and binary
+pin are in pilots/cylinders/run.sh.
+
+The mixed ledger stays at 3,735 passes (71.59%), zero PartUp issue IDs
+and 1,482 evidence gaps. The historical cylinder list shrank from 888
+to 778. Next take the original three pilots each from cone-cylinder-coaxial
+and coaxial-nearly-equal (pilot13), and crossing-near-tangent (pilot15).
+These 90 cases currently pass on prior inputs. Keep confirmations
+separate from the nine pilots and retain the original results.
+Use VERIFY_IN_BATCHES=1 bash verify.sh to regenerate inputs one case at
+a time. The byte check caught the old extrusion files before replacement.
+Offline verification passed 91 tests with two ignored. All 20,409 primary
+programs and 27 separate Partdown 3 probes regenerated exactly.
+Keep the Partdown 3 placement hold.
+
 ## Common arc centres, 26 December 2026 UTC
 
 The [centre and direction form](pilots/center/README.md) preserves

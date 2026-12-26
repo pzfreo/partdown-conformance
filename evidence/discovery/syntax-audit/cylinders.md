@@ -40,10 +40,12 @@ cargo run --locked --release --example inspect_export -- target/rod.step
 
 ## Cylinder operands after round 104
 
-On 26 December 2026 UTC the [frozen list](legacy-cylinder-inputs.ids)
+On 26 December 2026 UTC the original list
 was obtained from the assessed IDs at commit 6fc99089e whose program
-index recorded `cylinder -> extrude`. These 888 historical cases retain
-the inputs used to obtain their marks. The list only controls static
+index recorded `cylinder -> extrude`. The 888 historical cases initially retained
+the inputs used to obtain their marks. Revision f5686e902 preserves
+the original list. The [current list](legacy-cylinder-inputs.ids) shrinks
+as direct programs replace earlier selections after verification. The list only controls static
 reproduction. It is never consulted by the compiler worker or the judge.
 The [offline check](../../../tests/results.rs) verifies every listed ID
 has a report and that no other ID uses that alternative.
@@ -59,3 +61,11 @@ Use `--cylinder` for these selections. It advertises a direct constructor
 to Springcraft so that the original cylinder, including one inside a
 compound operand, reaches the worker. This changes the request stream.
 Keep the original capability flags when reproducing older selections.
+
+## Direct cylinder pairs
+
+The [coaxial, crossing and parallel retests](../../../pilots/cylinders/README.md)
+replace 110 historical IDs with 880 programs using two-station tubes.
+All 110 passed at 1e-7. The remaining 778 archived IDs retain their
+prior inputs and original assessments. A retest records new evidence
+for the same ID. It cannot add a second pass to the ledger.

@@ -452,14 +452,60 @@ impl Entry {
 
 pub fn export(cases: &[Case], root: &Path) -> std::io::Result<()> {
     fs::create_dir(root)?;
+    let manifest = generate(cases, |id, files| {
+        let folder = root.join("cases").join(id);
+        fs::create_dir_all(&folder)?;
+        for (name, text) in files {
+            fs::write(folder.join(name), text)?;
+        }
+        Ok(())
+    })?;
+    fs::write(root.join("inventory.csv"), manifest)
+}
+
+// Regenerate one case at a time without creating a second tree on disk.
+// Exact directory sizes plus every required name and type exclude extras.
+pub fn check_inputs(cases: &[Case], root: &Path) -> std::io::Result<()> {
+    use std::io::Error;
+    fn directory(path: &Path, n: usize) -> std::io::Result<()> {
+        if !path.symlink_metadata()?.is_dir() || fs::read_dir(path)?.count() != n {
+            return Err(Error::other(format!(
+                "unexpected directory contents: {}",
+                path.display()
+            )));
+        }
+        Ok(())
+    }
+    fn file(path: &Path, expected: &str) -> std::io::Result<()> {
+        if !path.symlink_metadata()?.is_file() || fs::read(path)? != expected.as_bytes() {
+            return Err(Error::other(format!("input differs: {}", path.display())));
+        }
+        Ok(())
+    }
+    directory(root, 2)?;
+    let folders = root.join("cases");
+    directory(&folders, cases.len())?;
+    let manifest = generate(cases, |id, files| {
+        let folder = folders.join(id);
+        directory(&folder, files.len())?;
+        for (name, text) in files {
+            file(&folder.join(name), &text)?;
+        }
+        Ok(())
+    })?;
+    file(&root.join("inventory.csv"), &manifest)
+}
+
+fn generate(
+    cases: &[Case],
+    mut emit: impl FnMut(&str, BTreeMap<String, String>) -> std::io::Result<()>,
+) -> std::io::Result<String> {
     let mut manifest = String::from("id,family,request,programs,unsupported\n");
     let mut covered = 0;
     let mut programs = 0;
     let mut reasons = BTreeMap::new();
     for c in cases {
         let (entry, meta) = Entry::make(c);
-        let folder = root.join("cases").join(&c.id);
-        fs::create_dir_all(&folder)?;
         let reason = meta["unsupported"].as_str().unwrap_or("");
         if reason.is_empty() {
             assert!(!entry.programs.is_empty());
@@ -468,9 +514,7 @@ pub fn export(cases: &[Case], root: &Path) -> std::io::Result<()> {
             *reasons.entry(reason.to_owned()).or_insert(0usize) += 1;
         }
         programs += entry.programs.len();
-        for (name, text) in entry.files {
-            fs::write(folder.join(name), text)?;
-        }
+        emit(&c.id, entry.files)?;
         let row = format!(
             "{},{},{},{},{}\n",
             c.id,
@@ -482,7 +526,6 @@ pub fn export(cases: &[Case], root: &Path) -> std::io::Result<()> {
         assert_eq!(row.matches(',').count(), 4);
         manifest.push_str(&row);
     }
-    fs::write(root.join("inventory.csv"), manifest)?;
     println!(
         "{} IDs, {covered} with primary programs, {programs} files including partial inputs",
         cases.len()
@@ -490,5 +533,5 @@ pub fn export(cases: &[Case], root: &Path) -> std::io::Result<()> {
     for (reason, count) in reasons {
         println!("{count:4} {reason}");
     }
-    Ok(())
+    Ok(manifest)
 }

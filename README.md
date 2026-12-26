@@ -61,7 +61,9 @@ detected by the normal-enabled judge on retest.
   use this exception. Springcraft can still supply a companion operand.
   Each index lists replacements per program.
   From round 105, enable [native cylinders](evidence/discovery/syntax-audit/cylinders.md#cylinder-operands-after-round-104)
-  in new cylinder selections. Earlier results keep the original inputs.
+  in new cylinder selections. The [110 cylinder pairs](pilots/cylinders/README.md)
+  have also been rechecked with direct tubes. The remaining 778 archived
+  selections still use Springcraft's extrusion for cylinder operands.
 * A request for a solid offset, a face move, a two-sided split, a draft edit
   or a specialized blend needs that operation. No sketch adjustment, partition,
   multiple simpler edits, limit solid or replacement tool is accepted.
@@ -115,7 +117,8 @@ bash verify.sh
 Verification regenerates the corpus into a new directory, checks all files
 byte for byte and runs serializer tests. It does not run the benchmark.
 If free filesystem entries are limited, use `VERIFY_IN_BATCHES=1 bash verify.sh`
-to regenerate and compare the same inputs in two batches.
+to regenerate and compare the same inputs one case at a time. The check
+compares every file byte, entry type and directory count in memory.
 To regenerate just a selection into a fresh directory, use
 `cargo run --locked --release -- export pilots/rigid/selection.ids target/inputs`.
 The file lists one Springcraft ID per line.

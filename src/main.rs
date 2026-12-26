@@ -247,6 +247,9 @@ fn main() -> ResultBox<()> {
             }
             Ok(())
         }
+        [mode, path] if mode == "check-inputs" => {
+            Ok(corpus::check_inputs(&cases()?, Path::new(path))?)
+        }
         [mode, ids, path] if mode == "export" => {
             Ok(corpus::export(&selected_cases(ids)?, Path::new(path))?)
         }
