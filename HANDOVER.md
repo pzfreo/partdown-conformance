@@ -1,5 +1,14 @@
 # Handover
 
+## Offline verification workspace, 26 December 2026 UTC
+
+The filesystem exhausted its file entries while regenerating the suite.
+Removed the partial temporary export and three older generated suite
+copies after byte comparisons with the tracked suite. No recordings
+were deleted. verify.sh now removes its own temporary tree on exit.
+The repeated offline check passed 63 tests with two ignored, matched
+the corpus and 18 Partdown 3 probes, then removed the temporary tree.
+
 ## Loft retest with normal queries, 26 December 2026 UTC
 
 The [nine pilots and 21 follow-ups](results/pilot44/README.md#normal-enabled-retest)

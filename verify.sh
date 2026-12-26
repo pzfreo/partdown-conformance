@@ -6,6 +6,8 @@ test "$(git -C upstream rev-parse HEAD)" = a3d86dc4fd5d0bc3cbc825b92bcbac8c15006
 git -C upstream diff --quiet HEAD --
 mkdir -p target
 work=$(mktemp -d target/check.XXXXXXXX)
+# Each regenerated corpus uses about 28,000 filesystem entries.
+trap 'rm -rf -- "$work"' EXIT
 cargo test --locked --release
 cargo run --quiet --locked --release --example status >"$work/families.csv"
 cmp results/families.csv "$work/families.csv"
