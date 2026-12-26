@@ -37,6 +37,8 @@ fn main() {
             "normal queries enabled"
         } else if record.contains("/assembly/") {
             "interference enabled"
+        } else if record.contains("/membership/") {
+            "oriented membership"
         } else if record.contains("/spindle/") {
             "spindle membership"
         } else if record.contains("/point-retest/") {

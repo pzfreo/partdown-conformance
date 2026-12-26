@@ -36,6 +36,7 @@ fn main() {
             "pole/record.json",
             "point-retest/record.json",
             "spindle/record.json",
+            "membership/record.json",
         ] {
             if !dir.join(file).exists() {
                 continue;

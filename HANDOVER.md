@@ -1,5 +1,49 @@
 # Handover
 
+## Nine membership pilots verified, 26 December 2026 UTC
+
+All [nine cases](pilots/membership/README.md) passed at 1e-7 on
+PartUp 0.2.5 and Quiddity 0.7.3 in the original seven groups.
+The [audit](pilots/membership/check.sh) matched all 102 recorded
+comparison hashes, including all 22 calls for the chain previously
+on 0.2.4. These cases exhaust the selected point discrepancies.
+The old OCCT and primary marks remain in their original reports.
+Offline verification passed 80 tests with two ignored and reproduced
+20,157 standalone programs and 27 separate Partdown 3 probes.
+No full benchmark, CI, push or new compiler issue.
+
+The mixed 0.2.4 and 0.2.5 ledger has 3,554 passes (68.12%),
+94 PartUp issues, 1,556 B and 13 under review. Raw totals are
+3,554 passes, 32 failures, 85 refusals, 1,540 unsupported and six
+timeouts. All cases pass in 276 families. Seven reader faults and
+six timeouts remain pending. The verified recording roots are
+target/members/{pilot40,round40,pilot71,round8,round34,round128,pilot130}.
+The initial audit read the archived exports listed in target/lastfiles.
+
+Next use read-only diagnostics on the [13 pending cases](results/README.md#pending-diagnostics).
+Prepare three groups for the next nine pilots. Small volumes include
+the two near-coincident box pairs and thin pole caps. Check the actual
+oriented planar STEP loops in Quiddity, and the one-pole meridian bounds
+and moved moments separately. Both caps need midpoint checks as well.
+The three ray cases include the horn torus and both wider creases.
+Check false roots against the measured surface and trim, especially
+the reflected spindle sheet. The six timeouts need bounded-cost
+integration from actual face samples. Preserve the original time limit
+and avoid inferred geometry. Expand only validated groups.
+
+## Remaining point controls, 26 December 2026 UTC
+
+All 49,152 [point replies](pilots/membership/controls.csv) on nine
+archived exports agree with Springcraft's mathematical membership checks.
+Native Quiddity 0.7.3 classification alone had 9,697 differences including
+unknowns. Unmodified Quiddity crossings on opposing rays resolved the
+quarter turn but left discrepancies elsewhere. The worker now uses
+oriented distances for two-surface sphere/cylinder intersections and
+closed annuli, and checks actual trims before counting crossings for
+the turned profile, cone chain and ring finishes. The [archive list](pilots/membership/archive.txt)
+records the original groups and calls. Judge runs in target/members
+are separate from the controls. Keep all original reader marks.
+
 ## Three complete spindle families, 26 December 2026 UTC
 
 All [nine pilots and 17 grouped retests](pilots/spindle/README.md)

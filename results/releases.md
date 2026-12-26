@@ -4,12 +4,13 @@ Each [case](cases.csv) contributes once to the first table. Retests replace earl
 
 | Family | Partdown | Worker | Selection | IDs | Raw pass | Fail | Refused | Unsupported | Timeout | Reviewed pass | PartUp issue | B | Pending | Harness | Also tried v3 |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| All families | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 2274 | 1932 | 3 | 0 | 339 | 0 | 1932 | 0 | 339 | 3 | 0 | 3 |
+| All families | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 2273 | 1932 | 2 | 0 | 339 | 0 | 1932 | 0 | 339 | 2 | 0 | 3 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | display deviation checked | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | display enabled | 24 | 24 | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
-| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 2397 | 1123 | 14 | 56 | 1198 | 6 | 1123 | 65 | 1190 | 19 | 0 | 24 |
+| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 2389 | 1123 | 6 | 56 | 1198 | 6 | 1123 | 65 | 1190 | 11 | 0 | 24 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | interference enabled | 30 | 30 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | normal queries enabled | 56 | 32 | 24 | 0 | 0 | 0 | 32 | 0 | 24 | 0 | 0 | 0 |
+| All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | oriented membership | 9 | 9 | 0 | 0 | 0 | 0 | 9 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | placement enabled | 75 | 72 | 0 | 0 | 3 | 0 | 72 | 0 | 3 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | pole quadrature | 13 | 13 | 0 | 0 | 0 | 0 | 13 | 0 | 0 | 0 | 0 | 0 |
 | All families | 2 | partup 0.2.5 / Quiddity 0.7.3 | pole quadrature and membership | 9 | 9 | 0 | 0 | 0 | 0 | 9 | 0 | 0 | 0 | 0 | 0 |
@@ -45,7 +46,8 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | Family | Partdown | Worker | Selection | IDs | Raw pass | Fail | Refused | Unsupported | Timeout | Reviewed pass | PartUp issue | B | Pending | Harness | Also tried v3 |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | assemblies | 2 | partup 0.2.5 / Quiddity 0.7.3 | interference enabled | 30 | 30 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
-| ball-beside-rod | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 10 | 8 | 2 | 0 | 0 | 0 | 8 | 0 | 0 | 2 | 0 | 0 |
+| ball-beside-rod | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 8 | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
+| ball-beside-rod | 2 | partup 0.2.5 / Quiddity 0.7.3 | oriented membership | 2 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | ball-in-ring-tube | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 8 | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
 | ball-shells | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 3 |
 | blend-beside-a-self-touching-edge | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
@@ -76,7 +78,8 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | chamfer-across-a-repeated-knot | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
 | chamfer-across-part-of-a-holes-mouth | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | chamfer-analytic-pairs-off-axis | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 8 | 4 | 0 | 0 | 4 | 0 | 4 | 0 | 4 | 0 | 0 | 0 |
-| chamfer-analytic-pairs-ring-ring | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 1 | 1 | 0 | 2 | 0 | 1 | 0 | 2 | 1 | 0 | 0 |
+| chamfer-analytic-pairs-ring-ring | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 3 | 1 | 0 | 0 | 2 | 0 | 1 | 0 | 2 | 0 | 0 | 0 |
+| chamfer-analytic-pairs-ring-ring | 2 | partup 0.2.5 / Quiddity 0.7.3 | oriented membership | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | chamfer-analytic-pairs-sphere-sphere | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | chamfer-beside-a-fillet-at-a-sharp-corner | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | chamfer-bored-ball-upper-rim | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
@@ -117,7 +120,8 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | chamfer-vane-on-a-crown | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 2 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | chamfered-threaded-rod | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | circle-contact | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 32 | 32 | 0 | 0 | 0 | 0 | 32 | 0 | 0 | 0 | 0 | 0 |
-| clear-inside-the-box | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 10 | 8 | 2 | 0 | 0 | 0 | 8 | 0 | 0 | 2 | 0 | 0 |
+| clear-inside-the-box | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 8 | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
+| clear-inside-the-box | 2 | partup 0.2.5 / Quiddity 0.7.3 | oriented membership | 2 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | clearances | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 12 | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
 | closest-past-apex | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | closing-drafts | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 24 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 24 | 0 | 0 | 3 |
@@ -164,7 +168,8 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | fillet-across-a-repeated-knot | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
 | fillet-across-part-of-a-holes-mouth | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | fillet-analytic-pairs-off-axis | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 8 | 7 | 0 | 0 | 0 | 1 | 7 | 0 | 0 | 1 | 0 | 0 |
-| fillet-analytic-pairs-ring-ring | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 2 | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
+| fillet-analytic-pairs-ring-ring | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| fillet-analytic-pairs-ring-ring | 2 | partup 0.2.5 / Quiddity 0.7.3 | oriented membership | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | fillet-analytic-pairs-sphere-sphere | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | fillet-chains | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 24 | 24 | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
 | fillet-chains-tight | 2 | partup 0.2.5 / Quiddity 0.7.3 | normal queries enabled | 20 | 20 | 0 | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 | 0 |
@@ -216,7 +221,8 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | fillet-mixed-corners | 2 | partup 0.2.5 / Quiddity 0.7.3 | normal queries enabled | 3 | 3 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
 | fillet-onto-an-earlier-round-prism | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 12 | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
 | fillet-onto-an-earlier-round-short-side | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 12 | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
-| fillet-onto-an-earlier-round-turned | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 12 | 11 | 1 | 0 | 0 | 0 | 11 | 0 | 0 | 1 | 0 | 0 |
+| fillet-onto-an-earlier-round-turned | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 11 | 11 | 0 | 0 | 0 | 0 | 11 | 0 | 0 | 0 | 0 | 0 |
+| fillet-onto-an-earlier-round-turned | 2 | partup 0.2.5 / Quiddity 0.7.3 | oriented membership | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | fillet-over-limit | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 16 | 16 | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 0 | 0 |
 | fillet-pipe-tee-junction | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 10 | 7 | 0 | 0 | 0 | 3 | 7 | 0 | 0 | 3 | 0 | 0 |
 | fillet-plate-all-edges-at-half-thickness | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 32 | 32 | 0 | 0 | 0 | 0 | 32 | 0 | 0 | 0 | 0 | 0 |
@@ -426,7 +432,8 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | projections | 2 | partup 0.2.5 / Quiddity 0.7.3 | rim visibility measured | 12 | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
 | puck-shells-past-rounds | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 5 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 5 | 0 | 0 | 0 |
 | puck-shells-within-rounds | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 5 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 5 | 0 | 0 | 0 |
-| random-chains | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 35 | 34 | 1 | 0 | 0 | 0 | 34 | 0 | 0 | 1 | 0 | 0 |
+| random-chains | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 34 | 34 | 0 | 0 | 0 | 0 | 34 | 0 | 0 | 0 | 0 | 0 |
+| random-chains | 2 | partup 0.2.5 / Quiddity 0.7.3 | oriented membership | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | random-chains | 2 | partup 0.2.5 / Quiddity 0.7.3 | retest | 5 | 0 | 0 | 5 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 |
 | restarted-extrusions | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 16 | 16 | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 0 | 0 |
 | revolutions | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 17 | 17 | 0 | 0 | 0 | 0 | 17 | 0 | 0 | 0 | 0 | 0 |
@@ -489,7 +496,8 @@ The [fallback probes](../pilots/v3/README.md) have no judge marks. The compiler 
 | sweeps-spline | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 24 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 24 | 0 | 0 | 0 |
 | sweeps-twisted | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 8 | 6 | 0 | 0 | 0 | 2 | 6 | 0 | 0 | 2 | 0 | 0 |
 | sweeps-within-a-bend | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 6 | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
-| tangent-to-axis | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 12 | 5 | 1 | 0 | 6 | 0 | 5 | 0 | 6 | 1 | 0 | 0 |
+| tangent-to-axis | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 11 | 5 | 0 | 0 | 6 | 0 | 5 | 0 | 6 | 0 | 0 | 0 |
+| tangent-to-axis | 2 | partup 0.2.5 / Quiddity 0.7.3 | oriented membership | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | thicken | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 24 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 24 | 0 | 0 | 0 |
 | thicken-bores | 2 | partup 0.2.5 / Quiddity 0.7.3 | initial | 12 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 12 | 0 | 0 | 0 |
 | thin-solids | 2 | partup 0.2.4 / Quiddity 0.7.3 | initial | 30 | 30 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |

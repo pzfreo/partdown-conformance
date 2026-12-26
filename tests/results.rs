@@ -40,6 +40,7 @@ fn reviewed_outcomes_match_original_reports() {
             "pole",
             "point-retest",
             "spindle",
+            "membership",
         ] {
             let retry = dir.join(kind);
             if !retry.join("record.json").exists() {
@@ -83,7 +84,31 @@ fn reviewed_outcomes_match_original_reports() {
             assert_eq!(row.len(), 4);
             assert_eq!(row[0], id);
             if let Some(new) = latest.remove(id) {
-                if dir.join("spindle/selection.ids").is_file() {
+                if row[3] == "membership/record.json" {
+                    let clause = if id.starts_with("fillet-") || id.starts_with("chamfer-") {
+                        "B15"
+                    } else {
+                        "B9"
+                    };
+                    let checks = new["checks"]
+                        .as_array()
+                        .unwrap()
+                        .iter()
+                        .filter(|v| v["clause"] == clause)
+                        .collect::<Vec<_>>();
+                    assert_eq!(checks.len(), if clause == "B15" { 2 } else { 1 });
+                    assert!(checks.iter().all(|v| v["ok"] == true));
+                    assert_eq!(case["outcome"], "fail");
+                    for key in ["a", "b", "test", "family", "feature"] {
+                        assert_eq!(case[key], new[key]);
+                    }
+                    assert_eq!(new["result"], "1e-7");
+                    assert!(
+                        include_str!("../pilots/membership/selection.ids")
+                            .lines()
+                            .any(|s| s == id)
+                    );
+                } else if dir.join("spindle/selection.ids").is_file() {
                     assert_eq!(case["outcome"], "fail");
                     for key in ["a", "b", "test", "family", "feature"] {
                         assert_eq!(case[key], new[key]);
@@ -3350,4 +3375,52 @@ fn spindle_controls_and_passes_cover_the_original_misses() {
         }
     }
     assert!(ids.is_empty());
+}
+
+#[test]
+fn oriented_membership_controls_match_the_original_exports() {
+    use serde_json::Value;
+    let mut ids = include_str!("../pilots/membership/selection.ids").lines();
+    let mut records = include_str!("../pilots/membership/archive.txt").lines();
+    let mut totals = [0usize; 3];
+    for row in include_str!("../pilots/membership/controls.csv")
+        .lines()
+        .skip(1)
+    {
+        let fields = row.split(',').collect::<Vec<_>>();
+        let [id, call, hash, n, "0", "0", native, "0"] = fields[..] else {
+            panic!("{row}")
+        };
+        assert_eq!(ids.next(), Some(id));
+        let info = records
+            .next()
+            .unwrap()
+            .split_whitespace()
+            .collect::<Vec<_>>();
+        assert_eq!([info[0], info[2]], [id, call]);
+        let group = info[1];
+        let old: Value =
+            serde_json::from_slice(&fs::read(format!("results/{group}/comparison.json")).unwrap())
+                .unwrap();
+        let pair = old["cases"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|v| v["id"] == id)
+            .unwrap();
+        assert_eq!(pair["exports"][call]["sha256"], hash);
+        assert_eq!(
+            n,
+            if id.starts_with("fillet-") || id.starts_with("chamfer-") {
+                "8192"
+            } else {
+                "4096"
+            }
+        );
+        totals[0] += 1;
+        totals[1] += n.parse::<usize>().unwrap();
+        totals[2] += native.parse::<usize>().unwrap();
+    }
+    assert_eq!(totals, [9, 49152, 9697]);
+    assert!(ids.next().is_none() && records.next().is_none());
 }

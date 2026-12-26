@@ -264,12 +264,16 @@ impl Export {
         let classifier = Classifier::new(part);
         let sections = pole_points::Sections::read(part);
         let spindle = spindle::Shell::read(part);
+        let reader = membership::Reader::read(part);
         points
             .iter()
             .map(|&p| {
                 let native = classifier.classify(p);
                 let side = if native == State::On {
                     native
+                } else if let Some(measured) = reader.as_ref().and_then(|r| r.side(&classifier, p))
+                {
+                    measured
                 } else {
                     spindle
                         .as_ref()
@@ -325,6 +329,8 @@ impl Export {
         Ok([lo, hi])
     }
 }
+#[path = "membership.rs"]
+mod membership;
 #[path = "pole_mass.rs"]
 mod pole_mass;
 #[path = "pole_points.rs"]

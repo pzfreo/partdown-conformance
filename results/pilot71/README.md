@@ -1,5 +1,7 @@
 # Complete ellipse profiles in partial turns and rim finishes
 
+**Retest** — [The quarter turn passed](../../pilots/membership/README.md) on the original judge with oriented line crossings. The original reports follow.
+
 The [Partdown 2 profile guide](https://github.com/pzfreo/partup/blob/f8f33bf6124763b7e5930b10a8d64ea7ac598646/docs/guide/partdown-2/reference/profiles.md#L68-L95)
 specifies both diameters and the optional centre. See the
 [provenance and review](../../evidence/discovery/syntax-audit/README.md).
