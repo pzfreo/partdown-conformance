@@ -2002,3 +2002,73 @@ fn opposite_box_differences_have_positive_oriented_volumes_despite_reader_failur
     }
     assert_eq!(missing, 3);
 }
+
+#[test]
+fn tangent_void_has_a_retraced_inner_wire_on_the_planar_wall() {
+    use serde_json::{Value, json};
+    let read = |name: &str| -> Value {
+        serde_json::from_slice(&fs::read(format!("results/{name}.json")).unwrap()).unwrap()
+    };
+    let traces = read("pilot82/contact");
+    let comparison = read("round82/comparison");
+    let pair = &comparison["cases"][0];
+    assert_eq!(traces[0]["label"], pair["id"]);
+    for call in ["0006", "0013"] {
+        let export = &pair["exports"][call];
+        assert_eq!(traces[0]["sha256"], export["sha256"]);
+        assert_eq!(traces[0]["issues"], export["occt_issues"]);
+        assert!(export["quiddity"].is_null());
+    }
+    for (idx, row) in traces.as_array().unwrap().iter().enumerate() {
+        let (cube, cylinder) = if idx == 0 { (1000., 24.) } else { (512., 4.) };
+        assert!(
+            (row["volume"].as_f64().unwrap() - (cube - cylinder * std::f64::consts::PI)).abs()
+                < 1e-10
+        );
+        if idx == 2 {
+            assert_eq!(row["label"], "clear");
+            for key in ["issues", "wires", "entities"] {
+                assert_eq!(row[key], json!([]));
+            }
+            continue;
+        }
+        assert_eq!(
+            row["wires"],
+            json!([{"face":6,"wire":2,"status":"BRepCheck_SelfIntersectingWire"}])
+        );
+        let entities: BTreeMap<usize, &str> = row["entities"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|e| {
+                let (id, body) = e.as_str().unwrap().split_once('=').unwrap();
+                (id[1..].parse().unwrap(), body)
+            })
+            .collect();
+        let refs = |id: usize, kind: &str| -> Vec<usize> {
+            let line = entities[&id];
+            assert_eq!(line.split_once('(').unwrap().0, kind);
+            line.split('#')
+                .skip(1)
+                .map(|s| s.split([',', ')']).next().unwrap().parse().unwrap())
+                .collect()
+        };
+        let face = if idx == 0 { 342 } else { 333 };
+        let fields = refs(face, "ADVANCED_FACE");
+        assert!(entities[&fields[2]].starts_with("PLANE("));
+        let wire = refs(fields[1], "FACE_BOUND")[0];
+        let turns = refs(wire, "EDGE_LOOP");
+        assert_eq!(turns.len(), 2);
+        assert!(entities[&turns[0]].ends_with(".F.);"));
+        assert!(entities[&turns[1]].ends_with(".T.);"));
+        let segment = |turn: usize| {
+            let edge = refs(turn, "ORIENTED_EDGE")[0];
+            let e = refs(edge, "EDGE_CURVE");
+            assert_ne!(e[0], e[1]);
+            let line = refs(refs(e[2], "SURFACE_CURVE")[0], "LINE");
+            (e[0], e[1], line[0], entities[&line[1]])
+        };
+        assert_eq!(segment(turns[0]), segment(turns[1]));
+    }
+    assert_eq!(traces.as_array().unwrap().len(), 3);
+}

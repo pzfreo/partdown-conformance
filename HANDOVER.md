@@ -1,5 +1,27 @@
 # Handover
 
+## Tangent cavity export, 26 December 2026 UTC
+
+Filed [PartUp #106](https://github.com/pzfreo/partup/issues/106)
+for a retraced inner wire on a planar face. The standalone
+[reproducer and control](results/pilot82/README.md#independent-reproduction)
+isolate the defect on 0.2.5. STEP contains two distinct straight edges
+on the same segment, walked in opposite directions to form a closed
+inner bound. A line of tangency removes no open area from the wall.
+The new read-only OCCT wire trace identifies the same invalid wire
+on both tangent examples. The clearance control is valid. A fresh
+build of the original difference matched both archived calls exactly.
+
+Reclassified void-touching-skin-71580825a19fb56d as a PartUp issue.
+Both B1 failures remain unchanged. Of 5,217 assessed cases, 3,303 pass,
+94 reproduce seven compiler issues, 1,759 lack public evidence and
+61 remain under review. Those comprise 55 reader faults and six
+timeouts. Retest #106 with a future compiler without changing the input.
+Next isolate the volume calls in round 74 indices 1, 13, 14, 15 and
+round 85 indices 37, 40 using the existing STEP archives. Use recovered74
+for the first four because exp74 reused local case numbers. Keep all
+timeouts under the original 60-second judge limit.
+
 ## Nearly coincident boxes and pending index, 26 December 2026 UTC
 
 [Round 2](results/round2/boxes.md) covers both difference orders on

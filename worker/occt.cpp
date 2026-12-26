@@ -9,6 +9,8 @@
 #include <GeomLProp_SLProps.hxx>
 #include <TopoDS.hxx>
 #include <BRepCheck_Analyzer.hxx>
+#include <BRepCheck.hxx>
+#include <BRepCheck_Result.hxx>
 #include <BRepClass3d_SolidClassifier.hxx>
 #include <BRepGProp.hxx>
 #include <Bnd_Box.hxx>
@@ -56,6 +58,37 @@ static void measure(const TopoDS_Shape& s, std::istream& in, std::ostream& out) 
     in >> op;
     if (op == "check") {
         out << (BRepCheck_Analyzer(s, true).IsValid() ? "[]" : "[\"OCCT invalid B-rep\"]");
+    } else if (op == "wire_trace") {
+        // Diagnostic only. Report wire errors in the context of their parent face.
+        BRepCheck_Analyzer analyzer(s, true);
+        int face = 0;
+        bool first = true;
+        out << "[";
+        for (TopExp_Explorer f(s, TopAbs_FACE); f.More(); f.Next()) {
+            ++face;
+            int wire = 0;
+            for (TopExp_Explorer w(f.Current(), TopAbs_WIRE); w.More(); w.Next()) {
+                ++wire;
+                const auto& result = analyzer.Result(w.Current());
+                require(!result.IsNull());
+                for (result->InitContextIterator(); result->MoreShapeInContext();
+                     result->NextShapeInContext()) {
+                    if (!result->ContextualShape().IsSame(f.Current())) continue;
+                    for (auto code : result->StatusOnShape()) {
+                        if (code == BRepCheck_NoError) continue;
+                        if (!first) out << ',';
+                        first = false;
+                        std::ostringstream name;
+                        BRepCheck::Print(code, name);
+                        std::string status;
+                        std::istringstream(name.str()) >> status;
+                        out << R"({"face":)" << face << R"(,"wire":)" << wire
+                            << R"(,"status":")" << status << R"("})";
+                    }
+                }
+            }
+        }
+        out << "]";
     } else if (op == "mass_trace") {
         // Read-only diagnostic, never requested by the scoring worker.
         // Preserve signed and zero values rejected by the normal mass query.

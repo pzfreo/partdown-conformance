@@ -25,8 +25,8 @@ Another 16 [STEP fixtures](results/pilot129/README.md) passed, including
 two permitted refusals.
 
 [Reviewed outcomes](results/README.md) follow the [case review rules](AGENTS.md#case-outcomes).
-Of the [5,217 assessed cases](results/cases.csv), 3,303 passed review, 93 reproduce six
-PartUp issues and 1,759 have [insufficient evidence](evidence/discovery/syntax-audit/README.md). Sixty-two
+Of the [5,217 assessed cases](results/cases.csv), 3,303 passed review, 94 reproduce seven
+PartUp issues and 1,759 have [insufficient evidence](evidence/discovery/syntax-audit/README.md). Sixty-one
 remain under investigation, including [24 spheroid and cap misses](results/pilot90/mass.md).
 [Family counts](results/families.csv)
 combine the latest evidence per ID across 0.2.4 and 0.2.5. The [0.2.5 verification](results/partup-025.md)

@@ -18,15 +18,15 @@ These targeted runs span two releases and do not give a single-release score.
 | Reviewed outcome | Cases | Evidence |
 |---|---:|---|
 | Pass | 3,303 | Original checks including required and permitted refusals |
-| PartUp issue | 93 | Six reproducible limitations |
+| PartUp issue | 94 | Seven reproducible issues |
 | A - Documented language limit | 0 | Requires affirmative evidence excluding the operation |
 | B - No public evidence either way | 1,759 | [Case groups and missing semantics](../evidence/discovery/syntax-audit/README.md) |
 | C - Translator gap | 0 | [99 profile or constructor gaps resolved](../evidence/discovery/syntax-audit/README.md#distinguishing-evidence-from-coverage). After [16 single-bend](pilot77/README.md) and [five terminal sweep translations](pilot81/README.md), the final 15 incomplete translations were reviewed as B. |
-| Under review | 62 | [55 documented reader faults, six timeouts and one tangent void](#pending-diagnostics) |
+| Under review | 61 | [55 documented reader faults and six timeouts](#pending-diagnostics) |
 
 ### Pending diagnostics
 
-Each of the 62 [case index](cases.csv) rows under review links to its
+Each of the 61 [case index](cases.csv) rows under review links to its
 diagnosis and original judge report. A reader fault explains a missed
 measurement. It does not certify every operation in the program. Retain
 the primary mark until a reader retest passes the original judge.
@@ -38,7 +38,6 @@ the primary mark until a reader retest passes the original judge.
 | [Ball and rod](pilot40/README.md), [tangent turn](pilot71/README.md), [revolutions](pilot66/README.md) | 2 + 1 + 7 | Retest intersection membership |
 | [Wider creases](pilot99/crease.md), [horn torus](pilot81/README.md) | 2 + 1 | Retest ray crossings and normals |
 | [Fillet timeouts](pilot74/README.md), [twisted sweep timeouts](pilot85/README.md) | 4 + 2 | Isolate slow reader operations on saved STEP files |
-| [Void touching the skin](pilot82/README.md) | 1 | Check the line contact and shell topology |
 
 ### Confirmed compiler issues
 
@@ -50,6 +49,7 @@ the primary mark until a reader retest passes the original judge.
 | [#96 Empty intermediate Booleans](https://github.com/pzfreo/partup/issues/96) | 5 |
 | [#103 Curved profile diagnostics](https://github.com/pzfreo/partup/issues/103) | 6 |
 | [#105 Cross-drilled boss foot](https://github.com/pzfreo/partup/issues/105) | 2 |
+| [#106 Tangent cavity, retraced inner wire](https://github.com/pzfreo/partup/issues/106) | 1 |
 
 A, B and C describe reviewed requests. The inventory's `unsupported`
 column records the first serializer obstacle. A missing program alone assigns no label. Raw Springcraft
