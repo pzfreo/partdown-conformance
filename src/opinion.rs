@@ -86,6 +86,8 @@ pub fn compare(old: &Path, dir: &Path) -> ResultBox<()> {
     })?;
     let other = read(&secondary)?;
     if other["suite"] != report["suite"]
+        || other["contract"] != report["contract"]
+        || other["cases"].as_array().map(Vec::len) != Some(misses.len())
         || other["tolerance"] != report["tolerance"]
         || other["kernel"]["name"] != "Partdown 2 / PartUp CLI / OCCT second opinion"
     {
@@ -122,6 +124,10 @@ pub fn compare(old: &Path, dir: &Path) -> ResultBox<()> {
             return Err("no comparable STEP exports".into());
         }
         let differs = disagreements(row, second);
+        let clauses = partdown_corpus::clauses::differences(row, second)?;
+        for change in &clauses {
+            println!("{} clause difference: {change}", row["id"]);
+        }
         let reasons_differ = row["why"] != second["why"];
         if reasons_differ {
             println!("  primary {}\n  secondary {}", row["why"], second["why"]);
@@ -139,6 +145,8 @@ pub fn compare(old: &Path, dir: &Path) -> ResultBox<()> {
             "occt": mark(second),
             "marks_differ": differs,
             "reasons_differ": reasons_differ,
+            "clauses_differ": !clauses.is_empty(),
+            "clause_differences": clauses,
             "exports": exports
         }));
     }

@@ -1,0 +1,7 @@
+partdown 2
+part "turn-keep" {
+  sketch base on yz(-2) { outline = circle(r: 5) }
+  blank = extrude(base, 4)
+  sketch strip on xy { outline = rect(6, 4, center: [0, 4]) }
+  trim = cut(strip, axis: x, angle: 90 deg, outside: true)
+}

@@ -1,0 +1,8 @@
+partdown 2
+part "Eight station section 2" {
+  let radius = 1.804737854124365
+  sketch plan on xy {
+    ring = spline(plot(a, from: 0 deg, to: 315 deg, count: 8, at: [0 + radius * cos(a), radius * sin(a)]))
+  }
+  stock = extrude(plan, 1)
+}

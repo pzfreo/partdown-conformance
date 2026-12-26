@@ -1,5 +1,6 @@
 # Point contacts and tangent cavities
 
+> The [0.2.7 polygon review](../../pilots/v027/point-contact/README.md) supersedes the point-contact marks below. All 16 now pass.
 > Historical results. See the [post-release retests](../main30aa.md) for updated issue assessments.
 
 ## Repeated sketch vertex

@@ -12,7 +12,7 @@ each selection and its per-ID assessments.
 | Bicubic height field | 121 | Operand A or one of its Boolean operands in rounds 45 and 58–62 |
 | Periodic control spline | 60 | Operand A, including nested profiles in rounds 62–65 |
 | Whole-solid offset | 119 | Features and chains in rounds 46, 51, 53 and 54 |
-| Selected face offset | 48 | Round 47 |
+| Selected face offset | 48 | Round 47. [Five later passed](../pilots/offset/audit.md). |
 | Draft on existing faces | 64 | Rounds 48 and 52 |
 | Rigid movement of selected faces | 56 | Rounds 47, 49 and 52 |
 | Delete and heal selected faces | 60 | Rounds 50 and 55–57 |
@@ -54,6 +54,10 @@ The [26 December Partdown 3 measurements](discovery/dec26/README.md#paired-skin-
 show interpolation at all 84 supplied sites and normal thickness at
 16 corners. They still leave the independently specified floor and
 control coefficients unresolved.
+
+The [per-operand audit](discovery/dec26/slabs/README.md) separates 87 IDs
+with a demonstrated interpolation mismatch, 28 with matching site values
+but a separate floor requirement, and six invalid requests.
 
 The [profile review](profile-gaps.md) explains the separate periodic
 spline requirement. Each of these additional 60 requests contains a

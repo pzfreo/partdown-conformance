@@ -1,8 +1,5 @@
 partdown 2
 part "Springcraft" {
-  sketch plan0_0 on xy(0) {
-    loop0_0_0 = circle(r: 6.403062463327348, center: [0, 0])
-  }
-  solid0 = extrude(plan0_0, 5.610917454107433)
+  solid0 = tube(along: [[0, 0, 0], [0, 0, 5.610917454107433]], d: 12.806124926654697)
   solid1 = chamfer(edges(near: [-6.00105938605189, 2.23304616037157, 0]), 2.3327217884696196)
 }

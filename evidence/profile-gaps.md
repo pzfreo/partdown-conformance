@@ -5,7 +5,7 @@ Reviewed 25 December 2026 UTC against Springcraft 3.1.1 at
 The [pilot](../results/pilot14/record.json) and
 [expansion](../results/round14/record.json) retain the actual requested
 control data in operand A of every case. Each original verdict is
-unsupported. These are **B - No public evidence either way**. They are open to revision when new examples establish the
+unsupported. These were originally **B - No public evidence either way**. They are open to revision when new examples establish the
 missing forms. No compiler rejection is implied.
 
 ## Periodic splines
@@ -30,6 +30,10 @@ so interpolation through those points would change the requested shape.
   constructor alternative for this profile.
 
 ## Rational conics
+On 26 December the [new path guide and quadratic check](../pilots/parabolic/README.md)
+established the symmetric weight-one form for all six parabolic sections.
+The six hyperbolas still require independent evidence. The review below
+records what was known on 25 December.
 
 The [Springcraft conic profiles](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/generate/conics.rs#L347-L396)
 include six parabolic and six hyperbolic sections. Each requires a
@@ -44,3 +48,19 @@ The [pinned profile guide](https://github.com/pzfreo/partup/blob/e6ebf4b71843872
 profiles. Neither that guide nor the public review establishes a syntax
 for these exact conics. This guide documents one implementation's subset.
 No inferred curve replacement was used.
+
+## Gear flanks
+
+On 26 December 2026 UTC the [nine nominal gear controls](../pilots/gear-profiles/README.md)
+showed that using the same tooth count, module, pressure angle and
+backlash in the documented Partdown 2 gear command changes all nine
+cross sections on the tested build. All eight affected IDs remain B.
+The [three unrelated toothed parts](../results/pilot133/README.md)
+retain their existing results.
+
+## Remaining section types
+
+The [26 December per-ID audit](profile-audit/README.md) separates
+hyperbolic sections, asymmetric parabolas, trimmed gear flanks and
+the two orders of Gⁿ section. It includes all remaining first gaps
+for rational conics and Gⁿ curves.

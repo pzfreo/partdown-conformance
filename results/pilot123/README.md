@@ -1,6 +1,6 @@
 # Conic profiles before a fillet
 
-> The [clipped sketch retest](../../pilots/clipped/README.md) supersedes the six groove results below. All six passed. The bowed walls remain open.
+> The [clipped sketch retest](../../pilots/clipped/README.md) supersedes the six groove results below. All six passed. The [parabolic path retest](../../pilots/parabolic/README.md) supersedes all twelve bowed walls. All twelve passed.
 
 Each of the six [groove meridians](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/generate/bodies.rs#L439-L466) contains an
 elliptical arc with weight cos((t1 − t0)/2). A complete ellipse does

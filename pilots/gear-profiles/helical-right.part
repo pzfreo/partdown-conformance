@@ -1,0 +1,7 @@
+partdown 2
+part "Section check helical-right" {
+  sketch plan on xy {
+    outline = gear(24, module: 1.5, pressure_angle: 20 deg, backlash: 0)
+  }
+  stock = extrude(plan, 1)
+}

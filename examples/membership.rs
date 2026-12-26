@@ -27,16 +27,37 @@ fn main() {
             .iter()
             .map(|b| format!("{b:02x}"))
             .collect();
-        let report: Value =
-            serde_json::from_slice(&fs::read(format!("results/{g}/comparison.json")).unwrap())
+        if matches!(g, "native-rod" | "native-pin") {
+            let dir = std::path::Path::new(path).parent().unwrap();
+            assert!(id.starts_with(if g == "native-rod" {
+                "ball-beside-rod-"
+            } else {
+                "clear-inside-the-box-"
+            }));
+            assert_eq!(call, "0004");
+            assert_eq!(
+                fs::read(dir.join("input.part")).unwrap(),
+                if g == "native-rod" {
+                    fs::read(format!("suite/cases/{id}/intersection.part")).unwrap()
+                } else {
+                    fs::read("pilots/cylinders/voids/ring.part").unwrap()
+                }
+            );
+            let measurement: Value =
+                serde_json::from_slice(&fs::read(dir.join("measurements.json")).unwrap()).unwrap();
+            assert_eq!(measurement["sha256"], hash);
+        } else {
+            let report: Value =
+                serde_json::from_slice(&fs::read(format!("results/{g}/comparison.json")).unwrap())
+                    .unwrap();
+            let original = report["cases"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .find(|c| c["id"] == id)
                 .unwrap();
-        let original = report["cases"]
-            .as_array()
-            .unwrap()
-            .iter()
-            .find(|c| c["id"] == id)
-            .unwrap();
-        assert_eq!(original["exports"][call]["sha256"], hash);
+            assert_eq!(original["exports"][call]["sha256"], hash);
+        }
         let part = read_step(&bytes).unwrap();
         let c = Classifier::new(&part);
         let reader = membership::Reader::read(&part).unwrap();

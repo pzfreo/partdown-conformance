@@ -1,0 +1,1069 @@
+{
+  "calibration_ms": 158.362944,
+  "cases": [
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          5.470660957100412,
+          6.078591947051864,
+          4.716727240690462
+        ]
+      },
+      "asset": "636beb07d22644d9",
+      "asset_step": false,
+      "b": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          5.470660957100412,
+          6.078591947051864,
+          4.716727240690462
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B18",
+          "counts": [],
+          "detail": "unsupported: PartUp declined source: 7:3: invalid edge finish solid1",
+          "measures": [],
+          "ok": false,
+          "tier": "fail"
+        }
+      ],
+      "cold": true,
+      "failure": "geometry",
+      "family": "invalid-blend-sizes",
+      "feature": {
+        "act": "chamfer",
+        "points": [
+          [
+            5.470660957100412,
+            6.078591947051864,
+            2.358363620345231
+          ]
+        ],
+        "size": -2.341915232798268
+      },
+      "id": "invalid-blend-sizes-035f6d2b0b367a33",
+      "kind": "rejection",
+      "ops": [
+        {
+          "ms": 3.244109,
+          "op": "chamfer",
+          "outcome": "refused"
+        }
+      ],
+      "outcome": "unsupported",
+      "result": "unsupported",
+      "step_ms": null,
+      "test": "chamfers/rejects-distance-below-zero",
+      "time_ms": 3.244109,
+      "why": ""
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          4.596512237430586,
+          6.14078487906383,
+          7.457609126167256
+        ]
+      },
+      "asset": "9aa7bb047647ad9c",
+      "asset_step": true,
+      "at_limit": "formed",
+      "b": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          4.596512237430586,
+          6.14078487906383,
+          7.457609126167256
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B7",
+          "counts": [],
+          "detail": "the base's volume after the blend; volume 210.499913351 against 210.499913351, off by 2.842e-14 of 4.336e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.0004336240310682363,
+              "error": 2.842170943040401e-14,
+              "got": 210.49991335071135,
+              "measure": "volume",
+              "unit": "mm³",
+              "want": 210.49991335071132
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "invalid-blend-sizes",
+      "feature": {
+        "act": "fillet",
+        "points": [
+          [
+            4.596512237430586,
+            6.14078487906383,
+            3.728804563083628
+          ]
+        ],
+        "size": 0.0
+      },
+      "id": "invalid-blend-sizes-e653f8d58f9abf93",
+      "kind": "exact",
+      "ops": [
+        {
+          "error": "unsupported: PartUp declined source: 7:3: invalid edge finish solid1",
+          "ms": 3.843418,
+          "op": "fillet",
+          "outcome": "unsupported"
+        },
+        {
+          "error": "unsupported: PartUp declined source: 7:3: invalid edge finish solid1",
+          "ms": 10.185668999999999,
+          "op": "moved",
+          "outcome": "unsupported"
+        },
+        {
+          "error": "unsupported: PartUp declined source: 7:3: invalid edge finish solid1",
+          "ms": 4.601158,
+          "op": "through STEP",
+          "outcome": "unsupported"
+        }
+      ],
+      "outcome": "unsupported",
+      "result": "unsupported",
+      "step_ms": 4.601158,
+      "test": "fillets/radius-of-zero",
+      "time_ms": 14.029086999999999,
+      "why": "fillet: unsupported: PartUp declined source: 7:3: invalid edge finish solid1"
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          5.46456597229275,
+          3.250031688999198,
+          7.49740868509446
+        ]
+      },
+      "asset": "63c5a55d1ab4e1fc",
+      "asset_step": true,
+      "at_limit": "formed",
+      "b": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          5.46456597229275,
+          3.250031688999198,
+          7.49740868509446
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B7",
+          "counts": [],
+          "detail": "the base's volume after the blend; volume 133.154072539 against 133.154072539, off by 0.000e0 of 3.327e-4 mm³ allowed",
+          "measures": [
+            {
+              "bound": 0.00033265395922288713,
+              "error": 0.0,
+              "got": 133.15407253902387,
+              "measure": "volume",
+              "unit": "mm³",
+              "want": 133.15407253902387
+            }
+          ],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "invalid-blend-sizes",
+      "feature": {
+        "act": "chamfer",
+        "points": [
+          [
+            5.46456597229275,
+            3.250031688999198,
+            3.74870434254723
+          ]
+        ],
+        "size": 0.0
+      },
+      "id": "invalid-blend-sizes-ece42e004910d12c",
+      "kind": "exact",
+      "ops": [
+        {
+          "error": "unsupported: PartUp declined source: 7:3: invalid edge finish solid1",
+          "ms": 3.836772,
+          "op": "chamfer",
+          "outcome": "unsupported"
+        },
+        {
+          "error": "unsupported: PartUp declined source: 7:3: invalid edge finish solid1",
+          "ms": 15.223221,
+          "op": "moved",
+          "outcome": "unsupported"
+        },
+        {
+          "error": "unsupported: PartUp declined source: 7:3: invalid edge finish solid1",
+          "ms": 3.713526,
+          "op": "through STEP",
+          "outcome": "unsupported"
+        }
+      ],
+      "outcome": "unsupported",
+      "result": "unsupported",
+      "step_ms": 3.713526,
+      "test": "chamfers/distance-of-zero",
+      "time_ms": 19.059993,
+      "why": "chamfer: unsupported: PartUp declined source: 7:3: invalid edge finish solid1"
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            -5.265803613165778,
+            8.83294406913187,
+            -4.87023629395501
+          ],
+          "x": [
+            0.564752745663022,
+            0.21677639570041432,
+            0.7962803090201436
+          ],
+          "y": [
+            0.0,
+            0.9648839783336159,
+            -0.26267643281248926
+          ],
+          "z": [
+            -0.8252601627766106,
+            0.14834723665182167,
+            0.5449208760101696
+          ]
+        },
+        "height": 1.0,
+        "kind": "extrude",
+        "profile": [
+          [
+            {
+              "arc": {
+                "center": [
+                  -0.11109992996803852,
+                  0.16446398495141423
+                ],
+                "radius": 1.438363765112633,
+                "start": 0.0,
+                "sweep": 6.283185307179586
+              }
+            }
+          ]
+        ]
+      },
+      "asset": "0309f2ca2ff1db44",
+      "asset_step": false,
+      "b": {
+        "frame": {
+          "origin": [
+            -5.265803613165778,
+            8.83294406913187,
+            -4.87023629395501
+          ],
+          "x": [
+            0.564752745663022,
+            0.21677639570041432,
+            0.7962803090201436
+          ],
+          "y": [
+            0.0,
+            0.9648839783336159,
+            -0.26267643281248926
+          ],
+          "z": [
+            -0.8252601627766106,
+            0.14834723665182167,
+            0.5449208760101696
+          ]
+        },
+        "height": 1.0,
+        "kind": "extrude",
+        "profile": [
+          [
+            {
+              "arc": {
+                "center": [
+                  -0.11109992996803852,
+                  0.16446398495141423
+                ],
+                "radius": 1.438363765112633,
+                "start": 0.0,
+                "sweep": 6.283185307179586
+              }
+            }
+          ]
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B18",
+          "counts": [],
+          "detail": "unsupported: PartUp declined source: 18:3: loft sections must advance monotonically",
+          "measures": [],
+          "ok": false,
+          "tier": "fail"
+        }
+      ],
+      "cold": false,
+      "failure": "geometry",
+      "family": "invalid-calls",
+      "id": "invalid-calls-1472f28ea6d488c6",
+      "kind": "rejection",
+      "ops": [
+        {
+          "ms": 9.824485000000001,
+          "op": "loft_through",
+          "outcome": "refused"
+        }
+      ],
+      "outcome": "unsupported",
+      "result": "unsupported",
+      "step_ms": null,
+      "test": "constructions/rejects-loft-heights-out-of-order",
+      "time_ms": 9.824485000000001,
+      "why": ""
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            8.98913715609132,
+            -8.559243908847112,
+            -1.3300014228492714
+          ],
+          "x": [
+            0.6707689992976917,
+            0.5146459380275542,
+            0.53404916258048
+          ],
+          "y": [
+            5.551115123125783e-17,
+            0.720066610525014,
+            -0.6939049476744044
+          ],
+          "z": [
+            -0.7416663330509031,
+            0.4654499273592774,
+            0.4829983597695444
+          ]
+        },
+        "height": 1.0,
+        "kind": "extrude",
+        "profile": [
+          [
+            {
+              "arc": {
+                "center": [
+                  -0.25697441977250335,
+                  0.19631752367348032
+                ],
+                "radius": 2.173564119408054,
+                "start": 0.0,
+                "sweep": 6.283185307179586
+              }
+            }
+          ]
+        ]
+      },
+      "asset": "cf376bfe2bc5d99f",
+      "asset_step": false,
+      "b": {
+        "frame": {
+          "origin": [
+            8.98913715609132,
+            -8.559243908847112,
+            -1.3300014228492714
+          ],
+          "x": [
+            0.6707689992976917,
+            0.5146459380275542,
+            0.53404916258048
+          ],
+          "y": [
+            5.551115123125783e-17,
+            0.720066610525014,
+            -0.6939049476744044
+          ],
+          "z": [
+            -0.7416663330509031,
+            0.4654499273592774,
+            0.4829983597695444
+          ]
+        },
+        "height": 1.0,
+        "kind": "extrude",
+        "profile": [
+          [
+            {
+              "arc": {
+                "center": [
+                  -0.25697441977250335,
+                  0.19631752367348032
+                ],
+                "radius": 2.173564119408054,
+                "start": 0.0,
+                "sweep": 6.283185307179586
+              }
+            }
+          ]
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B18",
+          "counts": [],
+          "detail": "unsupported: PartUp declined source: 18:3: loft sections must advance monotonically",
+          "measures": [],
+          "ok": false,
+          "tier": "fail"
+        }
+      ],
+      "cold": false,
+      "failure": "geometry",
+      "family": "invalid-calls",
+      "id": "invalid-calls-942161eabb5747b4",
+      "kind": "rejection",
+      "ops": [
+        {
+          "ms": 3.408687,
+          "op": "loft_through",
+          "outcome": "refused"
+        }
+      ],
+      "outcome": "unsupported",
+      "result": "unsupported",
+      "step_ms": null,
+      "test": "constructions/rejects-loft-heights-out-of-order",
+      "time_ms": 3.408687,
+      "why": ""
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            -9.812739062068076,
+            -6.12848727847886,
+            -4.8531217251436365
+          ],
+          "x": [
+            0.9678881804413646,
+            -0.24307648396107265,
+            0.06408036444205695
+          ],
+          "y": [
+            -6.938893903907228e-18,
+            -0.2549131895369795,
+            -0.9669639423474301
+          ],
+          "z": [
+            0.2513811253095674,
+            0.9359129707110627,
+            -0.24672746319145178
+          ]
+        },
+        "height": 1.0,
+        "kind": "extrude",
+        "profile": [
+          [
+            {
+              "arc": {
+                "center": [
+                  -0.3253718455604864,
+                  0.07483618685490412
+                ],
+                "radius": 2.065344994122941,
+                "start": 0.0,
+                "sweep": 6.283185307179586
+              }
+            }
+          ]
+        ]
+      },
+      "asset": "25311eee2fb9b566",
+      "asset_step": false,
+      "b": {
+        "frame": {
+          "origin": [
+            -9.812739062068076,
+            -6.12848727847886,
+            -4.8531217251436365
+          ],
+          "x": [
+            0.9678881804413646,
+            -0.24307648396107265,
+            0.06408036444205695
+          ],
+          "y": [
+            -6.938893903907228e-18,
+            -0.2549131895369795,
+            -0.9669639423474301
+          ],
+          "z": [
+            0.2513811253095674,
+            0.9359129707110627,
+            -0.24672746319145178
+          ]
+        },
+        "height": 1.0,
+        "kind": "extrude",
+        "profile": [
+          [
+            {
+              "arc": {
+                "center": [
+                  -0.3253718455604864,
+                  0.07483618685490412
+                ],
+                "radius": 2.065344994122941,
+                "start": 0.0,
+                "sweep": 6.283185307179586
+              }
+            }
+          ]
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B18",
+          "counts": [],
+          "detail": "unsupported: PartUp declined source: 12:3: loft sections must advance monotonically",
+          "measures": [],
+          "ok": false,
+          "tier": "fail"
+        }
+      ],
+      "cold": false,
+      "failure": "geometry",
+      "family": "invalid-calls",
+      "id": "invalid-calls-cddd5c54a4f8d8ee",
+      "kind": "rejection",
+      "ops": [
+        {
+          "ms": 6.625685,
+          "op": "loft_through",
+          "outcome": "refused"
+        }
+      ],
+      "outcome": "unsupported",
+      "result": "unsupported",
+      "step_ms": null,
+      "test": "constructions/rejects-loft-heights-out-of-order",
+      "time_ms": 6.625685,
+      "why": ""
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            -4.5435556041473735,
+            7.398547295659128,
+            7.197901722025794
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "height": 5.0713362776867905,
+        "kind": "cylinder",
+        "radius": 0.0
+      },
+      "asset": "a40c6791d6a421fd",
+      "asset_step": false,
+      "b": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B18",
+          "counts": [],
+          "detail": "unsupported: PartUp declined source: 3:3: invalid tube solid0",
+          "measures": [],
+          "ok": false,
+          "tier": "fail"
+        }
+      ],
+      "cold": false,
+      "failure": "geometry",
+      "family": "invalid-sizes",
+      "id": "invalid-sizes-007e9df1a7bfb883",
+      "kind": "rejection",
+      "ops": [
+        {
+          "ms": 3.057012,
+          "op": "make a",
+          "outcome": "refused"
+        }
+      ],
+      "outcome": "unsupported",
+      "result": "unsupported",
+      "step_ms": null,
+      "test": "constructions/rejects-size-of-zero",
+      "time_ms": 3.057012,
+      "why": ""
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            -5.868130022715945,
+            -6.966606091100722,
+            5.493195546961241
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "height": 0.0,
+        "kind": "extrude",
+        "profile": [
+          [
+            {
+              "line": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  5.468374159959633,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "line": [
+                [
+                  5.468374159959633,
+                  0.0
+                ],
+                [
+                  5.468374159959633,
+                  5.468374159959633
+                ]
+              ]
+            },
+            {
+              "line": [
+                [
+                  5.468374159959633,
+                  5.468374159959633
+                ],
+                [
+                  0.0,
+                  5.468374159959633
+                ]
+              ]
+            },
+            {
+              "line": [
+                [
+                  0.0,
+                  5.468374159959633
+                ],
+                [
+                  0.0,
+                  0.0
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "asset": "822a86cd6762da20",
+      "asset_step": false,
+      "b": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B18",
+          "counts": [],
+          "detail": "refused, invalid: 6:29: expected positive sweep depth",
+          "measures": [],
+          "ok": true,
+          "tier": "1e-7"
+        }
+      ],
+      "cold": false,
+      "family": "invalid-sizes",
+      "id": "invalid-sizes-12f73ac6a40c0a06",
+      "kind": "rejection",
+      "ops": [
+        {
+          "ms": 3.139937,
+          "op": "make a",
+          "outcome": "refused"
+        }
+      ],
+      "outcome": "pass",
+      "result": "refused-as-required",
+      "step_ms": null,
+      "test": "constructions/rejects-size-of-zero",
+      "time_ms": 3.139937
+    },
+    {
+      "a": {
+        "frame": {
+          "origin": [
+            -5.971548270974349,
+            2.244469632147741,
+            1.4479892396820233
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "height": 0.0,
+        "kind": "cylinder",
+        "radius": 2.0337943140301853
+      },
+      "asset": "d84b30699a640d2d",
+      "asset_step": false,
+      "b": {
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kind": "box",
+        "size": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "checks": [
+        {
+          "clause": "B18",
+          "counts": [],
+          "detail": "unsupported: PartUp declined source: 3:3: kernel: zero length tube segment",
+          "measures": [],
+          "ok": false,
+          "tier": "fail"
+        }
+      ],
+      "cold": false,
+      "failure": "geometry",
+      "family": "invalid-sizes",
+      "id": "invalid-sizes-31633f749c123774",
+      "kind": "rejection",
+      "ops": [
+        {
+          "ms": 5.414084000000001,
+          "op": "make a",
+          "outcome": "refused"
+        }
+      ],
+      "outcome": "unsupported",
+      "result": "unsupported",
+      "step_ms": null,
+      "test": "constructions/rejects-size-of-zero",
+      "time_ms": 5.414084000000001,
+      "why": ""
+    }
+  ],
+  "contract": "3.1.1",
+  "environment": {
+    "arch": "x86_64",
+    "cores": 4,
+    "os": "linux",
+    "threads": 1
+  },
+  "format": 1,
+  "kernel": {
+    "configuration": "Compiler benchmark, independent STEP measurements. 1e-7 mm is the judge target. PartUp CLI defaults, internal tolerance unknown. STEP input enabled: true",
+    "name": "Partdown 2 / PartUp CLI / Quiddity",
+    "tolerance": 1e-7,
+    "version": "partup 0.2.7 / Quiddity 0.7.3"
+  },
+  "stand_ins": {
+    "box": "extrude",
+    "cone": "revolve",
+    "sphere": "revolve",
+    "torus": "revolve"
+  },
+  "started_unix": 1798284091,
+  "suite": "3.1.1",
+  "time_limit_ms": 60000.0,
+  "tolerance": 1e-7,
+  "unix": 1798284094,
+  "unsupported": [
+    "box",
+    "sphere",
+    "torus",
+    "cone",
+    "slab",
+    "union_all",
+    "difference_all",
+    "fillet_conic",
+    "fillet_g2",
+    "fillet_setback_g2",
+    "fillet_faces",
+    "full_round",
+    "chamfer_two",
+    "chamfer_distances",
+    "offset",
+    "delete_faces",
+    "move_faces",
+    "thicken",
+    "draft",
+    "sew",
+    "distance",
+    "betti",
+    "section_area",
+    "mesh",
+    "affine"
+  ],
+  "wall_ms": 2543.149915
+}

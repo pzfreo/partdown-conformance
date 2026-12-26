@@ -83,3 +83,7 @@ bash pilots/membership/check.sh target/repeat-membership >target/membership-path
 target/release/examples/membership target/membership-paths >target/membership.csv
 cmp target/membership.csv pilots/membership/controls.csv
 ~~~
+
+The two sphere–rod cases were [confirmed with native rods](../cylinders/rods/README.md).
+The original controls above refer to the earlier STEP bytes. The point
+counts agree between the two runs.

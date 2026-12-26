@@ -1,5 +1,10 @@
 # Partdown conformance
 
+> **Publication hold on the historical Partdown 3 comparison.** See the
+> [RAVEN evidence register](evidence/holds/RAVEN.md) before citing language
+> evidence. No benchmark marks have been changed by the audit.
+> The [publication review](results/publication.md) identifies 21 overlapping IDs awaiting independent provenance review.
+
 The scored suite uses Partdown 2. [Partdown 3 fallback pilots](pilots/v3/README.md)
 are tracked separately where the Partdown 2 evidence leaves a gap.
 
@@ -11,16 +16,16 @@ different releases. None of those results carry over.
 
 | Case status | IDs |
 |---|---:|
-| Primary Partdown programs supplied | 3,775 |
-| Partial translation awaiting evidence | 860 |
-| No program supplied | 582 |
+| Primary Partdown programs supplied | 3,821 |
+| Partial translation awaiting evidence | 841 |
+| No program supplied | 555 |
 | Total | 5,217 |
 
 All 43 [sections](results/sections.md), 30 [projections](results/projections.md),
 28 [displays](pilots/displays/README.md) and
 30 [assembly cases](pilots/assemblies/README.md) passed.
 
-These are source counts. The 20,409 files include separate operands, Boolean
+These are source counts. The 20,541 files include separate operands, Boolean
 orders, changed placements and intermediate programs. A supplied program can
 still fail, be declined by PartUp, or need unavailable measurements.
 All 163 [STEP import retests](results/partup-025.md) passed on PartUp 0.2.5,
@@ -29,15 +34,20 @@ Another 16 [STEP fixtures](results/pilot129/README.md) passed, including
 two permitted refusals.
 
 [Reviewed outcomes](results/README.md) follow the [case review rules](AGENTS.md#case-outcomes).
-Of the [5,217 assessed cases](results/cases.csv), 3,726 passed review (71.42%), nine have [PartUp export issues](pilots/cylinders/contact/README.md)
-and 1,482 have [insufficient evidence](evidence/discovery/syntax-audit/README.md).
+Of the [5,217 assessed cases](results/cases.csv), 3,786 passed review (72.57%), 35 have PartUp issues
+([nine contact exports](pilots/cylinders/contact/README.md), [two crowned bars](pilots/cylinders/junctions/README.md) and [24 lofts](evidence/discovery/loft/README.md)),
+and 1,396 have [insufficient evidence](evidence/discovery/syntax-audit/README.md).
+[Point-contact polygons](pilots/v027/point-contact/README.md) account for 16 new passes on 0.2.7.
+[Translated extrusion patterns](pilots/v027/translated/README.md) add six box unions on the same build.
+The [PartUp 0.2.6 retest](pilots/main16b8/confirm/README.md) reproduced all 35 compiler issue verdicts. It covers only those cases.
+The [symmetric parabola retests](pilots/parabolic/README.md) account for 21 passes.
 The [post-release retest](results/main30aa.md) passed 87 of 94 prior issue IDs.
 The [next build](results/main2e65.md) passed five more. Preserving
 [shared arc centres](pilots/center/README.md) resolved the remaining
 two from that selection.
 The [last 13 measurement retests](pilots/residual/README.md) passed, leaving no pending reader investigations.
 [Family counts](results/families.csv)
-combine the latest evidence per ID across 0.2.4, tagged 0.2.5 and builds 30aa4c30 and 2e65acf4. The [0.2.5 verification](results/partup-025.md)
+combine the latest evidence per ID across 0.2.4, 0.2.5, 0.2.7 and builds 30aa4c30, 2e65acf4 and 16b827ee. The [0.2.5 verification](results/partup-025.md)
 covers 245 previous compiler issues. Rounds 34–135 add 2,672 new cases
 on that release. [Placement retests](results/pilot118/README.md) added 40 passes.
 [Standalone rigid motions](results/pilot86/README.md#standalone-rigid-motions) added 27 more.
@@ -61,10 +71,11 @@ detected by the normal-enabled judge on retest.
   use this exception. Springcraft can still supply a companion operand.
   Each index lists replacements per program.
   From round 105, enable [native cylinders](evidence/discovery/syntax-audit/cylinders.md#cylinder-operands-after-round-104)
-  in new cylinder selections. Of the 494 archived cases rechecked with
-  direct tubes, 485 passed and nine exposed [contact export issues](pilots/cylinders/contact/README.md).
-  The [remaining 394](evidence/discovery/syntax-audit/legacy-cylinder-inputs.ids)
-  still use Springcraft's extrusion for cylinder operands.
+  in new cylinder selections. Of the 878 archived cases migrated to
+  direct tubes, 819 passed, 48 have stock only ([40 offsets](pilots/cylinders/stock/README.md) and [eight variable fillets](pilots/cylinders/fillets/README.md)), two exposed [fillet issues](pilots/cylinders/junctions/README.md) and nine exposed [contact export issues](pilots/cylinders/contact/README.md).
+  The [remaining ten pipe tees](evidence/discovery/syntax-audit/legacy-cylinder-inputs.ids)
+  use [Springcraft's extrusion](pilots/cylinders/fillets/README.md#why-the-pipe-tees-stay-separate)
+  to carry the intentional rotation of each cylinder frame.
 * A request for a solid offset, a face move, a two-sided split, a draft edit
   or a specialized blend needs that operation. No sketch adjustment, partition,
   multiple simpler edits, limit solid or replacement tool is accepted.
@@ -193,7 +204,12 @@ failures or unsupported cases. Inspect the case outcomes.
   From round 85 add `--sweep-path`. Enable `--cylinder` for [round 89](results/pilot89/README.md).
   For rounds 93 and 94 add both `--cylinder` and `--curvature`.
   For [round 104](results/pilot104/README.md) use `--raw-profiles` to preserve
-  the distinction between raw boundaries and region subtraction. Replay checks
+  the distinction between raw boundaries and region subtraction. The
+  [mixed-selection check](pilots/profile-guard/README.md) also blocks the ten
+  known outlying boundaries in ordinary region mode. Replay reads the profile
+  setting from `version.txt` for calibration and the case session. Use the same
+  `--raw-profiles` setting on both runs. A mismatch stops before any output
+  directory is created. Replay also checks
   that the capability flags match the original report.
 * Quiddity checks exported solids, volume, area, centroid, inertia, bounds,
   ray hits, [principal curvatures](results/pilot93/README.md) and point classification. The harness aggregates measurements
@@ -247,6 +263,11 @@ the standard OCCT reader defaults. No separate repair pass is requested.
   values. Replay never repeats Quiddity inside the timed OCCT call.
   These hashes identify the measured bytes within this
   recording. New exports may include different timestamps.
+  New comparisons include `clauses_differ` and `clause_differences`.
+  Each difference gives the clause, one-based occurrence and both
+  verdicts (ok and tier). A missing check is null. A skipped check
+  retains its entry. The outcome and first reason can match even
+  when a later check differs. See the [0.2.7 index](results/partup-0.2.7.csv).
 * OCCT uses adaptive Gauss–Kronrod volume integration, adaptive surface
   integration, a relative integration target of 1e-10 and the original
   Springcraft distance tolerance for classifications and ray queries.

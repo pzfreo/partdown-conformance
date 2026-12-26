@@ -81,3 +81,10 @@ for group in nine three; do
     cargo run --release --locked --example knurl -- "$work/$group" | cmp - "$d/knurl.csv"
 done
 ~~~
+
+## Nominal gear controls
+
+The [Partdown 2 section comparison](../../pilots/gear-profiles/README.md)
+checked the eight remaining gear IDs on the 16b827ee CLI. The exported
+sections differ from the specified weighted curves. The diagnostic
+programs contribute no benchmark marks.

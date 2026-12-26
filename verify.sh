@@ -13,12 +13,19 @@ cargo run --quiet --locked --release --example status >"$work/families.csv"
 cmp results/families.csv "$work/families.csv"
 cargo run --quiet --locked --release --example case_index >"$work/cases.csv"
 cmp results/cases.csv "$work/cases.csv"
+cargo run --quiet --locked --release --example publication >"$work/publication.md"
+cargo run --quiet --locked --release --example publication -- --cases | cmp - results/partup-0.2.7.csv
+sed -n '/^<!-- accounting -->$/,/^<!-- end accounting -->$/p' results/publication.md | sed '1d;$d' | cmp - "$work/publication.md"
 cargo run --quiet --locked --release --example release_review >"$work/releases.md"
 cmp results/releases.md "$work/releases.md"
 cargo run --quiet --locked --release --example reader_review >"$work/readers.md"
 cmp results/readers.md "$work/readers.md"
 cargo run --quiet --locked --release --example evidence_gaps >"$work/evidence-gaps.md"
 cmp results/evidence-gaps.md "$work/evidence-gaps.md"
+cargo run --quiet --locked --release --example evidence_gaps -- --families >"$work/evidence-families.md"
+cmp results/evidence-families.md "$work/evidence-families.md"
+cargo run --quiet --locked --release --example face_offsets >"$work/face-offsets.csv"
+cmp results/face-offsets.csv "$work/face-offsets.csv"
 cargo run --quiet --locked --release --example spheroid_mass >"$work/mass.csv"
 cmp results/pilot90/mass.csv "$work/mass.csv"
 cargo run --quiet --locked --release --example input_audit >"$work/input-audit.csv"
@@ -30,7 +37,7 @@ else
     diff --recursive --brief --no-dereference suite "$work/suite"
 fi
 test "$(find suite/cases -name index.json | wc -l)" -eq 5217
-test "$(find suite/cases -name '*.part' | wc -l)" -eq 20409
+test "$(find suite/cases -name '*.part' | wc -l)" -eq 20541
 echo "Matched the pinned Springcraft input set and all checked-in programs."
 cargo run --quiet --locked --release --example pilots_v3 -- "$work/v3" >"$work/pilot.ids"
 diff --recursive --brief --no-dereference pilots/v3/chamfers "$work/v3/chamfers"
@@ -40,3 +47,7 @@ tail -n +2 pilots/v3/outcomes.csv | cut -d, -f1 | sort >"$work/recorded.ids"
 sort "$work/pilot.ids" | cmp - "$work/recorded.ids"
 test "$(wc -l <"$work/pilot.ids")" -eq 27
 echo "Matched the 27 separate Partdown 3 pilot programs."
+cargo run --quiet --locked --release --example pilots_v3 -- "$work/remaining" --remaining-shells >"$work/shells.ids"
+cmp results/round124/selection.ids "$work/shells.ids"
+diff --recursive --brief --no-dereference pilots/v3/remaining "$work/remaining"
+echo "Matched the five additional canonical Partdown 3 shell programs."

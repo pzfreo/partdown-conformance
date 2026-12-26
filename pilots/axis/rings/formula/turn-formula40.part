@@ -1,0 +1,6 @@
+partdown 2
+part "Regular turn formula40" {
+  let profile = formula(radius, is: spline(plot(a, from: 0 deg, to: 351 deg, count: 40, at: [2.4 + radius * cos(a), radius * sin(a)])))
+  sketch lower on place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0]) { outline = profile(2.4897402838292817) }
+  stock = revolve(lower, axis: y, at: 0, angle: -90 deg)
+}
