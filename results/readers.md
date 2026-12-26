@@ -8,7 +8,7 @@ Each row uses the [current primary record](cases.csv) and its paired replay. The
 | B - No public evidence either way | fail | fail | None | 23 |
 | PartUp issue | fail | fail | Reason | 1 |
 | Under review | fail | fail | Reason | 13 |
-| Under review | fail | pass | Mark | 54 |
+| Under review | fail | pass | Mark | 47 |
 | Under review | fail | timeout | Mark | 10 |
 | Under review | timeout | timeout | Reason | 6 |
 
@@ -89,16 +89,9 @@ Difference lists the first discrepancy in mark, headline reason or check verdict
 | [projections-b34af6d3cf1c35e4](round116/../projections.md) | Under review | fail | pass | Mark | [Both reasons and hashes](round116/retest/comparison.json) |
 | [projections-c062358650649f6f](round116/../projections.md) | Under review | fail | pass | Mark | [Both reasons and hashes](round116/retest/comparison.json) |
 | [random-chains-0e59080274b93a96](round8/../chain-points.md) | Under review | fail | pass | Mark | [Both reasons and hashes](round8/comparison.json) |
-| [sections-3532cc050979c86e](round116/../sections.md) | Under review | fail | pass | Mark | [Both reasons and hashes](round116/curved/comparison.json) |
-| [sections-b1a3297796712c62](round116/../sections.md) | Under review | fail | pass | Mark | [Both reasons and hashes](round116/curved/comparison.json) |
-| [sections-fdc8acac903e1b16](round116/../sections.md) | Under review | fail | pass | Mark | [Both reasons and hashes](round116/curved/comparison.json) |
-| [sections-ffb87920189c0f02](pilot116/../sections.md) | Under review | fail | pass | Mark | [Both reasons and hashes](pilot116/sections/comparison.json) |
 | [sections-in-a-face-33a86ccb7a51d944](pilot120/../sections.md) | Under review | fail | pass | Mark | [Both reasons and hashes](pilot120/sections/comparison.json) |
 | [sections-in-a-face-750ab42c0e05aa56](pilot120/../sections.md) | Under review | fail | pass | Mark | [Both reasons and hashes](pilot120/sections/comparison.json) |
 | [sections-in-a-face-a80e9f9f6026bab0](pilot120/../sections.md) | Under review | fail | pass | Mark | [Both reasons and hashes](pilot120/sections/comparison.json) |
-| [sections-near-a-crest-00ef5b45f0dfbddc](pilot120/../sections.md) | Under review | fail | pass | Mark | [Both reasons and hashes](pilot120/curved/comparison.json) |
-| [sections-near-a-crest-d72e59a0d3f41afe](pilot120/../sections.md) | Under review | fail | pass | Mark | [Both reasons and hashes](pilot120/curved/comparison.json) |
-| [sections-near-a-crest-e44a394ef1f69530](pilot120/../sections.md) | Under review | fail | pass | Mark | [Both reasons and hashes](pilot120/curved/comparison.json) |
 | [sections-through-a-cylinders-axis-49b119fb286fee76](pilot120/../sections.md) | Under review | fail | pass | Mark | [Both reasons and hashes](pilot120/sections/comparison.json) |
 | [sections-through-a-cylinders-axis-c3db41fb4403af02](pilot120/../sections.md) | Under review | fail | pass | Mark | [Both reasons and hashes](pilot120/sections/comparison.json) |
 | [sections-through-a-cylinders-axis-f0ecc24dce60369a](pilot120/../sections.md) | Under review | fail | pass | Mark | [Both reasons and hashes](pilot120/sections/comparison.json) |

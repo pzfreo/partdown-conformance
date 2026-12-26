@@ -824,7 +824,12 @@ impl Kernel for Compiler {
                 t / 10.0
             ));
         }
-        s.export.drawing(self.drawings, t)?.section_lines(o, n)
+        let drawing = s.export.drawing(self.drawings, t)?;
+        if let Some((line, audit)) = drawing.radial_section(o, n, t) {
+            s.record("_radial_section", audit);
+            return Ok(vec![line]);
+        }
+        drawing.section_lines(o, n)
     }
     fn project(&mut self, s: &Solid, d: Point, t: f64) -> R<brep_protocol::Projection> {
         if self.drawings

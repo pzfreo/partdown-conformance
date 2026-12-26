@@ -1,5 +1,27 @@
 # Handover
 
+## Trimmed ray sections, 26 December 2026 UTC
+
+[All 17 section measurements](pilots/ray-sections/README.md) passed B35
+on PartUp 0.2.5 and Quiddity 0.7.3. The worker queries actual trimmed
+STEP crossings in the section plane. The surface radii bound sampling
+error only. The 9 pilots matched their repeat settings across the four
+batch runs, which included 8 additional IDs. Source and STEP hashes
+matched. Recordings are target/radial-{pilot,pilot116,round116,pilot120,round120}.
+Seven prior disagreements remain in the earlier HLR and OCCT records.
+No new language evidence, compiler attribution, full run, CI or push.
+Offline verification passed 73 tests with two ignored and reproduced
+all 20,157 corpus files and the 27 separate Partdown 3 probes.
+
+Mixed totals are 3,488 passes (66.86%), 94 PartUp issues, 1,556 B,
+three pending measurements and 76 under review. Raw marks are 3,488
+passes, 95 failures, 1,543 unsupported, 85 refusals and six timeouts.
+265 families pass every case. The remaining nine sections are six
+coplanar cuts (four box faces and two ledges) and three axial cylinders.
+Investigate Quiddity edge measurements on the saved exports before any
+expansion. A ledge can include an internal edge and the cylinder seam
+can lie in the plane. Neither belongs in a section twice.
+
 ## Sphere display completion, 26 December 2026 UTC
 
 All 28 displays now pass B42. The [sphere audit](pilots/displays/README.md#sphere-displays)

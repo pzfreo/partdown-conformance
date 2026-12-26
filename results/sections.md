@@ -1,5 +1,9 @@
 # Section measurements, 26 December 2026 UTC
 
+All 30 ordinary sections and four near-crest cuts passed. The [trimmed-ray review](../pilots/ray-sections/README.md) added 17 passes, resolving seven earlier reader disagreements and ten pending measurements. Six reader disagreements remain across coincident faces and axial cuts. Three more coincident faces await measurement.
+
+## Original Quiddity HLR measurements
+
 The Partdown 2 stock builds use PartUp 0.2.5. The unchanged Springcraft
 3.1.1 B35 judge assessed Quiddity 0.7.3 on 30 IDs. Nine oblique box
 cuts and eight torus cuts passed at 1e-7. OCCT 7.8.1 passed all

@@ -395,6 +395,121 @@ impl Export {
     }
 }
 impl Drawing<'_> {
+    // Sample only a single convex curved face with no other face in
+    // the cutting plane. Every vertex must be a trimmed STEP crossing.
+    pub fn radial_section(
+        &self,
+        o: Point,
+        n: Point,
+        tolerance: f64,
+    ) -> Option<(Vec<Point>, serde_json::Value)> {
+        use quiddity::kernel::geom::{Surface, add, cross, default_x_axis, dot, scale, unit};
+        use std::f64::consts::TAU;
+        let p = self.0;
+        if p.solids.len() != 1 || !p.solid_is_valid(0) || !p.solid_is_geometrically_valid(0) {
+            return None;
+        }
+        let plane = hlr::Plane::new(o, n)?;
+        let n = plane.normal;
+        let (face, center, radius, c) = match p.faces.as_slice() {
+            [f] => {
+                let Surface::Sphere { frame, radius } = &f.surface else {
+                    return None;
+                };
+                (
+                    0,
+                    add(frame.origin, scale(n, -plane.distance(frame.origin))),
+                    *radius,
+                    1.,
+                )
+            }
+            [_, _, _] => {
+                let i = p
+                    .faces
+                    .iter()
+                    .position(|f| matches!(f.surface, Surface::Cylinder { .. }))?;
+                let Surface::Cylinder { frame, radius } = &p.faces[i].surface else {
+                    return None;
+                };
+                let cos = dot(n, frame.z);
+                if cos.abs() < 1e-6 {
+                    return None;
+                }
+                let mut sides = [false; 2];
+                for (j, f) in p.faces.iter().enumerate() {
+                    if j == i {
+                        continue;
+                    }
+                    if !matches!(f.surface, Surface::Plane { .. }) {
+                        return None;
+                    }
+                    let (lo, hi) = p.face_projection_bounds(j, n)?;
+                    let h = dot(n, o);
+                    if hi < h - super::TOLERANCE {
+                        sides[0] = true;
+                    }
+                    if lo > h + super::TOLERANCE {
+                        sides[1] = true;
+                    }
+                }
+                if sides != [true, true] {
+                    return None;
+                }
+                (
+                    i,
+                    add(
+                        frame.origin,
+                        scale(frame.z, -plane.distance(frame.origin) / cos),
+                    ),
+                    *radius,
+                    cos.abs(),
+                )
+            }
+            _ => return None,
+        };
+        let reader = Classifier::new(p);
+        if !matches!(reader.classify(center), State::In) {
+            return None;
+        }
+        // The ellipse has semiaxes at most R/c and eccentric angle
+        // changes at most 1/c times the change of ray azimuth. Hence
+        // linear interpolation errs by at most R * step² / (8 c³).
+        let mut count = 128;
+        let bound = loop {
+            let b = radius * (TAU / count as f64).powi(2) / (8. * c.powi(3));
+            if b <= tolerance / 10. {
+                break b;
+            }
+            if count >= 16384 {
+                return None;
+            }
+            count *= 2;
+        };
+        let x = default_x_axis(n);
+        let y = cross(n, x);
+        let mut line = Vec::with_capacity(count + 1);
+        for j in 0..count {
+            let (s, a) = (TAU * j as f64 / count as f64).sin_cos();
+            let dir = unit(add(scale(x, a), scale(y, s)))?;
+            let hits = reader.rays().trimmed_hits(center, dir, f64::INFINITY)?;
+            let [hit] = hits.as_slice() else {
+                return None;
+            };
+            if hit.face != face || !hit.t.is_finite() || hit.t <= 0. {
+                return None;
+            }
+            let q = add(center, scale(dir, hit.t));
+            if plane.distance(q).abs() > super::TOLERANCE {
+                return None;
+            }
+            line.push(q);
+        }
+        line.push(line[0]);
+        Some((
+            line,
+            serde_json::json!({"origin":o,"normal":n,"center":center,"radius":radius,"cosine":c,"rays":count,"bound":bound}),
+        ))
+    }
     pub fn section_lines(&self, o: Point, n: Point) -> R<Vec<Vec<Point>>> {
         let plane =
             hlr::Plane::new(o, n).ok_or_else(|| Refusal::failed("invalid section plane"))?;

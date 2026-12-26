@@ -28,7 +28,9 @@ fn reviewed_outcomes_match_original_reports() {
         };
         let selection = fs::read_to_string(selection).unwrap();
         let mut latest = BTreeMap::new();
-        for kind in ["retest", "sections", "curved", "assembly", "spheres"] {
+        for kind in [
+            "retest", "sections", "curved", "assembly", "spheres", "radial",
+        ] {
             let retry = dir.join(kind);
             if !retry.join("record.json").exists() {
                 continue;
@@ -40,7 +42,13 @@ fn reviewed_outcomes_match_original_reports() {
             assert_eq!(repeated_cases.len(), repeated_ids.lines().count());
             for (id, row) in repeated_ids.lines().zip(repeated_cases) {
                 assert_eq!(id, row["id"]);
-                assert!(latest.insert(id.to_string(), row.clone()).is_none());
+                if let Some(previous) = latest.insert(id.to_string(), row.clone()) {
+                    assert_eq!(kind, "radial");
+                    assert_eq!(previous["a"], row["a"]);
+                    assert_eq!(previous["test"], row["test"]);
+                    assert_eq!(previous["outcome"], "fail");
+                    assert_eq!(row["outcome"], "pass");
+                }
             }
         }
         let data = fs::read(dir.join("record.json")).unwrap();
@@ -2766,7 +2774,17 @@ fn section_controls_match_recorded_export_hashes_and_judge_closure() {
             }
             _ => panic!("unexpected section {id}"),
         }
-        assert_eq!(fields[3], "fail");
+        let path = if let Some(group) = path.strip_suffix("radial/") {
+            assert_eq!(fields[3], "pass");
+            if group == "pilot116/" {
+                format!("{group}sections/")
+            } else {
+                format!("{group}curved/")
+            }
+        } else {
+            assert_eq!(fields[3], "fail");
+            path.to_owned()
+        };
         let pairs: serde_json::Value =
             serde_json::from_slice(&fs::read(format!("results/{path}comparison.json")).unwrap())
                 .unwrap();
@@ -2926,4 +2944,65 @@ fn sphere_display_retests_check_convergence_and_sampled_deflection() {
     }
     assert!(verified.is_empty() && retry.is_empty());
     assert_eq!(repeats, 3);
+}
+
+#[test]
+fn radial_sections_retain_step_identity_and_chord_bound() {
+    let audit: serde_json::Value =
+        serde_json::from_str(include_str!("../pilots/ray-sections/sampling.json")).unwrap();
+    let mut ids = BTreeSet::new();
+    let check = |c: &serde_json::Value| {
+        assert_eq!(c["result"], "1e-7");
+        let checks = c["checks"].as_array().unwrap();
+        assert_eq!(checks.len(), 3);
+        assert!(
+            checks
+                .iter()
+                .all(|q| q["clause"] == "B35" && q["ok"] == true)
+        );
+    };
+    for group in ["pilot116", "round116", "pilot120", "round120"] {
+        let report: serde_json::Value = serde_json::from_slice(
+            &fs::read(format!("results/{group}/radial/record.json")).unwrap(),
+        )
+        .unwrap();
+        for c in report["cases"].as_array().unwrap() {
+            check(c);
+            let id = c["id"].as_str().unwrap();
+            assert!(ids.insert(id.to_owned()));
+            let hash = audit[id]["step_sha256"].as_str().unwrap();
+            assert!(
+                include_str!("../results/measurement-inputs.csv")
+                    .lines()
+                    .any(|r| r.starts_with(&format!("{id},a,")) && r.ends_with(hash))
+            );
+            let r = &audit[id]["sampling"];
+            let angle = std::f64::consts::TAU / r["rays"].as_f64().unwrap();
+            let bound = r["radius"].as_f64().unwrap() * angle.powi(2)
+                / (8. * r["cosine"].as_f64().unwrap().powi(3));
+            assert!(
+                bound > 0.
+                    && bound <= 0.001
+                    && (bound - r["bound"].as_f64().unwrap()).abs() < 1e-15
+            );
+        }
+    }
+    assert_eq!(ids.len(), 17);
+    let pilot: serde_json::Value =
+        serde_json::from_str(include_str!("../pilots/ray-sections/record.json")).unwrap();
+    let cases = pilot["cases"].as_array().unwrap();
+    assert_eq!(cases.len(), 9);
+    for (id, c) in include_str!("../pilots/ray-sections/selection.ids")
+        .lines()
+        .zip(cases)
+    {
+        assert_eq!(c["id"], id);
+        check(c);
+        assert!(ids.remove(id));
+    }
+    assert!(
+        ids.iter()
+            .map(String::as_str)
+            .eq(include_str!("../pilots/ray-sections/expansion.ids").lines())
+    );
 }

@@ -37,6 +37,8 @@ fn main() {
             "normal queries enabled"
         } else if record.contains("/assembly/") {
             "interference enabled"
+        } else if record.contains("/radial/") {
+            "trimmed ray sections"
         } else if record.contains("/sections/") || record.contains("/curved/") {
             "section enabled"
         } else if record.contains("117/spheres/") {
