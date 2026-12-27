@@ -1,6 +1,7 @@
-"""Audit emitted programs and reconcile a public-syntax rerun with the original 0.2.12 reports."""
+"""Audit emitted programs and reconcile targeted reruns with previous Springcraft records."""
 import argparse
 import csv
+import hashlib
 import json
 import re
 from collections import Counter, defaultdict
@@ -209,6 +210,123 @@ def reconcile(previous, before, after, original, runs):
     write_results(list(rows.values()))
 
 
+def release_selection(rows):
+    """Keep passing controls, replacing lost ones from unrepresented families."""
+    controls = {r['family']: k for k, r in rows.items()
+                if r['sample'] == '1' and r['outcome'] == 'pass'}
+    for k in sorted(rows, key=lambda key: hashlib.sha256(key.encode()).digest()):
+        if len(controls) == 200:
+            break
+        if rows[k]['outcome'] == 'pass':
+            controls.setdefault(rows[k]['family'], k)
+    assert len(controls) == 200
+    sample = set(controls.values())
+    misses = {k for k,r in rows.items() if r['outcome'] != 'pass' and not r['blocked']}
+    return sample, misses | sample
+
+
+def release_issue(row, reason):
+    """Match only confirmed diagnostics, even if the previous release stopped earlier."""
+    if not reason:
+        return ''
+    if diagnostic(reason) == diagnostic(row['detail']) and row['issue']:
+        return row['issue']
+    for family, message, number in (
+        ('fillet-spline-walls-at-a-sharp-corner', 'a rolling-ball fillet along a chain', '171'),
+        ('fillet-spline-walls-chamfer-two', 'a chamfer along a curved edge', '173'),
+        ('chamfer-spline-against-spline', 'first face must lie beside', '99'),
+    ):
+        if row['family'] == family and message in reason:
+            return number
+    if (row['id'] in {'spheroids-bd46f6929f7eb475', 'spheroids-7f3ba94be87361ea'}
+            and 'STEP mass unavailable' in reason):
+        return '200'
+    if row['family'] == 'lofts-equal-sections' and 'loft ∪ box through STEP' in reason:
+        return '149'
+    if row['family'] == 'fillet-elliptic-foot-and-hole' and 'sections do not fit within' in reason:
+        return '198'
+    if row['family'] == 'random-chains' and re.search(
+            r'/b[0-9-]*\.part:\d+:\d+: solid\d+: boolean removed all material', reason):
+        return '199'
+    return ''
+
+
+def release_check(previous, version, runs):
+    with previous.open() as source:
+        rows = {r['id']: r for r in csv.DictReader(source)}
+    assert len(rows) == 5217
+    sample, required = release_selection(rows)
+    if not runs:
+        print(*sorted(required), sep='\n')
+        return
+    from release import read_run, detail
+    allowed = evidence()
+    seen = set()
+    for folder in runs:
+        marks = read_run(folder, version)
+        assert len(marks) == len((folder/'order.ids').read_text().splitlines())
+        assert not seen.intersection(marks)
+        seen.update(marks)
+        used = set()
+        inferred = set()
+        for key, path in recording(folder):
+            src = audit_file(path, allowed)
+            if path.name == 'input.part':
+                used.add(key)
+            if ('outside: true' in src or '&' in src or 'plot(' in src
+                    or re.search(r'import\("[^"]+\.part"\)', src)):
+                inferred.add(key)
+        replay = folder.with_name(folder.name + '-occt')/'comparison.json'
+        reviews = {r['id']:r for r in json.loads(replay.read_bytes())['cases']} if replay.exists() else {}
+        for i, (key, mark) in enumerate(marks.items()):
+            row = rows[key]
+            outcome = mark['outcome']
+            if outcome == 'pass' and key not in used:
+                raise ValueError(f'No program for {key}')
+            reason = '' if outcome == 'pass' else detail(mark)
+            if outcome == 'fail' and mark.get('why'):
+                reason = mark['why']
+            issue = release_issue(row, reason)
+            row.update(previous_outcome=row['outcome'], previous_result=row['result'],
+                       previous_build=row['build'], previous_language=row['language'],
+                       build=version, run=folder.name, outcome=outcome, result=mark.get('result',''),
+                       issue=issue, detail=reason, replay_of='', occt='', occt_detail='', step_sha256='')
+            if key in inferred:
+                row['category'] = 'inferred'
+            if outcome not in ('fail', 'timeout'):
+                continue
+            if key not in reviews:
+                first, = folder.glob(f'session-1/*/{i:05d}/0001/input.part')
+                assert outcome == 'timeout' and not first.with_name('output.step').exists()
+                assert not first.with_name('stderr.txt').exists()
+                row['occt_detail'] = 'First build timed out without a STEP export. No replay possible.'
+                continue
+            review = reviews.pop(key)
+            assert review['quiddity']['outcome'] == outcome
+            other = review['occt']
+            row.update(replay_of=folder.name, occt=other['outcome'] + '/' + str(other['result']),
+                       occt_detail=other['why'], step_sha256=' '.join(
+                           k + '=' + v['sha256'] for k,v in review['exports'].items()))
+        assert not reviews
+    broken = {rows[k]['family'] for k in sample if rows[k]['outcome'] != 'pass'}
+    assert seen == required | {k for k,r in rows.items() if r['family'] in broken}
+    for key,row in rows.items():
+        row['sample'] = int(key in sample)
+        if 'previous_extensions' in row:
+            row['extensions_before_audit'] = row.pop('previous_extensions')
+        if key not in seen:
+            row.update(previous_outcome=row['outcome'], previous_result=row['result'],
+                       previous_build=row['build'], previous_language=row['language'])
+    print('Retested', len(seen), 'broken families', sorted(broken))
+    print('Changes', Counter((rows[k]['previous_outcome'], rows[k]['outcome']) for k in seen))
+    print('Provisional passes by build and category',
+          Counter((r['build'],r['category']) for r in rows.values() if r['outcome']=='pass'))
+    with open('results/provisional.csv', 'w') as out:
+        writer = csv.DictWriter(out, fieldnames=list(next(iter(rows.values()))), lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(rows.values())
+
+
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     modes = cli.add_subparsers(dest='mode', required=True)
@@ -217,8 +335,14 @@ if __name__ == '__main__':
     for arg in ['previous','before','after','original']:
         merge.add_argument(arg, type=Path)
     merge.add_argument('runs', nargs='+', type=Path)
+    check = modes.add_parser('release')
+    check.add_argument('previous', type=Path)
+    check.add_argument('version')
+    check.add_argument('runs', nargs='*', type=Path)
     args = cli.parse_args()
-    if args.mode == 'check':
+    if args.mode == 'release':
+        release_check(args.previous, args.version, args.runs)
+    elif args.mode == 'check':
         audit_tree(args.root)
     else:
         reconcile(args.previous, args.before, args.after, args.original, args.runs)

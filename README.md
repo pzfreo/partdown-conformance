@@ -1,37 +1,46 @@
 # Partdown conformance
 
-**Provisional Springcraft result on PartUp 0.2.12 with Quiddity**
+## PartUp 0.2.14 release check
 
-**2,167 of 5,217 passed** (41.54%). This comprises 1,700 Partdown 2,
-zero Partdown 3 and 467 inferred Partdown 2 passes. The [case ledger](results/provisional.csv) records
-1,577 refusals, 1,461 unsupported cases, four failures and eight timeouts.
-No counted pass uses any of the four excluded forms.
+**2,385 of 2,472 selected Springcraft cases passed.** All 200 passing
+controls held and 2,185 of 2,272 previous non-passes now pass. This targeted
+check covers the cases with complete programs and a fixed sample of passes.
+It provides no new full-suite score.
 
-OCCT passed three centroid timeouts and timed out on four cases where
-Quiddity could not classify a point. Both readers timed out on three
-volume checks. One sweep had no saved STEP. Another replay crashed when
-it reached a second request missing from the timed-out recording.
-All twelve primary marks stand.
+| Selected cases | Count |
+| --- | ---: |
+| Partdown 2 passes | 160 |
+| Partdown 3 passes | 0 |
+| Inferred Partdown 2 passes | 2,225 |
+| Unsupported | 63 |
+| Failed | 22 |
+| Timed out | 2 |
 
-The [original compiler run](https://github.com/pzfreo/partdown-conformance/blob/3ecb3f5a11459d90823123ae3916851ae5e0f974/results/provisional.csv)
-included 2,513 passes using two-solid `union`, `difference` or `intersection`.
-A total of 27 used `*` between sketch shapes, including 19 of the same cases.
-Of those 2,521 distinct passes, 317 passed again with public syntax and
-2,204 lost credit. The other 1,850 passes were unaffected by the exclusions.
-The original total is withdrawn.
+Of the passes, 2,368 met the 1e-7 checks and 17 were refusals Springcraft
+requires or allows. The [case ledger](results/provisional.csv) identifies
+the build and batch for each ID. Filter `build` to `0.2.14` for these results.
+The other 2,745 rows retain their 0.2.12 marks. The historical
+`extensions_before_audit` field describes the original compiler run only.
+No counted program uses two-solid `union`, `difference`, `intersection` or
+sketch products with `*`.
 
-The largest obstacle is [PartUp #193](https://github.com/pzfreo/partup/issues/193).
-PartUp rejects an imported addition when the stock already exists.
-[PartUp #194](https://github.com/pzfreo/partup/issues/194) covers cuts where
-the tool misses the stock. The harness never substitutes the expected
-geometry when an operation is refused.
+Of the 2,190 complete cases previously affected by [additive imports](https://github.com/pzfreo/partup/issues/193),
+2,169 passed. Of the 320 affected by [missed cuts](https://github.com/pzfreo/partup/issues/194),
+316 passed. These groups overlap. Both [dependency limit cases](https://github.com/pzfreo/partup/issues/195)
+and all nine [tangent cavities](https://github.com/pzfreo/partup/issues/113) passed.
+The remaining issues include [elliptical fillets](https://github.com/pzfreo/partup/issues/198),
+[empty sibling results](https://github.com/pzfreo/partup/issues/199) and
+[coincident spheroid exports](https://github.com/pzfreo/partup/issues/200).
 
-We reran 2,584 distinct IDs on the same PartUp release. The export changed
-for 2,496 IDs and 88 more changed only in later judge requests. We checked
-the recorded programs for the other 2,633 IDs before carrying them forward.
-The CSV's `previous_extensions` field describes the original programs only.
-The `issue` field can contain several space-separated numbers when different
-requests on one case reproduced different problems.
+Quiddity supplied the primary marks. On the 24 failures and timeouts,
+OCCT passed eight, failed five and timed out on eleven. The two readers
+failed the same three loft cases for different reasons. One sweep timed
+out at different volume queries. OCCT ran at lower scheduling priority
+alongside the main check, so its timeouts cannot establish a compiler fault.
+The primary marks stand.
+
+The [previous syntax audit](https://github.com/pzfreo/partdown-conformance/tree/233795abb7d688eed469d81f19394525a1b10828)
+explains why the extension-dependent compiler total was withdrawn.
 
 ## What gets compiled
 
@@ -136,9 +145,9 @@ produces a Partdown 2 program with any required siblings and invokes the normal
 module](worker/measure.rs) uses Quiddity 0.7.3 on that export alone.
 The unmodified Springcraft 3.1.1 runner awards the verdicts.
 
-The original compiler run used [PartUp 0.2.12](https://github.com/pzfreo/partup/tree/ef222620047c1a018a37cc80d388e647e1e7d84e)
-and [conformance revision aa0cc9d05](https://github.com/pzfreo/partdown-conformance/tree/aa0cc9d0515eda2bf9014ae3c3422ba5d8b3d412).
-The corrected rerun uses this revision of the translator and the same compiler.
+This check used [PartUp 0.2.14](https://github.com/pzfreo/partup/tree/99730bbf8c6582e8722b20e01cba9f0f4ea74ce1)
+and [conformance revision 233795abb](https://github.com/pzfreo/partdown-conformance/tree/233795abb7d688eed469d81f19394525a1b10828).
+The [handover](HANDOVER.md) records the executable hashes.
 After preparing the upstream tree and NIST inputs above, set `PARTUP`
 to the absolute path of the compiler executable. Use the `adapter-v2`
 feature and the release flags below. The example runs the nine cases in
@@ -155,9 +164,15 @@ target/release/partdown-corpus run pilot.ids target/replay "${flags[@]}" --repla
 
 For a different selection, supply one case ID per line. The `run` column
 in [the results CSV](results/provisional.csv) identifies the source of each mark.
-The four `run` shards cover the first translation change. The `sketch`
-run covers 30 cases and supersedes 19 overlapping results. The `test` and `rest`
-shards supply untouched cases from the original run. To regenerate the corresponding Partdown
+The `check14-` batches contain the release check. To reproduce its ID list,
+save the previous ledger and run the selector from the repository root.
+
+~~~sh
+git show 233795abb:results/provisional.csv > target/previous.csv
+python3 results/public_syntax.py release target/previous.csv 0.2.14 > target/selected.ids
+~~~
+
+To regenerate the corresponding Partdown
 programs for a selection, use
 `cargo run --locked --release --features adapter-v2 -- export pilot.ids target/selected`.
 
