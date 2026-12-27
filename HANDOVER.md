@@ -1,38 +1,27 @@
-# Springcraft 3.1.1 · release work
-PartUp 0.2.9 only until Paul names another release. Linux x86-64, default features, cargo build --release --locked.
-Commit faf429f934e9eb31b754502378f3c8036a895d45
-Executable SHA-256 e009f9d5babd4ea5831d47f2c18e804052572f01de37ba2d00e4cf0241c56381
-Upstream a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269, seed 1, NIST included, Quiddity 0.7.3.
-Frozen 0.2.7 remains 3,770/5,217. Keep that archive intact.
-Single full run on 0.2.9 · 3,960/5,217 (3,909 v2, 0 v3-only, 51 inferred), 27 fail, 1 refused, 1,227 unsupported, 2 timeout.
-See results/provisional.csv for each build and evidence/operations.csv for the operation review.
-Paul cleared phone #180 and closed-shell placement. Count closed shells as inferred.
-All other exclusions in AGENTS.md continue. Never enable --pilot-batch-drill.
-Use python3 results/release.py for the release subset. 200 IDs span 200 of 327 passing families.
-Run expand RUN_DIR for additional family IDs. The 199 complete frozen misses include 147 previous follow-ups.
-Use cargo build --release --locked --bins --features inferred for the v2+3 worker and exporter.
-Default features preserve the frozen v2 serializer. Export into a fresh directory for byte comparisons.
-Run python3 results/release.py changed OLD_DIR NEW_DIR for a translator change.
+# Springcraft 3.1.1 · PartUp 0.2.12
+Paul requested the latest release. Pin v0.2.12 until he names a successor.
+PartUp ef222620047c1a018a37cc80d388e647e1e7d84e, Linux x86-64, default cargo build --release --locked --bin partup.
+Executable SHA-256 773d90cf7931d6dcb36dabdaf41ea15cb9454bf79c6878acf14ea2bb8d7df0aa
+Conformance aa0cc9d0515eda2bf9014ae3c3422ba5d8b3d412, upstream a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269.
+Seed 1 including NIST. Quiddity 0.7.3. Unchanged judge, 60 s, 1e-7. No drill pilot.
+Build with cargo build --locked --release --bins --features adapter-v2 for this run.
+CLI SHA-256 3ed20fed5e1eb9eb3232e4e9d08a46468441bc2c2c88a7b9727140a4fe6f3271
+Worker SHA-256 d99eb7c425f4765fbce04d515a465aeadd4cc710eb7c993de51f08ca2256a146
 Use --cylinder --normals --closest --curvature --step-input --screw --sweep --sweep-path --drawings --interference.
-For incremental runs use one thread to preserve failure-only OCCT replay.
-Merge judge directories oldest first with python3 results/release.py merge INFERRED_IDS RUN_DIR ...
-OCCT diagnoses failures only. Its marks never replace Quiddity results.
-Full run completed once with four workers. Do not repeat. See full_outcome and full_result in the CSV.
-Report SHA-256 c850457d0e389d488b74d7b67eee765dd3e7a2ce3bcc0d78185ddd2cd5ae3d9c
-Worker SHA-256 f390a673e1977ba0f0424772235327a0feb029946c07e1b7e482269e9f079e56
-CLI harness SHA-256 7b259b74b3e018dcb2fad15ea106fd3eb8f519aef863a55ef4e7a4a51d7f4627
-Open PartUp issues by missing cases: #114 (24), #113 (6), #171 and #173 (4 each), #174 and #178 (3 each), #169 (1).
-Closed issues still relevant on 0.2.9: #99 (82), #109 (64), #170 (10), #149 (3). All eleven updated.
-Loop 5 parallelised long spline quadrature without reordering sums. Four affected cases passed at 1e-7.
-All 22 prior completed mass readings matched exactly. Both full-run timeouts recovered in parallelrun.
-Worker SHA-256 d9a98293b2844ee63b192ae95e7b27eb46b2410a3f61d9f021a1be65a18bf585
-Provisional 3,962/5,217 (3,911 v2, 0 v3-only, 51 inferred). +192 vs frozen, no losses. Do not publish as full.
-Loop 6 tested only the 470 changed v2 programs on 0.2.9. All unsupported before export. No score change.
-Use --features adapter-v2 for these probes. See PROVENANCE.md and evidence/operations.csv for inference.
-The inferred build uses v3 for 197 alternatives (51 passes). The other 273 now have v2 programs.
-After merge run python3 results/release.py adapter target/adapter/changed.ids target/adapter/{smoke6,extra6,rest6}
-The adapter columns retain the v2 diagnostics. 778 still blocked on syntax. No new issues filed.
-PARTUP=/path/to/partup cargo run --release --locked --example adapter_v2 -- NEW_DIR
-Three baseline controls pass and ten feature controls reject on 0.2.9. These do not score.
-Adapter worker SHA-256 d99eb7c425f4765fbce04d515a465aeadd4cc710eb7c993de51f08ca2256a146
-Adapter CLI SHA-256 3ed20fed5e1eb9eb3232e4e9d08a46468441bc2c2c88a7b9727140a4fe6f3271
+Full 0.2.12 run complete. Do not repeat. One primary mark per ID across eight disjoint single-worker reports.
+In target/r12 the test shards cover 477 complete misses, 200 fixed passes and 51 previous v3 passes.
+All 251 prior passes held. The rest shards cover the other 4,489. Source CSV order striped four ways per set.
+SHA-256 of target/r12/reports.sha256 is 9a0d79d5f5b3dc166ff31d77a38f130f09d4b1a1faa72aa76869b285e8800b07
+Rebuild ledger with python3 results/release.py release12 target/r12/previous.csv target/r12/{test,rest}{0..3}
+Previous CSV is results/provisional.csv at aa0cc9d05. Historical release.py modes are for 0.2.9.
+Provisional 4,371/5,217 (3,956 v2, 0 v3-only, 415 inferred v2). 837 unsupported, 8 fail, 1 timeout.
+Compared with 3,962 on 0.2.9 provisional, 413 gained and 4 lost. Frozen 0.2.7 remains 3,770.
+All 13 standalone examples/adapter_v2.rs controls passed outside the score.
+All 470 adapter cases use v2. See PROVENANCE.md and evidence/operations.csv. 778 still lack mappings.
+PartUp #171 and #173 cover four pocket cases each, #149 and #190 three each, #99 two seam picks.
+Only #190 newly filed. Added evidence to the other four closed threads. Seam behaviour inferred.
+Five turned spline chamfers have ambiguous B15 classifications. OCCT timed out on their volumes.
+One twisted sweep timed out in both readers during volume measurement after STEP export. OCCT never replaces primary marks.
+Review 46 unrecognised B18 diagnostics including three lost profile rejections. Keep the judge unchanged.
+Next release select all complete misses and the same sample from the CSV. Expand any broken families.
+Compare translator exports with python3 results/release.py changed OLD NEW. Rerun affected cases only.

@@ -51,10 +51,10 @@ def changed(old, new):
                 yield key
 
 
-def read_run(folder):
+def read_run(folder, version='0.2.9'):
     report = json.loads((folder/'report.json').read_bytes())
     assert report['suite'] == report['contract'] == '3.1.1'
-    assert report['kernel']['version'] == 'partup 0.2.9 / Quiddity 0.7.3'
+    assert report['kernel']['version'] == f'partup {version} / Quiddity 0.7.3'
     assert report['kernel']['name'].endswith(' / PartUp CLI / Quiddity')
     assert report['tolerance'] == 1e-7 and report['time_limit_ms'] == 60000
     assert 'difference_all' in report['unsupported']
@@ -183,6 +183,61 @@ def adapter(ids, folders):
     write_results(list(rows.values()))
 
 
+def release12(previous, folders):
+    """One primary mark per ID. All shards use the same adapter-v2 binary."""
+    with previous.open() as src:
+        rows = {r['id']: r for r in csv.DictReader(src)}
+    assert rows.keys() == inventory.keys()
+    seen = set()
+    summary = Counter()
+    # Direct CLI reproductions on 0.2.12. Only link the diagnostic actually reviewed.
+    findings = {
+        'delete-closing': ('closing a gap against an extrusion of an open curve', 190),
+        'lofts-equal-sections': ('loft ∪ box through STEP', 149),
+        'fillet-spline-walls-at-a-sharp-corner': ('a rolling-ball fillet along a chain', 171),
+        'fillet-spline-walls-chamfer-two': ('a chamfer along a curved edge', 173),
+        'chamfer-spline-against-spline': ('first face must lie beside', 99),
+    }
+    for folder in folders:
+        run = read_run(folder, '0.2.12')
+        assert not seen.intersection(run), 'duplicate primary marks'
+        seen.update(run)
+        replay = folder.with_name(folder.name + '-occt')/'comparison.json'
+        secondary = {r['id']:r for r in json.loads(replay.read_bytes())['cases']} if replay.exists() else {}
+        assert set(secondary) == {key for key, r in run.items() if r['outcome'] in ('fail', 'timeout')}
+        for key, mark in run.items():
+            row = rows[key]
+            assert row['build'] == '0.2.9'
+            outcome = mark['outcome']
+            result = mark.get('result', '')
+            detail_now = '' if outcome == 'pass' else detail(mark)
+            probe = bool(row.pop('adapter_run'))
+            row.pop('adapter_outcome')
+            row.pop('adapter_detail')
+            assert probe == (row['category'] == 'inferred')
+            summary[(row['outcome'], outcome)] += 1
+            message, number = findings.get(row['family'], ('', ''))
+            issue = number if message in detail_now else ''
+            row.update(previous_outcome=row['outcome'], previous_build=row['build'],
+                       previous_language=row['language'], run=folder.name, build='0.2.12',
+                       language='v2', full_outcome=outcome, full_result=result,
+                       outcome=outcome, result=result, issue=issue, detail=detail_now,
+                       blocked=row['blocked'] if outcome == 'unsupported' else '',
+                       replay_of='', occt='', occt_detail='', step_sha256='')
+            if key in secondary:
+                review = secondary[key]
+                assert review['quiddity']['outcome'] == outcome
+                other = review['occt']
+                hashes = ' '.join(k + '=' + v['sha256'] for k, v in review['exports'].items())
+                row.update(replay_of=folder.name, occt=other['outcome'] + '/' + str(other['result']),
+                           occt_detail=other['why'], step_sha256=hashes)
+    assert seen == inventory.keys()
+    assert sum(r['category'] == 'inferred' for r in rows.values()) == 470
+    assert sum(r['sample'] == '1' for r in rows.values()) == 200
+    print('Changes from 0.2.9', summary)
+    write_results(list(rows.values()))
+
+
 def write_results(rows):
     with open('results/provisional.csv', 'w') as out:
         writer = csv.DictWriter(out, fieldnames=list(rows[0]), lineterminator='\n')
@@ -202,6 +257,9 @@ if __name__ == '__main__' and len(sys.argv) > 1:
     elif mode == 'expand':
         for key in sorted(expansion(read_run(Path(args[0])))):
             print(key)
+    elif mode == 'release12':
+        previous, *folders = map(Path, args)
+        release12(previous, folders)
     elif mode == 'adapter':
         ids, *folders = map(Path, args)
         adapter(ids, folders)
@@ -227,4 +285,4 @@ if __name__ == '__main__' and len(sys.argv) > 1:
                         occt_detail=check['detail'], step_sha256=check['sha256'])
         merge(folders, set(ids.read_text().splitlines()), secondary)
     else:
-        raise SystemExit('expected changed OLD NEW, expand RUN, adapter CHANGED_IDS RUN... or merge INFERRED_IDS RUN...')
+        raise SystemExit('expected release12 PREVIOUS_CSV RUN..., changed OLD NEW, expand RUN, adapter CHANGED_IDS RUN... or merge INFERRED_IDS RUN...')
