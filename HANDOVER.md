@@ -30,3 +30,8 @@ OCCT on release029 agreed on 27 loft failures, differed on 4 clause sets and tim
 Public syntax missing for 1,051 cases. See blocked in the CSV. Sequential drill batches remain excluded.
 Open PartUp issues by missing cases: #114 (24), #113 (6), #171 and #173 (4 each), #174 and #178 (3 each), #169 (1).
 Closed issues still relevant on 0.2.9: #99 (82), #109 (64), #170 (10), #149 (3). All eleven updated.
+Loop 5 parallelised long spline quadrature without reordering sums. Four affected cases passed at 1e-7.
+All 22 prior completed mass readings matched exactly. Both full-run timeouts recovered in parallelrun.
+Worker SHA-256 d9a98293b2844ee63b192ae95e7b27eb46b2410a3f61d9f021a1be65a18bf585
+Provisional 3,962/5,217 (3,911 v2, 0 v3-only, 51 inferred). +192 vs frozen, no losses. Do not publish as full.
+Stop until new public evidence, a PartUp fix on an approved release or new instructions.

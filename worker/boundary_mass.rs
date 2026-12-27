@@ -66,26 +66,59 @@ fn quadrature(s: &NurbsSurface, n: usize) -> [f64; 14] {
     let vs = nodes(&s.knots_v, s.degree_v, c, d, n);
     let mut total = [0.; 14];
     let mut corr = [0.; 14];
-    for (u, wu) in nodes(&s.knots_u, s.degree_u, a, b, n.min(2)) {
-        for &(v, wv) in &vs {
-            let (x, du, dv) = s.value_and_partials(u, v);
-            let da = scale(cross(du, dv), wu * wv);
-            let flux = dot(x, da);
-            let mut t = [0.; 14];
-            t[0] = flux / 3.;
-            for k in 0..3 {
-                t[1 + k] = flux * x[k] / 4.;
-                t[11 + k] = da[k];
+    let us = nodes(&s.knots_u, s.degree_u, a, b, n.min(2));
+    let sample = |(u, wu): (f64, f64), (v, wv): (f64, f64)| {
+        let (x, du, dv) = s.value_and_partials(u, v);
+        let da = scale(cross(du, dv), wu * wv);
+        let flux = dot(x, da);
+        let mut t = [0.; 14];
+        t[0] = flux / 3.;
+        for k in 0..3 {
+            t[1 + k] = flux * x[k] / 4.;
+            t[11 + k] = da[k];
+        }
+        for (k, (i, j)) in PAIRS.into_iter().enumerate() {
+            t[4 + k] = flux * x[i] * x[j] / 5.;
+        }
+        t[10] = norm(da);
+        t
+    };
+    let mut accumulate = |t: [f64; 14]| {
+        for k in 0..14 {
+            let y = t[k] - corr[k];
+            let next = total[k] + y;
+            corr[k] = (next - total[k]) - y;
+            total[k] = next;
+        }
+    };
+    // Long degree-seven patches can exceed the volume query deadline.
+    // Evaluate independent samples concurrently, preserving the serial
+    // order of every compensated addition. Bound scratch space per batch.
+    if s.degree_u == 7 && s.control_points.len() >= 4096 && vs.len() <= 512 {
+        let mut buffer = vec![[0.; 14]; 65536];
+        for batch in us.chunks(65536 / vs.len().max(1)) {
+            let values = &mut buffer[..batch.len() * vs.len()];
+            std::thread::scope(|scope| {
+                let rows = batch.len().div_ceil(4);
+                for (out, points) in values.chunks_mut(rows * vs.len().max(1)).zip(batch.chunks(rows)) {
+                    let vs = &vs;
+                    scope.spawn(move || {
+                        for (row, &u) in out.chunks_mut(vs.len()).zip(points) {
+                            for (slot, &v) in row.iter_mut().zip(vs) {
+                                *slot = sample(u, v);
+                            }
+                        }
+                    });
+                }
+            });
+            for &t in values.iter() {
+                accumulate(t);
             }
-            for (k, (i, j)) in PAIRS.into_iter().enumerate() {
-                t[4 + k] = flux * x[i] * x[j] / 5.;
-            }
-            t[10] = norm(da);
-            for k in 0..14 {
-                let y = t[k] - corr[k];
-                let next = total[k] + y;
-                corr[k] = (next - total[k]) - y;
-                total[k] = next;
+        }
+    } else {
+        for u in us {
+            for &v in &vs {
+                accumulate(sample(u, v));
             }
         }
     }
