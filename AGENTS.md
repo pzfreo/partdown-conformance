@@ -7,7 +7,7 @@
 
 ## Paul’s approved workflow (supersedes older process notes)
 
-Pin PartUp 0.2.14 until Paul names a successor. Record commit and executable
+Pin PartUp 0.2.15 until Paul names a successor. Record commit and executable
 SHA-256. On each release run every complete non-pass and a fixed sample
 of 200 passes across families. Expand any broken sample to its full family.
 Prefer v2, count v3 where v2 lacks a form. Combinations of individually

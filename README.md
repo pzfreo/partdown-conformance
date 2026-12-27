@@ -1,65 +1,54 @@
 # Partdown conformance
 
-## Public evidence follow-up on PartUp 0.2.14
+## Current score · PartUp 0.2.15
 
-**15 new passes from 16 changed cases.** The [public design and STEP
-checks](PROVENANCE.md#axis-scaling-and-remaining-operations) support different
-scale factors along the three axes. The translator now applies them in a
-single placed import. All 15 passes are inferred Partdown 2 at 1e-7.
-Quiddity could not classify a point in the remaining case. OCCT passed
-the same exports. The primary failure stands.
+**4,373 of 5,217 Springcraft 3.1.1 cases passed (83.82%).** The full run on
+27 December 2026 used one [PartUp release](https://github.com/pzfreo/partup/tree/e95a55217753cea9283fd0d5d59071102b8b4f24)
+with default features and no PartUp extensions. Every ID appears exactly
+once in the [results CSV](results/provisional.csv). The judge, reference
+answers, 1e-7 tolerance and 60-second limit are unchanged.
 
-Across the two targeted checks on 0.2.14, **2,400 of 2,488 tested IDs passed**
-provisionally (160 v2, 0 v3, 2,240 inferred). The ledger retains 2,729
-earlier marks on 0.2.12. No full-suite score is claimed.
-
-Of 850 outstanding IDs, 88 have programs (63 unsupported, 23 failed,
-2 timed out). The other 762 need [operation evidence](evidence/operations.csv).
-The largest gaps are rounded offsets of solid stock (149), slab height
-grids with an independent floor (121), and per-edge fillet radii or chamfer
-distances in one operation (66).
-
-## PartUp 0.2.14 release check
-
-**2,385 of 2,472 selected Springcraft cases passed.** All 200 passing
-controls held and 2,185 of 2,272 previous non-passes now pass. This targeted
-check covers the cases with complete programs and a fixed sample of passes.
-It provides no new full-suite score.
-
-| Selected cases | Count |
+| Verdict | Cases |
 | --- | ---: |
-| Partdown 2 passes | 160 |
-| Partdown 3 passes | 0 |
-| Inferred Partdown 2 passes | 2,225 |
-| Unsupported | 63 |
-| Failed | 22 |
-| Timed out | 2 |
+| Direct Partdown 2 passes | 1,704 |
+| Direct Partdown 3 passes | 0 |
+| Inferred Partdown 2 passes | 2,669 |
+| **Total passes** | **4,373** |
+| Unsupported | 818 |
+| Failed | 23 |
+| Timed out | 3 |
 
-Of the passes, 2,368 met the 1e-7 checks and 17 were refusals Springcraft
-requires or allows. The [case ledger](results/provisional.csv) identifies
-the build and batch for each ID. Filter `run` by the `check14-` prefix for this release check.
-The later scale checks use the `scale14-` prefix. The historical
-`extensions_before_audit` field describes the original compiler run only.
-No counted program uses two-solid `union`, `difference`, `intersection` or
-sketch products with `*`.
+Direct passes use publicly demonstrated forms. Inferred passes combine
+publicly evidenced constructs or rely on inferred semantics. Both must pass
+the same judge. Of all passes, 4,222 met the 1e-7 checks, 146 were required
+refusals and five were allowed refusals.
 
-Of the 2,190 complete cases previously affected by [additive imports](https://github.com/pzfreo/partup/issues/193),
-2,169 passed. Of the 320 affected by [missed cuts](https://github.com/pzfreo/partup/issues/194),
-316 passed. These groups overlap. Both [dependency limit cases](https://github.com/pzfreo/partup/issues/195)
-and all nine [tangent cavities](https://github.com/pzfreo/partup/issues/113) passed.
-The remaining issues include [elliptical fillets](https://github.com/pzfreo/partup/issues/198),
-[empty sibling results](https://github.com/pzfreo/partup/issues/199) and
-[coincident spheroid exports](https://github.com/pzfreo/partup/issues/200).
+**Public-source audit passed.** All 37 commands and constructs found across
+139,258 recorded Partdown files, including siblings and later requests,
+have a public source in the [evidence table](evidence/operations.csv).
+The audit found zero unsourced commands, forbidden two-solid calls or sketch
+products. The 33 drill batches remain unsupported. The separate audit of
+42,725 checked-in files also passed.
 
-Quiddity supplied the primary marks. On the 24 failures and timeouts,
-OCCT passed eight, failed five and timed out on eleven. The two readers
-failed the same three loft cases for different reasons. One sweep timed
-out at different volume queries. OCCT ran at lower scheduling priority
-alongside the main check, so its timeouts cannot establish a compiler fault.
-The primary marks stand.
+### Changes from the previous case results
 
-The [previous syntax audit](https://github.com/pzfreo/partdown-conformance/tree/233795abb7d688eed469d81f19394525a1b10828)
-explains why the extension-dependent compiler total was withdrawn.
+Seven cases gained a pass and one lost a pass compared with the
+[previous per-ID ledger](https://github.com/pzfreo/partdown-conformance/blob/b028c1b3e09e63e3e27af34f7e9a8fd047be0539/results/provisional.csv).
+That ledger used 0.2.12 and 0.2.14. Every current verdict comes from 0.2.15.
+
+* **Only regression** — `sweeps-twisted-45d01cd83ce270d5` passed on 0.2.14
+  and timed out on the reverse difference. PartUp wrote the same STEP bytes
+  in about 20 seconds. The operation including reading exceeded 60 seconds.
+  [#206](https://github.com/pzfreo/partup/issues/206) tracks the timing.
+* Both elliptical fillets from [#198](https://github.com/pzfreo/partup/issues/198)
+  and all five empty sibling cases from [#199](https://github.com/pzfreo/partup/issues/199#issuecomment-8133017848)
+  now pass at 1e-7.
+* [#200](https://github.com/pzfreo/partup/issues/200#issuecomment-8132719687)
+  was reopened. Both readers rejected both coincident spheroid exports.
+
+Quiddity 0.7.3 supplied the primary verdicts. On the 26 failures and
+timeouts, OCCT passed eight, failed six and timed out on twelve. This
+lower-priority replay left all primary marks unchanged.
 
 ## What gets compiled
 
@@ -74,7 +63,7 @@ explains why the extension-dependent compiler total was withdrawn.
 * The serializer checks calls against the [public sources](evidence/operations.csv).
   Run `python3 results/public_syntax.py check suite/cases` to audit the
   checked-in programs and their sibling files. The results check also
-  covers the worker's additional requests and carried passes.
+  covers the worker's additional requests.
 
 * Prefer the exact Partdown command. The [serializer](src/partdown.rs)
   writes the supplied frame, profiles, section order, parameters and point
@@ -164,8 +153,9 @@ produces a Partdown 2 program with any required siblings and invokes the normal
 module](worker/measure.rs) uses Quiddity 0.7.3 on that export alone.
 The unmodified Springcraft 3.1.1 runner awards the verdicts.
 
-This check used [PartUp 0.2.14](https://github.com/pzfreo/partup/tree/99730bbf8c6582e8722b20e01cba9f0f4ea74ce1)
-and [conformance revision 233795abb](https://github.com/pzfreo/partdown-conformance/tree/233795abb7d688eed469d81f19394525a1b10828).
+The full run used [PartUp 0.2.15](https://github.com/pzfreo/partup/tree/e95a55217753cea9283fd0d5d59071102b8b4f24)
+with default features (`cargo build --release --locked --bin partup`)
+and [conformance revision b028c1b3e](https://github.com/pzfreo/partdown-conformance/tree/b028c1b3e09e63e3e27af34f7e9a8fd047be0539).
 The [handover](HANDOVER.md) records the executable hashes.
 After preparing the upstream tree and NIST inputs above, set `PARTUP`
 to the absolute path of the compiler executable. Use the `adapter-v2`
@@ -181,15 +171,24 @@ target/release/partdown-corpus run pilot.ids target/record "${flags[@]}"
 target/release/partdown-corpus run pilot.ids target/replay "${flags[@]}" --replay target/record
 ~~~
 
-For a different selection, supply one case ID per line. The `run` column
-in [the results CSV](results/provisional.csv) identifies the source of each mark.
-The `check14-` batches contain the release check. To reproduce its ID list,
-save the previous ledger and run the selector from the repository root.
+For the full run, use one ID per line. The `run` column of the
+[ledger](results/provisional.csv) identifies the batch for every case.
+The four workers each ran a disjoint series of single-thread batches.
+Sort by SHA-256 of each ID, distribute round-robin and group each worker’s
+IDs in batches of 60. The judge sorts each batch by ID. Omit the example
+replay command when scoring. Run the second reader only on recorded misses.
+
+To audit and consolidate the completed batch directories, including their
+original session files and any adjacent `-occt` comparisons, run
 
 ~~~sh
-git show 233795abb:results/provisional.csv > target/previous.csv
-python3 results/public_syntax.py release target/previous.csv 0.2.14 > target/selected.ids
+git show b028c1b3e:results/provisional.csv > target/previous.csv
+python3 results/public_syntax.py full target/previous.csv 0.2.15 target/r15/full15-?-??
 ~~~
+
+The prior ledger supplies the evidence categories and regression baseline.
+The full check requires every ID exactly once with consistent kernel settings.
+Every score comes from the new reports.
 
 To regenerate the corresponding Partdown
 programs for a selection, use

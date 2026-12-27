@@ -241,6 +241,8 @@ def release_issue(row, reason):
     if (row['id'] in {'spheroids-bd46f6929f7eb475', 'spheroids-7f3ba94be87361ea'}
             and 'STEP mass unavailable' in reason):
         return '200'
+    if row['id'] == 'sweeps-twisted-45d01cd83ce270d5' and 'b ∖ a: "difference" took longer' in reason:
+        return '206'
     if row['family'] == 'lofts-equal-sections' and 'loft ∪ box through STEP' in reason:
         return '149'
     if row['family'] == 'fillet-elliptic-foot-and-hole' and 'sections do not fit within' in reason:
@@ -251,26 +253,37 @@ def release_issue(row, reason):
     return ''
 
 
-def release_check(previous, version, runs):
+def release_check(previous, version, runs, *, full=False):
     with previous.open() as source:
         rows = {r['id']: r for r in csv.DictReader(source)}
     assert len(rows) == 5217
-    sample, required = release_selection(rows)
+    sample, required = (set(), set(rows)) if full else release_selection(rows)
     if not runs:
         print(*sorted(required), sep='\n')
         return
-    from release import read_run, detail
+    from release import read_run, detail, inventory
+    if full and set(rows) != set(inventory):
+        raise ValueError("Full run must match the Springcraft inventory")
     allowed = evidence()
     seen = set()
+    programs = 0
+    configuration = None
     for folder in runs:
         marks = read_run(folder, version)
-        assert len(marks) == len((folder/'order.ids').read_text().splitlines())
-        assert not seen.intersection(marks)
+        if full:
+            report = json.loads((folder/'report.json').read_bytes())
+            settings = report['kernel'], report['unsupported']
+            if configuration is not None and settings != configuration:
+                raise ValueError(f'Configuration changed in {folder}')
+            configuration = settings
+        if len(marks) != len((folder/'order.ids').read_text().splitlines()) or seen.intersection(marks):
+            raise ValueError(f'Duplicate case IDs in {folder}')
         seen.update(marks)
         used = set()
         inferred = set()
         for key, path in recording(folder):
             src = audit_file(path, allowed)
+            programs += 1
             if path.name == 'input.part':
                 used.add(key)
             if ('outside: true' in src or '&' in src or 'plot(' in src
@@ -286,6 +299,8 @@ def release_check(previous, version, runs):
             reason = '' if outcome == 'pass' else detail(mark)
             if outcome == 'fail' and mark.get('why'):
                 reason = mark['why']
+            if full and outcome == 'pass' and row['blocked']:
+                raise ValueError(f'Review unexpected pass for blocked ID {key}')
             issue = release_issue(row, reason)
             row.update(previous_outcome=row['outcome'], previous_result=row['result'],
                        previous_build=row['build'], previous_language=row['language'],
@@ -309,7 +324,9 @@ def release_check(previous, version, runs):
                            k + '=' + v['sha256'] for k,v in review['exports'].items()))
         assert not reviews
     broken = {rows[k]['family'] for k in sample if rows[k]['outcome'] != 'pass'}
-    assert seen == required | {k for k,r in rows.items() if r['family'] in broken}
+    expected = required | {k for k,r in rows.items() if r['family'] in broken}
+    if seen != expected:
+        raise ValueError(f'Expected {len(expected)} cases, missing {len(expected - seen)}, extra {len(seen - expected)}')
     for key,row in rows.items():
         row['sample'] = int(key in sample)
         if 'previous_extensions' in row:
@@ -317,9 +334,14 @@ def release_check(previous, version, runs):
         if key not in seen:
             row.update(previous_outcome=row['outcome'], previous_result=row['result'],
                        previous_build=row['build'], previous_language=row['language'])
-    print('Retested', len(seen), 'broken families', sorted(broken))
+    if full:
+        print('Audited', programs, 'programs across', len(seen), 'cases')
+        print('Regressions', sorted(k for k,r in rows.items()
+                                    if r['previous_outcome'] == 'pass' and r['outcome'] != 'pass'))
+    else:
+        print('Retested', len(seen), 'broken families', sorted(broken))
     print('Changes', Counter((rows[k]['previous_outcome'], rows[k]['outcome']) for k in seen))
-    print('Provisional passes by build and category',
+    print('Passes by build and category' if full else 'Provisional passes by build and category',
           Counter((r['build'],r['category']) for r in rows.values() if r['outcome']=='pass'))
     with open('results/provisional.csv', 'w') as out:
         writer = csv.DictWriter(out, fieldnames=list(next(iter(rows.values()))), lineterminator='\n')
@@ -335,13 +357,14 @@ if __name__ == '__main__':
     for arg in ['previous','before','after','original']:
         merge.add_argument(arg, type=Path)
     merge.add_argument('runs', nargs='+', type=Path)
-    check = modes.add_parser('release')
-    check.add_argument('previous', type=Path)
-    check.add_argument('version')
-    check.add_argument('runs', nargs='*', type=Path)
+    for name in ('release', 'full'):
+        check = modes.add_parser(name)
+        check.add_argument('previous', type=Path)
+        check.add_argument('version')
+        check.add_argument('runs', nargs='*', type=Path)
     args = cli.parse_args()
-    if args.mode == 'release':
-        release_check(args.previous, args.version, args.runs)
+    if args.mode in ('release', 'full'):
+        release_check(args.previous, args.version, args.runs, full=args.mode == 'full')
     elif args.mode == 'check':
         audit_tree(args.root)
     else:
