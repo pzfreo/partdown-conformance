@@ -4,21 +4,11 @@ part "Springcraft" {
     loop0_0_0 = path([0, 0], line([26.109419010916383, 0]), line([26.109419010916383, 8.57750411898077]), line([0, 8.57750411898077]))
   }
   solid0 = extrude(plan0_0, 4.38261396110461)
-  solid1 = tube(along: [[2.1757849175763653, 4.288752059490385, -1], [2.1757849175763653, 4.288752059490385, 5.38261396110461]], d: 1.835583128640022)
-  solid2 = difference(solid0, solid1)
-  solid3 = tube(along: [[6.527354752729096, 4.288752059490385, -1], [6.527354752729096, 4.288752059490385, 5.38261396110461]], d: 1.835583128640022)
-  solid4 = difference(solid2, solid3)
-  solid5 = tube(along: [[10.878924587881826, 4.288752059490385, -1], [10.878924587881826, 4.288752059490385, 5.38261396110461]], d: 1.835583128640022)
-  solid6 = difference(solid4, solid5)
-  solid7 = tube(along: [[15.230494423034557, 4.288752059490385, -1], [15.230494423034557, 4.288752059490385, 5.38261396110461]], d: 1.835583128640022)
-  solid8 = difference(solid6, solid7)
-  solid9 = tube(along: [[19.582064258187287, 4.288752059490385, -1], [19.582064258187287, 4.288752059490385, 5.38261396110461]], d: 1.835583128640022)
-  solid10 = difference(solid8, solid9)
-  solid11 = tube(along: [[23.933634093340018, 4.288752059490385, -1], [23.933634093340018, 4.288752059490385, 5.38261396110461]], d: 1.835583128640022)
-  solid12 = difference(solid10, solid11)
-  sketch plan13_0 on place(origin: [11.75745704350874, -1, 0.3897533231401795], z: [0, 0, 1], x: [1, 0, 0]) {
-    loop13_0_0 = path([0, 0], line([15.351961967407643, 0]), line([15.351961967407643, 10.57750411898077]), line([0, 10.57750411898077]))
-  }
-  solid13 = extrude(plan13_0, 4.992860637964431)
-  solid14 = difference(solid12, solid13)
+  solid1 = cut(import: "difference-b.part")
+  solid2 = cut(import: "difference-b2.part")
+  solid3 = cut(import: "difference-b3.part")
+  solid4 = cut(import: "difference-b4.part")
+  solid5 = cut(import: "difference-b5.part")
+  solid6 = cut(import: "difference-b6.part")
+  solid7 = cut(import: "difference-b7.part")
 }

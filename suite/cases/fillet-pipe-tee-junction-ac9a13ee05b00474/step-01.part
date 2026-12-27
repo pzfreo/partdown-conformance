@@ -1,7 +1,6 @@
 partdown 2
 part "Springcraft" {
   solid0 = tube(along: [[-15, 0, 0], [15, 0, 0]], d: 12)
-  solid1 = tube(along: [[0, 0, -14], [0, 0, 14]], d: 3.5999999999999996)
-  solid2 = difference(solid0, solid1)
-  solid3 = fillet(edges(near: [-1.6393768361311094, 0.7432654903577544, 5.953785049096352]), 1)
+  solid1 = cut(import: "step-01-b.part")
+  solid2 = fillet(edges(near: [-1.6393768361311094, 0.7432654903577544, 5.953785049096352]), 1)
 }

@@ -1,0 +1,10 @@
+partdown 2
+part "Springcraft" {
+  sketch plan0_0 on xy(0) {
+    loop0_0_0 = path([0, 0], line([15.692021963333612, 0]), line([15.692021963333612, 10.858443149300129]), line([0, 10.858443149300129]))
+  }
+  solid0 = extrude(plan0_0, 5.0008751783503715)
+  solid1 = cut(import: "reverse-intersection-b-b.part")
+  solid2 = cut(import: "reverse-intersection-b-b2.part")
+  solid3 = cut(import: "reverse-intersection-b-b3.part")
+}

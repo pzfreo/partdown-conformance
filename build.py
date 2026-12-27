@@ -20,6 +20,10 @@ def build(case_id, filename, destination, compiler):
     destination.mkdir(parents=True, exist_ok=False)
     source = destination / filename
     shutil.copyfile(case / filename, source)
+    # Each primary file owns a flat namespace of sibling Partdown inputs.
+    for sibling in case.glob(source.stem + "-*.part"):
+        if sibling.name not in programs:
+            shutil.copyfile(sibling, destination / sibling.name)
     if index["external_input"]:
         shutil.copyfile(ROOT / index["external_input"], destination / "input.step")
     elif (case / "input.step").is_file():

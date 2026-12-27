@@ -5,6 +5,5 @@ part "Springcraft" {
     loop0_0_0 = circle(r: 0.42891749281940117, center: [6.188097566952928, 0.8939991734616175])
   }
   solid0 = sweep(plan0_0, along: helix(pitch: 5.003422920213886, turns: 2.240906309074817, about: spindle0))
-  solid1 = tube(along: [[0, 0, -1], [0, 0, 14.000200335800077]], d: 11.901701164824804)
-  solid2 = difference(solid0, solid1)
+  solid1 = cut(import: "difference-b.part")
 }

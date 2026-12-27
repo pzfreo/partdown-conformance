@@ -21,6 +21,12 @@ groups together, starting with two-distance chamfers, existing-face drafts,
 closed shells, scaling and mirroring. After 15 minutes without public syntax
 block a group until new public evidence appears. Never invent keywords or
 arguments, use directEdit, precisionSweep or readStep, or decompose an operation.
+For every scored command require a pinned public source in evidence/operations.csv.
+Treat union(a,b), difference(a,b) and intersection(a,b) as PartUp extensions.
+Use & for sketch intersection. Exclude shape products with * from scoring. Numeric multiplication is unaffected.
+Use a sibling import for addition or a sibling cut with outside for intersection.
+Stage combined stock as a named import before a face pick. Audit every sibling
+and the actual judge requests before carrying forward an older pass.
 Exclude all 33 sequential drill batches and separate per-edge finish edits.
 Paul lifted the closed-shell placement and phone (#180) holds. Count
 closed-shell passes as inferred. Apply evidence exclusions to their sources

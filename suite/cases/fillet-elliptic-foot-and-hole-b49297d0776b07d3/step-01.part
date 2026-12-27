@@ -4,10 +4,6 @@ part "Springcraft" {
     loop0_0_0 = path([0, 0], line([65.60411528631677, 0]), line([65.60411528631677, 65.60411528631677]), line([0, 65.60411528631677]))
   }
   solid0 = extrude(plan0_0, 4)
-  sketch plan1_0 on xy(0) {
-    loop1_0_0 = ellipse(22.802057643158385, 9.876792448347357, center: [0, 0])
-  }
-  solid1 = extrude(plan1_0, 6)
-  solid2 = union(solid0, solid1)
-  solid3 = fillet(edges(near: [9.59795612939379, -2.6653095627458705, 0]), 1.8363665044724393)
+  solid1 = import("step-01-b.part")
+  solid2 = fillet(edges(near: [9.59795612939379, -2.6653095627458705, 0]), 1.8363665044724393)
 }

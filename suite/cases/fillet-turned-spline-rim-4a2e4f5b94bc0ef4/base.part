@@ -16,14 +16,6 @@ part "Springcraft" {
     )
   }
   solid0 = revolve(plan0_0, axis: y, at: 0)
-  sketch plan1_0 on place(origin: [-5000, -5000, 4.1936411946081815], z: [0, 1, 0], x: [0, 0, 1]) {
-    loop1_0_0 = path([0, 0], line([10000, 0]), line([10000, 10000]), line([0, 10000]))
-  }
-  solid1 = extrude(plan1_0, 10000)
-  solid2 = intersection(solid0, solid1)
-  sketch plan3_0 on place(origin: [-16, -16, 1.1936411946081815], z: [0, 0, 1], x: [1, 0, 0]) {
-    loop3_0_0 = path([0, 0], line([32, 0]), line([32, 32]), line([0, 32]))
-  }
-  solid3 = extrude(plan3_0, 3)
-  solid4 = union(solid2, solid3)
+  solid1 = cut(import: "base-b.part", outside: true)
+  solid2 = import("base-b2.part")
 }

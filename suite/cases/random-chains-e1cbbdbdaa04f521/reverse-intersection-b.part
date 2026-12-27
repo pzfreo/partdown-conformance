@@ -1,0 +1,9 @@
+partdown 2
+part "Springcraft" {
+  sketch plan0_0 on place(origin: [-0.5028612465316193, 1.4488613854766212, -2.7928129793534175], z: [-0, -1, -0], x: [1, 0, 0]) {
+    loop0_0_0 = path([0, -2.1628072427891243], arc([0, 2.1628072427891243], through: [2.1628072427891243, 0]))
+  }
+  solid0 = revolve(plan0_0, axis: y, at: 0)
+  solid1 = import("reverse-intersection-b-b.part")
+  solid2 = import("reverse-intersection-b-b2.part")
+}

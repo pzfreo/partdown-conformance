@@ -1,0 +1,10 @@
+partdown 2
+part "Springcraft" {
+  sketch plan0_0 on xy(0) {
+    loop0_0_0 = circle(r: 9.017772257461843, center: [0, 0])
+    loop0_0_1 = circle(r: 5.977056583789088, center: [0, 0])
+    region0_0 = loop0_0_0 - loop0_0_1
+  }
+  solid0 = extrude(plan0_0, 15.744072223270763)
+  solid1 = import("reverse-difference-b-b.part")
+}

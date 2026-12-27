@@ -4,14 +4,6 @@ part "Springcraft" {
     loop0_0_0 = path([0, 0], line([12, 0]), line([12, 12]), line([0, 12]))
   }
   solid0 = extrude(plan0_0, 6)
-  sketch plan1_0 on place(origin: [3.05909307257357, 7.021826605926805, -1.2113832946435652], z: [-0.4397251142952529, 0.25993406536068775, 0.8596953562298056], x: [-0.7933117200748474, -0.5611727938041253, -0.2360966121865364]) {
-    loop1_0_0 = path([0, 0], line([4, 0]), line([4, 4]), line([0, 4]))
-  }
-  solid1 = extrude(plan1_0, 3)
-  solid2 = difference(solid0, solid1)
-  sketch plan3_0 on place(origin: [3.0590929456436955, 7.021826516139158, -1.211383332419023], z: [-0.4397251142952529, 0.25993406536068775, 0.8596953562298056], x: [-0.7933117200748474, -0.5611727938041253, -0.2360966121865364]) {
-    loop3_0_0 = path([0, 0], line([4, 0]), line([4, 4]), line([0, 4]))
-  }
-  solid3 = extrude(plan3_0, 3)
-  solid4 = intersection(solid2, solid3)
+  solid1 = cut(import: "intersection-b.part")
+  solid2 = cut(import: "intersection-b2.part", outside: true)
 }

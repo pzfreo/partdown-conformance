@@ -4,9 +4,5 @@ part "Springcraft" {
     loop0_0_0 = path([0, 0], line([6, 0]), line([0, 8]))
   }
   solid0 = revolve(plan0_0, axis: y, at: 0)
-  sketch plan1_0 on place(origin: [-6.342316871563485, -13.751181385947422, -5.0386281503250245], z: [0.8791940897037799, -0.37854313593926237, 0.2893490052915529], x: [0.47646379991552534, 0.6985061359850212, -0.5339208043908135]) {
-    loop1_0_0 = path([0, 0], line([24, 0]), line([24, 24]), line([0, 24]))
-  }
-  solid1 = extrude(plan1_0, 9.191012467292866)
-  solid2 = union(solid0, solid1)
+  solid1 = import("union-b.part")
 }

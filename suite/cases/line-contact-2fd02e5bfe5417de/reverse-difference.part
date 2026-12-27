@@ -1,9 +1,5 @@
 partdown 2
 part "Springcraft" {
   solid0 = tube(along: [[1.7902239539140348, 3.5884821641194873, 7.614997853330344], [11.161160289265592, 3.5884821641194873, 7.614997853330344]], d: 1.5188842990132985)
-  sketch plan1_0 on xy(0) {
-    loop1_0_0 = path([0, 0], line([10.190870322422512, 0]), line([10.190870322422512, 10.627494359165404]), line([0, 10.627494359165404]))
-  }
-  solid1 = extrude(plan1_0, 6.855555703823694)
-  solid2 = difference(solid0, solid1)
+  solid1 = cut(import: "reverse-difference-b.part")
 }

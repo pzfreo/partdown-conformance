@@ -6,7 +6,7 @@ test "$(git -C upstream rev-parse HEAD)" = a3d86dc4fd5d0bc3cbc825b92bcbac8c15006
 git -C upstream diff --quiet HEAD --
 mkdir -p target
 work=$(mktemp -d target/check.XXXXXXXX)
-# One complete export uses about 31,000 filesystem entries.
+# One complete export uses about 54,000 filesystem entries.
 trap 'rm -rf -- "$work"' EXIT
 cargo test --locked --release
 cargo run --quiet --locked --release --example status >"$work/families.csv"
@@ -37,7 +37,8 @@ else
     diff --recursive --brief --no-dereference suite "$work/suite"
 fi
 test "$(find suite/cases -name index.json | wc -l)" -eq 5217
-test "$(find suite/cases -name '*.part' | wc -l)" -eq 20571
+test "$(find suite/cases -name '*.part' | wc -l)" -eq 42725
+python3 results/public_syntax.py check suite/cases
 echo "Matched the pinned Springcraft input set and all checked-in programs."
 cargo run --quiet --locked --release --example pilots_v3 -- "$work/v3" >"$work/pilot.ids"
 diff --recursive --brief --no-dereference pilots/v3/chamfers "$work/v3/chamfers"

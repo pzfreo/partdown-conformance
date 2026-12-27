@@ -7,6 +7,5 @@ part "Springcraft" {
     region0_0 = loop0_0_0 - loop0_0_1 - loop0_0_2
   }
   solid0 = extrude(plan0_0, 9.442632492783808)
-  solid1 = tube(along: [[5.7788137573461755, 1.4028045750973401, 5.519721458043573], [-5.7788137573461755, -1.4028045750973401, 3.9229110347402356]], d: 2.888430547189901)
-  solid2 = intersection(solid0, solid1)
+  solid1 = cut(import: "intersection-b.part", outside: true)
 }

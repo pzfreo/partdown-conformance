@@ -4,12 +4,8 @@ part "Springcraft" {
     loop0_0_0 = path([0, 0], line([19.512517688841474, 0]), line([19.512517688841474, 6.108847717022256]), line([0, 6.108847717022256]))
   }
   solid0 = extrude(plan0_0, 3.6084596136998086)
-  solid1 = tube(along: [[33.21953684382249, -26.669420973308036, -11.159547986293195], [38.7101827753975, -27.53143821062413, -11.910915256774476]], d: 4.453729228640163)
-  solid2 = difference(solid0, solid1)
-  solid3 = tube(along: [[32.607978167309156, -32.67511580035343, -8.738414706571486], [38.09862409888417, -33.53713303766953, -9.489781977052768]], d: 4.453729228640163)
-  solid4 = difference(solid2, solid3)
-  solid5 = tube(along: [[31.99641949079582, -38.680810627398834, -6.317281426849777], [37.48706542237083, -39.54282786471493, -7.068648697331058]], d: 4.453729228640163)
-  solid6 = difference(solid4, solid5)
-  solid7 = tube(along: [[36.30956849701619, -23.28136713255631, -13.397735317517661], [34.28684128322647, -43.14517224384876, -5.38984930235088]], d: 2.3371933742478213)
-  solid8 = intersection(solid6, solid7)
+  solid1 = cut(import: "moved-intersection-b.part")
+  solid2 = cut(import: "moved-intersection-b2.part")
+  solid3 = cut(import: "moved-intersection-b3.part")
+  solid4 = cut(import: "moved-intersection-b4.part", outside: true)
 }

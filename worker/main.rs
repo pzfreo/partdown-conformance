@@ -64,13 +64,17 @@ impl Source {
                 doc.loft(frame, &sections)
             }
             Self::Boolean(op, a, b) => {
-                let left = a.write(doc, input)?;
-                let right = if Rc::ptr_eq(a, b) {
-                    left.clone()
-                } else {
-                    b.write(doc, input)?
-                };
-                Ok(doc.boolean(*op, &left, &right))
+                a.write(doc, input)?;
+                let mut right = Document::default();
+                let mut sibling_input = None;
+                b.write(&mut right, &mut sibling_input)?;
+                if let Some(bytes) = sibling_input {
+                    if input.is_some_and(|left| left != bytes) {
+                        return Err("multiple STEP inputs in a single document".into());
+                    }
+                    *input = Some(bytes);
+                }
+                Ok(doc.boolean(*op, right))
             }
             Self::Edit(s, f) => {
                 if f.act == Act::OffsetFaces
@@ -474,6 +478,12 @@ impl Compiler {
             return Err(Refusal::unsupported(reason));
         }
         let file = dir.join("input.part");
+        for (name, text) in &doc.siblings {
+            if let Some(record) = &prior {
+                assert_eq!(fs::read(record.join(name)).unwrap(), text.as_bytes(), "replay sibling mismatch");
+            }
+            fs::write(dir.join(name), text).unwrap();
+        }
         if let Some(record) = &prior {
             // Recompile the archived bytes only if the live request is identical.
             // A missing or mismatched file is a harness fault, never a refusal.
@@ -677,7 +687,7 @@ fn refusal(source: &Source, file: &Path, error: &str) -> R<Export> {
         .unwrap_or(msg);
     // Newer builds identify the actual failing binding. A named empty
     // result is conclusive only when it belongs to the requested final operation.
-    if let Source::Boolean(op @ (Op::Intersection | Op::Difference), _, _) = source
+    if let Source::Boolean(Op::Intersection | Op::Difference, _, _) = source
         && specific.ends_with(": boolean removed all material")
     {
         let mut doc = Document::default();
@@ -687,7 +697,7 @@ fn refusal(source: &Source, file: &Path, error: &str) -> R<Export> {
             }
             // PartUp 0.2.8 omits "kernel:" on the located signal. Require
             // the exact file, line and column of the final Boolean binding.
-            let prefix = format!("{name} = {}(", op.word());
+            let prefix = format!("{name} = cut(import: ");
             if specific == format!("{name}: boolean removed all material")
                 && let Some((index, line)) = doc.finish().lines().enumerate()
                     .find(|(_, line)| line.trim_start().starts_with(&prefix))
@@ -1274,7 +1284,8 @@ mod tests {
         difference.write(&mut d, &mut input).unwrap();
         assert_eq!(input, Some("opaque"));
         assert_eq!(d.finish().matches("import(").count(), 1);
-        assert!(d.finish().contains("difference(solid0, solid0)"));
+        assert!(d.finish().contains(r#"cut(import: "b.part")"#));
+        assert!(d.siblings["b.part"].contains(r#"import("input.step")"#));
     }
 
     #[test]

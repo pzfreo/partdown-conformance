@@ -1,6 +1,5 @@
 partdown 2
 part "Springcraft" {
   solid0 = tube(along: [[6.967291855259482, -20.286398623483585, -17.75827969872799], [9.487908194413375, -25.606008807689925, -10.950325471584666]], d: 8)
-  solid1 = tube(along: [[16.07503008699078, -18.758891458607913, -13.987891706290927], [9.65889760928756, -29.604758140141275, -20.08710640614914]], d: 3)
-  solid2 = intersection(solid0, solid1)
+  solid1 = cut(import: "moved-intersection-b.part", outside: true)
 }

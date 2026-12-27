@@ -4,16 +4,7 @@ part "Springcraft" {
     loop0_0_0 = circle(r: 0.34797247020566535, center: [1.108634664765626, 0])
   }
   solid0 = revolve(plan0_0, axis: y, at: 0)
-  sketch plan1_0 on place(origin: [-28.17803479424301, -7.476232075513405, -40.91728781496091], z: [0.6223716282007152, -0.47075962947357786, 0.6253310544573096], x: [-0.743268209389661, -0.6058972037276135, 0.28362113360211055]) {
-    loop1_0_0 = circle(r: 0.33896466568162675, center: [1.6776705955653988, 0])
-  }
-  solid1 = revolve(plan1_0, axis: y, at: 0)
-  solid2 = difference(solid0, solid1)
-  sketch plan3_0 on place(origin: [-28.095602239286233, -6.001602191704249, -41.64671574752364], z: [0.41075362735432996, 0.7340473078892228, 0.5407920186132974], x: [-0.9066488139473197, 0.2662153108936713, 0.327287849474594]) {
-    loop3_0_0 = path([0, 0], line([1.4935147101627098, 0]), line([0.5265449158576627, 5.6716791064828795]), line([0, 5.6716791064828795]))
-  }
-  solid3 = revolve(plan3_0, axis: y, at: 0)
-  solid4 = difference(solid2, solid3)
-  solid5 = tube(along: [[-27.161696424614135, -5.449328702685055, -43.415737751557224], [-28.232111184017295, -9.579531133018753, -43.115376068201854]], d: 3.0989102387191108)
-  solid6 = intersection(solid4, solid5)
+  solid1 = cut(import: "moved-intersection-b.part")
+  solid2 = cut(import: "moved-intersection-b2.part")
+  solid3 = cut(import: "moved-intersection-b3.part", outside: true)
 }

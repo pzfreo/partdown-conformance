@@ -1,0 +1,9 @@
+partdown 2
+part "Springcraft" {
+  sketch plan0_0 on place(origin: [0.8283356793035885, 2.4497848138293343, 0.24142307841994395], z: [-0, -0.006975635128035109, -0.9999756699613048], x: [0.9965298119436935, 0.08323458883363387, -0.0005806282484432073]) {
+    loop0_0_0 = path([0, 0], line([1.6335119987620574, 0]), line([0.17399484788144529, 4.066207227227515]), line([0, 4.066207227227515]))
+  }
+  solid0 = revolve(plan0_0, axis: y, at: 0)
+  solid1 = cut(import: "reverse-difference-b-b.part")
+  solid2 = import("reverse-difference-b-b2.part")
+}

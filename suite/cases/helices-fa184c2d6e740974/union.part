@@ -5,6 +5,5 @@ part "Springcraft" {
     loop0_0_0 = circle(r: 0.9653249394891023, center: [4.476822766170089, 0.9849509381468043])
   }
   solid0 = sweep(plan0_0, along: helix(pitch: 5.5713708060657305, turns: 2.7743896733964277, about: spindle0))
-  solid1 = tube(along: [[5.313161707795766, 0.5091238626569238, 9.775637545292398], [-5.313161707795766, -0.5091238626569238, 7.651417962012308]], d: 1.1161562955421898)
-  solid2 = union(solid0, solid1)
+  solid1 = import("union-b.part")
 }

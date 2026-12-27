@@ -4,10 +4,5 @@ part "Springcraft" {
     loop0_0_0 = path([0, 0], line([13.305880978154736, 0]), line([13.305880978154736, 13.305880978154736]), line([0, 13.305880978154736]))
   }
   solid0 = extrude(plan0_0, 13.305880978154736)
-  frame spindle1 = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  sketch plan1_0 on place(origin: [0, 0, 0], z: [-0, -1, -0], x: [1, 0, 0]) {
-    loop1_0_0 = circle(r: 0.5911053692651207, center: [5.911286102171391, 0.5911053692651207])
-  }
-  solid1 = sweep(plan1_0, along: helix(pitch: 3.4869158912112908, turns: 1.586926292394397, about: spindle1))
-  solid2 = difference(solid0, solid1)
+  solid1 = cut(import: "reverse-difference-b.part")
 }

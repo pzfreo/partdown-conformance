@@ -4,13 +4,7 @@ part "Springcraft" {
     loop0_0_0 = circle(r: 0.6527827756219657, center: [2.08004500389803, 0])
   }
   solid0 = revolve(plan0_0, axis: y, at: 0)
-  sketch plan1_0 on place(origin: [-0.7993804085165412, -2.4237066445595947, -0.2981126434891752], z: [0.683165881960122, 0.7091024583652243, 0.17452243771516618], x: [0.7302632249577194, -0.6633698505045448, -0.163266848183975]) {
-    loop1_0_0 = path([0, 0], line([2.8489706969398405, 0]), line([2.8489706969398405, 1.7308932614975958]), line([0, 1.7308932614975958]))
-  }
-  solid1 = extrude(plan1_0, 4.287297563065383)
-  solid2 = union(solid0, solid1)
-  solid3 = tube(along: [[0.11746232254454259, -4.2041825317722115, -0.023936401168618948], [-2.6181034039717845, 0.5485756245341644, 3.004721487984824]], d: 4.539205087408066)
-  solid4 = intersection(solid2, solid3)
-  solid5 = tube(along: [[-1.7268584992219957, -2.5239952287844187, 3.317452023950048], [3.5623328752141306, 1.1297433987364616, -2.1352360299671065]], d: 4.805597570616438)
-  solid6 = intersection(solid4, solid5)
+  solid1 = import("intersection-b.part")
+  solid2 = cut(import: "intersection-b2.part", outside: true)
+  solid3 = cut(import: "intersection-b3.part", outside: true)
 }

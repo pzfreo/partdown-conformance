@@ -4,6 +4,5 @@ part "Springcraft" {
     loop0_0_0 = path([0, -2], arc([0, 2], through: [2, 0]))
   }
   solid0 = revolve(plan0_0, axis: y, at: 0)
-  solid1 = tube(along: [[2.248194622431694, -1.567704868951934, 4.31868718590995], [-0.8282900523347418, -5.9083501830718195, -4.148546146350141]], d: 6)
-  solid2 = difference(solid0, solid1)
+  solid1 = cut(import: "difference-b.part")
 }

@@ -1,6 +1,5 @@
 partdown 2
 part "Springcraft" {
   solid0 = tube(along: [[0, 0, 0], [0, 0, 13.621892653721767]], d: 7.434217367685982)
-  solid1 = tube(along: [[8.729433783133887, 0, 0], [8.729433783133887, 0, 13.621892653721767]], d: 10.024724540755468)
-  solid2 = union(solid0, solid1)
+  solid1 = import("union-b.part")
 }

@@ -273,7 +273,7 @@ fn ellipse_meridian(segs: &[Seg]) -> Option<String> {
         ));
     }
     Some(format!(
-        "ellipse({}, {}) * rect({a}, {}, center: {})",
+        "ellipse({}, {}) & rect({a}, {}, center: {})",
         2. * a,
         2. * c,
         c - low,
@@ -313,7 +313,7 @@ fn clipped_ellipse(segs: &[Seg]) -> Option<String> {
                 ));
             }
             Some(format!(
-                "ellipse({}, {}) * rect({x}, {y}, center: {})",
+                "ellipse({}, {}) & rect({x}, {y}, center: {})",
                 2. * x,
                 2. * y,
                 vector([x / 2., -y / 2.])
@@ -331,7 +331,7 @@ fn clipped_ellipse(segs: &[Seg]) -> Option<String> {
                 matches!(s,Seg::Conic{a,apex,b,w} if *a==point(start) && *b==point(end) && *w==weight && *apex==point((start+end)/2.).map(|v|v/weight))
             };
             (line(l, [4., -y], [4., y]) && arc(first, t, PI) && arc(last, PI, TAU - t))
-                .then(|| "ellipse(10, 6) * rect(10, 8, center: [-1, 0])".into())
+                .then(|| "ellipse(10, 6) & rect(10, 8, center: [-1, 0])".into())
         }
         // Three sides of a rectangle plus a left half ellipse. Preserve
         // the negative radius when the revolution must be refused.
@@ -486,7 +486,7 @@ fn periodic_loop(s: &brep_protocol::model::Spline) -> Option<String> {
             // weights vanish there, preserving the supplied site verbatim.
             let coordinate = |axis: usize| {
                 knots[..n].iter().enumerate().map(|(j, p)| {
-                    format!("max(0, 1 - abs(i - {j})) * ({})", p[axis])
+                    format!("max(0, 1 - (i - {j}) * (i - {j})) * ({})", p[axis])
                 }).collect::<Vec<_>>().join(" +\n      ")
             };
             return Some(format!(
@@ -677,9 +677,77 @@ fn wire(segs: &[Seg]) -> Result<String> {
     Ok(format!("path({})", items.join(", ")))
 }
 
+// The final two CSV fields are plain tokens and a pinned URL. Earlier
+// columns may contain quoted commas. Validate generated calls, including
+// helpers nested in expressions and methods on named features.
+pub fn check_commands(text: &str) -> Result<()> {
+    static ALLOWED: std::sync::OnceLock<std::collections::BTreeSet<&str>> = std::sync::OnceLock::new();
+    let allowed = ALLOWED.get_or_init(|| {
+        include_str!("../evidence/operations.csv").lines().filter_map(|row| {
+            let mut fields = row.rsplitn(3, ',');
+            let url = fields.next()?;
+            let command = fields.next()?;
+            if command.is_empty() || !row.starts_with(&format!("command.{command},,public,")) {
+                return None;
+            }
+            let (repo, tail) = url.strip_prefix("https://github.com/")?.split_once("/blob/")?;
+            let (sha, path) = tail.split_once('/')?;
+            let path = path.split('#').next()?;
+            let design = path.ends_with(".part") || path.ends_with(".part.txt");
+            let adapter = repo == "theironchef/cads-last-stand"
+                && sha == "2c47b14d64112896ef5e129b0d7a28994a96e2cf"
+                && path == "adapters/threedbuilds.py";
+            (sha.len() == 40 && sha.bytes().all(|b| b.is_ascii_hexdigit())
+                && !repo.starts_with("pzfreo/") && (design || adapter)).then_some(command)
+        }).collect()
+    });
+    let mut depth = 0;
+    for chunk in text.split('"').step_by(2) {
+        // The serializer emits numeric products inside argument lists.
+        // A product of sketch regions is never a public intersection.
+        if chunk.contains('&') && !allowed.contains("&") {
+            return Err("missing sketch intersection evidence".into());
+        }
+        for (i, c) in chunk.char_indices() {
+            match c {
+                '(' => depth += 1,
+                ')' => depth -= 1,
+                '*' => {
+                    let right = chunk[i+1..].trim_start().split_once('(');
+                    if depth == 0 || right.is_some_and(|(name, _)| matches!(name.trim(),
+                        "ellipse" | "rect" | "path" | "circle" | "polygon"))
+                    {
+                        return Err("use & for sketch intersection".into());
+                    }
+                }
+                _ => {}
+            }
+        }
+        for (pos, _) in chunk.match_indices('(') {
+            let name = chunk[..pos].trim_end().rsplit(|c: char| !c.is_alphanumeric() && c != '_')
+                .next().unwrap();
+            if !name.is_empty() && (!allowed.contains(name)
+                || matches!(name, "union" | "difference" | "intersection" | "directEdit" | "precisionSweep" | "readStep"))
+            {
+                return Err(format!("no permitted public evidence for {name}"));
+            }
+        }
+        for line in chunk.lines() {
+            if let Some(word) = line.split_whitespace().next()
+                && matches!(word, "part" | "sketch" | "frame") && !allowed.contains(word)
+            {
+                return Err(format!("missing declaration evidence for {word}"));
+            }
+        }
+    }
+    Ok(())
+}
+
 #[derive(Default, Clone)]
 pub struct Document {
     v3: bool,
+    combined: bool,
+    pub siblings: std::collections::BTreeMap<String, String>,
     extrusion: Option<(String, Frame, f64)>,
     body: String,
     count: usize,
@@ -689,7 +757,9 @@ pub struct Document {
 impl Document {
     pub fn finish(&self) -> String {
         let version = if self.v3 { 3 } else { 2 };
-        format!("partdown {version}\npart \"Springcraft\" {{\n{}}}\n", self.body)
+        let text = format!("partdown {version}\npart \"Springcraft\" {{\n{}}}\n", self.body);
+        check_commands(&text).expect("unaudited Partdown program");
+        text
     }
 
     fn feature(&mut self, expr: String) -> String {
@@ -1057,15 +1127,60 @@ impl Document {
             Shape::Prim(p @ Primitive::Cylinder { .. }) => self.direct(p),
             Shape::Prim(p) => self.primitive(p, permit),
             Shape::Bool(op, left, right) => {
-                let a = self.shape(left, permit)?;
-                let b = self.shape(right, permit)?;
-                Ok(self.boolean(*op, &a, &b))
+                self.shape(left, permit)?;
+                self.combine(*op, right, permit)
             }
         }
     }
 
-    pub fn boolean(&mut self, op: Op, left: &str, right: &str) -> String {
-        self.feature(format!("{}({left}, {right})", op.word()))
+    pub fn combine(&mut self, op: Op, right: &Shape, permit: bool) -> Result<String> {
+        let mut tool = Document::default();
+        tool.shape(right, permit)?;
+        Ok(self.boolean(op, tool))
+    }
+
+    // Sibling paths are relative to the calling file. Give each subtree a
+    // separate prefix so nested tools never shadow another part's inputs.
+    pub fn bundle(&self, file: &str, prefix: &str) -> std::collections::BTreeMap<String, String> {
+        let rename = |text: &str| {
+            let mut out = String::new();
+            for (i, token) in text.split('"').enumerate() {
+                if i != 0 { out.push('"'); }
+                if i % 2 == 1 && self.siblings.contains_key(token) { out.push_str(prefix); }
+                out.push_str(token);
+            }
+            out
+        };
+        let mut files = std::collections::BTreeMap::from([(file.to_string(), rename(&self.finish()))]);
+        for (name, text) in &self.siblings {
+            assert!(files.insert(format!("{prefix}{name}"), rename(text)).is_none());
+        }
+        files
+    }
+
+    fn attach(&mut self, stem: &str, child: Document) -> String {
+        let file = format!("{stem}.part");
+        for (name, text) in child.bundle(&file, &format!("{stem}-")) {
+            assert!(self.siblings.insert(name, text).is_none());
+        }
+        self.alternatives.extend(child.alternatives);
+        file
+    }
+
+    pub fn boolean(&mut self, op: Op, tool: Document) -> String {
+        let stem = if self.siblings.contains_key("b.part") {
+            format!("b{}", self.count)
+        } else {
+            "b".to_owned()
+        };
+        let file = self.attach(&stem, tool);
+        self.combined = true;
+        self.extrusion = None;
+        self.feature(match op {
+            Op::Union => format!(r#"import("{file}")"#),
+            Op::Difference => format!(r#"cut(import: "{file}")"#),
+            Op::Intersection => format!(r#"cut(import: "{file}", outside: true)"#),
+        })
     }
 
     // For inward offsets on straight walls the original outline already
@@ -1333,6 +1448,18 @@ impl Document {
     }
 
     pub fn edit(&mut self, base: &str, f: &Feature) -> Result<String> {
+        // Face selectors belong to a named feature. Once combined, the
+        // current body must be imported as a single feature before picking.
+        let imported;
+        let base = if self.combined && !f.points.is_empty()
+            && matches!(f.act, Act::Shell | Act::ChamferTwo | Act::Draft | Act::FullRound
+                | Act::DeleteFaces | Act::MoveFaces | Act::OffsetFaces)
+        {
+            let previous = std::mem::take(self);
+            let file = self.attach("stock", previous);
+            imported = self.feature(format!(r#"import("{file}")"#));
+            &imported
+        } else { base };
         // Evidence and inference boundaries are in evidence/operations.csv.
         // A moved request has its own stock and witnesses, never a moved result.
         if cfg!(feature = "inferred") {
@@ -1420,8 +1547,8 @@ mod tests {
         );
         let closed = periodic_loop(&s).unwrap();
         assert!(closed.starts_with("spline(plot(i, from: 0, to: 3, count: 4,"));
-        assert!(closed.contains("abs(i - 0)) * (2.5)"));
-        assert!(closed.contains("abs(i - 0)) * (0.5)"));
+        assert!(closed.contains("(i - 0) * (i - 0)) * (2.5)"));
+        assert!(closed.contains("(i - 0) * (i - 0)) * (0.5)"));
         s.ctrl[3] = [-2., 3.];
         let path = periodic_loop(&s).unwrap();
         assert_eq!(path.matches("spline(").count(), 4);
@@ -1503,6 +1630,47 @@ mod tests {
     }
 
     use super::*;
+
+    #[test]
+    fn evidence_gate_checks_nested_calls_and_feature_methods() {
+        for src in ["union(a,b)", "difference (a,b)", "intersection(a,b)",
+                    "extrude(plan, invented(1))", "s.newSelector([0,0,0])",
+                    "readStep(\"a.step\")", "directEdit()", "precisionSweep()"] {
+            assert!(check_commands(src).is_err(), "{src}");
+        }
+        assert!(check_commands("ellipse(6,4)*rect(3,1)").is_err());
+        assert!(check_commands("region = a * b").is_err());
+        check_commands("ellipse(6,4) & rect(3,1)").unwrap();
+        check_commands("rect(2 * 3, 4)").unwrap();
+        check_commands("cut(import: \"b.part\", outside: true)").unwrap();
+    }
+
+    #[test]
+    fn nested_tools_and_face_picks_import_only_their_own_stock() {
+        let stock = || {
+            let mut d = Document::default();
+            d.input();
+            d
+        };
+        let mut tool = stock();
+        tool.boolean(Op::Intersection, stock());
+        let mut d = stock();
+        d.boolean(Op::Difference, tool);
+        let combined = d.boolean(Op::Union, stock());
+        d.edit(&combined, &Feature {
+            act: Act::Shell, points: vec![[1., 2., 3.]], size: 0.5,
+            radii: vec![], pull: None, matrix: None,
+        }).unwrap();
+        let files = d.bundle("edit.part", "edit-");
+        assert_eq!(files.len(), 5);
+        assert!(files["edit.part"].contains(r#"solid0 = import("edit-stock.part")"#));
+        assert!(files["edit.part"].contains("shell(open: solid0.near([1, 2, 3])"));
+        assert!(files["edit-stock.part"].contains(r#"cut(import: "edit-stock-b.part")"#));
+        assert!(files["edit-stock.part"].contains(r#"import("edit-stock-b2.part")"#));
+        assert!(files["edit-stock-b.part"].contains(r#"cut(import: "edit-stock-b-b.part", outside: true)"#));
+        assert!(files["edit-stock-b-b.part"].contains(r#"import("input.step")"#));
+    }
+
     #[cfg(feature = "inferred")]
     #[test]
     #[cfg(not(feature = "adapter-v2"))]
@@ -2176,7 +2344,7 @@ mod tests {
         ];
         assert_eq!(
             wire(&cap).unwrap(),
-            "ellipse(6, 4) * rect(3, 1, center: [1.5, 1.5])"
+            "ellipse(6, 4) & rect(3, 1, center: [1.5, 1.5])"
         );
         if let Seg::Conic { apex, .. } = &mut cap[1] {
             apex[1] = apex[1].next_up();
@@ -2207,7 +2375,7 @@ mod tests {
         ];
         assert_eq!(
             wire(&profile).unwrap(),
-            "ellipse(10, 6) * rect(5, 6, center: [2.5, 0])"
+            "ellipse(10, 6) & rect(5, 6, center: [2.5, 0])"
         );
         if let Seg::Conic { w, .. } = &mut profile[1] {
             *w = w.next_down();

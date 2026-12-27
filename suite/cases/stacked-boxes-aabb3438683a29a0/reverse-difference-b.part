@@ -1,0 +1,11 @@
+partdown 2
+part "Springcraft" {
+  sketch plan0_0 on place(origin: [3, 0, 0], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop0_0_0 = path([0, 0], line([4, 0]), line([4, 2]), line([0, 2]))
+  }
+  solid0 = extrude(plan0_0, 3)
+  solid1 = import("reverse-difference-b-b.part")
+  solid2 = import("reverse-difference-b-b2.part")
+  solid3 = import("reverse-difference-b-b3.part")
+  solid4 = import("reverse-difference-b-b4.part")
+}

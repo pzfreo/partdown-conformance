@@ -1,9 +1,5 @@
 partdown 2
 part "Springcraft" {
   solid0 = tube(along: [[-0.9614277830749629, 1.9637165964017895, 1.0043533418579078], [8.77974614499962, 1.9637165964017895, 1.0043533418579078]], d: 2.0087066837158156)
-  sketch plan1_0 on xy(0) {
-    loop1_0_0 = path([0, 0], line([7.818318361924658, 0]), line([7.818318361924658, 8.356892368162091]), line([0, 8.356892368162091]))
-  }
-  solid1 = extrude(plan1_0, 5.135561056609051)
-  solid2 = intersection(solid0, solid1)
+  solid1 = cut(import: "reverse-intersection-b.part", outside: true)
 }

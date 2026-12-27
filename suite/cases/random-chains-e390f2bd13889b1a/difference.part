@@ -4,16 +4,7 @@ part "Springcraft" {
     loop0_0_0 = path([0, 0], line([3.5513162228163035, 0]), line([0.9494296083667878, 14.003887630707382]), line([0, 14.003887630707382]))
   }
   solid0 = revolve(plan0_0, axis: y, at: 0)
-  solid1 = tube(along: [[1.7307539492597288, 0.8516011407460897, 2.742398112651786], [1.1200449443020728, -4.2704760281014575, 3.1908082596725102]], d: 4.2263338233738175)
-  solid2 = union(solid0, solid1)
-  sketch plan3_0 on place(origin: [-0.447831961465313, -2.7012551567595686, 0.2254282256180895], z: [-0, -1, -0], x: [1, 0, 0]) {
-    loop3_0_0 = path([0, -1.0592589458370028], arc([0, 1.0592589458370028], through: [1.0592589458370028, 0]))
-  }
-  solid3 = revolve(plan3_0, axis: y, at: 0)
-  solid4 = intersection(solid2, solid3)
-  sketch plan5_0 on place(origin: [1.0687933480652863, 2.3276229678764935, 1.0741117827265754], z: [-0, -0.6703451831336908, 0.7420494157732745], x: [0.86463178676036, -0.3728101411747087, -0.33678549844208094]) {
-    loop5_0_0 = circle(r: 1.1591472016402224, center: [3.3394757210585304, 0])
-  }
-  solid5 = revolve(plan5_0, axis: y, at: 0)
-  solid6 = difference(solid4, solid5)
+  solid1 = import("difference-b.part")
+  solid2 = cut(import: "difference-b2.part", outside: true)
+  solid3 = cut(import: "difference-b3.part")
 }

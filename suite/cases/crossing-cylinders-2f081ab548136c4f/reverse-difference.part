@@ -1,6 +1,5 @@
 partdown 2
 part "Springcraft" {
   solid0 = tube(along: [[-8.189274338636164, 6.119688626349151, -7.033863475838443], [12.521406383860882, -9.490997655754246, 8.045068111397383]], d: 13.436637719431152)
-  solid1 = tube(along: [[0, 0, -15], [0, 0, 15]], d: 6.443456604586592)
-  solid2 = difference(solid0, solid1)
+  solid1 = cut(import: "reverse-difference-b.part")
 }

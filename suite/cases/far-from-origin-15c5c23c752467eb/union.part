@@ -4,6 +4,5 @@ part "Springcraft" {
     loop0_0_0 = path([0, 0], line([3, 0]), line([1, 10]), line([0, 10]))
   }
   solid0 = revolve(plan0_0, axis: y, at: 0)
-  solid1 = tube(along: [[-120749.22451126068, 139251.08357965888, 20018.217060049355], [-120748.38439249925, 139252.19336899932, 20019.6532244155]], d: 1)
-  solid2 = union(solid0, solid1)
+  solid1 = import("union-b.part")
 }

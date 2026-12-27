@@ -22,7 +22,9 @@ pub struct Entry {
 impl Entry {
     fn add(&mut self, name: &str, doc: Document) {
         let file = format!("{name}.part");
-        assert!(self.files.insert(file.clone(), doc.finish()).is_none());
+        for (path, text) in doc.bundle(&file, &format!("{name}-")) {
+            assert!(self.files.insert(path, text).is_none());
+        }
         self.programs.insert(file, doc.alternatives);
     }
 
@@ -103,9 +105,8 @@ impl Entry {
         ] {
             let mut doc = Document::default();
             // Both operands already passed the direct-constructor check.
-            let a = doc.shape(x, true)?;
-            let b = doc.shape(y, true)?;
-            doc.boolean(op, &a, &b);
+            doc.shape(x, true)?;
+            doc.combine(op, y, true)?;
             self.add(name, doc);
         }
         Ok(())
@@ -117,7 +118,7 @@ impl Entry {
         c: &Case,
         m: &[[f64; 4]; 3],
         d: &mut Document,
-        base: &str,
+        _base: &str,
     ) -> Result<String> {
         let Shape::Prim(p) = &c.a else {
             return Err("mirror join".into());
@@ -128,11 +129,8 @@ impl Entry {
         image_doc
             .alternatives
             .push("Springcraft Primitive::mirrored".into());
-        self.add("mirror", image_doc);
-        let right = d.shape(&image, true)?;
-        d.alternatives
-            .push("Springcraft Primitive::mirrored".into());
-        Ok(d.boolean(Op::Union, base, &right))
+        self.add("mirror", image_doc.clone());
+        Ok(d.boolean(Op::Union, image_doc))
     }
 
     fn chain(&mut self, c: &Case, steps: &[Step]) -> Result<()> {
@@ -158,13 +156,12 @@ impl Entry {
             base = match s {
                 Step::Act(f) => d.edit(&base, f)?,
                 Step::Cut(tool) | Step::Join(tool) => {
-                    let right = d.shape(tool, true)?;
                     let op = if matches!(s, Step::Cut(_)) {
                         Op::Difference
                     } else {
                         Op::Union
                     };
-                    d.boolean(op, &base, &right)
+                    d.combine(op, tool, true)?
                 }
                 Step::Move(matrix) => {
                     let before = if i == 0 {
@@ -212,11 +209,11 @@ impl Entry {
         }
         if x.itself {
             self.request = "self booleans".into();
-            let a = d.shape(&c.a, true)?;
+            d.shape(&c.a, true)?;
             self.add("a", d.clone());
             for op in [Op::Union, Op::Intersection, Op::Difference] {
                 let mut one = d.clone();
-                one.boolean(op, &a, &a);
+                one.boolean(op, d.clone());
                 self.add(op.word(), one);
             }
             return Ok(());
@@ -315,9 +312,8 @@ impl Entry {
                 let j = cols.next().unwrap().parse::<usize>().unwrap();
                 assert!(i < j && cols.next().is_none());
                 let mut doc = Document::default();
-                let left = doc.shape(&operands[i], true)?;
-                let right = doc.shape(&operands[j], true)?;
-                doc.boolean(Op::Intersection, &left, &right);
+                doc.shape(&operands[i], true)?;
+                doc.combine(Op::Intersection, &operands[j], true)?;
                 self.add(&format!("common-{i:03}-{j:03}"), doc);
             }
             return Ok(());
@@ -378,10 +374,9 @@ impl Entry {
             d.translated_union(&tools)?;
             self.add("all", d);
             let mut each = Document::default();
-            let mut acc = each.shape(&Shape::Prim(m.tools[0].clone()), true)?;
+            each.shape(&Shape::Prim(m.tools[0].clone()), true)?;
             for p in &m.tools[1..] {
-                let right = each.shape(&Shape::Prim(p.clone()), true)?;
-                acc = each.boolean(Op::Union, &acc, &right);
+                each.combine(Op::Union, &Shape::Prim(p.clone()), true)?;
             }
             self.add("each", each);
             return Ok(());
@@ -396,14 +391,13 @@ impl Entry {
         }
         if let Some(n) = &x.normals {
             self.request = "normal".into();
-            let a = d.shape(&c.a, true)?;
+            d.shape(&c.a, true)?;
             if let Some(op) = n.op {
                 self.add("a", d.clone());
                 let mut right = Document::default();
                 right.shape(&c.b, true)?;
-                self.add("b", right);
-                let b = d.shape(&c.b, true)?;
-                d.boolean(op, &a, &b);
+                self.add("b", right.clone());
+                d.boolean(op, right);
             }
             self.add("solid", d);
             return Ok(());

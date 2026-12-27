@@ -4,16 +4,7 @@ part "Springcraft" {
     loop0_0_0 = path([0, 0], line([3.5513162228163035, 0]), line([0.9494296083667878, 14.003887630707382]), line([0, 14.003887630707382]))
   }
   solid0 = revolve(plan0_0, axis: y, at: 0)
-  solid1 = tube(along: [[-0.506074345412018, -35.633494068603085, -6.254689529404319], [-4.497448807294823, -33.47486975029141, -3.7609007192321284]], d: 4.2263338233738175)
-  solid2 = union(solid0, solid1)
-  sketch plan3_0 on place(origin: [-5.344072170105573, -35.45810123740286, -6.771580481534164], z: [-0.7828208012431623, 0.2883767999659228, 0.5513895305339297], x: [0.3485315762148592, -0.5308714549140683, 0.7724643931849585]) {
-    loop3_0_0 = path([0, -1.0592589458370028], arc([0, 1.0592589458370028], through: [1.0592589458370028, 0]))
-  }
-  solid3 = revolve(plan3_0, axis: y, at: 0)
-  solid4 = intersection(solid2, solid3)
-  sketch plan5_0 on place(origin: [-0.44129244833527137, -37.03714896844312, -8.10551847295383], z: [-0.14225017374432042, 0.7846347473037389, 0.6034179326083274], x: [-0.16409749235113522, -0.6198754454942405, 0.7673502753484784]) {
-    loop5_0_0 = circle(r: 1.1591472016402224, center: [3.3394757210585304, 0])
-  }
-  solid5 = revolve(plan5_0, axis: y, at: 0)
-  solid6 = intersection(solid4, solid5)
+  solid1 = import("moved-intersection-b.part")
+  solid2 = cut(import: "moved-intersection-b2.part", outside: true)
+  solid3 = cut(import: "moved-intersection-b3.part", outside: true)
 }

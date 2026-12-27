@@ -81,3 +81,39 @@ All shapes here are **inferred** test expectations derived from elementary geome
 - **Chamfers.** Setbacks of 3 on top and 2 on the side along a 12 mm right-angle edge remove 12 × 3 × 2 / 2 = 36 mm³. The slope magnitude relative to the top is 2/3. Check both intercepts because swapping them preserves volume.
 - **Draft.** With z = 0 neutral, a slope magnitude of 1/4 on the positive-x wall moves its upper edge by 1.5 mm. Outward tilt gives 612 mm³ and inward tilt 540 mm³ by adding or subtracting the triangular prism of volume 8 × 6 × 1.5 / 2.
 - **Scale.** For factors (2, 3, ½), dimensions become 24 × 24 × 3 mm and volume becomes 1,728 mm³. To distinguish a true pivot from translation, require P = (1, 2, 3) to stay fixed. Under P + S(X − P), X = (4, 6, 5) becomes (7, 14, 4). Volume alone cannot verify placement.
+
+## Public Boolean syntax
+
+Rechecked 2026-12-27. The [command register](evidence/operations.csv) links
+each emitted command to a pinned public design or the approved Partdown
+writer. The existing source registers record licences and revisions.
+No external design or STEP bytes were added for this review.
+
+* [Index ring, line 14](https://github.com/letazancode/claude-3d-builds/blob/fa2d53449a3dfe7c8356695c60f2af1f716740a7/builds/bank-vault-door/source/index_ring.part.txt#L14)
+  uses a quoted sibling filename for subtraction. See the [MIT source record](evidence/discovery/edits/designs.csv).
+* [Phoenix parent, lines 8 and 22](https://github.com/Houraiji9/nirvana-phoenix/blob/467b8b9ab4af63ef9c360819c3a9cdc2702caea6/source/3d-builds/hd_08l.part.txt#L8-L22)
+  imports a named sibling onto existing stock. The [peg, line 9](https://github.com/Houraiji9/nirvana-phoenix/blob/467b8b9ab4af63ef9c360819c3a9cdc2702caea6/source/3d-builds/hd_08l_t1.part.txt#L9)
+  retains overlap with an imported tool. See the [CERN-OHL-P-2.0 source and STEP review](evidence/discovery/dec26/phoenix/README.md).
+  Using quoted filenames in these two forms is inferred.
+* The [approved writer's selector note](https://github.com/theironchef/cads-last-stand/blob/2c47b14d64112896ef5e129b0d7a28994a96e2cf/adapters/threedbuilds.py#L26-L29)
+  and [staged import](https://github.com/theironchef/cads-last-stand/blob/2c47b14d64112896ef5e129b0d7a28994a96e2cf/adapters/threedbuilds.py#L584) support
+  saving combined stock before picking faces on a named import.
+  Selection across that boundary is inferred.
+* The [lamp design](https://github.com/hawthorne-ben/eclipse-lamp/blob/d85af0fb0adfb2191dd4f822d62339ca33324eb6/cad/eclipse_rim.part.txt#L20-L55)
+  shows max and plotted stations. For integer indices the expression
+  `max(0, 1 - (i - j) * (i - j))` is one at station j and zero at every
+  other station. This inferred lookup avoids relying on an unverified
+  absolute-value function. The same original coordinates are retained.
+
+The two-solid calls union, difference and intersection in older recordings
+are PartUp extensions. They cannot supply a Partdown verdict. An imported
+cut that misses the stock earns no substitute geometry.
+
+### Sketch intersection
+
+| Partdown | Published STEP | Commit | Access date | Licence | Observation and limits |
+| --- | --- | --- | --- | --- | --- |
+| [Bank vault yoke, lines 11 and 31](https://github.com/letazancode/claude-3d-builds/blob/fa2d53449a3dfe7c8356695c60f2af1f716740a7/builds/bank-vault-door/source/yoke.part.txt#L11-L31) | Unused | fa2d53449a3dfe7c8356695c60f2af1f716740a7 | 2026-12-27 | MIT | Public v2 sketch regions intersect with `&`. Applying this operator to an ellipse and rectangle is inferred. No shape product is evidenced. |
+
+The [meridian equations](evidence/discovery/meridians/README.md) give the
+independent boundary. Numeric multiplication still computes coordinates.

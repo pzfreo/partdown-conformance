@@ -1,9 +1,5 @@
 partdown 2
 part "Springcraft" {
   solid0 = tube(along: [[0, 0, 0], [0, 0, 15.738519514314028]], d: 9.756114738565337)
-  sketch plan1_0 on place(origin: [0, 0, 7.661440895267004], z: [-0, -1, -0], x: [1, 0, 0]) {
-    loop1_0_0 = path([0, -4.8780573692826685], arc([0, 4.8780573692826685], through: [4.8780573692826685, 0]))
-  }
-  solid1 = revolve(plan1_0, axis: y, at: 0)
-  solid2 = intersection(solid0, solid1)
+  solid1 = cut(import: "intersection-b.part", outside: true)
 }

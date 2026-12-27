@@ -1,10 +1,5 @@
 partdown 2
 part "Springcraft" {
   solid0 = tube(along: [[0.8150010120538009, 4.021109137368322, -2.6067064772216044], [-0.8150010120538009, -4.021109137368322, 5.820238242109869]], d: 1.3521805343971065)
-  frame spindle1 = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  sketch plan1_0 on place(origin: [0, 0, 0], z: [-0, -1, -0], x: [1, 0, 0]) {
-    loop1_0_0 = circle(r: 0.30493960646817486, center: [5.239815570021148, 0.30493960646817486])
-  }
-  solid1 = sweep(plan1_0, along: helix(pitch: 1.0847310418928955, turns: 2.4002747698714746, about: spindle1))
-  solid2 = intersection(solid0, solid1)
+  solid1 = cut(import: "reverse-intersection-b.part", outside: true)
 }

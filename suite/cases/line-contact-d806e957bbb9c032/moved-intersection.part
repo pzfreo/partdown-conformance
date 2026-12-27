@@ -4,6 +4,5 @@ part "Springcraft" {
     loop0_0_0 = path([0, 0], line([12.282231917666447, 0]), line([12.282231917666447, 11.255965205416402]), line([0, 11.255965205416402]))
   }
   solid0 = extrude(plan0_0, 6.97612136472381)
-  solid1 = tube(along: [[-37.00584651306378, -38.858583680478716, 26.81987550798725], [-42.65835645837055, -42.8244523504518, 27.135857597064096]], d: 3.0684150895754936)
-  solid2 = intersection(solid0, solid1)
+  solid1 = cut(import: "moved-intersection-b.part", outside: true)
 }

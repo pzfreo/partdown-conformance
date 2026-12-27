@@ -1,0 +1,14 @@
+partdown 2
+part "Springcraft" {
+  sketch plan0_0 on place(origin: [1.165508769246392, -10, 0], z: [0, 0, 1], x: [1, 0, 0]) {
+    loop0_0_0 = path([0, 0], line([14.22107819612783, 0]), line([14.22107819612783, 34.894747599844]), line([0, 34.894747599844]))
+  }
+  solid0 = extrude(plan0_0, 8.52290703000994)
+  solid1 = cut(import: "base-b-b.part", outside: true)
+  solid2 = cut(import: "base-b-b2.part", outside: true)
+  solid3 = import("base-b-b3.part")
+  solid4 = import("base-b-b4.part")
+  solid5 = import("base-b-b5.part")
+  solid6 = import("base-b-b6.part")
+  solid7 = import("base-b-b7.part")
+}

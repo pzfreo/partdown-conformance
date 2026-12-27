@@ -2,26 +2,32 @@
 Paul requested the latest release. Pin v0.2.12 until he names a successor.
 PartUp ef222620047c1a018a37cc80d388e647e1e7d84e, Linux x86-64, default cargo build --release --locked --bin partup.
 Executable SHA-256 773d90cf7931d6dcb36dabdaf41ea15cb9454bf79c6878acf14ea2bb8d7df0aa
-Conformance aa0cc9d0515eda2bf9014ae3c3422ba5d8b3d412, upstream a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269.
+Springcraft a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269.
 Seed 1 including NIST. Quiddity 0.7.3. Unchanged judge, 60 s, 1e-7. No drill pilot.
 Build with cargo build --locked --release --bins --features adapter-v2 for this run.
-CLI SHA-256 3ed20fed5e1eb9eb3232e4e9d08a46468441bc2c2c88a7b9727140a4fe6f3271
-Worker SHA-256 d99eb7c425f4765fbce04d515a465aeadd4cc710eb7c993de51f08ca2256a146
+Boolean CLI SHA-256 139c1e92a2a3e5a943460c6b94a88437e194b78b7fa6ec9b7c7d1fa06e5cd6c9
+Boolean worker SHA-256 b2196d4f5bbd85dd891fcc51520cad2918957b5797bec315c1be3f8996aed349
+Sketch CLI SHA-256 992b15f41aec7a10b681f726c554c248d138466c68ad1b8b23ae6e7361d271f2
+Sketch worker SHA-256 2a7274343dc5089ae8c37b6bced46f5535b9f53afc4f91c8d986fcee0c6a2f58
 Use --cylinder --normals --closest --curvature --step-input --screw --sweep --sweep-path --drawings --interference.
-Full 0.2.12 run complete. Do not repeat. One primary mark per ID across eight disjoint single-worker reports.
-In target/r12 the test shards cover 477 complete misses, 200 fixed passes and 51 previous v3 passes.
-All 251 prior passes held. The rest shards cover the other 4,489. Source CSV order striped four ways per set.
-SHA-256 of target/r12/reports.sha256 is 9a0d79d5f5b3dc166ff31d77a38f130f09d4b1a1faa72aa76869b285e8800b07
-Rebuild ledger with python3 results/release.py release12 target/r12/previous.csv target/r12/{test,rest}{0..3}
-Previous CSV is results/provisional.csv at aa0cc9d05. Historical release.py modes are for 0.2.9.
-Provisional 4,371/5,217 (3,956 v2, 0 v3-only, 415 inferred v2). 837 unsupported, 8 fail, 1 timeout.
-Compared with 3,962 on 0.2.9 provisional, 413 gained and 4 lost. Frozen 0.2.7 remains 3,770.
-All 13 standalone examples/adapter_v2.rs controls passed outside the score.
-All 470 adapter cases use v2. See PROVENANCE.md and evidence/operations.csv. 778 still lack mappings.
-PartUp #171 and #173 cover four pocket cases each, #149 and #190 three each, #99 two seam picks.
-Only #190 newly filed. Added evidence to the other four closed threads. Seam behaviour inferred.
-Five turned spline chamfers have ambiguous B15 classifications. OCCT timed out on their volumes.
-One twisted sweep timed out in both readers during volume measurement after STEP export. OCCT never replaces primary marks.
-Review 46 unrecognised B18 diagnostics including three lost profile rejections. Keep the judge unchanged.
+Full compiler run at aa0cc9d05 complete. Do not repeat. Its marks are historical.
+2,513 passes used two-solid extensions. Shape products add eight more distinct passes. Never count those recordings toward Partdown.
+Use sibling imports, imported cuts and reimport combined stock before face selection.
+See PROVENANCE.md and evidence/operations.csv. Audit with python3 results/public_syntax.py check suite/cases.
+The checked-in default suite and the adapter-v2 release export have different coverage.
+2,485 Boolean and arithmetic changes plus 88 additional IDs from judge requests, striped four ways.
+Use & for sketch intersection. All 30 sketch cases rerun, superseding 19 of the first group.
+Carry forward the other 2,633 cases on 0.2.12 only after scanning their recorded programs.
+The original CSV is at 3ecb3f5a1. Exports are target/adapter/v2 and target/amp/new.
+Rebuild with python3 results/public_syntax.py merge target/public/previous.csv target/adapter/v2 target/amp/new target/r12 target/public/run{0..3} target/amp/sketch
+OCCT replays fail and timeout only. Never replace the primary mark.
 Next release select all complete misses and the same sample from the CSV. Expand any broken families.
-Compare translator exports with python3 results/release.py changed OLD NEW. Rerun affected cases only.
+Compare translator exports with python3 results/release.py changed OLD NEW and check follow-up requests.
+Provisional 2,167/5,217 on 0.2.12. 1,700 v2, 0 v3, 467 inferred. Zero extension-dependent passes.
+Of 2,521 earlier passes using extensions, 317 recovered and 2,204 lost. Zero gains.
+1,577 refused, 1,461 unsupported, 4 failed, 8 timed out. See results/provisional.csv.
+#193 additive import, #194 missed cuts, #113 tangent cavities and #195 sibling limit overlap.
+OCCT passed three centroid timeouts and timed out on four B15 failures. Three volume timeouts agreed.
+One sweep has no STEP. Another replay crashed on an unrecorded second call. Both primary timeouts stand.
+Both isolated sweeps built in under 20 s. No reproducible compiler timeout. Never substitute those exports.
+The optional CLI gap control still fails on #194. Recheck after a compiler fix.

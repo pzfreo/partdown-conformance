@@ -4,6 +4,5 @@ part "Springcraft" {
     loop0_0_0 = path([0, 0], line([6, 0]), line([4, 2]), line([0, 2]))
   }
   solid0 = revolve(plan0_0, axis: y, at: 0)
-  solid1 = tube(along: [[18.18563641240642, 32.00872337528218, 46.79415839349755], [17.01831188866984, 32.26742023251679, 51.64909705349523]], d: 8)
-  solid2 = intersection(solid0, solid1)
+  solid1 = cut(import: "moved-intersection-b.part", outside: true)
 }

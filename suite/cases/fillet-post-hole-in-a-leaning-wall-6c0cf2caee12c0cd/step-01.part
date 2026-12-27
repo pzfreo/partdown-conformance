@@ -4,7 +4,6 @@ part "Springcraft" {
     loop0_0_0 = path([-10, 0], line([0, 0]), line([-0.8432450082143486, 6]), line([-10, 6]))
   }
   solid0 = extrude(plan0_0, 20)
-  solid1 = tube(along: [[0, -0.8692867378162267, -1], [0, -1.993613415435358, 7]], d: 4)
-  solid2 = difference(solid0, solid1)
-  solid3 = fillet(edges(near: [0, -3.029482717555854, 0]) + edges(near: [-5.754702704491786, 0, 0]) + edges(near: [5.754702704491786, 0, 0]), 0.8)
+  solid1 = cut(import: "step-01-b.part")
+  solid2 = fillet(edges(near: [0, -3.029482717555854, 0]) + edges(near: [-5.754702704491786, 0, 0]) + edges(near: [5.754702704491786, 0, 0]), 0.8)
 }

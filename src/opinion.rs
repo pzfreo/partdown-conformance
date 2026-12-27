@@ -31,11 +31,32 @@ pub fn compare(old: &Path, dir: &Path) -> ResultBox<()> {
     {
         return Err("archive order mismatch".into());
     }
-    let misses: Vec<_> = original
+    // A timeout can interrupt the very first build. There is then no
+    // recorded STEP for a second reader. Keep the original judge mark.
+    let workers = fs::read_dir(old.join("session-1"))?
+        .map(|entry| entry.map(|e| e.path()))
+        .collect::<Result<Vec<_>, _>>()?;
+    let mut misses: Vec<_> = original
         .iter()
         .enumerate()
         .filter(|(_, r)| r["outcome"] == "fail" || r["outcome"] == "timeout")
         .collect();
+    misses.retain(|(index, row)| {
+        if row["outcome"] != "timeout" {
+            return true;
+        }
+        for worker in &workers {
+            let first = worker.join(format!("{index:05}")).join("0001");
+            if first.join("input.part").is_file()
+                && !first.join("output.step").exists()
+                && !first.join("stderr.txt").exists()
+            {
+                eprintln!("No first export for timed-out case {}", row["id"]);
+                return false;
+            }
+        }
+        true
+    });
     if misses.is_empty() {
         return Err("no failures or timeouts in this recording".into());
     }

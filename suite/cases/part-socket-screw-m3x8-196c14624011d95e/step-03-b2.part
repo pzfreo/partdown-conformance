@@ -1,0 +1,10 @@
+partdown 2
+part "Springcraft" {
+  frame spindle0 = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  sketch plan0_0 on place(origin: [0, 0, 0], z: [-0, -1, -0], x: [1, 0, 0]) {
+    loop0_0_0 = path([1.179367061317363, -0.46636751345948124], line([1.5, -0.28125]), line([1.5, -0.21875]), line([1.179367061317363, -0.03363248654051873]))
+  }
+  solid0 = sweep(plan0_0, along: helix(pitch: 0.5, turns: 17.5, about: spindle0))
+  solid1 = cut(import: "step-03-b2-b.part", outside: true)
+  solid2 = cut(import: "step-03-b2-b2.part", outside: true)
+}

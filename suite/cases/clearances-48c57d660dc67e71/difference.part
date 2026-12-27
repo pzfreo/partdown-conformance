@@ -6,6 +6,5 @@ part "Springcraft" {
     region0_0 = loop0_0_0 - loop0_0_1
   }
   solid0 = extrude(plan0_0, 5)
-  solid1 = tube(along: [[-2.331870889711303, 1.6715639072464767, 0.5206077549331929], [-8.33774625199349, -4.410815520216815, -6.402839481314308]], d: 19.996)
-  solid2 = difference(solid0, solid1)
+  solid1 = cut(import: "difference-b.part")
 }

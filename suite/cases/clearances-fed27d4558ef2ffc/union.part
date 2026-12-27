@@ -6,6 +6,5 @@ part "Springcraft" {
     region0_0 = loop0_0_0 - loop0_0_1
   }
   solid0 = extrude(plan0_0, 5)
-  solid1 = tube(along: [[-4.440845935094793, -6.543973805282931, -5.086522593004968], [4.205729656939439, -0.15554755650115837, -2.7574153401903]], d: 19.96)
-  solid2 = union(solid0, solid1)
+  solid1 = import("union-b.part")
 }

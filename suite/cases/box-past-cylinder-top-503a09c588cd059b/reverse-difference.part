@@ -4,6 +4,5 @@ part "Springcraft" {
     loop0_0_0 = path([0, 0], line([3, 0]), line([3, 1.0000090000000004]), line([0, 1.0000090000000004]))
   }
   solid0 = extrude(plan0_0, 6)
-  solid1 = tube(along: [[0.9945603866802957, 4.601605112697374, 1.0569555181864985], [-3.9642356739979627, 7.979327483766659, 1.0934687018314475]], d: 8)
-  solid2 = difference(solid0, solid1)
+  solid1 = cut(import: "reverse-difference-b.part")
 }

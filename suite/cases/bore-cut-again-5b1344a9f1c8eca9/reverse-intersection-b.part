@@ -1,0 +1,10 @@
+partdown 2
+part "Springcraft" {
+  sketch plan0_0 on xy(0) {
+    loop0_0_0 = circle(r: 9.880395860689598, center: [0, 0])
+    loop0_0_1 = circle(r: 6.7149684004870185, center: [0, 0])
+    region0_0 = loop0_0_0 - loop0_0_1
+  }
+  solid0 = extrude(plan0_0, 12.13408958751234)
+  solid1 = import("reverse-intersection-b-b.part")
+}

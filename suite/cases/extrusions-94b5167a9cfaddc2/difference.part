@@ -7,9 +7,5 @@ part "Springcraft" {
     region0_0 = loop0_0_0 - loop0_0_1 - loop0_0_2
   }
   solid0 = extrude(plan0_0, 9.889062908196227)
-  sketch plan1_0 on place(origin: [-5.797603906833607, 5.614868855039487, 2.2935287621122584], z: [-0.3306201345463653, -0.6090354984736279, -0.7209480482195114], x: [0.9437639146696293, -0.2133578062468628, -0.25256310079063976]) {
-    loop1_0_0 = path([0, 0], line([12, 0]), line([12, 12]), line([0, 12]))
-  }
-  solid1 = extrude(plan1_0, 12)
-  solid2 = difference(solid0, solid1)
+  solid1 = cut(import: "difference-b.part")
 }

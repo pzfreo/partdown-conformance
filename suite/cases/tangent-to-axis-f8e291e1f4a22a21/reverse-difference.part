@@ -4,9 +4,5 @@ part "Springcraft" {
     loop0_0_0 = path([0, 0], line([24, 0]), line([24, 24]), line([0, 24]))
   }
   solid0 = extrude(plan0_0, 24)
-  sketch plan1_0 on place(origin: [-4.848962951289123, 4.444177958064513, -1.9679894790318366], z: [0.7027543536105874, 0.6027932375369633, 0.3778579511682554], x: [-0.36885985660564224, -0.14543846637793933, 0.9180359789695054]) {
-    loop1_0_0 = ellipse(8, 18, center: [4, 0])
-  }
-  solid1 = revolve(plan1_0, axis: y, at: 0, angle: -90 deg)
-  solid2 = difference(solid0, solid1)
+  solid1 = cut(import: "reverse-difference-b.part")
 }

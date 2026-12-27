@@ -1,12 +1,52 @@
 # Partdown conformance
 
-**Partdown score withdrawn pending a syntax audit.** The previous run
-included 2,513 passing cases that used PartUp's two-solid extensions
-`union(a, b)`, `difference(a, b)` or `intersection(a, b)`. Those results
-cannot count toward Partdown conformance. The [archived case records](https://github.com/pzfreo/partdown-conformance/blob/3ecb3f5a11459d90823123ae3916851ae5e0f974/results/provisional.csv)
-describe compiler behaviour only. Replacement programs use sibling files.
+**Provisional Springcraft result on PartUp 0.2.12 with Quiddity**
+
+**2,167 of 5,217 passed** (41.54%). This comprises 1,700 Partdown 2,
+zero Partdown 3 and 467 inferred Partdown 2 passes. The [case ledger](results/provisional.csv) records
+1,577 refusals, 1,461 unsupported cases, four failures and eight timeouts.
+No counted pass uses any of the four excluded forms.
+
+OCCT passed three centroid timeouts and timed out on four cases where
+Quiddity could not classify a point. Both readers timed out on three
+volume checks. One sweep had no saved STEP. Another replay crashed when
+it reached a second request missing from the timed-out recording.
+All twelve primary marks stand.
+
+The [original compiler run](https://github.com/pzfreo/partdown-conformance/blob/3ecb3f5a11459d90823123ae3916851ae5e0f974/results/provisional.csv)
+included 2,513 passes using two-solid `union`, `difference` or `intersection`.
+A total of 27 used `*` between sketch shapes, including 19 of the same cases.
+Of those 2,521 distinct passes, 317 passed again with public syntax and
+2,204 lost credit. The other 1,850 passes were unaffected by the exclusions.
+The original total is withdrawn.
+
+The largest obstacle is [PartUp #193](https://github.com/pzfreo/partup/issues/193).
+PartUp rejects an imported addition when the stock already exists.
+[PartUp #194](https://github.com/pzfreo/partup/issues/194) covers cuts where
+the tool misses the stock. The harness never substitutes the expected
+geometry when an operation is refused.
+
+We reran 2,584 distinct IDs on the same PartUp release. The export changed
+for 2,496 IDs and 88 more changed only in later judge requests. We checked
+the recorded programs for the other 2,633 IDs before carrying them forward.
+The CSV's `previous_extensions` field describes the original programs only.
+The `issue` field can contain several space-separated numbers when different
+requests on one case reproduced different problems.
 
 ## What gets compiled
+
+* Sketch intersection uses [`&`](PROVENANCE.md#sketch-intersection).
+  Numeric multiplication remains valid in coordinate calculations.
+* A two-solid operation writes the tool to a sibling Partdown file. Addition
+  uses `import("b.part")`, subtraction uses `cut(import: "b.part")` and
+  intersection uses `cut(import: "b.part", outside: true)`. Before a face
+  pick on combined stock, the translator imports that stock as a named
+  feature. The [source notes](PROVENANCE.md#public-boolean-syntax) explain
+  which combinations are inferred.
+* The serializer checks calls against the [public sources](evidence/operations.csv).
+  Run `python3 results/public_syntax.py check suite/cases` to audit the
+  checked-in programs and their sibling files. The results check also
+  covers the worker's additional requests and carried passes.
 
 * Prefer the exact Partdown command. The [serializer](src/partdown.rs)
   writes the supplied frame, profiles, section order, parameters and point
@@ -51,8 +91,8 @@ python3 build.py fillet-rims-07f7419440703a54 edit.part target/rim
 ~~~
 
 Or invoke a compiler on the [program](suite/cases/fillet-rims-07f7419440703a54/edit.part)
-directly. The [box intersection](suite/cases/box-box-02fad487a9843fd9/intersection.part)
-and [its index](suite/cases/box-box-02fad487a9843fd9/index.json) illustrate
+directly. The [box intersection](suite/cases/box-box-02fad487a9843fd9/intersection.part), [second operand](suite/cases/box-box-02fad487a9843fd9/intersection-b.part)
+and [index](suite/cases/box-box-02fad487a9843fd9/index.json) illustrate
 the two Springcraft-provided operand substitutions. For external NIST inputs,
 fetch the archive below first. The wrapper stages the exact file as input.step.
 
@@ -63,7 +103,9 @@ moved.part. For example, to move a torus, run
 
 ## Reproduce the inputs
 
-Use a recent stable Rust toolchain, Git, Bash and Python 3. The pinned
+Use a recent stable Rust toolchain, Git, tar, Bash and Python 3.
+Historical report tests extract the [original inputs](https://github.com/pzfreo/partdown-conformance/tree/f7e8575b501358c859123085b009c525f8675165/suite)
+from Git and require that commit locally. The pinned
 Springcraft tree lives in the ignored upstream directory. Its fetch script
 checks the source archive's SHA-256. The National Institute of Standards and
 Technology is the source of the NIST inputs. See [terms](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/nist/NOTICE).
@@ -89,13 +131,14 @@ The file lists one Springcraft ID per line.
 Our goal is to publish a reproducible benchmark with Springcraft showing
 both what Partdown can express and what PartUp builds correctly. The
 [worker](worker/main.rs) lives in this repository. Each modelling request
-produces a standalone Partdown 2 program and invokes the normal
+produces a Partdown 2 program with any required siblings and invokes the normal
 `partup build input.part -o output.step` command. The [measurement
 module](worker/measure.rs) uses Quiddity 0.7.3 on that export alone.
 The unmodified Springcraft 3.1.1 runner awards the verdicts.
 
-The full run used [PartUp 0.2.12](https://github.com/pzfreo/partup/tree/ef222620047c1a018a37cc80d388e647e1e7d84e)
+The original compiler run used [PartUp 0.2.12](https://github.com/pzfreo/partup/tree/ef222620047c1a018a37cc80d388e647e1e7d84e)
 and [conformance revision aa0cc9d05](https://github.com/pzfreo/partdown-conformance/tree/aa0cc9d0515eda2bf9014ae3c3422ba5d8b3d412).
+The corrected rerun uses this revision of the translator and the same compiler.
 After preparing the upstream tree and NIST inputs above, set `PARTUP`
 to the absolute path of the compiler executable. Use the `adapter-v2`
 feature and the release flags below. The example runs the nine cases in
@@ -111,8 +154,10 @@ target/release/partdown-corpus run pilot.ids target/replay "${flags[@]}" --repla
 ~~~
 
 For a different selection, supply one case ID per line. The `run` column
-in [the results CSV](results/provisional.csv) records the eight disjoint
-selections used for 0.2.12. To regenerate the corresponding Partdown
+in [the results CSV](results/provisional.csv) identifies the source of each mark.
+The four `run` shards cover the first translation change. The `sketch`
+run covers 30 cases and supersedes 19 overlapping results. The `test` and `rest`
+shards supply untouched cases from the original run. To regenerate the corresponding Partdown
 programs for a selection, use
 `cargo run --locked --release --features adapter-v2 -- export pilot.ids target/selected`.
 
@@ -146,7 +191,7 @@ failures or unsupported cases. Inspect the case outcomes.
 * Each run separates calibration from the selected cases. In a normal
   uninterrupted session, session-1 contains one worker directory. Its
   zero-based case directories follow order.ids. Inside each, numbered calls
-  preserve input.part, any required input.step, output.step when produced,
+  preserve input.part, its siblings, any required input.step, output.step when produced,
   stdout and stderr. A missing translation gets unsupported.txt.
   The judge enforces a 60-second call limit. A worker restart can separate
   a session into multiple directories. Replay checks that the worker configurations agree and that each
@@ -155,7 +200,7 @@ failures or unsupported cases. Inspect the case outcomes.
   archived bytes, recompiles the saved inputs in a new directory and
   compares every case outcome and result. It never uses a saved STEP
   result as the answer. Reproduce an individual operation by running
-  PartUp on its saved input.part with the sibling input.step left in place.
+  PartUp on its saved input.part with all sibling files left in place.
 * PartUp supports direct STEP imports. To enable read_step, pass
   `--step-input` on both runs. This passes the supplied file unchanged
   to Partdown's import command. There is no fallback STEP translator.
@@ -212,7 +257,8 @@ target/release/partdown-corpus second-opinion target/recording target/second
 The command requires a uniquely indexed Quiddity recording including
 calibration, case order, judge report, inputs, diagnostics and exports.
 A report alone cannot reproduce a measurement. It selects only raw
-`fail` and `timeout` verdicts, rechecks the standalone source and any STEP input against
+`fail` and `timeout` verdicts with saved exports. A timeout before the first
+export has no secondary mark. Replay rechecks the Partdown files and any STEP input against
 the requested operation, and reuses each saved output without launching
 PartUp. It runs the pinned judge with its existing limits. The second
 reader never creates, edits or re-exports test geometry. STEP loading uses

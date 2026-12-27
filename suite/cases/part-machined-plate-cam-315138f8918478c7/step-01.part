@@ -22,6 +22,5 @@ part "Springcraft" {
     )
   }
   solid0 = extrude(plan0_0, 5.708816687824409)
-  solid1 = tube(along: [[0, 0, 5.708816687824409], [0, 0, 10.292715920972412]], d: 13.461886785407904)
-  solid2 = union(solid0, solid1)
+  solid1 = import("step-01-b.part")
 }
