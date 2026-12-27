@@ -417,7 +417,7 @@ impl Entry {
         if c.nist.is_some() || c.step {
             return self.read_step(c);
         }
-        if c.family == "transforms" {
+        if c.family == "transforms" || (cfg!(feature = "inferred") && c.family == "transform-limits") {
             // B25 applies the supplied matrix to the already built solid.
             // Keep its stock even when a scale or reflection prevents import.
             self.request = "transform".into();

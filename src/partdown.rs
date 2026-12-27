@@ -776,16 +776,19 @@ impl Document {
     /// STEP origin is a source frame, so import maps p to Fᵀ(p − o).
     /// For the requested R p + t, use F = Rᵀ and o = −Rᵀ t.
     pub fn placed_input(&mut self, m: [[f64; 4]; 3]) -> Result<String> {
-        // A single scaled STEP import combines the public v2 scale vector
-        // with the existing source-frame convention (inferred). For sR p+t
-        // choose o = -Rᵀ t / s. Never project a shear onto a similarity.
-        let scale = m[0][..3].iter().map(|x| x*x).sum::<f64>().sqrt();
-        let scaled = cfg!(feature = "inferred") && (scale - 1.).abs() > 32. * f64::EPSILON;
-        let factor = if scaled { scale } else { 1. };
-        if !factor.is_finite() || factor <= 0. {
-            return Err("invalid scale".into());
+        // One placed import maps p to D R (p - o). The row lengths
+        // give D and o = -Rᵀ D⁻¹ t. Preserve uniform output byte for byte.
+        let roundoff = 32. * f64::EPSILON;
+        let mut scales = [1.; 3];
+        if cfg!(feature = "inferred") {
+            let lengths = m.map(|r| r[..3].iter().map(|x| x*x).sum::<f64>().sqrt());
+            if lengths.iter().any(|s| !s.is_finite() || *s <= 0.) {
+                return Err("invalid scale".into());
+            }
+            let first = if (lengths[0] - 1.).abs() > roundoff { lengths[0] } else { 1. };
+            scales = lengths.map(|s| if (s / first - 1.).abs() <= roundoff { first } else { s });
         }
-        let m = m.map(|row| row.map(|v| v / factor));
+        let m = [0, 1, 2].map(|i| m[i].map(|v| v / scales[i]));
         let [x, y, z] = m.map(|[a, b, c, _]| [a, b, c]);
         let dot = |a: [f64; 3], b: [f64; 3]| a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
         let cross = [
@@ -793,9 +796,7 @@ impl Document {
             z[2] * x[0] - z[0] * x[2],
             z[0] * x[1] - z[1] * x[0],
         ];
-        // Allow floating point roundoff in rotations only. Do not silently
-        // convert scaling, near-similarities or reflections to rotations.
-        let roundoff = 32. * f64::EPSILON;
+        // Reject shears and reflections even after removing the row scales.
         if !m.iter().flatten().all(|v| v.is_finite())
             || (dot(x, x) - 1.).abs() > roundoff
             || (dot(z, z) - 1.).abs() > roundoff
@@ -808,7 +809,7 @@ impl Document {
         if !origin.iter().all(|v| v.is_finite()) {
             return Err("nonfinite source frame".into());
         }
-        let suffix = if scaled { format!(", scale: {}", vector([scale; 3])) } else { String::new() };
+        let suffix = if scales != [1.; 3] { format!(", scale: {}", vector(scales)) } else { String::new() };
         Ok(self.feature(format!(
             "import(\"input.step\", origin: place(origin: {}, z: {}, x: {}){suffix})",
             vector(origin),
@@ -1783,7 +1784,12 @@ mod tests {
         assert_eq!(d.count, 1);
         assert!(d.body.contains("origin: [-2, 4, -3]"));
         assert!(d.body.contains("scale: [2, 2, 2]"));
-        assert!(d.placed_input([[2., 0., 0., 0.], [0., 2.00000001, 0., 0.], [0., 0., 2., 0.]]).is_err());
+        let mut d = Document::default();
+        d.placed_input([[0., -2., 0., 2.], [3., 0., 0., -3.], [0., 0., 0.5, -0.5]]).unwrap();
+        assert_eq!(d.count, 1);
+        assert!(d.body.contains("origin: [1, 1, 1]"));
+        assert!(d.body.contains("scale: [2, 3, 0.5]"));
+        assert!(d.placed_input([[2., 1e-9, 0., 0.], [0., 2., 0., 0.], [0., 0., 2., 0.]]).is_err());
         assert!(d.placed_input([[-2., 0., 0., 0.], [0., 2., 0., 0.], [0., 0., 2., 0.]]).is_err());
     }
 

@@ -25,3 +25,11 @@ Existing closed threads with remaining symptoms include #171 (4), #173 (4), #149
 Review 46 unsupported invalid-input diagnostics separately. Preserve the original judge and tolerances.
 For the next release run the selector with the current CSV and version, omitting batch directories.
 Expand any broken control to its family. For translator changes compare both primary files and later requests.
+Follow-up from 7acbb8996. See PROVENANCE.md for the axis scaling check. Same PartUp and flags.
+Export transform-limits IDs sorted by ID before and after. All 16 gained moved.part. Base files unchanged.
+Run first 3 as scale14-sample and next 13 as scale14-rest. All 32 recorded programs matched exports.
+Follow-up CLI SHA-256 05c46e8cfa74c3d1d1571e52ab09147e338fdc6227d6fc6aec34a5db70d728df
+Follow-up worker SHA-256 6287fbbe5d44a138e86ad2663a404ef57b7a04f08853045d5ad5e411c3cfa85d
+15 new inferred v2 passes. Quiddity failed classification on transform-limits-fe30f5a3c74b43ae. OCCT passed once.
+0.2.14 provisional 2400/2488 tested (160 v2, 0 v3, 2240 inferred). 2729 records remain on 0.2.12.
+850 outstanding, 762 blocked plus 88 tested. Updated PartUp #115 on sew diagnostics. No loose STEP claim.

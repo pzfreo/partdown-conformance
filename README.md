@@ -1,5 +1,24 @@
 # Partdown conformance
 
+## Public evidence follow-up on PartUp 0.2.14
+
+**15 new passes from 16 changed cases.** The [public design and STEP
+checks](PROVENANCE.md#axis-scaling-and-remaining-operations) support different
+scale factors along the three axes. The translator now applies them in a
+single placed import. All 15 passes are inferred Partdown 2 at 1e-7.
+Quiddity could not classify a point in the remaining case. OCCT passed
+the same exports. The primary failure stands.
+
+Across the two targeted checks on 0.2.14, **2,400 of 2,488 tested IDs passed**
+provisionally (160 v2, 0 v3, 2,240 inferred). The ledger retains 2,729
+earlier marks on 0.2.12. No full-suite score is claimed.
+
+Of 850 outstanding IDs, 88 have programs (63 unsupported, 23 failed,
+2 timed out). The other 762 need [operation evidence](evidence/operations.csv).
+The largest gaps are rounded offsets of solid stock (149), slab height
+grids with an independent floor (121), and per-edge fillet radii or chamfer
+distances in one operation (66).
+
 ## PartUp 0.2.14 release check
 
 **2,385 of 2,472 selected Springcraft cases passed.** All 200 passing
@@ -18,8 +37,8 @@ It provides no new full-suite score.
 
 Of the passes, 2,368 met the 1e-7 checks and 17 were refusals Springcraft
 requires or allows. The [case ledger](results/provisional.csv) identifies
-the build and batch for each ID. Filter `build` to `0.2.14` for these results.
-The other 2,745 rows retain their 0.2.12 marks. The historical
+the build and batch for each ID. Filter `run` by the `check14-` prefix for this release check.
+The later scale checks use the `scale14-` prefix. The historical
 `extensions_before_audit` field describes the original compiler run only.
 No counted program uses two-solid `union`, `difference`, `intersection` or
 sketch products with `*`.

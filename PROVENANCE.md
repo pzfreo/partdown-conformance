@@ -117,3 +117,38 @@ cut that misses the stock earns no substitute geometry.
 
 The [meridian equations](evidence/discovery/meridians/README.md) give the
 independent boundary. Numeric multiplication still computes coordinates.
+
+## Axis scaling and remaining operations
+
+Reviewed existing profile, surface, sweep and matrix evidence against the 865
+outstanding IDs. Searched GitHub for Partdown in .part and .part.txt designs
+outside the owner's repositories. Search coverage is bounded. Unlicensed
+observations are syntax only. STEP links below refer to publisher files at
+the source commit. Component checks establish only the parameters listed.
+No external files are included.
+
+| Partdown | Published STEP | Commit | Access date | Licence | Observation and limits |
+| --- | --- | --- | --- | --- | --- |
+| [qiaob/3d-resources · abdomen.part.txt](https://github.com/qiaob/3d-resources/blob/dfeb3f64b5474cdd85e5fc1255598ecbba57eb80/print/articulated/dance-spider-robot/source/abdomen.part.txt#L11) | [Assembly](https://github.com/qiaob/3d-resources/blob/dfeb3f64b5474cdd85e5fc1255598ecbba57eb80/print/articulated/dance-spider-robot/model/dance-spider-robot.step) | dfeb3f64b5474cdd85e5fc1255598ecbba57eb80 | 2026-12-27 | MIT | v3 named import scales X by 1.38. Abdomen product #46569 has X coordinates ±74.52 and ±72.036 mm at the equator. No frame order or shear established. |
+| [qiaob/3d-resources · egg.part.txt](https://github.com/qiaob/3d-resources/blob/dfeb3f64b5474cdd85e5fc1255598ecbba57eb80/print/articulated/dance-spider-robot/source/egg.part.txt#L5-L7) | [Assembly](https://github.com/qiaob/3d-resources/blob/dfeb3f64b5474cdd85e5fc1255598ecbba57eb80/print/articulated/dance-spider-robot/model/dance-spider-robot.step) | dfeb3f64b5474cdd85e5fc1255598ecbba57eb80 | 2026-12-27 | MIT | Meridian radius 54 mm with 1.8 mm wall predicts 54 × 1.38 = 74.52 and 52.2 × 1.38 = 72.036 mm. Both agree with the scaled component. |
+| [shlayb/Mini-dog-robot · tutup.part](https://github.com/shlayb/Mini-dog-robot/blob/77061c811e230e0d46f8b751c0bd55d42f2d9e02/cad/sumber/tutup.part#L29) | [Assembly](https://github.com/shlayb/Mini-dog-robot/blob/77061c811e230e0d46f8b751c0bd55d42f2d9e02/cad/robodog.step) | 77061c811e230e0d46f8b751c0bd55d42f2d9e02 | 2026-12-27 | None identified for path | v3 shell with an opening and a face thickness exception. Cover #22694 has 33 − 30.6 = 2.4 mm sides and 34 − 31 = 3 mm roof, rise 34 − 20.6 = 13.4 mm. Does not establish isolated face layers. |
+| [peasepoint/rusticdriveinsign · arrow_back.part.txt](https://github.com/peasepoint/rusticdriveinsign/blob/0b40a18c55fe66dc7ba76b2054a6072ef7f4e600/source/partdown/arrow_back.part.txt#L26) | [Assembly](https://github.com/peasepoint/rusticdriveinsign/blob/0b40a18c55fe66dc7ba76b2054a6072ef7f4e600/step/rustic_drive_in_sign.step) | 0b40a18c55fe66dc7ba76b2054a6072ef7f4e600 | 2026-12-27 | None identified for path | v2 inward polygon offset. Arrow #107105 shows 67.85 − 66.95 = 0.90 mm inset and 2.5 − 1.9 = 0.6 mm skin. No rolling offset on solid stock. |
+| [kutaydemir07/car-claude-3d-builds · dash_form.part.txt](https://github.com/kutaydemir07/car-claude-3d-builds/blob/f5421719ac048b88ebc73fb5f1f0a247845b4f0b/source/50-dashboard/dash_form.part.txt#L14-L17) | [Assembly](https://github.com/kutaydemir07/car-claude-3d-builds/blob/f5421719ac048b88ebc73fb5f1f0a247845b4f0b/step/50-dashboard.step) | f5421719ac048b88ebc73fb5f1f0a247845b4f0b | 2026-12-27 | None identified for path | v3 sew accepts a grid in the design. No separately identifiable skin product to verify defaults in the assembly. No supplied knot vectors, flat floor or loose STEP tolerance. [Diagnostic](https://github.com/pzfreo/partup/issues/115#issuecomment-8131920613). |
+| [TurkisiEngineering/turkisi-cad-hub · port_tap.part.txt](https://github.com/TurkisiEngineering/turkisi-cad-hub/blob/3e41ff6b58a8904439f5f6e2bd865f1070b4654b/kurs/sifirdan-cad/bolum-06/01-p26/port_tap.part.txt#L30) | Unused | 3e41ff6b58a8904439f5f6e2bd865f1070b4654b | 2026-12-27 | None identified for path | v2 sewn strips used as a cut tool. No imported loose faces or joining tolerance. |
+| [Lukas-Wieser/Heli-Pilot-Trainer · pitch_link.part.txt](https://github.com/Lukas-Wieser/Heli-Pilot-Trainer/blob/e2033e9ee38057e55b13df4984f082ddba9710ac/cad/lagerlos/pitch_link.part.txt#L7-L15) | Unused | e2033e9ee38057e55b13df4984f082ddba9710ac | 2026-12-27 | AGPL-3.0 | v2 twist parameter drives frame trigonometry. No sweep law. |
+| [starbucks005-alt/etl-lab · face_plate.part.txt](https://github.com/starbucks005-alt/etl-lab/blob/ca759073683b2fd56af0255e1e484457e3594b34/al-panel/3D_printer_files/scripts/copper_v2/face_plate.part.txt#L7-L44) | Unused | ca759073683b2fd56af0255e1e484457e3594b34 | 2026-12-27 | None identified for path | v2 grow parameter drives planar outline offset only. |
+| [codi388/desk-robot-arm · motor.part.txt](https://github.com/codi388/desk-robot-arm/blob/b8995d0b98b843db56657bb6eae754b74d00a9e8/cad/source/motor.part.txt#L8) | Unused | b8995d0b98b843db56657bb6eae754b74d00a9e8 | 2026-12-27 | None identified for path | v2 weight is mass, unrelated to rational curve coefficients. |
+| [mikebarkmin/rheinwatt · watch_face.part.txt](https://github.com/mikebarkmin/rheinwatt/blob/62d09c9bff75b998d3843e5ee1f7ffa221ddf716/art/riders/watch_face.part.txt#L9) | Unused | 62d09c9bff75b998d3843e5ee1f7ffa221ddf716 | 2026-12-27 | MIT | v2 sculpt slab uses an elliptical profile and a depth. No control heights or independent floor. |
+| [mwolf1989/gastrogarden · gehaeuse.part.txt](https://github.com/mwolf1989/gastrogarden/blob/0b6fcb41eaeca883e39bb74b3f93f7eaafd6bc2c/3d-druck/quelle_gn1_6/partdown/gehaeuse.part.txt#L10) | Unused | 0b6fcb41eaeca883e39bb74b3f93f7eaafd6bc2c | 2026-12-27 | MIT | v2 skin is a length parameter. No face thickening operation established. |
+
+The [approved v2 adapter](#partdown-2-adapter-evidence) supplies the scale
+vector syntax. Combining it with a placed STEP import is **inferred v2**.
+An independent 2 × 4 × 6 mm box starting at zero, origin (1,1,1), frame X
+along −Y and Z along +Z, scaled by (2,3,½), gave bounds [−6,2] × [−3,3]
+× [−½,2½] on 0.2.14. Thus the tested map is D R (p − o). The row lengths
+of the requested linear map give diagonal D. Normalize the rows to get R,
+require a proper rotation and use o = −Rᵀ D⁻¹ t for translation t.
+All 16 transform-limits matrices qualify. None of the 30 outstanding
+[affine matrices](evidence/discovery/syntax-audit/path-and-matrices.md)
+have orthogonal rows. Column scaling before rotation would be a different
+map. No decomposition into multiple imports is used.
