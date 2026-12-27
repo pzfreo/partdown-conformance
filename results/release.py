@@ -152,6 +152,38 @@ def merge(folders, inferred, secondary):
                          issue=issue, detail=reason,
                          blocked=operation(key) if verdict == 'unsupported' and not issue else '',
                          **secondary.get(key, dict(replay_of='', occt='', occt_detail='', step_sha256=''))))
+    write_results(rows)
+
+
+def adapter(ids, folders):
+    # This pass specifically records unsupported v2 syntax on 0.2.9.
+    # Keep the judged v3 fallback where one exists, including its failures.
+    with open('results/provisional.csv') as src:
+        rows = {r['id']: r for r in csv.DictReader(src)}
+    assert rows.keys() == inventory.keys()
+    seen = set()
+    for folder in folders:
+        records = read_run(folder)
+        assert not seen.intersection(records)
+        seen.update(records)
+        for key, probe in records.items():
+            row = rows[key]
+            reason = detail(probe)
+            assert row['build'] == '0.2.9'
+            assert probe['outcome'] == 'unsupported' and 'PartUp declined source' in reason
+            row.update(adapter_run=folder.name, adapter_outcome=probe['outcome'], adapter_detail=reason)
+            if row['language'] == 'v2':
+                assert row['outcome'] == 'unsupported' and (row['blocked'] or row['category'] == 'inferred')
+                row.update(run=folder.name, category='inferred', detail=reason, blocked='',
+                           result=probe.get('result', ''), issue='')
+    assert seen == set(ids.read_text().splitlines())
+    for row in rows.values():
+        for name in ('adapter_run', 'adapter_outcome', 'adapter_detail'):
+            row.setdefault(name, '')
+    write_results(list(rows.values()))
+
+
+def write_results(rows):
     with open('results/provisional.csv', 'w') as out:
         writer = csv.DictWriter(out, fieldnames=list(rows[0]), lineterminator='\n')
         writer.writeheader()
@@ -170,6 +202,9 @@ if __name__ == '__main__' and len(sys.argv) > 1:
     elif mode == 'expand':
         for key in sorted(expansion(read_run(Path(args[0])))):
             print(key)
+    elif mode == 'adapter':
+        ids, *folders = map(Path, args)
+        adapter(ids, folders)
     elif mode == 'merge':
         ids, *folders = map(Path, args)
         secondary = {}
@@ -192,4 +227,4 @@ if __name__ == '__main__' and len(sys.argv) > 1:
                         occt_detail=check['detail'], step_sha256=check['sha256'])
         merge(folders, set(ids.read_text().splitlines()), secondary)
     else:
-        raise SystemExit('expected changed OLD NEW, expand RUN or merge INFERRED_IDS RUN...')
+        raise SystemExit('expected changed OLD NEW, expand RUN, adapter CHANGED_IDS RUN... or merge INFERRED_IDS RUN...')

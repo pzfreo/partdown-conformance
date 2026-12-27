@@ -706,6 +706,16 @@ impl Document {
     /// STEP origin is a source frame, so import maps p to Fᵀ(p − o).
     /// For the requested R p + t, use F = Rᵀ and o = −Rᵀ t.
     pub fn placed_input(&mut self, m: [[f64; 4]; 3]) -> Result<String> {
+        // A single scaled STEP import combines the public v2 scale vector
+        // with the existing source-frame convention (inferred). For sR p+t
+        // choose o = -Rᵀ t / s. Never project a shear onto a similarity.
+        let scale = m[0][..3].iter().map(|x| x*x).sum::<f64>().sqrt();
+        let scaled = cfg!(feature = "inferred") && (scale - 1.).abs() > 32. * f64::EPSILON;
+        let factor = if scaled { scale } else { 1. };
+        if !factor.is_finite() || factor <= 0. {
+            return Err("invalid scale".into());
+        }
+        let m = m.map(|row| row.map(|v| v / factor));
         let [x, y, z] = m.map(|[a, b, c, _]| [a, b, c]);
         let dot = |a: [f64; 3], b: [f64; 3]| a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
         let cross = [
@@ -728,8 +738,9 @@ impl Document {
         if !origin.iter().all(|v| v.is_finite()) {
             return Err("nonfinite source frame".into());
         }
+        let suffix = if scaled { format!(", scale: {}", vector([scale; 3])) } else { String::new() };
         Ok(self.feature(format!(
-            "import(\"input.step\", origin: place(origin: {}, z: {}, x: {}))",
+            "import(\"input.step\", origin: place(origin: {}, z: {}, x: {}){suffix})",
             vector(origin),
             vector(z),
             vector(x)
@@ -1195,6 +1206,100 @@ impl Document {
         )))
     }
 
+    // The public writer uses ordered radius stations. Springcraft's edge
+    // witness can be anywhere on the chain, so never reflect it as a midpoint.
+    pub fn variable(&mut self, p: &Primitive, f: &Feature) -> Result<String> {
+        if !cfg!(feature = "inferred") || matches!(p, Primitive::Cylinder { .. }) {
+            return self.closed_rim(p, f);
+        }
+        let ([edge, from], [end]) = (f.points.as_slice(), f.radii.as_slice()) else {
+            return Err("variable fillet needs two stations".into());
+        };
+        let alt;
+        let p = if matches!(p, Primitive::Box { .. }) {
+            alt = p.stand_in().ok_or("missing box stand-in")?;
+            &alt
+        } else { p };
+        let Primitive::Extrude { frame, profile, height } = p else {
+            return Err("unknown variable fillet endpoints".into());
+        };
+        let world = |xy: [f64; 2], z: f64| [0, 1, 2].map(|i|
+            frame.origin[i] + frame.x[i]*xy[0] + frame.y[i]*xy[1] + frame.z[i]*z);
+        let near = |a: [f64; 3], b: [f64; 3]| (0..3).all(|i|
+            (a[i]-b[i]).abs() <= 128. * f64::EPSILON * (1. + height.abs() + a[i].abs() + b[i].abs()));
+        let pair = |a, b| if near(*from, a) { Some(b) } else if near(*from, b) { Some(a) } else { None };
+        let mut far = None;
+        for seg in profile.loops.iter().flatten() {
+            match seg {
+                Seg::Line { a, .. } => {
+                    let z = (0..3).map(|i| (edge[i]-frame.origin[i])*frame.z[i]).sum::<f64>();
+                    if z > 0. && z < *height && near(*edge, world(*a, z)) {
+                        far = pair(world(*a, 0.), world(*a, *height));
+                    }
+                }
+                Seg::Arc { center, radius, sweep, .. } if sweep.abs() == TAU / 2. => {
+                    for z in [0., *height] {
+                        let centre = world(*center, z);
+                        let delta = [0, 1, 2].map(|i| edge[i]-centre[i]);
+                        let axial = (0..3).map(|i| delta[i]*frame.z[i]).sum::<f64>();
+                        let r = delta.iter().map(|v| v*v).sum::<f64>().sqrt();
+                        if near([axial, r, z], [0., *radius, z]) {
+                            far = pair(world(seg.eval(0.).0, z), world(seg.eval(1.).0, z));
+                        }
+                    }
+                }
+                _ => {}
+            }
+        }
+        let to = far.ok_or("cannot establish both fillet stations")?;
+        Ok(self.feature(format!("fillet(edges(near: {}), [{}, {end}], at: [{}, {}])",
+            vector(*edge), f.size, vector(*from), vector(to))))
+    }
+
+    // PROVENANCE.md, Partdown 2 adapter evidence. These are single edits.
+    // '+' across offset picks is inferred from the other face operations.
+    fn adapter_edit(&mut self, base: &str, f: &Feature) -> Result<Option<String>> {
+        let face = |p| format!("{base}.near({})", vector(p));
+        let faces = || f.points.iter().copied().map(face).collect::<Vec<_>>().join(" + ");
+        let expr = match (f.act, f.points.as_slice(), f.radii.as_slice()) {
+            (Act::DeleteFaces, [_, ..], []) => format!("delete({})", faces()),
+            (Act::OffsetFaces, [_, ..], []) => format!("offset({}, by: {})", faces(), f.size),
+            (Act::MoveFaces, [_, ..], []) => {
+                let m = f.matrix.ok_or("missing face motion")?;
+                // Rigid conjugation introduces rounding noise even for translations.
+                if !m.iter().flatten().all(|x| x.is_finite()) || (0..3).any(|i|
+                    (0..3).any(|j| (m[i][j] - if i == j { 1. } else { 0. }).abs() > 32. * f64::EPSILON))
+                {
+                    return Err("face move requires rotation".into());
+                }
+                format!("move({}, by: {})", faces(), vector(m.map(|row| row[3])))
+            }
+            (Act::FullRound, [a, middle, b], []) =>
+                format!("fillet(between: [{}, {}], full: {})", face(*a), face(*b), face(*middle)),
+            _ if !cfg!(feature = "adapter-v2") => return Ok(None),
+            (Act::Shell, [], []) => format!("shell(wall: {})", f.size),
+            (Act::ChamferTwo, [edge, along], [second]) =>
+                format!("chamfer(edges(near: {}), [{}, {second}], along: {})",
+                        vector(*edge), f.size, face(*along)),
+            (Act::Draft, [_, ..], []) => {
+                let (origin, pull) = f.pull.ok_or("missing draft plane")?;
+                // atan(tan(a)) would silently wrap the invalid >90° probes.
+                let angle = if f.size.abs() < TAU / 4. {
+                    format!("atan({})", f.size.tan())
+                } else {
+                    format!("{} deg", f.size.to_degrees())
+                };
+                let x = Frame::along(origin, pull).x;
+                let name = format!("neutral{}", self.count);
+                writeln!(self.body, "  frame {name} = place(origin: {}, z: {}, x: {})",
+                    vector(origin), vector(pull), vector(x)).unwrap();
+                format!("draft({}, angle: {angle}, from: {name})", faces())
+            }
+            _ => return Ok(None),
+        };
+        Ok(Some(self.feature(expr)))
+    }
+
     // Resolve the original witnesses in the extrusion frame. On a rim,
     // exactly one adjacent face is a cap. Springcraft names the d1 face,
     // whereas the preview accepts the cap as its reference face. When
@@ -1231,6 +1336,9 @@ impl Document {
         // Evidence and inference boundaries are in evidence/operations.csv.
         // A moved request has its own stock and witnesses, never a moved result.
         if cfg!(feature = "inferred") {
+            if let Some(name) = self.adapter_edit(base, f)? {
+                return Ok(name);
+            }
             let expr = match (f.act, f.points.as_slice(), f.radii.as_slice()) {
                 (Act::Shell, [], []) => format!("shell(wall: {} mm)", f.size),
                 (Act::ChamferTwo, [edge, face], [d2]) => {
@@ -1397,6 +1505,7 @@ mod tests {
     use super::*;
     #[cfg(feature = "inferred")]
     #[test]
+    #[cfg(not(feature = "adapter-v2"))]
     fn closed_shell_keeps_the_moved_stock_and_open_shell_stays_v2() {
         let stock = Primitive::Cylinder {
             frame: Frame::along([4., 2., 1.], [1., 0., 0.]),
@@ -1426,6 +1535,7 @@ mod tests {
 
     #[cfg(feature = "inferred")]
     #[test]
+    #[cfg(not(feature = "adapter-v2"))]
     fn inferred_edits_preserve_face_order_and_pull() {
         let mut d = Document::default();
         d.extrusion = Some(("stock".into(), Frame::along([1., 0., 0.], [1., 0., 0.]), 5.));
@@ -1452,6 +1562,87 @@ mod tests {
         assert!(d.body.contains("draft(stock.near([6, 1, 0]) + stock.near([3, 1, 0])"));
         assert!(d.body.contains("from: place(origin: [1, 2, 3], z: [1, 0, 0])"));
     }
+    #[cfg(feature = "inferred")]
+    fn adapter_feature(act: Act, points: Vec<[f64; 3]>) -> Feature {
+        Feature { act, points, size: 1., pull: None, radii: vec![], matrix: None }
+    }
+
+    #[cfg(feature = "inferred")]
+    #[test]
+    fn adapter_face_edits_keep_groups_and_reject_rotations() {
+        let mut d = Document::default();
+        let mut f = adapter_feature(Act::MoveFaces, vec![[0., 4., 2.], [3., 0., 6.]]);
+        f.matrix = Some([[1., 0., 0., 3.], [0., 1., 0., -2.], [0., 0., 1., 0.]]);
+        d.edit("stock", &f).unwrap();
+        f.matrix = Some([[0., -1., 0., 3.], [1., 0., 0., -2.], [0., 0., 1., 0.]]);
+        assert!(d.edit("stock", &f).is_err());
+        f.matrix = None;
+        f.act = Act::DeleteFaces;
+        d.edit("stock", &f).unwrap();
+        f.act = Act::OffsetFaces;
+        f.size = -0.5;
+        d.edit("stock", &f).unwrap();
+        let group = "stock.near([0, 4, 2]) + stock.near([3, 0, 6])";
+        assert!(d.body.contains(&format!("move({group}, by: [3, -2, 0])")));
+        assert!(d.body.contains(&format!("delete({group})")));
+        assert!(d.body.contains(&format!("offset({group}, by: -0.5)")));
+        assert_eq!(d.count, 3);
+        f.points.clear();
+        assert!(d.edit("stock", &f).is_err());
+    }
+
+    #[cfg(feature = "inferred")]
+    #[test]
+    fn adapter_rounds_keep_middle_face_and_true_endpoints() {
+        let mut d = Document::default();
+        let f = adapter_feature(Act::FullRound, vec![[0., -4., 3.], [0., 0., 6.], [0., 4., 3.]]);
+        d.edit("stock", &f).unwrap();
+        assert!(d.body.contains("fillet(between: [stock.near([0, -4, 3]), stock.near([0, 4, 3])], full: stock.near([0, 0, 6]))"));
+        let p = Primitive::Box { frame: Frame::at([0.; 3]), size: [12., 8., 6.] };
+        let mut f = adapter_feature(Act::FilletVariable, vec![[12., 8., 2.], [12., 8., 6.]]);
+        f.radii = vec![2.];
+        d.variable(&p, &f).unwrap();
+        assert!(d.body.contains("fillet(edges(near: [12, 8, 2]), [1, 2], at: [[12, 8, 6], [12, 8, 0]])"));
+        f.points[1][2] = 3.;
+        assert!(d.variable(&p, &f).is_err());
+    }
+
+    #[cfg(feature = "inferred")]
+    #[test]
+    fn scale_is_one_import_and_preserves_translation() {
+        let mut d = Document::default();
+        d.placed_input([[0., -2., 0., 8.], [2., 0., 0., 4.], [0., 0., 2., 6.]]).unwrap();
+        assert_eq!(d.count, 1);
+        assert!(d.body.contains("origin: [-2, 4, -3]"));
+        assert!(d.body.contains("scale: [2, 2, 2]"));
+        assert!(d.placed_input([[2., 0., 0., 0.], [0., 2.00000001, 0., 0.], [0., 0., 2., 0.]]).is_err());
+        assert!(d.placed_input([[-2., 0., 0., 0.], [0., 2., 0., 0.], [0., 0., 2., 0.]]).is_err());
+    }
+
+    #[cfg(feature = "adapter-v2")]
+    #[test]
+    fn adapter_v2_uses_original_face_and_neutral_frame() {
+        let mut d = Document::default();
+        let mut f = adapter_feature(Act::ChamferTwo, vec![[0., 4., 6.], [0., 4., 3.]]);
+        f.radii = vec![2.];
+        d.edit("stock", &f).unwrap();
+        f.act = Act::Draft;
+        f.points.remove(0);
+        f.radii.clear();
+        f.size = 0.25_f64.atan();
+        f.pull = Some(([2., 3., 4.], [0., 0., 1.]));
+        d.edit("stock", &f).unwrap();
+        d.edit("stock", &adapter_feature(Act::Shell, vec![])).unwrap();
+        assert!(d.finish().starts_with("partdown 2\n"));
+        assert!(d.body.contains("[1, 2], along: stock.near([0, 4, 3])"));
+        assert!(d.body.contains("frame neutral1 = place(origin: [2, 3, 4], z: [0, 0, 1], x: [1, 0, 0])"));
+        assert!(d.body.contains("angle: atan(0.25), from: neutral1"));
+        assert!(d.body.contains("shell(wall: 1)"));
+        f.size = 91_f64.to_radians();
+        d.edit("stock", &f).unwrap();
+        assert!(d.body.contains("angle: 91 deg"));
+    }
+
     use brep_conformance::profile::circle;
 
     #[test]
@@ -1947,7 +2138,13 @@ mod tests {
             Act::DeleteFaces,
         ] {
             f.act = op;
-            assert!(d.edit(&base, &f).is_err());
+            if cfg!(feature = "inferred") && matches!(op, Act::OffsetFaces | Act::DeleteFaces) {
+                let mut updated = d.clone();
+                updated.edit(&base, &f).unwrap();
+                assert!(updated.body.contains("solid0.near([3, 2, 1]) + solid0.near([0, 1, 2])"));
+            } else {
+                assert!(d.edit(&base, &f).is_err());
+            }
             assert_eq!(before, d.finish());
         }
     }

@@ -76,13 +76,18 @@ impl Source {
                 if f.act == Act::OffsetFaces
                     && let Self::Make(p) = s.as_ref()
                 {
-                    return doc.local_offset(p, f);
+                    let mut local = Document::default();
+                    match local.local_offset(p, f) {
+                        Ok(name) => { *doc = local; return Ok(name); }
+                        Err(reason) if !cfg!(feature = "inferred") => return Err(reason),
+                        Err(_) => {}
+                    }
                 }
                 let stock = s.write(doc, input)?;
                 if f.act == Act::FilletVariable
                     && let Self::Make(p) = s.as_ref()
                 {
-                    return doc.closed_rim(p, f);
+                    return doc.variable(p, f);
                 }
                 doc.edit(&stock, f)
             }
@@ -887,7 +892,7 @@ impl Kernel for Compiler {
     fn supports(&self) -> Vec<String> {
         let mut ops:Vec<String>="extrude revolve loft loft_through union union_all intersection difference fillet fillet_radii fillet_setback chamfer shell offset_faces volume area check classify centroid inertia bounding_box raycast write_step".split_whitespace().map(str::to_owned).collect();
         if cfg!(feature = "inferred") {
-            ops.extend(["chamfer_two", "draft"].map(String::from));
+            ops.extend(["chamfer_two", "draft", "move_faces", "delete_faces", "full_round"].map(String::from));
         }
         if self.cylinder {
             ops.push("cylinder".into());
@@ -1082,10 +1087,27 @@ impl Kernel for Compiler {
     fn chamfer(&mut self, s: &Solid, e: &[Point], r: f64) -> R<Solid> {
         self.edit(Act::Chamfer, s, e, r)
     }
+    #[cfg(feature = "inferred")]
+    fn full_round(&mut self, s: &Solid, a: Point, middle: Point, b: Point) -> R<Solid> {
+        self.edit(Act::FullRound, s, &[a, middle, b], 0.)
+    }
+    #[cfg(feature = "inferred")]
+    fn delete_faces(&mut self, s: &Solid, faces: &[Point]) -> R<Solid> {
+        self.edit(Act::DeleteFaces, s, faces, 0.)
+    }
+    #[cfg(feature = "inferred")]
+    fn move_faces(&mut self, s: &Solid, faces: &[Point], matrix: [[f64; 4]; 3]) -> R<Solid> {
+        self.compile(Source::Edit(s.source.clone(), Feature {
+            act: Act::MoveFaces, points: faces.to_vec(), size: 0.,
+            pull: None, radii: vec![], matrix: Some(matrix),
+        }))
+    }
     fn offset_faces(&mut self, s: &Solid, f: &[Point], d: f64) -> R<Solid> {
         let edited = self.edit(Act::OffsetFaces, s, f, d)?;
         if let Source::Make(p) = s.source.as_ref()
             && p.frame() != Frame::at([0.; 3])
+            && let Source::Edit(_, feature) = edited.source.as_ref()
+            && Document::default().local_offset(p, feature).is_ok()
         {
             return self.transform(&edited, Document::to_world(&p.frame()));
         }

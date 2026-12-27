@@ -17,21 +17,22 @@ Use --cylinder --normals --closest --curvature --step-input --screw --sweep --sw
 For incremental runs use one thread to preserve failure-only OCCT replay.
 Merge judge directories oldest first with python3 results/release.py merge INFERRED_IDS RUN_DIR ...
 OCCT diagnoses failures only. Its marks never replace Quiddity results.
-Loop 1 added 37 shells and 6 two-distance chamfers. See #99 and #109 for point selectors.
-Loop 2 measured empty-intersection polyhedral gaps and trimmed revolution membership. Six gap and two B15 gains.
-Loop 3 assigned wall-first rim setbacks to the correct sides using cap-first syntax. Eight additional passes.
-Loop 4 matched located refusal diagnostics with or without the kernel prefix. All 154 affected checks passed.
 Full run completed once with four workers. Do not repeat. See full_outcome and full_result in the CSV.
 Report SHA-256 c850457d0e389d488b74d7b67eee765dd3e7a2ce3bcc0d78185ddd2cd5ae3d9c
 Worker SHA-256 f390a673e1977ba0f0424772235327a0feb029946c07e1b7e482269e9f079e56
 CLI harness SHA-256 7b259b74b3e018dcb2fad15ea106fd3eb8f519aef863a55ef4e7a4a51d7f4627
-Two twisted sweep volume timeouts occurred after successful STEP export. OCCT mass also exceeded 60 s on both.
-OCCT on release029 agreed on 27 loft failures, differed on 4 clause sets and timed out on two earlier fillets.
-Public syntax missing for 1,051 cases. See blocked in the CSV. Sequential drill batches remain excluded.
 Open PartUp issues by missing cases: #114 (24), #113 (6), #171 and #173 (4 each), #174 and #178 (3 each), #169 (1).
 Closed issues still relevant on 0.2.9: #99 (82), #109 (64), #170 (10), #149 (3). All eleven updated.
 Loop 5 parallelised long spline quadrature without reordering sums. Four affected cases passed at 1e-7.
 All 22 prior completed mass readings matched exactly. Both full-run timeouts recovered in parallelrun.
 Worker SHA-256 d9a98293b2844ee63b192ae95e7b27eb46b2410a3f61d9f021a1be65a18bf585
 Provisional 3,962/5,217 (3,911 v2, 0 v3-only, 51 inferred). +192 vs frozen, no losses. Do not publish as full.
-Stop until new public evidence, a PartUp fix on an approved release or new instructions.
+Loop 6 tested only the 470 changed v2 programs on 0.2.9. All unsupported before export. No score change.
+Use --features adapter-v2 for these probes. See PROVENANCE.md and evidence/operations.csv for inference.
+The inferred build uses v3 for 197 alternatives (51 passes). The other 273 now have v2 programs.
+After merge run python3 results/release.py adapter target/adapter/changed.ids target/adapter/{smoke6,extra6,rest6}
+The adapter columns retain the v2 diagnostics. 778 still blocked on syntax. No new issues filed.
+PARTUP=/path/to/partup cargo run --release --locked --example adapter_v2 -- NEW_DIR
+Three baseline controls pass and ten feature controls reject on 0.2.9. These do not score.
+Adapter worker SHA-256 d99eb7c425f4765fbce04d515a465aeadd4cc710eb7c993de51f08ca2256a146
+Adapter CLI SHA-256 3ed20fed5e1eb9eb3232e4e9d08a46468441bc2c2c88a7b9727140a4fe6f3271

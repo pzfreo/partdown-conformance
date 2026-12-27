@@ -333,7 +333,14 @@ impl Entry {
                 && let Shape::Prim(p) = &c.a
             {
                 d = Document::default();
-                d.local_offset(p, f)?;
+                if let Err(reason) = d.local_offset(p, f) {
+                    if !cfg!(feature = "inferred") { return Err(reason); }
+                    d = Document::default();
+                    let stock = d.shape(&c.a, true)?;
+                    d.edit(&stock, f)?;
+                    self.add("edit", d);
+                    return Ok(());
+                }
                 if p.frame() != brep_conformance::model::Frame::at([0.; 3]) {
                     self.add("edit-local", d);
                     d = Document::default();
@@ -344,7 +351,7 @@ impl Entry {
             } else if f.act == brep_conformance::generate::Act::FilletVariable
                 && let Shape::Prim(p) = &c.a
             {
-                d.closed_rim(p, f)?;
+                d.variable(p, f)?;
             } else {
                 d.edit(&base, f)?;
             }
