@@ -1,68 +1,10 @@
 # Partdown conformance
 
-**PartUp 0.2.12 passed 4,371 of 5,217 Springcraft 3.1.1 cases (83.78%).**
-This provisional result covers the full suite on one compiler build. Each
-case counts once, including cases with no supported translation.
-
-[Per-case results](results/provisional.csv) · [Operation coverage](evidence/operations.csv) · [Build and checksums](HANDOVER.md) · [Run a selection](#run-the-compiler-benchmark)
-
-## Latest results
-
-| Passed | Unsupported | Failed | Timed out | Total |
-|---:|---:|---:|---:|---:|
-| 4,371 | 837 | 8 | 1 | 5,217 |
-
-PartUp compiled standalone Partdown programs. Quiddity 0.7.3 measured the
-exported STEP files. Springcraft’s unchanged judge awarded 4,220 passes
-at `1e-7`, 146 for required refusals and five for permitted refusals.
-This compiler-and-reader benchmark awaits Springcraft review.
-
-All passes used Partdown 2. The three reporting categories are mutually exclusive.
-
-| Category | Passes |
-|---|---:|
-| Partdown 2 | 3,956 |
-| Partdown 3 only | 0 |
-| Inferred combinations using Partdown 2 | 415 |
-
-The [public adapter](PROVENANCE.md#partdown-2-adapter-evidence) provided
-syntax for 470 cases. We marked these inferred wherever the evidence left
-selection, placement or geometric behaviour open. All 51 cases that
-previously passed through Partdown 3 now pass through Partdown 2.
-The 33 drill batches that would require separate cuts count as unsupported.
-
-### Changes since 0.2.9
-
-Compared with the [previous provisional results](https://github.com/pzfreo/partdown-conformance/blob/aa0cc9d0515eda2bf9014ae3c3422ba5d8b3d412/results/provisional.csv),
-413 cases gained a pass and four lost one, a net gain of **409**.
-The largest gains were face deletion (75), two-distance chamfers (68),
-face offsets (66) and drafts (56).
-
-Three losses came from a new self-intersection diagnostic that the worker
-did not recognise. PartUp correctly rejected those profiles. One twisted
-sweep exceeded the 60-second volume measurement limit after STEP export.
-
-### What remains
-
-| Cases | Finding |
-|---:|---|
-| 778 | No supported translation yet. See the `blocked` column in the [results](results/provisional.csv). |
-| 46 | Invalid-input diagnostics need review before the worker can credit the refusals. |
-| 16 | Reported to PartUp for [pocket fillets](https://github.com/pzfreo/partup/issues/171#issuecomment-8120736801) (4), [pocket chamfers](https://github.com/pzfreo/partup/issues/173#issuecomment-8120743984) (4), [loft STEP round trips](https://github.com/pzfreo/partup/issues/149#issuecomment-8120720875) (3), [elliptical face deletion](https://github.com/pzfreo/partup/issues/190) (3) and [selection across smooth seams](https://github.com/pzfreo/partup/issues/99#issuecomment-8120764213) (2). |
-| 6 | Five turned spline chamfers had ambiguous point classifications and one twisted sweep timed out. |
-
-Unsupported results alone cannot establish a language limit. The
-[second reader](#second-opinion-on-recorded-misses) checked the eight
-failures and one timeout. Its results are diagnostic only.
-
-### Historical results
-
-The [frozen 0.2.7 report](results/frozen/README.md) preserves the original
-3,770 passes (72.26%). The [mixed-build results](results/README.md) and
-[Partdown 3 pilots](pilots/v3/README.md) are separate historical records.
-The [publication review](results/publication.md) and [evidence register](evidence/holds/RAVEN.md)
-apply to the historical Partdown 3 comparison. The current score uses
-independent Partdown 2 programs.
+**Partdown score withdrawn pending a syntax audit.** The previous run
+included 2,513 passing cases that used PartUp's two-solid extensions
+`union(a, b)`, `difference(a, b)` or `intersection(a, b)`. Those results
+cannot count toward Partdown conformance. The [archived case records](https://github.com/pzfreo/partdown-conformance/blob/3ecb3f5a11459d90823123ae3916851ae5e0f974/results/provisional.csv)
+describe compiler behaviour only. Replacement programs use sibling files.
 
 ## What gets compiled
 
