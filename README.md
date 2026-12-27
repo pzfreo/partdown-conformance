@@ -1,48 +1,68 @@
 # Partdown conformance
 
-> **Publication hold on the historical Partdown 3 comparison.** See the
-> [RAVEN evidence register](evidence/holds/RAVEN.md) before citing language
-> evidence. No benchmark marks have been changed by the audit.
-> The [publication review](results/publication.md) identifies 21 overlapping IDs awaiting independent provenance review.
+**PartUp 0.2.12 passed 4,371 of 5,217 Springcraft 3.1.1 cases (83.78%).**
+This provisional result covers the full suite on one compiler build. Each
+case counts once, including cases with no supported translation.
 
-The scored suite uses Partdown 2. [Partdown 3 fallback pilots](pilots/v3/README.md)
-are tracked separately where the Partdown 2 evidence leaves a gap.
+[Per-case results](results/provisional.csv) · [Operation coverage](evidence/operations.csv) · [Build and checksums](HANDOVER.md) · [Run a selection](#run-the-compiler-benchmark)
 
-## Springcraft 3.1.1 · 26 December 2026
+## Latest results
 
-**72.26% passed** in one full run of the [5,217 cases](suite/inventory.csv).
-PartUp 0.2.7 at [1ce74656](pilots/main1ce7/README.md#binary-provenance)
-compiled standalone Partdown 2 programs. Quiddity 0.7.3 measured the
-STEP exports. The original judge ran for 31 min 29 s with four workers.
-
-| Pass | Fail | Refused | Unsupported | Total |
+| Passed | Unsupported | Failed | Timed out | Total |
 |---:|---:|---:|---:|---:|
-| 3,770 | 27 | 25 | 1,395 | 5,217 |
+| 4,371 | 837 | 8 | 1 | 5,217 |
 
-Springcraft awarded 3,629 passes at 1e-7, 136 for required refusals and
-five for permitted refusals. Unsupported includes unimplemented translations
-and declined builds. It does not by itself establish a language limit.
+PartUp compiled standalone Partdown programs. Quiddity 0.7.3 measured the
+exported STEP files. Springcraft’s unchanged judge awarded 4,220 passes
+at `1e-7`, 146 for required refusals and five for permitted refusals.
+This compiler-and-reader benchmark awaits Springcraft review.
 
-[Verify the frozen report](results/frozen/README.md) or see the
-[33 changes grouped by cause](results/frozen/changes.md). The
-[old mixed-build results](results/README.md) are historical only.
-This is a compiler and reader benchmark awaiting Springcraft review.
+All passes used Partdown 2. The three reporting categories are mutually exclusive.
 
-Separate follow-ups on the same compiler produced [eight required refusals](results/frozen/unsupported/README.md),
-[nine low-degree prism passes](pilots/low-degree/README.md) and
-[six paraboloid failures](pilots/parabolic/tips/README.md).
-[Cubic profiles](pilots/cubic/README.md) added five required refusal passes,
-69 failures and 44 refusals. [PartUp 0.2.8](pilots/v028/README.md) passed three corrected revolutions.
-Two prior rejection passes used a straight closing chord and are historical only.
-The [four-point spline fix](pilots/fix160/README.md) recovered 89 more cases.
-Of the original 1,395, 112 have passed with the current sources, 33 remain
-misses, two await verification and 1,248 lack complete standard
-translations. Within that last group, [33 opt-in drill batches](pilots/batch-drill/README.md)
-passed at 1e-7 pending Springcraft review of the finite-tool representation.
-[46 matrix cases](pilots/matrix-stock/README.md) now have verified starting solids. Their edits remain open.
-[130 second operands](pilots/companions/README.md) are verified separately. The first operand remains unavailable in each case.
-The [frozen inventory](results/frozen/inventory.csv.gz) preserves the original gaps.
-Run `node results/frozen/unsupported/progress.mjs` to reconcile all 1,395 IDs.
+| Category | Passes |
+|---|---:|
+| Partdown 2 | 3,956 |
+| Partdown 3 only | 0 |
+| Inferred combinations using Partdown 2 | 415 |
+
+The [public adapter](PROVENANCE.md#partdown-2-adapter-evidence) provided
+syntax for 470 cases. We marked these inferred wherever the evidence left
+selection, placement or geometric behaviour open. All 51 cases that
+previously passed through Partdown 3 now pass through Partdown 2.
+The 33 drill batches that would require separate cuts count as unsupported.
+
+### Changes since 0.2.9
+
+Compared with the [previous provisional results](https://github.com/pzfreo/partdown-conformance/blob/aa0cc9d0515eda2bf9014ae3c3422ba5d8b3d412/results/provisional.csv),
+413 cases gained a pass and four lost one, a net gain of **409**.
+The largest gains were face deletion (75), two-distance chamfers (68),
+face offsets (66) and drafts (56).
+
+Three losses came from a new self-intersection diagnostic that the worker
+did not recognise. PartUp correctly rejected those profiles. One twisted
+sweep exceeded the 60-second volume measurement limit after STEP export.
+
+### What remains
+
+| Cases | Finding |
+|---:|---|
+| 778 | No supported translation yet. See the `blocked` column in the [results](results/provisional.csv). |
+| 46 | Invalid-input diagnostics need review before the worker can credit the refusals. |
+| 16 | Reported to PartUp for [pocket fillets](https://github.com/pzfreo/partup/issues/171#issuecomment-8120736801) (4), [pocket chamfers](https://github.com/pzfreo/partup/issues/173#issuecomment-8120743984) (4), [loft STEP round trips](https://github.com/pzfreo/partup/issues/149#issuecomment-8120720875) (3), [elliptical face deletion](https://github.com/pzfreo/partup/issues/190) (3) and [selection across smooth seams](https://github.com/pzfreo/partup/issues/99#issuecomment-8120764213) (2). |
+| 6 | Five turned spline chamfers had ambiguous point classifications and one twisted sweep timed out. |
+
+Unsupported results alone cannot establish a language limit. The
+[second reader](#second-opinion-on-recorded-misses) checked the eight
+failures and one timeout. Its results are diagnostic only.
+
+### Historical results
+
+The [frozen 0.2.7 report](results/frozen/README.md) preserves the original
+3,770 passes (72.26%). The [mixed-build results](results/README.md) and
+[Partdown 3 pilots](pilots/v3/README.md) are separate historical records.
+The [publication review](results/publication.md) and [evidence register](evidence/holds/RAVEN.md)
+apply to the historical Partdown 3 comparison. The current score uses
+independent Partdown 2 programs.
 
 ## What gets compiled
 
@@ -113,8 +133,8 @@ python3 upstream/nist/fetch.py
 bash verify.sh
 ~~~
 
-Verification regenerates the corpus into a new directory, checks all files
-byte for byte and runs serializer tests. It does not run the benchmark.
+Verification regenerates the checked-in default corpus into a new directory, checks all files
+byte for byte and runs serializer tests. The release build below enables additional translations. Verification does not run the benchmark.
 If free filesystem entries are limited, use `VERIFY_IN_BATCHES=1 bash verify.sh`
 to regenerate and compare the same inputs one case at a time. The check
 compares every file byte, entry type and directory count in memory.
@@ -132,21 +152,37 @@ produces a standalone Partdown 2 program and invokes the normal
 module](worker/measure.rs) uses Quiddity 0.7.3 on that export alone.
 The unmodified Springcraft 3.1.1 runner awards the verdicts.
 
-After preparing the pinned upstream tree and NIST inputs above, set
-`PARTUP` to the executable and use fresh run directories.
+The full run used [PartUp 0.2.12](https://github.com/pzfreo/partup/tree/ef222620047c1a018a37cc80d388e647e1e7d84e)
+and [conformance revision aa0cc9d05](https://github.com/pzfreo/partdown-conformance/tree/aa0cc9d0515eda2bf9014ae3c3422ba5d8b3d412).
+After preparing the upstream tree and NIST inputs above, set `PARTUP`
+to the absolute path of the compiler executable. Use the `adapter-v2`
+feature and the release flags below. The example runs the nine cases in
+`pilot.ids` and replays them in a second fresh directory.
 
 ~~~sh
-cargo build --release --locked --bins
-cargo test --release --locked --test cli normal_cli_and_independent_reader -- --ignored
-target/release/partdown-corpus run pilot.ids target/record
-target/release/partdown-corpus run pilot.ids target/replay --replay target/record
+"$PARTUP" --version
+cargo build --release --locked --bins --features adapter-v2
+flags=(--cylinder --normals --closest --curvature --step-input
+       --screw --sweep --sweep-path --drawings --interference)
+target/release/partdown-corpus run pilot.ids target/record "${flags[@]}"
+target/release/partdown-corpus run pilot.ids target/replay "${flags[@]}" --replay target/record
 ~~~
+
+For a different selection, supply one case ID per line. The `run` column
+in [the results CSV](results/provisional.csv) records the eight disjoint
+selections used for 0.2.12. To regenerate the corresponding Partdown
+programs for a selection, use
+`cargo run --locked --release --features adapter-v2 -- export pilot.ids target/selected`.
+
+The [13 standalone geometry controls](examples/adapter_v2.rs) all passed
+on 0.2.12. They contribute no Springcraft points. Run them separately with
+`cargo run --locked --release --example adapter_v2 -- target/controls`.
 
 To run multiple selections in one process, send one JSON argument array
 per line. Only the input catalogue is reused. Each selection gets its own
 calibration, worker and report. Wait for `Selection complete.` and inspect
 the pilot report before sending an expansion. The command stops on an
-invalid request. This example runs two previously reviewed pilot sets.
+invalid request. This example uses the historical pilot flags.
 
 ~~~sh
 printf '%s\n' '["run","pilot.ids","target/first"]' \
@@ -178,7 +214,7 @@ failures or unsupported cases. Inspect the case outcomes.
   compares every case outcome and result. It never uses a saved STEP
   result as the answer. Reproduce an individual operation by running
   PartUp on its saved input.part with the sibling input.step left in place.
-* PartUp 0.2.5 supports direct STEP imports. To enable read_step, pass
+* PartUp supports direct STEP imports. To enable read_step, pass
   `--step-input` on both runs. This passes the supplied file unchanged
   to Partdown's import command. There is no fallback STEP translator.
 * Use `--normals` for round 66 and its replay. Quiddity measures the
@@ -260,7 +296,7 @@ the standard OCCT reader defaults. No separate repair pass is requested.
   Springcraft distance tolerance for classifications and ray queries.
   Negative diagonal inertia is rejected. Internal numerical settings
   provide no guarantee of 1e-7 measurement accuracy.
-* Run `cargo test --release --locked --test cli -- --ignored` with PartUp
+* Run `cargo test --release --locked --features adapter-v2 --test cli -- --ignored` with PartUp
   and the OCCT helper available for analytic cylinder controls.
 
 See [language evidence](evidence/README.md), [clean-room rules](CLEAN_ROOM.md)
