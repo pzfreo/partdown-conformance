@@ -90,15 +90,36 @@ def issue_for(row, reason):
 def detail(row):
     errors = [op['error'] for op in row.get('ops', []) if op.get('error')]
     errors.extend(c['detail'] for c in row.get('checks', []) if c.get('ok') is False and 'detail' in c)
+    if row['outcome'] == 'timeout':
+        return row['why']
     return str(next(iter(errors), row.get('error') or row.get('why') or row.get('result', '')))
+
+
+def operation(key):
+    """First missing operation in the standalone inventory, independent of the judge."""
+    gap = inventory[key]['unsupported']
+    if gap in ('no direct transform mapping', 'STEP placement requires a proper rigid motion'):
+        return 'mirror' if follow[key]['blocker_or_diagnostic'].startswith('Reflect') else 'scale'
+    if gap.startswith('no direct '):
+        return gap.split()[2]
+    return {
+        'rational conic': 'rational_conic', 'Gn curve': 'gn_curve',
+        'periodic control spline': 'quintic', 'raw multi-loop constructor input': 'raw_loops',
+        'arc sweep cannot be preserved': 'arc', 'sweep needs separate bend radii': 'sweep',
+    }.get(gap, '')
 
 
 def merge(folders, inferred, secondary):
     # Supply original reports in chronological order. Only a later judge
     # mark for the same ID supersedes an earlier mark, including losses.
     runs = {}
+    full = {}
     for folder in folders:
-        for key, row in read_run(folder).items():
+        report = read_run(folder)
+        if report.keys() == inventory.keys():
+            assert not full, 'only one full run per ledger'
+            full = report
+        for key, row in report.items():
             runs[key] = (folder.name, row)
     assert required <= runs.keys() and inferred <= runs.keys()
     assert not expansion({key: row for key, (_, row) in runs.items()})
@@ -125,8 +146,11 @@ def merge(folders, inferred, secondary):
                          sample=int(key in sample), frozen=old['outcome'], run=source,
                          build='0.2.9' if key in runs else '0.2.7',
                          language='v3' if key in inferred else 'v2', category=group,
+                         full_outcome=full.get(key, {}).get('outcome', ''),
+                         full_result=full.get(key, {}).get('result', ''),
                          outcome=verdict, result=row.get('result', ''),
                          issue=issue, detail=reason,
+                         blocked=operation(key) if verdict == 'unsupported' and not issue else '',
                          **secondary.get(key, dict(replay_of='', occt='', occt_detail='', step_sha256=''))))
     with open('results/provisional.csv', 'w') as out:
         writer = csv.DictWriter(out, fieldnames=list(rows[0]), lineterminator='\n')
@@ -159,6 +183,13 @@ if __name__ == '__main__' and len(sys.argv) > 1:
                     secondary[row['id']] = dict(replay_of=folder.name,
                         occt=mark['outcome'] + '/' + str(mark['result']),
                         occt_detail=mark['why'], step_sha256=hashes)
+            # Standalone mass checks on timed-out exports from parallel runs.
+            checks = folder / 'mass-checks.json'
+            if checks.exists():
+                for key, check in json.loads(checks.read_bytes()).items():
+                    assert key not in secondary
+                    secondary[key] = dict(replay_of=folder.name, occt=check['outcome'],
+                        occt_detail=check['detail'], step_sha256=check['sha256'])
         merge(folders, set(ids.read_text().splitlines()), secondary)
     else:
         raise SystemExit('expected changed OLD NEW, expand RUN or merge INFERRED_IDS RUN...')
