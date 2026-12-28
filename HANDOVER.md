@@ -24,3 +24,6 @@ Rebuild ledger with python3 results/public_syntax.py full target/r15/previous.cs
 For the next named release return to targeted release selection. Preserve all earlier build labels.
 28 Dec public design review separate from Springcraft. See PROVENANCE.md. No compiler or score changes.
 PartUp #211–231 plus 11 existing threads. Recheck reported examples on a future named build.
+PartUp #235 tracks mirrored sketches and #236 requests a warning for disjoint cuts. No Springcraft changes.
+With PARTUP set, run cargo test --release --locked --test face_frames -- --ignored for the 36 off-centre checks.
+On 0.2.15 both readers found 12 mirrored placements on left, back and bottom. See PROVENANCE.md.

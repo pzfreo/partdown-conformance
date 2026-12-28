@@ -285,3 +285,17 @@ design text was added to this repository.
 | [BadBagel47/fyriskaos · core.part.txt](https://github.com/BadBagel47/fyriskaos/blob/b23d91dd8f547b05f35fd2cfd39bd23782bf7258/assets/cad/sport/core.part.txt#L25) | Unused | b23d91dd8f547b05f35fd2cfd39bd23782bf7258 | 2026-12-28 | Unidentified | Imported fillet. Sibling alone refused after 42 s. [#49](https://github.com/pzfreo/partup/issues/49)|
 
 </details>
+
+## Off-centre face sketches
+
+Paul supplied these four source references. Face axes are inferred from
+placement and checked against holes on independent stock. No publisher STEP
+comparison is claimed. The [six-face test](tests/face_frames.rs) measures the
+changed volume and its centroid for each operation. It is outside Springcraft.
+
+| Partdown | Published STEP | Commit | Access date | Licence | Observation and limits |
+| --- | --- | --- | --- | --- | --- |
+| [neuroZ68/personal-manufacturing · pi_zero_2w.part.txt](https://github.com/neuroZ68/personal-manufacturing/blob/8bfd3f5cdb92d07ecef7c9f9dc238d8dfaf32ce7/examples/pi-wall-case/claude-3d-builds/pi_zero_2w.part.txt#L25-L28) | Unused | 8bfd3f5cdb92d07ecef7c9f9dc238d8dfaf32ce7 | 2026-12-28 | MIT | Socket at y = 16.9 and left slot at local −16.9 imply local x along −Y. |
+| [123avihai-collab/House-3d · out_lid.part.txt](https://github.com/123avihai-collab/House-3d/blob/8260d2d8e3f8cc991c3155f02976343ccbadf2aa/tools/hvac/units-3d/out_lid.part.txt#L9-L14) | Unused | 8260d2d8e3f8cc991c3155f02976343ccbadf2aa | 2026-12-28 | Unidentified | Positive-y plate and underside pocket at negative local y imply a bottom y reversal. |
+| [boodskap/water-can-scale · lid.part.txt](https://github.com/boodskap/water-can-scale/blob/e30d73b1bb2be15a2143f4a83efa554854ebeb06/hardware/source/lid.part.txt#L11-L18) | Unused | e30d73b1bb2be15a2143f4a83efa554854ebeb06 | 2026-12-28 | MIT | Plate begins at y = 40.6. The bottom window at local −56.6 meets it at +56.6. |
+| [MoSattler/nightstand · usb.part.txt](https://github.com/MoSattler/nightstand/blob/8421ba8815c729bfd8df6a7fc68968b170dfb566/hardware/source/usb.part.txt#L9-L17) | Unused | 8421ba8815c729bfd8df6a7fc68968b170dfb566 | 2026-12-28 | Unidentified | Back mouth uses the negative of the socket’s x coordinate, consistent with local x along −X. |
