@@ -232,6 +232,7 @@ def release_issue(row, reason):
     if diagnostic(reason) == diagnostic(row['detail']) and row['issue']:
         return row['issue']
     for family, message, number in (
+        ('fillet-over-limit', 'B18: accepted an act the input does not allow', '253'),
         ('fillet-spline-walls-at-a-sharp-corner', 'a rolling-ball fillet along a chain', '171'),
         ('fillet-spline-walls-chamfer-two', 'a chamfer along a curved edge', '173'),
         ('chamfer-spline-against-spline', 'first face must lie beside', '99'),

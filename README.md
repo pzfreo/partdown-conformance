@@ -37,7 +37,7 @@ two cases gained a pass and 17 lost one. The net change was −15 passes
 (−0.29 percentage points). The same 818 IDs were unsupported on both builds.
 
 * All 16 `fillet-over-limit` cases changed from required refusal to B18
-  failure. The [generator](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/generate/hard.rs#L459-L466)
+  failure ([PartUp #253](https://github.com/pzfreo/partup/issues/253)). The [generator](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/generate/hard.rs#L459-L466)
   requests two simultaneous right-angle rounds of radius *r* across width
   *w*. Each consumes *r* on the common side, so *w − 2r* is negative in
   every case. Both readers recorded acceptance. The recorded requests

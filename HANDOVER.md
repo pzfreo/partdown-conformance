@@ -29,3 +29,4 @@ On 0.2.19 all 36 off-centre checks passed with PARTUP set and cargo test --relea
 On 0.2.15 both readers found 12 mirrored placements on left, back and bottom. See PROVENANCE.md.
 Reopened #32 for joined sketch side names. See PROVENANCE.md for the inferred form and isolated control.
 Public follow-up in PROVENANCE.md. Offset (149) and slab (121) still lack evidence. No score change.
+Four public v3 files show separate scalar fillets. No simultaneous per-edge radius mapping for 41 IDs. See PROVENANCE.md.

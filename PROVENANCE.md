@@ -345,3 +345,19 @@ Separately, the [analytic face controls](tests/face_frames.rs) passed all
 36 combinations on PartUp 0.2.19 with Quiddity 0.7.3. This includes the
 12 previously mirrored placements. This implementation check supplies
 neither language evidence nor Springcraft points.
+
+## Simultaneous per-edge fillet radii
+
+Reviewed public Partdown 3 designs on 2026-12-28 UTC. The four files below
+mention radii in comments. Each observed fillet call supplies one scalar
+radius. A selector can cover several edges, but the calls do not assign
+distinct radii to individual edges in one operation. Separate calls can
+change the topology seen by later selections. The 41 `fillet_radii` cases
+remain blocked for lack of evidence. This is no documented prohibition.
+
+| Partdown | Published STEP | Commit | Access date | Licence | Observation and limits |
+| --- | --- | --- | --- | --- | --- |
+| [Front knuckle](https://github.com/kutaydemir07/car-claude-3d-builds/blob/f5421719ac048b88ebc73fb5f1f0a247845b4f0b/source/40-front-suspension/front_knuckle.part.txt#L33-L35) | Unused | f5421719ac048b88ebc73fb5f1f0a247845b4f0b | 2026-12-28 | None identified | Two successive edge selections, each with its own scalar fillet call. |
+| [Trailing arm](https://github.com/kutaydemir07/car-claude-3d-builds/blob/f5421719ac048b88ebc73fb5f1f0a247845b4f0b/source/41-rear-suspension/trailing_arm.part.txt#L37-L49) | Unused | f5421719ac048b88ebc73fb5f1f0a247845b4f0b | 2026-12-28 | None identified | Three successive rounds followed later by two more. Each call has one radius. |
+| [Cylinder head](https://github.com/kutaydemir07/car-claude-3d-builds/blob/f5421719ac048b88ebc73fb5f1f0a247845b4f0b/source/21-cylinder-head/head.part.txt#L22-L24) | Unused | f5421719ac048b88ebc73fb5f1f0a247845b4f0b | 2026-12-28 | None identified | Two side selectors in separate calls with run_on disabled. This option does not demonstrate a radius list. |
+| [Powertrain head](https://github.com/kutaydemir07/car-claude-3d-builds/blob/f5421719ac048b88ebc73fb5f1f0a247845b4f0b/source/20-31-powertrain/head.part.txt#L22-L24) | Unused | f5421719ac048b88ebc73fb5f1f0a247845b4f0b | 2026-12-28 | None identified | Byte-identical to the cylinder head above. Counted as one observation across both paths. |
