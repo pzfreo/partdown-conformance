@@ -621,3 +621,51 @@ those six requests.
 index parsing failure. For each operation at both style settings a local
 binding produced a byte-identical STEP to the literal control. This
 offers no per-edge assignment for the 41 fillets or 25 chamfers.
+
+## Recent GitHub design search
+
+On 2026-12-28 UTC, searched public GitHub repository READMEs by push date
+and commit messages by committer date from 2026-12-26. Queries used
+`"partdown"`, `"3d builds"` and `"part.txt" "cad"`. Examined selected
+default-branch trees for `.part` and `.part.txt` designs under the evidence
+policy. Recent activity dates a repository, not each design in it.
+
+The scan identified 1,223 distinct v2/v3 source blobs across 36 repositories.
+Compared by Git blob ID with six earlier scans (2,605 distinct blobs), 1,144
+were additional (187 v2, 957 v3). Compared call names and argument shapes,
+then checked promising differences in context. This is a search sample.
+It cannot rule out other forms elsewhere or detect every expression using
+familiar calls. No new faithful whole-solid offset or height-grid slab emerged.
+
+| Public v3 design | STEP | Revision | Access UTC | Licence | Scope of evidence |
+| --- | --- | --- | --- | --- | --- |
+| [Monitor](https://github.com/sutharhitesh665/one-board-desk/blob/9b748d58666714d9f2a0eec4e2622418f8746718/3d/source/monitor.part.txt#L44-L47) | Unused | 9b748d58666714d9f2a0eec4e2622418f8746718 | 2026-12-28 | CC BY 4.0 | Indexing the depth list selects one scalar for the cut. |
+| [Insert](https://github.com/Macelskie/makpac-organizer/blob/3d939e6aae64adeca048510e9b410f062fdbac70/makpac-organizer/assets/3d_builds/basis/einsatz.part.txt#L66-L68) | Unused | 3d939e6aae64adeca048510e9b410f062fdbac70 | 2026-12-28 | MIT | One imported tool with outside selection. No simultaneous subtraction. |
+| [Hull](https://github.com/Mineru98/virtual-new-years-family/blob/2fa3c7ea71d6253c4eea3f9c338fbf63dfa017a1/assets-src/3d-builds/boat/project/hull_up.part.txt#L30-L32) | Unused | 2fa3c7ea71d6253c4eea3f9c338fbf63dfa017a1 | 2026-12-28 | None identified | A sewn point grid supplies a cutter. No bicubic height coefficients, flat floor or loose-face tolerance. |
+| [Cushions](https://github.com/Mineru98/virtual-new-years-family/blob/2fa3c7ea71d6253c4eea3f9c338fbf63dfa017a1/assets-src/3d-builds/swing/project/cushions.part.txt#L10) | Unused | 2fa3c7ea71d6253c4eea3f9c338fbf63dfa017a1 | 2026-12-28 | None identified | Local pillow formula based on a rectangle. |
+| [Swing wire](https://github.com/Mineru98/virtual-new-years-family/blob/2fa3c7ea71d6253c4eea3f9c338fbf63dfa017a1/assets-src/3d-builds/swing/project/wire.part.txt#L10) | Unused | 2fa3c7ea71d6253c4eea3f9c338fbf63dfa017a1 | 2026-12-28 | None identified | Named turns with one zero bend. No unequal bend sizes. |
+| [Cartridge](https://github.com/bmelton/chambermaid/blob/e39c88f622dffb1d40f6a6f43618b862eeda13cba2005e7ceeaaa865d3abb78a/cad/cartridge.part.txt#L31-L35) | Unused | e39c88f622dffb1d40f6a6f43618b862eeda13cba2005e7ceeaaa865d3abb78a | 2026-12-28 | MIT | Local block formula based on a rectangle. No solid box primitive. |
+| [Riser](https://github.com/bmelton/chambermaid/blob/e39c88f622dffb1d40f6a6f43618b862eeda13cba2005e7ceeaaa865d3abb78a/cad/riser.part.txt#L103-L106) | Unused | e39c88f622dffb1d40f6a6f43618b862eeda13cba2005e7ceeaaa865d3abb78a | 2026-12-28 | MIT | Local patch formula based on a polygon. No surface constructor. |
+
+## Wire centreline and cap measurements
+
+Using the two [fan leads and assembly](#spline-stations-and-sweep-bends)
+above, [wire.py](evidence/discovery/dec26/sweeps/wire.py) checks the three
+publisher file hashes. Run with the directory containing the original
+filenames and optionally a second directory with PartUp builds named
+`fan_wire_r.step` and `fan_wire_k.step`. Requires NumPy and SciPy.
+
+Averaging three unit-weight longitudinal rows gives 29 centre poles per
+lead. Elevating each chord-spaced natural cubic span to degree seven
+matches all poles within 1.3 × 10⁻¹³ mm. The same comparison with
+not-a-knot ends misses by up to 0.0202 mm. The STEP breaks agree with
+cumulative arc length fractions. Both published cap axes agree with the
+natural cubic tangents within 10⁻¹² per component. This infers a rule for
+these examples only.
+
+PartUp 0.2.19 places the cap origins correctly but differs by 0.4160°
+and 0.1489° on red, 0.4236° and 0.1529° on black. See
+[PartUp #261](https://github.com/pzfreo/partup/issues/261) for a separate
+minimal control. A natural cubic has zero end curvature. All 35 requested
+[cubic paths](evidence/discovery/dec26/sweeps/hose.mjs) have nonzero
+initial curvature, so this finding supplies no equivalent translation.

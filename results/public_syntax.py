@@ -210,6 +210,23 @@ def reconcile(previous, before, after, original, runs):
     write_results(list(rows.values()))
 
 
+def pending_crossed_fillet(row):
+    # The previous ledger predates the endpoint translation. Unequal closed
+    # rims share the request name but still lack a faithful mapping.
+    return (row['blocked'] == row['request'] == 'fillet_variable'
+            and row['family'] == 'fillet-variable-dies-out-where-its-faces-touch'
+            and row['outcome'] == 'unsupported')
+
+
+def has_endpoint_fillet(src):
+    """Require the actual final edit, since the stock alone uses inferred syntax."""
+    number = r'-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?'
+    point = rf'\[{number}, {number}, {number}\]'
+    return bool(re.search(
+        rf'\n  solid\d+ = fillet\(edges\(near: {point}\), '
+        rf'\[{number}, {number}\], at: \[{point}, {point}\]\)\s*}}\s*\Z', src))
+
+
 def release_selection(rows):
     """Keep passing controls, replacing lost ones from unrepresented families."""
     controls = {r['family']: k for k, r in rows.items()
@@ -221,7 +238,8 @@ def release_selection(rows):
             controls.setdefault(rows[k]['family'], k)
     assert len(controls) == 200
     sample = set(controls.values())
-    misses = {k for k,r in rows.items() if r['outcome'] != 'pass' and not r['blocked']}
+    misses = {k for k, r in rows.items() if r['outcome'] != 'pass'
+              and (not r['blocked'] or pending_crossed_fillet(r))}
     return sample, misses | sample
 
 
@@ -281,12 +299,15 @@ def release_check(previous, version, runs, *, full=False):
             raise ValueError(f'Duplicate case IDs in {folder}')
         seen.update(marks)
         used = set()
+        edited = set()
         inferred = set()
         for key, path in recording(folder):
             src = audit_file(path, allowed)
             programs += 1
             if path.name == 'input.part':
                 used.add(key)
+                if pending_crossed_fillet(rows[key]) and has_endpoint_fillet(src):
+                    edited.add(key)
             if ('outside: true' in src or '&' in src or 'plot(' in src
                     or re.search(r'import\("[^"]+\.part"\)', src)):
                 inferred.add(key)
@@ -300,7 +321,10 @@ def release_check(previous, version, runs, *, full=False):
             reason = '' if outcome == 'pass' else detail(mark)
             if outcome == 'fail' and mark.get('why'):
                 reason = mark['why']
-            if full and outcome == 'pass' and row['blocked']:
+            if key in edited:
+                row['blocked'] = ''
+                inferred.add(key)
+            if outcome == 'pass' and row['blocked']:
                 raise ValueError(f'Review unexpected pass for blocked ID {key}')
             issue = release_issue(row, reason)
             row.update(previous_outcome=row['outcome'], previous_result=row['result'],
