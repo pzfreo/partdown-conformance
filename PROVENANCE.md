@@ -789,3 +789,90 @@ All three sewing/import matches concern manufacture. None consumes loose
 STEP faces with a joining tolerance. The [28 sewing requests](pilots/sewing/README.md)
 and [67 direct constructors](evidence/discovery/syntax-audit/constructors-and-batches.md)
 remain open. These searches establish no language prohibition.
+
+## PartUp 0.2.20 syntax checks
+
+On 2026-12-28 UTC, reviewed the 764 unsupported IDs at 50566e14d.
+Ran 19 GitHub code searches with `partdown filename:part.txt -user:pzfreo`
+and one of offset, skin, fillet, chamfer, radii, setback, conic, continuity,
+curvature, affine, shear, matrix, heightfield, surface, grid, thicken,
+inflate, dilate or outset. Used up to 100 hits per search and expanded
+selected design trees to include siblings and plain .part files.
+
+After filtering licences, excluding blobs in the preceding four local
+search lists and verifying downloaded Git blob IDs, the sample contained
+2,647 distinct texts from 15 repositories (89 v2, 2,558 v3). Excluded
+21 files where the blob check failed. Mineru98 accounts for 2,422 texts.
+These counts describe this sample only. The screen removes quoted strings
+and line comments and splits calls at top-level commas. Checked candidate
+arguments in the linked sources.
+
+| Design | Published STEP | Revision | Access UTC | Licence | Observation and limits |
+| --- | --- | --- | --- | --- | --- |
+| [Front gasket](https://github.com/kutaydemir07/car-claude-3d-builds/blob/f5421719ac048b88ebc73fb5f1f0a247845b4f0b/source/20-31-powertrain/gasket_front.part.txt#L9) | Unused | f5421719ac048b88ebc73fb5f1f0a247845b4f0b | 2026-12-28 | None identified | The v3 shell_body formula offsets a planar slot. |
+| [Rear gasket](https://github.com/kutaydemir07/car-claude-3d-builds/blob/f5421719ac048b88ebc73fb5f1f0a247845b4f0b/source/20-31-powertrain/gasket_rear.part.txt#L9) | Unused | f5421719ac048b88ebc73fb5f1f0a247845b4f0b | 2026-12-28 | None identified | The v3 shell_body formula offsets a planar slot. |
+| [Car body](https://github.com/Mineru98/virtual-new-years-family/blob/73751090bb657650881cc0c908eceb9b08412981/assets-src/3d-builds/car/project/shell.part.txt#L10-L141) | Unused | 73751090bb657650881cc0c908eceb9b08412981 | 2026-12-28 | None identified | Nine named grids in one v3 sew. The [later offsets](https://github.com/Mineru98/virtual-new-years-family/blob/73751090bb657650881cc0c908eceb9b08412981/assets-src/3d-builds/car/project/shell.part.txt#L176-L185) operate in sketches. |
+| [Yut stick](https://github.com/Mineru98/virtual-new-years-family/blob/73751090bb657650881cc0c908eceb9b08412981/assets-src/3d-builds/yut/project/yut_stick.part.txt#L8-L20) | Unused | 73751090bb657650881cc0c908eceb9b08412981 | 2026-12-28 | None identified | v3 sew takes multiple inline grids. The first has eleven rows of three points. |
+| [Bell tiles](https://github.com/Mineru98/virtual-new-years-family/blob/73751090bb657650881cc0c908eceb9b08412981/assets-src/3d-builds/bell/project/tiles_side.part.txt#L8-L18) | Unused | 73751090bb657650881cc0c908eceb9b08412981 | 2026-12-28 | None identified | v3 sweep along spline stations with different list lengths. No explicit control knots. |
+| [Figure](https://github.com/Mineru98/virtual-new-years/blob/fb5e567acafef80d2b430a487925685ecdaaa332/assets-src/3d-builds/prague/fig_b.part.txt#L10-L14) | Unused | fb5e567acafef80d2b430a487925685ecdaaa332 | 2026-12-28 | None identified | One v3 sculpt brush uses a rectangular slab with 60 mm depth, rounding and blend. |
+| [Valve mouth](https://github.com/nlk-jan/3d-models/blob/f4a13eea3ed34c0da8c62102263612edb22f3210/models/wine-tank-sampling-valve/cad/source/body.part.txt#L72-L74) | Unused | f4a13eea3ed34c0da8c62102263612edb22f3210 | 2026-12-28 | None identified | One v3 chamfer has two setbacks and an along face on one rim. |
+| [deckel](https://github.com/mwolf1989/gastrogarden/blob/0b6fcb41eaeca883e39bb74b3f93f7eaafd6bc2c/3d-druck/quelle_gn1_6/partdown/deckel.part.txt#L36) | Unused | 0b6fcb41eaeca883e39bb74b3f93f7eaafd6bc2c | 2026-12-28 | MIT | Indexing by stil selects one finish size. |
+| [konsole](https://github.com/mwolf1989/gastrogarden/blob/0b6fcb41eaeca883e39bb74b3f93f7eaafd6bc2c/3d-druck/quelle_gn1_6/partdown/konsole.part.txt#L22) | Unused | 0b6fcb41eaeca883e39bb74b3f93f7eaafd6bc2c | 2026-12-28 | MIT | Indexing by stil selects one finish size. |
+| [lampe](https://github.com/mwolf1989/gastrogarden/blob/0b6fcb41eaeca883e39bb74b3f93f7eaafd6bc2c/3d-druck/quelle_gn1_6/partdown/lampe.part.txt#L18) | Unused | 0b6fcb41eaeca883e39bb74b3f93f7eaafd6bc2c | 2026-12-28 | MIT | Indexing by stil selects one finish size. |
+| [lampe_lite](https://github.com/mwolf1989/gastrogarden/blob/0b6fcb41eaeca883e39bb74b3f93f7eaafd6bc2c/3d-druck/quelle_gn1_6/partdown/lampe_lite.part.txt#L23) | Unused | 0b6fcb41eaeca883e39bb74b3f93f7eaafd6bc2c | 2026-12-28 | MIT | Indexing by stil selects one finish size. |
+| [lampenarm](https://github.com/mwolf1989/gastrogarden/blob/0b6fcb41eaeca883e39bb74b3f93f7eaafd6bc2c/3d-druck/quelle_gn1_6/partdown/lampenarm.part.txt#L20) | Unused | 0b6fcb41eaeca883e39bb74b3f93f7eaafd6bc2c | 2026-12-28 | MIT | Indexing by stil selects one finish size. |
+
+### What the calls cover
+
+* All 52 offset calls were v3. A lexical check found 50 after a sketch
+  declaration and before the next closing brace. The two formula calls
+  above take slots. None showed the rounded growth of an existing solid
+  required by [149 IDs](https://github.com/pzfreo/partup/issues/257).
+* The 73 skin calls give a list and thickness, 47 also specify a side.
+  The single slab brush above gives a scalar depth. These leave the
+  [121 height fields](https://github.com/pzfreo/partup/issues/258) open.
+  Of 247 sew calls, all take one list argument. Multi-panel examples
+  distinguish separate grids from a single closed ring grid. Neither
+  demonstrates sewing a loose STEP file with a specified tolerance.
+* Of 34 fillets and 252 chamfers, eight second arguments began with a
+  bracket. Seven index a list, including the [two enclosure finishes](#indexed-finish-sizes).
+  The valve uses two distances on one rim. None assigns unequal sizes
+  to the different chains in the [66 simultaneous edits](#which-inputs-would-benefit).
+
+### Independent controls on the pinned executable
+
+Used the [0.2.20 binary](HANDOVER.md) with default features and
+`partup build FILE -o OUTPUT.step`. No Springcraft run or score change.
+
+1. Rechecked [#260](https://github.com/pzfreo/partup/issues/260) with
+   style 0 and 1 for both operations. All four indexed builds matched
+   their corresponding literal STEP files byte for byte. The two styles
+   produced distinct files for each operation.
+2. Rebuilt both [fan leads](#wire-centreline-and-cap-measurements).
+   The largest of four cap angle differences measured by wire.py was
+   9.86 × 10⁻¹⁴ degrees. The [release notes](https://github.com/pzfreo/partup/blob/659b66d02d796f435bfa0bc09f3dcb47a0fa2a3c/CHANGELOG.md#L11)
+   specify natural cubic ends. Their zero curvature excludes all 35
+   requested cubic paths even with new interpolation sites. Running
+   `node evidence/discovery/dec26/sweeps/hose.mjs` gave initial curvature
+   from 0.029173 to 0.204202 per mm. In both versions of Partdown the
+   [straight rail](https://github.com/pzfreo/partup/issues/264) and a
+   square polygon variant still gave `expected "["` at the spline token.
+   Both rectangular controls with the same stations and zero bend built.
+3. The following independent multi-grid control gave `expected "tube"`
+   at line 9 column 10 with either version header, consistent with the
+   earlier [single grid](https://github.com/pzfreo/partup/issues/115).
+   The six planar grids share full edges. The diagnostic precedes any
+   check of interpolation, closure or supported grid dimensions.
+
+~~~text
+partdown 3
+part "Six panels" {
+  let base = [[[0,0,0],[0,4,0]],[[6,0,0],[6,4,0]]]
+  let top = [[[0,0,2],[6,0,2]],[[0,4,2],[6,4,2]]]
+  let front = [[[0,0,0],[6,0,0]],[[0,0,2],[6,0,2]]]
+  let rear = [[[0,4,0],[0,4,2]],[[6,4,0],[6,4,2]]]
+  let left_wall = [[[0,0,0],[0,0,2]],[[0,4,0],[0,4,2]]]
+  let right_wall = [[[6,0,0],[6,4,0]],[[6,0,2],[6,4,2]]]
+  body = sew([base,top,front,rear,left_wall,right_wall])
+}
+~~~

@@ -31,3 +31,6 @@ Eight pre20-L-BB and 88 full20-L-BB batches under target/r20. Preserve calibrati
 Public language evidence in PROVENANCE.md and evidence/operations.csv. No changes to translation this run.
 Whole-solid offsets (149) and height-grid slabs (121) still lack public syntax, see PartUp #257 and #258.
 33 sequential drill batches remain excluded. See #259 for unequal closed rims and #264 for spline sweeps.
+Public search and 0.2.20 controls in PROVENANCE.md#partup-0220-syntax-checks. No new mappings.
+Indexed finishes (#260) and tube caps (#261) verified. Section spline (#264) still rejected on this pin.
+Multi-grid sew (#115) still rejected. No loose STEP tolerance evidenced. Keep all primary marks.
