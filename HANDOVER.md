@@ -22,3 +22,5 @@ Only regression sweeps-twisted-45d01cd83ce270d5 timed out. #206 tracks timing. O
 OCCT on 26 primary failures/timeouts at lower priority yielded 8 passes, 6 failures and 12 timeouts.
 Rebuild ledger with python3 results/public_syntax.py full target/r15/previous.csv 0.2.15 target/r15/audit/full15-?-??
 For the next named release return to targeted release selection. Preserve all earlier build labels.
+28 Dec public design review separate from Springcraft. See PROVENANCE.md. No compiler or score changes.
+PartUp #211–231 plus 11 existing threads. Recheck reported examples on a future named build.
