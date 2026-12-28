@@ -391,3 +391,32 @@ the underlying spine nor a general knot rule follows from these observations.
 The [35 cubic paths and 19 unequal-bend requests](evidence/discovery/dec26/sweeps/README.md)
 still need faithful inputs. Treating controls as interpolation sites or
 sampling each bend into a polyline would change the requested geometry.
+
+## Mirrored feature groups and a retained original
+
+Reviewed 2026-12-28 UTC. The Dragon guard provides a way to distinguish
+a copied group from an in-place reflection. The source defines one duct
+with a 94 mm bore and a 1.5 mm wall. Its first mirror uses XZ. The second
+uses YZ and includes the first mirror among the selected features.
+
+| Partdown | Published STEP | Commit | Access date | Licence | Observation and limits |
+| --- | --- | --- | --- | --- | --- |
+| [Guard, lines 12–53](https://github.com/sujaychandrakoyyalamudi/Dragon/blob/dedf7722e1d617f3dd72aa731d2fa3fbfdafbf7d/hardware/cad/dragon_s/partdown/guard.part.txt#L12-L53) and [mirrors](https://github.com/sujaychandrakoyyalamudi/Dragon/blob/dedf7722e1d617f3dd72aa731d2fa3fbfdafbf7d/hardware/cad/dragon_s/partdown/guard.part.txt#L150-L152) | [Guard frame](https://github.com/sujaychandrakoyyalamudi/Dragon/blob/dedf7722e1d617f3dd72aa731d2fa3fbfdafbf7d/hardware/cad/dragon_s/prints/guard.step) | dedf7722e1d617f3dd72aa731d2fa3fbfdafbf7d | 2026-12-28 | MIT | Partdown 3 groups named features including earlier reflected features. All four bores remain in one solid. The reference to shear on line 70 concerns mechanical failure. |
+| [Base plate](https://github.com/sujaychandrakoyyalamudi/Dragon/blob/dedf7722e1d617f3dd72aa731d2fa3fbfdafbf7d/hardware/cad/dragon_s/partdown/base_plate.part.txt#L12-L14) | [Guard frame](https://github.com/sujaychandrakoyyalamudi/Dragon/blob/dedf7722e1d617f3dd72aa731d2fa3fbfdafbf7d/hardware/cad/dragon_s/prints/guard.step) | dedf7722e1d617f3dd72aa731d2fa3fbfdafbf7d | 2026-12-28 | MIT | The guard reads motor offsets of 54 and 72 mm from this part. Only those parameters were checked against the guard. |
+| [Plug](https://github.com/sujaychandrakoyyalamudi/Dragon/blob/dedf7722e1d617f3dd72aa731d2fa3fbfdafbf7d/hardware/cad/dragon_l/partdown/plug.part.txt#L7-L12) | Unused | dedf7722e1d617f3dd72aa731d2fa3fbfdafbf7d | 2026-12-28 | MIT | A scalar multiplies rectangle dimensions and extrusion height before construction. No existing solid receives an affine transform. |
+| [Lower leg](https://github.com/Patrick948-stack/telescoping-design-pull-up-bar--dips/blob/3a8cd66e31a92719dc489b5a296a8afc74976e39/history/version-3-strength-first/source/leg_lower.part.txt#L19) | Unused | 3a8cd66e31a92719dc489b5a296a8afc74976e39 | 2026-12-28 | None identified for this path | Shear describes the load on screws in a comment. No matrix operation is shown. |
+
+The publisher's guard STEP has SHA-256
+`3e1675fd0808255e2cf2c1e6c8ff2238498537a290c0f03aa7617f54b90aa50f`.
+It contains one manifold solid. Following the four advanced faces
+#30734, #32094, #36010 and #37334 to cylindrical surfaces #6604, #7072,
+#7923 and #8306 gives radius 47 mm and vertical axes at (54, −72),
+(−54, −72), (54, 72) and (−54, 72) mm respectively. Each axis also
+has a 48.5 mm radius surface. The original and both reflected groups
+therefore coexist at the expected locations and wall thickness.
+
+This observation establishes retention for this feature sequence only.
+The [transform inputs](evidence/discovery/syntax-audit/paths-and-matrices.md#matrices-on-existing-solids)
+need an independent transformed operand. Neither a standalone reflected
+body nor a general linear map is demonstrated. Five mirror cases and
+30 affine cases remain blocked by missing public evidence.

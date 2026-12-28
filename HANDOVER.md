@@ -36,3 +36,4 @@ Provisional 4,404/5,217 (84.42%). Direct v2 1,691, v3 0, inferred v2 2,713. Unsu
 Replay CLI SHA-256 16ce585b2047a09844d0a01960db2f067770123480c677cf166baac0de8c474d
 Replay worker SHA-256 1dc5014370f9e00b5857b7279d795f6651e33701e6f07d5284e1f4dcedad85aa
 Public STEP follow-up confirms interpolation at ten wire stations. Cubic paths (35) and unequal bends (19) remain blocked.
+Guard STEP confirms retained mirror groups. Five standalone mirrors and 30 affine transforms still lack evidence. See PROVENANCE.md.
