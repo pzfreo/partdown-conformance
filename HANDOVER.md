@@ -30,7 +30,9 @@ On 0.2.15 both readers found 12 mirrored placements on left, back and bottom. Se
 Reopened #32 for joined sketch side names. See PROVENANCE.md for the inferred form and isolated control.
 Public follow-up in PROVENANCE.md. Offset (149) and slab (121) still lack evidence. No score change.
 Four public v3 files show separate scalar fillets. No simultaneous per-edge radius mapping for 41 IDs. See PROVENANCE.md.
-No judge rerun by request. The hashes above describe the scored run, before the worker refusal update.
-46 unsupported candidates in the recorded diagnostics. 17 offsets, 8 drafts, 8 moves, 5 variable fillets, 5 two-distance chamfers, 3 self-crossings.
-See Springcraft doc/api.md lines 1266–1341. Only the original judge can award B18. Rebuild the worker before any authorized replay.
+Targeted replay only on 28 Dec. All 46 B18 candidates gained required refusals. No regressions. See results/refusals19.json.gz.
+Provisional 4,404/5,217 (84.42%). Direct v2 1,691, v3 0, inferred v2 2,713. Unsupported 772, failed 39, timeout 2.
+5,171 unchanged. Ledger at 9b1d88b9d before replay. See README for rejudge and 37 original batches. No new full run.
+Replay CLI SHA-256 16ce585b2047a09844d0a01960db2f067770123480c677cf166baac0de8c474d
+Replay worker SHA-256 1dc5014370f9e00b5857b7279d795f6651e33701e6f07d5284e1f4dcedad85aa
 Public STEP follow-up confirms interpolation at ten wire stations. Cubic paths (35) and unequal bends (19) remain blocked.

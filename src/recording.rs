@@ -4,6 +4,7 @@ use std::{
     path::{Path, PathBuf},
 };
 
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct Recording {
     pub metadata: String,
     pub cases: std::collections::BTreeMap<usize, PathBuf>,

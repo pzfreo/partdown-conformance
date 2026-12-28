@@ -187,6 +187,7 @@ struct Compiler {
     version: String,
     root: PathBuf,
     replay: Option<Recording>,
+    saved_outputs: bool,
     case: usize,
     call: usize,
     step_input: bool,
@@ -242,14 +243,26 @@ impl Compiler {
         let mut curvature = false;
         let mut raw_profiles = false;
         let mut sweep_path = false;
-        let mut replay = None;
+        let mut replay: Option<Recording> = None;
+        let mut saved_outputs = false;
         let mut secondary = None;
         let mut positions = None;
         let mut args = env::args_os().skip(1);
         while let Some(arg) = args.next() {
             if arg == "--archive" {
                 parent = args.next().ok_or("missing archive directory")?.into();
+            } else if arg == "--saved-outputs" {
+                if replay.is_some() {
+                    return Err("multiple recording sources".into());
+                }
+                let map = args.next().ok_or("missing recording map")?;
+                replay = Some(serde_json::from_slice(&fs::read(map).map_err(|e| e.to_string())?)
+                    .map_err(|e| format!("invalid recording map: {e}"))?);
+                saved_outputs = true;
             } else if arg == "--replay" {
+                if replay.is_some() {
+                    return Err("multiple recording sources".into());
+                }
                 let session = PathBuf::from(args.next().ok_or("missing replay directory")?);
                 replay = Some(Recording::open(&session).map_err(|e| e.to_string())?);
             } else if arg == "--occt-recording" {
@@ -290,12 +303,15 @@ impl Compiler {
                 step_input = true;
             } else {
                 return Err(
-                    "usage: partup-springcraft [--archive DIR] [--replay DIR] [--step-input] [--normals] [--closest] [--drawings] [--interference] [--screw] [--sweep] [--sweep-path] [--cylinder] [--pilot-batch-drill] [--curvature] [--raw-profiles]"
+                    "usage: partup-springcraft [--archive DIR] [--replay DIR | --saved-outputs MAP] [--step-input] [--normals] [--closest] [--drawings] [--interference] [--screw] [--sweep] [--sweep-path] [--cylinder] [--pilot-batch-drill] [--curvature] [--raw-profiles]"
                         .into(),
                 );
             }
         }
-        let (version, reader_name) = if let Some(helper) = &secondary {
+        if saved_outputs && secondary.is_some() {
+            return Err("choose one reader for recorded outputs".into());
+        }
+        let (version, reader_name) = if saved_outputs || secondary.is_some() {
             let recording = replay.as_ref().ok_or("OCCT requires a recording")?;
             raw_profiles = recording.raw_profiles()?;
             let mut lines = recording.metadata.lines();
@@ -334,10 +350,11 @@ impl Compiler {
                     _ => return Err("unknown recording configuration".into()),
                 }
             }
-            (
-                version,
-                format!("{} (Gauss-Kronrod)", helper.borrow().version),
-            )
+            let reader = match &secondary {
+                Some(helper) => format!("{} (Gauss-Kronrod)", helper.borrow().version),
+                None => "Quiddity 0.7.3".to_owned(),
+            };
+            (version, reader)
         } else {
             if let Some(prior) = &replay {
                 prior.check_profile_mode(raw_profiles)?;
@@ -424,6 +441,7 @@ impl Compiler {
             version,
             root,
             replay,
+            saved_outputs,
             case,
             call: 0,
             step_input,
@@ -505,28 +523,40 @@ impl Compiler {
         }
         let output = dir.join("output.step");
         let mut log = serde_json::Value::Null;
-        let export = if let Some(reader) = &self.secondary {
+        let export = if self.saved_outputs || self.secondary.is_some() {
             let record = prior.unwrap();
             let old = record.join("output.step");
             if old.is_file() {
                 let bytes = fs::read(&old).unwrap();
                 fs::write(&output, &bytes).unwrap();
-                let file = occt::File {
-                    path: output,
-                    reader: reader.clone(),
-                    props: Default::default(),
-                };
-                // The OCCT worker must never time a second Quiddity read
-                // or precompute a later volume query during construction.
-                log = export_record(&bytes, Some(&record));
-                fs::write(
-                    dir.join("measurements.json"),
-                    serde_json::to_vec(&log).unwrap(),
-                )
-                .unwrap();
-                Export::Occt {
-                    text: String::from_utf8(bytes).unwrap(),
-                    file: Box::new(file),
+                if let Some(reader) = &self.secondary {
+                    let file = occt::File {
+                        path: output,
+                        reader: reader.clone(),
+                        props: Default::default(),
+                    };
+                    // OCCT must never time a second Quiddity read.
+                    log = export_record(&bytes, Some(&record));
+                    fs::write(
+                        dir.join("measurements.json"),
+                        serde_json::to_vec(&log).unwrap(),
+                    ).unwrap();
+                    Export::Occt {
+                        text: String::from_utf8(bytes).unwrap(),
+                        file: Box::new(file),
+                    }
+                } else {
+                    // Recompute primary measurements, never inherit prior answers.
+                    log = export_record(&bytes, None);
+                    let measurements = record.join("measurements.json");
+                    if measurements.is_file() {
+                        let original: serde_json::Value =
+                            serde_json::from_slice(&fs::read(measurements).unwrap()).unwrap();
+                        assert_eq!(log["sha256"], original["sha256"], "recorded STEP changed");
+                    }
+                    fs::write(dir.join("measurements.json"), serde_json::to_vec(&log).unwrap())
+                        .unwrap();
+                    Export::parse(bytes)
                 }
             } else {
                 let msg = fs::read_to_string(record.join("stderr.txt"))

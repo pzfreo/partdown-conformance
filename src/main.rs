@@ -1,5 +1,6 @@
 mod corpus;
 mod opinion;
+mod rejudge;
 use partdown_corpus::partdown;
 
 use brep_conformance::{
@@ -252,13 +253,16 @@ fn run_cli(ids: &str, dir: &Path, opts: &[String]) -> ResultBox<()> {
 
 fn run_request(args: &[String]) -> ResultBox<()> {
     match args {
+        [mode, ids, dir, batches @ ..] if mode == "rejudge" && !batches.is_empty() => {
+            rejudge::run(ids, Path::new(dir), batches)
+        }
         [mode, old, dir] if mode == "second-opinion" => {
             opinion::compare(Path::new(old), Path::new(dir))
         }
         [mode, ids, dir, opts @ ..] if mode == "run" => run_cli(ids, Path::new(dir), opts),
         _ => Err(concat!(
             "expected run IDS NEW_DIR [--threads N] [--replay DIR] [--step-input] [--normals] [--closest] [--drawings] [--interference] [--screw] [--sweep] [--sweep-path] [--cylinder] [--pilot-batch-drill] [--curvature] [--raw-profiles] ",
-            "or second-opinion RECORDED_DIR NEW_DIR"
+            "or second-opinion RECORDED_DIR NEW_DIR or rejudge IDS NEW_DIR BATCH..."
         )
         .into()),
     }

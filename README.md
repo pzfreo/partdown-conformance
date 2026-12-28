@@ -1,27 +1,37 @@
 # Partdown conformance
 
-## Current score · PartUp 0.2.19
+## Provisional score · PartUp 0.2.19
 
-**4,358 of 5,217 Springcraft 3.1.1 cases passed (83.53%).** The full run on
-28 December 2026 used one [PartUp release](https://github.com/pzfreo/partup/tree/fa113d9a8fa95248ce3d1e7088039df974921efd)
-with default features and no PartUp extensions. Every ID appears exactly
-once in the [results CSV](results/provisional.csv). The judge, reference
-answers, 1e-7 tolerance and 60-second limit are unchanged.
+**4,404 of 5,217 Springcraft 3.1.1 cases passed (84.42%).** On 28 December
+2026 the unchanged judge awarded 46 additional passes by required refusal
+under [B18](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/doc/api.md#L1266-L1301).
+The [full run](https://github.com/pzfreo/partdown-conformance/blob/9b1d88b9d6d3b7c39b58759cc746fe65e09212d5/results/provisional.csv)
+scored 4,358 (83.53%). The gain is 0.88 percentage points before rounding.
+Only those 46 cases were rejudged. The other 5,171 verdicts carry forward
+from the same [PartUp build](https://github.com/pzfreo/partup/tree/fa113d9a8fa95248ce3d1e7088039df974921efd).
+The [ledger](results/provisional.csv) counts each ID once.
 
-| Verdict | Cases |
-| --- | ---: |
-| Direct Partdown 2 passes | 1,688 |
-| Direct Partdown 3 passes | 0 |
-| Inferred Partdown 2 passes | 2,670 |
-| **Total passes** | **4,358** |
-| Unsupported | 818 |
-| Failed | 39 |
-| Timed out | 2 |
+| Verdict | Full run | Provisional |
+| --- | ---: | ---: |
+| Direct Partdown 2 passes | 1,688 | 1,691 |
+| Direct Partdown 3 passes | 0 | 0 |
+| Inferred Partdown 2 passes | 2,670 | 2,713 |
+| **Total passes** | **4,358** | **4,404** |
+| Unsupported | 818 | 772 |
+| Failed | 39 | 39 |
+| Timed out | 2 | 2 |
+
+The original worker treated specific modelling errors as unavailable
+operations. The updated worker recognised 38 invalid requests and eight
+failed face moves. The [judge report](results/refusals19.json.gz) records
+17 face offsets, eight drafts, eight moves, five variable fillets, five
+two-distance chamfers and three self-crossing profiles. All 46 changed
+from unsupported to required refusal. No case regressed in the selection.
 
 Direct passes use publicly demonstrated forms. Inferred passes combine
-publicly evidenced constructs or rely on inferred semantics. Both must pass
-the same judge. Of all passes, 4,223 met the 1e-7 checks, 130 were required
-refusals and five were allowed refusals.
+publicly evidenced constructs or rely on inferred semantics. Of all passes,
+4,223 met the 1e-7 geometry checks, 176 were required refusals and five
+were allowed refusals. The replay changed no geometry or language mapping.
 
 **Public-source audit passed.** All 37 commands and constructs found across
 139,273 recorded Partdown files, including siblings and later requests,
@@ -30,10 +40,10 @@ The audit found zero unsourced commands, forbidden two-solid calls or sketch
 products. The 33 drill batches remain unsupported. The separate audit of
 42,725 checked-in files also passed.
 
-### Changes from PartUp 0.2.15
+### Full run comparison with PartUp 0.2.15
 
 Compared with the [0.2.15 ledger](https://github.com/pzfreo/partdown-conformance/blob/186ef902e1d2fc7cd4a226ad00e76a2cd8510ff1/results/provisional.csv),
-two cases gained a pass and 17 lost one. The net change was −15 passes
+the original 0.2.19 full run gained two passes and lost 17. The net change was −15 passes
 (−0.29 percentage points). The same 818 IDs were unsupported on both builds.
 
 * All 16 `fillet-over-limit` cases changed from required refusal to B18
@@ -179,15 +189,40 @@ target/release/partdown-corpus run pilot.ids target/record "${flags[@]}"
 target/release/partdown-corpus run pilot.ids target/replay "${flags[@]}" --replay target/record
 ~~~
 
-For the full run, use one ID per line. The `run` column of the
-[ledger](results/provisional.csv) identifies the batch for every case.
+### Rejudge saved outputs
+
+The targeted replay used the original 37 source batches under `target/r19`.
+The `refusals19` rows identify each source batch in `replay_of`. Keep the
+original relative paths because PartUp names the input in its diagnostics.
+With the updated release binaries and saved archives, use a fresh output
+directory and run
+
+~~~sh
+python3 -c 'import csv
+for row in csv.DictReader(open("results/provisional.csv")):
+    if row["run"] == "refusals19": print(row["id"])' > target/r19/refusals.ids
+target/release/partdown-corpus rejudge target/r19/refusals.ids target/r19/recheck target/r19/full19-?-??
+~~~
+
+Unlike `run --replay`, `rejudge` reads the saved outputs without launching
+PartUp. It matches case IDs to the original order, checks the newly emitted
+programs against the saved inputs and uses the first selected batch’s
+calibration recording. The 89 requests matched byte for byte, including
+43 stock exports and 46 final diagnostics. The judge retained the original
+1e-7 tolerance and 60-second limit. Times describe replay only.
+
+### Reproduce the original full run
+
+Use one ID per line. The original batch is in `run` except for the
+`refusals19` rows described above.
 The four workers each ran a disjoint series of single-thread batches.
 Sort by SHA-256 of each ID, distribute round-robin and group each worker’s
 IDs in batches of 60. The judge sorts each batch by ID. Omit the example
 replay command when scoring. Run the second reader only on recorded misses.
 
 To audit and consolidate the completed batch directories, including their
-original session files and any adjacent `-occt` comparisons, run
+original session files and any adjacent `-occt` comparisons, run the following
+only when rebuilding the historical ledger. It replaces the provisional CSV.
 
 ~~~sh
 git show 186ef902e:results/provisional.csv > target/previous.csv
