@@ -64,7 +64,10 @@ binary programs. These measurements alone cannot earn a B28 pass.
 
 Run `node pilots/batch-drill/check.mjs` for the offline audit.
 For source regeneration use an empty directory and the pinned upstream.
-Each binary program contains the complete sequence for one ID.
+The archived binary programs use the historical difference extension.
+New ordered programs import one native tube per cut from ID-prefixed
+siblings. Compare the one-call files byte for byte and audit the new
+ordered bundles separately. Both remain excluded from scoring.
 The diagnostic worker remains disabled by default.
 
 ~~~bash
@@ -77,8 +80,9 @@ target/release/examples/batch_drill "$w/all.ids" "$w"
 while read -r id
 do
   cmp "$w/$id.part" "$d/$id.part"
-  cmp "$w/each/$id.part" "$d/each/$id.part"
 done < "$w/all.ids"
+python3 results/public_syntax.py check "$w/each"
+DRILL_ORDERED_DIR="$w/each" node "$d/check.mjs"
 ~~~
 
 For a fresh diagnostic selection use the following command with IDS

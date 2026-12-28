@@ -2,6 +2,7 @@
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
+import {join} from 'node:path'
 import {gunzipSync} from 'node:zlib'
 const read=name=>readFileSync(new URL(name,import.meta.url))
 const lines=name=>read(name).toString().trim().split('\n')
@@ -32,9 +33,27 @@ for(const batch of ['pilot','remaining']){
     const pairs=[...src.matchAll(/\[([\d.e+-]+), 0 - \(([\d.e+-]+)\)\]/g)]
     assert.equal(pairs.length,+n)
     assert.equal(ordered.match(/difference\(/g).length,+n)
+    // Compare the current sibling imports with the archived ordered tools.
+    const dir=process.env.DRILL_ORDERED_DIR
+    const cuts=[]
+    if(dir){
+      const main=readFileSync(join(dir,id+'.part'),'utf8')
+      assert.equal(main.split('  solid1 = cut')[0],ordered.split('  solid1 = tube')[0])
+      for(const [,file] of main.matchAll(/cut\(import: "([^"]+)"\)/g)){
+        assert(file.startsWith(id+'-') && !file.includes('/'))
+        cuts.push(file)
+      }
+      assert.equal(cuts.length,+n)
+      assert.equal(new Set(cuts).size,+n)
+    }
     for(const [i,[,x,y]] of pairs.entries()){
       const name=2*i+1
-      assert(ordered.includes('solid'+name+' = tube(along: [['+x+', '+y+', -1], ['+x+', '+y+', '+(h-1)+']], d: '+(2*r)+')'))
+      const tube='tube(along: [['+x+', '+y+', -1], ['+x+', '+y+', '+(h-1)+']], d: '+(2*r)+')'
+      assert(ordered.includes('solid'+name+' = '+tube))
+      if(dir){
+        const sibling=readFileSync(join(dir,cuts[i]),'utf8')
+        assert.deepEqual(sibling.trim().split('\n'),['partdown 2','part "Springcraft" {','  solid0 = '+tube,'}'])
+      }
       assert(ordered.includes('solid'+(name+1)+' = difference(solid'+(name-1)+', solid'+name+')'))
     }
     assert.equal(valid,'true')

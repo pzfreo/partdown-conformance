@@ -33,16 +33,19 @@ fn main() {
         let file = dir.join(format!("{id}.part"));
         let Some(out) = args.get(3) else {
             fs::write(file, text).unwrap();
+            // The judge's separate ordered request is diagnostic only.
             let mut each = Document::default();
-            let mut acc = each
-                .shape(&Shape::Prim(m.target.clone().unwrap()), true)
+            each.shape(&Shape::Prim(m.target.clone().unwrap()), true)
                 .unwrap();
             for tool in &m.tools {
-                let right = each.direct(tool).unwrap();
-                acc = each.boolean(Op::Difference, &acc, &right);
+                each.combine(Op::Difference, &Shape::Prim(tool.clone()), false)
+                    .unwrap();
             }
-            fs::create_dir_all(dir.join("each")).unwrap();
-            fs::write(dir.join("each").join(format!("{id}.part")), each.finish()).unwrap();
+            let ordered = dir.join("each");
+            fs::create_dir_all(&ordered).unwrap();
+            for (name, text) in each.bundle(&format!("{id}.part"), &format!("{id}-")) {
+                fs::write(ordered.join(name), text).unwrap();
+            }
             continue;
         };
         assert_eq!(text, fs::read_to_string(file).unwrap());

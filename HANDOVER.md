@@ -18,10 +18,10 @@ Full run complete 28 December 2026. All 88 batches verified. Return to targeted 
 Audited 139,273 recorded files including siblings. All 37 constructs sourced. No extensions.
 Two twisted sweep gains and one new centroid timeout. Both current timeouts differ in reason from OCCT.
 All 16 fillet-over-limit required refusals regressed. Verified direct builds and negative remaining width. See README.
-No public issue posted. Report this family once authorized. Historical #149, #200 and #206 are closed.
+Filed PartUp #253 for all 16 over-limit fillets. Historical #149, #200 and #206 are closed.
 OCCT 7.8.1 on 41 misses yielded 15 passes, 19 failures and seven timeouts. 20 marks and five more reasons differ.
 Rebuild with python3 results/public_syntax.py full target/r19/previous.csv 0.2.19 target/r19/full19-?-??
-Default check-inputs suite matched. verify.sh stops at the stale boolean call in examples/batch_drill.rs.
+Default check-inputs suite matched. Updated the stale drill example to use sibling cuts. Verification deferred by request.
 28 Dec public design review separate from Springcraft. See PROVENANCE.md. No compiler or score changes.
 PartUp #211–231 plus 11 existing threads. Recheck reported examples on a future named build.
 PartUp #235 tracks mirrored sketches and #236 requests a warning for disjoint cuts. No Springcraft changes.
