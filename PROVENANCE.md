@@ -1154,3 +1154,50 @@ not new judge results. Preserve any actual losses on retest.
 [camera]: https://github.com/YiannisBourkelis/autoptis/blob/4d02ad98e0f0fb1afeb032112c97254fdfded792/hardware/case/source/camera_head.part.txt#L17-L22
 [camera-step]: https://github.com/YiannisBourkelis/autoptis/blob/4d02ad98e0f0fb1afeb032112c97254fdfded792/hardware/case/step/camera_head_print_2.step
 [door]: https://github.com/YiannisBourkelis/autoptis/blob/4d02ad98e0f0fb1afeb032112c97254fdfded792/hardware/case/source/cell_door.part.txt#L14-L21
+
+### Can inspect resolve Springcraft points?
+
+[Addressing a point](upstream/doc/contract.md#L539-L545) specifies the
+kernel's distance query at 10·ε and forbids the adapter from choosing a face
+when several apply. The [refusal rule](upstream/doc/api.md#L1352-L1356)
+explicitly gives the adapter responsibility for a missing handle when
+the kernel takes edge and face handles. Our worker passes Partdown point
+selectors to a new build. It cannot pass an inspect ID as an edit handle.
+
+On the pinned 0.2.20 CLI the following read-only test uses 10 × the suite's
+TOLERANCE, or 0.000001 mm. It queries each original seed-1 point against
+both the stock input.part and its output.step from the full run. No edit
+diagnostic or judge verdict enters the test.
+
+~~~sh
+PARTUP="$PWD/compiler/target/release/partup" cargo test --locked --release --test feature_faces inspect_point -- --ignored
+~~~
+
+| Request | IDs | Edges per query | matched_faces per query |
+| --- | ---: | ---: | ---: |
+| Fillet | 5 | 0 | 1 |
+| Chamfer | 6 | 0 | 1 |
+| Offset faces | 7 | 0 | 0 |
+
+All 36 successful queries therefore identify the expected empty candidate
+set **for the requested entity type**. The edge filter also tracks the
+radius on non-midpoint and oblique line controls. For the triangular prism
+in the test, try the following.
+
+~~~sh
+partup inspect triangle.part --edges --near 9,9,4 --radius 0.000001 --json
+~~~
+
+The point lies outside x+y ≤ 10, yet matched_faces is 2. Even (1,1,4),
+strictly inside the top face, returns two face candidates. These counts
+are consistent with bounding boxes. They cannot determine membership or
+ambiguity. The CLI omits the closest point, distance and edge or face
+parameters. A nonempty result cannot identify the kernel address.
+
+A negative-only check could work if PartUp guarantees complete candidate
+coverage and Springcraft confirms this use for a point-based compiler.
+It must apply by operation to every stock, retain the original witness,
+record the query for replay and distinguish errors from successful empty
+results. For full resolution request a trimmed-entity distance query with
+ties, parameters and usable addresses. Keep this diagnostic outside
+scoring pending those guarantees. No Springcraft rerun or ledger change.

@@ -36,4 +36,4 @@ Indexed finishes (#260) and tube caps (#261) verified. Section spline (#264) sti
 Multi-grid sew (#115) still rejected. No loose STEP tolerance evidenced. Keep all primary marks.
 See PROVENANCE.md#named-faces-and-offset-masks and tests/feature_faces.rs. Guide issue PartUp #270.
 owners20 reran only 23 shells and 12 offsets with public selectors. All 35 kept 1e-7. See PROVENANCE.md#cap-owners-and-whole-face-rerun.
-PartUp #273 covers off-edge picks. See PROVENANCE.md#edge-picks-beyond-a-trim. No compiler change or rescore.
+PartUp #273 covers off-edge picks. See PROVENANCE.md#can-inspect-resolve-springcraft-points for the 18-ID audit. No rescore.

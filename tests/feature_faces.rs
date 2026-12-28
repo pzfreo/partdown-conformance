@@ -397,3 +397,108 @@ fn simultaneous_offset_recordings() {
     assert!(requests.is_empty());
     assert_eq!((calls, points), (159, 740));
 }
+
+// Diagnostic only. A nonempty proximity filter need not identify a trimmed
+// face, and the returned identifiers are not addresses for Partdown edits.
+impl Controls {
+    fn candidates(&self, stock: &std::path::Path, point: [f64; 3]) -> (usize, u64) {
+        let radius = 10. * brep_conformance::run::TOLERANCE;
+        let out = Command::new(&self.cli)
+            .arg("inspect")
+            .arg(stock)
+            .args(["--edges", "--near", &point.map(|v| v.to_string()).join(",")])
+            .args(["--radius", &radius.to_string(), "--json"])
+            .output()
+            .unwrap();
+        assert!(
+            out.status.success(),
+            "{}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+        let data: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+        assert_eq!(data["ok"], true);
+        assert!(data["errors"].as_array().unwrap().is_empty());
+        assert!(data["total_edges"].as_u64().unwrap() > 0);
+        assert!(data["total_faces"].as_u64().unwrap() > 0);
+        (
+            data["edges"].as_array().unwrap().len(),
+            data["matched_faces"].as_u64().unwrap(),
+        )
+    }
+}
+
+#[test]
+#[ignore = "requires the pinned PARTUP executable"]
+fn inspect_point_controls() {
+    let ctl = Controls::new();
+    let stock = ctl.dir.join("triangle.part");
+    fs::write(
+        &stock,
+        r#"partdown 2
+part "Triangle" {
+  sketch plan on xy(0) { outline = polygon([[0,0],[10,0],[0,10]]) }
+  base = extrude(plan,4)
+}
+"#,
+    )
+    .unwrap();
+    let eps = brep_conformance::run::TOLERANCE;
+    // Non-midpoint on the long horizontal edge, and a point above the cap.
+    for (point, counts) in [
+        ([1., 0., 4.], (1, 3)),
+        ([1., 0., 4. + 9. * eps], (1, 3)),
+        ([1., 0., 4. + 11. * eps], (0, 0)),
+        ([1., 9. + 13. * eps, 4.], (1, 2)), // distance 13 eps / sqrt(2)
+        ([1., 9. + 15. * eps, 4.], (0, 2)),
+        ([0., 0., 4.], (3, 4)),
+        // x+y <= 10. Neither point is on the diagonal wall. The latter
+        // is outside the solid altogether. Pin the 0.2.20 false positives.
+        ([1., 1., 4.], (0, 2)),
+        ([9., 9., 4.], (0, 2)),
+    ] {
+        assert_eq!(ctl.candidates(&stock, point), counts, "{point:?}");
+    }
+}
+
+#[test]
+#[ignore = "requires PARTUP and the archived PartUp 0.2.20 full run"]
+fn inspect_point_recordings() {
+    use brep_conformance::generate::{Act, cases};
+    let ctl = Controls::new();
+    let mut counts = [0; 3];
+    let ledger = fs::read_to_string("results/provisional.csv").unwrap();
+    for case in cases(1)
+        .into_iter()
+        .filter(|case| case.family == "invalid-points")
+    {
+        let row = ledger
+            .lines()
+            .find(|row| row.split(',').next() == Some(case.id.as_str()))
+            .unwrap();
+        let batch = PathBuf::from("target/r20").join(row.split(',').nth(5).unwrap());
+        let order = fs::read_to_string(batch.join("order.ids")).unwrap();
+        let index = order.lines().position(|id| id == case.id).unwrap();
+        let mut stocks = fs::read_dir(batch.join("session-1"))
+            .unwrap()
+            .map(|entry| entry.unwrap().path().join(format!("{index:05}/0001")))
+            .filter(|dir| dir.is_dir());
+        let stock = stocks.next().unwrap();
+        assert!(stocks.next().is_none());
+        let feature = case.feature.unwrap();
+        let [point] = feature.points.as_slice() else {
+            panic!("expected one witness")
+        };
+        let group = match feature.act {
+            Act::Fillet => 0,
+            Act::Chamfer => 1,
+            Act::OffsetFaces => 2,
+            _ => panic!("unexpected edit"),
+        };
+        for name in ["input.part", "output.step"] {
+            let candidates = ctl.candidates(&stock.join(name), *point);
+            assert_eq!(candidates, (0, u64::from(group != 2)), "{} {name}", case.id);
+        }
+        counts[group] += 1;
+    }
+    assert_eq!(counts, [5, 6, 7]);
+}
