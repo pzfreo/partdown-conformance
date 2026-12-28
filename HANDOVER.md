@@ -35,5 +35,5 @@ Provisional 4,404/5,217 (84.42%). Direct v2 1,691, v3 0, inferred v2 2,713. Unsu
 5,171 unchanged. Ledger at 9b1d88b9d before replay. See README for rejudge and 37 original batches. No new full run.
 Replay CLI SHA-256 16ce585b2047a09844d0a01960db2f067770123480c677cf166baac0de8c474d
 Replay worker SHA-256 1dc5014370f9e00b5857b7279d795f6651e33701e6f07d5284e1f4dcedad85aa
-Recent GitHub scan added 1,144 blobs. Public wire STEP supports natural cubics. See #261 for cap angles. Cubic paths (35) and unequal bends (19) remain blocked.
+Recent GitHub scan added 1,144 blobs. Public wire STEP supports natural cubics. See #261 for cap angles. Section sweep #264. Plot STEP confirms straight sides. 35 cubic and 19 unequal bends remain blocked.
 259 more public source blobs checked. Guard STEP retains mirror groups. Five standalone mirrors and 30 affine transforms still lack evidence. See PROVENANCE.md.

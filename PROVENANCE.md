@@ -740,3 +740,52 @@ residual was 4.80 × 10⁻⁹ mm or less. The recovered radius differed from
 the specified linear law by at most 6.04 × 10⁻⁹ mm. Endpoint positions
 were checked separately. This samples the supporting surface boundaries.
 It does not verify the trims, intervening surface, volume or judge verdict.
+
+## Section sweeps and loose faces
+
+Reviewed 2026-12-28 UTC. Ran 25 public GitHub code searches using
+`partdown filename:part.txt -user:pzfreo` with sweep and tube paths,
+twist, STEP sewing, imports, stitching, primitive names, blend and
+junction terms, hyperbolas and elliptical arcs. Screened additional
+default-branch designs from seven selected repositories including
+siblings. Deduplication by Git blob ID against the preceding 4,008
+sources left 582 additional texts (468 v2, 114 v3). This is a sample.
+The extra texts contain 152 tube calls, 41 fillets and 18 chamfers.
+All 59 finishes have one size argument classified as a scalar expression.
+The examples below include earlier hits revisited in context.
+
+| Design | Published STEP | Revision | Access UTC | Licence | Observation and limits |
+| --- | --- | --- | --- | --- | --- |
+| [Coaster rails](https://github.com/FELIS11011/plush-coaster-stand/blob/66441f36c3a99ee80800ad6fbdebed7d642a0ebd/design/track_1_turq.part.txt#L8-L13) | Unused | 66441f36c3a99ee80800ad6fbdebed7d642a0ebd | 2026-12-28 | MIT | Three v2 sweeps use polygon sections along spatial splines. No control knots or twist parameter shown. |
+| [Top guard](https://github.com/sujaychandrakoyyalamudi/Dragon/blob/dedf7722e1d617f3dd72aa731d2fa3fbfdafbf7d/hardware/cad/dragon_s/partdown/top_guard.part.txt#L9-L52) | [STEP](https://github.com/sujaychandrakoyyalamudi/Dragon/blob/dedf7722e1d617f3dd72aa731d2fa3fbfdafbf7d/hardware/cad/dragon_s/prints/top_guard.step) | dedf7722e1d617f3dd72aa731d2fa3fbfdafbf7d | 2026-12-28 | MIT | Four v3 section sweeps use plotted stations and zero bend. Checked one side of each frame. |
+| [helmet_straps](https://github.com/mikebarkmin/rheinwatt/blob/62d09c9bff75b998d3843e5ee1f7ffa221ddf716/art/riders/helmet_straps.part.txt#L5-L8) | Unused | 62d09c9bff75b998d3843e5ee1f7ffa221ddf716 | 2026-12-28 | MIT | v2 sewing is a manufacturing method. The import names an STL. |
+| [man_helmet_straps](https://github.com/mikebarkmin/rheinwatt/blob/62d09c9bff75b998d3843e5ee1f7ffa221ddf716/art/riders/man_helmet_straps.part.txt#L5-L8) | Unused | 62d09c9bff75b998d3843e5ee1f7ffa221ddf716 | 2026-12-28 | MIT | v2 sewing is a manufacturing method. The import names an STL. |
+| [Glovebox lid](https://github.com/kutaydemir07/car-claude-3d-builds/blob/f5421719ac048b88ebc73fb5f1f0a247845b4f0b/source/50-dashboard/glovebox_lid.part.txt#L5-L12) | Unused | f5421719ac048b88ebc73fb5f1f0a247845b4f0b | 2026-12-28 | None identified | v3 sewing follows injection moulding. The surface comes from a sibling part. |
+| [Toy body](https://github.com/a-tsygankov/smart-toy/blob/8991caaed4945f606b7c05249eb61ae238b61e59/toy/assets/trumbo/body.part.txt#L10-L18) | Unused | 8991caaed4945f606b7c05249eb61ae238b61e59 | 2026-12-28 | None identified for this design | A scalar-diameter ball is a blended cutting brush. It does not demonstrate an exact standalone sphere. |
+| [Lamp carrier](https://github.com/socraticstatic/analog-teardowns/blob/71f0f270f72edf4fa26429ebe208c72a1558f609/reunion-tower/models/lamp/carrier.part.txt#L12) | Unused | 71f0f270f72edf4fa26429ebe208c72a1558f609 | 2026-12-28 | None identified for this design | v2 ring gives six hole locations, not a torus. |
+| [Solar spacer](https://github.com/fl0wb0b/stl-sammlung/blob/bf0957722311f39aa012db6ef499c05d43b260c6/solarmodul-abstandshalter/quellen/haelfte.part.txt#L30-L67) | Unused | bf0957722311f39aa012db6ef499c05d43b260c6 | 2026-12-28 | None identified | Two v3 chamfers with run_on disabled use separate scalar sizes. |
+
+[PartUp #264](https://github.com/pzfreo/partup/issues/264) records an
+independent straight control. In 0.2.19 a rectangular section and a
+polygon both fail at the spline token in `sweep`. The four collinear
+stations as a list with zero bend compile. No Springcraft ID is assigned.
+Even accepting the spline would leave the 35 [cubic paths](evidence/discovery/dec26/sweeps/README.md)
+without a proven control-vertex and knot mapping.
+
+Run `python3 evidence/discovery/dec26/sweeps/guard.py top_guard.step`
+on the linked export. The checker verifies its hash and follows the
+outer boundaries of eight planar faces. In the two hexagons and two
+dodecagons the midpoint radial direction makes angles of 30° and 15°
+respectively with X. Projecting the trim vertices onto that direction
+gives the designed apothem plus or minus half the web width within
+8 × 10⁻¹⁵ mm. The four measured centre distances are 9.98190451,
+20.58190451, 30.3 and 40.9 mm. Thus the trigonometric plot supplies
+discrete stations in this zero-bend example. The sides are straight.
+Increasing the station count would still approximate the [19 requested
+paths](evidence/discovery/syntax-audit/paths-and-matrices.md) with two
+distinct circular radii. No such approximation is used.
+
+All three sewing/import matches concern manufacture. None consumes loose
+STEP faces with a joining tolerance. The [28 sewing requests](pilots/sewing/README.md)
+and [67 direct constructors](evidence/discovery/syntax-audit/constructors-and-batches.md)
+remain open. These searches establish no language prohibition.
