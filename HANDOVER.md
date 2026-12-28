@@ -29,7 +29,7 @@ On 0.2.19 all 36 off-centre checks passed with PARTUP set and cargo test --relea
 On 0.2.15 both readers found 12 mirrored placements on left, back and bottom. See PROVENANCE.md.
 Reopened #32 for joined sketch side names. See PROVENANCE.md for the inferred form and isolated control.
 PROVENANCE.md covers 389 blocked edits with stock syntax checked offline. Cam offsets and sew grids checked against STEP. PartUp requests #257 (149 offsets) and #258 (121 slabs) remain B pending public syntax. 59 slabs have no interior knots.
-All 66 per-edge finishes need unequal sizes. 33 of 36 layers need one face. See examples/feature_inputs.rs.
+Eight crossed variable fillets now build with adapter-v2. Judge pending. See PROVENANCE.md. #259 closed rims and #260 indexed sizes remain open.
 Targeted replay only on 28 Dec. All 46 B18 candidates gained required refusals. No regressions. See results/refusals19.json.gz.
 Provisional 4,404/5,217 (84.42%). Direct v2 1,691, v3 0, inferred v2 2,713. Unsupported 772, failed 39, timeout 2.
 5,171 unchanged. Ledger at 9b1d88b9d before replay. See README for rejudge and 37 original batches. No new full run.

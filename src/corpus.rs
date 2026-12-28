@@ -154,6 +154,8 @@ impl Entry {
         self.add("base", d.clone());
         for (i, s) in steps.iter().enumerate() {
             base = match s {
+                Step::Act(f) if i == 0 && f.act == brep_conformance::generate::Act::FilletVariable
+                    && matches!(c.a, Shape::Bool(..)) => d.crossed_variable(&c.a, f)?,
                 Step::Act(f) => d.edit(&base, f)?,
                 Step::Cut(tool) | Step::Join(tool) => {
                     let op = if matches!(s, Step::Cut(_)) {

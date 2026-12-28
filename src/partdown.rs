@@ -1,4 +1,5 @@
 //! Format the input of one Springcraft call at a time. No solver or STEP reader.
+mod crossed;
 use brep_conformance::{
     generate::{Act, Feature},
     model::{Frame, Op, Primitive, Shape},
@@ -1368,8 +1369,23 @@ impl Document {
             }
         }
         let to = far.ok_or("cannot establish both fillet stations")?;
-        Ok(self.feature(format!("fillet(edges(near: {}), [{}, {end}], at: [{}, {}])",
-            vector(*edge), f.size, vector(*from), vector(to))))
+        Ok(self.station_fillet(*edge, *from, to, f.size, *end))
+    }
+
+    pub fn crossed_variable(&mut self, stock: &Shape, f: &Feature) -> Result<String> {
+        if cfg!(feature = "inferred") && self.combined && f.act == Act::FilletVariable
+            && let ([edge, from], [end]) = (f.points.as_slice(), f.radii.as_slice())
+            && let Some(to) = crossed::opposite(stock, *edge, *from)
+        {
+            return Ok(self.station_fillet(*edge, *from, to, f.size, *end));
+        }
+        Err("no direct fillet_variable mapping".into())
+    }
+
+    fn station_fillet(&mut self, edge: [f64; 3], from: [f64; 3], to: [f64; 3],
+                      start: f64, end: f64) -> String {
+        self.feature(format!("fillet(edges(near: {}), [{start}, {end}], at: [{}, {}])",
+            vector(edge), vector(from), vector(to)))
     }
 
     // PROVENANCE.md, Partdown 2 adapter evidence. These are single edits.

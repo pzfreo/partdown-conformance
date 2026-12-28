@@ -43,6 +43,16 @@ enum Source {
 }
 
 impl Source {
+    // Retain the input Boolean tree when locating variable fillet stations.
+    fn primitive_tree(&self) -> Option<brep_protocol::model::Shape> {
+        use brep_protocol::model::Shape;
+        match self {
+            Self::Make(p) => Some(Shape::Prim(p.clone())),
+            Self::Boolean(op, a, b) => Some(Shape::bool(*op, a.primitive_tree()?, b.primitive_tree()?)),
+            _ => None,
+        }
+    }
+
     fn write<'a>(
         &'a self,
         doc: &mut Document,
@@ -92,6 +102,11 @@ impl Source {
                     && let Self::Make(p) = s.as_ref()
                 {
                     return doc.variable(p, f);
+                }
+                if cfg!(feature = "inferred") && f.act == Act::FilletVariable
+                    && let Some(tree) = s.primitive_tree()
+                {
+                    return doc.crossed_variable(&tree, f);
                 }
                 doc.edit(&stock, f)
             }
@@ -1340,6 +1355,56 @@ fn main() -> Result<(), String> {
 mod tests {
     use super::*;
     use brep_protocol::Kind;
+
+    #[cfg(feature = "inferred")]
+    #[test]
+    fn crossed_variable_preserves_pick_and_orders_the_true_endpoints() {
+        use brep_protocol::model::Shape;
+
+        // Translate input trees only. The live worker receives rectangular
+        // extrusions where the static exporter sees Springcraft boxes.
+        fn recipe(s: &Shape) -> Rc<Source> {
+            Rc::new(match s {
+                Shape::Bool(op, a, b) => Source::Boolean(*op, recipe(a), recipe(b)),
+                Shape::Prim(p @ Primitive::Box { .. }) => Source::Make(p.stand_in().unwrap()),
+                Shape::Prim(p) => Source::Make(p.clone()),
+            })
+        }
+        let mut count = 0;
+        for c in brep_conformance::generate::cases(1) {
+            if c.family != "fillet-variable-dies-out-where-its-faces-touch" {
+                continue;
+            }
+            let Some([brep_conformance::generate::Step::Act(f)]) = c.exact.chain.as_deref()
+            else { panic!("{}", c.id) };
+            let stock = recipe(&c.a);
+            let mut live = Document::default();
+            Source::Edit(stock.clone(), f.clone()).write(&mut live, &mut None).unwrap();
+            let mut offline = Document::default();
+            offline.shape(&c.a, true).unwrap();
+            offline.crossed_variable(&c.a, f).unwrap();
+            assert_eq!(live.bundle("input.part", ""), offline.bundle("input.part", ""));
+            let Shape::Bool(_, blank, _) = &c.a else { panic!() };
+            let Shape::Prim(Primitive::Box { frame, size }) = blank.as_ref() else { panic!() };
+            let far = if frame.origin[0] + size[0] == 5. { [5., -5., 5.] } else { [10., 0., 0.] };
+            let [pick, from] = f.points[..] else { panic!() };
+            assert!(from == [0.; 3] || from == far);
+            let to = if from == far { [0.; 3] } else { far };
+            let point = |[x, y, z]: Point| format!("[{x}, {y}, {z}]");
+            let call = format!("fillet(edges(near: {}), [{}, {}], at: [{}, {}])",
+                point(pick), f.size, f.radii[0], point(from), point(to));
+            assert!(live.finish().contains(&call), "{}", c.id);
+
+            for i in 0..2 {
+                let mut changed = f.clone();
+                changed.points[i][1] += 0.1;
+                assert!(Source::Edit(stock.clone(), changed)
+                    .write(&mut Document::default(), &mut None).is_err());
+            }
+            count += 1;
+        }
+        assert_eq!(count, 8);
+    }
 
     #[test]
     fn no_reconstructed_geometry_or_replacement_operands() {

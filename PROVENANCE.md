@@ -560,3 +560,64 @@ published basenames into one directory. Run
 `python3 evidence/discovery/offset_and_grid.py DIRECTORY` with NumPy and
 SciPy (1.8 or newer for the design matrix). The checker pins all five
 SHA-256 digests. No publisher files are redistributed.
+
+## Variable fillets on crossed cylinders
+
+Reviewed 2026-12-28 UTC. The 772 unsupported ledger entries include 762
+with a named translation blocker and ten with prior compiler reports.
+A GitHub search across these groups screened 393 distinct public design
+blobs (171 v2, 222 v3) for constructors, surface grids, offsets, finishes,
+sweeps, cutting tools, face changes, transforms, sewing and profile forms.
+This sample overlaps earlier screens. The actionable translation uses the
+[public v2 adapter](#partdown-2-adapter-evidence), specifically its
+[ordered two-station fillet](https://github.com/theironchef/cads-last-stand/blob/2c47b14d64112896ef5e129b0d7a28994a96e2cf/adapters/threedbuilds.py#L481-L486).
+Its use on combined stock and the radius law remain inferred.
+
+The [eight input chains](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/generate/crossed.rs#L375-L427)
+supply an interior edge pick, the starting endpoint and two radii.
+The opposite endpoint follows from the stock alone. In coordinates
+relative to the axes' intersection, the two cylinders satisfy
+X² + Y² = X² + Z² = r². The covering blocks leave the branch
+Y < 0, Z > 0. It runs from (−r,0,0) to (r,0,0) unless the end plane
+X = 0 clips it at (0,−r,r). The translator checks the clipping bounds,
+cover orientation, cylinder dimensions, pick and endpoint before emitting
+one edit. It preserves the original pick and radius order. The other
+endpoint does not depend on where along the edge the pick happens to lie.
+
+The worker and offline exporter agree on all eight bundles. With sibling
+names normalised, the stock matches the saved 0.2.19 inputs. The public
+command check covers 80 files including the base and edit siblings.
+Direct builds on PartUp 0.2.19 each wrote a single solid with one additional
+round face. These are compiler observations only. The ledger is unchanged.
+
+Reproduce without invoking the judge in a fresh directory under target.
+
+~~~sh
+work=$(mktemp -d target/crossed.XXXXXX)
+grep '^fillet-variable-dies-out-where-its-faces-touch-' results/provisional.csv | cut -d, -f1 > "$work/ids"
+cargo run --release --locked --features adapter-v2 -- export "$work/ids" "$work/out"
+python3 results/public_syntax.py check "$work/out/cases"
+for file in "$work"/out/cases/*/step-01.part
+do
+  "$PARTUP" build "$file" -o "${file%.part}.step"
+done
+~~~
+
+On a closed circle no opposite endpoint exists. Six requests require
+refusal of unequal end radii. [PartUp #259](https://github.com/pzfreo/partup/issues/259)
+records the constant and piecewise controls. A pair of distinct points on
+a circle introduces a different law, so the translator still declines
+those six requests.
+
+### Indexed finish sizes
+
+| Partdown | Published STEP | Commit | Access date | Licence | Observation and limits |
+| --- | --- | --- | --- | --- | --- |
+| [Enclosure](https://github.com/mwolf1989/gastrogarden/blob/0b6fcb41eaeca883e39bb74b3f93f7eaafd6bc2c/3d-druck/quelle_gn1_6/partdown/gehaeuse.part.txt#L9-L56) | Unused | 0b6fcb41eaeca883e39bb74b3f93f7eaafd6bc2c | 2026-12-28 | MIT | V2 lines 45 and 56 index the size list by the style parameter. The result is one length for the selected edges. |
+| [Bonnet](https://github.com/kutaydemir07/car-claude-3d-builds/blob/f5421719ac048b88ebc73fb5f1f0a247845b4f0b/source/13-bonnet-and-boot-lid/bonnet_skin.part.txt#L10) | Unused | f5421719ac048b88ebc73fb5f1f0a247845b4f0b | 2026-12-28 | None identified | V3 import takes a surface file, thickness and side. It does not select faces on the current solid. |
+| [Boot lid](https://github.com/kutaydemir07/car-claude-3d-builds/blob/f5421719ac048b88ebc73fb5f1f0a247845b4f0b/source/13-bonnet-and-boot-lid/boot_lid_skin.part.txt#L10) | Unused | f5421719ac048b88ebc73fb5f1f0a247845b4f0b | 2026-12-28 | None identified | Same surface import form. Extracting a replacement surface from the supplied solid would bypass the requested operation. |
+
+[PartUp #260](https://github.com/pzfreo/partup/issues/260) reproduces the inline
+index parsing failure. For each operation at both style settings a local
+binding produced a byte-identical STEP to the literal control. This
+offers no per-edge assignment for the 41 fillets or 25 chamfers.
