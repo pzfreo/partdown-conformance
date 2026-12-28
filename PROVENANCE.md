@@ -876,3 +876,110 @@ part "Six panels" {
   body = sew([base,top,front,rear,left_wall,right_wall])
 }
 ~~~
+
+## Named faces and offset masks
+
+Reviewed 2026-12-28 UTC. Keep three questions separate. Which feature
+created the surface? Which group did the author select? Which names does
+a given compiler accept for that point after another operation?
+
+### Independent public evidence
+
+The [approved v2 adapter](#partdown-2-adapter-evidence) distinguishes
+edge proximity from face selection in [lines 26–28](https://github.com/theironchef/cads-last-stand/blob/2c47b14d64112896ef5e129b0d7a28994a96e2cf/adapters/threedbuilds.py#L26-L28).
+Its [owner search](https://github.com/theironchef/cads-last-stand/blob/2c47b14d64112896ef5e129b0d7a28994a96e2cf/adapters/threedbuilds.py#L182-L198)
+works from recipe surfaces, with fallbacks for finishes and moved faces.
+It emits `feature.near(point)` and can decline an unresolved owner.
+This is a selection strategy. It does not establish that exactly one
+name can refer to each face.
+
+| Intent | Public form | Scope |
+| --- | --- | --- |
+| Offset one complete face | `offset(owner.near(point), by: distance)` | [Writer lines 496–498](https://github.com/theironchef/cads-last-stand/blob/2c47b14d64112896ef5e129b0d7a28994a96e2cf/adapters/threedbuilds.py#L496-L498). Scalar distance, no mask. |
+| Translate one or more faces | `move(owner.near(point), by: vector)` | [Writer lines 505–507](https://github.com/theironchef/cads-last-stand/blob/2c47b14d64112896ef5e129b0d7a28994a96e2cf/adapters/threedbuilds.py#L505-L507). The writer joins multiple picks with +. |
+| Limit an offset to a projected region | `offset(wedge.side(outline.edge[i]), by: distance, within: mask)` | [Jump ship bow](#whole-solids-and-selected-faces), six side edits, three with down. The combination with a point qualifier is inferred. |
+
+The single-face example gives no evidence of a rounded **solid** offset.
+Nor does moving a face return just the swept layer required by thicken.
+
+| Design | Published STEP | Revision | Access UTC | Licence | Observation and limits |
+| --- | --- | --- | --- | --- | --- |
+| [Propeller](https://github.com/wuisabel-gif/bird-quadcopter/blob/df86eefa406476360b5852f6b010107a233ddf0d/cad/source/prop.part.txt#L9-L19) | [Assembly](https://github.com/wuisabel-gif/bird-quadcopter/blob/df86eefa406476360b5852f6b010107a233ddf0d/cad/bird-quadcopter.step) | df86eefa406476360b5852f6b010107a233ddf0d | 2026-12-28 | None identified | v3 hub.end and hub.sides after a blade pattern and a hole. Outer rim rounded, bore sharp. |
+| [Motor](https://github.com/wuisabel-gif/bird-quadcopter/blob/df86eefa406476360b5852f6b010107a233ddf0d/cad/source/motor.part.txt#L8-L18) | [Assembly](https://github.com/wuisabel-gif/bird-quadcopter/blob/df86eefa406476360b5852f6b010107a233ddf0d/cad/bird-quadcopter.step) | df86eefa406476360b5852f6b010107a233ddf0d | 2026-12-28 | None identified | v3 bell.end and bell.sides after two earlier additions. The chamfer is on the bell's outer end. |
+| [Bell housing](https://github.com/kutaydemir07/car-claude-3d-builds/blob/f5421719ac048b88ebc73fb5f1f0a247845b4f0b/source/30-gearbox/bell.part.txt#L50-L55) | Unused | f5421719ac048b88ebc73fb5f1f0a247845b4f0b | 2026-12-28 | None identified | A role can precede a hole location pick, including body.front.near at two different Y coordinates. Source only. |
+
+Assembly SHA-256 `e17ca6bf3b6337450d5babb56c0f75952e3be932a0d4435e58c6267503b11312`.
+In product coordinates, follow the shape definition representation of
+Propeller, 3 inch (#14799) to its advanced faces. Cylinder #17282 reaches
+z = 4.5 at radius 5.5. Torus #17345 has radii 4.5 and 1 and reaches
+z = 5.5 at radius 4.5. Bore #17410 stays at radius 0.75 from 0 to 5.5.
+The later bore wall is excluded from this rim treatment. The example
+does not directly exercise a bare feature.near call. On Motor 1404
+(#13730), cylinder #14424 ends at z = 10.5, radius 8.95. The boundary
+circles of cone #14433 connect it to z = 11.5, radius 7.95. Both setbacks
+equal 1 mm. Core #14455 has radius 6.8 and shaft #14720 radius 0.75.
+
+### Implementation checks
+
+Run the [original controls](tests/feature_faces.rs) using the pinned
+PartUp 0.2.20 and Quiddity 0.7.5. The controls are outside Springcraft.
+
+~~~sh
+PARTUP="$PWD/compiler/target/release/partup" cargo test --locked --release --features adapter-v2 --test feature_faces -- --ignored
+~~~
+
+* A 20 × 12 × 6 block grows by 72 mm³ for a +1 mm whole right face
+  offset. An X translation of 1 mm gives the same STEP bytes on this
+  plane. Masking a side with a 4 mm strip projected from z = 3 adds
+  12 mm³ centred at (10.5,0,4.5). The pinned parser requires within
+  after side, even with a point qualifier, and rejects within after
+  the plain feature.near selector. See [PartUp #270](https://github.com/pzfreo/partup/issues/270).
+* Both disconnected top fragments still respond to the original stock
+  name. Offsetting each adds 260 mm³ with centroid X of −8.5 or +8.5.
+  The stock name rejects the new pocket wall and floor. The cut name
+  accepts both. The same measurements after import check the translator's
+  staged stock convention. First moments distinguish equal-volume edits.
+* A stud name accepts the old deck while the stud is the latest feature.
+  After an unrelated pocket the stud name rejects the same deck point,
+  and stock still works. The latest repeat and mirror names accept both
+  stud caps and the deck. The original stud selects its own cap only
+  among the two tested caps. Do not generalise latest-name acceptance.
+* On the new quarter cylinder, stock fails the ownership check. The
+  fillet name still permits deletion after drilling a separate hole.
+  The recovered corner and retained bore give volume 3,600 − 24π mm³.
+* For a cylinder with an axial bore, the end/sides fillet and chamfer
+  reach both rims when the original sketch is annular. Only the outer
+  rim changes after a separate hole or cut. Rotating the annular sketch
+  into YZ moves the treated end to +X. Separate root and pocket controls
+  probe the junctions of the two named groups.
+
+### Audit of the 0.2.20 full run
+
+~~~sh
+python3 results/face_picks.py --compare-shell "$PARTUP" target/r20/full20-?-??
+~~~
+
+Of 139,291 recorded programs, 2,484 contain 3,915 face picks in 528 IDs.
+Every pick refers to a preceding solid declaration. This structural check
+cannot certify witness geometry. The judge recorded 468 geometry passes,
+51 required refusals, six unsupported cases and three failures. All nine
+misses involve two-distance chamfers on imported stock. Four involve
+[PartUp #173](https://github.com/pzfreo/partup/issues/173), two involve
+[#99](https://github.com/pzfreo/partup/issues/99) and three report ambiguous
+STEP classification. The audit prints their IDs. No verdict changed.
+
+The offset groups are disjoint. 56 single-face IDs include 17 required
+refusals. All 27 simultaneous multi-face offsets passed but their combined
+selector remains inferred. The 12 closing offsets use the original sketch
+as a mask for the entire removed strip. Changing only the selector to the
+unmasked owner and dropping within in 60 standalone builds changed STEP
+bytes. Maximum absolute volume and area differences were below 9 × 10⁻¹⁴
+mm³ and 3 × 10⁻¹⁴ mm² respectively. Equal mass properties cannot prove
+identical trims.
+
+The 23 picks after an earlier edit are shell openings on surviving
+extrusion caps. The test substitutes the extrusion name for the fillet
+name without changing a coordinate. All 23 STEP exports matched the
+recordings byte for byte. The approved writer favours the original owner.
+Acceptance of the finish name is an implementation observation. Keep
+this distinction when interpreting the historical ledger.

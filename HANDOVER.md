@@ -34,3 +34,5 @@ Whole-solid offsets (149) and height-grid slabs (121) still lack public syntax, 
 Public search and 0.2.20 controls in PROVENANCE.md#partup-0220-syntax-checks. No new mappings.
 Indexed finishes (#260) and tube caps (#261) verified. Section spline (#264) still rejected on this pin.
 Multi-grid sew (#115) still rejected. No loose STEP tolerance evidenced. Keep all primary marks.
+See PROVENANCE.md#named-faces-and-offset-masks and tests/feature_faces.rs. Guide issue PartUp #270.
+Audited 3,915 picks in 528 IDs. All 23 alternate shell owner builds matched STEP bytes. No rescoring.
