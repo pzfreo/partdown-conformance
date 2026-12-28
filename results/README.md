@@ -24,8 +24,14 @@ The last four fields come directly from the inventory. The v3 probe
 column records the [latest separate diagnostic](../pilots/v3/README.md#latest-per-case-evidence)
 for 32 IDs, including five additional closed shells. The original
 [27 attempts](../pilots/v3/outcomes.csv) remain available.
-A diagnostic never replaces a judge mark. Rebuild the index with
-`cargo run --locked --release --example case_index >results/cases.csv`.
+A diagnostic never replaces a judge mark. Rebuild the historical index
+with the inventory from the same revision.
+
+~~~sh
+gzip -dc results/frozen/inventory.csv.gz >target/frozen-inventory.csv
+cargo run --locked --release --example case_index -- target/frozen-inventory.csv >results/cases.csv
+~~~
+
 These targeted runs span multiple builds. The [0.2.7 index](partup-0.2.7.csv) links each confirmed case to its reports, including separate reader marks where available.
 The [release breakdown](releases.md) separates initial runs from retests,
 shows raw and reviewed totals per family, and lists overlapping Partdown 3

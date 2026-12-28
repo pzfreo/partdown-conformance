@@ -5,8 +5,10 @@
 **4,425 of 5,217 Springcraft 3.1.1 cases passed (84.82%).** The full run
 on 28 December 2026 gained 32 passes and lost 11 against the 0.2.19
 post-replay baseline, for a net gain of **21 cases (+0.40 percentage points)**.
-Every [ledger row](results/provisional.csv) comes from this run with
-Quiddity 0.7.5 and the unchanged Springcraft judge.
+The [ledger](results/provisional.csv) includes a [focused rerun](PROVENANCE.md#cap-owners-and-whole-face-rerun)
+of 23 shells and 12 whole-face offsets after correcting their selectors.
+All 35 kept their marks. Both runs used Quiddity 0.7.5 and the unchanged
+Springcraft judge.
 
 | Verdict | 0.2.19 after replay | 0.2.20 full run |
 | --- | ---: | ---: |

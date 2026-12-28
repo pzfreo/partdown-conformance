@@ -1702,6 +1702,7 @@ fn refused_shells_after_fillets_and_bores_have_interior_cap_points() {
             ("edit", p)
         };
         let file = fs::read_to_string(format!("suite/cases/{id}/{name}.part")).unwrap();
+        assert!(file.contains("shell(open: solid0.near("));
         let coords = file
             .split_once(".near(")
             .unwrap()
@@ -4456,6 +4457,24 @@ fn opposing_knurl_winds_match_both_tools_and_finished_inserts() {
     assert_eq!(seen.len(), 12);
 }
 
+fn check_whole_face(case: &serde_json::Value) {
+    let id = case["id"].as_str().unwrap();
+    let dir = std::path::Path::new("suite/cases").join(id);
+    assert!(!dir.join("edit-local.part").exists());
+    let source = fs::read_to_string(dir.join("edit.part")).unwrap();
+    assert!(!source.contains("within:"));
+    let args = source.split_once("offset(solid0.near(").unwrap().1;
+    let (point, distance) = args.split_once("), by: ").unwrap();
+    assert_eq!(
+        serde_json::from_str::<[f64; 3]>(point).unwrap(),
+        serde_json::from_value::<[f64; 3]>(case["feature"]["points"][0].clone()).unwrap()
+    );
+    assert_eq!(
+        distance.split_once(')').unwrap().0.parse::<f64>().unwrap(),
+        case["feature"]["size"].as_f64().unwrap()
+    );
+}
+
 #[test]
 fn inward_side_offsets_remove_one_strip_in_both_frames() {
     let mut shapes = [0; 2];
@@ -4495,8 +4514,7 @@ fn inward_side_offsets_remove_one_strip_in_both_frames() {
         let id = case["id"].as_str().unwrap();
         let source = fs::read_to_string(format!("suite/cases/{id}/edit.part")).unwrap();
         assert_eq!(source.matches("sketch ").count(), 1);
-        assert!(source.contains("offset(solid0.side(loop0_0_0.seg["));
-        assert!(source.contains("within: plan0_0)"));
+        check_whole_face(&case);
     }
     assert_eq!(shapes, [2, 5]);
 }
@@ -6743,6 +6761,7 @@ fn closing_shelves_keep_the_original_step_and_reach_the_lower_level() {
         let delta = c["feature"]["size"].as_f64().unwrap();
         assert!(h>t && w>s && t>0. && s>0.);
         assert_eq!(delta,t-h);
+        check_whole_face(&c);
         assert_eq!(c["feature"]["points"],serde_json::json!([[s/2.,-depth/2.,h]]));
         for (i,op) in ["offset_faces","moved","through STEP"].iter().enumerate() {
             let actual = &c["ops"][i];

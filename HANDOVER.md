@@ -3,7 +3,7 @@ Paul named 0.2.20. Pin until he names a successor. Paul authorised a full run af
 PartUp v0.2.20 commit 659b66d02d796f435bfa0bc09f3dcb47a0fa2a3c. Linux x86-64.
 Default compiler features, cargo build --locked --release --bin partup. Rust 1.101.0.
 Executable SHA-256 967d08247a822495a066f6c92b354213b2120ca8acea8a775aaf8cc4226b0d80
-Conformance dd0a6a3fb3e317675173529e58c632e39a8b42e1. Springcraft a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269.
+Full run conformance dd0a6a3fb3e317675173529e58c632e39a8b42e1. Springcraft a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269.
 Seed 1 including NIST. Unchanged judge, 60 s, 1e-7. Quiddity 0.7.5.
 Conformance build with cargo build --release --locked --bins --features adapter-v2.
 CLI SHA-256 e3d67e81d0604436fe61456679e5d95a930126073aa58f70a56b35b4890d8e90
@@ -35,4 +35,5 @@ Public search and 0.2.20 controls in PROVENANCE.md#partup-0220-syntax-checks. No
 Indexed finishes (#260) and tube caps (#261) verified. Section spline (#264) still rejected on this pin.
 Multi-grid sew (#115) still rejected. No loose STEP tolerance evidenced. Keep all primary marks.
 See PROVENANCE.md#named-faces-and-offset-masks and tests/feature_faces.rs. Guide issue PartUp #270.
-Audited 3,915 picks in 528 IDs. All 23 alternate shell owner builds matched STEP bytes. No rescoring.
+owners20 reran only 23 shells and 12 offsets with public selectors. All 35 kept 1e-7. See PROVENANCE.md#cap-owners-and-whole-face-rerun.
+Check with python3 results/face_picks.py target/owners/owners20 and bash verify.sh.

@@ -11,7 +11,9 @@ trap 'rm -rf -- "$work"' EXIT
 cargo test --locked --release
 cargo run --quiet --locked --release --example status >"$work/families.csv"
 cmp results/families.csv "$work/families.csv"
-cargo run --quiet --locked --release --example case_index >"$work/cases.csv"
+# The mixed-build case index predates later translator changes.
+gzip -dc results/frozen/inventory.csv.gz >"$work/inventory.csv"
+cargo run --quiet --locked --release --example case_index -- "$work/inventory.csv" >"$work/cases.csv"
 cmp results/cases.csv "$work/cases.csv"
 cargo run --quiet --locked --release --example publication >"$work/publication.md"
 cargo run --quiet --locked --release --example publication -- --cases | cmp - results/partup-0.2.7.csv
@@ -37,8 +39,9 @@ else
     diff --recursive --brief --no-dereference suite "$work/suite"
 fi
 test "$(find suite/cases -name index.json | wc -l)" -eq 5217
-test "$(find suite/cases -name '*.part' | wc -l)" -eq 42725
+test "$(find suite/cases -name '*.part' | wc -l)" -eq 42720
 python3 results/public_syntax.py check suite/cases
+python3 results/face_picks.py --suite suite/cases
 echo "Matched the pinned Springcraft input set and all checked-in programs."
 cargo run --quiet --locked --release --example pilots_v3 -- "$work/v3" >"$work/pilot.ids"
 diff --recursive --brief --no-dereference pilots/v3/chamfers "$work/v3/chamfers"

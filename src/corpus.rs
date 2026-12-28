@@ -327,26 +327,13 @@ impl Entry {
             self.request = f.act.word().into();
             let base = d.shape(&c.a, true)?;
             self.add("base", d.clone());
-            if f.act == brep_conformance::generate::Act::OffsetFaces
+            if !cfg!(feature = "inferred")
+                && f.act == brep_conformance::generate::Act::OffsetFaces
                 && let Shape::Prim(p) = &c.a
             {
-                d = Document::default();
-                if let Err(reason) = d.local_offset(p, f) {
-                    if !cfg!(feature = "inferred") { return Err(reason); }
-                    d = Document::default();
-                    let stock = d.shape(&c.a, true)?;
-                    d.edit(&stock, f)?;
-                    self.add("edit", d);
-                    return Ok(());
-                }
-                if p.frame() != brep_conformance::model::Frame::at([0.; 3]) {
-                    self.add("edit-local", d);
-                    d = Document::default();
-                    d.placed_input(Document::to_world(&p.frame()))?;
-                    self.round_trip
-                        .insert("edit.part".into(), "edit-local.part".into());
-                }
-            } else if f.act == brep_conformance::generate::Act::FilletVariable
+                Document::direct_offset(p, f)?;
+            }
+            if f.act == brep_conformance::generate::Act::FilletVariable
                 && let Shape::Prim(p) = &c.a
             {
                 d.variable(p, f)?;

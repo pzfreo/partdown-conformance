@@ -18,7 +18,9 @@ fn main() {
     let mut seen = BTreeSet::new();
     for dir in fs::read_dir("results").unwrap() {
         let path = dir.unwrap().path();
-        if !path.is_dir() {
+        if !path.is_dir() || !path.file_name().unwrap().to_str().is_some_and(|name| {
+            name.starts_with("pilot") || name.starts_with("round")
+        }) {
             continue;
         }
         let rows = fs::read_to_string(path.join("outcomes.csv")).unwrap();

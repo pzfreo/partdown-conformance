@@ -955,6 +955,8 @@ PARTUP="$PWD/compiler/target/release/partup" cargo test --locked --release --fea
 
 ### Audit of the 0.2.20 full run
 
+Historical command at `e649cb611`, before the selector checks became mandatory.
+
 ~~~sh
 python3 results/face_picks.py --compare-shell "$PARTUP" target/r20/full20-?-??
 ~~~
@@ -970,7 +972,7 @@ STEP classification. The audit prints their IDs. No verdict changed.
 
 The offset groups are disjoint. 56 single-face IDs include 17 required
 refusals. All 27 simultaneous multi-face offsets passed but their combined
-selector remains inferred. The 12 closing offsets use the original sketch
+selector remains inferred. Seven inward and five closing offsets used the original sketch
 as a mask for the entire removed strip. Changing only the selector to the
 unmasked owner and dropping within in 60 standalone builds changed STEP
 bytes. Maximum absolute volume and area differences were below 9 × 10⁻¹⁴
@@ -983,6 +985,51 @@ name without changing a coordinate. All 23 STEP exports matched the
 recordings byte for byte. The approved writer favours the original owner.
 Acceptance of the finish name is an implementation observation. Keep
 this distinction when interpreting the historical ledger.
+
+## Cap owners and whole-face rerun
+
+On 28 December 2026 we applied the [approved v2 writer's owner search
+and whole-face syntax](#independent-public-evidence). For the 23 shell
+openings the translator checks that the witness lies on an extrusion
+cap plane and names that extrusion. It keeps the intervening fillet.
+The 12 single-face offsets name the extrusion directly with the supplied
+world point and distance. Five closing cases no longer need a local
+edit followed by STEP placement. Bounded patch examples remain separate.
+
+The diff against `7cef6af3f` selected exactly these 35 IDs. We ran fresh
+PartUp 0.2.20 builds and the unchanged Springcraft judge with the full
+run settings and Quiddity 0.7.5. Each recorded edit matched its checked-in
+program. Compared with the original edited solid in world coordinates,
+all 23 shell STEP files matched byte for byte and all 12 offset STEP
+files changed. All 35 retained `pass` at `1e-7`. Only their run labels
+changed in the ledger. The 27 inferred multi-face cases were untouched.
+
+Against the 2,484 original programs containing face picks, the new
+guard rejected exactly the 23 shell calls through a finish and 60
+masked offset calls across these 35 IDs. It accepted every replacement.
+
+| Executable | SHA-256 |
+| --- | --- |
+| PartUp | `967d08247a822495a066f6c92b354213b2120ca8acea8a775aaf8cc4226b0d80` |
+| partdown-corpus | `d3f536233f160b194c68f47c70c66d69f82b0b7e37fdddd308181bb3cb92772a` |
+| partup-springcraft | `d4dc5d6e3904c69fe0a2da82ff00d618fdf9d34240396d1ae2dadb7d1fd8466c` |
+
+To reproduce from this revision with the pinned compiler in `PARTUP`,
+use a fresh output directory. The recording audit checks exact IDs and
+marks against the ledger and inspects all 177 recorded programs including
+60 offset calls and 23 shell calls.
+
+~~~sh
+cargo build --locked --release --bins --features adapter-v2
+work=$(mktemp -d target/owners.XXXXXXXX)
+awk -F, '$6=="owners20" {print $1}' results/provisional.csv > "$work/selection.ids"
+test "$(wc -l < "$work/selection.ids")" -eq 35
+target/release/partdown-corpus run "$work/selection.ids" "$work/owners20" \
+  --cylinder --normals --closest --curvature --step-input --screw --sweep \
+  --sweep-path --drawings --interference
+python3 results/face_picks.py "$work/owners20"
+python3 results/face_picks.py --suite suite/cases
+~~~
 
 ## Simultaneous face offsets
 

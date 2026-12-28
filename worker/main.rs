@@ -87,15 +87,10 @@ impl Source {
                 Ok(doc.boolean(*op, right))
             }
             Self::Edit(s, f) => {
-                if f.act == Act::OffsetFaces
+                if !cfg!(feature = "inferred") && f.act == Act::OffsetFaces
                     && let Self::Make(p) = s.as_ref()
                 {
-                    let mut local = Document::default();
-                    match local.local_offset(p, f) {
-                        Ok(name) => { *doc = local; return Ok(name); }
-                        Err(reason) if !cfg!(feature = "inferred") => return Err(reason),
-                        Err(_) => {}
-                    }
+                    Document::direct_offset(p, f)?;
                 }
                 let stock = s.write(doc, input)?;
                 if f.act == Act::FilletVariable
@@ -1197,15 +1192,7 @@ impl Kernel for Compiler {
         }))
     }
     fn offset_faces(&mut self, s: &Solid, f: &[Point], d: f64) -> R<Solid> {
-        let edited = self.edit(Act::OffsetFaces, s, f, d)?;
-        if let Source::Make(p) = s.source.as_ref()
-            && p.frame() != Frame::at([0.; 3])
-            && let Source::Edit(_, feature) = edited.source.as_ref()
-            && Document::default().local_offset(p, feature).is_ok()
-        {
-            return self.transform(&edited, Document::to_world(&p.frame()));
-        }
-        Ok(edited)
+        self.edit(Act::OffsetFaces, s, f, d)
     }
     fn shell(&mut self, s: &Solid, f: &[Point], t: f64) -> R<Solid> {
         self.edit(Act::Shell, s, f, t)

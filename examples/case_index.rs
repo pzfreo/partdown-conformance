@@ -51,7 +51,9 @@ fn main() {
     let mut rows = BTreeMap::new();
     for entry in fs::read_dir("results").unwrap() {
         let dir = entry.unwrap().path();
-        if !dir.is_dir() {
+        if !dir.is_dir() || !dir.file_name().unwrap().to_str().is_some_and(|name| {
+            name.starts_with("pilot") || name.starts_with("round")
+        }) {
             continue;
         }
         let group = dir.strip_prefix("results").unwrap().display();
@@ -181,7 +183,8 @@ fn main() {
     }
     assert!(fallback.is_empty());
     println!("id,primary_language,worker,judge,review,record,evidence,v3_probe,family,request,programs,translation_gap");
-    for line in fs::read_to_string("suite/inventory.csv")
+    let inventory = std::env::args_os().nth(1).unwrap_or_else(|| "suite/inventory.csv".into());
+    for line in fs::read_to_string(inventory)
         .unwrap()
         .lines()
         .skip(1)

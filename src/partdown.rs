@@ -750,6 +750,7 @@ pub struct Document {
     combined: bool,
     pub siblings: std::collections::BTreeMap<String, String>,
     extrusion: Option<(String, Frame, f64)>,
+    cap_finish: Option<String>,
     body: String,
     count: usize,
     pub alternatives: Vec<String>,
@@ -1178,6 +1179,7 @@ impl Document {
         let file = self.attach(&stem, tool);
         self.combined = true;
         self.extrusion = None;
+        self.cap_finish = None;
         self.feature(match op {
             Op::Union => format!(r#"import("{file}")"#),
             Op::Difference => format!(r#"cut(import: "{file}")"#),
@@ -1185,21 +1187,18 @@ impl Document {
         })
     }
 
-    // For inward offsets on straight walls the original outline already
-    // contains the whole removed strip. Never construct a new mask.
-    pub fn local_offset(&mut self, p: &Primitive, f: &Feature) -> Result<String> {
+    // Keep the default corpus's existing set of single-wall requests.
+    // This is only a coverage check. The edit uses the original world
+    // point and the named extrusion, with no sketch mask or re-placement.
+    pub fn direct_offset(p: &Primitive, f: &Feature) -> Result<()> {
         let missing = || "no direct offset_faces mapping".to_string();
-        let [point] = f.points.as_slice() else {
-            return Err(missing());
-        };
-        if self.count != 0 || f.act != Act::OffsetFaces || f.size >= 0. {
+        let [point] = f.points.as_slice() else { return Err(missing()); };
+        if f.act != Act::OffsetFaces || f.size >= 0. {
             return Err(missing());
         }
         let supplied;
         let stock = if matches!(p, Primitive::Box { .. }) {
             supplied = p.stand_in().ok_or_else(missing)?;
-            self.alternatives
-                .push(format!("{} -> {}", p.kind(), supplied.kind()));
             &supplied
         } else {
             p
@@ -1267,38 +1266,7 @@ impl Document {
                 (point[j] - mid).abs()
                     <= 32. * f64::EPSILON * (1. + frame.origin[j].abs() + w + h + height)
             }) {
-                // Use the supplied sketch frame as the document basis. The
-                // worker places the result by STEP import for nonidentity frames.
-                let local = Frame::at([0.; 3]);
-                let base = self.direct(&Primitive::Extrude {
-                    frame: local,
-                    profile: profile.clone(),
-                    height: *height,
-                })?;
-                let witness = if *frame == local {
-                    vector(*point)
-                } else if frame.origin == [0.; 3]
-                    && frame.x == [1., 0., 0.]
-                    && frame.y == [0., 0., 1.]
-                    && frame.z == [0., -1., 0.]
-                {
-                    // Input XZ basis. Preserve the original components without
-                    // writing out all nine terms of a signed permutation.
-                    format!("[{}, {}, 0 - ({})]", point[0], point[2], point[1])
-                } else {
-                    let coordinates = [frame.x, frame.y, frame.z].map(|axis| {
-                        [0, 1, 2]
-                            .map(|j| {
-                                format!("({} - ({})) * ({})", point[j], frame.origin[j], axis[j])
-                            })
-                            .join(" + ")
-                    });
-                    format!("[{}]", coordinates.join(", "))
-                };
-                return Ok(self.feature(format!(
-                    "offset({base}.side(loop0_0_0.seg[{i}]).near({}), by: {}, within: plan0_0)",
-                    witness, f.size
-                )));
+                return Ok(());
             }
         }
         Err(missing())
@@ -1525,6 +1493,10 @@ impl Document {
         {
             return Ok(self.feature(format!("fillet(edges(near: {}), {radius})", vector(*point))));
         }
+        if f.act == Act::OffsetFaces && f.points.len() == 1 {
+            return Ok(self.feature(format!("offset({base}.near({}), by: {})",
+                vector(f.points[0]), f.size)));
+        }
         if !matches!(f.act, Act::Fillet | Act::Chamfer | Act::Shell) {
             return Err(format!("no direct {} mapping", f.act.word()));
         }
@@ -1541,15 +1513,38 @@ impl Document {
                 format!("{}({edges}, {})", f.act.word(), f.size)
             }
             Act::Shell => {
+                // An edge finish creates the round or bevel, not the
+                // surviving planar caps. Keep their extrusion's name.
+                let owner = if self.cap_finish.as_deref() == Some(base) {
+                    let (name, frame, height) = self.extrusion.as_ref()
+                        .ok_or("missing extrusion for shell opening")?;
+                    for point in &f.points {
+                        let z: f64 = (0..3).map(|i| (point[i] - frame.origin[i]) * frame.z[i]).sum();
+                        let scale = point.iter().chain(&frame.origin)
+                            .fold(height.abs().max(1.), |a, b| a.max(b.abs()));
+                        if !z.is_finite() || z.abs().min((z - height).abs()) > 32. * f64::EPSILON * scale {
+                            return Err("cannot establish shell cap owner after finish".into());
+                        }
+                    }
+                    name.as_str()
+                } else {
+                    base
+                };
                 let open = points
-                    .map(|p| format!("{base}.near({p})"))
+                    .map(|p| format!("{owner}.near({p})"))
                     .collect::<Vec<_>>()
                     .join(" + ");
                 format!("shell(open: {open}, wall: {})", f.size)
             }
             _ => return Err(format!("no direct {} mapping", f.act.word())),
         };
-        Ok(self.feature(cmd))
+        let result = self.feature(cmd);
+        if matches!(f.act, Act::Fillet | Act::Chamfer)
+            && self.extrusion.as_ref().is_some_and(|(name, _, _)| name == base)
+        {
+            self.cap_finish = Some(result.clone());
+        }
+        Ok(result)
     }
 }
 
