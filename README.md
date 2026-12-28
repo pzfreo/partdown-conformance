@@ -1,54 +1,62 @@
 # Partdown conformance
 
-## Current score · PartUp 0.2.15
+## Current score · PartUp 0.2.19
 
-**4,373 of 5,217 Springcraft 3.1.1 cases passed (83.82%).** The full run on
-27 December 2026 used one [PartUp release](https://github.com/pzfreo/partup/tree/e95a55217753cea9283fd0d5d59071102b8b4f24)
+**4,358 of 5,217 Springcraft 3.1.1 cases passed (83.53%).** The full run on
+28 December 2026 used one [PartUp release](https://github.com/pzfreo/partup/tree/fa113d9a8fa95248ce3d1e7088039df974921efd)
 with default features and no PartUp extensions. Every ID appears exactly
 once in the [results CSV](results/provisional.csv). The judge, reference
 answers, 1e-7 tolerance and 60-second limit are unchanged.
 
 | Verdict | Cases |
 | --- | ---: |
-| Direct Partdown 2 passes | 1,704 |
+| Direct Partdown 2 passes | 1,688 |
 | Direct Partdown 3 passes | 0 |
-| Inferred Partdown 2 passes | 2,669 |
-| **Total passes** | **4,373** |
+| Inferred Partdown 2 passes | 2,670 |
+| **Total passes** | **4,358** |
 | Unsupported | 818 |
-| Failed | 23 |
-| Timed out | 3 |
+| Failed | 39 |
+| Timed out | 2 |
 
 Direct passes use publicly demonstrated forms. Inferred passes combine
 publicly evidenced constructs or rely on inferred semantics. Both must pass
-the same judge. Of all passes, 4,222 met the 1e-7 checks, 146 were required
+the same judge. Of all passes, 4,223 met the 1e-7 checks, 130 were required
 refusals and five were allowed refusals.
 
 **Public-source audit passed.** All 37 commands and constructs found across
-139,258 recorded Partdown files, including siblings and later requests,
+139,273 recorded Partdown files, including siblings and later requests,
 have a public source in the [evidence table](evidence/operations.csv).
 The audit found zero unsourced commands, forbidden two-solid calls or sketch
 products. The 33 drill batches remain unsupported. The separate audit of
 42,725 checked-in files also passed.
 
-### Changes from the previous case results
+### Changes from PartUp 0.2.15
 
-Seven cases gained a pass and one lost a pass compared with the
-[previous per-ID ledger](https://github.com/pzfreo/partdown-conformance/blob/b028c1b3e09e63e3e27af34f7e9a8fd047be0539/results/provisional.csv).
-That ledger used 0.2.12 and 0.2.14. Every current verdict comes from 0.2.15.
+Compared with the [0.2.15 ledger](https://github.com/pzfreo/partdown-conformance/blob/186ef902e1d2fc7cd4a226ad00e76a2cd8510ff1/results/provisional.csv),
+two cases gained a pass and 17 lost one. The net change was −15 passes
+(−0.29 percentage points). The same 818 IDs were unsupported on both builds.
 
-* **Only regression** — `sweeps-twisted-45d01cd83ce270d5` passed on 0.2.14
-  and timed out on the reverse difference. PartUp wrote the same STEP bytes
-  in about 20 seconds. The operation including reading exceeded 60 seconds.
-  [#206](https://github.com/pzfreo/partup/issues/206) tracks the timing.
-* Both elliptical fillets from [#198](https://github.com/pzfreo/partup/issues/198)
-  and all five empty sibling cases from [#199](https://github.com/pzfreo/partup/issues/199#issuecomment-8133017848)
-  now pass at 1e-7.
-* [#200](https://github.com/pzfreo/partup/issues/200#issuecomment-8132719687)
-  was reopened. Both readers rejected both coincident spheroid exports.
+* All 16 `fillet-over-limit` cases changed from required refusal to B18
+  failure. The [generator](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/generate/hard.rs#L459-L466)
+  requests two simultaneous right-angle rounds of radius *r* across width
+  *w*. Each consumes *r* on the common side, so *w − 2r* is negative in
+  every case. Both readers recorded acceptance. The recorded requests
+  matched the checked-in edits byte for byte. All 16 also wrote STEP
+  when built directly. Reproduce one with
+  `"$PARTUP" build suite/cases/fillet-over-limit-bde624abdac35e2e/edit.part -o target/over.step`.
+* `sweeps-twisted-a158abdd2ac83a75` and `sweeps-twisted-15ca7d7c987644df`
+  went from timeout to 1e-7 passes. `sweeps-twisted-b9dd1be5123dbfad`
+  lost a pass and `sweeps-twisted-45d01cd83ce270d5` timed out again.
+  Both 0.2.19 timeouts occurred during centroid measurement of operand A.
+  The previous [#206](https://github.com/pzfreo/partup/issues/206)
+  concerned the reverse difference. These timings do not establish a compiler defect.
 
-Quiddity 0.7.3 supplied the primary verdicts. On the 26 failures and
-timeouts, OCCT passed eight, failed six and timed out on twelve. This
-lower-priority replay left all primary marks unchanged.
+Quiddity 0.7.3 supplied all primary marks. On the same saved exports for
+the 41 failures and timeouts, OCCT 7.8.1 recorded 15 passes, 19 failures
+and 7 timeouts. Twenty marks differed. Five further cases had the same
+mark with different reasons. Three loft unions failed B17 on Quiddity and
+B3 on OCCT. Both sweep timeouts occurred on centroid with Quiddity and
+volume with OCCT. The ledger retains both readings and export hashes.
 
 ## What gets compiled
 
@@ -153,9 +161,9 @@ produces a Partdown 2 program with any required siblings and invokes the normal
 module](worker/measure.rs) uses Quiddity 0.7.3 on that export alone.
 The unmodified Springcraft 3.1.1 runner awards the verdicts.
 
-The full run used [PartUp 0.2.15](https://github.com/pzfreo/partup/tree/e95a55217753cea9283fd0d5d59071102b8b4f24)
+The full run used [PartUp 0.2.19](https://github.com/pzfreo/partup/tree/fa113d9a8fa95248ce3d1e7088039df974921efd)
 with default features (`cargo build --release --locked --bin partup`)
-and [conformance revision b028c1b3e](https://github.com/pzfreo/partdown-conformance/tree/b028c1b3e09e63e3e27af34f7e9a8fd047be0539).
+and [conformance revision 186ef902e](https://github.com/pzfreo/partdown-conformance/tree/186ef902e1d2fc7cd4a226ad00e76a2cd8510ff1).
 The [handover](HANDOVER.md) records the executable hashes.
 After preparing the upstream tree and NIST inputs above, set `PARTUP`
 to the absolute path of the compiler executable. Use the `adapter-v2`
@@ -182,8 +190,8 @@ To audit and consolidate the completed batch directories, including their
 original session files and any adjacent `-occt` comparisons, run
 
 ~~~sh
-git show b028c1b3e:results/provisional.csv > target/previous.csv
-python3 results/public_syntax.py full target/previous.csv 0.2.15 target/r15/full15-?-??
+git show 186ef902e:results/provisional.csv > target/previous.csv
+python3 results/public_syntax.py full target/previous.csv 0.2.19 target/r19/full19-?-??
 ~~~
 
 The prior ledger supplies the evidence categories and regression baseline.
