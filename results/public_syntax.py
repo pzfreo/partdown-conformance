@@ -272,24 +272,29 @@ def release_issue(row, reason):
     return ''
 
 
-def release_check(previous, version, runs, *, full=False):
+def release_check(previous, version, runs, *, full=False, preflight=None):
     with previous.open() as source:
         rows = {r['id']: r for r in csv.DictReader(source)}
     assert len(rows) == 5217
-    sample, required = (set(), set(rows)) if full else release_selection(rows)
+    if preflight is not None:
+        if full or version != '0.2.20':
+            raise ValueError('The diagnostic preflight applies only to 0.2.20')
+        required, sample = preflight
+    else:
+        sample, required = (set(), set(rows)) if full else release_selection(rows)
     if not runs:
         print(*sorted(required), sep='\n')
         return
     from release import read_run, detail, inventory
-    if full and set(rows) != set(inventory):
-        raise ValueError("Full run must match the Springcraft inventory")
+    if (full or preflight) and set(rows) != set(inventory):
+        raise ValueError("Ledger must match the Springcraft inventory")
     allowed = evidence()
     seen = set()
     programs = 0
     configuration = None
     for folder in runs:
         marks = read_run(folder, version)
-        if full:
+        if full or preflight:
             report = json.loads((folder/'report.json').read_bytes())
             settings = report['kernel'], report['unsupported']
             if configuration is not None and settings != configuration:
@@ -349,10 +354,13 @@ def release_check(previous, version, runs, *, full=False):
                            k + '=' + v['sha256'] for k,v in review['exports'].items()))
         assert not reviews
     broken = {rows[k]['family'] for k in sample if rows[k]['outcome'] != 'pass'}
-    expected = required | {k for k,r in rows.items() if r['family'] in broken}
+    # This preflight stops on regression without expanding the sample.
+    expected = required if preflight else required | {k for k,r in rows.items() if r['family'] in broken}
     if seen != expected:
         raise ValueError(f'Expected {len(expected)} cases, missing {len(expected - seen)}, extra {len(seen - expected)}')
     for key,row in rows.items():
+        if preflight and key not in seen:
+            continue
         row['sample'] = int(key in sample)
         if 'previous_extensions' in row:
             row['extensions_before_audit'] = row.pop('previous_extensions')

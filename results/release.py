@@ -54,7 +54,8 @@ def changed(old, new):
 def read_run(folder, version='0.2.9'):
     report = json.loads((folder/'report.json').read_bytes())
     assert report['suite'] == report['contract'] == '3.1.1'
-    assert report['kernel']['version'] == f'partup {version} / Quiddity 0.7.3'
+    reader = '0.7.5' if version == '0.2.20' else '0.7.3'
+    assert report['kernel']['version'] == f'partup {version} / Quiddity {reader}'
     assert report['kernel']['name'].endswith(' / PartUp CLI / Quiddity')
     assert report['tolerance'] == 1e-7 and report['time_limit_ms'] == 60000
     assert 'difference_all' in report['unsupported']

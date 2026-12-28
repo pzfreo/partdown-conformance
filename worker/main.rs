@@ -331,7 +331,7 @@ impl Compiler {
             raw_profiles = recording.raw_profiles()?;
             let mut lines = recording.metadata.lines();
             let version = lines.next().ok_or("missing compiler version")?.to_owned();
-            if lines.next() != Some("Quiddity 0.7.3") {
+            if lines.next() != Some("Quiddity 0.7.5") {
                 return Err("expected a Quiddity recording".into());
             }
             step_input = match lines.next() {
@@ -367,7 +367,7 @@ impl Compiler {
             }
             let reader = match &secondary {
                 Some(helper) => format!("{} (Gauss-Kronrod)", helper.borrow().version),
-                None => "Quiddity 0.7.3".to_owned(),
+                None => "Quiddity 0.7.5".to_owned(),
             };
             (version, reader)
         } else {
@@ -383,7 +383,7 @@ impl Compiler {
             if !v.status.success() || version.is_empty() {
                 return Err("PartUp --version failed".into());
             }
-            (version, "Quiddity 0.7.3".to_owned())
+            (version, "Quiddity 0.7.5".to_owned())
         };
         let case = last_recorded_case(&parent).map_err(|e| e.to_string())?;
         let root = parent.join(format!(
@@ -764,6 +764,9 @@ fn located_edit_refusal(source: &Source, msg: &str, raw: &str) -> Option<Refusal
 }
 
 fn refusal(source: &Source, file: &Path, error: &str) -> R<Export> {
+    // PartUp 0.2.20 appends nearest-edge details and hints. Keep all stderr
+    // in the recording, but only the first line can classify the result.
+    let error = error.lines().next().unwrap_or_default();
     let msg = error
         .trim()
         .strip_prefix(&format!("error: {}:", file.display()))
@@ -1813,6 +1816,11 @@ mod tests {
         let whole = "kernel: invalid input: a blend that takes a whole face";
         let hollow = "kernel: invalid input: faces moved through each other: nothing of the solid is left";
         assert_eq!(located_kind(&blend, miss), Kind::Failed);
+        let notes = "\r\nnearest edge at [1, 2, 3]\r\nhint: check the selection";
+        assert_eq!(located_kind(&blend, &format!("{miss}{notes}")), Kind::Failed);
+        assert_eq!(located_kind(&blend, &format!("{detached}{notes}")), Kind::Invalid);
+        assert_eq!(located_kind(&blend, &format!("unknown\n{detached}")), Kind::Unsupported);
+        assert_eq!(located_kind(&shell, &format!("{detached}{notes}")), Kind::Unsupported);
         let mut pair = edit(Act::Chamfer);
         if let Source::Edit(_, feature) = &mut pair {
             feature.points.push([2.5, 3.5, 5.5]);
@@ -1863,13 +1871,20 @@ mod tests {
         );
         let current = "error: input.part:4:3: solid1: boolean removed all material\n";
         assert!(matches!(refusal(&source, file, current), Ok(Export::Empty)));
+        let hinted = format!("{current}hint: examine the cutting tool\n");
+        for op in [Op::Difference, Op::Intersection] {
+            let boolean = Source::Boolean(op, stock.clone(), stock.clone());
+            assert!(matches!(refusal(&boolean, file, &hinted), Ok(Export::Empty)));
+        }
         for bad in [
+            format!("unknown\n{current}"),
+            hinted.replace("solid1", "solid0"),
             current.replace("4:3", "3:3"),
             current.replace("4:3", "4:2"),
             current.replace("solid1", "solid0"),
             current.replace("input.part", "other.part"),
             current.replace("4:3: ", ""),
-            format!("{current}another diagnostic"),
+            format!("{} extra", current.trim_end()),
         ] {
             assert!(refusal(&source, file, &bad).is_err());
         }
@@ -1885,7 +1900,7 @@ mod tests {
             located.replace("solid1", "solid0"),
             located.replace("solid1: ", ""),
             located.replace("kernel:", "parse:"),
-            format!("{located}another diagnostic"),
+            format!("{} extra", located.trim_end()),
         ] {
             assert!(refusal(&source, file, &bad).is_err());
         }

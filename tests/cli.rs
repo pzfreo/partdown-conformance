@@ -331,7 +331,7 @@ fn replay_checks_profile_mode_before_touching_the_compiler_or_output() {
     let write = |path: &std::path::Path, extra: &str| {
         fs::write(
             path.join("worker/version.txt"),
-            format!("partup 0.2.6\nQuiddity 0.7.3\nSTEP input enabled: true\nNormals enabled: true\n{extra}"),
+            format!("partup 0.2.6\nQuiddity 0.7.5\nSTEP input enabled: true\nNormals enabled: true\n{extra}"),
         ).unwrap();
     };
     let raw = "Raw profiles: true\n";

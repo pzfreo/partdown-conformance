@@ -1,39 +1,34 @@
-# Springcraft 3.1.1 · PartUp 0.2.19
-Paul named 0.2.19 and requested one full run. Pin until he names a successor.
-PartUp v0.2.19 commit fa113d9a8fa95248ce3d1e7088039df974921efd. Linux x86-64.
-Default compiler features, cargo build --locked --release --bin partup.
-Executable SHA-256 58378d24ca8250e220d7419312e2d8c0d165e3054f7fa72c04fd254ee2e4cbbc
-Conformance 186ef902e1d2fc7cd4a226ad00e76a2cd8510ff1. Springcraft a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269.
-Seed 1 including NIST. Unchanged judge, 60 s, 1e-7. Quiddity 0.7.3.
+# Springcraft 3.1.1 · PartUp 0.2.20
+Paul named 0.2.20. Pin until he names a successor. Full run conditional on no regression.
+PartUp v0.2.20 commit 659b66d02d796f435bfa0bc09f3dcb47a0fa2a3c. Linux x86-64.
+Default compiler features, cargo build --locked --release --bin partup. Rust 1.101.0.
+Executable SHA-256 967d08247a822495a066f6c92b354213b2120ca8acea8a775aaf8cc4226b0d80
+Conformance at this revision. Springcraft a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269.
+Seed 1 including NIST. Unchanged judge, 60 s, 1e-7. Quiddity 0.7.5.
 Conformance build with cargo build --release --locked --bins --features adapter-v2.
-CLI SHA-256 c39db9878d600bb5ac45c27b86567b83b6775ae5fe73c43bc2815037750a52f4
-Worker SHA-256 27a51e5efe4fd26386471ed1e3e12bd41b8a8b0e6c04ae70671867259fdc9544
+CLI SHA-256 e3d67e81d0604436fe61456679e5d95a930126073aa58f70a56b35b4890d8e90
+Worker SHA-256 fe3e6284db917f431fab9790646ba788a0c89bb620a258cb04ef184f07bc49a4
+OCCT 7.8.1 helper SHA-256 27a95267e67f78e95f69c16dcbc369ddd041b587449a329c62424d893abca5c4
 Use --cylinder --normals --closest --curvature --step-input --screw --sweep --sweep-path --drawings --interference.
 Only partup build FILE -o OUTPUT.step. No extension flags or drill pilot.
-Prior ledger at 186ef902e. Sort all IDs by SHA-256 of UTF-8 ID, stripe four ways, split into chunks of 60.
-Use partdown-corpus series with one worker per stripe. Each full19-L-BB batch has fresh calibration.
-Keep reports, order.ids, calibration and session-1 under target/r19. Use second-opinion only on saved misses.
-Full run complete 28 December 2026. All 88 batches verified. Return to targeted selection until Paul requests a full score.
-4,358/5,217 (83.53%). Direct v2 1,688, direct v3 0, inferred v2 2,670. Unsupported 818, failed 39, timeout 2.
-Audited 139,273 recorded files including siblings. All 37 constructs sourced. No extensions.
-Two twisted sweep gains and one new centroid timeout. Both current timeouts differ in reason from OCCT.
-All 16 fillet-over-limit required refusals regressed. Verified direct builds and negative remaining width. See README.
-PartUp #253 closed via #254 (dcb88c25). Recheck 16 on next authorised build. #149, #200 and #206 closed.
-OCCT 7.8.1 on 41 misses yielded 15 passes, 19 failures and seven timeouts. 20 marks and five more reasons differ.
-Rebuild with python3 results/public_syntax.py full target/r19/previous.csv 0.2.19 target/r19/full19-?-??
-Drill fix verified offline. 33 one-call files matched, 2,919 ordered tools checked. No scoring credit.
-28 Dec public design review separate from Springcraft. See PROVENANCE.md. No compiler or score changes.
-PartUp #211–231 plus 11 existing threads. Recheck reported examples on a future named build.
-PartUp #235 tracks mirrored sketches and #236 requests a warning for disjoint cuts. No Springcraft changes.
-On 0.2.19 all 36 off-centre checks passed with PARTUP set and cargo test --release --locked --features adapter-v2 --test face_frames -- --ignored.
-On 0.2.15 both readers found 12 mirrored placements on left, back and bottom. See PROVENANCE.md.
-Reopened #32 for joined sketch side names. See PROVENANCE.md for the inferred form and isolated control.
-PROVENANCE.md covers 389 blocked edits with stock syntax checked offline. Cam offsets and sew grids checked against STEP. PartUp requests #257 (149 offsets) and #258 (121 slabs) remain B pending public syntax. 59 slabs have no interior knots.
-Eight adapter-v2 crossed fillets built. 1,584 contact samples checked offline (crossed.py). Included in next release selection (259 with controls). Judge pending. See PROVENANCE.md. #259 closed rims and #260 indexed sizes remain open.
-Targeted replay only on 28 Dec. All 46 B18 candidates gained required refusals. No regressions. See results/refusals19.json.gz.
-Provisional 4,404/5,217 (84.42%). Direct v2 1,691, v3 0, inferred v2 2,713. Unsupported 772, failed 39, timeout 2.
-5,171 unchanged. Ledger at 9b1d88b9d before replay. See README for rejudge and 37 original batches. No new full run.
-Replay CLI SHA-256 16ce585b2047a09844d0a01960db2f067770123480c677cf166baac0de8c474d
-Replay worker SHA-256 1dc5014370f9e00b5857b7279d795f6651e33701e6f07d5284e1f4dcedad85aa
-Recent GitHub scan added 1,144 blobs. Public wire STEP supports natural cubics. See #261 for cap angles. Section sweep #264. Plot STEP confirms straight sides. 35 cubic and 19 unequal bends remain blocked.
-259 more public source blobs checked. Guard STEP retains mirror groups. Five standalone mirrors and 30 affine transforms still lack evidence. See PROVENANCE.md.
+Worker matches diagnostic line one only. Entire stderr kept. See worker/main.rs tests.
+Prior ledger and 0.2.19 hashes at 51bd2823af4e5392a339e3da338f9eb5779a1ecf.
+Last same-build provisional 4,404/5,217 (84.42%) includes 46 rejudged refusals.
+28 December 2026 targeted check complete. No full run. Regression condition triggered.
+Use python3 results/preflight20.py target/r20/previous.csv for the exact 430 IDs.
+Sort by SHA-256 of UTF-8 ID, stripe four ways, split into chunks of 60. Use partdown-corpus series.
+Eight pre20-L-BB batches under target/r20. Preserve calibration, session-1, reports and order.ids.
+All 181 prior refusals retained. All 16 over-limit cases recovered (#253). All eight crossed fillets passed.
+Seven spheroids and one tangent-to-axis gained passes with identical exports.
+199/200 geometry controls retained including 27 empty Boolean cases. Audited 6,702 Partdown files.
+412 passed (224 direct v2, zero v3, 188 inferred v2), 16 failed, two timed out. 32 gains, one loss. Do not publish a mixed-build score.
+fillet-rides-a-rod-root-in-a-bowed-wall-34617d97cd82c5a6 lost B1 mass. See README for reproducer.
+Same final STEP. Quiddity 0.7.3 returned mass. 0.7.5 solid_mass(0) returned None. Do not switch marks.
+Three equal-section lofts still fail with changed reasons. Two twisted sweeps still time out.
+OCCT on all 18 misses gave seven passes, three failures and eight timeouts. 16 marks and two further reasons differ.
+113 STEP hashes verified. OCCT timed out on the bowed-wall fillet volume.
+Review the reader regression before full scoring. The preflight check intentionally exits nonzero on lost passes.
+Ledger command in README. Filter by build. 4,787 untouched rows retain 0.2.19 results.
+Public language evidence in PROVENANCE.md and evidence/operations.csv. No changes to translation this run.
+Whole-solid offsets (149) and height-grid slabs (121) still lack public syntax, see PartUp #257 and #258.
+33 sequential drill batches remain excluded. See #259 for unequal closed rims and #264 for spline sweeps.

@@ -1,6 +1,71 @@
 # Partdown conformance
 
-## Provisional score · PartUp 0.2.19
+## PartUp 0.2.20 · targeted retest
+
+**412 of 430 selected cases passed on 28 December 2026.** The selection
+gained 32 passes and lost one against the same IDs on 0.2.19. The regression
+prevented the full run from starting. There is no full-suite score for 0.2.20.
+
+| Selection | Cases | Passed on 0.2.19 | Passed on 0.2.20 |
+| --- | ---: | ---: | ---: |
+| Prior required and allowed refusals | 181 | 181 | 181 |
+| Over-limit fillets ([#253](https://github.com/pzfreo/partup/issues/253)) | 16 | 0 | 16 |
+| Other prior failures | 23 | 0 | 8 |
+| Prior timeouts | 2 | 0 | 0 |
+| Newly translated crossed fillets | 8 | 0 | 8 |
+| Geometry controls, including 27 empty Boolean cases | 200 | 200 | 199 |
+| **Total** | **430** | **381** | **412** |
+
+The judge recorded 215 geometry passes at 1e-7, 192 required refusals,
+five allowed refusals, 16 failures and two timeouts. All 27 empty Boolean
+controls passed. The worker recognised the first diagnostic line while
+retaining all additional lines. The [public-source audit](evidence/operations.csv)
+checked 6,702 case files including siblings. Of the 412 passes, 224
+used direct Partdown 2, 188 used inferred Partdown 2 and none used
+Partdown 3. Ninety required-refusal cases included hints and 19 included
+nearest-edge details. These groups can overlap.
+
+The [ledger](results/provisional.csv) records the build per ID. Filter
+`build` to `0.2.20` for this selection. The other 4,787 rows retain
+their 0.2.19 verdicts, including 764 unsupported cases.
+The selection deliberately concentrates on
+prior misses, so its pass rate cannot estimate the full-suite result.
+
+### What changed
+
+* The compiler now refuses all 16 over-limit fillets as required.
+  The eight [crossed-cylinder fillets](PROVENANCE.md#variable-fillets-on-crossed-cylinders)
+  passed the original judge using the new inferred v2 translation.
+* Seven spheroids and `tangent-to-axis-f8e291e1f4a22a21` now pass.
+  All 15 corresponding STEP exports per case were byte-identical between
+  releases. Three equal-section lofts still failed, changing from a
+  1e-3 result at B17 to a nonfinite volume balance at B3 on unchanged
+  exports. Both twisted sweeps again timed out measuring the centroid.
+* [The bowed-wall fillet](suite/cases/fillet-rides-a-rod-root-in-a-bowed-wall-34617d97cd82c5a6/step-01.part)
+  regressed from a 1e-7 pass to B1 failure. All four STEP exports were
+  identical between releases. On the final export, a standalone call to
+  `quiddity::kernel::read_step(&bytes).unwrap().solid_mass(0)` returned
+  volume 766.195536119126 mm³ and area 547.9077049965721 mm² with 0.7.3
+  and `None` with 0.7.5. This isolates a reader change. It does not
+  establish which geometry checks the export should satisfy.
+
+OCCT 7.8.1 reviewed the same recorded exports for all 18 misses. It
+returned seven passes, three failures at 1e-3 and eight timeouts, including
+a volume timeout for the bowed-wall fillet. Sixteen marks differed.
+The other two were twisted sweeps that timed out on volume with OCCT
+and centroid with Quiddity. The ledger preserves the original verdicts,
+secondary readings and 113 verified STEP hashes.
+
+Reproduce the reader input without running the judge.
+
+~~~sh
+case_dir=suite/cases/fillet-rides-a-rod-root-in-a-bowed-wall-34617d97cd82c5a6
+"$PARTUP" build "$case_dir/step-01.part" -o target/bowed.step
+sha256sum target/bowed.step
+# e588b775585e28663cda420cb2d5b892e102a604e53856219a8c3ac0c8cea2c1
+~~~
+
+## Historical baseline · PartUp 0.2.19
 
 **4,404 of 5,217 Springcraft 3.1.1 cases passed (84.42%).** On 28 December
 2026 the unchanged judge awarded 46 additional passes by required refusal
@@ -9,7 +74,7 @@ The [full run](https://github.com/pzfreo/partdown-conformance/blob/9b1d88b9d6d3b
 scored 4,358 (83.53%). The gain is 0.88 percentage points before rounding.
 Only those 46 cases were rejudged. The other 5,171 verdicts carry forward
 from the same [PartUp build](https://github.com/pzfreo/partup/tree/fa113d9a8fa95248ce3d1e7088039df974921efd).
-The [ledger](results/provisional.csv) counts each ID once.
+The [0.2.19 ledger](https://github.com/pzfreo/partdown-conformance/blob/51bd2823af4e5392a339e3da338f9eb5779a1ecf/results/provisional.csv) counts each ID once.
 
 | Verdict | Full run | Provisional |
 | --- | ---: | ---: |
@@ -66,7 +131,7 @@ the 41 failures and timeouts, OCCT 7.8.1 recorded 15 passes, 19 failures
 and 7 timeouts. Twenty marks differed. Five further cases had the same
 mark with different reasons. Three loft unions failed B17 on Quiddity and
 B3 on OCCT. Both sweep timeouts occurred on centroid with Quiddity and
-volume with OCCT. The ledger retains both readings and export hashes.
+volume with OCCT. The 0.2.19 ledger retains both readings and export hashes.
 
 ## What gets compiled
 
@@ -168,12 +233,12 @@ both what Partdown can express and what PartUp builds correctly. The
 [worker](worker/main.rs) lives in this repository. Each modelling request
 produces a Partdown 2 program with any required siblings and invokes the normal
 `partup build input.part -o output.step` command. The [measurement
-module](worker/measure.rs) uses Quiddity 0.7.3 on that export alone.
+module](worker/measure.rs) uses Quiddity 0.7.5 on that export alone.
 The unmodified Springcraft 3.1.1 runner awards the verdicts.
 
-The full run used [PartUp 0.2.19](https://github.com/pzfreo/partup/tree/fa113d9a8fa95248ce3d1e7088039df974921efd)
+The current run uses [PartUp 0.2.20](https://github.com/pzfreo/partup/tree/659b66d02d796f435bfa0bc09f3dcb47a0fa2a3c)
 with default features (`cargo build --release --locked --bin partup`)
-and [conformance revision 186ef902e](https://github.com/pzfreo/partdown-conformance/tree/186ef902e1d2fc7cd4a226ad00e76a2cd8510ff1).
+and the worker from this revision.
 The [handover](HANDOVER.md) records the executable hashes.
 After preparing the upstream tree and NIST inputs above, set `PARTUP`
 to the absolute path of the compiler executable. Use the `adapter-v2`
@@ -189,7 +254,43 @@ target/release/partdown-corpus run pilot.ids target/record "${flags[@]}"
 target/release/partdown-corpus run pilot.ids target/replay "${flags[@]}" --replay target/record
 ~~~
 
-### Rejudge saved outputs
+### Reproduce the 0.2.20 targeted check
+
+The worker stores all of PartUp’s stderr. Only the first line determines
+refusal or empty Boolean handling. Source, operation, witness and binding
+checks still apply. A later hint cannot turn an unknown error into a pass.
+
+The [selection](results/preflight20.py) starts from the post-replay
+0.2.19 ledger. It takes all 176 required and five allowed refusals, all
+39 failures (including the 16 over-limit fillets), both timeouts, eight
+[new crossed fillets](PROVENANCE.md#variable-fillets-on-crossed-cylinders)
+and 200 geometry passes. Select the first ID per family in SHA-256 order
+until 200 families are represented. Of those controls, 27 recorded empty
+Booleans on 0.2.19.
+
+~~~sh
+git show 51bd2823a:results/provisional.csv > target/previous19.csv
+python3 results/preflight20.py target/previous19.csv > target/preflight.ids
+~~~
+
+Sort these 430 IDs by the SHA-256 digest of each UTF-8 ID without the
+newline. Distribute them round-robin to four workers and split each
+worker’s IDs into batches of 60. Use the release flags above and the
+`series` command below. Each batch gets a fresh calibration.
+Pass the eight completed batch directories after the previous CSV to
+`results/preflight20.py` to audit inputs and compare the pass results. After reviewing the
+recorded misses with OCCT, use the following to merge only the selected
+rows. The check exits nonzero on a changed pass even when recording
+the results.
+
+~~~sh
+python3 results/preflight20.py --record target/previous19.csv target/r20/pre20-?-??
+~~~
+
+### Rejudge historical 0.2.19 saved outputs
+
+Use [revision 51bd2823a](https://github.com/pzfreo/partdown-conformance/tree/51bd2823af4e5392a339e3da338f9eb5779a1ecf)
+with Quiddity 0.7.3 for the following historical replay.
 
 The targeted replay used the original 37 source batches under `target/r19`.
 The `refusals19` rows identify each source batch in `replay_of`. Keep the
@@ -211,7 +312,7 @@ calibration recording. The 89 requests matched byte for byte, including
 43 stock exports and 46 final diagnostics. The judge retained the original
 1e-7 tolerance and 60-second limit. Times describe replay only.
 
-### Reproduce the original full run
+### Reproduce the original 0.2.19 full run
 
 Use one ID per line. The original batch is in `run` except for the
 `refusals19` rows described above.
