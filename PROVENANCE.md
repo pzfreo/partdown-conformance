@@ -361,3 +361,33 @@ remain blocked for lack of evidence. This is no documented prohibition.
 | [Trailing arm](https://github.com/kutaydemir07/car-claude-3d-builds/blob/f5421719ac048b88ebc73fb5f1f0a247845b4f0b/source/41-rear-suspension/trailing_arm.part.txt#L37-L49) | Unused | f5421719ac048b88ebc73fb5f1f0a247845b4f0b | 2026-12-28 | None identified | Three successive rounds followed later by two more. Each call has one radius. |
 | [Cylinder head](https://github.com/kutaydemir07/car-claude-3d-builds/blob/f5421719ac048b88ebc73fb5f1f0a247845b4f0b/source/21-cylinder-head/head.part.txt#L22-L24) | Unused | f5421719ac048b88ebc73fb5f1f0a247845b4f0b | 2026-12-28 | None identified | Two side selectors in separate calls with run_on disabled. This option does not demonstrate a radius list. |
 | [Powertrain head](https://github.com/kutaydemir07/car-claude-3d-builds/blob/f5421719ac048b88ebc73fb5f1f0a247845b4f0b/source/20-31-powertrain/head.part.txt#L22-L24) | Unused | f5421719ac048b88ebc73fb5f1f0a247845b4f0b | 2026-12-28 | None identified | Byte-identical to the cylinder head above. Counted as one observation across both paths. |
+
+## Spline stations and sweep bends
+
+Reviewed 2026-12-28 UTC. The [T-318C-2 assembly](https://github.com/sin1n24/electronic-parts-3d/blob/0fee7c164ecd31a71e9be9abd49c2e4e4d85cea1/ソース/t318c2.asm.txt#L9-L19)
+by sin1’s studio ([CC BY 4.0](https://github.com/sin1n24/electronic-parts-3d/blob/0fee7c164ecd31a71e9be9abd49c2e4e4d85cea1/LICENSE)) fixes both leads to the frame.
+The [published STEP](https://github.com/sin1n24/electronic-parts-3d/blob/0fee7c164ecd31a71e9be9abd49c2e4e4d85cea1/STEP/t318c2.step) at the same revision has SHA-256
+`bb8104756879cd9324482fea74b41e6786f46ad7b1f11adea6db4a9b9e13b03c`.
+The source filenames, end centres and 0.7 mm diameters identify the two
+parts. Only measurements are recorded here.
+
+| Partdown | Published STEP | Commit | Access date | Licence | Observation and limits |
+| --- | --- | --- | --- | --- | --- |
+| [Red lead](https://github.com/sin1n24/electronic-parts-3d/blob/0fee7c164ecd31a71e9be9abd49c2e4e4d85cea1/ソース/fan_wire_r.part.txt#L7) | [Assembly](https://github.com/sin1n24/electronic-parts-3d/blob/0fee7c164ecd31a71e9be9abd49c2e4e4d85cea1/STEP/t318c2.step) | 0fee7c164ecd31a71e9be9abd49c2e4e4d85cea1 | 2026-12-28 | CC BY 4.0 | v2 tube along a five-point spline. Longitudinal STEP curves #9557, #9563, #9571. All five stations agree. |
+| [Black lead](https://github.com/sin1n24/electronic-parts-3d/blob/0fee7c164ecd31a71e9be9abd49c2e4e4d85cea1/ソース/fan_wire_k.part.txt#L7) | [Assembly](https://github.com/sin1n24/electronic-parts-3d/blob/0fee7c164ecd31a71e9be9abd49c2e4e4d85cea1/STEP/t318c2.step) | 0fee7c164ecd31a71e9be9abd49c2e4e4d85cea1 | 2026-12-28 | CC BY 4.0 | v2 tube along a five-point spline. Longitudinal STEP curves #9872, #9878, #9886. All five stations agree. |
+| [Boiler pipes](https://github.com/jscott3201/kelva-bms/blob/7e996fbf1d4f815feb42efe3a4c5a8b6c3e9d5ba/web/part-kit/water/parts/boiler_pipes.part.txt#L7-L17) | Unused | 7e996fbf1d4f815feb42efe3a4c5a8b6c3e9d5ba | 2026-12-28 | MIT or Apache-2.0 | 4 v2 sweeps use point lists with a single zero bend. No per-corner radius list. |
+| [Tower pipe](https://github.com/jscott3201/kelva-bms/blob/7e996fbf1d4f815feb42efe3a4c5a8b6c3e9d5ba/web/part-kit/cooling/parts/tower_water_pipe.part.txt#L7-L13) | Unused | 7e996fbf1d4f815feb42efe3a4c5a8b6c3e9d5ba | 2026-12-28 | MIT or Apache-2.0 | 3 v2 sweeps use point lists with a single zero bend. No per-corner radius list. |
+| [Pressure tubes](https://github.com/jscott3201/kelva-bms/blob/7e996fbf1d4f815feb42efe3a4c5a8b6c3e9d5ba/web/part-kit/water/parts/water_pressure_tubes.part.txt#L7-L9) | Unused | 7e996fbf1d4f815feb42efe3a4c5a8b6c3e9d5ba | 2026-12-28 | MIT or Apache-2.0 | 2 v2 sweeps use point lists with a single zero bend. No per-corner radius list. |
+
+Each lead has three degree-seven longitudinal curves with 29 poles.
+The knot multiplicities (8, 7, 7, 7, 8) place the span endpoints at
+zero-based pole indices 0, 7, 14, 21 and 28. At each index, averaging the
+three positions recovers the corresponding source point within 6 × 10⁻¹⁵ mm.
+Each position is 0.35 mm from that source point within 2 × 10⁻¹⁵ mm.
+The interior points therefore act as interpolation sites in these examples.
+The STEP degree describes the exported boundaries. Neither the degree of
+the underlying spine nor a general knot rule follows from these observations.
+
+The [35 cubic paths and 19 unequal-bend requests](evidence/discovery/dec26/sweeps/README.md)
+still need faithful inputs. Treating controls as interpolation sites or
+sampling each bend into a polyline would change the requested geometry.

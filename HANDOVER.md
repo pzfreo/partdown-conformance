@@ -21,7 +21,7 @@ All 16 fillet-over-limit required refusals regressed. Verified direct builds and
 Filed PartUp #253 for all 16 over-limit fillets. Historical #149, #200 and #206 are closed.
 OCCT 7.8.1 on 41 misses yielded 15 passes, 19 failures and seven timeouts. 20 marks and five more reasons differ.
 Rebuild with python3 results/public_syntax.py full target/r19/previous.csv 0.2.19 target/r19/full19-?-??
-Default check-inputs suite matched. Updated the stale drill example to use sibling cuts. Verification deferred by request.
+Drill fix verified offline. 33 one-call files matched, 2,919 ordered tools checked. No scoring credit.
 28 Dec public design review separate from Springcraft. See PROVENANCE.md. No compiler or score changes.
 PartUp #211–231 plus 11 existing threads. Recheck reported examples on a future named build.
 PartUp #235 tracks mirrored sketches and #236 requests a warning for disjoint cuts. No Springcraft changes.
@@ -30,3 +30,7 @@ On 0.2.15 both readers found 12 mirrored placements on left, back and bottom. Se
 Reopened #32 for joined sketch side names. See PROVENANCE.md for the inferred form and isolated control.
 Public follow-up in PROVENANCE.md. Offset (149) and slab (121) still lack evidence. No score change.
 Four public v3 files show separate scalar fillets. No simultaneous per-edge radius mapping for 41 IDs. See PROVENANCE.md.
+No judge rerun by request. The hashes above describe the scored run, before the worker refusal update.
+46 unsupported candidates in the recorded diagnostics. 17 offsets, 8 drafts, 8 moves, 5 variable fillets, 5 two-distance chamfers, 3 self-crossings.
+See Springcraft doc/api.md lines 1266–1341. Only the original judge can award B18. Rebuild the worker before any authorized replay.
+Public STEP follow-up confirms interpolation at ten wire stations. Cubic paths (35) and unequal bends (19) remain blocked.

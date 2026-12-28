@@ -652,17 +652,70 @@ fn invalid_loop(reason: &str) -> bool {
     if reason == "kernel: invalid input: a profile loop encloses no area" {
         return true;
     }
-    let Some((segments, point)) = reason
-        .strip_prefix("kernel: invalid input: profile segments curve_")
-        .and_then(|s| s.strip_suffix(')'))
+    let index = |s: &str| s.bytes().all(|b| b.is_ascii_digit()) && s.parse::<usize>().is_ok();
+    let Some(body) = reason.strip_prefix("kernel: invalid input: profile ")
+        .and_then(|s| s.strip_suffix(')')) else { return false };
+    let point = if let Some((segments, point)) = body.strip_prefix("segments curve_")
         .and_then(|s| s.split_once(" meet at ("))
-    else {
+    {
+        let Some((a, b)) = segments.split_once(" and curve_") else { return false };
+        if !index(a) || !index(b) { return false }
+        point
+    } else if let Some((a, point)) = body.strip_prefix("segment curve_")
+        .and_then(|s| s.split_once(" meets itself at ("))
+    {
+        if !index(a) { return false }
+        point
+    } else {
         return false;
     };
-    let Some((a, b)) = segments.split_once(" and curve_") else { return false };
     let Some((x, y)) = point.split_once(", ") else { return false };
-    [a, b].iter().all(|s| s.bytes().all(|b| b.is_ascii_digit()) && s.parse::<usize>().is_ok())
-        && [x, y].iter().all(|v| v.parse::<f64>().is_ok_and(f64::is_finite))
+    [x, y].iter().all(|v| v.parse::<f64>().is_ok_and(f64::is_finite))
+}
+
+// Match the emitted final operation. A stock feature or a sibling can fail
+// with the same message, and must not answer for the requested edit.
+fn final_binding(source: &Source, msg: &str, reason: &str, operation: &str) -> Option<String> {
+    let mut doc = Document::default();
+    let name = source.write(&mut doc, &mut None).ok()?;
+    let text = doc.finish();
+    let prefix = format!("{name} = {operation}(");
+    let (index, line) = text.lines().enumerate()
+        .find(|(_, line)| line.trim_start().starts_with(&prefix))?;
+    let column = line.len() - line.trim_start().len() + 1;
+    (msg == format!("{}:{column}: {reason}", index + 1)).then_some(name)
+}
+
+// Springcraft doc/api.md "Refusals": invalid input, failed modelling and
+// unavailable operations are distinct. The judge decides whether refusal
+// is allowed. Never consult a case ID, its expected result or its score.
+fn located_edit_refusal(source: &Source, msg: &str, raw: &str) -> Option<Refusal> {
+    let Source::Edit(_, edit) = source else { return None };
+    let reason = raw.strip_prefix("kernel: ").unwrap_or(raw);
+    let operation = match (edit.act, reason) {
+        (Act::Draft, "expected a nonzero draft angle below 90 degrees")
+            if edit.size.is_finite() && edit.size.abs() > std::f64::consts::FRAC_PI_2 => "draft",
+        (Act::OffsetFaces, "invalid input: faces moved through each other: nothing of the solid is left"
+            | "invalid input: a face moved past the face it meets") => "offset",
+        (Act::ChamferTwo, "invalid input: a blend that takes a whole face") => "chamfer",
+        (Act::FilletVariable, "invalid input: a variable blend whose contact lines leave its faces") => "fillet",
+        (Act::OffsetFaces, _) if reason.contains(": no trimmed face at [") => {
+            let name = final_binding(source, msg, raw, "offset")?;
+            return edit.points.iter().any(|p| reason == format!("{name}: no trimmed face at {p:?}"))
+                .then(|| Refusal::invalid(msg));
+        }
+        (Act::MoveFaces, "invalid result: a moved edge runs backwards: a face turns inside out") => {
+            final_binding(source, msg, raw, "move")?;
+            return Some(Refusal::failed(msg));
+        }
+        (Act::Fillet, "fillet consumes support") => {
+            final_binding(source, msg, raw, "fillet")?;
+            return Some(Refusal::failed(msg));
+        }
+        _ => return None,
+    };
+    final_binding(source, msg, raw, operation)?;
+    Some(Refusal::invalid(msg))
 }
 
 fn refusal(source: &Source, file: &Path, error: &str) -> R<Export> {
@@ -801,25 +854,8 @@ fn refusal(source: &Source, file: &Path, error: &str) -> R<Export> {
         if matches!(source, Source::Import(_)) && rejected_step(specific) {
             return Err(Refusal::failed(msg));
         }
-        // This is a modelling failure, not a parser or capability diagnostic.
-        // A prior fillet in the same program must not answer for the final edit.
-        if specific == "kernel: fillet consumes support"
-            && let Source::Edit(_, edit) = source
-            && edit.act == Act::Fillet
-        {
-            let mut document = Document::default();
-            if let Ok(binding) = source.write(&mut document, &mut None) {
-                let text = document.finish();
-                let prefix = format!("{binding} = fillet(");
-                if let Some((index, line)) = text.lines().enumerate()
-                    .find(|(_, s)| s.trim_start().starts_with(&prefix))
-                {
-                    let column = line.len() - line.trim_start().len() + 1;
-                    if msg == format!("{}:{column}: {raw_specific}", index + 1) {
-                        return Err(Refusal::failed(msg));
-                    }
-                }
-            }
+        if let Some(rejection) = located_edit_refusal(source, msg, raw_specific) {
+            return Err(rejection);
         }
         let invalid = match source {
             Source::Make(Primitive::Revolve { .. }) =>
@@ -1365,12 +1401,15 @@ mod tests {
             height: 3.,
         });
         let meeting = "kernel: invalid input: profile segments curve_0 and curve_12 meet at (1, -0.5)";
-        for message in [meeting, "kernel: invalid input: a profile loop encloses no area"] {
+        let crossing = "invalid input: profile segment curve_0 meets itself at (-0.000000, 3.25)";
+        for message in [meeting, crossing, "kernel: invalid input: a profile loop encloses no area"] {
             assert_eq!(located_kind(&src, message), Kind::Invalid);
             assert_eq!(located_kind(&Source::Import("input.step".into()), message), Kind::Unsupported);
             assert_eq!(located_kind(&src, &message.replace("invalid input", "unsupported")), Kind::Unsupported);
             assert_eq!(located_kind(&src, &format!("{message} extra")), Kind::Unsupported);
         }
+        assert_eq!(located_kind(&src, &crossing.replace("3.25", "inf")), Kind::Unsupported);
+        assert_eq!(located_kind(&src, &crossing.replace("curve_0", "curve_-1")), Kind::Unsupported);
         assert_eq!(located_kind(&src, &meeting.replace("-0.5", "NaN")), Kind::Unsupported);
         assert_eq!(located_kind(&src, &meeting.replace("curve_0", "line_0")), Kind::Unsupported);
     }
@@ -1515,6 +1554,67 @@ mod tests {
                 .unwrap();
             assert_eq!(error.kind, expected);
         }
+    }
+
+    #[cfg(feature = "adapter-v2")]
+    #[test]
+    fn located_edit_errors_require_the_final_operation_and_its_arguments() {
+        let stock = Primitive::Box {
+            frame: Frame::at([0.; 3]),
+            size: [4., 5., 6.],
+        }.stand_in().unwrap();
+        let edit = |act, size| {
+            let mut f = Feature {
+                act, size, points: vec![[2., 2., 6.]], radii: vec![], pull: None, matrix: None,
+            };
+            match act {
+                Act::Draft => f.pull = Some(([0.; 3], [0., 0., 1.])),
+                Act::MoveFaces => f.matrix = Some([
+                    [1., 0., 0., 0.], [0., 1., 0., 0.], [0., 0., 1., -7.],
+                ]),
+                Act::FilletVariable | Act::ChamferTwo => {
+                    f.points = vec![[4., 5., 3.], [4., 5., 0.]];
+                    f.radii = vec![7.];
+                }
+                _ => {}
+            }
+            Source::Edit(Rc::new(Source::Make(stock.clone())), f)
+        };
+        let kind = |source: &Source, message: &str| {
+            refusal(source, Path::new("input.part"), message).err().unwrap().kind
+        };
+        let draft = "expected a nonzero draft angle below 90 degrees";
+        let miss = "solid1: no trimmed face at [2.0, 2.0, 6.0]";
+        for (act, size, reason, expected) in [
+            (Act::Draft, 1.7, draft, Kind::Invalid),
+            (Act::MoveFaces, 0., "invalid result: a moved edge runs backwards: a face turns inside out", Kind::Failed),
+            (Act::OffsetFaces, -7., "invalid input: faces moved through each other: nothing of the solid is left", Kind::Invalid),
+            (Act::OffsetFaces, 7., "invalid input: a face moved past the face it meets", Kind::Invalid),
+            (Act::OffsetFaces, 1., miss, Kind::Invalid),
+            (Act::ChamferTwo, 1., "invalid input: a blend that takes a whole face", Kind::Invalid),
+            (Act::FilletVariable, 1., "invalid input: a variable blend whose contact lines leave its faces", Kind::Invalid),
+        ] {
+            let source = edit(act, size);
+            let line = if act == Act::Draft { 8 } else { 7 };
+            let message = format!("error: input.part:{line}:3: {reason}");
+            assert_eq!(kind(&source, &message), expected, "{message}");
+            for wrong in [
+                message.replace("input.part", "other.part"),
+                message.replace(":3:", ":4:"),
+                message.replace(&format!(":{line}:"), ":6:"),
+                format!("{message} extra"),
+                format!("error: input.part:{line}:3: unsupported: {reason}"),
+            ] {
+                assert_eq!(kind(&source, &wrong), Kind::Unsupported, "{wrong}");
+            }
+        }
+        let offset = edit(Act::OffsetFaces, 1.);
+        for wrong in [miss.replace("solid1", "solid0"), miss.replace("6.0", "6.5")] {
+            assert_eq!(located_kind(&offset, &wrong), Kind::Unsupported);
+        }
+        assert_eq!(located_kind(&edit(Act::MoveFaces, 0.), miss), Kind::Unsupported);
+        let angle = format!("error: input.part:8:3: {draft}");
+        assert_eq!(kind(&edit(Act::Draft, 0.5), &angle), Kind::Unsupported);
     }
 
     #[test]
