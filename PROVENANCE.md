@@ -420,3 +420,69 @@ The [transform inputs](evidence/discovery/syntax-audit/paths-and-matrices.md#mat
 need an independent transformed operand. Neither a standalone reflected
 body nor a general linear map is demonstrated. Five mirror cases and
 30 affine cases remain blocked by missing public evidence.
+
+## Whole solids and selected faces
+
+On 2026-12-28 UTC a GitHub code search for Partdown in public designs
+covered offset and join, slab and knots, skin and side, thickening,
+fillet radii and run_on, chamfer distances, sewing and sweep controls.
+The discovery sample included neighbouring files in selected trees.
+After deduplication by Git blob, 1,300 v2 and 969 v3 files passed the
+version screen. A word followed by an opening parenthesis outside quoted
+strings and line comments gave 333 offset, 273 slab, 269 chamfer, 264
+fillet, 12 skin and seven sew candidates. These are search leads only.
+The sample is incomplete and overlaps earlier searches. Only the pinned
+observations below support the conclusions. No STEP inference was needed.
+
+| Partdown | Published STEP | Commit | Access date | Licence | Observation and limits |
+| --- | --- | --- | --- | --- | --- |
+| [Jump ship bow](https://github.com/makesgamessteve-hash/fukuruma/blob/6cf0c2ec1e69ed5b12c3cc88ac01a1782bb7e509/tools/models/jump_ship/bow.part.txt#L31-L41) | Unused | 6cf0c2ec1e69ed5b12c3cc88ac01a1782bb7e509 | 2026-12-28 | Steve, [CC BY 4.0 for art](https://github.com/makesgamessteve-hash/fukuruma/blob/6cf0c2ec1e69ed5b12c3cc88ac01a1782bb7e509/LICENSE-ASSETS.md) | Six v2 offsets name individual wedge sides and a limiting sketch with `within`. Three also supply `down`. No complete solid operand or rolling join is shown. |
+| [Car seat](https://github.com/Mineru98/virtual-new-years/blob/11a25882f6764981d06813f6714b306a842161f6/assets-src/3d-builds/car/seat.part.txt#L8-L10) | Unused | 11a25882f6764981d06813f6714b306a842161f6 | 2026-12-28 | None identified | Two v3 slabs inside sculpt have scalar depths. The turned backrest also has blend and round dimensions. No height coefficients, knots or independent floor appear. |
+| [Balloon panel](https://github.com/Mineru98/virtual-new-years/blob/11a25882f6764981d06813f6714b306a842161f6/assets-src/3d-builds/balloon/gore.part.txt#L8-L9) | Unused | 11a25882f6764981d06813f6714b306a842161f6 | 2026-12-28 | None identified | A v3 skin names a grid of seam points, thickness and an inside side. The input gives no face on existing stock. The surface law and wall geometry remain unverified. |
+| [Capsule panel](https://github.com/lvjp/3d-prints/blob/9c8448045fbb150b336e3ab24a8428342302f965/capsule-holder/source/panneau.part.txt#L129-L132) and [size](https://github.com/lvjp/3d-prints/blob/9c8448045fbb150b336e3ab24a8428342302f965/capsule-holder/source/panneau.part.txt#L36) | Unused | 9c8448045fbb150b336e3ab24a8428342302f965 | 2026-12-28 | None identified | One v3 fillet adds three proximity selections, supplies one length and sets `run_on` false. No radius assignment per selection. |
+| [Round insert](https://github.com/SaieshwarTech/eeg-speech-headband/blob/3b051702e88e1613014937df90c16f68327d72cc/hardware/cad/round_insert.part#L7-L11) | Unused | 3b051702e88e1613014937df90c16f68327d72cc | 2026-12-28 | MIT | The inner comma separates inputs to a minimum. The v3 fillet receives one computed radius. |
+| [Display frame](https://github.com/mithro/esp32-to-lcd/blob/452694e125676c72edb9eaf8a12220299e12e379/frame/source/front.part.txt#L59-L64) | Unused | 452694e125676c72edb9eaf8a12220299e12e379 | 2026-12-28 | Apache-2.0 | A v3 chamfer uses the difference of two dimensions plus clearance, divided by two. Each selected screw seat receives the same size. |
+
+### Which inputs would benefit
+
+At ledger ec04bb078 the current writer can express the **initial stock**
+for 389 distinct blocked feature IDs. The audit checks the command register
+on each generated file including siblings. It does not build the stock,
+translate the missing edit or invoke the judge.
+
+* [Solid growth](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/doc/api.md#offset) has the largest reach. 129 IDs
+  need one operation and 20 need two successive operations, 169 calls in
+  all. All distances are positive. There are no face selectors. Even a
+  simultaneous shift of all six planes of a box leaves sharp intersections.
+  The required dilation has cylindrical edges and spherical corners.
+* Of 36 [face layers](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/doc/api.md#thicken), 19 outward and 14 inward
+  requests name one face. Two outward and one inward name two faces.
+  A public example returning only the swept layer of a selected face
+  would therefore address the input form of 33 IDs before considering joins.
+* All 41 per-edge fillets (two to nine points) and 25 per-edge chamfers
+  (three points) specify unequal values within each call. Five of each
+  require refusal. None reduces to the single-radius case. One fillet
+  occurs in a chain and would be missed by reading only the feature field.
+* The other 138 IDs need G2 (28), conic (27), a face pair (24), setback
+  (20), setback with G2 (20), variable radius (14) or face motion (5).
+  These counts are disjoint. The [121 slab cases](evidence/discovery/dec26/slabs/README.md)
+  need new stock syntax and are outside the 389.
+
+Reproduce the input check from the repository root with the 3.1.1
+checkout. This reads the current ledger so counts can change after gains.
+
+```sh
+python3 - <<'PY' | cargo run --release --locked --features adapter-v2 --example feature_inputs
+import csv
+with open('results/provisional.csv') as ledger:
+    for row in csv.DictReader(ledger):
+        op = row['blocked']
+        if op.startswith('fillet_') or op in ('offset', 'thicken', 'chamfer_distances', 'move_faces'):
+            print(row['id'], op)
+PY
+```
+
+All five reviewed operations remain B. Reopen on a public whole-solid
+offset with rounded joins, a coefficient slab with a separate floor, a
+selected-face layer without its stock, or one finish accepting a length
+per selection. The counts measure opportunity only.

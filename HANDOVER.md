@@ -18,7 +18,7 @@ Full run complete 28 December 2026. All 88 batches verified. Return to targeted 
 Audited 139,273 recorded files including siblings. All 37 constructs sourced. No extensions.
 Two twisted sweep gains and one new centroid timeout. Both current timeouts differ in reason from OCCT.
 All 16 fillet-over-limit required refusals regressed. Verified direct builds and negative remaining width. See README.
-Filed PartUp #253 for all 16 over-limit fillets. Historical #149, #200 and #206 are closed.
+PartUp #253 closed via #254 (dcb88c25). Recheck 16 on next authorised build. #149, #200 and #206 closed.
 OCCT 7.8.1 on 41 misses yielded 15 passes, 19 failures and seven timeouts. 20 marks and five more reasons differ.
 Rebuild with python3 results/public_syntax.py full target/r19/previous.csv 0.2.19 target/r19/full19-?-??
 Drill fix verified offline. 33 one-call files matched, 2,919 ordered tools checked. No scoring credit.
@@ -28,8 +28,8 @@ PartUp #235 tracks mirrored sketches and #236 requests a warning for disjoint cu
 On 0.2.19 all 36 off-centre checks passed with PARTUP set and cargo test --release --locked --features adapter-v2 --test face_frames -- --ignored.
 On 0.2.15 both readers found 12 mirrored placements on left, back and bottom. See PROVENANCE.md.
 Reopened #32 for joined sketch side names. See PROVENANCE.md for the inferred form and isolated control.
-Public follow-up in PROVENANCE.md. Offset (149) and slab (121) still lack evidence. No score change.
-Four public v3 files show separate scalar fillets. No simultaneous per-edge radius mapping for 41 IDs. See PROVENANCE.md.
+PROVENANCE.md covers 389 blocked edits with stock syntax checked offline. Offset (149) and slab (121) still lack evidence.
+All 66 per-edge finishes need unequal sizes. 33 of 36 layers need one face. See examples/feature_inputs.rs.
 Targeted replay only on 28 Dec. All 46 B18 candidates gained required refusals. No regressions. See results/refusals19.json.gz.
 Provisional 4,404/5,217 (84.42%). Direct v2 1,691, v3 0, inferred v2 2,713. Unsupported 772, failed 39, timeout 2.
 5,171 unchanged. Ledger at 9b1d88b9d before replay. See README for rejudge and 37 original batches. No new full run.
