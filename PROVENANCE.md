@@ -983,3 +983,40 @@ name without changing a coordinate. All 23 STEP exports matched the
 recordings byte for byte. The approved writer favours the original owner.
 Acceptance of the finish name is an implementation observation. Keep
 this distinction when interpreting the historical ledger.
+
+## Simultaneous face offsets
+
+Reviewed 2026-12-28 UTC independently of PartUp. Keep all 27 as inferred.
+Both [original](https://github.com/theironchef/cads-last-stand/blob/7a4fc3751108b6547c5e79e22d29c541335f2fc1/adapters/threedbuilds.py#L495-L509)
+and [revised](https://github.com/theironchef/cads-last-stand/blob/991c9b938d33daaee744dc50830ba0e5154194c9/adapters/threedbuilds.py#L492-L510)
+versions of the Apache-2.0 v2 writer select one face for offset. Shell,
+draft, move and delete join picks with +. A vector translation cannot
+replace a common scalar distance along different face normals.
+
+GitHub code searches included partdown with offset, near, within and
+faces, filenames part.txt, extensions part and partdown, and writer
+names do_offset_face and threedbuilds. Screened 128 public design files
+and 46 older revisions, 166 distinct Git blobs across 22 repositories.
+After stripping comments and strings, split arguments by nesting depth.
+Of 1,895 v2 and 254 v3 offset calls, 142 and 18 respectively had + at
+the outer level of argument one. None combined near picks. Prior
+revisions of Aprilia files dominate these counts. This is a sample.
+
+| Design | Published STEP | Revision | Access UTC | Licence | Observation and limits |
+| --- | --- | --- | --- | --- | --- |
+| [Breather seal](https://github.com/rjbarbour/aprilia-450/blob/49d116f6f936ff28f05a27ac6d7e150a6590200d/model/source/breather_seal.part.txt#L10-L14) | Unused | 49d116f6f936ff28f05a27ac6d7e150a6590200d | 2026-12-28 | None identified | v2 + combines sketch regions. |
+| [Year plate](https://github.com/phil-schneider/3d-models/blob/076cac79fad482c5c97ebf636bc10b8eb854caa7/silvesterbrille-wechseljahr/cad/partdown/year_2027.part.txt#L13-L16) | Unused | 076cac79fad482c5c97ebf636bc10b8eb854caa7 | 2026-12-28 | None identified | v3 by belongs to nested moves of lettering. |
+| [Front cover](https://github.com/jastill/WallVentForXToolS3/blob/d503e55dd004b9a9119f366b48c21598c8b4c9d1/design/project/cover.part.txt#L9-L20) | [Cover](https://github.com/jastill/WallVentForXToolS3/blob/d503e55dd004b9a9119f366b48c21598c8b4c9d1/step/front-cover.step) | d503e55dd004b9a9119f366b48c21598c8b4c9d1 | 2026-12-28 | None identified | v3 shell joins two original side selectors after a chamfer. |
+
+Cover STEP SHA-256 `fbc9561407dfd7fa8c12c762b20a3dfbf27a32642722ea0a2af17c26145155bd`.
+The two selected polygon edges lie at z = −110 and y = −5.4 mm.
+Faces #546 and #587 there have U-shaped trims, with side vertices at
+|x| = 75.4 and 72.4 mm. Both openings retain the specified 3 mm wall.
+This corroborates grouping for shell only.
+
+The [recording test](tests/feature_faces.rs) checks the original 0.2.20
+archive against the seed-1 requests, including each rigidly moved copy.
+All 159 calls preserved all 740 ordered picks and signed distances.
+Five offset-faces, six shrink-chamfered-boxes and sixteen faces-past-closing
+IDs require two to ten faces, with 21 inward and six outward edits.
+This verifies translation fidelity independently of public syntax status.

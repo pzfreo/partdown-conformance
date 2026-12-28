@@ -314,3 +314,86 @@ impl Controls {
         ctl
     }
 }
+
+// Check the frozen run against the original requests without using our
+// serializer as an oracle. This tests fidelity, not language provenance.
+#[test]
+#[ignore = "requires the archived PartUp 0.2.20 full run"]
+fn simultaneous_offset_recordings() {
+    use brep_conformance::generate::{Act, cases};
+    use std::collections::BTreeMap;
+    let mut requests = BTreeMap::new();
+    for case in cases(1) {
+        if let Some(f) = case.feature
+            && f.act == Act::OffsetFaces
+            && f.points.len() > 1
+        {
+            let moved = f.moved(&case.motion);
+            requests.insert(case.id, (f, moved));
+        }
+    }
+    assert_eq!(requests.len(), 27);
+    let mut calls = 0;
+    let mut points = 0;
+    for lane in 0..4 {
+        for batch in 0..22 {
+            let path = PathBuf::from(format!("target/r20/full20-{lane}-{batch:02}"));
+            let order = fs::read_to_string(path.join("order.ids")).unwrap();
+            // A timed-out case can cause the judge to restart the worker.
+            let sessions: Vec<_> = fs::read_dir(path.join("session-1"))
+                .unwrap()
+                .map(|dir| dir.unwrap().path())
+                .collect();
+            for (index, id) in order.lines().enumerate() {
+                let Some((original, moved)) = requests.remove(id) else {
+                    continue;
+                };
+                let mut transformed = 0;
+                let mut original_count = 0;
+                let mut dirs = sessions
+                    .iter()
+                    .map(|s| s.join(format!("{index:05}")))
+                    .filter(|d| d.is_dir());
+                let root = dirs.next().expect("missing case recording");
+                assert!(dirs.next().is_none(), "duplicate case recording for {id}");
+                for dir in fs::read_dir(root).unwrap() {
+                    let input = dir.unwrap().path().join("input.part");
+                    let src = fs::read_to_string(&input).unwrap();
+                    for line in src.lines().filter(|s| s.contains(" = offset(")) {
+                        let args = line
+                            .trim()
+                            .strip_prefix("solid1 = offset(")
+                            .unwrap()
+                            .strip_suffix(')')
+                            .unwrap();
+                        let (faces, distance) = args.split_once(", by: ").unwrap();
+                        assert_eq!(distance.parse::<f64>().unwrap(), original.size, "{id}");
+                        let picks: Vec<[f64; 3]> = faces
+                            .split(" + ")
+                            .map(|term| {
+                                let coords = term
+                                    .strip_prefix("solid0.near(")
+                                    .unwrap()
+                                    .strip_suffix(')')
+                                    .unwrap();
+                                serde_json::from_str(coords).unwrap()
+                            })
+                            .collect();
+                        if picks == original.points {
+                            original_count += 1
+                        } else {
+                            assert_eq!(picks, moved.points, "{}", input.display());
+                            transformed += 1;
+                        }
+                        calls += 1;
+                        points += picks.len();
+                    }
+                }
+                assert!(original_count > 0, "{id}");
+                assert_eq!(transformed, 1, "{id}");
+            }
+        }
+    }
+    assert!(requests.is_empty());
+    assert_eq!((calls, points), (159, 740));
+}
