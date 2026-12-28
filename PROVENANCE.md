@@ -486,3 +486,77 @@ All five reviewed operations remain B. Reopen on a public whole-solid
 offset with rounded joins, a coefficient slab with a separate floor, a
 selected-face layer without its stock, or one finish accepting a length
 per selection. The counts measure opportunity only.
+
+## Cam offsets and bicubic grids
+
+GitHub search on 2026-12-28 UTC included `filename:part.txt` and
+`extension:part`, with second pages for offset, skin, slab, shell and sew.
+Other terms included envelope, grow, dilate, Minkowski, heightmap, terrain,
+knots, Bézier (ASCII), bicubic, Bernstein, freeform and control points.
+This is a sample. Search results changed during pagination. The focused
+screen of 462 distinct Git blobs (215 v2 and 247 v3) included 203 absent
+from the preceding 2,269-file screen. It yielded 380 offset, 177 slab,
+63 skin and six sew call candidates after excluding strings and comments.
+
+### Offset operands
+
+Of the 380 offsets, 352 occurred within sketch braces. Of the remaining
+28, six named wedge sides in the [jump ship bow](#whole-solids-and-selected-faces).
+The other 22 take profile expressions, including nested offsets. Nesting
+two profile offsets does not establish successive growth of a solid.
+The cam pair below checks the effect of a signed offset inside a sketch
+attached to **an existing solid face**, where context is easy to misread.
+
+| Partdown | Published STEP | Commit | Access date | Licence | Observation and limits |
+| --- | --- | --- | --- | --- | --- |
+| [boriskozak · blush.part.txt](https://github.com/boriskozak/catnapster/blob/32bac18a8776cd457a771552d98be048abc8db43/design/blush.part.txt#L8-L9) | Unused | 32bac18a8776cd457a771552d98be048abc8db43 | 2026-12-28 | None identified for this path | 4 outside sketch braces. Polygon inputs. |
+| [boriskozak · head.part.txt](https://github.com/boriskozak/catnapster/blob/32bac18a8776cd457a771552d98be048abc8db43/design/head.part.txt#L41-L42) | Unused | 32bac18a8776cd457a771552d98be048abc8db43 | 2026-12-28 | None identified for this path | 4 outside sketch braces. Polygon inputs. |
+| [fl0wb0b · halter.part.txt](https://github.com/fl0wb0b/stl-sammlung/blob/bf0957722311f39aa012db6ef499c05d43b260c6/cerbo-gx-wandhalter/quellen/halter.part.txt#L33) | Unused | bf0957722311f39aa012db6ef499c05d43b260c6 | 2026-12-28 | None identified for this path | 1 outside sketch braces. Polygon input. |
+| [kutaydemir07 · bell.part.txt](https://github.com/kutaydemir07/car-claude-3d-builds/blob/f5421719ac048b88ebc73fb5f1f0a247845b4f0b/source/20-31-powertrain/bell.part.txt#L11) | Unused | f5421719ac048b88ebc73fb5f1f0a247845b4f0b | 2026-12-28 | None identified for this path | 1 outside sketch braces. Slot input. |
+| [kutaydemir07 · case.part.txt](https://github.com/kutaydemir07/car-claude-3d-builds/blob/f5421719ac048b88ebc73fb5f1f0a247845b4f0b/source/20-31-powertrain/case.part.txt#L12) | Unused | f5421719ac048b88ebc73fb5f1f0a247845b4f0b | 2026-12-28 | None identified for this path | 1 outside sketch braces. Slot input. |
+| [kutaydemir07 · gasket_front.part.txt](https://github.com/kutaydemir07/car-claude-3d-builds/blob/f5421719ac048b88ebc73fb5f1f0a247845b4f0b/source/20-31-powertrain/gasket_front.part.txt#L9) | Unused | f5421719ac048b88ebc73fb5f1f0a247845b4f0b | 2026-12-28 | None identified for this path | 1 outside sketch braces. Slot input. |
+| [kutaydemir07 · gasket_rear.part.txt](https://github.com/kutaydemir07/car-claude-3d-builds/blob/f5421719ac048b88ebc73fb5f1f0a247845b4f0b/source/20-31-powertrain/gasket_rear.part.txt#L9) | Unused | f5421719ac048b88ebc73fb5f1f0a247845b4f0b | 2026-12-28 | None identified for this path | 1 outside sketch braces. Slot input. |
+| [kutaydemir07 · rear_cover.part.txt](https://github.com/kutaydemir07/car-claude-3d-builds/blob/f5421719ac048b88ebc73fb5f1f0a247845b4f0b/source/20-31-powertrain/rear_cover.part.txt#L11) | Unused | f5421719ac048b88ebc73fb5f1f0a247845b4f0b | 2026-12-28 | None identified for this path | 1 outside sketch braces. Slot input. |
+| [rjbarbour · case_left.part.txt](https://github.com/rjbarbour/aprilia-450/blob/49d116f6f936ff28f05a27ac6d7e150a6590200d/model/source/case_left.part.txt#L40-L42) | Unused | 49d116f6f936ff28f05a27ac6d7e150a6590200d | 2026-12-28 | None identified for this path | 4 outside sketch braces. Nested offsets on circular profile combinations. |
+| [rjbarbour · case_right.part.txt](https://github.com/rjbarbour/aprilia-450/blob/49d116f6f936ff28f05a27ac6d7e150a6590200d/model/source/case_right.part.txt#L40-L42) | Unused | 49d116f6f936ff28f05a27ac6d7e150a6590200d | 2026-12-28 | None identified for this path | 4 outside sketch braces. Nested offsets on circular profile combinations. |
+| [Calculator web](https://github.com/airpocket-soundman/cipherflute-hand-calculator/blob/c9e4c184c16cb0878f003c752182fda5b60cb929/design/partdown/web.part.txt#L7-L35) | [Web](https://github.com/airpocket-soundman/cipherflute-hand-calculator/blob/c9e4c184c16cb0878f003c752182fda5b60cb929/print/step/web.step) | c9e4c184c16cb0878f003c752182fda5b60cb929 | 2026-12-28 | MIT | V3 signed spline offsets in two cam sketches. Separate cut depths and mirrors. No dilation of the plate. |
+| [Headrest](https://github.com/kutaydemir07/car-claude-3d-builds/blob/f5421719ac048b88ebc73fb5f1f0a247845b4f0b/source/51-seats/headrest.part.txt#L4-L20) | [Seats and belts](https://github.com/kutaydemir07/car-claude-3d-builds/blob/f5421719ac048b88ebc73fb5f1f0a247845b4f0b/step/51-seats-and-belts.step) | f5421719ac048b88ebc73fb5f1f0a247845b4f0b | 2026-12-28 | None identified | V3 sew takes closed rows of points. The bicubic support interpolates this grid. No independent floor or user-specified knots. |
+| [Seat back frame](https://github.com/kutaydemir07/car-claude-3d-builds/blob/f5421719ac048b88ebc73fb5f1f0a247845b4f0b/source/51-seats/seat_back_frame.part.txt#L3-L5) | [Seats and belts](https://github.com/kutaydemir07/car-claude-3d-builds/blob/f5421719ac048b88ebc73fb5f1f0a247845b4f0b/step/51-seats-and-belts.step) | f5421719ac048b88ebc73fb5f1f0a247845b4f0b | 2026-12-28 | None identified | Only the pivot and slope defaults referenced by the headrest were checked. |
+
+In web shell #32996, the planes perpendicular to X are at ±4, ±3.1 and
+±0.9 mm. The plate is 8 mm thick. The recess depths measured from each
+side are 0.9 and 3.1 mm. At the first path station (Y,Z) = (0,17) mm,
+16 seam vertices on the two sides have in-plane distances 2.25 mm
+at |X| = 0.9 and 3.1, and 3.1 mm at |X| = 3.1 and 4. This separates both
+widths from the depths even though one width and one depth share a number.
+The [149 offsets](#which-inputs-would-benefit) still need whole-solid growth.
+
+### Grid points versus coefficients
+
+Headrest product #104734 leads through representation #104746 to solid
+#105264 and face #105219 on support #104897. Its 13×11 control net
+has 11×9 distinct knot pairs. Evaluate the tensor product at those
+pairs, subtract the published pivot and undo the 18° frame rotation.
+All 99 entries including the seam match the supplied stations within
+7×10⁻¹³ mm. This checks the support, including regions later trimmed.
+The second pole row begins at X ≈ 256.499 mm while the second station
+is at 260 mm. Treating supplied heights as interpolation data would
+change the [87 positive noninterpolating cases](evidence/discovery/dec26/slabs/README.md).
+The example establishes no general prohibition on other grid forms.
+
+A narrower target follows from grouping [archived operands](evidence/discovery/dec26/slabs/sites.csv)
+by ID. **59 IDs use only 4×4 grids**, including 30 positive noninterpolating
+cases, 20 tilted planes, eight bilinear tops and one invalid corner.
+Four cubic coefficients per axis leave only the four repeated zeros and
+four repeated ones. The basis is then exactly the cubic Bernstein basis.
+A direct Bézier block accepting the original coefficients, rectangular
+domain and separate floor could cover this input form without interior
+knot syntax. The invalid corner still needs a real constructor refusal.
+The remaining 62 IDs have interior knots. No such block was established.
+Both operations remain B with no scoring changes.
+
+To reproduce, download the five linked files for the two pairs under their
+published basenames into one directory. Run
+`python3 evidence/discovery/offset_and_grid.py DIRECTORY` with NumPy and
+SciPy (1.8 or newer for the design matrix). The checker pins all five
+SHA-256 digests. No publisher files are redistributed.
