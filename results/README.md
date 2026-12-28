@@ -1,6 +1,6 @@
 # Historical Springcraft case reviews
 
-The [targeted retest](../README.md#partup-0220--targeted-retest)
+The [0.2.20 full run](../README.md#partup-0220--full-run)
 and [frozen judge report](frozen/README.md) supersede the mixed-build
 figures below. Keep the historical case index for comparison. See also
 the [previous summary](frozen/mixed-history.md).

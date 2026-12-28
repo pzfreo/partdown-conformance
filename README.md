@@ -1,10 +1,66 @@
 # Partdown conformance
 
-## PartUp 0.2.20 · targeted retest
+## PartUp 0.2.20 · full run
 
-**412 of 430 selected cases passed on 28 December 2026.** The selection
-gained 32 passes and lost one against the same IDs on 0.2.19. The regression
-prevented the full run from starting. There is no full-suite score for 0.2.20.
+**4,425 of 5,217 Springcraft 3.1.1 cases passed (84.82%).** The full run
+on 28 December 2026 gained 32 passes and lost 11 against the 0.2.19
+post-replay baseline, for a net gain of **21 cases (+0.40 percentage points)**.
+Every [ledger row](results/provisional.csv) comes from this run with
+Quiddity 0.7.5 and the unchanged Springcraft judge.
+
+| Verdict | 0.2.19 after replay | 0.2.20 full run |
+| --- | ---: | ---: |
+| Direct Partdown 2 passes | 1,691 | 1,707 |
+| Direct Partdown 3 passes | 0 | 0 |
+| Inferred Partdown 2 passes | 2,713 | 2,718 |
+| **Total passes** | **4,404** | **4,425** |
+| Unsupported | 772 | 764 |
+| Failed | 39 | 24 |
+| Timed out | 2 | 4 |
+
+Of the passes, 4,228 met the 1e-7 geometry checks, 192 were required
+refusals and five were allowed refusals. All 181 prior refusals held.
+
+### Gains and regressions
+
+* PartUp now refuses all 16 over-limit fillets as required
+  ([#253](https://github.com/pzfreo/partup/issues/253)). The eight
+  [crossed-cylinder fillets](PROVENANCE.md#variable-fillets-on-crossed-cylinders)
+  passed with the new inferred Partdown 2 translation.
+* Seven spheroids and `tangent-to-axis-f8e291e1f4a22a21` gained passes.
+  All 15 STEP exports per case were byte-identical across releases.
+* Four rod-root fillets and four hole-rim fillets in bowed walls, plus
+  one equal-section holed loft, lost passes. On identical STEP files,
+  Quiddity 0.7.3 returned finite volume and area and 0.7.5 returned
+  `None`. [Quiddity #959](https://github.com/pzfreo/quiddity/issues/959#issuecomment-8164483846)
+  lists the IDs, measurements and hashes. Three other equal-section lofts
+  already failed and changed from 1e-3 at B17 to nonfinite volume at B3.
+* Two additional twisted sweeps timed out during centroid measurement,
+  `sweeps-twisted-15ca7d7c987644df` and `sweeps-twisted-a158abdd2ac83a75`.
+  The two previous timeouts persisted.
+
+The [public-source audit](evidence/operations.csv) covered 139,291 recorded
+Partdown programs. Of the 764 unsupported cases, 754 lack an evidenced
+translation. Ten track PartUp issues [#171](https://github.com/pzfreo/partup/issues/171)
+(four), [#173](https://github.com/pzfreo/partup/issues/173) (four) and
+[#99](https://github.com/pzfreo/partup/issues/99) (two).
+
+### Independent review
+
+OCCT 7.8.1 reviewed the recordings for all 28 failures and timeouts.
+It returned nine passes, four failures, 14 timeouts and one replay crash.
+On `sweeps-twisted-15ca7d7c987644df` the replay reached a STEP write
+beyond the primary timeout. The judge classified that replay as a crash.
+The readers differed on 24 marks and on the reasons for the other four.
+The ledger keeps the original marks alongside the comparisons and 163
+verified STEP hashes.
+
+### Targeted retest before the full run
+
+The [targeted ledger](https://github.com/pzfreo/partdown-conformance/blob/dd0a6a3fb3e317675173529e58c632e39a8b42e1/results/provisional.csv)
+recorded 412 passes among 430 selected IDs. The bowed-wall regression
+paused scoring until Paul authorised the full run. All 430 results
+repeated, including all 27 empty Boolean passes.
 
 | Selection | Cases | Passed on 0.2.19 | Passed on 0.2.20 |
 | --- | ---: | ---: | ---: |
@@ -25,36 +81,13 @@ used direct Partdown 2, 188 used inferred Partdown 2 and none used
 Partdown 3. Ninety required-refusal cases included hints and 19 included
 nearest-edge details. These groups can overlap.
 
-The [ledger](results/provisional.csv) records the build per ID. Filter
-`build` to `0.2.20` for this selection. The other 4,787 rows retain
-their 0.2.19 verdicts, including 764 unsupported cases.
-The selection deliberately concentrates on
-prior misses, so its pass rate cannot estimate the full-suite result.
+### Reader reproducer
 
-### What changed
-
-* The compiler now refuses all 16 over-limit fillets as required.
-  The eight [crossed-cylinder fillets](PROVENANCE.md#variable-fillets-on-crossed-cylinders)
-  passed the original judge using the new inferred v2 translation.
-* Seven spheroids and `tangent-to-axis-f8e291e1f4a22a21` now pass.
-  All 15 corresponding STEP exports per case were byte-identical between
-  releases. Three equal-section lofts still failed, changing from a
-  1e-3 result at B17 to a nonfinite volume balance at B3 on unchanged
-  exports. Both twisted sweeps again timed out measuring the centroid.
-* [The bowed-wall fillet](suite/cases/fillet-rides-a-rod-root-in-a-bowed-wall-34617d97cd82c5a6/step-01.part)
-  regressed from a 1e-7 pass to B1 failure. All four STEP exports were
-  identical between releases. On the final export, a standalone call to
-  `quiddity::kernel::read_step(&bytes).unwrap().solid_mass(0)` returned
-  volume 766.195536119126 mm³ and area 547.9077049965721 mm² with 0.7.3
-  and `None` with 0.7.5. This isolates a reader change. It does not
-  establish which geometry checks the export should satisfy.
-
-OCCT 7.8.1 reviewed the same recorded exports for all 18 misses. It
-returned seven passes, three failures at 1e-3 and eight timeouts, including
-a volume timeout for the bowed-wall fillet. Sixteen marks differed.
-The other two were twisted sweeps that timed out on volume with OCCT
-and centroid with Quiddity. The ledger preserves the original verdicts,
-secondary readings and 113 verified STEP hashes.
+On this [bowed-wall fillet](suite/cases/fillet-rides-a-rod-root-in-a-bowed-wall-34617d97cd82c5a6/step-01.part),
+`quiddity::kernel::read_step(&bytes).unwrap().solid_mass(0)` returned
+volume 766.195536119126 mm³ and area 547.9077049965721 mm² with 0.7.3
+and `None` with 0.7.5. See [the standalone Rust comparison](https://github.com/pzfreo/quiddity/issues/959).
+This isolates a reader change. The accuracy of the earlier values remains open.
 
 Reproduce the reader input without running the judge.
 
@@ -238,7 +271,7 @@ The unmodified Springcraft 3.1.1 runner awards the verdicts.
 
 The current run uses [PartUp 0.2.20](https://github.com/pzfreo/partup/tree/659b66d02d796f435bfa0bc09f3dcb47a0fa2a3c)
 with default features (`cargo build --release --locked --bin partup`)
-and the worker from this revision.
+and the [worker at dd0a6a3fb](https://github.com/pzfreo/partdown-conformance/tree/dd0a6a3fb3e317675173529e58c632e39a8b42e1/worker).
 The [handover](HANDOVER.md) records the executable hashes.
 After preparing the upstream tree and NIST inputs above, set `PARTUP`
 to the absolute path of the compiler executable. Use the `adapter-v2`
@@ -285,6 +318,20 @@ the results.
 
 ~~~sh
 python3 results/preflight20.py --record target/previous19.csv target/r20/pre20-?-??
+~~~
+
+### Reproduce the 0.2.20 full run
+
+Use all 5,217 IDs from `target/previous19.csv` above. Apply the same
+SHA-256 ordering and four-way distribution to the complete set. Run 22
+batches per worker using `series` with the release flags above. Use
+`second-opinion` once on each batch containing failures or timeouts,
+saving comparisons beside the original batch with an `-occt` suffix.
+The following command audits the recordings and replaces the provisional
+CSV. It uses the post-replay 0.2.19 ledger for comparison.
+
+~~~sh
+python3 results/public_syntax.py full target/previous19.csv 0.2.20 target/r20/full20-?-??
 ~~~
 
 ### Rejudge historical 0.2.19 saved outputs
