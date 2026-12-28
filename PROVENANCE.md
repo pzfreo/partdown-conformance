@@ -669,3 +669,74 @@ and 0.1489° on red, 0.4236° and 0.1529° on black. See
 minimal control. A natural cubic has zero end curvature. All 35 requested
 [cubic paths](evidence/discovery/dec26/sweeps/hose.mjs) have nonzero
 initial curvature, so this finding supplies no equivalent translation.
+
+## Part files and simultaneous edits
+
+Reviewed 2026-12-28 UTC. GitHub code search paired Partdown with fillet,
+chamfer, shell, sweep, mirror, scale, cut, surface, skin, sew, thicken and
+offset under `extension:part`. Screened 362 distinct source blobs from
+11 selected public design trees, including sibling designs. Compared with
+the 3,749 distinct blobs in the [previous scans](#recent-github-design-search),
+259 were additional (88 v2 and 171 v3). This sample includes 51 fillet
+calls and 79 chamfer calls. None demonstrated simultaneous independent
+sizes. Follow-up searches in `.part.txt` included cuts with lists,
+distance fields, blends, tools and imports. No independent solid list
+was established. The examples below illustrate the differences.
+
+| Design | STEP | Commit | Access UTC | Licence | Evidence and limits |
+| --- | --- | --- | --- | --- | --- |
+| [Round insert](https://github.com/SaieshwarTech/eeg-speech-headband/blob/3b051702e88e1613014937df90c16f68327d72cc/hardware/cad/round_insert.part#L11) | Unused | 3b051702e88e1613014937df90c16f68327d72cc | 2026-12-28 | MIT | v3 takes a minimum and multiplies it by a scalar. One radius. |
+| [Rail tile](https://github.com/Eric-Ness/fingerboard-pool-bowl/blob/a6f334b390e0fb6f7af46fa6918b45239ee2be49/source/rail_tile.part#L43-L53) | [Tile](https://github.com/Eric-Ness/fingerboard-pool-bowl/blob/a6f334b390e0fb6f7af46fa6918b45239ee2be49/step/rail-tile.step) | a6f334b390e0fb6f7af46fa6918b45239ee2be49 | 2026-12-28 | CC0-1.0 | v2 applies three scalar chamfers at separate stages. |
+| [Quarter](https://github.com/Eric-Ness/fingerboard-pool-bowl/blob/a6f334b390e0fb6f7af46fa6918b45239ee2be49/source/quarter.part#L12) | [Tile](https://github.com/Eric-Ness/fingerboard-pool-bowl/blob/a6f334b390e0fb6f7af46fa6918b45239ee2be49/step/rail-tile.step) | a6f334b390e0fb6f7af46fa6918b45239ee2be49 | 2026-12-28 | CC0-1.0 | Tile uses the default 4 mm floor. |
+| [Back cover](https://github.com/shlayb/Mini-dog-robot/blob/77061c811e230e0d46f8b751c0bd55d42f2d9e02/cad/sumber/tutup.part#L9-L29) | [Robot](https://github.com/shlayb/Mini-dog-robot/blob/77061c811e230e0d46f8b751c0bd55d42f2d9e02/cad/robodog.step) | 77061c811e230e0d46f8b751c0bd55d42f2d9e02 | 2026-12-28 | None identified | v3 shell opens the bottom and overrides roof thickness. Side walls remain. |
+| [Body dimensions](https://github.com/shlayb/Mini-dog-robot/blob/77061c811e230e0d46f8b751c0bd55d42f2d9e02/cad/sumber/badan.part#L10-L25) | [Robot](https://github.com/shlayb/Mini-dog-robot/blob/77061c811e230e0d46f8b751c0bd55d42f2d9e02/cad/robodog.step) | 77061c811e230e0d46f8b751c0bd55d42f2d9e02 | 2026-12-28 | None identified | Only the cover's 66 × 100 mm plan and 20.6 mm starting height checked. |
+| [Arms](https://github.com/mikebarkmin/rheinwatt/blob/62d09c9bff75b998d3843e5ee1f7ffa221ddf716/art/riders/arms.part.txt#L19-L22) | Unused | 62d09c9bff75b998d3843e5ee1f7ffa221ddf716 | 2026-12-28 | MIT | v2 cut takes blended sculpting slabs. Neither a batch of existing cylinder solids nor a slab height grid. |
+| [Left body](https://github.com/boriskozak/catnapster/blob/32bac18a8776cd457a771552d98be048abc8db43/design/body_left.part.txt#L29) | Unused | 32bac18a8776cd457a771552d98be048abc8db43 | 2026-12-28 | None identified | v3 cut uses an inside-distance condition and coordinate constraints. No outward dilation or list of independent tools. |
+
+The rail tile STEP (SHA-256
+`c7c8aaf798536355c86aa348402cead8eec054f565206dd5ea51d8036712f3d4`)
+has one solid. At the right shoe centred at x = 60 the top lies at
+z = 4 + 5 = 9 mm. The trim vertices of face #4159 span y = 7.5 to 9
+and z = 7.5 to 9. Face #4054 spans y = 4.2 to 4.7 and z = 8.5 to 9.
+These give the separate 1.5 and 0.5 mm setbacks. The pocket is cut
+between the two finishes.
+
+The robot STEP (SHA-256
+`3172cf4de6e644444808d63a2c975c870cca5db0cf4c6493e66d45d823f50d2a`)
+identifies the cover as product #22694. In shell #26833, faces #26161
+and #26650 at z = 34 and 31 give a 3 mm roof. The top agrees with
+20.6 + 13.4. Faces #25774 and #25396 at x = 33 and 30.6 retain a
+2.4 mm wall. Returning that shell would leave extra material in a
+request for the roof layer alone.
+
+For the five reflections the [placed import](#axis-scaling-and-remaining-operations)
+has positive determinant for positive scales. In a direct 0.2.19 control
+with a 2 × 4 × 6 mm box, origin (1,1,1), Z along +Z and X along −Y,
+scale [1,1,1] succeeded. Changing only the first factor to −1 gave
+`import scale factors must be positive finite numbers`. This probes
+the pinned implementation only. No public signed scale is inferred.
+
+## Crossed fillet contact check
+
+After the [eight direct builds](#variable-fillets-on-crossed-cylinders),
+run `python3 evidence/discovery/dec26/crossed.py "$work/out/cases"` with
+NumPy and SciPy. The checker uses the frozen input radii and starting
+point independently of the translated program. It reads the two boundary
+curves of the exported round surface without running Springcraft.
+
+In the coordinates of the [crossed edge](https://github.com/springcraft-ai/brep-conformance/blob/a3d86dc4fd5d0bc3cbc825b92bcbac8c15006269/suite/src/generate/crossed.rs#L355-L381),
+measure angles from the left tangent. A contact has y = −5 sin θ
+and z = (5 + r) sin θ. Recover r from their ratio. The second contact
+exchanges and negates these coordinates. The normal plane through the
+original edge station φ contains the ball centre. Taking the dot product
+with the edge tangent gives
+2 cos φ sin θ − sin φ cos θ = 5 sin φ cos φ / (5 + r).
+Solve for φ before integrating the edge speed to obtain the fraction of
+arc length. Using θ directly would attach the radius to the wrong point.
+
+All eight 0.2.19 STEP exports reproduced byte for byte. At 99 interior
+parameters on each of two boundaries per export, the largest cylinder
+residual was 4.80 × 10⁻⁹ mm or less. The recovered radius differed from
+the specified linear law by at most 6.04 × 10⁻⁹ mm. Endpoint positions
+were checked separately. This samples the supporting surface boundaries.
+It does not verify the trims, intervening surface, volume or judge verdict.

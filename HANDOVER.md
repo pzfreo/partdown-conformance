@@ -29,11 +29,11 @@ On 0.2.19 all 36 off-centre checks passed with PARTUP set and cargo test --relea
 On 0.2.15 both readers found 12 mirrored placements on left, back and bottom. See PROVENANCE.md.
 Reopened #32 for joined sketch side names. See PROVENANCE.md for the inferred form and isolated control.
 PROVENANCE.md covers 389 blocked edits with stock syntax checked offline. Cam offsets and sew grids checked against STEP. PartUp requests #257 (149 offsets) and #258 (121 slabs) remain B pending public syntax. 59 slabs have no interior knots.
-Eight crossed variable fillets now build with adapter-v2. Included in next release selection (259 with controls). Judge pending. See PROVENANCE.md. #259 closed rims and #260 indexed sizes remain open.
+Eight adapter-v2 crossed fillets built. 1,584 contact samples checked offline (crossed.py). Included in next release selection (259 with controls). Judge pending. See PROVENANCE.md. #259 closed rims and #260 indexed sizes remain open.
 Targeted replay only on 28 Dec. All 46 B18 candidates gained required refusals. No regressions. See results/refusals19.json.gz.
 Provisional 4,404/5,217 (84.42%). Direct v2 1,691, v3 0, inferred v2 2,713. Unsupported 772, failed 39, timeout 2.
 5,171 unchanged. Ledger at 9b1d88b9d before replay. See README for rejudge and 37 original batches. No new full run.
 Replay CLI SHA-256 16ce585b2047a09844d0a01960db2f067770123480c677cf166baac0de8c474d
 Replay worker SHA-256 1dc5014370f9e00b5857b7279d795f6651e33701e6f07d5284e1f4dcedad85aa
 Recent GitHub scan added 1,144 blobs. Public wire STEP supports natural cubics. See #261 for cap angles. Cubic paths (35) and unequal bends (19) remain blocked.
-Guard STEP confirms retained mirror groups. Five standalone mirrors and 30 affine transforms still lack evidence. See PROVENANCE.md.
+259 more public source blobs checked. Guard STEP retains mirror groups. Five standalone mirrors and 30 affine transforms still lack evidence. See PROVENANCE.md.
