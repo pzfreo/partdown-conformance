@@ -321,3 +321,27 @@ The shared edge is (3,4,0) to (3,4,5). Both v2 and v3 on 0.2.15 reject
 the named fillet with `expected original extruded profile`. The v2 chamfer
 also fails. A positional fillet control gives 1040 + 5(1 − π/4) mm³.
 This control is outside Springcraft. No scored translator change.
+
+## Solid offset and height-grid slab follow-up
+
+Reviewed 2026-12-28 UTC after the 0.2.19 full run. Source text only.
+These observations leave 149 offset and 121 slab IDs without a faithful
+mapping. Neither operation is established as a documented language limit.
+
+| Partdown | Published STEP | Commit | Access date | Licence | Observation and limits |
+| --- | --- | --- | --- | --- | --- |
+| [Road bike chain](https://github.com/mikebarkmin/rheinwatt/blob/62d09c9bff75b998d3843e5ee1f7ffa221ddf716/art/road_bike/chain.part.txt#L9-L14) | Unused | 62d09c9bff75b998d3843e5ee1f7ffa221ddf716 | 2026-12-28 | MIT | v2 subtracts two opposite signed offsets of the same polygon inside a YZ sketch. The separate extrusion sets axial thickness. This gives no rule for rounding a solid's end edges. |
+| [Drill jig](https://github.com/chriszero/nolu-configurator/blob/ca2a24e35501da97fbbf69995485b1e73bcff4e8/cad/drill_jig.part.txt#L7-L33) | Unused | ca2a24e35501da97fbbf69995485b1e73bcff4e8 | 2026-12-28 | MIT | v3 combines a sketch element with its reflection across x. Offset appears in commentary about spacing. No solid offset or solid mirror follows from this sketch. |
+| [Phone stand](https://github.com/Icoolhed/iphone-panel/blob/857d85cffcd065588cbfae60ce3ada7f2ae3dd61/stand/model/stand.part.txt#L15-L90) | Unused | 857d85cffcd065588cbfae60ce3ada7f2ae3dd61 | 2026-12-28 | None identified | v3 declares slab as a scalar parameter used for extrusion and cut depth. No independent grid of heights or knots. |
+| [Stand plate](https://github.com/Icoolhed/iphone-panel/blob/857d85cffcd065588cbfae60ce3ada7f2ae3dd61/stand/model/plate.part.txt#L16) | Unused | 857d85cffcd065588cbfae60ce3ada7f2ae3dd61 | 2026-12-28 | None identified | v3 uses a qualified slab value in arithmetic for the extrusion distance. No height field. |
+| [Nose cap](https://github.com/m-oonlight/STILT/blob/300ce7df392072a93de481cb5cb7c56e8b10cb0b/project/nose_cap.part.txt#L13) | Unused | 300ce7df392072a93de481cb5cb7c56e8b10cb0b | 2026-12-28 | None identified | The slab mention is a comment. It supplies no callable form. |
+
+The [publisher's adapter](https://github.com/theironchef/cads-last-stand/blob/a6098e6a88d04407b560bc5e55d6777b6ecaa108/adapters/threedbuilds.py)
+(Apache-2.0, 2026-12-28) has the same Git blob
+`aab1450e82c173e1b57da3529dfa7a6a8419da60` as the revision cited in
+the operation table. Keep the earlier citations and reopen on new evidence.
+
+Separately, the [analytic face controls](tests/face_frames.rs) passed all
+36 combinations on PartUp 0.2.19 with Quiddity 0.7.3. This includes the
+12 previously mirrored placements. This implementation check supplies
+neither language evidence nor Springcraft points.
