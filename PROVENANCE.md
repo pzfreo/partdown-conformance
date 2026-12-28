@@ -299,3 +299,25 @@ changed volume and its centroid for each operation. It is outside Springcraft.
 | [123avihai-collab/House-3d · out_lid.part.txt](https://github.com/123avihai-collab/House-3d/blob/8260d2d8e3f8cc991c3155f02976343ccbadf2aa/tools/hvac/units-3d/out_lid.part.txt#L9-L14) | Unused | 8260d2d8e3f8cc991c3155f02976343ccbadf2aa | 2026-12-28 | Unidentified | Positive-y plate and underside pocket at negative local y imply a bottom y reversal. |
 | [boodskap/water-can-scale · lid.part.txt](https://github.com/boodskap/water-can-scale/blob/e30d73b1bb2be15a2143f4a83efa554854ebeb06/hardware/source/lid.part.txt#L11-L18) | Unused | e30d73b1bb2be15a2143f4a83efa554854ebeb06 | 2026-12-28 | MIT | Plate begins at y = 40.6. The bottom window at local −56.6 meets it at +56.6. |
 | [MoSattler/nightstand · usb.part.txt](https://github.com/MoSattler/nightstand/blob/8421ba8815c729bfd8df6a7fc68968b170dfb566/hardware/source/usb.part.txt#L9-L17) | Unused | 8421ba8815c729bfd8df6a7fc68968b170dfb566 | 2026-12-28 | Unidentified | Back mouth uses the negative of the socket’s x coordinate, consistent with local x along −X. |
+
+## Joined sketch side selectors
+
+| Partdown | Published STEP | Commit | Access date | Licence | Observation and limits |
+| --- | --- | --- | --- | --- | --- |
+| [YiannisBourkelis/autoptis · chassis.part.txt](https://github.com/YiannisBourkelis/autoptis/blob/e80df6249f36489d956e4a683973fff606d60412/hardware/case/source/chassis.part.txt#L29-L35) | Unused | e80df6249f36489d956e4a683973fff606d60412 | 2026-12-28 | MIT | v2 indexed polygon sides paired in an edge selector. |
+| [matthewyongenwang-coder/fence-without-barriers · deck.part.txt](https://github.com/matthewyongenwang-coder/fence-without-barriers/blob/f144b2e71330b144dd697f866331652602d22a59/cad/source/deck.part.txt#L68-L71) | Unused | f144b2e71330b144dd697f866331652602d22a59 | 2026-12-28 | CERN-OHL-S-2.0 | v2 named top, left and right profile sides in finishing selectors. |
+| [Eric-Ness/fingerboard-pool-bowl · rail.part](https://github.com/Eric-Ness/fingerboard-pool-bowl/blob/a6f334b390e0fb6f7af46fa6918b45239ee2be49/source/rail.part#L17-L23) | Unused | a6f334b390e0fb6f7af46fa6918b45239ee2be49 | 2026-12-28 | CC0-1.0 | v2 named sides of a slot profile. |
+
+**Inferred combination supplied by Paul.** After `outline = foot + rest` and
+extrusion of the sketch, `edges(body.side(rest.edge[1]), body.side(foot.top))`
+should select the common edge of the surviving walls. The index belongs to
+the original polygon. Resolve the named side against the surviving pieces
+and require a unique shared edge. The sources establish the selector forms.
+They do not settle the treatment of removed or ambiguous segments.
+
+[PartUp #32 reproduction](https://github.com/pzfreo/partup/issues/32#issuecomment-8145649868)
+uses a 20 × 8 foot joined to a 6 mm wide upright and extruded 5 mm.
+The shared edge is (3,4,0) to (3,4,5). Both v2 and v3 on 0.2.15 reject
+the named fillet with `expected original extruded profile`. The v2 chamfer
+also fails. A positional fillet control gives 1040 + 5(1 − π/4) mm³.
+This control is outside Springcraft. No scored translator change.

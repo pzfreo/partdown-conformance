@@ -27,3 +27,4 @@ PartUp #211–231 plus 11 existing threads. Recheck reported examples on a futur
 PartUp #235 tracks mirrored sketches and #236 requests a warning for disjoint cuts. No Springcraft changes.
 With PARTUP set, run cargo test --release --locked --test face_frames -- --ignored for the 36 off-centre checks.
 On 0.2.15 both readers found 12 mirrored placements on left, back and bottom. See PROVENANCE.md.
+Reopened #32 for joined sketch side names. See PROVENANCE.md for the inferred form and isolated control.
