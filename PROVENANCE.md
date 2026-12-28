@@ -1067,3 +1067,90 @@ All 159 calls preserved all 740 ordered picks and signed distances.
 Five offset-faces, six shrink-chamfered-boxes and sixteen faces-past-closing
 IDs require two to ten faces, with 21 inward and six outward edits.
 This verifies translation fidelity independently of public syntax status.
+
+## Edge picks beyond a trim
+
+[PartUp #273](https://github.com/pzfreo/partup/issues/273) includes the independent
+minimal fixture, on-edge control and a proposed warning. Public evidence
+reviewed 2026-12-28 UTC. Every row below is from YiannisBourkelis/autoptis
+at `4d02ad98e0f0fb1afeb032112c97254fdfded792`. The [hardware licence][hw]
+is CERN-OHL-S-2.0. MIT applies to software. GitHub searches for
+`"edges(near:" "partdown" extension:txt` and separate edges, near and
+partdown terms in part.txt also found many sources without a confirmed
+matching individual STEP. The search does not cover unindexed files.
+
+| Design | STEP | Observation and limits |
+| --- | --- | --- |
+| [Glass plate, lines 35–56][glass] | [Plate][glass-step] | Default 8° wedge, mirrored lip ends, R1 axes below. Two misses and two hits. |
+| [Hinge plate, lines 24–33][hinge] | [Hinge][hinge-step] | R2 upright ends and four upper 1.3 bevels spanning z=12.55 to 13.85. The two tabs per side share a supporting line. |
+| [Hood, lines 41–51][hood] | [Hood][hood-step] | Both R7.4 inner shoulder axes have x=±59 and z+y tan(20°)=50.565092. An exact hit can be far from the midpoint. |
+| [Chassis, lines 158–160][chassis] | [Chassis][chassis-step] | R0.5 groove and R0.6 stop cylinders parallel to X at (y,z)=(28.6,44.343) and (20.3,3.6). Ordinary hits do not resolve miss handling. |
+| [Camera head, lines 17–22][camera] | [Head][camera-step] | R21 drum with 45° bevel and opposite R2.6 toroidal round at x=−17.4, major radius 18.4. Arc hits provide no evidence for extending trimmed arcs. |
+| [Cell door, lines 14–21][door] | Unused | Central pick on the bottom edge between feet. No off-edge control. |
+
+### Geometry
+
+Let u=|x| and t=tan(8°). The slope plane is u−z=34.5−yt. At z=10.7
+the requested u is 45.2−yt. For the R1 axis offset the end plane by
+1 mm into the lip and the slope plane by its normal length √(2+t²).
+These give the observed diagonal cylinder axes on both sides.
+
+| y | u at pick | Finite diagonal miss (mm) | Axis y | Axis u−z |
+| ---: | ---: | ---: | ---: | ---: |
+| −13.5 | 47.097301 | 0.703290 | −14.5 | 37.959022 |
+| 2.5 | 44.848648 | 0 | 3.5 | 35.429287 |
+
+The upper diagonal spans u=46.297301 to 46.6. Its endpoint z=10.202699
+leaves √2 × 0.497301 mm along its extension. A vertical edge shares
+that endpoint. The diagonal cylinder direction distinguishes them.
+The y=2.5 picks remain inside their segments.
+
+**Implementation check.** PartUp 0.2.20 (pin and hash in HANDOVER.md)
+fails on line 56. Build the prefix through line 55 closed with a brace.
+At the positive upper point the diagnostic reports a smooth seam at
+0.468 mm and a sharp neighbour at 0.700 mm. Closest finite distance
+fails even after excluding smooth edges. On this stock the first two
+parametric midpoint distances are 0.91733 and 1.48443 mm above,
+0.33069 and 1.08720 mm below, identical under reflection. Only one
+straight support per pick has residual below 1e−7 mm. Both midpoint
+ranking and exact hits followed by line continuation fit these four.
+
+**Limits and proposal.** The hinge picks at y=−20 and 9 share the line
+u=45.88−yt per side at the same height. Infinite lines alone cannot
+choose between disjoint tabs. The group establishes coverage of both,
+leaving tie breaking open. The hood picks at y=0 on edges spanning
+−32 to 35 are 1.59627 mm from their midpoints. A universal 1 mm
+midpoint gate would lose them. No reviewed pair establishes the
+fallback algorithm on a point off every support.
+
+Preserve exact finite hits first. On a miss consider only a unique
+eligible sharp straight edge on whose extension the point lies within
+numerical precision. Try a separate 1 mm endpoint overrun limit as a
+policy choice. Warn with the witness, chosen segment, gap and on-edge
+alternative. Keep ambiguous and remote picks unresolved. No change
+to the translator, face picks or witness coordinates.
+
+### Invalid points on seed 1
+
+All 18 recorded 0.2.20 B18 marks are required refusals. From the saved
+box dimensions the top-centre distance is min(width,depth)/2. Two
+opposite edges tie and no supporting line contains the point. The five
+fillets miss by 1.662–2.701 mm, the six chamfers by 1.697–3.227 mm.
+The seven offsets are face requests 0.560–1.887 mm above the top.
+Projected loss under the proposal is zero. An unconditional edge snap
+with arbitrary tie breaking risks 11 marks. Extending that to faces
+risks another seven. These are consequences of the selection rules,
+not new judge results. Preserve any actual losses on retest.
+
+[hw]: https://github.com/YiannisBourkelis/autoptis/blob/4d02ad98e0f0fb1afeb032112c97254fdfded792/hardware/LICENSE
+[glass]: https://github.com/YiannisBourkelis/autoptis/blob/4d02ad98e0f0fb1afeb032112c97254fdfded792/hardware/case/source/glass_plate.part.txt#L35-L56
+[glass-step]: https://github.com/YiannisBourkelis/autoptis/blob/4d02ad98e0f0fb1afeb032112c97254fdfded792/hardware/case/step/glass_plate.step
+[hinge]: https://github.com/YiannisBourkelis/autoptis/blob/4d02ad98e0f0fb1afeb032112c97254fdfded792/hardware/case/source/hinge_plate.part.txt#L24-L33
+[hinge-step]: https://github.com/YiannisBourkelis/autoptis/blob/4d02ad98e0f0fb1afeb032112c97254fdfded792/hardware/case/step/hinge_plate.step
+[hood]: https://github.com/YiannisBourkelis/autoptis/blob/4d02ad98e0f0fb1afeb032112c97254fdfded792/hardware/case/source/hood.part.txt#L41-L51
+[hood-step]: https://github.com/YiannisBourkelis/autoptis/blob/4d02ad98e0f0fb1afeb032112c97254fdfded792/hardware/case/step/hood.step
+[chassis]: https://github.com/YiannisBourkelis/autoptis/blob/4d02ad98e0f0fb1afeb032112c97254fdfded792/hardware/case/source/chassis.part.txt#L158-L160
+[chassis-step]: https://github.com/YiannisBourkelis/autoptis/blob/4d02ad98e0f0fb1afeb032112c97254fdfded792/hardware/case/step/chassis.step
+[camera]: https://github.com/YiannisBourkelis/autoptis/blob/4d02ad98e0f0fb1afeb032112c97254fdfded792/hardware/case/source/camera_head.part.txt#L17-L22
+[camera-step]: https://github.com/YiannisBourkelis/autoptis/blob/4d02ad98e0f0fb1afeb032112c97254fdfded792/hardware/case/step/camera_head_print_2.step
+[door]: https://github.com/YiannisBourkelis/autoptis/blob/4d02ad98e0f0fb1afeb032112c97254fdfded792/hardware/case/source/cell_door.part.txt#L14-L21
